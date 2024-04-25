@@ -20,6 +20,7 @@ const BottomNavbar = () => {
 
   const handleItemClick = (label: string) => {
     setActiveItem(label);
+    //
   };
 
   return (

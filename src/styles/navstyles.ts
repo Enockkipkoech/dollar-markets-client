@@ -17,6 +17,7 @@ export const IconAndTextWrapper = styled(Box)(() => ({
   justifyContent: "center",
   width: "40px",
   gap: "5px",
+  cursor: "pointer",
 
   span: {
     fontSize: "10px",

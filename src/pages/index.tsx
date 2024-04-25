@@ -1,4 +1,4 @@
-import DefaultLayout from "@/components/layouts/defaultLayout";
+import DefaultLayout from "@/components/layouts";
 
 export default function Home() {
   return (
