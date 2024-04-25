@@ -2,6 +2,7 @@ import React from "react";
 import HeadMetaData from "../headMetadata";
 import { BottomNavbar } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
+import { Container } from "@mui/material";
 
 interface DefaultLayoutProps {
   children: React.ReactNode;
@@ -15,11 +16,11 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   renderBottomNavbar = true, //render bottom navbar by default
 }) => {
   return (
-    <>
+    <Container maxWidth="xs">
       <HeadMetaData pageTitle={pageTitle} />
       <MainWrapper>{children}</MainWrapper>
       {renderBottomNavbar && <BottomNavbar />}
-    </>
+    </Container>
   );
 };
 
