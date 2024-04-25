@@ -1,0 +1,31 @@
+import { Box, styled } from "@mui/material";
+
+export const BottomNavbarWrapper = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  height: "57px",
+  width: "100%",
+  padding: "0 28px",
+}));
+
+export const IconAndTextWrapper = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "40px",
+  gap: "5px",
+
+  span: {
+    fontSize: "10px",
+    fontFamily: "Roboto",
+    fontWeight: "700",
+    color: "#777777",
+
+    "&.active": {
+      color: "#0063F5",
+    },
+  },
+}));
