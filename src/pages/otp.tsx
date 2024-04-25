@@ -1,17 +1,22 @@
 import DefaultLayout from "@/components/layouts";
 import { BlueButton } from "@/styles/Buttons";
 import { MainTypo, MiniTypo } from "@/styles/Typos";
-import { styled, Box, Skeleton, SwipeableDrawer, Typography } from "@mui/material";
+import {
+  styled,
+  Box,
+  Skeleton,
+  SwipeableDrawer,
+  Typography,
+} from "@mui/material";
 import React from "react";
 
 function Otp(props: any) {
-    
   const SvgImage = styled("img")({
     maxWidth: "90%",
     width: "300px",
   });
-  const StyledBox = styled('div')(({ theme }) => ({
-    backgroundColor: theme.palette.mode === 'light' ? '#fff' : grey[800],
+  const StyledBox = styled("div")(({ theme }) => ({
+    backgroundColor: theme.palette.mode === "light" ? "#fff" : "red",
   }));
 
   const { window } = props;
@@ -22,7 +27,20 @@ function Otp(props: any) {
   };
 
   // This is used only for the example
-  const container = window !== undefined ? () => window().document.body : undefined;
+  const container =
+    window !== undefined ? () => window().document.body : undefined;
+
+  const Puller = styled("div")(({ theme }) => ({
+    width: 30,
+    height: 6,
+    backgroundColor: theme.palette.mode === "light" ? "green" : "red",
+    borderRadius: 3,
+    position: "absolute",
+    top: 8,
+    left: "calc(50% - 15px)",
+  }));
+
+  const drawerBleeding = 56;
 
   return (
     <>
@@ -33,49 +51,55 @@ function Otp(props: any) {
           <MainTypo sx={{ pt: 4, fontSize: "20px" }}>
             Earn up to 6% interest p.a
           </MainTypo>
-          <br/><br/>
+          <br />
+          <br />
           <MiniTypo>Kwachua madollar and earn. Easy free for you</MiniTypo>
-          <br/><br/>
-          <br/><br/>
-          <br/><br/>
-          <BlueButton>Explore</BlueButton>
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <BlueButton onClick={toggleDrawer(true)}>Explore</BlueButton>
           <SwipeableDrawer
-        container={container}
-        anchor="bottom"
-        open={open}
-        onClose={toggleDrawer(false)}
-        onOpen={toggleDrawer(true)}
-        swipeAreaWidth={drawerBleeding}
-        disableSwipeToOpen={false}
-        ModalProps={{
-          keepMounted: true,
-        }}
-      >
-        <StyledBox
-          sx={{
-            position: 'absolute',
-            top: -drawerBleeding,
-            borderTopLeftRadius: 8,
-            borderTopRightRadius: 8,
-            visibility: 'visible',
-            right: 0,
-            left: 0,
-          }}
-        >
-          <Puller />
-          <Typography sx={{ p: 2, color: 'text.secondary' }}>51 results</Typography>
-        </StyledBox>
-        <StyledBox
-          sx={{
-            px: 2,
-            pb: 2,
-            height: '100%',
-            overflow: 'auto',
-          }}
-        >
-          <Skeleton variant="rectangular" height="100%" />
-        </StyledBox>
-      </SwipeableDrawer>
+            container={container}
+            anchor="bottom"
+            open={open}
+            onClose={toggleDrawer(false)}
+            onOpen={toggleDrawer(true)}
+            swipeAreaWidth={drawerBleeding}
+            disableSwipeToOpen={false}
+            ModalProps={{
+              keepMounted: true,
+            }}
+          >
+            <StyledBox
+              sx={{
+                position: "absolute",
+                top: -drawerBleeding,
+                borderTopLeftRadius: 8,
+                borderTopRightRadius: 8,
+                visibility: "visible",
+                right: 0,
+                left: 0,
+              }}
+            >
+              <Puller />
+              <Typography sx={{ p: 2, color: "text.secondary" }}>
+                51 results
+              </Typography>
+            </StyledBox>
+            <StyledBox
+              sx={{
+                px: 2,
+                pb: 2,
+                height: "100%",
+                overflow: "auto",
+              }}
+            >
+              <Skeleton variant="rectangular" height="100%" />
+            </StyledBox>
+          </SwipeableDrawer>
         </Box>
       </DefaultLayout>
     </>
