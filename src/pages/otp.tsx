@@ -69,25 +69,50 @@ function Otp(props: any) {
             onOpen={toggleDrawer(true)}
             swipeAreaWidth={drawerBleeding}
             disableSwipeToOpen={false}
+            sx={{
+              maxWidth: "400px",
+              borderTopLeftRadius: "28px",
+              borderTopRightRadius: "28px",
+            }}
             ModalProps={{
               keepMounted: true,
             }}
           >
             <StyledBox
               sx={{
-                position: "absolute",
-                top: -drawerBleeding,
-                borderTopLeftRadius: 8,
-                borderTopRightRadius: 8,
+                // top: -drawerBleeding,
+                borderTopLeftRadius: "28px",
+                borderTopRightRadius: "28px",
                 visibility: "visible",
-                right: 0,
-                left: 0,
+                minHeight: "400px",
               }}
             >
               <Puller />
-              <Typography sx={{ p: 2, color: "text.secondary" }}>
-                51 results
-              </Typography>
+              <Box sx={{ p: 2, display: "flex", flexDirection: "row-reverse" }}>
+                <Typography sx={{ fontSize: "30px" }}>x</Typography>
+              </Box>
+              <MainTypo
+                sx={{
+                  pl: 4,
+                  fontSize: "20px",
+                  color: "#000",
+                  textAlign: "left",
+                }}
+              >
+                Get Started
+              </MainTypo>
+              <br />
+              <br />
+              <MiniTypo
+                sx={{
+                  pl: 2,
+                  fontSize: "20px",
+                  color: "#000",
+                  textAlign: "left",
+                }}
+              >
+                Onboard to earn
+              </MiniTypo>
             </StyledBox>
             <StyledBox
               sx={{
