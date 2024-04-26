@@ -14,21 +14,34 @@ import { Box, Divider } from "@mui/material";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import SuccessModal from "@/components/modals/successModal";
+import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
 
 const AccountCreated = () => {
   const [hideSavings, setHideSavings] = useState(false);
 
+  const [isConfirmWithdrawModalOpen, setIsConfirmWithdrawModalOpen] =
+    useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>();
+  const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>("");
   const [txId, setTxId] = useState<string | number>();
 
-  const toggleSuccessModal = (
-    Amount: string | number,
-    TxId: string | number
-  ) => {
-    setIsSuccessModalOpen((prev) => !prev);
-    setWithdrawalAmount(Amount);
-    setTxId(TxId);
+  const toggleConfirmWithdrawModal = (newOpen: boolean) => () => {
+    setIsConfirmWithdrawModalOpen(newOpen);
+  };
+
+  const toggleSuccessModal = ({
+    Amount,
+    TxId,
+  }: {
+    Amount: string | number;
+    TxId: string | number;
+  }) => {
+    if (Amount && TxId) {
+      setIsConfirmWithdrawModalOpen((prev) => !prev);
+      setIsSuccessModalOpen((prev) => !prev);
+
+      setTxId(TxId);
+    }
   };
 
   const handleHideSavings = () => {
@@ -70,7 +83,7 @@ const AccountCreated = () => {
             </FlexRowItems>
             <FlexRowItems sx={{ justifyContent: "space-between" }}>
               <FlexRowItems sx={{ gap: "8px" }}>
-                <CardButton>
+                <CardButton onClick={toggleConfirmWithdrawModal(true)}>
                   <FlexColumnItems sx={{ alignItems: "center" }}>
                     <img src="/WithdrawIcon.svg" alt="-" />
                     <span>Withdraw</span>
@@ -122,9 +135,26 @@ const AccountCreated = () => {
         {isSuccessModalOpen && (
           <SuccessModal
             onClose={() => setIsSuccessModalOpen(false)}
-            open={false}
+            TxId={txId}
+            successMessage={
+              "Withdraw Kes. " +
+              withdrawalAmount +
+              " from your savings account success."
+            }
           />
         )}
+
+        <ConfirmWithDrawModal
+          onClose={toggleConfirmWithdrawModal(false)}
+          onOpen={toggleConfirmWithdrawModal(true)}
+          onSuccessfulWithdrawal={() =>
+            toggleSuccessModal({ Amount: withdrawalAmount, TxId: 1234 })
+          }
+          isConfirmWithdrawModalOpen={isConfirmWithdrawModalOpen}
+          setIsConfirmWithdrawModalOpen={setIsConfirmWithdrawModalOpen}
+          withdrawalAmount={withdrawalAmount}
+          setWithdrawalAmount={setWithdrawalAmount}
+        />
       </AccountWrapper>
     </DefaultLayout>
   );
