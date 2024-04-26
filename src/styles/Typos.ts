@@ -48,3 +48,11 @@ export const GreyTypo = styled(Typography)({
   fontFamily: "Roboto",
   lineHeight: "11.72px",
 });
+
+export const BoldTypo = styled(Typography)({
+  fontSize: "22px",
+  fontWeight: 700,
+  color: "#415156",
+  fontFamily: "Roboto",
+  lineHeight: "30.26px",
+});
