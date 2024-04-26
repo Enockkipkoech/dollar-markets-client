@@ -6,6 +6,7 @@ export const AccountWrapper = styled(Box)(() => ({
   alignItems: "center",
   height: "100%",
   paddingTop: "20px",
+  position: "relative",
 }));
 
 export const SavingsCard = styled(Box)(() => ({

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   AccountWrapper,
@@ -13,9 +13,23 @@ import {
 import { Box, Divider } from "@mui/material";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
+import SuccessModal from "@/components/modals/successModal";
 
 const AccountCreated = () => {
-  const [hideSavings, setHideSavings] = React.useState(false);
+  const [hideSavings, setHideSavings] = useState(false);
+
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>();
+  const [txId, setTxId] = useState<string | number>();
+
+  const toggleSuccessModal = (
+    Amount: string | number,
+    TxId: string | number
+  ) => {
+    setIsSuccessModalOpen((prev) => !prev);
+    setWithdrawalAmount(Amount);
+    setTxId(TxId);
+  };
 
   const handleHideSavings = () => {
     setHideSavings((prev) => !prev);
@@ -104,6 +118,13 @@ const AccountCreated = () => {
           {/**Divider */}
           <Box sx={{ background: "#D8D8D8", height: "1px", width: "100%" }} />
         </TransactionsBox>
+
+        {isSuccessModalOpen && (
+          <SuccessModal
+            onClose={() => setIsSuccessModalOpen(false)}
+            open={false}
+          />
+        )}
       </AccountWrapper>
     </DefaultLayout>
   );
