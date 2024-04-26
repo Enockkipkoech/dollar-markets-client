@@ -8,6 +8,8 @@ export const BottomNavbarWrapper = styled(Box)(() => ({
   height: "57px",
   width: "100%",
   padding: "0 28px",
+  background: "#F8F9FA",
+  boxShadow: "8px 0px 16px 0px #00000026",
 }));
 
 export const IconAndTextWrapper = styled(Box)(() => ({
