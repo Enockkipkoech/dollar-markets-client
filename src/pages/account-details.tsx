@@ -1,12 +1,6 @@
 import DefaultLayout from "@/components/layouts";
-import {
-  Container,
-  Skeleton,
-  SwipeableDrawer,
-  Typography,
-  styled,
-} from "@mui/material";
-import { grey } from "@mui/material/colors";
+import { Box, SwipeableDrawer, Typography, styled } from "@mui/material";
+
 import React from "react";
 
 interface Props {
@@ -16,70 +10,48 @@ interface Props {
    */
   window?: () => Window;
 }
+
 const AccountDetails = (props: Props) => {
-  const { window } = props;
-
-  const StyledBox = styled("div")(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "light" ? "#fff" : grey[800],
+  const InnerDrawer = styled(Box)(() => ({
+    height: "200px",
+    overflow: "auto",
+    color: "black",
+    background: "red",
+    borderTopLeftRadius: "30px",
+    borderTopRightRadius: "30px",
   }));
-
-  const Puller = styled("div")(({ theme }) => ({
-    width: 30,
-    height: 6,
-    backgroundColor: theme.palette.mode === "light" ? grey[300] : grey[900],
-    borderRadius: 3,
-    position: "absolute",
-    top: 8,
-    left: "calc(50% - 15px)",
-  }));
-
-  const drawerBleeding = 56;
 
   const [open, setOpen] = React.useState(true);
+  const { window } = props;
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
+  const container =
+    window !== undefined ? () => window()?.document.body : undefined;
   return (
     <DefaultLayout>
       <SwipeableDrawer
-        // container={Container}
         anchor="bottom"
+        container={container}
         open={open}
         onClose={toggleDrawer(false)}
         onOpen={toggleDrawer(true)}
-        swipeAreaWidth={drawerBleeding}
-        disableSwipeToOpen={false}
         ModalProps={{
           keepMounted: true,
         }}
       >
-        <StyledBox
-          sx={{
-            position: "absolute",
-            top: -drawerBleeding,
-            borderTopLeftRadius: 8,
-            borderTopRightRadius: 8,
-            visibility: "visible",
-            right: 0,
-            left: 0,
-          }}
-        >
-          <Puller />
-          <Typography sx={{ p: 2, color: "text.secondary" }}>
-            51 results
-          </Typography>
-        </StyledBox>
-        <StyledBox
+        <InnerDrawer
           sx={{
             px: 2,
             pb: 2,
-            height: "100%",
-            overflow: "auto",
           }}
         >
-          <Skeleton variant="rectangular" height="100%" />
-        </StyledBox>
+          <Typography variant="h5">Swipe up</Typography>
+          <Typography variant="body2">
+            You can swipe up from the bottom to open the drawer
+          </Typography>
+        </InnerDrawer>
       </SwipeableDrawer>
     </DefaultLayout>
   );
