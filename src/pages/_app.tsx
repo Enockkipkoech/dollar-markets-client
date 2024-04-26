@@ -5,6 +5,7 @@ import { store } from "@/Api/store";
 import { Provider } from "react-redux";
 import { ReactElement, ReactNode } from "react";
 import { NextPage } from "next";
+import { Box } from "@mui/material";
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -19,7 +20,9 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <Provider store={store}>
-        <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+        <Box sx={{ background: "" }}>
+          <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+        </Box>
       </Provider>
     </>
   );
