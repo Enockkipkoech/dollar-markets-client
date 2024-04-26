@@ -14,6 +14,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { CustomTextField } from "@/components/textFields/textFields";
 import InputAdornment from "@mui/material/InputAdornment";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import BasicModal from "@/components/modals/SuccessModal";
 
 const Amount = () => {
   return (
@@ -115,7 +116,7 @@ const Amount = () => {
             }}
           />
         </Box>
-        <BlueButton>Complete Transaction</BlueButton>
+        <BasicModal />
       </Box>
     </DefaultLayout>
   );
