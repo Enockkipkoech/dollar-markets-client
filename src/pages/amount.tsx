@@ -1,9 +1,10 @@
 import React from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box } from "@mui/material";
+import { Box, Divider } from "@mui/material";
 import {
   BigWhiteTypo,
   BlackTypo,
+  BoldTypo,
   CardWhiteTypo,
   GreyTypo,
 } from "@/styles/Typos";
@@ -11,6 +12,8 @@ import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { CustomTextField } from "@/components/textFields/textFields";
+import InputAdornment from "@mui/material/InputAdornment";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 
 const Amount = () => {
   return (
@@ -60,15 +63,59 @@ const Amount = () => {
             />
           </Box>
         </Box>
+        <Box sx={{ m: "12%", display: "flex", justifyContent: "center" }}>
+          <BoldTypo>28000</BoldTypo>
+        </Box>
+
         <Box sx={{ mt: "7%" }}>
-          <BlackTypo sx={{ mb: "2%" }}>Amount to save</BlackTypo>
-          <CustomTextField fullWidth helperText="Minimum amount: Kes. 500" />
+          <CustomTextField
+            fullWidth
+            label="Paybill Number"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                      borderLeft: "0.5px solid #DCD9CE",
+                      paddingLeft: "7px",
+                    }}
+                  >
+                    <GreyTypo>Copy</GreyTypo>
+                    <ContentCopyIcon />
+                  </Box>
+                </InputAdornment>
+              ),
+            }}
+          />
         </Box>
         <Box sx={{ mt: "7%" }}>
-          <BlackTypo sx={{ mb: "2%" }}>Term (Months)</BlackTypo>
-          <CustomTextField fullWidth helperText="Select 1-12 months" />
+          <CustomTextField
+            fullWidth
+            label="Account Number"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                      borderLeft: "0.5px solid #DCD9CE",
+                      paddingLeft: "7px",
+                    }}
+                  >
+                    <GreyTypo>Copy</GreyTypo>
+                    <ContentCopyIcon />
+                  </Box>
+                </InputAdornment>
+              ),
+            }}
+          />
         </Box>
-        <BlueButton>Save now</BlueButton>
+        <BlueButton>Complete Transaction</BlueButton>
       </Box>
     </DefaultLayout>
   );
