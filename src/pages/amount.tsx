@@ -14,7 +14,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { CustomTextField } from "@/components/textFields/textFields";
 import InputAdornment from "@mui/material/InputAdornment";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import BasicModal from "@/components/modals/SuccessModal";
+import BasicModal from "@/components/modals/BasicModal";
 
 const Amount = () => {
   return (
