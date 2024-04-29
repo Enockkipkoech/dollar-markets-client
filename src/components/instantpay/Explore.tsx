@@ -9,6 +9,8 @@ import History from "../../../public/explorer/history.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
+import { BlackTypo, GreyTypo } from "@/styles/Typos";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 interface ExploreProps {
   title: string;
@@ -101,7 +103,8 @@ const Explore = () => {
                   boxShadow: "#ffff",
                   width: "95%",
                   margin: "auto",
-                  gap: "5px"
+                  gap: "5px",
+                  cursor: "pointer"
                 }}
               >
                 <Image src={item.icon} width={32} height={32} alt="" />
@@ -119,6 +122,33 @@ const Explore = () => {
             </Grid>
           ))}
         </Grid>
+
+        <Box
+          sx={{
+            p: "18px 10px  18px  10px",
+            background: "#fff",
+            mt: "7%",
+            display: "flex",
+            borderRadius: "12px",
+            boxShadow: "rgba(0, 0, 0, 0.075)",
+            justifyContent: "space-between"
+          }}
+        >
+          <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+            <Box>
+              <Image src="/mpesa.png" width={53} height={21} alt="" />
+            </Box>
+            <BlackTypo>Deposit from M-Pesa</BlackTypo>
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            {" "}
+            <GreyTypo>Recommended</GreyTypo>
+            <KeyboardArrowRightIcon
+              sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
+            />
+          </Box>
+        </Box>
+
         <Grid container spacing={1} sx={{ marginTop: "10px" }}>
           <Grid item xs={3}>
             <Box
@@ -319,7 +349,6 @@ const Explore = () => {
             </Grid>
           </Grid>
         ))}
-
       </Box>
     </DefaultLayout>
   );
