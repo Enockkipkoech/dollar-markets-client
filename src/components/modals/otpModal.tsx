@@ -59,7 +59,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       open={isOtpModalOpen}
       onClose={onClose}
       onOpen={onOpen}
-      disableSwipeToOpen={false}
+      disableSwipeToOpen={true}
       sx={{
         maxWidth: "400px",
         borderTopLeftRadius: "28px",
