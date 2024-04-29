@@ -6,7 +6,7 @@ export const AccountWrapper = styled(Box)(() => ({
   alignItems: "center",
   height: "100%",
   paddingTop: "20px",
-  position: "relative",
+  position: "relative"
 }));
 
 export const SavingsCard = styled(Box)(() => ({
@@ -14,7 +14,7 @@ export const SavingsCard = styled(Box)(() => ({
   background: "#0063F5",
   borderRadius: "12px",
   width: "331px",
-  height: "141px",
+  height: "141px"
 }));
 
 export const WithBackgroundImg = styled(Box)(() => ({
@@ -24,7 +24,7 @@ export const WithBackgroundImg = styled(Box)(() => ({
   gap: "25px",
   width: "100%",
   height: "100%",
-  background: "url('/savings-card-bg.svg')",
+  background: "url('/savings-card-bg.svg')"
 }));
 
 export const CardTexts = styled(Box)(() => ({
@@ -34,22 +34,22 @@ export const CardTexts = styled(Box)(() => ({
   color: "#FFFFFF",
   ".smallText": {
     fontSize: "10px",
-    fontWeight: "400",
+    fontWeight: "400"
   },
   ".bigText": {
     fontSize: "20px",
-    fontWeight: "600",
-  },
+    fontWeight: "600"
+  }
 }));
 
 export const FlexRowItems = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "row",
+  flexDirection: "row"
 }));
 
 export const FlexColumnItems = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "column",
+  flexDirection: "column"
 }));
 
 export const CardButton = styled(Button)(() => ({
@@ -62,8 +62,8 @@ export const CardButton = styled(Button)(() => ({
   padding: "0 !important",
   span: { fontSize: "12px", fontFamily: "Inter" },
   ":hover": {
-    background: "#F8F9FA",
-  },
+    background: "#F8F9FA"
+  }
 }));
 
 export const TransactionsBox = styled(Box)(() => ({
@@ -78,7 +78,7 @@ export const TransactionsBox = styled(Box)(() => ({
     fontFamily: "Inter",
     fontWeight: "400",
     color: "#000000",
-    marginBottom: "10px",
+    marginBottom: "10px"
   },
 
   ".items-box": {
@@ -91,21 +91,21 @@ export const TransactionsBox = styled(Box)(() => ({
     ".tx_Logo": {
       img: {
         width: " 37.58px",
-        height: "15.22px",
-      },
+        height: "15.22px"
+      }
     },
 
     ".title": {
       fontFamily: "Roboto",
-      fontSize: "12px",
+      fontSize: "12px"
     },
     ".desc": {
       marginTop: "6px",
       fontFamily: "Inter",
-      fontSize: "10px",
+      fontSize: "10px"
     },
     ".currency": {
-      textAlign: "right",
-    },
-  },
+      textAlign: "right"
+    }
+  }
 }));
