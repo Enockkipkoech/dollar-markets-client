@@ -66,8 +66,7 @@ function Otp(props: any) {
             Earn up to 6% interest p.a
           </MainTypo>
           <br />
-          <br />
-          <MiniTypo>Kwachua madollar and earn. Easy free for you</MiniTypo>
+          <MiniTypo sx={{width:"50%", fontSize:"12px"}}>Kwachua madollar and earn. Easy free for you</MiniTypo>
           <br />
           <br />
           <br />
@@ -87,6 +86,10 @@ function Otp(props: any) {
               maxWidth: "400px",
               borderTopLeftRadius: "28px",
               borderTopRightRadius: "28px",
+              ".MuiDrawer-paper": {
+                borderTopLeftRadius: "30px",
+                borderTopRightRadius: "30px"
+              }
             }}
             ModalProps={{
               keepMounted: true,
