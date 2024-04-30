@@ -35,6 +35,10 @@ const ConfirmWithDrawModal: React.FC<ConfirmWithDrawModalProps> = ({
       open={isConfirmWithdrawModalOpen}
       onClose={onClose}
       onOpen={onOpen}
+<<<<<<< HEAD
+=======
+      disableSwipeToOpen={true}
+>>>>>>> 6ab19061a8cd091bcc1369eedfe96e56ee1da6e4
       ModalProps={{
         keepMounted: true,
       }}
