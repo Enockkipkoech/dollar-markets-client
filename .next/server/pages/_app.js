@@ -12,25 +12,21 @@ exports.id = "pages/_app";
 exports.ids = ["pages/_app"];
 exports.modules = {
 
-/***/ "./src/Api/services.ts":
-/*!*****************************!*\
-  !*** ./src/Api/services.ts ***!
-  \*****************************/
-/***/ ((module, __webpack_exports__, __webpack_require__) => {
+/***/ "__barrel_optimize__?names=Box!=!./node_modules/@mui/material/index.js":
+/*!*****************************************************************************!*\
+  !*** __barrel_optimize__?names=Box!=!./node_modules/@mui/material/index.js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {\n__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   Auth: () => (/* binding */ Auth),\n/* harmony export */   Billing: () => (/* binding */ Billing),\n/* harmony export */   useGetUserDetailsQuery: () => (/* binding */ useGetUserDetailsQuery),\n/* harmony export */   usePlansQuery: () => (/* binding */ usePlansQuery)\n/* harmony export */ });\n/* harmony import */ var _reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit/query/react */ \"@reduxjs/toolkit/query/react\");\n/* harmony import */ var dotenv__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! dotenv */ \"dotenv\");\n/* harmony import */ var dotenv__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(dotenv__WEBPACK_IMPORTED_MODULE_1__);\nvar __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__]);\n_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];\n\n\ndotenv__WEBPACK_IMPORTED_MODULE_1___default().config();\nconst baseUrl = process.env.NEXT_PUBLIC_BACKEND_URI;\nconst Auth = (0,_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__.createApi)({\n    reducerPath: \"Auth\",\n    baseQuery: (0,_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__.fetchBaseQuery)({\n        baseUrl\n    }),\n    endpoints: (builder)=>({\n            getUserDetails: builder.query({\n                query: (token)=>({\n                        url: `user/current`,\n                        method: \"GET\",\n                        headers: {\n                            Authorization: `Bearer ${token}`\n                        }\n                    })\n            })\n        })\n});\nconst { useGetUserDetailsQuery } = Auth;\nconst Billing = (0,_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__.createApi)({\n    reducerPath: \"Billing\",\n    baseQuery: (0,_reduxjs_toolkit_query_react__WEBPACK_IMPORTED_MODULE_0__.fetchBaseQuery)({\n        baseUrl\n    }),\n    endpoints: (builder)=>({\n            plans: builder.query({\n                query: ()=>\"/plans\"\n            })\n        })\n});\nconst { usePlansQuery } = Billing;\n\n__webpack_async_result__();\n} catch(e) { __webpack_async_result__(e); } });//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9zcmMvQXBpL3NlcnZpY2VzLnRzIiwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7QUFBeUU7QUFDN0M7QUFDNUJFLG9EQUFhO0FBRWIsTUFBTUUsVUFBVUMsUUFBUUMsR0FBRyxDQUFDQyx1QkFBdUI7QUFDNUMsTUFBTUMsT0FBT1IsdUVBQVNBLENBQUM7SUFDNUJTLGFBQWE7SUFDYkMsV0FBV1QsNEVBQWNBLENBQUM7UUFBRUc7SUFBUTtJQUNwQ08sV0FBVyxDQUFDQyxVQUFhO1lBQ3ZCQyxnQkFBZ0JELFFBQVFFLEtBQUssQ0FBQztnQkFDNUJBLE9BQU8sQ0FBQ0MsUUFBbUI7d0JBQ3pCQyxLQUFLLENBQUMsWUFBWSxDQUFDO3dCQUNuQkMsUUFBUTt3QkFDUkMsU0FBUzs0QkFDUEMsZUFBZSxDQUFDLE9BQU8sRUFBRUosTUFBTSxDQUFDO3dCQUNsQztvQkFDRjtZQUNGO1FBQ0Y7QUFDRixHQUFHO0FBQ0ksTUFBTSxFQUFFSyxzQkFBc0IsRUFBRSxHQUFRWixLQUFLO0FBRTdDLE1BQU1hLFVBQVVyQix1RUFBU0EsQ0FBQztJQUMvQlMsYUFBYTtJQUNiQyxXQUFXVCw0RUFBY0EsQ0FBQztRQUFFRztJQUFRO0lBQ3BDTyxXQUFXLENBQUNDLFVBQWE7WUFDdkJVLE9BQU9WLFFBQVFFLEtBQUssQ0FBQztnQkFDbkJBLE9BQU8sSUFBTTtZQUNmO1FBQ0Y7QUFDRixHQUFHO0FBRUksTUFBTSxFQUNYUyxhQUFhLEVBQ2QsR0FBUUYsUUFBUSIsInNvdXJjZXMiOlsid2VicGFjazovL2RvbGxhcm1hcmtldHMvLi9zcmMvQXBpL3NlcnZpY2VzLnRzP2EwNzIiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgY3JlYXRlQXBpLCBmZXRjaEJhc2VRdWVyeSB9IGZyb20gXCJAcmVkdXhqcy90b29sa2l0L3F1ZXJ5L3JlYWN0XCI7XG5pbXBvcnQgZG90ZW52IGZyb20gXCJkb3RlbnZcIjtcbmRvdGVudi5jb25maWcoKTtcblxuY29uc3QgYmFzZVVybCA9IHByb2Nlc3MuZW52Lk5FWFRfUFVCTElDX0JBQ0tFTkRfVVJJO1xuZXhwb3J0IGNvbnN0IEF1dGggPSBjcmVhdGVBcGkoe1xuICByZWR1Y2VyUGF0aDogXCJBdXRoXCIsXG4gIGJhc2VRdWVyeTogZmV0Y2hCYXNlUXVlcnkoeyBiYXNlVXJsIH0pLFxuICBlbmRwb2ludHM6IChidWlsZGVyKSA9PiAoe1xuICAgIGdldFVzZXJEZXRhaWxzOiBidWlsZGVyLnF1ZXJ5KHtcbiAgICAgIHF1ZXJ5OiAodG9rZW46IHN0cmluZykgPT4gKHtcbiAgICAgICAgdXJsOiBgdXNlci9jdXJyZW50YCxcbiAgICAgICAgbWV0aG9kOiBcIkdFVFwiLFxuICAgICAgICBoZWFkZXJzOiB7XG4gICAgICAgICAgQXV0aG9yaXphdGlvbjogYEJlYXJlciAke3Rva2VufWAsXG4gICAgICAgIH0sXG4gICAgICB9KSxcbiAgICB9KSxcbiAgfSksXG59KTtcbmV4cG9ydCBjb25zdCB7IHVzZUdldFVzZXJEZXRhaWxzUXVlcnkgfTogYW55ID0gQXV0aDtcblxuZXhwb3J0IGNvbnN0IEJpbGxpbmcgPSBjcmVhdGVBcGkoe1xuICByZWR1Y2VyUGF0aDogXCJCaWxsaW5nXCIsXG4gIGJhc2VRdWVyeTogZmV0Y2hCYXNlUXVlcnkoeyBiYXNlVXJsIH0pLFxuICBlbmRwb2ludHM6IChidWlsZGVyKSA9PiAoe1xuICAgIHBsYW5zOiBidWlsZGVyLnF1ZXJ5KHtcbiAgICAgIHF1ZXJ5OiAoKSA9PiBcIi9wbGFuc1wiLFxuICAgIH0pXG4gIH0pLFxufSk7XG5cbmV4cG9ydCBjb25zdCB7XG4gIHVzZVBsYW5zUXVlcnksXG59OiBhbnkgPSBCaWxsaW5nO1xuIl0sIm5hbWVzIjpbImNyZWF0ZUFwaSIsImZldGNoQmFzZVF1ZXJ5IiwiZG90ZW52IiwiY29uZmlnIiwiYmFzZVVybCIsInByb2Nlc3MiLCJlbnYiLCJORVhUX1BVQkxJQ19CQUNLRU5EX1VSSSIsIkF1dGgiLCJyZWR1Y2VyUGF0aCIsImJhc2VRdWVyeSIsImVuZHBvaW50cyIsImJ1aWxkZXIiLCJnZXRVc2VyRGV0YWlscyIsInF1ZXJ5IiwidG9rZW4iLCJ1cmwiLCJtZXRob2QiLCJoZWFkZXJzIiwiQXV0aG9yaXphdGlvbiIsInVzZUdldFVzZXJEZXRhaWxzUXVlcnkiLCJCaWxsaW5nIiwicGxhbnMiLCJ1c2VQbGFuc1F1ZXJ5Il0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///./src/Api/services.ts\n");
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Box: () => (/* reexport default from dynamic */ _Box__WEBPACK_IMPORTED_MODULE_0___default.a)
+/* harmony export */ });
+/* harmony import */ var _Box__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Box */ "./node_modules/@mui/material/node/Box/index.js");
+/* harmony import */ var _Box__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_Box__WEBPACK_IMPORTED_MODULE_0__);
 
-/***/ }),
 
-/***/ "./src/Api/store.ts":
-/*!**************************!*\
-  !*** ./src/Api/store.ts ***!
-  \**************************/
-/***/ ((module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {\n__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   store: () => (/* binding */ store)\n/* harmony export */ });\n/* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ \"@reduxjs/toolkit\");\n/* harmony import */ var _reduxjs_toolkit_query__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @reduxjs/toolkit/query */ \"@reduxjs/toolkit/query\");\n/* harmony import */ var _services__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./services */ \"./src/Api/services.ts\");\nvar __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__, _reduxjs_toolkit_query__WEBPACK_IMPORTED_MODULE_1__, _services__WEBPACK_IMPORTED_MODULE_2__]);\n([_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__, _reduxjs_toolkit_query__WEBPACK_IMPORTED_MODULE_1__, _services__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);\n\n\n\nconst store = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.configureStore)({\n    reducer: {\n        // Add the generated reducer as a specific top-level slice\n        [_services__WEBPACK_IMPORTED_MODULE_2__.Auth.reducerPath]: _services__WEBPACK_IMPORTED_MODULE_2__.Auth.reducer,\n        [_services__WEBPACK_IMPORTED_MODULE_2__.Billing.reducerPath]: _services__WEBPACK_IMPORTED_MODULE_2__.Billing.reducer\n    },\n    // Adding the api middleware enables caching, invalidation, polling,\n    // and other useful features of `rtk-query`.\n    middleware: (getDefaultMiddleware)=>getDefaultMiddleware().concat(_services__WEBPACK_IMPORTED_MODULE_2__.Auth.middleware, _services__WEBPACK_IMPORTED_MODULE_2__.Billing.middleware)\n});\n// optional, but required for refetchOnFocus/refetchOnReconnect behaviors\n// see `setupListeners` docs - takes an optional callback as the 2nd arg for customization\n(0,_reduxjs_toolkit_query__WEBPACK_IMPORTED_MODULE_1__.setupListeners)(store.dispatch);\n\n__webpack_async_result__();\n} catch(e) { __webpack_async_result__(e); } });//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9zcmMvQXBpL3N0b3JlLnRzIiwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7QUFBa0Q7QUFDTTtBQUViO0FBRXBDLE1BQU1JLFFBQVFKLGdFQUFjQSxDQUFDO0lBQ2xDSyxTQUFTO1FBQ1AsMERBQTBEO1FBQzFELENBQUNILDJDQUFJQSxDQUFDSSxXQUFXLENBQUMsRUFBRUosMkNBQUlBLENBQUNHLE9BQU87UUFFaEMsQ0FBQ0YsOENBQU9BLENBQUNHLFdBQVcsQ0FBQyxFQUFFSCw4Q0FBT0EsQ0FBQ0UsT0FBTztJQUN4QztJQUNBLG9FQUFvRTtJQUNwRSw0Q0FBNEM7SUFDNUNFLFlBQVksQ0FBQ0MsdUJBQ1hBLHVCQUF1QkMsTUFBTSxDQUFDUCwyQ0FBSUEsQ0FBQ0ssVUFBVSxFQUFFSiw4Q0FBT0EsQ0FBQ0ksVUFBVTtBQUNyRSxHQUFHO0FBRUgseUVBQXlFO0FBQ3pFLDBGQUEwRjtBQUMxRk4sc0VBQWNBLENBQUNHLE1BQU1NLFFBQVEiLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly9kb2xsYXJtYXJrZXRzLy4vc3JjL0FwaS9zdG9yZS50cz9iNzBkIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IGNvbmZpZ3VyZVN0b3JlIH0gZnJvbSBcIkByZWR1eGpzL3Rvb2xraXRcIjtcbmltcG9ydCB7IHNldHVwTGlzdGVuZXJzIH0gZnJvbSBcIkByZWR1eGpzL3Rvb2xraXQvcXVlcnlcIjtcblxuaW1wb3J0IHsgQXV0aCwgQmlsbGluZyB9IGZyb20gXCIuL3NlcnZpY2VzXCI7XG5cbmV4cG9ydCBjb25zdCBzdG9yZSA9IGNvbmZpZ3VyZVN0b3JlKHtcbiAgcmVkdWNlcjoge1xuICAgIC8vIEFkZCB0aGUgZ2VuZXJhdGVkIHJlZHVjZXIgYXMgYSBzcGVjaWZpYyB0b3AtbGV2ZWwgc2xpY2VcbiAgICBbQXV0aC5yZWR1Y2VyUGF0aF06IEF1dGgucmVkdWNlcixcblxuICAgIFtCaWxsaW5nLnJlZHVjZXJQYXRoXTogQmlsbGluZy5yZWR1Y2VyLFxuICB9LFxuICAvLyBBZGRpbmcgdGhlIGFwaSBtaWRkbGV3YXJlIGVuYWJsZXMgY2FjaGluZywgaW52YWxpZGF0aW9uLCBwb2xsaW5nLFxuICAvLyBhbmQgb3RoZXIgdXNlZnVsIGZlYXR1cmVzIG9mIGBydGstcXVlcnlgLlxuICBtaWRkbGV3YXJlOiAoZ2V0RGVmYXVsdE1pZGRsZXdhcmUpID0+XG4gICAgZ2V0RGVmYXVsdE1pZGRsZXdhcmUoKS5jb25jYXQoQXV0aC5taWRkbGV3YXJlLCBCaWxsaW5nLm1pZGRsZXdhcmUpLFxufSk7XG5cbi8vIG9wdGlvbmFsLCBidXQgcmVxdWlyZWQgZm9yIHJlZmV0Y2hPbkZvY3VzL3JlZmV0Y2hPblJlY29ubmVjdCBiZWhhdmlvcnNcbi8vIHNlZSBgc2V0dXBMaXN0ZW5lcnNgIGRvY3MgLSB0YWtlcyBhbiBvcHRpb25hbCBjYWxsYmFjayBhcyB0aGUgMm5kIGFyZyBmb3IgY3VzdG9taXphdGlvblxuc2V0dXBMaXN0ZW5lcnMoc3RvcmUuZGlzcGF0Y2gpO1xuIl0sIm5hbWVzIjpbImNvbmZpZ3VyZVN0b3JlIiwic2V0dXBMaXN0ZW5lcnMiLCJBdXRoIiwiQmlsbGluZyIsInN0b3JlIiwicmVkdWNlciIsInJlZHVjZXJQYXRoIiwibWlkZGxld2FyZSIsImdldERlZmF1bHRNaWRkbGV3YXJlIiwiY29uY2F0IiwiZGlzcGF0Y2giXSwic291cmNlUm9vdCI6IiJ9\n//# sourceURL=webpack-internal:///./src/Api/store.ts\n");
 
 /***/ }),
 
@@ -38,10 +34,10 @@ eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__
 /*!****************************!*\
   !*** ./src/pages/_app.tsx ***!
   \****************************/
-/***/ ((module, __webpack_exports__, __webpack_require__) => {
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {\n__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (/* binding */ App)\n/* harmony export */ });\n/* harmony import */ var react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-dev-runtime */ \"react/jsx-dev-runtime\");\n/* harmony import */ var react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _styles_globals_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/styles/globals.css */ \"./src/styles/globals.css\");\n/* harmony import */ var _styles_globals_css__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_styles_globals_css__WEBPACK_IMPORTED_MODULE_1__);\n/* harmony import */ var react_no_ssr__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-no-ssr */ \"react-no-ssr\");\n/* harmony import */ var react_no_ssr__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_no_ssr__WEBPACK_IMPORTED_MODULE_2__);\n/* harmony import */ var _Api_store__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Api/store */ \"./src/Api/store.ts\");\n/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react-redux */ \"react-redux\");\nvar __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_Api_store__WEBPACK_IMPORTED_MODULE_3__, react_redux__WEBPACK_IMPORTED_MODULE_4__]);\n([_Api_store__WEBPACK_IMPORTED_MODULE_3__, react_redux__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);\n\n\n\n\n\nfunction App({ Component, pageProps }) {\n    const getLayout = Component.getLayout ?? ((page)=>page);\n    return /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {\n        children: /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(react_redux__WEBPACK_IMPORTED_MODULE_4__.Provider, {\n            store: _Api_store__WEBPACK_IMPORTED_MODULE_3__.store,\n            children: /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)((react_no_ssr__WEBPACK_IMPORTED_MODULE_2___default()), {\n                children: getLayout(/*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(Component, {\n                    ...pageProps\n                }, void 0, false, {\n                    fileName: \"/home/collins/webfrontend-dollar-markets/src/pages/_app.tsx\",\n                    lineNumber: 22,\n                    columnNumber: 27\n                }, this))\n            }, void 0, false, {\n                fileName: \"/home/collins/webfrontend-dollar-markets/src/pages/_app.tsx\",\n                lineNumber: 22,\n                columnNumber: 9\n            }, this)\n        }, void 0, false, {\n            fileName: \"/home/collins/webfrontend-dollar-markets/src/pages/_app.tsx\",\n            lineNumber: 21,\n            columnNumber: 7\n        }, this)\n    }, void 0, false);\n}\n\n__webpack_async_result__();\n} catch(e) { __webpack_async_result__(e); } });//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9zcmMvcGFnZXMvX2FwcC50c3giLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7OztBQUE4QjtBQUVHO0FBQ0c7QUFDRztBQVl4QixTQUFTRyxJQUFJLEVBQUVDLFNBQVMsRUFBRUMsU0FBUyxFQUFzQjtJQUN0RSxNQUFNQyxZQUFZRixVQUFVRSxTQUFTLElBQUssRUFBQ0MsT0FBU0EsSUFBRztJQUN2RCxxQkFDRTtrQkFDRSw0RUFBQ0wsaURBQVFBO1lBQUNELE9BQU9BLDZDQUFLQTtzQkFDcEIsNEVBQUNELHFEQUFLQTswQkFBRU0sd0JBQVUsOERBQUNGO29CQUFXLEdBQUdDLFNBQVM7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBSWxEIiwic291cmNlcyI6WyJ3ZWJwYWNrOi8vZG9sbGFybWFya2V0cy8uL3NyYy9wYWdlcy9fYXBwLnRzeD9mOWQ2Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCBcIkAvc3R5bGVzL2dsb2JhbHMuY3NzXCI7XG5pbXBvcnQgdHlwZSB7IEFwcFByb3BzIH0gZnJvbSBcIm5leHQvYXBwXCI7XG5pbXBvcnQgTm9TU1IgZnJvbSBcInJlYWN0LW5vLXNzclwiO1xuaW1wb3J0IHsgc3RvcmUgfSBmcm9tIFwiQC9BcGkvc3RvcmVcIjtcbmltcG9ydCB7IFByb3ZpZGVyIH0gZnJvbSBcInJlYWN0LXJlZHV4XCI7XG5pbXBvcnQgeyBSZWFjdEVsZW1lbnQsIFJlYWN0Tm9kZSB9IGZyb20gXCJyZWFjdFwiO1xuaW1wb3J0IHsgTmV4dFBhZ2UgfSBmcm9tIFwibmV4dFwiO1xuXG5leHBvcnQgdHlwZSBOZXh0UGFnZVdpdGhMYXlvdXQ8UCA9IHt9LCBJUCA9IFA+ID0gTmV4dFBhZ2U8UCwgSVA+ICYge1xuICBnZXRMYXlvdXQ/OiAocGFnZTogUmVhY3RFbGVtZW50KSA9PiBSZWFjdE5vZGU7XG59O1xuXG50eXBlIEFwcFByb3BzV2l0aExheW91dCA9IEFwcFByb3BzICYge1xuICBDb21wb25lbnQ6IE5leHRQYWdlV2l0aExheW91dDtcbn07XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFwcCh7IENvbXBvbmVudCwgcGFnZVByb3BzIH06IEFwcFByb3BzV2l0aExheW91dCkge1xuICBjb25zdCBnZXRMYXlvdXQgPSBDb21wb25lbnQuZ2V0TGF5b3V0ID8/ICgocGFnZSkgPT4gcGFnZSk7XG4gIHJldHVybiAoXG4gICAgPD5cbiAgICAgIDxQcm92aWRlciBzdG9yZT17c3RvcmV9PlxuICAgICAgICA8Tm9TU1I+e2dldExheW91dCg8Q29tcG9uZW50IHsuLi5wYWdlUHJvcHN9IC8+KX08L05vU1NSPlxuICAgICAgPC9Qcm92aWRlcj5cbiAgICA8Lz5cbiAgKTtcbn1cbiJdLCJuYW1lcyI6WyJOb1NTUiIsInN0b3JlIiwiUHJvdmlkZXIiLCJBcHAiLCJDb21wb25lbnQiLCJwYWdlUHJvcHMiLCJnZXRMYXlvdXQiLCJwYWdlIl0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///./src/pages/_app.tsx\n");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (/* binding */ App)\n/* harmony export */ });\n/* harmony import */ var react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-dev-runtime */ \"react/jsx-dev-runtime\");\n/* harmony import */ var react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _styles_globals_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/styles/globals.css */ \"./src/styles/globals.css\");\n/* harmony import */ var _styles_globals_css__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_styles_globals_css__WEBPACK_IMPORTED_MODULE_1__);\n/* harmony import */ var react_no_ssr__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-no-ssr */ \"react-no-ssr\");\n/* harmony import */ var react_no_ssr__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(react_no_ssr__WEBPACK_IMPORTED_MODULE_2__);\n/* harmony import */ var _barrel_optimize_names_Box_mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! __barrel_optimize__?names=Box!=!@mui/material */ \"__barrel_optimize__?names=Box!=!./node_modules/@mui/material/index.js\");\n/* harmony import */ var _apollo_client__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @apollo/client */ \"@apollo/client\");\n/* harmony import */ var _apollo_client__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_apollo_client__WEBPACK_IMPORTED_MODULE_3__);\n\n\n\n\n\nconst httpLink = new _apollo_client__WEBPACK_IMPORTED_MODULE_3__.HttpLink({\n    uri:  true ? \"http://localhost:5000\" : 0\n});\nconst authLink = new _apollo_client__WEBPACK_IMPORTED_MODULE_3__.ApolloLink((operation, forward)=>{\n    const token =  false ? 0 : null;\n    operation.setContext({\n        headers: {\n            authorization: token ? `Bearer ${token}` : \"\"\n        }\n    });\n    return forward(operation);\n});\nconst client = new _apollo_client__WEBPACK_IMPORTED_MODULE_3__.ApolloClient({\n    link: authLink.concat(httpLink),\n    cache: new _apollo_client__WEBPACK_IMPORTED_MODULE_3__.InMemoryCache()\n});\nfunction App({ Component, pageProps }) {\n    const getLayout = Component.getLayout ?? ((page)=>page);\n    return /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {\n        children: /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(_apollo_client__WEBPACK_IMPORTED_MODULE_3__.ApolloProvider, {\n            client: client,\n            children: /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(_barrel_optimize_names_Box_mui_material__WEBPACK_IMPORTED_MODULE_4__.Box, {\n                sx: {\n                    background: \"\"\n                },\n                children: /*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)((react_no_ssr__WEBPACK_IMPORTED_MODULE_2___default()), {\n                    children: getLayout(/*#__PURE__*/ (0,react_jsx_dev_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxDEV)(Component, {\n                        ...pageProps\n                    }, void 0, false, {\n                        fileName: \"/home/samu/Desktop/projects/dollarmarkets-client-master/src/pages/_app.tsx\",\n                        lineNumber: 54,\n                        columnNumber: 29\n                    }, this))\n                }, void 0, false, {\n                    fileName: \"/home/samu/Desktop/projects/dollarmarkets-client-master/src/pages/_app.tsx\",\n                    lineNumber: 54,\n                    columnNumber: 11\n                }, this)\n            }, void 0, false, {\n                fileName: \"/home/samu/Desktop/projects/dollarmarkets-client-master/src/pages/_app.tsx\",\n                lineNumber: 53,\n                columnNumber: 9\n            }, this)\n        }, void 0, false, {\n            fileName: \"/home/samu/Desktop/projects/dollarmarkets-client-master/src/pages/_app.tsx\",\n            lineNumber: 52,\n            columnNumber: 6\n        }, this)\n    }, void 0, false);\n}\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9zcmMvcGFnZXMvX2FwcC50c3giLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7QUFBOEI7QUFFRztBQUdHO0FBT1o7QUFFeEIsTUFBTU8sV0FBVyxJQUFJRixvREFBUUEsQ0FBQztJQUM1QkcsS0FDRUMsS0FBd0IsR0FDcEIsMEJBQ0E7QUFDUjtBQUVBLE1BQU1DLFdBQVcsSUFBSUosc0RBQVVBLENBQUMsQ0FBQ0ssV0FBV0M7SUFDMUMsTUFBTUMsUUFDSixNQUFrQixHQUFjQyxDQUFxQixHQUFXO0lBRWxFSCxVQUFVSyxVQUFVLENBQUM7UUFDbkJDLFNBQVM7WUFDUEMsZUFBZUwsUUFBUSxDQUFDLE9BQU8sRUFBRUEsTUFBTSxDQUFDLEdBQUc7UUFDN0M7SUFDRjtJQUNBLE9BQU9ELFFBQVFEO0FBQ2pCO0FBR0EsTUFBTVEsU0FBUyxJQUFJaEIsd0RBQVlBLENBQUM7SUFDOUJpQixNQUFNVixTQUFTVyxNQUFNLENBQUNkO0lBQ3RCZSxPQUFPLElBQUlsQix5REFBYUE7QUFDMUI7QUFVZSxTQUFTbUIsSUFBSSxFQUFFQyxTQUFTLEVBQUVDLFNBQVMsRUFBc0I7SUFDdEUsTUFBTUMsWUFBWUYsVUFBVUUsU0FBUyxJQUFLLEVBQUNDLE9BQVNBLElBQUc7SUFDdkQscUJBQ0U7a0JBQ0MsNEVBQUN6QiwwREFBY0E7WUFBQ2lCLFFBQVFBO3NCQUNyQiw0RUFBQ2xCLHdFQUFHQTtnQkFBQzJCLElBQUk7b0JBQUVDLFlBQVk7Z0JBQUc7MEJBQ3hCLDRFQUFDN0IscURBQUtBOzhCQUFFMEIsd0JBQVUsOERBQUNGO3dCQUFXLEdBQUdDLFNBQVM7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFLcEQiLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly9kb2xsYXJtYXJrZXRzLy4vc3JjL3BhZ2VzL19hcHAudHN4P2Y5ZDYiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFwiQC9zdHlsZXMvZ2xvYmFscy5jc3NcIjtcbmltcG9ydCB0eXBlIHsgQXBwUHJvcHMgfSBmcm9tIFwibmV4dC9hcHBcIjtcbmltcG9ydCBOb1NTUiBmcm9tIFwicmVhY3Qtbm8tc3NyXCI7XG5pbXBvcnQgeyBSZWFjdEVsZW1lbnQsIFJlYWN0Tm9kZSB9IGZyb20gXCJyZWFjdFwiO1xuaW1wb3J0IHsgTmV4dFBhZ2UgfSBmcm9tIFwibmV4dFwiO1xuaW1wb3J0IHsgQm94IH0gZnJvbSBcIkBtdWkvbWF0ZXJpYWxcIjtcbmltcG9ydCB7XG4gIEFwb2xsb1Byb3ZpZGVyLFxuICBBcG9sbG9DbGllbnQsXG4gIEluTWVtb3J5Q2FjaGUsXG4gIEh0dHBMaW5rLFxuICBBcG9sbG9MaW5rLFxufSBmcm9tICdAYXBvbGxvL2NsaWVudCc7XG5cbmNvbnN0IGh0dHBMaW5rID0gbmV3IEh0dHBMaW5rKHtcbiAgdXJpOlxuICAgIHByb2Nlc3MuZW52Lk5PREVfRU5WID09ICdkZXZlbG9wbWVudCdcbiAgICAgID8gJ2h0dHA6Ly9sb2NhbGhvc3Q6NTAwMCdcbiAgICAgIDogJ2h0dHBzOi8vYXBpLmRvbGxhcm1hcmtldHMuYWZyaWNhLycsXG59KTtcblxuY29uc3QgYXV0aExpbmsgPSBuZXcgQXBvbGxvTGluaygob3BlcmF0aW9uLCBmb3J3YXJkKSA9PiB7XG4gIGNvbnN0IHRva2VuID1cbiAgICB0eXBlb2Ygd2luZG93ICE9PSAndW5kZWZpbmVkJyA/IGxvY2FsU3RvcmFnZS5nZXRJdGVtKCd0b2tlbicpIDogbnVsbDtcblxuICBvcGVyYXRpb24uc2V0Q29udGV4dCh7XG4gICAgaGVhZGVyczoge1xuICAgICAgYXV0aG9yaXphdGlvbjogdG9rZW4gPyBgQmVhcmVyICR7dG9rZW59YCA6ICcnLFxuICAgIH0sXG4gIH0pO1xuICByZXR1cm4gZm9yd2FyZChvcGVyYXRpb24pO1xufSk7XG5cblxuY29uc3QgY2xpZW50ID0gbmV3IEFwb2xsb0NsaWVudCh7XG4gIGxpbms6IGF1dGhMaW5rLmNvbmNhdChodHRwTGluayksXG4gIGNhY2hlOiBuZXcgSW5NZW1vcnlDYWNoZSgpLFxufSk7XG5cbmV4cG9ydCB0eXBlIE5leHRQYWdlV2l0aExheW91dDxQID0ge30sIElQID0gUD4gPSBOZXh0UGFnZTxQLCBJUD4gJiB7XG4gIGdldExheW91dD86IChwYWdlOiBSZWFjdEVsZW1lbnQpID0+IFJlYWN0Tm9kZTtcbn07XG5cbnR5cGUgQXBwUHJvcHNXaXRoTGF5b3V0ID0gQXBwUHJvcHMgJiB7XG4gIENvbXBvbmVudDogTmV4dFBhZ2VXaXRoTGF5b3V0O1xufTtcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQXBwKHsgQ29tcG9uZW50LCBwYWdlUHJvcHMgfTogQXBwUHJvcHNXaXRoTGF5b3V0KSB7XG4gIGNvbnN0IGdldExheW91dCA9IENvbXBvbmVudC5nZXRMYXlvdXQgPz8gKChwYWdlKSA9PiBwYWdlKTtcbiAgcmV0dXJuIChcbiAgICA8PlxuICAgICA8QXBvbGxvUHJvdmlkZXIgY2xpZW50PXtjbGllbnR9PlxuICAgICAgICA8Qm94IHN4PXt7IGJhY2tncm91bmQ6IFwiXCIgfX0+XG4gICAgICAgICAgPE5vU1NSPntnZXRMYXlvdXQoPENvbXBvbmVudCB7Li4ucGFnZVByb3BzfSAvPil9PC9Ob1NTUj5cbiAgICAgICAgPC9Cb3g+XG4gICAgICAgIDwvQXBvbGxvUHJvdmlkZXI+XG4gICAgPC8+XG4gICk7XG59XG4iXSwibmFtZXMiOlsiTm9TU1IiLCJCb3giLCJBcG9sbG9Qcm92aWRlciIsIkFwb2xsb0NsaWVudCIsIkluTWVtb3J5Q2FjaGUiLCJIdHRwTGluayIsIkFwb2xsb0xpbmsiLCJodHRwTGluayIsInVyaSIsInByb2Nlc3MiLCJhdXRoTGluayIsIm9wZXJhdGlvbiIsImZvcndhcmQiLCJ0b2tlbiIsImxvY2FsU3RvcmFnZSIsImdldEl0ZW0iLCJzZXRDb250ZXh0IiwiaGVhZGVycyIsImF1dGhvcml6YXRpb24iLCJjbGllbnQiLCJsaW5rIiwiY29uY2F0IiwiY2FjaGUiLCJBcHAiLCJDb21wb25lbnQiLCJwYWdlUHJvcHMiLCJnZXRMYXlvdXQiLCJwYWdlIiwic3giLCJiYWNrZ3JvdW5kIl0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///./src/pages/_app.tsx\n");
 
 /***/ }),
 
@@ -55,14 +51,157 @@ eval("__webpack_require__.a(module, async (__webpack_handle_async_dependencies__
 
 /***/ }),
 
-/***/ "dotenv":
-/*!*************************!*\
-  !*** external "dotenv" ***!
-  \*************************/
+/***/ "@apollo/client":
+/*!*********************************!*\
+  !*** external "@apollo/client" ***!
+  \*********************************/
 /***/ ((module) => {
 
 "use strict";
-module.exports = require("dotenv");
+module.exports = require("@apollo/client");
+
+/***/ }),
+
+/***/ "@mui/system":
+/*!******************************!*\
+  !*** external "@mui/system" ***!
+  \******************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system");
+
+/***/ }),
+
+/***/ "@mui/system/colorManipulator":
+/*!***********************************************!*\
+  !*** external "@mui/system/colorManipulator" ***!
+  \***********************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system/colorManipulator");
+
+/***/ }),
+
+/***/ "@mui/system/createStyled":
+/*!*******************************************!*\
+  !*** external "@mui/system/createStyled" ***!
+  \*******************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system/createStyled");
+
+/***/ }),
+
+/***/ "@mui/system/createTheme":
+/*!******************************************!*\
+  !*** external "@mui/system/createTheme" ***!
+  \******************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system/createTheme");
+
+/***/ }),
+
+/***/ "@mui/system/styleFunctionSx":
+/*!**********************************************!*\
+  !*** external "@mui/system/styleFunctionSx" ***!
+  \**********************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system/styleFunctionSx");
+
+/***/ }),
+
+/***/ "@mui/system/useThemeProps":
+/*!********************************************!*\
+  !*** external "@mui/system/useThemeProps" ***!
+  \********************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/system/useThemeProps");
+
+/***/ }),
+
+/***/ "@mui/utils":
+/*!*****************************!*\
+  !*** external "@mui/utils" ***!
+  \*****************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/utils");
+
+/***/ }),
+
+/***/ "@mui/utils/deepmerge":
+/*!***************************************!*\
+  !*** external "@mui/utils/deepmerge" ***!
+  \***************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/utils/deepmerge");
+
+/***/ }),
+
+/***/ "@mui/utils/formatMuiErrorMessage":
+/*!***************************************************!*\
+  !*** external "@mui/utils/formatMuiErrorMessage" ***!
+  \***************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/utils/formatMuiErrorMessage");
+
+/***/ }),
+
+/***/ "@mui/utils/generateUtilityClass":
+/*!**************************************************!*\
+  !*** external "@mui/utils/generateUtilityClass" ***!
+  \**************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/utils/generateUtilityClass");
+
+/***/ }),
+
+/***/ "@mui/utils/generateUtilityClasses":
+/*!****************************************************!*\
+  !*** external "@mui/utils/generateUtilityClasses" ***!
+  \****************************************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("@mui/utils/generateUtilityClasses");
+
+/***/ }),
+
+/***/ "prop-types":
+/*!*****************************!*\
+  !*** external "prop-types" ***!
+  \*****************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("prop-types");
+
+/***/ }),
+
+/***/ "react":
+/*!************************!*\
+  !*** external "react" ***!
+  \************************/
+/***/ ((module) => {
+
+"use strict";
+module.exports = require("react");
 
 /***/ }),
 
@@ -88,47 +227,14 @@ module.exports = require("react/jsx-dev-runtime");
 
 /***/ }),
 
-/***/ "@reduxjs/toolkit":
-/*!***********************************!*\
-  !*** external "@reduxjs/toolkit" ***!
-  \***********************************/
+/***/ "react/jsx-runtime":
+/*!************************************!*\
+  !*** external "react/jsx-runtime" ***!
+  \************************************/
 /***/ ((module) => {
 
 "use strict";
-module.exports = import("@reduxjs/toolkit");;
-
-/***/ }),
-
-/***/ "@reduxjs/toolkit/query":
-/*!*****************************************!*\
-  !*** external "@reduxjs/toolkit/query" ***!
-  \*****************************************/
-/***/ ((module) => {
-
-"use strict";
-module.exports = import("@reduxjs/toolkit/query");;
-
-/***/ }),
-
-/***/ "@reduxjs/toolkit/query/react":
-/*!***********************************************!*\
-  !*** external "@reduxjs/toolkit/query/react" ***!
-  \***********************************************/
-/***/ ((module) => {
-
-"use strict";
-module.exports = import("@reduxjs/toolkit/query/react");;
-
-/***/ }),
-
-/***/ "react-redux":
-/*!******************************!*\
-  !*** external "react-redux" ***!
-  \******************************/
-/***/ ((module) => {
-
-"use strict";
-module.exports = import("react-redux");;
+module.exports = require("react/jsx-runtime");
 
 /***/ })
 
@@ -139,7 +245,7 @@ module.exports = import("react-redux");;
 var __webpack_require__ = require("../webpack-runtime.js");
 __webpack_require__.C(exports);
 var __webpack_exec__ = (moduleId) => (__webpack_require__(__webpack_require__.s = moduleId))
-var __webpack_exports__ = (__webpack_exec__("./src/pages/_app.tsx"));
+var __webpack_exports__ = __webpack_require__.X(0, ["vendor-chunks/@mui","vendor-chunks/@babel"], () => (__webpack_exec__("./src/pages/_app.tsx")));
 module.exports = __webpack_exports__;
 
 })();
