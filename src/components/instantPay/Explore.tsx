@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box, Grid } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
@@ -7,6 +7,7 @@ import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
@@ -17,6 +18,11 @@ interface ExploreProps {
   icon: StaticImageData;
 }
 const Explore = () => {
+  const [hideAmounts, setHideAmounts] = useState(false);
+
+  const handleToggleAmountVisibility = () => {
+    setHideAmounts(!hideAmounts);
+  };
   const Menu: ExploreProps[] = [
     {
       title: "deposit",
@@ -45,13 +51,13 @@ const Explore = () => {
     },
     {
       amount: "KES. 28,000",
-      duration: "1-2 Hrs",
-      exchange: "Binance P2P",
+      duration: "1 Day",
+      exchange: "Card",
       rate: "Ksh 140.00= $1.00"
     },
     {
       amount: "KES. 28,000",
-      duration: "1-2 Hrs",
+      duration: "1 Day",
       exchange: "Card",
       rate: "Ksh 140.00= $1.00"
     }
@@ -73,14 +79,29 @@ const Explore = () => {
               <ItemsColumn key={index}>
                 <ItemsRow sx={{ gap: "10px" }}>
                   <span className="title">{transaction.title}</span>
-                  <RemoveRedEyeOutlinedIcon
-                    fontSize="small"
-                    sx={{ color: "#000", cursor: "pointer" }}
-                  />
+                  {hideAmounts ? (
+                    <RemoveRedEyeOutlinedIcon
+                      fontSize="small"
+                      sx={{ color: "#828282", cursor: "pointer" }}
+                      onClick={handleToggleAmountVisibility}
+                    />
+                  ) : (
+                    <VisibilityOffIcon
+                      fontSize="small"
+                      sx={{ color: "#828282", cursor: "pointer" }}
+                      onClick={handleToggleAmountVisibility}
+                    />
+                  )}
                 </ItemsRow>
-                <span className="balance">{transaction.amountKsh}</span>
-                <span className="currency">{transaction.amount$}</span>
-                <span className="title">{transaction.change}</span>
+                <span className="balance">
+                  {hideAmounts ? "*******" : transaction.amountKsh}
+                </span>
+                <span className="currency">
+                  {hideAmounts ? "*****" : transaction.amount$}
+                </span>
+                <span className="title">
+                  {hideAmounts ? "******" : transaction.change}
+                </span>
               </ItemsColumn>
             ))}
             {/* graph */}
@@ -216,6 +237,7 @@ const Explore = () => {
                     gap: "5px"
                   }}
                 >
+                  {/* buttons */}
                   <Box>iP2P</Box>
                   <AccessTimeIcon fontSize="small" sx={{ color: "#116DF5" }} />
                 </Box>
