@@ -1,6 +1,6 @@
-import { Box, styled } from "@mui/material";
+import { BottomNavigation, Box, styled } from "@mui/material";
 
-export const BottomNavbarWrapper = styled(Box)(() => ({
+export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-between",
@@ -10,6 +10,8 @@ export const BottomNavbarWrapper = styled(Box)(() => ({
   padding: "0 28px",
   background: "#F8F9FA",
   boxShadow: "8px 0px 16px 0px #00000026",
+  position:"fixed",
+  bottom:0,
 }));
 
 export const IconAndTextWrapper = styled(Box)(() => ({

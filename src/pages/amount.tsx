@@ -72,6 +72,8 @@ const Amount = () => {
           <CustomTextField
             fullWidth
             label="Paybill Number"
+            value={"123456"}
+            disabled={true}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
@@ -96,6 +98,8 @@ const Amount = () => {
           <CustomTextField
             fullWidth
             label="Account Number"
+            value={"0712345678"}
+            disabled={true}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
