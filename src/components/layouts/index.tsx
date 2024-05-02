@@ -14,11 +14,13 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   pageTitle,
 }) => {
   return (
-    <Container maxWidth="xs" sx={{ padding: "0" }}>
-      <HeadMetaData pageTitle={pageTitle} />
-      <MainWrapper>{children}</MainWrapper>
+    <>
+      <Container maxWidth="xs" sx={{ padding: "0" }}>
+        <HeadMetaData pageTitle={pageTitle} />
+        <MainWrapper>{children}</MainWrapper>
+      </Container>
       <BottomNavbar />
-    </Container>
+    </>
   );
 };
 

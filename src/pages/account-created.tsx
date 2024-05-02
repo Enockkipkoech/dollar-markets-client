@@ -15,6 +15,7 @@ import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import SuccessModal from "@/components/modals/successModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
+import BalanceCard from "@/components/BalanceCard";
 
 const AccountCreated = () => {
   const [hideSavings, setHideSavings] = useState(false);
@@ -60,46 +61,7 @@ const AccountCreated = () => {
   return (
     <DefaultLayout>
       <AccountWrapper>
-        <SavingsCard>
-          <WithBackgroundImg>
-            <FlexRowItems sx={{ justifyContent: "space-between" }}>
-              <CardTexts>
-                <span className="smallText">Savings</span>
-                <FlexRowItems sx={{ gap: "10px", alignItems: "center" }}>
-                  <span className="bigText">KES.7,630.0</span>
-                  <RemoveRedEyeOutlinedIcon
-                    fontSize="small"
-                    sx={{ color: "#000", cursor: "pointer" }}
-                  />
-                </FlexRowItems>
-              </CardTexts>
-
-              <CardTexts>
-                <span className="smallText">Savings</span>
-                <FlexRowItems sx={{ gap: "10px" }}>
-                  <span className="bigText">KES.7,630.0</span>
-                </FlexRowItems>
-              </CardTexts>
-            </FlexRowItems>
-            <FlexRowItems sx={{ justifyContent: "space-between" }}>
-              <FlexRowItems sx={{ gap: "8px" }}>
-                <CardButton onClick={toggleConfirmWithdrawModal(true)}>
-                  <FlexColumnItems sx={{ alignItems: "center" }}>
-                    <img src="/WithdrawIcon.svg" alt="-" />
-                    <span>Withdraw</span>
-                  </FlexColumnItems>
-                </CardButton>
-                <CardButton>
-                  <FlexColumnItems sx={{ alignItems: "center" }}>
-                    <img src="/Optouticon.svg" alt="-" />
-                    <span>Opt out</span>
-                  </FlexColumnItems>
-                </CardButton>
-              </FlexRowItems>
-              <img src="Coins.svg" alt="" />
-            </FlexRowItems>
-          </WithBackgroundImg>
-        </SavingsCard>
+        <BalanceCard />
 
         <TransactionsBox>
           <header>Transactions</header>

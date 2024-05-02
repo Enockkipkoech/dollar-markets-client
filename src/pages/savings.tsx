@@ -3,6 +3,7 @@ import DefaultLayout from "@/components/layouts";
 import { Box, Button } from "@mui/material";
 import SavingsAccModal from "@/components/modals/savingsAccModal";
 import SuccessModal from "@/components/modals/successModal";
+import BalanceCard from "@/components/BalanceCard";
 
 const OtherModals = () => {
   const [isOpenSavingAccModal, setIsOpenSavingAccModal] = useState(false);
@@ -15,6 +16,9 @@ const OtherModals = () => {
   return (
     <DefaultLayout>
       <Box>
+        <Box sx={{margin:"auto", textAlign:"center", display:"flex", width:"100vw", justifyContent:"center", mt:3}}>
+        <BalanceCard  />
+        </Box>
         <Button
           sx={{
             mt: "20px",
