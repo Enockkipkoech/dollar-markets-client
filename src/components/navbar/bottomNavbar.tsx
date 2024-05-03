@@ -31,7 +31,7 @@ const BottomNavbar = () => {
           key={index}
           onClick={() => {
             handleItemClick(item.label)
-            // router.push(item.link)
+            router.push(item.link)
           }}
         >
           <item.Icon fillColor={item.label === activeItem ? "#0063F5" : ""} />

@@ -7,6 +7,7 @@ import {
   Skeleton,
   SwipeableDrawer,
   Button,
+  Drawer,
 } from "@mui/material";
 import * as React from "react";
 import CloseIcon from "@mui/icons-material/Close";
@@ -79,9 +80,9 @@ function Otp(props: any) {
             anchor="bottom"
             open={open}
             onClose={toggleDrawer(false)}
-            onOpen={toggleDrawer(true)}
+            onOpen={toggleDrawer(false)}
             swipeAreaWidth={drawerBleeding}
-            disableSwipeToOpen={false}
+            disableSwipeToOpen={true}
             sx={{
               maxWidth: "400px",
               borderTopLeftRadius: "28px",
