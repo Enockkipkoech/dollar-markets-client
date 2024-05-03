@@ -20,6 +20,7 @@ const SavingsAccModal: React.FC<SavingsAccModalProps> = ({
     <SwipeableDrawer
       anchor="bottom"
       open={isOpenSavingAccModal}
+      disableSwipeToOpen={true}
       onClose={onClose}
       onOpen={onOpen}
       ModalProps={{
