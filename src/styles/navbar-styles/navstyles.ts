@@ -10,8 +10,10 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   padding: "0 28px",
   background: "#F8F9FA",
   boxShadow: "8px 0px 16px 0px #00000026",
-  position:"fixed",
-  bottom:0,
+  position: "fixed",
+  bottom: 0,
+  left: 0,
+  zIndex: 100,
 }));
 
 export const IconAndTextWrapper = styled(Box)(() => ({

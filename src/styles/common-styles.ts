@@ -5,7 +5,7 @@ interface MainWrapperProps {
 }
 
 export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
-  height: props.height ? props.height : "calc(100vh - 57px)",
+  height: props.height ? props.height : "calc(100vh - (57px + 49px))",
   width: "100%",
   backgroundColor: "#F8F9FA",
   overflowY: "auto",
@@ -15,4 +15,55 @@ export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
   "&::-webkit-scrollbar": {
     display: "none",
   },
+}));
+
+export const SubPagesWrapper = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  height: "100%",
+  padding: "20px 15px 0 15px",
+  position: "relative",
+}));
+
+export const FieldBoxWithAButton = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  height: "48px",
+  width: "100%",
+  background: "#F8F9FA",
+  border: "0.5px dotted #DCD9CE",
+  borderRadius: "4px",
+  marginTop: "20px",
+  padding: "8px 10px",
+
+  ".icon": {
+    cursor: "pointer",
+    width: "14px",
+    height: "14px",
+  },
+
+  h1: {
+    fontSize: "10px",
+    fontWeight: "300",
+    color: "#6C6C6C",
+  },
+
+  input: {
+    width: "100%",
+    background: "transparent",
+    border: "none",
+    outline: "none",
+
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#415156",
+    "::placeholder": {
+      color: "#415156",
+    },
+  },
+
+  span: { fontSize: "12px", fontWeight: "400", color: "#415156" },
 }));
