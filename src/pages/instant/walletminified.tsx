@@ -144,7 +144,7 @@ function walletminified() {
           <Box sx={{ display: "flex", alignItems: "center" }}>
             {" "}
             <GreyTypo>Recommended</GreyTypo>
-            <KeyboardArrowRightIcon
+            <KeyboardArrowRight
               sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
             />
           </Box>
