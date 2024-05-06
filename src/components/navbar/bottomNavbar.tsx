@@ -15,9 +15,9 @@ const BottomNavbar = () => {
   const navItems = [
     { Icon: HomeIcon, label: "Home", link:"/" },
     { Icon: EarnIcon, label: "Earn", link:"/amount" },
-    { Icon: WalletIcon, label: "Crypto", link:"/configure" },
+    { Icon: WalletIcon, label: "Wallet", link:"/configure" },
     { Icon: DiscoverIcon, label: "Discover", link:"/instant-pay" },
-    // { Icon: SocialsIcon, label: "Social" , link:"/earn"},
+    { Icon: SocialsIcon, label: "Social" , link:"/earn"},
   ];
 
   const handleItemClick = (label: string) => {
