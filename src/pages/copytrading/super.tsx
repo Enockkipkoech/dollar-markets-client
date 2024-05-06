@@ -7,7 +7,7 @@ import { OurProTradersWrapper, ProTraderCard } from "@/styles/traders-styles";
 import { useRouter } from "next/router";
 
 //custom image url
-const image = "https://source.unsplash.com/100x100";
+const image = "https://source.unsplash.com/1000x1000/?man";
 
 const OurProTraders = () => {
   const router = useRouter();
@@ -52,7 +52,7 @@ const OurProTraders = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" },
                 }}
-                onClick={() => router.push("/traders/query")}
+                onClick={() => router.push("/copytrading/tradeSingle")}
               >
                 View
               </BlueButton>
@@ -132,7 +132,7 @@ const OurProTraders = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" },
                 }}
-                onClick={() => router.push("/traders/query")}
+                onClick={() => router.push("/copytrading/tradeSingle")}
               >
                 View
               </BlueButton>
@@ -212,7 +212,7 @@ const OurProTraders = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" },
                 }}
-                onClick={() => router.push("/traders/query")}
+                onClick={() => router.push("/copytrading/tradeSingle")}
               >
                 View
               </BlueButton>
@@ -292,7 +292,7 @@ const OurProTraders = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" },
                 }}
-                onClick={() => router.push("/traders/query")}
+                onClick={() => router.push("/copytrading/tradeSingle")}
               >
                 View
               </BlueButton>
@@ -372,7 +372,7 @@ const OurProTraders = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" },
                 }}
-                onClick={() => router.push("/traders/query")}
+                onClick={() => router.push("/copytrading/tradeSingle")}
               >
                 View
               </BlueButton>

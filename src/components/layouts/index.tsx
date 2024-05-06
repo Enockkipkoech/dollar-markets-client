@@ -3,6 +3,7 @@ import HeadMetaData from "../headMetadata";
 import { BottomNavbar } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
 import { Container } from "@mui/material";
+import TopNavbar from "../navbar/topNavbar";
 
 interface DefaultLayoutProps {
   children: React.ReactNode;
@@ -15,11 +16,11 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
 }) => {
   return (
     <>
+      <HeadMetaData pageTitle={pageTitle} />
+      <TopNavbar />
       <Container maxWidth="xs" sx={{ padding: "0" }}>
-        <HeadMetaData pageTitle={pageTitle} />
         <MainWrapper>{children}</MainWrapper>
       </Container>
-      
       <BottomNavbar />
     </>
   );

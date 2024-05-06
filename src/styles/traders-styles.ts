@@ -50,7 +50,7 @@ export const ProTraderCard = styled(Box)(() => ({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    borderBottom: "1px solid #DCD9CE",
+    borderBottom: "0.5px solid #DCD9CE",
     padding: "0 10px 20px 10px",
 
     img: {

@@ -1,5 +1,6 @@
 import { BlueButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import { FieldBoxWithAButton } from "@/styles/common-styles";
 import { Box, Button, Checkbox, SwipeableDrawer, styled } from "@mui/material";
 import React from "react";
 
@@ -42,35 +43,35 @@ const SavingsAccModal: React.FC<SavingsAccModalProps> = ({
         />
         <header>Savings Account</header>
         <p>You are opening a savings lock account with dollar markets</p>
-        <InputFieldBox sx={{ mt: "30px" }}>
+        <FieldBoxWithAButton sx={{ mt: "30px" }}>
           <FlexColumnItems sx={{ gap: "5px" }}>
-            <h1>Account Name</h1>
+            <h1>Amount</h1>
             <input type="text" placeholder="Kes. 25, 500.00 " />
           </FlexColumnItems>
-          <img src="/EditIcon.svg" alt="edit-icon" className="icon"/>
-        </InputFieldBox>
+          <img src="/EditIcon.svg" alt="edit-icon" className="icon" />
+        </FieldBoxWithAButton>
 
-        <InputFieldBox>
+        <FieldBoxWithAButton>
           <FlexColumnItems sx={{ gap: "5px" }}>
             <h1>Duration</h1>
             <input type="text" placeholder="6 Months" />
           </FlexColumnItems>
-          <img src="/EditIcon.svg" alt="edit-icon" className="icon"/>
-        </InputFieldBox>
+          <img src="/EditIcon.svg" alt="edit-icon" className="icon" />
+        </FieldBoxWithAButton>
 
         <FlexRowItems sx={{ gap: "4%" }}>
-          <InputFieldBox sx={{ width: "48%" }}>
+          <FieldBoxWithAButton sx={{ width: "48%" }}>
             <FlexColumnItems sx={{ gap: "5px" }}>
               <h1>Intrest</h1>
               <span>5%</span>
             </FlexColumnItems>
-          </InputFieldBox>
-          <InputFieldBox sx={{ width: "48%" }}>
+          </FieldBoxWithAButton>
+          <FieldBoxWithAButton sx={{ width: "48%" }}>
             <FlexColumnItems sx={{ gap: "5px" }}>
               <h1>Amount after saving</h1>
               <span>26, 100.00</span>
             </FlexColumnItems>
-          </InputFieldBox>
+          </FieldBoxWithAButton>
         </FlexRowItems>
 
         <FlexRowItems sx={{ mt: "20px" }}>
@@ -127,48 +128,6 @@ const InnerBoxWrapper = styled(Box)(() => ({
     color: "#6C6C6C",
     marginLeft: "6px",
   },
-}));
-
-const InputFieldBox = styled(Box)(() => ({
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  height: "48px",
-  width: "100%",
-  background: "#F8F9FA",
-  border: "0.5px dotted #DCD9CE",
-  borderRadius: "4px",
-  marginTop: "20px",
-  padding: "8px 10px",
-
-  ".icon": {
-    cursor: "pointer",
-    width: "14px",
-    height: "14px",
-  },
-
-  h1: {
-    fontSize: "10px",
-    fontWeight: "300",
-    color: "#6C6C6C",
-  },
-
-  input: {
-    width: "100%",
-    background: "transparent",
-    border: "none",
-    outline: "none",
-
-    fontSize: "12px",
-    fontWeight: "400",
-    color: "#415156",
-    "::placeholder": {
-      color: "#415156",
-    },
-  },
-
-  span: { fontSize: "12px", fontWeight: "400", color: "#415156" },
 }));
 
 const CancelButton = styled(Button)(() => ({
