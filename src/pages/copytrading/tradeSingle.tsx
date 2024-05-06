@@ -15,7 +15,7 @@ import {
 import React, { useState } from "react";
 
 //custom image url
-const image = "https://source.unsplash.com/100x100";
+const image = "https://source.unsplash.com/1000x1000/?lady";
 
 const TraderSingle = () => {
   const [winAmount, setWinAmount] = useState(4564);
