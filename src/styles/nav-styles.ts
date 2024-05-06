@@ -7,7 +7,7 @@ export const NavContainer = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundImage: `url("/nav.svg")`,
+  backgroundImage: `url("/nav/nav.svg")`,
   backgroundPosition: "left-center"
 }));
 
