@@ -17,13 +17,42 @@ import { ProTraderCard } from "@/styles/traders-styles";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexRowItems, FlexColumnItems } from "@/styles/account-styles";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-
+import { NavContainer, NavWrapper } from "@/styles/nav-styles";
+import Image from "next/image";
 const Landing = () => {
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
 
   return (
     <DefaultLayout pageTitle="Landing Page">
+      <NavContainer>
+        <NavWrapper>
+          <img src="/Logo.svg" alt="logo" />
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "20px"
+            }}
+          >
+            <Image
+              src="/nav/arrow.svg"
+              alt="menu icon"
+              width={20}
+              height={20}
+            />
+
+            <Image
+              src="/nav/wallet.svg"
+              alt="menu icon"
+              width={20}
+              height={20}
+            />
+
+            <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20} />
+          </Box>
+        </NavWrapper>
+      </NavContainer>
       <LandingWrapper>
         <ImageContainer src="/landing/landing.svg" alt="profi<le" />
         <h1>
@@ -243,37 +272,36 @@ const Landing = () => {
             </Button>
           </Box>
         </LandingCardContainer>
-
-        <LandingFooter>
-          <FooterFlexRow>
-            <img src="/Flogo.svg" alt="logo" />
-            <FooterFlexColumn>
-              <FooterFlexRow style={{ cursor: "pointer" }}>
-                <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                  Company
-                </FooterText>
-                <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-              </FooterFlexRow>
-              <FooterFlexRow>
-                <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                  Legal
-                </FooterText>
-                <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-              </FooterFlexRow>
-              <FooterFlexRow>
-                <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                  Community
-                </FooterText>
-                <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-              </FooterFlexRow>
-            </FooterFlexColumn>
-          </FooterFlexRow>
-
-          <FooterText>
-            © {new Date().getFullYear()} Dollar Markets. All rights reserved
-          </FooterText>
-        </LandingFooter>
       </LandingWrapper>
+      <LandingFooter>
+        <FooterFlexRow>
+          <img src="/Flogo.svg" alt="logo" />
+          <FooterFlexColumn>
+            <FooterFlexRow style={{ cursor: "pointer" }}>
+              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
+                Company
+              </FooterText>
+              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
+            </FooterFlexRow>
+            <FooterFlexRow style={{ cursor: "pointer" }}>
+              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
+                Legal
+              </FooterText>
+              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
+            </FooterFlexRow>
+            <FooterFlexRow style={{ cursor: "pointer" }}>
+              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
+                Community
+              </FooterText>
+              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
+            </FooterFlexRow>
+          </FooterFlexColumn>
+        </FooterFlexRow>
+
+        <FooterText>
+          © {new Date().getFullYear()} Dollar Markets. All rights reserved
+        </FooterText>
+      </LandingFooter>
     </DefaultLayout>
   );
 };
