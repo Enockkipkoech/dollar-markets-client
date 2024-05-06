@@ -5,14 +5,16 @@ import {
   BigWhiteTypo,
   BlackTypo,
   CardWhiteTypo,
-  GreyTypo,
+  GreyTypo
 } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { CustomTextField } from "@/components/textFields/textFields";
+import { useRouter } from "next/router";
 
 const Configure = () => {
+  const router = useRouter();
   return (
     <DefaultLayout>
       {" "}
@@ -41,7 +43,7 @@ const Configure = () => {
             display: "flex",
             borderRadius: "12px",
             boxShadow: "rgba(0, 0, 0, 0.075)",
-            justifyContent: "space-between",
+            justifyContent: "space-between"
           }}
         >
           <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
@@ -68,7 +70,9 @@ const Configure = () => {
           <BlackTypo sx={{ mb: "2%" }}>Term (Months)</BlackTypo>
           <CustomTextField fullWidth helperText="Select 1-12 months" />
         </Box>
-        <BlueButton>Save now</BlueButton>
+        <BlueButton onClick={() => router.push("/saveandearn/account")}>
+          Save now
+        </BlueButton>
       </Box>
     </DefaultLayout>
   );

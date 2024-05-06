@@ -1,9 +1,11 @@
 import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/router";
 import React from "react";
 
 const TopNavbar = () => {
+  const router = useRouter();
   return (
     <NavContainer>
       <NavWrapper>
@@ -12,12 +14,25 @@ const TopNavbar = () => {
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: "20px",
+            gap: "20px"
           }}
         >
-          <Image src="/nav/arrow.svg" alt="menu icon" width={20} height={20} />
+          <Image
+            src="/nav/arrow.svg"
+            alt="menu icon"
+            width={20}
+            height={20}
+            onClick={() => router.push("/saveandearn")}
+            style={{ cursor: "pointer" }}
+          />
 
-          <Image src="/nav/wallet.svg" alt="menu icon" width={20} height={20} />
+          <Image
+            src="/nav/wallet.svg"
+            alt="menu icon"
+            width={20}
+            height={20}
+            onClick={() => router.push("/instant-pay")}
+          />
 
           <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20} />
         </Box>
