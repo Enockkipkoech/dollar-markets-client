@@ -1,7 +1,7 @@
 import { LandingSection } from "@/components/landing-section";
 import React from "react";
 
-const Landing = () => {
+const LandingPage = () => {
   return (
     <div>
       <LandingSection />
@@ -9,4 +9,4 @@ const Landing = () => {
   );
 };
 
-export default Landing;
+export default LandingPage;
