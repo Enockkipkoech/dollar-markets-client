@@ -11,19 +11,19 @@ export const OurProTradersWrapper = styled(Box)(() => ({
     fontFamily: "Inter",
     fontSize: "20px",
     fontWeight: "500",
-    color: "#0063F5",
+    color: "#0063F5"
   },
 
   ".green_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#16930C",
+    color: "#16930C"
   },
 
   ".blue_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#0063F5",
+    color: "#0063F5"
   },
   ".gray-tag-box": {
     display: "flex",
@@ -33,8 +33,8 @@ export const OurProTradersWrapper = styled(Box)(() => ({
     padding: "2px 6px",
     borderRadius: "4px",
     background: "#F0F0F0",
-    width: "fit-content",
-  },
+    width: "fit-content"
+  }
 }));
 
 export const ProTraderCard = styled(Box)(() => ({
@@ -56,20 +56,20 @@ export const ProTraderCard = styled(Box)(() => ({
     img: {
       width: "33px",
       height: "32px",
-      borderRadius: "6px",
+      borderRadius: "6px"
     },
     ".name": {
       fontSize: "12px",
       fontWeight: "500",
-      color: "#393939",
+      color: "#393939"
     },
 
     ".followers": {
       fontSize: "9px",
       fontWeight: "400",
-      color: "#0063F5",
-    },
-  },
+      color: "#0063F5"
+    }
+  }
 }));
 
 export const TraderSinglePermance = styled(Box)(() => ({
@@ -82,7 +82,7 @@ export const TraderSinglePermance = styled(Box)(() => ({
     h1: {
       fontSize: "14px",
       fontWeight: "500",
-      color: "#0063F5",
-    },
-  },
+      color: "#0063F5"
+    }
+  }
 }));
