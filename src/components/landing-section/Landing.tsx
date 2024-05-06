@@ -66,7 +66,9 @@ const Landing = () => {
           <br />
           and local currency seamlessly.
         </Box>
-        <LandingButton>Experience it now</LandingButton>
+        <LandingButton onClick={() => router.push("/landing/query")}>
+          Experience it now
+        </LandingButton>
         <Box className="sub-header" style={{ marginTop: "50px" }}>
           Testimonials
         </Box>
@@ -93,7 +95,6 @@ const Landing = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" }
                 }}
-                onClick={() => router.push("/traders/query")}
               >
                 View
               </BlueButton>
@@ -174,7 +175,6 @@ const Landing = () => {
                   height: "100%",
                   ":hover": { background: "#0063F5" }
                 }}
-                onClick={() => router.push("/traders/query")}
               >
                 View
               </BlueButton>
@@ -266,7 +266,6 @@ const Landing = () => {
 
                 ":hover": { background: "#0063F5" }
               }}
-              onClick={() => router.push("/landing/query")}
             >
               View More
             </Button>

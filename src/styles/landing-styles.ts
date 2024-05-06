@@ -226,3 +226,43 @@ export const LandingBtn = styled(Button)(() => ({
   padding: "2px, 9px, 2px, 9px",
   textTransform: "none"
 }));
+
+//including the active prop and the active class plus the active interface
+ interface ActiveProp {
+  active?: boolean;
+}
+export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
+  color: "#6C6C6C",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: "5px",
+  backgroundColor: "#EAEAEA",
+  cursor: "pointer",
+  fontSize: "11px",
+  fontWeight: "500",
+  padding: "2px, 9px, 2px, 9px",
+  textTransform: "none",
+  gap: "5px",
+  "&.active": {
+    backgroundColor: "#0063F5",
+    color: "#fff"
+  }
+}));
+ 
+
+
+// export const CountryBtn = styled(Button)(() => ({
+//   color: "#6C6C6C",
+//   display: "flex",
+//   alignItems: "center",
+//   justifyContent: "center",
+//   borderRadius: "5px",
+//   backgroundColor: "#EAEAEA",
+//   cursor: "pointer",
+//   fontSize: "11px",
+//   fontWeight: "500",
+//   padding: "2px, 9px, 2px, 9px",
+//   textTransform: "none",
+//   gap: "5px"
+// }));
