@@ -25,7 +25,10 @@ const PeopleAreEarning = () => {
         <EarninContainer>
           <Box className="people-earning">
             <Box className="individual-earning">
-              <img src="https://via.placeholder.com/150" alt="person" />
+              <img
+                src="https://source.unsplash.com/1000x1000/?woman"
+                alt="person"
+              />
               <Box className="name_amount">
                 <header>Shiko</header>
                 <span>19% of Kes. 20,000</span>
@@ -39,7 +42,10 @@ const PeopleAreEarning = () => {
 
           <Box className="people-earning">
             <Box className="individual-earning">
-              <img src="https://via.placeholder.com/150" alt="person" />
+              <img
+                src="https://source.unsplash.com/1000x1000/?man"
+                alt="person"
+              />
               <Box className="name_amount">
                 <header>Vincent</header>
                 <span>19% of Kes. 20,000</span>
@@ -53,7 +59,10 @@ const PeopleAreEarning = () => {
 
           <Box className="people-earning">
             <Box className="individual-earning">
-              <img src="https://via.placeholder.com/150" alt="person" />
+              <img
+                src="https://source.unsplash.com/1000x1000/?girl"
+                alt="person"
+              />
               <Box className="name_amount">
                 <header>Gemini</header>
                 <span>19% of Kes. 20,000</span>
