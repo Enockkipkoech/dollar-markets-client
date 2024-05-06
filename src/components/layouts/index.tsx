@@ -19,6 +19,7 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
         <HeadMetaData pageTitle={pageTitle} />
         <MainWrapper>{children}</MainWrapper>
       </Container>
+      
       <BottomNavbar />
     </>
   );

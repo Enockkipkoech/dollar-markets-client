@@ -1,4 +1,4 @@
-import { Box, styled } from "@mui/material";
+import { Box, Button, styled } from "@mui/material";
 
 export const LandingWrapper = styled(Box)(() => ({
   width: "100%",
@@ -38,9 +38,9 @@ export const LandingWrapper = styled(Box)(() => ({
     textAlign: "left"
   },
   ".landing-text": {
-    fontSize: "14px",
+    fontSize: "12px",
     fontWeight: "400",
-    lineHeight: " 16.94px",
+    lineHeight: "normal",
     colors: "#000000",
     textAlign: "left"
   }
@@ -90,22 +90,139 @@ export const LandingCardContainer = styled(Box)(() => ({
 
 export const LandingFooter = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "row",
+  flexDirection: "column",
   alignItems: "start",
   justifyContent: "start",
   width: "100%",
   marginTop: "20px",
   height: "auto",
   fontFamily: "Inter",
-  padding: "20px 0",
+  padding: "20px",
   backgroundColor: "#EAEAEA",
   gap: "10px"
 }));
 
+export const FooterFlexRow = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "start",
+  width: "100%",
+  gap: "20px"
+}));
 export const FooterText = styled(Box)(() => ({
   fontSize: "12px",
   fontWeight: "400",
   color: "#393939",
   textAlign: "center",
   width: "100%"
+}));
+
+export const SliderContainer = styled(Box)(() => ({
+  position: "relative",
+  display: "flex",
+  width: "100%",
+  height: "auto",
+  marginTop: "20px",
+  overflowX: "auto",
+  gap: "20px",
+  "&::-webkit-scrollbar": {
+    display: "none"
+  },
+  scrollbarWidth: "none",
+  msOverflowStyle: "none",
+
+  h1: {
+    fontFamily: "Inter",
+    fontSize: "20px",
+    fontWeight: "500",
+    color: "#0063F5"
+  },
+
+  ".green_text": {
+    fontSize: "10px",
+    fontWeight: "500",
+    color: "#16930C"
+  },
+
+  ".blue_text": {
+    fontSize: "10px",
+    fontWeight: "500",
+    color: "#0063F5"
+  },
+  ".gray-tag-box": {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: "15px",
+    padding: "2px 6px",
+    borderRadius: "4px",
+    background: "#F0F0F0",
+    width: "fit-content"
+  }
+}));
+
+export const FooterFlexColumn = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  justifyContent: "start",
+  gap: "10px",
+  width: "100%"
+}));
+
+export const FlexRow = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "space-between"
+}));
+
+export const MarketAggText = styled(Box)(() => ({
+  fontSize: "14px",
+  fontWeight: "500",
+  color: "#0063F5",
+  textAlign: "start",
+  fontFamily: "Inter"
+}));
+
+export const TimeTypo = styled(Box)(() => ({
+  fontSize: "10px",
+  fontWeight: "400",
+  color: "#647082",
+  fontFamily: "Inter"
+}));
+
+export const TableWrapper = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100%",
+  gap: "20px",
+  marginTop: "20px",
+  boxShadow: "2px 2px 4px 0px #00000013",
+  padding: "10px 0",
+
+  ".home-text": {
+    fontSize: "10px",
+    fontWeight: "400",
+    color: "#647082",
+    textAlign: "start",
+    fontFamily: "Inter",
+    lineHeight: "16px"
+  }
+}));
+
+export const LandingBtn = styled(Button)(() => ({
+  color: "#0063F5",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: "5px",
+  border: "1px solid #0063F5",
+  cursor: "pointer",
+  fontSize: "11px",
+  fontWeight: "500",
+  padding: "2px, 9px, 2px, 9px",
+  textTransform: "none"
 }));
