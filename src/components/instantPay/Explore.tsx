@@ -99,6 +99,7 @@ const Explore = () => {
                 <span className="currency">
                   {hideAmounts ? "*****" : transaction.amount$}
                 </span>
+                <br/>
                 <span className="title">
                   {hideAmounts ? "******" : transaction.change}
                 </span>
