@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BottomNavbarWrapper, IconAndTextWrapper } from "@/styles/navstyles";
+import { BottomNavbarWrapper, IconAndTextWrapper } from "@/styles/navbar-styles/navstyles";
 import {
   ExploreIcon,
   EarnIcon,
