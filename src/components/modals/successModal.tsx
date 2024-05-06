@@ -21,14 +21,14 @@ const SuccessModal: React.FC<SuccessModalProps> = ({
     <Box
       sx={{
         backdropFilter: "blur(1px)",
-        backgroundColor: "rgba(0, 0, 0, 0.2)",
+        backgroundColor: "#00000040", //#00000040
         display: "flex",
         position: "fixed",
         top: 0,
         left: 0,
         width: "100%",
         height: "100%",
-        zIndex: 100,
+        zIndex: 102,
         alignItems: "center",
         justifyContent: "center",
       }}

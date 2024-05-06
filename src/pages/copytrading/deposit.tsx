@@ -8,9 +8,26 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
+import SuccessModal from "@/components/modals/successModal";
+
+//input to display numbers with commas
+export const numberWithCommas = (x: string) => {
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+};
 
 const Deposit = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+
+  const [depositAmount, setDepositAmount] = useState("");
+
+  const toggleSuccessModal = () => {
+    setIsSuccessModalOpen((prev) => !prev);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value.replace(/,/g, ""); // Remove commas
+    setDepositAmount(numberWithCommas(input));
+  };
 
   return (
     <DefaultLayout>
@@ -19,7 +36,7 @@ const Deposit = () => {
           sx={{
             p: "18px 10px  18px  10px",
             background: "#fff",
-            mt: "5px",
+            mt: "10px",
             display: "flex",
             borderRadius: "12px",
             justifyContent: "space-between",
@@ -42,37 +59,99 @@ const Deposit = () => {
           </Box>
         </Box>
 
-        <FieldBoxWithAButton sx={{ mt: "30px" }}>
-          <FlexColumnItems sx={{ gap: "5px" }}>
-            <h1>Paybill Number</h1>
-            <input type="text" placeholder="857 81 94" />
-          </FlexColumnItems>
-          <CopyButton>
-            Copy
-            <ContentCopyOutlinedIcon />
-          </CopyButton>
-        </FieldBoxWithAButton>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "10px",
+            height: "calc(100vh - 470px)",
+            "*": {
+              color: "#415156",
+              fontFamily: "Inter",
+            },
+            input: {
+              border: "none",
+              width: "100%",
+              textAlign: "center",
+              background: "inherit",
+              outline: "none",
 
-        <FieldBoxWithAButton sx={{ mt: "30px" }}>
-          <FlexColumnItems sx={{ gap: "5px" }}>
-            <h1>Account Number</h1>
-            <input type="text" placeholder="0712896799" />
-          </FlexColumnItems>
-          <CopyButton>
-            Copy
-            <ContentCopyOutlinedIcon />
-          </CopyButton>
-        </FieldBoxWithAButton>
-        <BlueButton sx={{ ":hover": { background: "#0063F5" } }}>
-          Complete Transaction
-        </BlueButton>
+              fontSize: "22px",
+              fontWeight: "700",
+            },
+            label: {
+              fontSize: "6px",
+              fontWeight: "400",
+            },
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Enter Amount"
+            value={numberWithCommas(depositAmount)}
+            onChange={(e) => handleInputChange(e)}
+          />
+          <label>Amount(Kes)</label>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            width: "100%",
+            mt: "30px",
+          }}
+        >
+          <FieldBoxWithAButton>
+            <FlexColumnItems sx={{ gap: "5px" }}>
+              <h1>Paybill Number</h1>
+              <input type="text" placeholder="857 81 94" />
+            </FlexColumnItems>
+            <CopyButton>
+              Copy
+              <ContentCopyOutlinedIcon />
+            </CopyButton>
+          </FieldBoxWithAButton>
+
+          <FieldBoxWithAButton sx={{ mt: "30px" }}>
+            <FlexColumnItems sx={{ gap: "5px" }}>
+              <h1>Account Number</h1>
+              <input type="text" placeholder="0712896799" />
+            </FlexColumnItems>
+            <CopyButton>
+              Copy
+              <ContentCopyOutlinedIcon />
+            </CopyButton>
+          </FieldBoxWithAButton>
+          <BlueButton
+            sx={{ ":hover": { background: "#0063F5" } }}
+            onClick={toggleSuccessModal}
+          >
+            Complete Transaction
+          </BlueButton>
+        </Box>
       </SubPagesWrapper>
+
+      {isSuccessModalOpen && (
+        <SuccessModal
+          onClose={() => setIsSuccessModalOpen(false)}
+          TxId={"48isojdj4tr8"}
+          successMessage={
+            "Deposit Kes. " +
+            numberWithCommas(depositAmount) +
+            " to your wallet account success."
+          }
+        />
+      )}
     </DefaultLayout>
   );
 };
 
 export default Deposit;
 
+//button styled component
 const CopyButton = styled(Button)(() => ({
   textTransform: "none",
   background: "transparent",

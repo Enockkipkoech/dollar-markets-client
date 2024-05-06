@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -12,10 +13,96 @@ import {
   linearProgressClasses,
   styled,
 } from "@mui/material";
-import React, { useState } from "react";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  ComposedChart,
+  Bar,
+} from "recharts";
+import { BlueButton } from "@/styles/Buttons";
 
 //custom image url
 const image = "https://source.unsplash.com/1000x1000/?lady";
+
+function EarningsChart() {
+  // Function to format the Y-axis tick values
+  const formatCurrency = (value: number) => {
+    return `$${value.toLocaleString()}`;
+  };
+
+  const data = [
+    {
+      xaxis: "Jul",
+      yaxis: 100,
+      amt: 120,
+    },
+    {
+      xaxis: "Aug",
+      yaxis: 200,
+      amt: 220,
+    },
+    {
+      xaxis: "Sep",
+      yaxis: 300,
+      amt: 100,
+    },
+    {
+      xaxis: "Oct",
+      yaxis: 400,
+      amt: 250,
+    },
+    {
+      xaxis: "Nov",
+      yaxis: 500,
+      amt: 340,
+    },
+    {
+      xaxis: "Dec",
+      yaxis: 600,
+      amt: 200,
+    },
+  ];
+  return (
+    <ResponsiveContainer>
+      <AreaChart data={data} margin={{ right: 5 }}>
+        <XAxis
+          dataKey="xaxis"
+          tickLine={false}
+          axisLine={false}
+          dy={10}
+          tick={{
+            fontFamily: "Inter",
+            fontSize: "10px",
+          }}
+        />
+        <YAxis
+          tickLine={false}
+          axisLine={false}
+          dx={-10}
+          tick={{
+            fontFamily: "Inter",
+            fontSize: "10px",
+          }}
+          tickFormatter={formatCurrency}
+        />
+        <Tooltip />
+        <Area
+          type="monotone"
+          dataKey="amt"
+          stroke="#11bb9e"
+          fill="#c8edd7"
+          dot={false}
+          strokeWidth={2}
+        />
+      </AreaChart>
+    </ResponsiveContainer>
+  );
+}
 
 const TraderSingle = () => {
   const [winAmount, setWinAmount] = useState(4564);
@@ -30,7 +117,7 @@ const TraderSingle = () => {
 
   return (
     <DefaultLayout pageTitle="Dollar Markets Pro | trader ">
-      <OurProTradersWrapper sx={{ padding: "20px 10px" }}>
+      <OurProTradersWrapper sx={{ padding: "20px 25x", position: "relative" }}>
         <ProTraderCard sx={{ mt: "20px" }}>
           <Box
             className="trader"
@@ -72,12 +159,16 @@ const TraderSingle = () => {
 
             <FlexColumnItems sx={{ gap: "5px" }}>
               <span style={{ fontSize: "9px" }}>Trading Days</span>
-              <span className="green_text">36</span>
+              <span className="blue_text" style={{ textAlign: "center" }}>
+                36
+              </span>
             </FlexColumnItems>
 
             <FlexColumnItems sx={{ gap: "5px" }}>
               <span style={{ fontSize: "9px" }}>Trading Days</span>
-              <span className="green_text">36</span>
+              <span className="green_text" style={{ textAlign: "end" }}>
+                36
+              </span>
             </FlexColumnItems>
           </FlexRowItems>
         </ProTraderCard>
@@ -244,6 +335,28 @@ const TraderSingle = () => {
             />
           </Box>
         </TraderSinglePermance>
+
+        <TraderSinglePermance sx={{ mt: "40px", paddingBottom: "80px" }}>
+          <Box className="Perfomance">
+            <h1>Earning</h1>
+            <Divider sx={{ background: "#DCD9CE", m: "10px 0" }} />
+            <Box sx={{ height: "200px" }}>
+              <EarningsChart />
+            </Box>
+          </Box>
+        </TraderSinglePermance>
+
+        <BlueButton
+          sx={{
+            position: "fixed",
+            bottom: "calc(57px + 10px)",
+            width: "90%",
+            left: "50%",
+            transform: "translateX(-50%)",
+          }}
+        >
+          Copy
+        </BlueButton>
       </OurProTradersWrapper>
     </DefaultLayout>
   );
