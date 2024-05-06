@@ -16,19 +16,19 @@ function Select() {
       image: "/landing/image.png",
     },
     {
-      title: "Copy trading",
+      title: "Save and earn",
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
-      title: "Copy trading",
+      title: "OTC Exchange",
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
-      title: "Copy trading",
+      title: "Stock Trading",
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
@@ -140,6 +140,7 @@ function Select() {
           </Grid>
           {article_data.map((item, index) => {
             return (
+              <>
               <LandingCardContainer>
                 <img
                   src="/landing/image.png"
@@ -164,7 +165,7 @@ function Select() {
                       fontWeight: "500",
                     }}
                   >
-                    Copy trading
+                    {item.title}
                   </span>
                   <span className="landing-text" style={{ fontSize: "12px" }}>
                     Mimic our pro expert traders, earn with dollar markets...
@@ -172,72 +173,19 @@ function Select() {
                   </span>
                   <Box
                     sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
                     }}
                   >
-                    <Typography
-                      variant="caption"
-                      style={{
-                        fontSize: "9px",
-                        background: "#F0F0F0",
-                        color: "#16930C",
-                        padding: "4px",
-                        borderRadius: "5px",
-                        fontWeight: "500",
-                        marginRight: "10px",
-                      }}
-                    >
-                      Learn more
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      style={{
-                        fontSize: "9px",
-                        background: "#F0F0F0",
-                        color: "#16930C",
-                        padding: "4px",
-                        borderRadius: "5px",
-                        fontWeight: "500",
-                        marginRight: "10px",
-                      }}
-                    >
-                      Learn more
-                    </Typography>
-
-                    <Typography
-                      variant="caption"
-                      style={{
-                        fontSize: "9px",
-                        background: "#F0F0F0",
-                        color: "#16930C",
-                        padding: "4px",
-                        borderRadius: "5px",
-                        fontWeight: "500",
-                        marginRight: "10px",
-                      }}
-                    >
-                      Learn more
-                    </Typography>
+                    <BlueButton sx={{width:"100%"}} onClick={() => {router.push("/copytrading")}}>
+                      View More
+                    </BlueButton>
                   </Box>
                 </Box>
               </LandingCardContainer>
+              <br />
+              </>
             );
           })}
         </Box>
-        <BlueButton
-          sx={{
-            position: "absolute",
-            bottom: 65,
-            margin: "auto",
-            width: "95%",
-            ml: "2.5%",
-          }}
-        >
-          Grow $$
-        </BlueButton>
       </DefaultLayout>
     </>
   );

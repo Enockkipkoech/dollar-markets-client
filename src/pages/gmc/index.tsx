@@ -4,9 +4,9 @@ import Image from "next/image";
 import { Box, Button, Typography, styled } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { LandingCardContainer } from "@/styles/landing-styles";
-import router from "next/router";
-
+import { useRouter } from "next/router";
 function GMC() {
+  const router = useRouter();
   const article_data = [
     {
       title: "Copy trading",
@@ -147,6 +147,7 @@ function GMC() {
             width: "95%",
             ml: "2.5%",
           }}
+          onClick={() => {router.push("/gmc/select")}}
         >
           Grow $$
         </BlueButton>
