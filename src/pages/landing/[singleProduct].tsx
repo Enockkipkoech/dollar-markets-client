@@ -122,7 +122,12 @@ const Product = () => {
             </Box>
             <Button>
               <CloseIcon
-                sx={{ color: "#0063F5", width: "24px", cursor: "pointer" }}
+                sx={{
+                  color: "#0063F5",
+                  width: "24px",
+                  cursor: "pointer",
+                  borderRadius: "50%"
+                }}
               />
             </Button>
           </FlexRow>

@@ -97,7 +97,7 @@ export const LandingFooter = styled(Box)(() => ({
   marginTop: "20px",
   height: "auto",
   fontFamily: "Inter",
-  padding: "20px 0",
+  padding: "20px",
   backgroundColor: "#EAEAEA",
   gap: "10px"
 }));
