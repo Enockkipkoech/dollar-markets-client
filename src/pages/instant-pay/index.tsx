@@ -1,10 +1,10 @@
-import Explore from "@/components/instantPay/Explore";
+import { Explore, WelcomePage } from "@/components/instantPay";
 import React from "react";
 
 const InstantPay = () => {
   return (
     <div>
-      <Explore />
+      <WelcomePage />
     </div>
   );
 };

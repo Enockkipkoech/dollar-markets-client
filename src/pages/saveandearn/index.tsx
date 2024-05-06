@@ -7,19 +7,21 @@ import {
   Skeleton,
   SwipeableDrawer,
   Button,
-  Drawer,
+  Drawer
 } from "@mui/material";
 import * as React from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { CharacterInput, Container, PhoneInput } from "@/styles/Inputs";
+import { useRouter } from "next/router";
 
 function Otp(props: any) {
+  const router = useRouter();
   const SvgImage = styled("img")({
     maxWidth: "90%",
-    width: "300px",
+    width: "300px"
   });
   const StyledBox = styled("div")(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "light" ? "#fff" : "red",
+    backgroundColor: theme.palette.mode === "light" ? "#fff" : "red"
   }));
 
   const { window } = props;
@@ -40,7 +42,7 @@ function Otp(props: any) {
     borderRadius: 3,
     position: "absolute",
     top: 8,
-    left: "calc(50% - 15px)",
+    left: "calc(50% - 15px)"
   }));
 
   const drawerBleeding = 56;
@@ -67,7 +69,9 @@ function Otp(props: any) {
             Earn up to 6% interest p.a
           </MainTypo>
           <br />
-          <MiniTypo sx={{width:"50%", fontSize:"12px"}}>Kwachua madollar and earn. Easy free for you</MiniTypo>
+          <MiniTypo sx={{ width: "50%", fontSize: "12px" }}>
+            Kwachua madollar and earn. Easy free for you
+          </MiniTypo>
           <br />
           <br />
           <br />
@@ -93,7 +97,7 @@ function Otp(props: any) {
               }
             }}
             ModalProps={{
-              keepMounted: true,
+              keepMounted: true
             }}
           >
             <StyledBox
@@ -101,7 +105,7 @@ function Otp(props: any) {
                 borderTopLeftRadius: "28px",
                 borderTopRightRadius: "28px",
                 visibility: "visible",
-                minHeight: "400px",
+                minHeight: "400px"
               }}
             >
               <Puller />
@@ -118,7 +122,7 @@ function Otp(props: any) {
                   pl: 4,
                   fontSize: "20px",
                   color: "#000",
-                  textAlign: "left",
+                  textAlign: "left"
                 }}
               >
                 Get Started
@@ -129,7 +133,7 @@ function Otp(props: any) {
                   pl: 2,
                   fontSize: "14px",
                   color: "#415156",
-                  textAlign: "left",
+                  textAlign: "left"
                 }}
               >
                 Onboard to earn
@@ -141,7 +145,7 @@ function Otp(props: any) {
                   pl: 2,
                   fontSize: "14px",
                   color: "#000",
-                  textAlign: "left",
+                  textAlign: "left"
                 }}
               >
                 Phone Number
@@ -153,7 +157,7 @@ function Otp(props: any) {
                   alignItems: "center",
                   width: "90%",
                   margin: "auto",
-                  border: "1px ",
+                  border: "1px "
                 }}
               >
                 <PhoneInput />
@@ -168,24 +172,24 @@ function Otp(props: any) {
                     borderBottomLeftRadius: "0",
                     textTransform: "capitalize",
                     color: "#415156",
-                    fontSize: "12px",
+                    fontSize: "12px"
                   }}
                 >
                   send otp
                 </Button>
               </Box>
-              <br/>
+              <br />
               <MiniTypo
                 sx={{
                   pl: 2,
                   fontSize: "12px",
                   color: "#000",
-                  textAlign: "left",
+                  textAlign: "left"
                 }}
               >
                 We&apos;ve sent a OTP to your number.
               </MiniTypo>
-              <br/>
+              <br />
               <Container>
                 {[...Array(4)].map((_, index) => (
                   <CharacterInput
@@ -196,26 +200,42 @@ function Otp(props: any) {
                   />
                 ))}
               </Container>
-              <br/>
+              <br />
               <MiniTypo
                 sx={{
                   pl: 2,
                   fontSize: "10px",
                   color: "#706F6F",
-                  textAlign: "left",
+                  textAlign: "left"
                 }}
               >
                 Didn&apos;t receive code? Resend.
               </MiniTypo>
-              <BlueButton sx={{width:"90%", margin:"5%"}}>Continue</BlueButton>
-              <BlueButton sx={{width:"90%", margin:"5%", marginTop:"1%", color:"rgb(0,0,0,0.7)", background:"transparent", fontWeight:"400"}}>cancel</BlueButton>
+              <BlueButton
+                sx={{ width: "90%", margin: "5%" }}
+                onClick={() => router.push("/saveandearn/configure")}
+              >
+                Continue
+              </BlueButton>
+              <BlueButton
+                sx={{
+                  width: "90%",
+                  margin: "5%",
+                  marginTop: "1%",
+                  color: "rgb(0,0,0,0.7)",
+                  background: "transparent",
+                  fontWeight: "400"
+                }}
+              >
+                cancel
+              </BlueButton>
             </StyledBox>
             <StyledBox
               sx={{
                 px: 2,
                 pb: 2,
                 height: "100%",
-                overflow: "auto",
+                overflow: "auto"
               }}
             >
               <Skeleton variant="rounded" height="100%" />
