@@ -12,8 +12,10 @@ import {
 import * as React from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { CharacterInput, Container, PhoneInput } from "@/styles/Inputs";
+import { useRouter } from "next/router";
 
 function Otp(props: any) {
+  const router = useRouter();
   const SvgImage = styled("img")({
     maxWidth: "90%",
     width: "300px"
@@ -209,7 +211,10 @@ function Otp(props: any) {
               >
                 Didn&apos;t receive code? Resend.
               </MiniTypo>
-              <BlueButton sx={{ width: "90%", margin: "5%" }}>
+              <BlueButton
+                sx={{ width: "90%", margin: "5%" }}
+                onClick={() => router.push("/amount")}
+              >
                 Continue
               </BlueButton>
               <BlueButton
