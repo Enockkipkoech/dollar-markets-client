@@ -20,9 +20,7 @@ const Amount = () => {
   return (
     <DefaultLayout>
       {" "}
-      <Box
-        sx={{ background: "#F8F9FA", p: "2%", minHeight: "100vh", mt: "4%" }}
-      >
+      <Box sx={{ background: "#F8F9FA", p: "2%", mt: "4%" }}>
         <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
           <CardWhiteTypo>Welcome,</CardWhiteTypo>
           <BigWhiteTypo sx={{ mt: "4%" }}>
