@@ -10,6 +10,7 @@ import {
 import { Box, Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import React from "react";
+import { MarketAggregator } from "@/components/landing-section";
 
 const Product = () => {
   const currentDate = new Date();
@@ -100,14 +101,7 @@ const Product = () => {
           <MarketAggText>Market Aggregator</MarketAggText>
           <TimeTypo>Last updated: {timestamp}</TimeTypo>
         </FlexRow>
-        <TableWrapper>
-          <FlexRow>
-            <Box
-              sx={{ display: "flex", alignItems: "center", gap: "10px" }}
-            ></Box>
-            <Box> Box</Box>
-          </FlexRow>
-        </TableWrapper>
+        <MarketAggregator />
         <TableWrapper>
           <FlexRow style={{ width: "100%" }}>
             <Box
