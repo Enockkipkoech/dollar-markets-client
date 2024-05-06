@@ -1,107 +1,113 @@
-import { SavingsCard, WithBackgroundImg, FlexRowItems, CardTexts, CardButton, FlexColumnItems } from "@/styles/account-styles";
-import React, {useState} from "react";
+import {
+  SavingsCard,
+  WithBackgroundImg,
+  FlexRowItems,
+  CardTexts,
+  CardButton,
+  FlexColumnItems,
+} from "@/styles/account-styles";
+import React, { useState } from "react";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import SuccessModal from "./modals/successModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
 
 function BalanceCard() {
-    const [hideSavings, setHideSavings] = useState(false);
+  const [hideSavings, setHideSavings] = useState(false);
 
-    const [isConfirmWithdrawModalOpen, setIsConfirmWithdrawModalOpen] =
-      useState(false);
-    const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-    const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>("");
-    const [txId, setTxId] = useState<string | number>();
-  
-    const toggleConfirmWithdrawModal = (newOpen: boolean) => () => {
-      setIsConfirmWithdrawModalOpen(newOpen);
-    };
-  
-    const toggleSuccessModal = ({
-      Amount,
-      TxId,
-    }: {
-      Amount: string | number;
-      TxId: string | number;
-    }) => {
-      if (Amount && TxId) {
-        setIsConfirmWithdrawModalOpen((prev) => !prev);
-        setIsSuccessModalOpen((prev) => !prev);
-  
-        setTxId(TxId);
-      }
-    };
-  
-    const handleHideSavings = () => {
-      setHideSavings((prev) => !prev);
-    };
+  const [isConfirmWithdrawModalOpen, setIsConfirmWithdrawModalOpen] =
+    useState(false);
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>("");
+  const [txId, setTxId] = useState<string | number>();
+
+  const toggleConfirmWithdrawModal = (newOpen: boolean) => () => {
+    setIsConfirmWithdrawModalOpen(newOpen);
+  };
+
+  const toggleSuccessModal = ({
+    Amount,
+    TxId,
+  }: {
+    Amount: string | number;
+    TxId: string | number;
+  }) => {
+    if (Amount && TxId) {
+      setIsConfirmWithdrawModalOpen((prev) => !prev);
+      setIsSuccessModalOpen((prev) => !prev);
+
+      setTxId(TxId);
+    }
+  };
+
+  const handleHideSavings = () => {
+    setHideSavings((prev) => !prev);
+  };
   return (
     <>
-    <SavingsCard>
-      <WithBackgroundImg>
-        <FlexRowItems sx={{ justifyContent: "space-between" }}>
-          <CardTexts>
-            <span className="smallText">Savings</span>
-            <FlexRowItems sx={{ gap: "10px", alignItems: "center" }}>
-              <span className="bigText">KES.7,630.0</span>
-              <RemoveRedEyeOutlinedIcon
-                fontSize="small"
-                sx={{ color: "#000", cursor: "pointer" }}
-              />
-            </FlexRowItems>
-          </CardTexts>
+      <SavingsCard>
+        <WithBackgroundImg>
+          <FlexRowItems sx={{ justifyContent: "space-between" }}>
+            <CardTexts>
+              <span className="smallText">Savings</span>
+              <FlexRowItems sx={{ gap: "10px", alignItems: "center" }}>
+                <span className="bigText">KES.7,630.0</span>
+                <RemoveRedEyeOutlinedIcon
+                  fontSize="small"
+                  sx={{ color: "#000", cursor: "pointer" }}
+                />
+              </FlexRowItems>
+            </CardTexts>
 
-          <CardTexts>
-            <span className="smallText">Savings</span>
-            <FlexRowItems sx={{ gap: "10px" }}>
-              <span className="bigText">KES.7,630.0</span>
-            </FlexRowItems>
-          </CardTexts>
-        </FlexRowItems>
-        <FlexRowItems sx={{ justifyContent: "space-between" }}>
-          <FlexRowItems sx={{ gap: "8px" }}>
-            <CardButton onClick={toggleConfirmWithdrawModal(true)}>
-              <FlexColumnItems sx={{ alignItems: "center" }}>
-                <img src="/WithdrawIcon.svg" alt="-" />
-                <span>Withdraw</span>
-              </FlexColumnItems>
-            </CardButton>
-            <CardButton>
-              <FlexColumnItems sx={{ alignItems: "center" }}>
-                <img src="/Optouticon.svg" alt="-" />
-                <span>Opt out</span>
-              </FlexColumnItems>
-            </CardButton>
+            <CardTexts>
+              <span className="smallText">Savings</span>
+              <FlexRowItems sx={{ gap: "10px" }}>
+                <span className="bigText">KES.7,630.0</span>
+              </FlexRowItems>
+            </CardTexts>
           </FlexRowItems>
-          <img src="Coins.svg" alt="" />
-        </FlexRowItems>
-      </WithBackgroundImg>
-    </SavingsCard>
+          <FlexRowItems sx={{ justifyContent: "space-between" }}>
+            <FlexRowItems sx={{ gap: "8px" }}>
+              <CardButton onClick={toggleConfirmWithdrawModal(true)}>
+                <FlexColumnItems sx={{ alignItems: "center" }}>
+                  <img src="/WithdrawIcon.svg" alt="-" />
+                  <span>Withdraw</span>
+                </FlexColumnItems>
+              </CardButton>
+              <CardButton>
+                <FlexColumnItems sx={{ alignItems: "center" }}>
+                  <img src="/Optouticon.svg" alt="-" />
+                  <span>Opt out</span>
+                </FlexColumnItems>
+              </CardButton>
+            </FlexRowItems>
+            <img src="/Coins.svg" alt="" />
+          </FlexRowItems>
+        </WithBackgroundImg>
+      </SavingsCard>
 
-
-    {isSuccessModalOpen && (
-          <SuccessModal
-            onClose={() => setIsSuccessModalOpen(false)}
-            TxId={txId}
-            successMessage={
-              "Withdraw Kes. " +
-              withdrawalAmount +
-              " from your savings account success."
-            }
-          />
-        )}
-
-        <ConfirmWithDrawModal
-          onClose={toggleConfirmWithdrawModal(false)}
-          onOpen={toggleConfirmWithdrawModal(true)}
-          onSuccessfulWithdrawal={() =>
-            toggleSuccessModal({ Amount: withdrawalAmount, TxId: 1234 })
+      {isSuccessModalOpen && (
+        <SuccessModal
+          onClose={() => setIsSuccessModalOpen(false)}
+          TxId={txId}
+          successMessage={
+            "Withdraw Kes. " +
+            withdrawalAmount +
+            " from your savings account success."
           }
-          isConfirmWithdrawModalOpen={isConfirmWithdrawModalOpen}
-          setIsConfirmWithdrawModalOpen={setIsConfirmWithdrawModalOpen}
-          withdrawalAmount={withdrawalAmount}
-          setWithdrawalAmount={setWithdrawalAmount}
         />
+      )}
+
+      <ConfirmWithDrawModal
+        onClose={toggleConfirmWithdrawModal(false)}
+        onOpen={toggleConfirmWithdrawModal(true)}
+        onSuccessfulWithdrawal={() =>
+          toggleSuccessModal({ Amount: withdrawalAmount, TxId: 1234 })
+        }
+        isConfirmWithdrawModalOpen={isConfirmWithdrawModalOpen}
+        setIsConfirmWithdrawModalOpen={setIsConfirmWithdrawModalOpen}
+        withdrawalAmount={withdrawalAmount}
+        setWithdrawalAmount={setWithdrawalAmount}
+      />
     </>
   );
 }

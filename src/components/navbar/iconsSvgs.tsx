@@ -67,7 +67,7 @@ export const WalletIcon = ({ fillColor }: IconProps) => {
   );
 };
 
-export const DiscoverIcon = ({ fillColor }: IconProps) => {
+export const ExploreIcon = ({ fillColor }: IconProps) => {
   return (
     <svg
       width="23"
