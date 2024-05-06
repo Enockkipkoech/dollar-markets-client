@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { BottomNavbarWrapper, IconAndTextWrapper } from "@/styles/navstyles";
+import React, { useEffect, useState } from "react";
+import { BottomNavbarWrapper, IconAndTextWrapper } from "@/styles/navbar-styles/navstyles";
 import {
-  DiscoverIcon,
+  ExploreIcon,
   EarnIcon,
   HomeIcon,
   SocialsIcon,
@@ -11,18 +11,26 @@ import { useRouter } from "next/router";
 
 const BottomNavbar = () => {
   const router = useRouter();
-  const [activeItem, setActiveItem] = useState("Wallet");
+  const [activeItem, setActiveItem] = useState("FX Data");
   const navItems = [
-    { Icon: HomeIcon, label: "Home", link:"/" },
-    { Icon: EarnIcon, label: "Earn", link:"/amount" },
-    { Icon: WalletIcon, label: "Wallet", link:"/configure" },
-    { Icon: DiscoverIcon, label: "Discover", link:"/instant-pay" },
-    { Icon: SocialsIcon, label: "Social" , link:"/earn"},
+    { Icon: HomeIcon, label: "FX Data", link: "/" },
+    { Icon: EarnIcon, label: "Earn", link: "/amount" },
+    { Icon: WalletIcon, label: "Crypto", link: "/configure" },
+    { Icon: ExploreIcon, label: "Explore", link: "/instant-pay" },
   ];
 
   const handleItemClick = (label: string) => {
     setActiveItem(label);
   };
+
+  //useEffect to check the active route and set the activeItem
+  useEffect(() => {
+    const path = router.pathname;
+    const active = navItems.find((item) => item.link === path);
+    if (active) {
+      setActiveItem(active.label);
+    }
+  }, [activeItem, router]);
 
   return (
     <BottomNavbarWrapper>
@@ -30,8 +38,8 @@ const BottomNavbar = () => {
         <IconAndTextWrapper
           key={index}
           onClick={() => {
-            handleItemClick(item.label)
-            router.push(item.link)
+            handleItemClick(item.label);
+            router.push(item.link);
           }}
         >
           <item.Icon fillColor={item.label === activeItem ? "#0063F5" : ""} />

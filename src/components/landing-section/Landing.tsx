@@ -10,14 +10,14 @@ import {
   LandingCardContainer,
   LandingFooter,
   LandingWrapper,
-  SliderContainer
+  SliderContainer,
 } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import { ProTraderCard } from "@/styles/traders-styles";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexRowItems, FlexColumnItems } from "@/styles/account-styles";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { NavContainer, NavWrapper } from "@/styles/nav-styles";
+import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
 import Image from "next/image";
 const Landing = () => {
   const router = useRouter();
@@ -25,34 +25,6 @@ const Landing = () => {
 
   return (
     <DefaultLayout pageTitle="Landing Page">
-      <NavContainer>
-        <NavWrapper>
-          <img src="/Logo.svg" alt="logo" />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "20px"
-            }}
-          >
-            <Image
-              src="/nav/arrow.svg"
-              alt="menu icon"
-              width={20}
-              height={20}
-            />
-
-            <Image
-              src="/nav/wallet.svg"
-              alt="menu icon"
-              width={20}
-              height={20}
-            />
-
-            <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20} />
-          </Box>
-        </NavWrapper>
-      </NavContainer>
       <LandingWrapper>
         <ImageContainer src="/landing/landing.svg" alt="profi<le" />
         <h1>
@@ -93,7 +65,7 @@ const Landing = () => {
                   width: "52px",
                   m: 0,
                   height: "100%",
-                  ":hover": { background: "#0063F5" }
+                  ":hover": { background: "#0063F5" },
                 }}
               >
                 View
@@ -105,7 +77,7 @@ const Landing = () => {
                 height: "50px",
                 alignItems: "center",
                 padding: "0 10px",
-                justifyContent: "space-between"
+                justifyContent: "space-between",
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -128,7 +100,7 @@ const Landing = () => {
               sx={{
                 padding: "0 10px",
                 justifyContent: "space-between",
-                mt: "15px"
+                mt: "15px",
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -173,7 +145,7 @@ const Landing = () => {
                   width: "52px",
                   m: 0,
                   height: "100%",
-                  ":hover": { background: "#0063F5" }
+                  ":hover": { background: "#0063F5" },
                 }}
               >
                 View
@@ -185,7 +157,7 @@ const Landing = () => {
                 height: "50px",
                 alignItems: "center",
                 padding: "0 10px",
-                justifyContent: "space-between"
+                justifyContent: "space-between",
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -208,7 +180,7 @@ const Landing = () => {
               sx={{
                 padding: "0 10px",
                 justifyContent: "space-between",
-                mt: "15px"
+                mt: "15px",
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -246,7 +218,7 @@ const Landing = () => {
               gap: "5px",
               justifyContent: "start",
               alignItems: "start",
-              height: "100%"
+              height: "100%",
             }}
           >
             <span className="sub-header">Copy trading</span>
@@ -264,7 +236,7 @@ const Landing = () => {
                 color: "#fff",
                 textTransform: "none",
 
-                ":hover": { background: "#0063F5" }
+                ":hover": { background: "#0063F5" },
               }}
             >
               View More
