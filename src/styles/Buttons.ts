@@ -21,3 +21,19 @@ export const WhiteButton = styled(Button)({
   lineHeight: "14.06px",
   textTransform: "capitalize",
 });
+
+export const RedButton = styled(Button)(() => ({
+  width: "100%",
+  borderRadius: "10px",
+  textTransform: "none",
+  height: "50px",
+  fontWeight: "400",
+  fontFamily: "Inter",
+  fontSize: "14px",
+  background: "#E73F3F",
+  color: "#FFFFFF",
+
+  ":hover": {
+    background: "#E73F3F",
+  },
+}));

@@ -87,17 +87,16 @@ const PeopleAreEarning = () => {
         >
           Yes
         </BlueButton>
-
-        <OtpModal
-          isOtpModalOpen={isOtpModalOpen}
-          onClose={toggleOtpWithdrawModal(false)}
-          onOpen={toggleOtpWithdrawModal(true)}
-          phoneNumber={phoneNumber}
-          setPhoneNumber={setPhoneNumber}
-          OtpValue={OtpValue}
-          setOtpValue={setOtpValue}
-        />
       </PeopleEarninWrapper>
+      <OtpModal
+        isOtpModalOpen={isOtpModalOpen}
+        onClose={toggleOtpWithdrawModal(false)}
+        onOpen={toggleOtpWithdrawModal(true)}
+        phoneNumber={phoneNumber}
+        setPhoneNumber={setPhoneNumber}
+        OtpValue={OtpValue}
+        setOtpValue={setOtpValue}
+      />
     </DefaultLayout>
   );
 };
