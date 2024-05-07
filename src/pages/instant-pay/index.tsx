@@ -1,4 +1,4 @@
-import { Explore, WelcomePage } from "@/components/instantPay";
+import { WelcomePage } from "@/components/instantPay";
 import React from "react";
 
 const InstantPay = () => {
