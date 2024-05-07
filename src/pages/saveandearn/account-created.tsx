@@ -16,15 +16,16 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 import SuccessModal from "@/components/modals/successModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
 import BalanceCard from "@/components/BalanceCard";
+import OptOutModal from "@/components/modals/optOutModal";
 
 const AccountCreated = () => {
   const [hideSavings, setHideSavings] = useState(false);
-
   const [isConfirmWithdrawModalOpen, setIsConfirmWithdrawModalOpen] =
     useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>("");
   const [txId, setTxId] = useState<string | number>();
+  const [openOptOutModal, setOpenOptOutModal] = useState(false);
 
   const toggleConfirmWithdrawModal = (newOpen: boolean) => () => {
     setIsConfirmWithdrawModalOpen(newOpen);
