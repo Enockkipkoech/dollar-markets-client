@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import {
   BottomNavbarWrapper,
-  IconAndTextWrapper,
+  IconAndTextWrapper
 } from "@/styles/navbar-styles/navstyles";
 import {
   ExploreIcon,
   EarnIcon,
   HomeIcon,
   SocialsIcon,
-  WalletIcon,
+  WalletIcon
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
-
+// bottom navbar component
 const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("FX Data");
@@ -19,7 +19,7 @@ const BottomNavbar = () => {
     { Icon: HomeIcon, label: "FX Data", link: "/" },
     { Icon: EarnIcon, label: "Earn", link: "/amount" },
     { Icon: WalletIcon, label: "Crypto", link: "/copytrading/super" },
-    { Icon: ExploreIcon, label: "Explore", link: "/Content/save" },
+    { Icon: ExploreIcon, label: "Explore", link: "/Content/save" }
   ];
 
   const handleItemClick = (label: string) => {
