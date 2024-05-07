@@ -15,9 +15,9 @@ export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
 
   const Data = [
-    { id: 1, name: "kenya", title: "Kenya" },
-    { id: 2, name: "uganda", title: "Uganda" },
-    { id: 3, name: "rwanda", title: "Rwanda" }
+    { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
+    { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
   const rowsData = [
@@ -125,10 +125,10 @@ export default function MarketAggregator() {
               onClick={() => setActiveTab(item.name)}
             >
               <img
-                src="/landing/kenya.svg"
+                src={item.icon.toString()}
                 alt="country"
-                style={{ width: "10px", height: "10px" }}
-              />{" "}
+                style={{ width: "11px", height: "11px" }}
+              />
               {item.title}
             </CountryBtn>
           ))}
@@ -139,7 +139,7 @@ export default function MarketAggregator() {
             display: "flex",
             alignItems: "center",
             gap: "5px",
-            fontSize: "11px",
+            fontSize: "13px",
             fontWeight: "500",
             color: "#6C6C6C",
             padding: "0 4px"
@@ -149,7 +149,7 @@ export default function MarketAggregator() {
           <img
             src="/landing/drop.svg"
             alt="drop"
-            style={{ width: "10px", height: "6px" }}
+            style={{ width: "11px", height: "8px" }}
           />
         </Box>
       </FlexRow>
