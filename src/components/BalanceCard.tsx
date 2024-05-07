@@ -10,6 +10,7 @@ import React, { useState } from "react";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import SuccessModal from "./modals/successModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
+import OptOutModal from "./modals/optOutModal";
 
 function BalanceCard() {
   const [hideSavings, setHideSavings] = useState(false);
@@ -19,6 +20,7 @@ function BalanceCard() {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [withdrawalAmount, setWithdrawalAmount] = useState<string | number>("");
   const [txId, setTxId] = useState<string | number>();
+  const [openOptOutModal, setOpenOptOutModal] = useState(false);
 
   const toggleConfirmWithdrawModal = (newOpen: boolean) => () => {
     setIsConfirmWithdrawModalOpen(newOpen);
@@ -37,6 +39,10 @@ function BalanceCard() {
 
       setTxId(TxId);
     }
+  };
+
+  const toggleOptOutModal = () => {
+    setOpenOptOutModal((prev) => !prev);
   };
 
   const handleHideSavings = () => {
@@ -73,7 +79,7 @@ function BalanceCard() {
                   <span>Withdraw</span>
                 </FlexColumnItems>
               </CardButton>
-              <CardButton>
+              <CardButton onClick={toggleOptOutModal}>
                 <FlexColumnItems sx={{ alignItems: "center" }}>
                   <img src="/Optouticon.svg" alt="-" />
                   <span>Opt out</span>
@@ -108,6 +114,14 @@ function BalanceCard() {
         withdrawalAmount={withdrawalAmount}
         setWithdrawalAmount={setWithdrawalAmount}
       />
+
+      {openOptOutModal && (
+        <OptOutModal
+          onClose={() => setOpenOptOutModal(false)}
+          //TODO: dynamically replace John Doe to the current trader
+          optOutMessage="We are sad to see you leave save and earn..."
+        />
+      )}
     </>
   );
 }
