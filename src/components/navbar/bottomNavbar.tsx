@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { BottomNavbarWrapper, IconAndTextWrapper } from "@/styles/navbar-styles/navstyles";
+import {
+  BottomNavbarWrapper,
+  IconAndTextWrapper,
+} from "@/styles/navbar-styles/navstyles";
 import {
   ExploreIcon,
   EarnIcon,
@@ -15,8 +18,8 @@ const BottomNavbar = () => {
   const navItems = [
     { Icon: HomeIcon, label: "FX Data", link: "/" },
     { Icon: EarnIcon, label: "Earn", link: "/amount" },
-    { Icon: WalletIcon, label: "Crypto", link: "/configure" },
-    { Icon: ExploreIcon, label: "Explore", link: "/Content/save" }
+    { Icon: WalletIcon, label: "Crypto", link: "/copytrading/super" },
+    { Icon: ExploreIcon, label: "Explore", link: "/Content/save" },
   ];
 
   const handleItemClick = (label: string) => {
@@ -29,6 +32,10 @@ const BottomNavbar = () => {
     const active = navItems.find((item) => item.link === path);
     if (active) {
       setActiveItem(active.label);
+    } else if (path.startsWith("/copytrading")) {
+      setActiveItem("Crypto");
+    } else {
+      setActiveItem("");
     }
   }, [activeItem, router]);
 
