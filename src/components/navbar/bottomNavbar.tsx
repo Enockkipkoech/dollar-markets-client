@@ -34,6 +34,8 @@ const BottomNavbar = () => {
       setActiveItem(active.label);
     } else if (path.startsWith("/copytrading")) {
       setActiveItem("Crypto");
+    } else if (path.startsWith("/Content")) {
+      setActiveItem("Explore");
     } else {
       setActiveItem("");
     }
