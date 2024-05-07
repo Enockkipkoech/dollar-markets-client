@@ -17,8 +17,6 @@ import { ProTraderCard } from "@/styles/traders-styles";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexRowItems, FlexColumnItems } from "@/styles/account-styles";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
-import Image from "next/image";
 const Landing = () => {
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
