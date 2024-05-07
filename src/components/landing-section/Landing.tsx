@@ -239,6 +239,7 @@ const Landing = () => {
 
                 ":hover": { background: "#0063F5" }
               }}
+              onClick={() => router.push("/Content/Read/explore")}
             >
               View More
             </Button>
