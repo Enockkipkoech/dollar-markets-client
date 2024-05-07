@@ -123,6 +123,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
           <CustomTextField
             type="text"
             value={phoneNumber}
+            placeholder="Enter number"
             onChange={(e) => setPhoneNumber(e.target.value)}
             sx={{
               ".MuiInputBase-root": {

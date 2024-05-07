@@ -24,8 +24,10 @@ import {
   Bar,
   BarChart,
 } from "recharts";
-import { BlueButton } from "@/styles/Buttons";
+import { BlueButton, RedButton } from "@/styles/Buttons";
 import { PnLIcon } from "../../../public/PnlIcon";
+import CopyTraderModal from "@/components/modals/copyTraderModal";
+import OptOutModal from "@/components/modals/optOutModal";
 
 //custom image url
 const image = "https://source.unsplash.com/1000x1000/?lady";
@@ -149,6 +151,22 @@ const TraderSingle = () => {
   const [winAmount, setWinAmount] = useState(4564);
   const [lossAmount, setLossAmount] = useState(454);
 
+  const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
+  const [copyTradingAmount, setCopyTradingAmount] = useState("");
+  const [isTraderCopied, setIsTraderCopied] = useState(false);
+
+  const [openOptOutModal, setOpenOptOutModal] = useState(false);
+
+  const toggleOptOutModal = () => {
+    if (isTraderCopied) {
+      setOpenOptOutModal(true);
+    }
+  };
+
+  const toggleCopyTraderModal = (state: boolean) => {
+    setIsCopyTraderModalOpen(state);
+  };
+
   //get linear progress value with win and loss amount
   const getLinearProgressValue = () => {
     const total = winAmount + lossAmount;
@@ -167,7 +185,21 @@ const TraderSingle = () => {
             <FlexRowItems>
               <img src={image} alt="profile" />
               <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                <span className="name">John Doe</span>
+                <FlexRowItems>
+                  <span className="name">John Doe</span>
+                  {isTraderCopied && (
+                    <span
+                      className="gray-tag-box"
+                      style={{
+                        fontSize: "9px",
+                        color: "#585858",
+                        marginLeft: "6px",
+                      }}
+                    >
+                      copied
+                    </span>
+                  )}
+                </FlexRowItems>
                 <span className="followers">AUM: 500</span>
               </FlexColumnItems>
             </FlexRowItems>
@@ -450,22 +482,55 @@ const TraderSingle = () => {
           </Box>
         </TraderSinglePermance>
 
-        <BlueButton
-          sx={{
-            position: "fixed",
-            bottom: "calc(57px + 10px)",
-            width: "90%",
-            left: "50%",
-            transform: "translateX(-50%)",
+        {!isTraderCopied ? (
+          <BlueButton
+            sx={{
+              position: "fixed",
+              bottom: "calc(57px + 10px)",
+              width: "90%",
+              left: "50%",
+              transform: "translateX(-50%)",
 
-            ":hover": {
-              background: "#1D6FF2",
-            },
-          }}
-        >
-          Copy
-        </BlueButton>
+              ":hover": {
+                background: "#1D6FF2",
+              },
+            }}
+            onClick={() => toggleCopyTraderModal(true)}
+          >
+            Copy
+          </BlueButton>
+        ) : (
+          <RedButton
+            sx={{
+              position: "fixed",
+              bottom: "calc(57px + 10px)",
+              width: "90%",
+              left: "50%",
+              transform: "translateX(-50%)",
+            }}
+            onClick={() => toggleOptOutModal()}
+          >
+            Opt Out
+          </RedButton>
+        )}
       </OurProTradersWrapper>
+
+      <CopyTraderModal
+        isCopyTraderModalOpen={isCopyTraderModalOpen}
+        onClose={() => toggleCopyTraderModal(false)}
+        onOpen={() => toggleCopyTraderModal(true)}
+        copyTradingAmount={copyTradingAmount}
+        setCopyTradingAmount={setCopyTradingAmount}
+        setIsTraderCopied={setIsTraderCopied}
+      />
+
+      {openOptOutModal && (
+        <OptOutModal
+          onClose={() => setOpenOptOutModal(false)}
+          //TODO: dynamically replace John Doe to the current trader
+          optOutMessage="You are initiating to cancel copy trading from John Doe."
+        />
+      )}
     </DefaultLayout>
   );
 };

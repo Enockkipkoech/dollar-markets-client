@@ -12,23 +12,28 @@ import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { SubPagesWrapper } from "@/styles/common-styles";
+import { useRouter } from "next/router";
 
 const Menu = [
   {
     title: "deposit",
     icon: "/explorer/deposit.svg",
+    path: "/copytrading/deposit",
   },
   {
     title: "withdraw",
     icon: "/explorer/widthraw.svg",
+    path: "",
   },
   {
     title: "transfer",
     icon: "/explorer/transfer.svg",
+    path: "",
   },
   {
     title: "history",
     icon: "/explorer/history.svg",
+    path: "",
   },
 ];
 
@@ -57,6 +62,7 @@ const BalanceCardWrapper = ({ children }: { children: React.ReactNode }) => {
 };
 
 const AccountCreated = () => {
+  const router = useRouter();
   return (
     <DefaultLayout>
       <SubPagesWrapper>
@@ -90,6 +96,7 @@ const AccountCreated = () => {
                   cursor: "pointer",
                   boxShadow: "0px 2px 4px 0px #00000013",
                 }}
+                onClick={() => router.push(item.path)}
               >
                 <Image src={item.icon} width={32} height={32} alt="" />
                 <Box
@@ -125,7 +132,6 @@ const AccountCreated = () => {
             <BlackTypo>Deposit from M-Pesa</BlackTypo>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center" }}>
-            {" "}
             <GreyTypo>Recommended</GreyTypo>
             <KeyboardArrowRightIcon
               sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
