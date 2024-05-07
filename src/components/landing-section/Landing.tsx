@@ -10,7 +10,7 @@ import {
   LandingCardContainer,
   LandingFooter,
   LandingWrapper,
-  SliderContainer,
+  SliderContainer
 } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import { ProTraderCard } from "@/styles/traders-styles";
@@ -65,8 +65,9 @@ const Landing = () => {
                   width: "52px",
                   m: 0,
                   height: "100%",
-                  ":hover": { background: "#0063F5" },
+                  ":hover": { background: "#0063F5" }
                 }}
+                onClick={() => router.push("/copytrading/super")}
               >
                 View
               </BlueButton>
@@ -77,7 +78,7 @@ const Landing = () => {
                 height: "50px",
                 alignItems: "center",
                 padding: "0 10px",
-                justifyContent: "space-between",
+                justifyContent: "space-between"
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -100,7 +101,7 @@ const Landing = () => {
               sx={{
                 padding: "0 10px",
                 justifyContent: "space-between",
-                mt: "15px",
+                mt: "15px"
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -145,7 +146,7 @@ const Landing = () => {
                   width: "52px",
                   m: 0,
                   height: "100%",
-                  ":hover": { background: "#0063F5" },
+                  ":hover": { background: "#0063F5" }
                 }}
               >
                 View
@@ -157,7 +158,7 @@ const Landing = () => {
                 height: "50px",
                 alignItems: "center",
                 padding: "0 10px",
-                justifyContent: "space-between",
+                justifyContent: "space-between"
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -180,7 +181,7 @@ const Landing = () => {
               sx={{
                 padding: "0 10px",
                 justifyContent: "space-between",
-                mt: "15px",
+                mt: "15px"
               }}
             >
               <FlexColumnItems sx={{ gap: "5px" }}>
@@ -218,7 +219,7 @@ const Landing = () => {
               gap: "5px",
               justifyContent: "start",
               alignItems: "start",
-              height: "100%",
+              height: "100%"
             }}
           >
             <span className="sub-header">Copy trading</span>
@@ -236,8 +237,9 @@ const Landing = () => {
                 color: "#fff",
                 textTransform: "none",
 
-                ":hover": { background: "#0063F5" },
+                ":hover": { background: "#0063F5" }
               }}
+              onClick={() => router.push("/Content/Read/explore")}
             >
               View More
             </Button>

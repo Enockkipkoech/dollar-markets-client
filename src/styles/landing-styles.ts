@@ -239,7 +239,7 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   borderRadius: "5px",
   backgroundColor: "#EAEAEA",
   cursor: "pointer",
-  fontSize: "11px",
+  fontSize: "12px",
   fontWeight: "500",
   padding: "2px, 9px, 2px, 9px",
   textTransform: "none",
