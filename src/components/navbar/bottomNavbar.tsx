@@ -11,7 +11,7 @@ import {
   WalletIcon
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
-// bottom navbar component
+
 const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("FX Data");
