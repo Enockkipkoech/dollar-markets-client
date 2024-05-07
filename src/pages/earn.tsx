@@ -21,7 +21,7 @@ function Earn() {
           </Typography>
           <Box
             onClick={() => {
-              router.push("/gmc");
+              router.push("/mmc");
             }}
             sx={{
               width: "100%",
