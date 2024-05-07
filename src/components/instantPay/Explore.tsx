@@ -26,20 +26,20 @@ const Explore = () => {
   const Menu: ExploreProps[] = [
     {
       title: "deposit",
-      icon: Deposit,
+      icon: Deposit
     },
     {
       title: "withdraw",
-      icon: Withdraw,
+      icon: Withdraw
     },
     {
       title: "transfer",
-      icon: Transfer,
+      icon: Transfer
     },
     {
       title: "history",
-      icon: History,
-    },
+      icon: History
+    }
   ];
 
   const data = [
@@ -47,28 +47,28 @@ const Explore = () => {
       amount: "KES. 28,000",
       duration: "1-2 Hrs",
       exchange: "Binance P2P",
-      rate: "Ksh 140.00= $1.00",
+      rate: "Ksh 140.00= $1.00"
     },
     {
       amount: "KES. 28,000",
       duration: "1 Day",
       exchange: "Card",
-      rate: "Ksh 140.00= $1.00",
+      rate: "Ksh 140.00= $1.00"
     },
     {
       amount: "KES. 28,000",
       duration: "1 Day",
       exchange: "Card",
-      rate: "Ksh 140.00= $1.00",
-    },
+      rate: "Ksh 140.00= $1.00"
+    }
   ];
   const transactions = [
     {
       title: "Total Balance",
       amountKsh: "Ksh 87, 092.65",
       amount$: "$ 52,325",
-      change: "KES 624(+0.23%) Today",
-    },
+      change: "KES 624(+0.23%) Today"
+    }
   ];
   return (
     <DefaultLayout>
@@ -126,7 +126,7 @@ const Explore = () => {
                   width: "95%",
                   margin: "auto",
                   gap: "5px",
-                  cursor: "pointer",
+                  cursor: "pointer"
                 }}
               >
                 <Image src={item.icon} width={32} height={32} alt="" />
@@ -135,7 +135,7 @@ const Explore = () => {
                     color: "#6C757D",
                     fontFamily: "Roboto",
                     fontWeight: "400",
-                    fontSize: "12px",
+                    fontSize: "12px"
                   }}
                 >
                   {item.title}
@@ -153,7 +153,7 @@ const Explore = () => {
             display: "flex",
             borderRadius: "12px",
             boxShadow: "rgba(0, 0, 0, 0.075)",
-            justifyContent: "space-between",
+            justifyContent: "space-between"
           }}
         >
           <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
@@ -184,7 +184,7 @@ const Explore = () => {
                 fontSize: "12px",
                 justifyContent: "center",
                 fontWeight: "400",
-                fontFamily: "Roboto",
+                fontFamily: "Roboto"
               }}
             >
               KES. 28,000
@@ -203,7 +203,7 @@ const Explore = () => {
                 justifyContent: "center",
                 gap: "5px",
                 paddingLeft: "10px",
-                fontFamily: "Roboto",
+                fontFamily: "Roboto"
               }}
             >
               <Box
@@ -211,13 +211,13 @@ const Explore = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  gap: "35px",
+                  gap: "35px"
                 }}
               >
                 <Box
                   sx={{
                     fontSize: "15px",
-                    fontWeight: "700",
+                    fontWeight: "700"
                   }}
                 >
                   Instant
@@ -235,7 +235,7 @@ const Explore = () => {
                     fontWeight: "400",
                     fontFamily: "Roboto",
                     borderRadius: "5px",
-                    gap: "5px",
+                    gap: "5px"
                   }}
                 >
                   {/* buttons */}
@@ -247,7 +247,7 @@ const Explore = () => {
               <Box
                 sx={{
                   fontWeight: "400",
-                  fontSize: "12px",
+                  fontSize: "12px"
                 }}
               >
                 Ksh 140.00= $1.00
@@ -266,7 +266,7 @@ const Explore = () => {
                 fontSize: "12px",
                 justifyContent: "center",
                 fontWeight: "400",
-                fontFamily: "Roboto",
+                fontFamily: "Roboto"
               }}
             >
               $ 200.00
@@ -288,7 +288,7 @@ const Explore = () => {
                   justifyContent: "center",
                   fontWeight: "400",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5",
+                  border: "1px solid #116DF5"
                 }}
               >
                 {item.amount}
@@ -308,7 +308,7 @@ const Explore = () => {
                   gap: "5px",
                   paddingLeft: "10px",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5",
+                  border: "1px solid #116DF5"
                 }}
               >
                 <Box
@@ -316,14 +316,14 @@ const Explore = () => {
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    gap: "35px",
+                    gap: "35px"
                   }}
                 >
                   <Box
                     sx={{
                       fontSize: "15px",
                       fontWeight: "700",
-                      color: "#116DF5",
+                      color: "#116DF5"
                     }}
                   >
                     {item.duration}
@@ -334,7 +334,7 @@ const Explore = () => {
                       fontSize: "12px",
                       justifyContent: "center",
                       fontWeight: "400",
-                      fontFamily: "Roboto",
+                      fontFamily: "Roboto"
                     }}
                   >
                     {item.exchange}
@@ -344,7 +344,7 @@ const Explore = () => {
                 <Box
                   sx={{
                     fontWeight: "400",
-                    fontSize: "12px",
+                    fontSize: "12px"
                   }}
                 >
                   {item.rate}
@@ -364,7 +364,7 @@ const Explore = () => {
                   justifyContent: "center",
                   fontWeight: "400",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5",
+                  border: "1px solid #116DF5"
                 }}
               >
                 $ 200.00
