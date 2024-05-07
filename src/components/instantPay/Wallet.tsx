@@ -19,11 +19,18 @@ import Image from "next/image";
 import CloseIcon from "@mui/icons-material/Close";
 import { CharacterInput, PhoneInput } from "@/styles/Inputs";
 import { useRouter } from "next/router";
+import OtpModal from "@/components/modals/otpModal";
 
 const WelcomePage = (props: any) => {
   const [open, setOpen] = React.useState(false);
   const [value, setValue] = React.useState("");
+  const [isOtpModalOpen, setIsOtpModalOpen] = React.useState(false);
+  const [phoneNumber, setPhoneNumber] = React.useState("");
+  const [OtpValue, setOtpValue] = React.useState("");
   const router = useRouter();
+  const toggleOtpWithdrawModal = (newOpen: boolean) => () => {
+    setIsOtpModalOpen(newOpen);
+  };
   const { window } = props;
   const container =
     window !== undefined ? () => window().document.body : undefined;
