@@ -13,10 +13,7 @@ import {
 } from '@apollo/client';
 
 const httpLink = new HttpLink({
-  uri:
-    process.env.NODE_ENV == 'development'
-      ? 'http://localhost:5000'
-      : 'https://api.dollarmarkets.africa/',
+  uri:'https://dollarmarkets.xyz/api/users/graphql',
 });
 
 const authLink = new ApolloLink((operation, forward) => {
