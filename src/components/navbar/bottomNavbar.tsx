@@ -17,7 +17,7 @@ const BottomNavbar = () => {
   const [activeItem, setActiveItem] = useState("FX Data");
   const navItems = [
     { Icon: HomeIcon, label: "FX Data", link: "/" },
-    { Icon: EarnIcon, label: "Earn", link: "/instant" },
+    { Icon: EarnIcon, label: "Earn", link: "/earn" },
     { Icon: WalletIcon, label: "Crypto", link: "/copytrading/super" },
     { Icon: ExploreIcon, label: "Explore", link: "/Content/save" }
   ];

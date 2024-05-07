@@ -1,6 +1,6 @@
 import React from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box, Divider } from "@mui/material";
+import { Box } from "@mui/material";
 import {
   BigWhiteTypo,
   BlackTypo,
