@@ -23,9 +23,9 @@ export const PnLIcon = ({
       <path
         d="M1.59177 1.51465L7.36437 7.51465L13.137 1.51465L1.59177 1.51465Z"
         stroke={fillColor ? fillColor : "#D8D8D8"}
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -2,6 +2,7 @@ import { Box, SwipeableDrawer, styled } from "@mui/material";
 import React from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
+import { InnerDrawer } from "@/styles/common-styles";
 
 interface CopyTraderProps {
   isCopyTraderModalOpen: boolean;
@@ -84,40 +85,3 @@ const CopyTraderModal: React.FC<CopyTraderProps> = ({
 };
 
 export default CopyTraderModal;
-
-const InnerDrawer = styled(Box)(() => ({
-  position: "relative",
-  height: "448px",
-  overflow: "auto",
-  color: "black",
-  borderTopLeftRadius: "30px",
-  borderTopRightRadius: "30px",
-  padding: "30px !important",
-  fontFamily: "Inter",
-
-  img: {
-    position: "absolute",
-    right: "30px",
-    top: "30px",
-    cursor: "pointer",
-  },
-  header: {
-    fontSize: "28px",
-    fontWeight: "600",
-    color: "#000000",
-  },
-  p: {
-    marginTop: "10px",
-    ontSize: "14px",
-    fontWeight: "400",
-    color: "#415156",
-  },
-  label: {
-    display: "flex",
-    fontSize: "10px",
-    fontWeight: "400",
-    fontFamily: "Roboto",
-    marginTop: "40px",
-    marginBottom: "10px",
-  },
-}));
