@@ -11,8 +11,10 @@ import { Box, Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import React from "react";
 import { MarketAggregator } from "@/components/landing-section";
+import { useRouter } from "next/router";
 
 const Product = () => {
+  const router = useRouter();
   const currentDate = new Date();
 
   // Get hours and minutes
@@ -140,7 +142,10 @@ const Product = () => {
               justifyContent: "right"
             }}
           >
-            <LandingBtn style={{ background: "#0063F5", color: "#ffffff" }}>
+            <LandingBtn
+              style={{ background: "#0063F5", color: "#ffffff" }}
+              onClick={() => router.push("/explorer")}
+            >
               Attention
             </LandingBtn>
           </Box>
