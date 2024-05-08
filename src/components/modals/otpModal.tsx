@@ -1,10 +1,24 @@
+/**
+ * OTP Modal component
+ *
+ * @param {function} onClose - A function that closes the modal
+ * @param {function} onOpen - A function that opens the modal
+ * @param {function} sendOtp - A function that sends an OTP to the user's phone number
+ * @param {function} verifyOtp - A function that verifies the OTP sent to the user's phone number on continue button
+ * @param {string} phoneNumber - The user's phone number
+ * @param {function} setPhoneNumber - A function that sets the user's phone number
+ * @param {string} OtpValue - The OTP value
+ * @param {function} setOtpValue - A function that sets the OTP value
+ * @param {boolean} isOtpModalOpen - A boolean that determines if the modal is open
+ */
+
+import { Box, Button, SwipeableDrawer } from "@mui/material";
 import React from "react";
-import { Box, Button, SwipeableDrawer, styled } from "@mui/material";
-import { CharacterInput, Container } from "@/styles/Inputs";
-import CloseIcon from "@mui/icons-material/Close";
-import { MainTypo, MiniTypo } from "@/styles/Typos";
-import { BlueButton } from "@/styles/Buttons";
 import { CustomTextField } from "../textFields/textFields";
+import { CharacterInput, Container } from "@/styles/Inputs";
+import { MiniTypo } from "@/styles/Typos";
+import { BlueButton } from "@/styles/Buttons";
+import { InnerDrawer } from "@/styles/common-styles";
 
 interface OtpModalProps {
   isOtpModalOpen: boolean;
@@ -14,6 +28,8 @@ interface OtpModalProps {
   setPhoneNumber: React.Dispatch<React.SetStateAction<string>>;
   OtpValue: string;
   setOtpValue: React.Dispatch<React.SetStateAction<string>>;
+  sendOtp?: () => void;
+  verifyOtp?: () => void;
 }
 
 const OtpModal: React.FC<OtpModalProps> = ({
@@ -24,25 +40,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
   setPhoneNumber,
   OtpValue,
   setOtpValue,
+  sendOtp,
+  verifyOtp,
 }) => {
-  const StyledBox = styled(Box)(() => ({
-    backgroundColor: "fff",
-    padding: "60px 20px 0 10px !important",
-    position: "relative",
-    borderTopLeftRadius: "28px",
-    borderTopRightRadius: "28px",
-    height: "auto",
-    minHeight: "400px",
-    width: "100%",
-
-    svg: {
-      position: "absolute",
-      right: "30px",
-      top: "30px",
-      cursor: "pointer",
-    },
-  }));
-
   const handleChange = (index: any, newValue: string) => {
     // Limit input to 4 characters
     if (newValue.length > 4) return;
@@ -73,57 +73,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
         keepMounted: true,
       }}
     >
-      <StyledBox>
-        <CloseIcon onClick={onClose} sx={{ color: "#1899D5" }} />
-        <MainTypo
-          sx={{
-            fontSize: "28px",
-            fontFamily: "Inter",
-            fontWeight: "600",
-            color: "#000",
-            textAlign: "left",
-            marginLeft: "14px",
-          }}
-        >
-          Get Started
-        </MainTypo>
-        <MiniTypo
-          sx={{
-            fontSize: "14px",
-            color: "#415156",
-            textAlign: "left",
-          }}
-        >
-          Onboard to earn
-        </MiniTypo>
-        <br />
-        <br />
-        <MiniTypo
-          sx={{
-            fontSize: "10px",
-            fontWeight: "400",
-            fontFamily: "Roboto",
-            color: "#000",
-            textAlign: "left",
-            mb: "6px",
-          }}
-        >
-          Phone Number
-        </MiniTypo>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            width: "90%",
-            margin: "auto",
-            border: "1px ",
-            height: "55px",
-          }}
-        >
+      <InnerDrawer>
+        <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+        <header style={{ marginTop: "20px" }}>Get Started</header>
+        <p>Onboard to earn</p>
+        <label style={{ marginTop: "30px" }}>Phone Number</label>
+        <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
           <CustomTextField
-            type="text"
+            placeholder="Enter phone number"
             value={phoneNumber}
-            placeholder="Enter number"
             onChange={(e) => setPhoneNumber(e.target.value)}
             sx={{
               ".MuiInputBase-root": {
@@ -154,25 +112,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 color: "#415156",
               },
             }}
+            onClick={sendOtp}
           >
             send otp
           </Button>
         </Box>
-        <br />
-        <MiniTypo
-          sx={{
-            // pl: 2,
-            fontFamily: "Inter",
-            fontSize: "12px",
-            color: "#000",
-            textAlign: "left",
-            marginBottom: "6px",
-            marginTop: "6px",
-          }}
-        >
+        <label style={{ marginTop: "30px" }}>
           We&apos;ve sent a OTP to your number.
-        </MiniTypo>
-        <Container>
+        </label>
+        <Container sx={{ width: "100%" }}>
           {[...Array(4)].map((_, index) => (
             <CharacterInput
               key={index}
@@ -188,17 +136,24 @@ const OtpModal: React.FC<OtpModalProps> = ({
             fontSize: "10px",
             color: "#706F6F",
             textAlign: "left",
+            maxWidth: "100%",
           }}
         >
           Didn&apos;t receive code? Resend.
         </MiniTypo>
-        <BlueButton sx={{ width: "90%", margin: "40px 5% 5px 5%" }}>
+        <BlueButton
+          sx={{
+            margin: "30px 0 5px 0",
+            ":hover": {
+              background: "#1D6FF2",
+            },
+          }}
+          onClick={verifyOtp}
+        >
           Continue
         </BlueButton>
         <BlueButton
           sx={{
-            width: "90%",
-            margin: "0 5% 5% 5%",
             color: "rgb(0,0,0,0.7)",
             background: "transparent",
             fontWeight: "400",
@@ -207,7 +162,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         >
           cancel
         </BlueButton>
-      </StyledBox>
+      </InnerDrawer>
     </SwipeableDrawer>
   );
 };
