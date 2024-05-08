@@ -124,7 +124,7 @@ export const SliderContainer = styled(Box)(() => ({
   height: "auto",
   marginTop: "20px",
   overflowX: "auto",
-  gap: "20px",
+  gap: "10px",
   "&::-webkit-scrollbar": {
     display: "none"
   },
@@ -136,6 +136,13 @@ export const SliderContainer = styled(Box)(() => ({
     fontSize: "20px",
     fontWeight: "500",
     color: "#0063F5"
+  },
+
+  ".number-text": {
+    fontSize: "16px",
+    fontWeight: "900",
+    color: "#5ED5A8",
+    fontFamily: "Roboto"
   },
 
   ".green_text": {
@@ -158,6 +165,17 @@ export const SliderContainer = styled(Box)(() => ({
     borderRadius: "4px",
     background: "#F0F0F0",
     width: "fit-content"
+  },
+  ".btc-text": {
+    fontSize: "14px",
+    fontWeight: "400",
+    color: "#1B232A"
+  },
+  ".deviation-text": {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#5ED5A8",
+    fontFamily: "Roboto"
   }
 }));
 
@@ -228,7 +246,7 @@ export const LandingBtn = styled(Button)(() => ({
 }));
 
 //including the active prop and the active class plus the active interface
- interface ActiveProp {
+interface ActiveProp {
   active?: boolean;
 }
 export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
@@ -249,8 +267,6 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
     color: "#fff"
   }
 }));
- 
-
 
 // export const CountryBtn = styled(Button)(() => ({
 //   color: "#6C6C6C",

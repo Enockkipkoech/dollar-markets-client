@@ -6,7 +6,7 @@ import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { ProTraderCard } from "@/styles/traders-styles";
-import { SliderContainer } from "@/styles/landing-styles";
+import { FlexRow, SliderContainer } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import {
   ArticleCategoryDescription,
@@ -33,8 +33,8 @@ const ButtonStyle = styled(Box)({
 });
 
 const Explore = () => {
-  const image = "https://source.unsplash.com/100x100";
   const router = useRouter();
+  const image = "https://source.unsplash.com/100x100";
 
   const buttonStyle = {
     //   height: "30px",
@@ -69,6 +69,65 @@ const Explore = () => {
             </Box>
           </Box>
         </Box>
+        <Box sx={{ paddingLeft: "2%" }}>
+          <SliderContainer>
+            <ProTraderCard style={{ width: "200px", padding: "6px 4px" }}>
+              <FlexRow>
+                <span className="number-text">70,059.83</span>
+                <img src="/landing/icon.svg" alt="profile" />
+              </FlexRow>
+              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                <span className="btc-text">BTC/USD</span>
+                <span className="deviation-text">+24hrs</span>
+              </FlexRowItems>
+              <FlexRow style={{ marginTop: "6px" }}>
+                <img src="/landing/trade-graph.svg" alt="" />
+              </FlexRow>
+            </ProTraderCard>
+            <ProTraderCard style={{ width: "200px", padding: "6px 4px" }}>
+              <FlexRow>
+                <span className="number-text">3,439.83</span>
+                <img src="/landing/icon.svg" alt="profile" />
+              </FlexRow>
+              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                <span className="btc-text">BTC/USD</span>
+                <span className="deviation-text" style={{ color: "#DD4B4B" }}>
+                  -81%
+                </span>
+              </FlexRowItems>
+              <FlexRow style={{ marginTop: "6px" }}>
+                <img src="/landing/trade-graph2.svg" alt="" />
+              </FlexRow>
+            </ProTraderCard>
+            <ProTraderCard style={{ width: "200px", padding: "6px 4px" }}>
+              <FlexRow>
+                <span className="number-text">70,059.83</span>
+                <img src="/landing/icon.svg" alt="profile" />
+              </FlexRow>
+              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                <span className="btc-text">BTC/USD</span>
+                <span className="deviation-text">+24%</span>
+              </FlexRowItems>
+              <FlexRow style={{ marginTop: "6px" }}>
+                <img src="/landing/trade-graph.svg" alt="" />
+              </FlexRow>
+            </ProTraderCard>
+            <ProTraderCard style={{ width: "200px", padding: "6px 4px" }}>
+              <FlexRow>
+                <span className="number-text">70,059.83</span>
+                <img src="/landing/icon.svg" alt="profile" />
+              </FlexRow>
+              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                <span className="btc-text">BTC/USD</span>
+                <span className="deviation-text">+31%</span>
+              </FlexRowItems>
+              <FlexRow style={{ marginTop: "6px" }}>
+                <img src="/landing/trade-graph.svg" alt="" />
+              </FlexRow>
+            </ProTraderCard>
+          </SliderContainer>
+        </Box>
+
         <Box sx={{ paddingLeft: "2%", mt: "3%" }}>
           <Box
             style={{
