@@ -25,4 +25,8 @@ export const NavWrapper = styled(Box)(() => ({
   backgroundPosition: "right",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
+
+  ".logo": {
+    cursor: "pointer",
+  },
 }));
