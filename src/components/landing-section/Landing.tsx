@@ -47,7 +47,7 @@ const Landing = () => {
       text: "Empower Your Hustle. Learn, Earn, Repeat.",
       text1:
         "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs.",
-        link:"/gmc"
+        link:"/mmc"
     },
     {
       icon: "/landing/grow.svg",
