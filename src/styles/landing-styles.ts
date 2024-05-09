@@ -10,7 +10,7 @@ export const LandingWrapper = styled(Box)(() => ({
   fontFamily: "Inter",
   padding: "20px",
   h1: {
-    fontSize: "20px",
+    fontSize: "24px",
     fontWeight: "700",
     color: "#0063F5",
     textAlign: "center",
@@ -43,6 +43,14 @@ export const LandingWrapper = styled(Box)(() => ({
     lineHeight: "normal",
     colors: "#000000",
     textAlign: "left"
+  },
+  ".discover-text": {
+    fontSize: "12px",
+    fontWeight: "400",
+    fontFamily: "Roboto",
+    width: "200px",
+    textAlign: "center",
+    color: "#415156"
   }
 }));
 export const ImageContainer = styled("img")(() => ({
@@ -65,26 +73,34 @@ export const LandingButton = styled("button")(() => ({
   fontSize: "14px",
   fontWeight: "500"
 
-  //   "&:hover": {
-  //     backgroundColor: "#0063F5"
-  //   }
+ 
 }));
 
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   width: "100%",
-  alignItems: "center",
+  alignItems: "start",
   justifyContent: "start",
-  height: "121px",
   fontFamily: "Inter",
   gap: "20px",
-  marginTop: "20px",
-  img: {
-    width: "100px",
-    height: "100%",
-    objectFit: "cover",
-    borderRadius: "10px"
+  marginTop: "30px",
+
+  ".title": {
+    fontSize: "12px",
+    fontWeight: "600",
+    fontFamily: "Inter",
+    width: "200px",
+    textAlign: "start",
+    color: "#242424"
+  },
+  "content-text": {
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#6C6C6C",
+    textAlign: "start",
+    // lineHeight: "14.52px",
+    fontFamily: "Inter"
   }
 }));
 
@@ -268,17 +284,29 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   }
 }));
 
-// export const CountryBtn = styled(Button)(() => ({
-//   color: "#6C6C6C",
+// export const DiscoverContainer = styled(Box)(() => ({
 //   display: "flex",
+//   flexDirection: "row",
 //   alignItems: "center",
-//   justifyContent: "center",
-//   borderRadius: "5px",
-//   backgroundColor: "#EAEAEA",
-//   cursor: "pointer",
-//   fontSize: "11px",
-//   fontWeight: "500",
-//   padding: "2px, 9px, 2px, 9px",
-//   textTransform: "none",
-//   gap: "5px"
+//   justifyContent: "start",
+//   width: "100%",
+//   height: "auto",
+//   fontFamily: "Inter",
+//   gap: "20px",
+//   padding: "4px",
+//   "content-text": {
+//     fontSize: "12px",
+//     fontWeight: "400",
+//     color: "#6C6C6C",
+//     textAlign: "start",
+//     lineHeight: "14.52px"
+//   },
+//   ".title": {
+//     fontSize: "12px",
+//     fontWeight: "600",
+//     fontFamily: "Inter",
+//     width: "200px",
+//     textAlign: "start",
+//     color: "#242424"
+//   }
 // }));

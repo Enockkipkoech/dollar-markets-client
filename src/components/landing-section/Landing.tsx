@@ -1,6 +1,6 @@
 import React from "react";
 import DefaultLayout from "../layouts";
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 import {
   FooterFlexColumn,
   FooterFlexRow,
@@ -9,244 +9,194 @@ import {
   LandingButton,
   LandingCardContainer,
   LandingFooter,
-  LandingWrapper,
-  SliderContainer
+  LandingWrapper
 } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
-import { ProTraderCard } from "@/styles/traders-styles";
-import { BlueButton } from "@/styles/Buttons";
-import { FlexRowItems, FlexColumnItems } from "@/styles/account-styles";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import Link from "next/link";
+import { text } from "stream/consumers";
 const Landing = () => {
   const router = useRouter();
-  const image = "https://source.unsplash.com/100x100";
+  const data = [
+    {
+      image: "/landing/dollar.svg",
+      title: "Earning",
+      text: "Turn your skills into cash. Find work or get paid instantly with P2P."
+    },
+    {
+      image: "/landing/dollar.svg",
+      title: "Growing Money",
+      text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto"
+    },
+    {
+      image: "/landing/dollar.svg",
+      title: "Learning",
+      text: "Knowledge is power. Equip yourself with skills and stay informed."
+    },
+    {
+      image: "/landing/dollar.svg",
+      title: "Copy Trading",
+      text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow"
+    }
+  ];
+
+  const carddata = [
+    {
+      icon: "/landing/make.svg",
+      title: "make Money",
+      text: "Empower Your Hustle. Learn, Earn, Repeat.",
+      text1:
+        "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs."
+    },
+    {
+      icon: "/landing/grow.svg",
+      title: "Grow Money",
+      text: "Save Money Smarter, Grow Money Faster",
+      text1: "Copy trades, Trade with crypto and save money to earn interest"
+    }
+  ];
 
   return (
     <DefaultLayout pageTitle="Landing Page">
       <LandingWrapper>
-        <ImageContainer src="/landing/landing.svg" alt="profi<le" />
         <h1>
-          Africa&apos;s 1st Exchange Aggregator. Earn, Spend, Grow Money in
-          Dollar Markets.
+          Africa&apos;s First Super app, <br /> you go-to stop for <br /> making
+          money
         </h1>
+        <br />
+        <ImageContainer src="/landing/landing.svg" alt="profi<le" />
+
         <Box className="landing-header-text">
-          Unlock Africa&apos;s top app for earning,
-          <br />
-          spending, and growing money. Trade skills,
-          <br />
-          and local currency seamlessly.
+          Simplify, Trade, Learn, Earn, Repeat! <br /> The ultimate toolkit to
+          make money in one place.
         </Box>
         <LandingButton onClick={() => router.push("/landing/query")}>
-          Experience it now
+          Get the Experience now!
         </LandingButton>
-        <Box className="sub-header" style={{ marginTop: "50px" }}>
-          Testimonials
-        </Box>
-
-        <SliderContainer>
-          <ProTraderCard style={{ width: "300px" }}>
-            <Box className="trader" sx={{ minHeight: "32px" }}>
-              <FlexRowItems>
-                <img src={image} alt="profile" />
-                <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                  <Box className="name">Smith Doe</Box>
-                  <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                    <Box className="followers">10 followers</Box>
-                    <div className="gray-tag-box">
-                      <span className="green_text">10%</span>
-                    </div>
-                  </FlexRowItems>
-                </FlexColumnItems>
-              </FlexRowItems>
-              <BlueButton
-                sx={{
-                  width: "52px",
-                  m: 0,
-                  height: "100%",
-                  ":hover": { background: "#0063F5" }
-                }}
-                onClick={() => router.push("/copytrading/super")}
-              >
-                View
-              </BlueButton>
-            </Box>
-
-            <FlexRowItems
-              sx={{
-                height: "50px",
-                alignItems: "center",
-                padding: "0 10px",
-                justifyContent: "space-between"
-              }}
-            >
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                  <span style={{ fontSize: "9px" }}>ROI</span>
-                  <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                    24hrs
-                  </span>
-                </FlexRowItems>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              {/*TODO: implement a line & area chart*/}
-              <Box sx={{ width: "152px", height: "40px" }}>
-                <img src="/traders/graphs.svg" alt="" />
-              </Box>
-            </FlexRowItems>
-
-            <FlexRowItems
-              sx={{
-                padding: "0 10px",
-                justifyContent: "space-between",
-                mt: "15px"
-              }}
-            >
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                  <span style={{ fontSize: "9px" }}>ROI</span>
-                  <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                    24hrs
-                  </span>
-                </FlexRowItems>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span style={{ fontSize: "9px" }}>Drawdown</span>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span style={{ fontSize: "9px" }}>AUM</span>
-                <span className="green_text">KES 6,500.00</span>
-              </FlexColumnItems>
-            </FlexRowItems>
-          </ProTraderCard>
-          <ProTraderCard style={{ width: "100%" }}>
-            <Box className="trader" sx={{ minHeight: "32px" }}>
-              <FlexRowItems>
-                <img src={image} alt="profile" />
-                <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                  <Box className="name">Smith Doe</Box>
-                  <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                    <Box className="followers">10 followers</Box>
-                    <div className="gray-tag-box">
-                      <span className="green_text" style={{ color: "#0063F5" }}>
-                        10%
-                      </span>
-                    </div>
-                  </FlexRowItems>
-                </FlexColumnItems>
-              </FlexRowItems>
-              <BlueButton
-                sx={{
-                  width: "52px",
-                  m: 0,
-                  height: "100%",
-                  ":hover": { background: "#0063F5" }
-                }}
-              >
-                View
-              </BlueButton>
-            </Box>
-
-            <FlexRowItems
-              sx={{
-                height: "50px",
-                alignItems: "center",
-                padding: "0 10px",
-                justifyContent: "space-between"
-              }}
-            >
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                  <span style={{ fontSize: "9px" }}>ROI</span>
-                  <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                    24hrs
-                  </span>
-                </FlexRowItems>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              {/*TODO: implement a line & area chart*/}
-              <Box sx={{ width: "152px", height: "40px" }}>
-                <img src="/traders/graphs.svg" alt="" />
-              </Box>
-            </FlexRowItems>
-
-            <FlexRowItems
-              sx={{
-                padding: "0 10px",
-                justifyContent: "space-between",
-                mt: "15px"
-              }}
-            >
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
-                  <span style={{ fontSize: "9px" }}>ROI</span>
-                  <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                    24hrs
-                  </span>
-                </FlexRowItems>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span style={{ fontSize: "9px" }}>Drawdown</span>
-                <span className="green_text">+75.5%</span>
-              </FlexColumnItems>
-
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span style={{ fontSize: "9px" }}>AUM</span>
-                <span className="green_text">KES 6,500.00</span>
-              </FlexColumnItems>
-            </FlexRowItems>
-          </ProTraderCard>
-        </SliderContainer>
-
-        <Box className="sub-header" style={{ marginTop: "30px" }}>
-          Dollar Markets Product
-        </Box>
-        <LandingCardContainer>
-          <img src="/landing/image.png" alt="profile" />
+        {carddata.map((item, index) => (
           <Box
-            style={{
+            sx={{
+              position: "relative",
               display: "flex",
               flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
               gap: "5px",
-              justifyContent: "start",
-              alignItems: "start",
-              height: "100%"
+              marginTop: "40px"
             }}
+            key={index}
           >
-            <span className="sub-header">Copy trading</span>
-            <span className="landing-text">
-              Mimic our pro expert traders, earn with dollar markets... Easy
-              follow, smart trades.
+            <img src={item.icon} alt="icon" />
+            <span
+              style={{
+                color: "#0063F5",
+                fontSize: "16px",
+                fontWeight: "600",
+                textAlign: "center",
+                fontFamily: "Inter"
+              }}
+            >
+              {item.title}
             </span>
-
-            <Button
-              sx={{
-                padding: "5px 10px",
+            <span
+              style={{
                 fontSize: "12px",
                 fontWeight: "400",
-                background: "#0063F5",
-                color: "#fff",
-                textTransform: "none",
-
-                ":hover": { background: "#0063F5" }
+                color: "#6C6C6C",
+                textAlign: "center",
+                fontFamily: "Inter",
+                width: "274px"
+                // lineHeight: "14.52px"
               }}
-              onClick={() => router.push("/Content/Read/explore")}
             >
-              View More
-            </Button>
+              {item.text}
+            </span>
+            <span
+              style={{
+                fontSize: "12px",
+                fontWeight: "400",
+                color: "#6C6C6C",
+                textAlign: "center",
+                fontFamily: "Inter",
+                width: "274px",
+                marginTop: "20px"
+                // lineHeight: "14.52px"
+              }}
+            >
+              {item.text1}
+            </span>
+            <Box
+              sx={{
+                position: "absolute",
+                top: "4px",
+                right: "4px"
+              }}
+            >
+              <img src="/landing/arrow.svg" alt="arrow" />
+            </Box>
           </Box>
-        </LandingCardContainer>
+        ))}
+
+        <br />
+        <br />
+
+        <Box>
+          <img src="/landing/lpic.png" alt="picture" />
+        </Box>
+        <br />
+        {data.map((item, index) => (
+          <LandingCardContainer key={index}>
+            <img src={item.image} alt="profile" />
+            <Box
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                width: "236px",
+                gap: "5px",
+                justifyContent: "start",
+                alignItems: "start",
+                height: "100%"
+              }}
+            >
+              <span className="title">{item.title}</span>
+              <span
+                style={{
+                  fontSize: "12px",
+                  fontWeight: "400",
+                  color: "#6C6C6C",
+                  textAlign: "start",
+                  fontFamily: "Inter"
+                }}
+              >
+                {item.text}
+              </span>
+            </Box>
+          </LandingCardContainer>
+        ))}
+
+        <Box
+          style={{
+            marginTop: "30px",
+            display: "flex",
+            alignItems: "center",
+            color: "#0063F5",
+            fontSize: "16px",
+            fontWeight: "500",
+            textAlign: "center"
+          }}
+        >
+          Discover the Ultimate toolkit
+        </Box>
+        <br />
+        <span className="discover-text">
+          Make money all in one place. Make <br /> and Grow Money.
+        </span>
+        <LandingButton>Make Money Now</LandingButton>
+        <br />
       </LandingWrapper>
       <LandingFooter>
         <FooterFlexRow>
-          <img src="/Flogo.svg" alt="logo" />
+          <img src="/Logo.svg" alt="logo" />
           <FooterFlexColumn>
             <FooterFlexRow style={{ cursor: "pointer" }}>
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
@@ -268,7 +218,16 @@ const Landing = () => {
             </FooterFlexRow>
           </FooterFlexColumn>
         </FooterFlexRow>
-
+        <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
+          {/* links */}
+          <Link href="https://facebook.com" target="_blank">
+            <img src="/socio-icons/facebook.svg" alt="logo" />
+          </Link>
+          <img src="/socio-icons/insta.svg" alt="logo" />
+          <img src="/socio-icons/x.svg" alt="logo" />
+          <img src="/socio-icons/youtube.svg" alt="logo" />
+        </FooterFlexRow>
+        <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
         <FooterText>
           © {new Date().getFullYear()} Dollar Markets. All rights reserved
         </FooterText>
