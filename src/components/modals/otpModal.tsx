@@ -13,12 +13,15 @@
  */
 
 import { Box, Button, SwipeableDrawer } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
+import { LOGIN_QUERY } from "@/queries/auth";
+import { useMutation } from "@apollo/client";
+import { toast } from "react-hot-toast";
 
 interface OtpModalProps {
   isOtpModalOpen: boolean;
@@ -43,6 +46,12 @@ const OtpModal: React.FC<OtpModalProps> = ({
   sendOtp,
   verifyOtp,
 }) => {
+
+
+  const [phone, setPhone] = useState("0728000107");
+  const [login, { loading, data, error }] = useMutation(LOGIN_QUERY);
+
+
   const handleChange = (index: any, newValue: string) => {
     // Limit input to 4 characters
     if (newValue.length > 4) return;
@@ -52,6 +61,18 @@ const OtpModal: React.FC<OtpModalProps> = ({
     newValueArray[index] = newValue;
     setOtpValue(newValueArray.join(""));
   };
+
+
+  const handleLogin = async () => {
+    console.log("clicked");
+    try {
+      const response = await login({ variables: { "phone": phone } });
+      console.log("====",response);
+    } catch (error) {
+      console.error("Error occurred:", error);
+    }
+  };
+
 
   return (
     <SwipeableDrawer
@@ -112,7 +133,8 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 color: "#415156",
               },
             }}
-            onClick={sendOtp}
+            // onClick={sendOtp}
+            onClick={() =>handleLogin()} 
           >
             send otp
           </Button>
