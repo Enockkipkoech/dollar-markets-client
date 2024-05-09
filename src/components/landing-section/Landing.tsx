@@ -46,13 +46,15 @@ const Landing = () => {
       title: "make Money",
       text: "Empower Your Hustle. Learn, Earn, Repeat.",
       text1:
-        "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs."
+        "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs.",
+        link:"/gmc"
     },
     {
       icon: "/landing/grow.svg",
       title: "Grow Money",
       text: "Save Money Smarter, Grow Money Faster",
-      text1: "Copy trades, Trade with crypto and save money to earn interest"
+      text1: "Copy trades, Trade with crypto and save money to earn interest",
+      link:"/gmc"
     }
   ];
 
@@ -85,6 +87,9 @@ const Landing = () => {
               marginTop: "40px"
             }}
             key={index}
+            onClick={() => {
+              router.push(item.link);
+            }}
           >
             <img src={item.icon} alt="icon" />
             <span
