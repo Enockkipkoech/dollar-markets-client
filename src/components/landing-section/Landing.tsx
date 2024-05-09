@@ -14,6 +14,7 @@ import {
 import { useRouter } from "next/router";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
+import { text } from "stream/consumers";
 const Landing = () => {
   const router = useRouter();
   const data = [
@@ -39,6 +40,22 @@ const Landing = () => {
     }
   ];
 
+  const carddata = [
+    {
+      icon: "/landing/make.svg",
+      title: "make Money",
+      text: "Empower Your Hustle. Learn, Earn, Repeat.",
+      text1:
+        "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs."
+    },
+    {
+      icon: "/landing/grow.svg",
+      title: "Grow Money",
+      text: "Save Money Smarter, Grow Money Faster",
+      text1: "Copy trades, Trade with crypto and save money to earn interest"
+    }
+  ];
+
   return (
     <DefaultLayout pageTitle="Landing Page">
       <LandingWrapper>
@@ -56,7 +73,73 @@ const Landing = () => {
         <LandingButton onClick={() => router.push("/landing/query")}>
           Get the Experience now!
         </LandingButton>
+        {carddata.map((item, index) => (
+          <Box
+            sx={{
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "5px",
+              marginTop: "40px"
+            }}
+            key={index}
+          >
+            <img src={item.icon} alt="icon" />
+            <span
+              style={{
+                color: "#0063F5",
+                fontSize: "16px",
+                fontWeight: "600",
+                textAlign: "center",
+                fontFamily: "Inter"
+              }}
+            >
+              {item.title}
+            </span>
+            <span
+              style={{
+                fontSize: "12px",
+                fontWeight: "400",
+                color: "#6C6C6C",
+                textAlign: "center",
+                fontFamily: "Inter",
+                width: "274px"
+                // lineHeight: "14.52px"
+              }}
+            >
+              {item.text}
+            </span>
+            <span
+              style={{
+                fontSize: "12px",
+                fontWeight: "400",
+                color: "#6C6C6C",
+                textAlign: "center",
+                fontFamily: "Inter",
+                width: "274px",
+                marginTop: "20px"
+                // lineHeight: "14.52px"
+              }}
+            >
+              {item.text1}
+            </span>
+            <Box
+              sx={{
+                position: "absolute",
+                top: "4px",
+                right: "4px"
+              }}
+            >
+              <img src="/landing/arrow.svg" alt="arrow" />
+            </Box>
+          </Box>
+        ))}
+
         <br />
+        <br />
+
         <Box>
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
