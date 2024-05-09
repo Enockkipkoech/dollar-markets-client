@@ -54,10 +54,6 @@ function Otp(props: any) {
           OtpValue={OtpValue}
           setOtpValue={setOtpValue}
           //TODO: Implement sendOtp and verifyOtp
-          sendOtp={() => console.log(`send otp to ${phoneNumber}`)}
-          verifyOtp={() =>
-            console.log(`successfull otp code: ${OtpValue}  verification`)
-          }
         />
       </DefaultLayout>
     </>
