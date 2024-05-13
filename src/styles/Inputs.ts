@@ -24,7 +24,7 @@ export const PhoneInput = styled(TextField)({
         padding: '5px',
         textAlign: 'center',
         outline: 'none',
-        width:"20%",
+        width:"15%",
         height:"48px",
         borderRadius:"10px",
         color:"#000",

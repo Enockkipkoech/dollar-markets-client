@@ -19,10 +19,10 @@ import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
-import { LOGIN_QUERY } from "@/queries/auth";
+import { LOGIN_QUERY, VERIFY_0TP_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
 import { toast } from "react-hot-toast";
-
+import CircularProgress from '@mui/material/CircularProgress';
 interface OtpModalProps {
   isOtpModalOpen: boolean;
   onClose: () => void;
@@ -48,13 +48,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
 }) => {
 
 
-  const [phone, setPhone] = useState("0728000107");
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
   const [login, { loading, data, error }] = useMutation(LOGIN_QUERY);
+  const [otpverify, {loading:otpLoading,  data:otpData,  error:otpError}] = useMutation(VERIFY_0TP_QUERY);
 
 
-  const handleChange = (index: any, newValue: string) => {
+  const handleChange = async(index: any, newValue: string) => {
     // Limit input to 4 characters
-    if (newValue.length > 4) return;
+    if (newValue.length > 6) return;
 
     // Update the value of the input field
     const newValueArray = [...OtpValue];
@@ -66,12 +68,21 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const handleLogin = async () => {
     console.log("clicked");
     try {
-      const response = await login({ variables: { "phone": phone } });
+      const response = await login({ variables: { "phone": phoneNumber } });
       console.log("====",response);
     } catch (error) {
       console.error("Error occurred:", error);
     }
   };
+
+  const verifyOtpFx = async () => {
+    try {
+      const response = await otpverify({ variables: { "otp": OtpValue } });
+      console.log("====",response);
+    } catch (error) {
+      console.error("Error occurred:", error);
+    }
+  }
 
 
   return (
@@ -143,7 +154,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
           We&apos;ve sent a OTP to your number.
         </label>
         <Container sx={{ width: "100%" }}>
-          {[...Array(4)].map((_, index) => (
+          {[...Array(6)].map((_, index) => (
             <CharacterInput
               key={index}
               type="text"
@@ -170,9 +181,10 @@ const OtpModal: React.FC<OtpModalProps> = ({
               background: "#1D6FF2",
             },
           }}
-          onClick={verifyOtp}
+          onClick={verifyOtpFx}
+          disabled={otpLoading}
         >
-          Continue
+          {otpLoading ? <CircularProgress sx={{color:"#fff"}} /> : <>Continue</>}
         </BlueButton>
         <BlueButton
           sx={{
