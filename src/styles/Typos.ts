@@ -6,6 +6,7 @@ export const MainTypo = styled(Typography)({
   textAlign: "center",
   width: "100%",
   color: "#0063F5",
+  fontFamily:"Inter",
 });
 export const MiniTypo = styled(Typography)({
   fontSize: "18px",
