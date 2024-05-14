@@ -19,17 +19,16 @@ export const PhoneInput = styled(TextField)({
   }
 });
 
-export const CharacterInput = styled("input")({
-  border: "1px solid #DCD9CE",
-  padding: "5px",
-  textAlign: "center",
-  outline: "none",
-  width: "20%",
-  height: "48px",
-  marginLeft: "5px",
-  borderRadius: "10px",
-  color: "#000"
-});
+    export const CharacterInput = styled('input')({
+        border: '1px solid #DCD9CE',
+        padding: '5px',
+        textAlign: 'center',
+        outline: 'none',
+        width:"15%",
+        height:"48px",
+        borderRadius:"10px",
+        color:"#000",
+      });
 
 export const Container = styled("div")({
   display: "flex",
