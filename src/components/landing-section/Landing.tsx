@@ -14,7 +14,6 @@ import {
 import { useRouter } from "next/router";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
-import { text } from "stream/consumers";
 const Landing = () => {
   const router = useRouter();
   const data = [
@@ -111,7 +110,6 @@ const Landing = () => {
                 textAlign: "center",
                 fontFamily: "Inter",
                 width: "274px"
-                // lineHeight: "14.52px"
               }}
             >
               {item.text}
@@ -125,7 +123,6 @@ const Landing = () => {
                 fontFamily: "Inter",
                 width: "274px",
                 marginTop: "20px"
-                // lineHeight: "14.52px"
               }}
             >
               {item.text1}
