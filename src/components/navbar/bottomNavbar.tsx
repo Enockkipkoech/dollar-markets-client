@@ -19,7 +19,7 @@ const BottomNavbar = () => {
     { Icon: HomeIcon, label: "FX Data", link: "/" },
     { Icon: EarnIcon, label: "Earn", link: "/earn" },
     { Icon: WalletIcon, label: "Crypto", link: "/copytrading/super" },
-    { Icon: ExploreIcon, label: "Explore", link: "/explore" }
+    { Icon: ExploreIcon, label: "Explore", link: "/explorer" }
   ];
 
   const handleItemClick = (label: string) => {

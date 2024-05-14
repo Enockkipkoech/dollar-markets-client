@@ -16,11 +16,11 @@ export const REGISTER_QUERY = gql`
 }
 `;
 
-export const VERIFY_CODE_QUERY = gql`
-  mutation Login($otp: Int!) {
-    login(otp: $otp) {
-      token
-      msg
-    }
+export const VERIFY_0TP_QUERY = gql`
+mutation Mutation( $otp: String!) {
+  verifyLoginOtp(input: { otp: $otp }) {
+    message
+    token
   }
+}
 `;
