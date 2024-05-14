@@ -21,7 +21,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { LOGIN_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
-import { toast } from "react-hot-toast";
+// import { toast } from "react-hot-toast";
 
 interface OtpModalProps {
   isOtpModalOpen: boolean;
