@@ -175,7 +175,7 @@ function Select() {
                     sx={{
                     }}
                   >
-                    <BlueButton sx={{width:"100%"}} onClick={() => {router.push("/copytrading")}}>
+                    <BlueButton sx={{width:"100%"}} onClick={() => {router.push("/Content/explore")}}>
                       View More
                     </BlueButton>
                   </Box>
