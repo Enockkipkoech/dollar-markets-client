@@ -1,23 +1,23 @@
 import { TextField, styled } from "@mui/material";
 
 export const PhoneInput = styled(TextField)({
-    borderRadius: "10px",
-    backgroundColor: "#fff",
-    "& .MuiOutlinedInput-root": {
-        "& fieldset": {
-        borderColor: "#DCD9CE",
-        },
-        "&:hover fieldset": {
-        borderColor: "#F5F5F5",
-        },
-        "&.Mui-focused fieldset": {
-        borderColor: "#F5F5F5",
-        },
+  borderRadius: "10px",
+  backgroundColor: "#fff",
+  "& .MuiOutlinedInput-root": {
+    "& fieldset": {
+      borderColor: "#DCD9CE"
     },
-    "& .MuiOutlinedInput-input": {
-        padding: "15px",
+    "&:hover fieldset": {
+      borderColor: "#F5F5F5"
     },
-    });
+    "&.Mui-focused fieldset": {
+      borderColor: "#F5F5F5"
+    }
+  },
+  "& .MuiOutlinedInput-input": {
+    padding: "15px"
+  }
+});
 
     export const CharacterInput = styled('input')({
         border: '1px solid #DCD9CE',
@@ -30,10 +30,9 @@ export const PhoneInput = styled(TextField)({
         color:"#000",
       });
 
-
-      export const Container = styled('div')({
-        display: 'flex',
-        width:"92%",
-        margin:"auto",
-        justifyContent:"space-between",
-      });
+export const Container = styled("div")({
+  display: "flex",
+  width: "92%",
+  margin: "auto",
+  justifyContent: "space-between"
+});

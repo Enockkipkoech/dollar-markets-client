@@ -19,7 +19,7 @@ import Image from "next/image";
 import CloseIcon from "@mui/icons-material/Close";
 import { CharacterInput, PhoneInput } from "@/styles/Inputs";
 import { useRouter } from "next/router";
-import OtpModal from "@/components/modals/otpModal";
+import InstantOtpModal from "../modals/instantOtpModal";
 
 const WelcomePage = (props: any) => {
   const [open, setOpen] = React.useState(false);
@@ -31,35 +31,44 @@ const WelcomePage = (props: any) => {
   const toggleOtpWithdrawModal = (newOpen: boolean) => () => {
     setIsOtpModalOpen(newOpen);
   };
-  const { window } = props;
-  const container =
-    window !== undefined ? () => window().document.body : undefined;
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
-  };
-  const drawerBleeding = 56;
-  const StyledBox = styled("div")(({ theme }) => ({
-    backgroundColor: theme.palette.mode === "light" ? "#fff" : "red"
-  }));
+  // const { window } = props;
+  // const container =
+  //   window !== undefined ? () => window().document.body : undefined;
+  // const toggleDrawer = (newOpen: boolean) => () => {
+  //   setOpen(newOpen);
+  // };
+  // const drawerBleeding = 56;
+  // const StyledBox = styled("div")(({ theme }) => ({
+  //   backgroundColor: theme.palette.mode === "light" ? "#fff" : "red"
+  // }));
 
-  const Puller = styled("div")(({ theme }) => ({
-    width: 30,
-    height: 6,
-    backgroundColor: theme.palette.mode === "light" ? "green" : "red",
-    borderRadius: 3,
-    position: "absolute",
-    top: 8,
-    left: "calc(50% - 15px)"
-  }));
-  const handleChange = (index: any, newValue: any) => {
-    // Limit input to 4 characters
-    if (newValue.length > 4) return;
-
-    // Update the value of the input field
-    const newValueArray = [...value];
-    newValueArray[index] = newValue;
-    setValue(newValueArray.join(""));
-  };
+  // const Puller = styled("div")(({ theme }) => ({
+  //   width: 30,
+  //   height: 6,
+  //   backgroundColor: theme.palette.mode === "light" ? "green" : "red",
+  //   borderRadius: 3,
+  //   position: "absolute",
+  //   top: 8,
+  //   left: "calc(50% - 15px)"
+  // }));
+  // const handleChange = (index: number, newValue: string) => {
+  //   // Limit input to 4 characters
+  //   if (newValue.length > 4) return;
+  //   // Update the value of the input field
+  //   const newValueArray = [...value];
+  //   newValueArray[index] = newValue;
+  //   setValue(newValueArray.join(""));
+  //   // Move cursor to the next input if the current input is filled
+  //   if (newValue.length === 1 && index < 3) {
+  //     const nextInput = document.getElementById(
+  //       `input-${index + 1}`
+  //     ) as HTMLInputElement;
+  //     if (nextInput) {
+  //       nextInput.focus();
+  //       nextInput.selectionStart = nextInput.selectionEnd = 0;
+  //     }
+  //   }
+  // };
   return (
     <DefaultLayout pageTitle="Explore services">
       <Box sx={{ background: "#F8F9FA", p: "2%", mt: "4%" }}>
@@ -73,14 +82,16 @@ const WelcomePage = (props: any) => {
           >
             <WhiteButton
               sx={{ height: "30px", alignSelf: "self-end" }}
-              onClick={toggleDrawer(true)}
+              onClick={toggleOtpWithdrawModal(true)}
+
+              // onClick={toggleDrawer(true)}
             >
               Start Now
             </WhiteButton>
             <Image src="/dollar.png" width={74} height={41} alt="" />
           </Box>
         </Box>
-        <SwipeableDrawer
+        {/* <SwipeableDrawer
           container={container}
           anchor="bottom"
           open={open}
@@ -176,7 +187,7 @@ const WelcomePage = (props: any) => {
               <Button
                 sx={{
                   background: "#DCD9CE",
-                  height: "55px",
+                  height: "54px",
                   fontWeight: "400",
                   width: "35%",
                   borderRadius: "10px",
@@ -197,7 +208,7 @@ const WelcomePage = (props: any) => {
               {[...Array(4)].map((_, index) => (
                 <CharacterInput
                   key={index}
-                  type="text"
+                  type="number"
                   value={value[index] || ""}
                   onChange={(e) => handleChange(index, e.target.value)}
                 />
@@ -231,7 +242,16 @@ const WelcomePage = (props: any) => {
           >
             <Skeleton variant="rounded" height="100%" />
           </StyledBox>
-        </SwipeableDrawer>
+        </SwipeableDrawer> */}
+        <InstantOtpModal
+          isOtpModalOpen={isOtpModalOpen}
+          onClose={toggleOtpWithdrawModal(false)}
+          onOpen={toggleOtpWithdrawModal(true)}
+          phoneNumber={phoneNumber}
+          setPhoneNumber={setPhoneNumber}
+          OtpValue={OtpValue}
+          setOtpValue={setOtpValue}
+        />
       </Box>
     </DefaultLayout>
   );

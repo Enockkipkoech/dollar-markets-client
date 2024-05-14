@@ -13,8 +13,8 @@ export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
 
   //hide scrollbar
   "&::-webkit-scrollbar": {
-    display: "none",
-  },
+    display: "none"
+  }
 }));
 
 export const SubPagesWrapper = styled(Box)(() => ({
@@ -23,7 +23,7 @@ export const SubPagesWrapper = styled(Box)(() => ({
   alignItems: "center",
   height: "100%",
   padding: "20px 15px 0 15px",
-  position: "relative",
+  position: "relative"
 }));
 
 export const FieldBoxWithAButton = styled(Box)(() => ({
@@ -42,13 +42,13 @@ export const FieldBoxWithAButton = styled(Box)(() => ({
   ".icon": {
     cursor: "pointer",
     width: "14px",
-    height: "14px",
+    height: "14px"
   },
 
   h1: {
     fontSize: "10px",
     fontWeight: "300",
-    color: "#6C6C6C",
+    color: "#6C6C6C"
   },
 
   input: {
@@ -61,11 +61,11 @@ export const FieldBoxWithAButton = styled(Box)(() => ({
     fontWeight: "400",
     color: "#415156",
     "::placeholder": {
-      color: "#415156",
-    },
+      color: "#415156"
+    }
   },
 
-  span: { fontSize: "12px", fontWeight: "400", color: "#415156" },
+  span: { fontSize: "12px", fontWeight: "400", color: "#415156" }
 }));
 
 export const InnerDrawer = styled(Box)(() => ({
@@ -82,18 +82,18 @@ export const InnerDrawer = styled(Box)(() => ({
     position: "absolute",
     right: "30px",
     top: "30px",
-    cursor: "pointer",
+    cursor: "pointer"
   },
   header: {
     fontSize: "28px",
     fontWeight: "600",
-    color: "#000000",
+    color: "#000000"
   },
   p: {
     marginTop: "10px",
     ontSize: "14px",
     fontWeight: "400",
-    color: "#415156",
+    color: "#415156"
   },
   label: {
     display: "flex",
@@ -101,6 +101,36 @@ export const InnerDrawer = styled(Box)(() => ({
     fontWeight: "400",
     fontFamily: "Roboto",
     marginTop: "40px",
-    marginBottom: "10px",
+    marginBottom: "10px"
+  }
+}));
+export const InstantDrawer = styled(Box)(() => ({
+  position: "relative",
+  minHeight: "448px",
+  overflow: "auto",
+  color: "black",
+  borderTopLeftRadius: "30px",
+  borderTopRightRadius: "30px",
+  padding: "30px !important",
+  fontFamily: "Inter",
+
+  header: {
+    fontSize: "28px",
+    fontWeight: "600",
+    color: "#000000"
   },
+  p: {
+    marginTop: "10px",
+    ontSize: "14px",
+    fontWeight: "400",
+    color: "#415156"
+  },
+  label: {
+    display: "flex",
+    fontSize: "10px",
+    fontWeight: "400",
+    fontFamily: "Roboto",
+    marginTop: "40px",
+    marginBottom: "10px"
+  }
 }));

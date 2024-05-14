@@ -13,7 +13,7 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   position: "fixed",
   bottom: 0,
   left: 0,
-  zIndex: 100,
+  zIndex: 100
 }));
 
 export const IconAndTextWrapper = styled(Box)(() => ({
@@ -21,7 +21,7 @@ export const IconAndTextWrapper = styled(Box)(() => ({
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  width: "40px",
+  width: "60px",
   gap: "5px",
   cursor: "pointer",
 
@@ -32,7 +32,7 @@ export const IconAndTextWrapper = styled(Box)(() => ({
     color: "#777777",
 
     "&.active": {
-      color: "#0063F5",
-    },
-  },
+      color: "#0063F5"
+    }
+  }
 }));
