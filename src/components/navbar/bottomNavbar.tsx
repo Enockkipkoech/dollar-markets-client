@@ -6,7 +6,9 @@ import {
 import {
   ExploreIcon,
   EarnIcon,
+  GmcIcon,
   HomeIcon,
+  MmcIcon,
   SocialsIcon,
   WalletIcon
 } from "./iconsSvgs";
@@ -17,8 +19,8 @@ const BottomNavbar = () => {
   const [activeItem, setActiveItem] = useState("FX Data");
   const navItems = [
     { Icon: HomeIcon, label: "FX Data", link: "/" },
-    { Icon: EarnIcon, label: "Earn", link: "/earn" },
-    { Icon: WalletIcon, label: "Crypto", link: "/copytrading/super" },
+    { Icon: GmcIcon, label: "Grow Money", link: "/gmc" },
+    { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
     { Icon: ExploreIcon, label: "Explore", link: "/explorer" }
   ];
 
@@ -32,10 +34,10 @@ const BottomNavbar = () => {
     const active = navItems.find((item) => item.link === path);
     if (active) {
       setActiveItem(active.label);
-    } else if (path.startsWith("/copytrading")) {
-      setActiveItem("Crypto");
-    } else if (path.startsWith("/Content")) {
-      setActiveItem("Explore");
+    } else if (path.startsWith("/gmc")) {
+      setActiveItem("Grow Money");
+    } else if (path.startsWith("/mmc")) {
+      setActiveItem("Make Money");
     } else {
       setActiveItem("");
     }
