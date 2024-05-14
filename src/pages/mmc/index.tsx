@@ -4,8 +4,28 @@ import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 import { Avatar, Box, Button, Grid, Link, Typography } from "@mui/material";
 import React from "react";
 import Image from "next/image";
+import Butter from "buttercms";
+import { useEffect, useState } from "react";
 
 function MMC() {
+  const [posts, setPosts] = useState<any>([]);
+
+  const butter = Butter("5dfee3bcd35ff729a8f76ab06b2efdc64d88d6db");
+  const getPosts = async () => {
+    butter.post.list({ page: 1, page_size: 10 }).then((res) => {
+      console.log(res);
+      if (res && res.data) {
+        console.log("post found ", res.data);
+        setPosts(res.data);
+      }
+    });
+  };
+
+  useEffect(() => {
+    getPosts();
+    console.log("posts ", posts);
+  }, [posts.length]);
+
   return (
     <>
       <DefaultLayout>
@@ -249,16 +269,16 @@ function MMC() {
               <Typography
                 sx={{ color: "#0063F5", fontWeight: "500", fontSize: "14px" }}
               >
-                Giuides
+                Guides
                 <br />
                 <span style={{ fontSize: "10px" }}>Latest</span>
               </Typography>
               <Link href="/mmc/all">
-              <Typography
-                sx={{ color: "#0063F5", fontWeight: "500", fontSize: "14px" }}
-              >
-                See more
-              </Typography>
+                <Typography
+                  sx={{ color: "#0063F5", fontWeight: "500", fontSize: "14px" }}
+                >
+                  See more
+                </Typography>
               </Link>
             </Box>
             <Box
@@ -266,61 +286,46 @@ function MMC() {
                 width: "100%",
               }}
             >
-              {/* map the grid 5 times  */}
-              <Grid container>
-                <Grid item xs={2} sx={{ p: 2 }}>
-                  <Avatar src={"laptop.svg"} />
-                </Grid>
-                <Grid item xs={7} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#415156", fontSize: "14px", fontWeight:"600" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                  <Typography sx={{ color: "#707070", fontSize: "12px", fontWeight:"400" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                </Grid>
-                <Grid item xs={3} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#0063F5", fontSize: "10px", fontWeight:"400" }}> Read &gt; </Typography>
-                </Grid>
-              </Grid>
-              <Grid container>
-                <Grid item xs={2} sx={{ p: 2 }}>
-                  <Avatar src={"laptop.svg"} />
-                </Grid>
-                <Grid item xs={7} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#415156", fontSize: "14px", fontWeight:"600" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                  <Typography sx={{ color: "#707070", fontSize: "12px", fontWeight:"400" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                </Grid>
-                <Grid item xs={3} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#0063F5", fontSize: "10px", fontWeight:"400" }}> Read &gt; </Typography>
-                </Grid>
-              </Grid>
-              <Grid container>
-                <Grid item xs={2} sx={{ p: 2 }}>
-                  <Avatar src={"laptop.svg"} />
-                </Grid>
-                <Grid item xs={7} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#415156", fontSize: "14px", fontWeight:"600" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                  <Typography sx={{ color: "#707070", fontSize: "12px", fontWeight:"400" }}>
-                    {" "}
-                    Software Development{" "}
-                  </Typography>
-                </Grid>
-                <Grid item xs={3} sx={{ p: 2 }}>
-                  <Typography sx={{ color: "#0063F5", fontSize: "10px", fontWeight:"400" }}> Read &gt; </Typography>
-                </Grid>
-              </Grid>
+              {posts &&
+                posts.map((post: any) => (
+                  <Grid container>
+                    <Grid item xs={2} sx={{ p: 2 }}>
+                      <Avatar src={"laptop.svg"} />
+                    </Grid>
+                    <Grid item xs={7} sx={{ p: 2 }}>
+                      <Typography
+                        sx={{
+                          color: "#415156",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                        }}
+                      >
+                        {post.title}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          color: "#707070",
+                          fontSize: "12px",
+                          fontWeight: "400",
+                        }}
+                      >
+                        {post.meta_description}
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={3} sx={{ p: 2 }}>
+                      <Typography
+                        sx={{
+                          color: "#0063F5",
+                          fontSize: "10px",
+                          fontWeight: "400",
+                        }}
+                      >
+                        {" "}
+                        Read &gt;{" "}
+                      </Typography>
+                    </Grid>
+                  </Grid>
+                ))}
             </Box>
           </Box>
           <Box>
@@ -482,3 +487,6 @@ function MMC() {
 }
 
 export default MMC;
+function userEffect(arg0: () => void) {
+  throw new Error("Function not implemented.");
+}
