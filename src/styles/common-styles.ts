@@ -78,6 +78,42 @@ export const InnerDrawer = styled(Box)(() => ({
   padding: "30px !important",
   fontFamily: "Inter",
 
+  img: {
+    position: "absolute",
+    right: "30px",
+    top: "30px",
+    cursor: "pointer"
+  },
+  header: {
+    fontSize: "28px",
+    fontWeight: "600",
+    color: "#000000"
+  },
+  p: {
+    marginTop: "10px",
+    ontSize: "14px",
+    fontWeight: "400",
+    color: "#415156"
+  },
+  label: {
+    display: "flex",
+    fontSize: "10px",
+    fontWeight: "400",
+    fontFamily: "Roboto",
+    marginTop: "40px",
+    marginBottom: "10px"
+  }
+}));
+export const InstantDrawer = styled(Box)(() => ({
+  position: "relative",
+  minHeight: "448px",
+  overflow: "auto",
+  color: "black",
+  borderTopLeftRadius: "30px",
+  borderTopRightRadius: "30px",
+  padding: "30px !important",
+  fontFamily: "Inter",
+
   header: {
     fontSize: "28px",
     fontWeight: "600",

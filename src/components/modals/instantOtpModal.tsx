@@ -18,7 +18,7 @@ import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
 import { MainTypo, MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
-import { InnerDrawer } from "@/styles/common-styles";
+import { InnerDrawer, InstantDrawer } from "@/styles/common-styles";
 import { LOGIN_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
 import Image from "next/image";
@@ -91,7 +91,7 @@ const InstantOtpModal: React.FC<InstantOtpModalProps> = ({
         keepMounted: true
       }}
     >
-      <InnerDrawer>
+      <InstantDrawer>
         <img
           src="/CloseIcon.svg"
           alt="close icon"
@@ -243,7 +243,7 @@ const InstantOtpModal: React.FC<InstantOtpModalProps> = ({
         >
           cancel
         </BlueButton> */}
-      </InnerDrawer>
+      </InstantDrawer>
     </SwipeableDrawer>
   );
 };
