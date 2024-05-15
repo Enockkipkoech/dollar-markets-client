@@ -136,7 +136,6 @@ export const SliderContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
   height: "auto",
-  marginTop: "20px",
   overflowX: "auto",
   gap: "10px",
   "&::-webkit-scrollbar": {
@@ -207,6 +206,7 @@ export const FlexRow = styled(Box)(() => ({
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "space-between",
+  fontFamily: "Roboto",
 }));
 
 export const MarketAggText = styled(Box)(() => ({
@@ -233,7 +233,6 @@ export const TableWrapper = styled(Box)(() => ({
   gap: "20px",
   borderRadius: "10px",
   marginTop: "20px",
-  // boxShadow: "2px 2px 4px 0px #00000013",
   padding: "10px",
 
   ".home-text": {
