@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 function MMC() {
   const [posts, setPosts] = useState<any>([]);
 
-  const butter = Butter("5dfee3bcd35ff729a8f76ab06b2efdc64d88d6db");
+  const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
     butter.post.list({ page: 1, page_size: 10 }).then((res) => {
       console.log(res);
@@ -290,7 +290,13 @@ function MMC() {
                 posts.map((post: any) => (
                   <Grid container>
                     <Grid item xs={2} sx={{ p: 2 }}>
-                      <Avatar src={"laptop.svg"} />
+                      <Avatar
+                        src={
+                          post.featured_image
+                            ? post.featured_image
+                            : "laptop.svg"
+                        }
+                      />
                     </Grid>
                     <Grid item xs={7} sx={{ p: 2 }}>
                       <Typography
@@ -313,16 +319,18 @@ function MMC() {
                       </Typography>
                     </Grid>
                     <Grid item xs={3} sx={{ p: 2 }}>
-                      <Typography
-                        sx={{
-                          color: "#0063F5",
-                          fontSize: "10px",
-                          fontWeight: "400",
-                        }}
-                      >
-                        {" "}
-                        Read &gt;{" "}
-                      </Typography>
+                      <Link href={`/blog/tag/${post.slug}`}>
+                        <Typography
+                          sx={{
+                            color: "#0063F5",
+                            fontSize: "10px",
+                            fontWeight: "400",
+                          }}
+                        >
+                          {" "}
+                          Read &gt;{" "}
+                        </Typography>
+                      </Link>
                     </Grid>
                   </Grid>
                 ))}
