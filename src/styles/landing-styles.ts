@@ -78,7 +78,7 @@ export const LandingButton = styled("button")(() => ({
 
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "column",
+  flexDirection: "row",
   width: "100%",
   alignItems: "start",
   justifyContent: "start",

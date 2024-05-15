@@ -1,9 +1,10 @@
 import React from "react";
 import HeadMetaData from "../headMetadata";
-import { BottomNavbar } from "../navbar";
+import { BottomNavbar, LandingNav } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
 import { Container } from "@mui/material";
 import TopNavbar from "../navbar/topNavbar";
+import { useRouter } from "next/router";
 
 interface DefaultLayoutProps {
   children: React.ReactNode;
@@ -12,16 +13,20 @@ interface DefaultLayoutProps {
 
 const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   children,
-  pageTitle,
+  pageTitle
 }) => {
+  const { pathname } = useRouter();
+  const isIndex = pathname === "/";
   return (
     <>
       <HeadMetaData pageTitle={pageTitle} />
       <TopNavbar />
+      {/* {isIndex ? <LandingNav /> : <TopNavbar />} */}
+
       <Container maxWidth="xs" sx={{ padding: "0" }}>
         <MainWrapper>{children}</MainWrapper>
       </Container>
-      <BottomNavbar />
+      {isIndex ? null : <BottomNavbar />}
     </>
   );
 };
