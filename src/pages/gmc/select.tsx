@@ -1,5 +1,5 @@
-import DefaultLayout from "@/components/layouts";
 import React from "react";
+import DefaultLayout from "@/components/layouts";
 import Image from "next/image";
 import { Box, Button, Grid, Typography, styled } from "@mui/material";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
@@ -39,7 +39,17 @@ function Select() {
       <DefaultLayout>
         <Box sx={{ width: "95%", margin: "auto" }}>
           <br />
-          <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
+          <Box
+            sx={{
+              background: "#0063F5",
+              borderRadius: "12px",
+              p: "5%",
+              backgroundImage: `url("/gmc_frame.png")`,
+              backgroundSize: "cover",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+            }}
+          >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
               Dollar Markets savings account
@@ -84,7 +94,12 @@ function Select() {
             <Grid item xs={3} sx={{ p: 2 }}>
               <Box sx={{ width: "100%" }}>
                 <Typography
-                  sx={{ color: "#0063F5", fontWeight: "600", fontSize: "12px" }}
+                  sx={{
+                    color: "#0063F5",
+                    fontWeight: "500",
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                  }}
                 >
                   $36,526.00
                 </Typography>
@@ -141,47 +156,50 @@ function Select() {
           {article_data.map((item, index) => {
             return (
               <>
-              <LandingCardContainer>
-                <img
-                  src="/landing/image.png"
-                  alt="profile"
-                  style={{ width: "80px", height: "80px" }}
-                />
-                <Box
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "5px",
-                    justifyContent: "start",
-                    alignItems: "start",
-                    // height: "100%",
-                  }}
-                >
-                  <span
-                    className="sub-header"
-                    style={{
-                      fontSize: "14px",
-                      color: "#415156",
-                      fontWeight: "500",
-                    }}
-                  >
-                    {item.title}
-                  </span>
-                  <span className="landing-text" style={{ fontSize: "12px" }}>
-                    Mimic our pro expert traders, earn with dollar markets...
-                    Easy follow, smart trades.
-                  </span>
+                <LandingCardContainer>
+                  <Image
+                    src="/landing/image.png"
+                    alt="profile"
+                    width={140}
+                    height={140}
+                    priority
+                  />
                   <Box
-                    sx={{
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "5px",
+                      justifyContent: "start",
+                      alignItems: "start",
                     }}
                   >
-                    <BlueButton sx={{width:"100%"}} onClick={() => {router.push("/copytrading")}}>
-                      View More
-                    </BlueButton>
+                    <span
+                      className="sub-header"
+                      style={{
+                        fontSize: "14px",
+                        color: "#415156",
+                        fontWeight: "500",
+                      }}
+                    >
+                      {item.title}
+                    </span>
+                    <span className="landing-text" style={{ fontSize: "12px" }}>
+                      Mimic our pro expert traders, earn with dollar markets...
+                      Easy follow, smart trades.
+                    </span>
+                    <Box sx={{}}>
+                      <BlueButton
+                        sx={{ width: "100%" }}
+                        onClick={() => {
+                          router.push("/copytrading");
+                        }}
+                      >
+                        View More
+                      </BlueButton>
+                    </Box>
                   </Box>
-                </Box>
-              </LandingCardContainer>
-              <br />
+                </LandingCardContainer>
+                <br />
               </>
             );
           })}
