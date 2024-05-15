@@ -8,6 +8,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import { FormControl, InputLabel, NativeSelect } from "@mui/material";
 
 // import { StaticImageData } from "next/image";
 
@@ -133,8 +134,7 @@ export default function MarketAggregator() {
             </CountryBtn>
           ))}
         </Box>
-
-        <Box
+        {/* <Box
           sx={{
             display: "flex",
             alignItems: "center",
@@ -151,6 +151,25 @@ export default function MarketAggregator() {
             alt="drop"
             style={{ width: "11px", height: "8px" }}
           />
+        </Box> */}
+        <Box sx={{ minWidth: 50 }}>
+          <FormControl fullWidth>
+            {/* <InputLabel variant="standard" htmlFor="uncontrolled-native">
+              Bank
+            </InputLabel> */}
+            <NativeSelect
+              defaultValue={10}
+              inputProps={{
+                name: "Bank",
+                id: "uncontrolled-native"
+              }}
+            >
+              <option value={10}>Bank</option>
+              <option value={20}>Forex</option>
+              <option value={30}>FintechApp</option>
+              <option value={30}>DigitalMarket</option>
+            </NativeSelect>
+          </FormControl>
         </Box>
       </FlexRow>
       <Box

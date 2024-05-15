@@ -11,7 +11,7 @@ export const NavContainer = styled(Box)(() => ({
   position: "relative",
   // top: 0,
   // left: 0,
-  zIndex: 100,
+  zIndex: 100
 }));
 
 export const NavWrapper = styled(Box)(() => ({
@@ -27,6 +27,22 @@ export const NavWrapper = styled(Box)(() => ({
   backgroundRepeat: "no-repeat",
 
   ".logo": {
-    cursor: "pointer",
-  },
+    cursor: "pointer"
+  }
+}));
+
+export const LandingNavWrapper = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  width: "100%",
+  height: "100%",
+  padding: "0 20px",
+  backgroundPosition: "right",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+
+  ".logo": {
+    cursor: "pointer"
+  }
 }));
