@@ -30,3 +30,19 @@ export const NavWrapper = styled(Box)(() => ({
     cursor: "pointer"
   }
 }));
+
+export const LandingNavWrapper = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  width: "100%",
+  height: "100%",
+  padding: "0 20px",
+  backgroundPosition: "right",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+
+  ".logo": {
+    cursor: "pointer"
+  }
+}));
