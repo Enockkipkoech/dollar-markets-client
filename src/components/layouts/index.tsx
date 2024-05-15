@@ -20,8 +20,8 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   return (
     <>
       <HeadMetaData pageTitle={pageTitle} />
-      <TopNavbar />
-      {/* {isIndex ? <LandingNav /> : <TopNavbar />} */}
+      {/* <TopNavbar /> */}
+      {isIndex ? <LandingNav /> : <TopNavbar />}
 
       <Container maxWidth="xs" sx={{ padding: "0" }}>
         <MainWrapper>{children}</MainWrapper>

@@ -18,15 +18,6 @@ const LandingNav = () => {
           className="logo"
           onClick={() => router.push("/")}
         />
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "20px"
-          }}
-        >
-          <Image src="/menu.svg" alt="menu icon" width={25} height={25} />
-        </Box>
       </LandingNavWrapper>
     </NavContainer>
   );
