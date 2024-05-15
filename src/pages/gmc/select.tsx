@@ -259,7 +259,7 @@ function Select() {
                         paddingX: "14px"
                       }}
                       onClick={() => {
-                        router.push("/Content/explore");
+                        router.push("/copytrading/home");
                       }}
                     >
                       View More
