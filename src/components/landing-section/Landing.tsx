@@ -9,7 +9,7 @@ import {
   LandingButton,
   LandingCardContainer,
   LandingFooter,
-  LandingWrapper
+  LandingWrapper,
 } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -20,23 +20,23 @@ const Landing = () => {
     {
       image: "/landing/dollar.svg",
       title: "Earning",
-      text: "Turn your skills into cash. Find work or get paid instantly with P2P."
+      text: "Turn your skills into cash. Find work or get paid instantly with P2P.",
     },
     {
       image: "/landing/dollar.svg",
       title: "Growing Money",
-      text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto"
+      text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto",
     },
     {
       image: "/landing/dollar.svg",
       title: "Learning",
-      text: "Knowledge is power. Equip yourself with skills and stay informed."
+      text: "Knowledge is power. Equip yourself with skills and stay informed.",
     },
     {
       image: "/landing/dollar.svg",
       title: "Copy Trading",
-      text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow"
-    }
+      text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow",
+    },
   ];
 
   const carddata = [
@@ -46,15 +46,15 @@ const Landing = () => {
       text: "Empower Your Hustle. Learn, Earn, Repeat.",
       text1:
         "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs.",
-        link:"/mmc"
+      link: "/mmc",
     },
     {
       icon: "/landing/grow.svg",
       title: "Grow Money",
       text: "Save Money Smarter, Grow Money Faster",
       text1: "Copy trades, Trade with crypto and save money to earn interest",
-      link:"/gmc"
-    }
+      link: "/gmc",
+    },
   ];
 
   return (
@@ -83,7 +83,7 @@ const Landing = () => {
               alignItems: "center",
               justifyContent: "center",
               gap: "5px",
-              marginTop: "40px"
+              marginTop: "40px",
             }}
             key={index}
             onClick={() => {
@@ -97,7 +97,7 @@ const Landing = () => {
                 fontSize: "16px",
                 fontWeight: "600",
                 textAlign: "center",
-                fontFamily: "Inter"
+                fontFamily: "Inter",
               }}
             >
               {item.title}
@@ -109,7 +109,7 @@ const Landing = () => {
                 color: "#6C6C6C",
                 textAlign: "center",
                 fontFamily: "Inter",
-                width: "274px"
+                width: "274px",
               }}
             >
               {item.text}
@@ -122,7 +122,7 @@ const Landing = () => {
                 textAlign: "center",
                 fontFamily: "Inter",
                 width: "274px",
-                marginTop: "20px"
+                marginTop: "20px",
               }}
             >
               {item.text1}
@@ -131,7 +131,7 @@ const Landing = () => {
               sx={{
                 position: "absolute",
                 top: "4px",
-                right: "4px"
+                right: "4px",
               }}
             >
               <img src="/landing/arrow.svg" alt="arrow" />
@@ -157,7 +157,7 @@ const Landing = () => {
                 gap: "5px",
                 justifyContent: "start",
                 alignItems: "start",
-                height: "100%"
+                height: "100%",
               }}
             >
               <span className="title">{item.title}</span>
@@ -167,7 +167,7 @@ const Landing = () => {
                   fontWeight: "400",
                   color: "#6C6C6C",
                   textAlign: "start",
-                  fontFamily: "Inter"
+                  fontFamily: "Inter",
                 }}
               >
                 {item.text}
@@ -183,8 +183,8 @@ const Landing = () => {
             alignItems: "center",
             color: "#0063F5",
             fontSize: "16px",
-            fontWeight: "500",
-            textAlign: "center"
+            fontWeight: "600",
+            textAlign: "center",
           }}
         >
           Discover the Ultimate toolkit
