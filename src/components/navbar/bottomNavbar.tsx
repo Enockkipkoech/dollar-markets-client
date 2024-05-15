@@ -18,7 +18,7 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("FX Data");
   const navItems = [
-    { Icon: HomeIcon, label: "FX Data", link: "/" },
+    { Icon: HomeIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc" },
     { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
     { Icon: ExploreIcon, label: "Explore", link: "/explorer" }

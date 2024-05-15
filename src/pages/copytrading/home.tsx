@@ -8,14 +8,20 @@ import React, { useState } from "react";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { BlueButton } from "@/styles/Buttons";
 import OtpModal from "@/components/modals/otpModal";
+import { useRouter } from "next/router";
 
 const PeopleAreEarning = () => {
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
+  const router = useRouter();
 
   const toggleOtpWithdrawModal = (newOpen: boolean) => () => {
     setIsOtpModalOpen(newOpen);
+  };
+
+  const handlePersonClick = () => {
+    router.push("/copytrading/tradeSingle");
   };
 
   return (
@@ -23,7 +29,7 @@ const PeopleAreEarning = () => {
       <PeopleEarninWrapper>
         <h1>People are earning</h1>
         <EarninContainer>
-          <Box className="people-earning">
+          <Box className="people-earning" onClick={() => handlePersonClick()}>
             <Box className="individual-earning">
               <img
                 src="https://source.unsplash.com/1000x1000/?woman"
@@ -40,7 +46,7 @@ const PeopleAreEarning = () => {
             </Box>
           </Box>
 
-          <Box className="people-earning">
+          <Box className="people-earning" onClick={() => handlePersonClick()}>
             <Box className="individual-earning">
               <img
                 src="https://source.unsplash.com/1000x1000/?man"
@@ -57,7 +63,7 @@ const PeopleAreEarning = () => {
             </Box>
           </Box>
 
-          <Box className="people-earning">
+          <Box className="people-earning" onClick={()=> handlePersonClick()}>
             <Box className="individual-earning">
               <img
                 src="https://source.unsplash.com/1000x1000/?girl"

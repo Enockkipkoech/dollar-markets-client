@@ -191,7 +191,7 @@ const Product = () => {
               style={{ background: "#0063F5", color: "#ffffff" }}
               onClick={() => router.push("/explorer")}
             >
-              Attention
+              View More
             </LandingBtn>
           </Box>
         </TableWrapper>
