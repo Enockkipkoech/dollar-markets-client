@@ -71,7 +71,7 @@ export const LandingButton = styled("button")(() => ({
   border: "none",
   cursor: "pointer",
   fontSize: "14px",
-  fontWeight: "500",
+  fontWeight: "600",
 }));
 
 export const LandingCardContainer = styled(Box)(() => ({
@@ -136,7 +136,6 @@ export const SliderContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
   height: "auto",
-  marginTop: "20px",
   overflowX: "auto",
   gap: "10px",
   "&::-webkit-scrollbar": {
@@ -207,6 +206,7 @@ export const FlexRow = styled(Box)(() => ({
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "space-between",
+  fontFamily: "Roboto",
 }));
 
 export const MarketAggText = styled(Box)(() => ({
@@ -231,12 +231,12 @@ export const TableWrapper = styled(Box)(() => ({
   justifyContent: "center",
   width: "100%",
   gap: "20px",
+  borderRadius: "10px",
   marginTop: "20px",
-  boxShadow: "2px 2px 4px 0px #00000013",
-  padding: "10px 0",
+  padding: "10px",
 
   ".home-text": {
-    fontSize: "10px",
+    fontSize: "11px",
     fontWeight: "400",
     color: "#647082",
     textAlign: "start",
@@ -251,11 +251,11 @@ export const LandingBtn = styled(Button)(() => ({
   alignItems: "center",
   justifyContent: "center",
   borderRadius: "5px",
-  border: "1px solid #0063F5",
+  border: "0.5px solid #0063F5",
   cursor: "pointer",
   fontSize: "11px",
-  fontWeight: "500",
-  padding: "2px, 9px, 2px, 9px",
+  fontWeight: "400",
+  padding: "2px 9px 2px 9px",
   textTransform: "none",
 }));
 
@@ -272,9 +272,10 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   backgroundColor: "#EAEAEA",
   cursor: "pointer",
   fontSize: "12px",
-  fontWeight: "500",
-  padding: "2px, 9px, 2px, 9px",
+  fontWeight: "400",
+  padding: "1px 9px 1px 9px",
   textTransform: "none",
+  fontFamily: "Inter",
   gap: "5px",
   "&.active": {
     backgroundColor: "#0063F5",
