@@ -14,7 +14,7 @@ export const LandingWrapper = styled(Box)(() => ({
     fontWeight: "700",
     color: "#0063F5",
     textAlign: "center",
-    marginTop: "20px"
+    marginTop: "20px",
   },
 
   ".landing-header-text": {
@@ -22,27 +22,27 @@ export const LandingWrapper = styled(Box)(() => ({
     fontWeight: "400",
     color: "#393939",
     textAlign: "center",
-    margin: "10px 0"
+    margin: "10px 0",
   },
   ".sub-header": {
     fontSize: "14px",
     fontWeight: "500",
     color: "#0063F5",
     textAlign: "left",
-    width: "100%"
+    width: "100%",
   },
   ".header": {
     fontSize: "14px",
     fontWeight: "500",
     lineHeight: " 16.94px",
-    textAlign: "left"
+    textAlign: "left",
   },
   ".landing-text": {
     fontSize: "12px",
     fontWeight: "400",
     lineHeight: "normal",
     colors: "#000000",
-    textAlign: "left"
+    textAlign: "left",
   },
   ".discover-text": {
     fontSize: "12px",
@@ -50,12 +50,12 @@ export const LandingWrapper = styled(Box)(() => ({
     fontFamily: "Roboto",
     width: "200px",
     textAlign: "center",
-    color: "#415156"
-  }
+    color: "#415156",
+  },
 }));
 export const ImageContainer = styled("img")(() => ({
   maxWidth: "80%",
-  width: "300px"
+  width: "300px",
 }));
 
 export const LandingButton = styled("button")(() => ({
@@ -71,9 +71,7 @@ export const LandingButton = styled("button")(() => ({
   border: "none",
   cursor: "pointer",
   fontSize: "14px",
-  fontWeight: "500"
-
- 
+  fontWeight: "600",
 }));
 
 export const LandingCardContainer = styled(Box)(() => ({
@@ -84,7 +82,7 @@ export const LandingCardContainer = styled(Box)(() => ({
   justifyContent: "start",
   fontFamily: "Inter",
   gap: "20px",
-  marginTop: "30px",
+  marginTop: "20px",
 
   ".title": {
     fontSize: "12px",
@@ -92,7 +90,7 @@ export const LandingCardContainer = styled(Box)(() => ({
     fontFamily: "Inter",
     width: "200px",
     textAlign: "start",
-    color: "#242424"
+    color: "#242424",
   },
   "content-text": {
     fontSize: "12px",
@@ -100,8 +98,8 @@ export const LandingCardContainer = styled(Box)(() => ({
     color: "#6C6C6C",
     textAlign: "start",
     // lineHeight: "14.52px",
-    fontFamily: "Inter"
-  }
+    fontFamily: "Inter",
+  },
 }));
 
 export const LandingFooter = styled(Box)(() => ({
@@ -115,7 +113,7 @@ export const LandingFooter = styled(Box)(() => ({
   fontFamily: "Inter",
   padding: "20px",
   backgroundColor: "#EAEAEA",
-  gap: "10px"
+  gap: "10px",
 }));
 
 export const FooterFlexRow = styled(Box)(() => ({
@@ -123,14 +121,14 @@ export const FooterFlexRow = styled(Box)(() => ({
   flexDirection: "row",
   alignItems: "start",
   width: "100%",
-  gap: "20px"
+  gap: "20px",
 }));
 export const FooterText = styled(Box)(() => ({
   fontSize: "12px",
   fontWeight: "400",
   color: "#393939",
   textAlign: "center",
-  width: "100%"
+  width: "100%",
 }));
 
 export const SliderContainer = styled(Box)(() => ({
@@ -138,11 +136,10 @@ export const SliderContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
   height: "auto",
-  marginTop: "20px",
   overflowX: "auto",
   gap: "10px",
   "&::-webkit-scrollbar": {
-    display: "none"
+    display: "none",
   },
   scrollbarWidth: "none",
   msOverflowStyle: "none",
@@ -151,26 +148,26 @@ export const SliderContainer = styled(Box)(() => ({
     fontFamily: "Inter",
     fontSize: "20px",
     fontWeight: "500",
-    color: "#0063F5"
+    color: "#0063F5",
   },
 
   ".number-text": {
     fontSize: "16px",
     fontWeight: "900",
     color: "#5ED5A8",
-    fontFamily: "Roboto"
+    fontFamily: "Roboto",
   },
 
   ".green_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#16930C"
+    color: "#16930C",
   },
 
   ".blue_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#0063F5"
+    color: "#0063F5",
   },
   ".gray-tag-box": {
     display: "flex",
@@ -180,19 +177,19 @@ export const SliderContainer = styled(Box)(() => ({
     padding: "2px 6px",
     borderRadius: "4px",
     background: "#F0F0F0",
-    width: "fit-content"
+    width: "fit-content",
   },
   ".btc-text": {
     fontSize: "14px",
     fontWeight: "400",
-    color: "#1B232A"
+    color: "#1B232A",
   },
   ".deviation-text": {
     fontSize: "12px",
     fontWeight: "400",
     color: "#5ED5A8",
-    fontFamily: "Roboto"
-  }
+    fontFamily: "Roboto",
+  },
 }));
 
 export const FooterFlexColumn = styled(Box)(() => ({
@@ -201,14 +198,15 @@ export const FooterFlexColumn = styled(Box)(() => ({
   alignItems: "start",
   justifyContent: "start",
   gap: "10px",
-  width: "100%"
+  width: "100%",
 }));
 
 export const FlexRow = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
-  justifyContent: "space-between"
+  justifyContent: "space-between",
+  fontFamily: "Roboto",
 }));
 
 export const MarketAggText = styled(Box)(() => ({
@@ -216,14 +214,14 @@ export const MarketAggText = styled(Box)(() => ({
   fontWeight: "500",
   color: "#0063F5",
   textAlign: "start",
-  fontFamily: "Inter"
+  fontFamily: "Inter",
 }));
 
 export const TimeTypo = styled(Box)(() => ({
   fontSize: "10px",
   fontWeight: "400",
   color: "#647082",
-  fontFamily: "Inter"
+  fontFamily: "Inter",
 }));
 
 export const TableWrapper = styled(Box)(() => ({
@@ -233,18 +231,18 @@ export const TableWrapper = styled(Box)(() => ({
   justifyContent: "center",
   width: "100%",
   gap: "20px",
+  borderRadius: "10px",
   marginTop: "20px",
-  boxShadow: "2px 2px 4px 0px #00000013",
-  padding: "10px 0",
+  padding: "10px",
 
   ".home-text": {
-    fontSize: "10px",
+    fontSize: "11px",
     fontWeight: "400",
     color: "#647082",
     textAlign: "start",
     fontFamily: "Inter",
-    lineHeight: "16px"
-  }
+    lineHeight: "16px",
+  },
 }));
 
 export const LandingBtn = styled(Button)(() => ({
@@ -253,12 +251,12 @@ export const LandingBtn = styled(Button)(() => ({
   alignItems: "center",
   justifyContent: "center",
   borderRadius: "5px",
-  border: "1px solid #0063F5",
+  border: "0.5px solid #0063F5",
   cursor: "pointer",
   fontSize: "11px",
-  fontWeight: "500",
-  padding: "2px, 9px, 2px, 9px",
-  textTransform: "none"
+  fontWeight: "400",
+  padding: "2px 9px 2px 9px",
+  textTransform: "none",
 }));
 
 //including the active prop and the active class plus the active interface
@@ -274,14 +272,15 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   backgroundColor: "#EAEAEA",
   cursor: "pointer",
   fontSize: "12px",
-  fontWeight: "500",
-  padding: "2px, 9px, 2px, 9px",
+  fontWeight: "400",
+  padding: "1px 9px 1px 9px",
   textTransform: "none",
+  fontFamily: "Inter",
   gap: "5px",
   "&.active": {
     backgroundColor: "#0063F5",
-    color: "#fff"
-  }
+    color: "#fff",
+  },
 }));
 
 // export const DiscoverContainer = styled(Box)(() => ({

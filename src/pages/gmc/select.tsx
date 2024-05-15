@@ -1,5 +1,5 @@
-import DefaultLayout from "@/components/layouts";
 import React from "react";
+import DefaultLayout from "@/components/layouts";
 import Image from "next/image";
 import { Box, Button, Grid, Typography, styled } from "@mui/material";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
@@ -39,7 +39,17 @@ function Select() {
       <DefaultLayout>
         <Box sx={{ width: "95%", margin: "auto" }}>
           <br />
-          <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
+          <Box
+            sx={{
+              background: "#0063F5",
+              borderRadius: "12px",
+              p: "5%",
+              backgroundImage: `url("/gmc_frame.png")`,
+              backgroundSize: "cover",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+            }}
+          >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
               Dollar Markets savings account
@@ -58,130 +68,205 @@ function Select() {
             </Box>
           </Box>
           <br />
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <Box sx={{ width: "20%" }}>
-              <Image
-                src="/dollarmarketsmini.svg"
-                width={74}
-                height={41}
-                alt=""
+          <Box sx={{ boxShadow: 3, paddingTop: 2, borderRadius: "10px", mb: "1rem" }}>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <Box sx={{ width: "20%" }}>
+                <Image
+                  src="/dollarmarketsmini.svg"
+                  width={74}
+                  height={41}
+                  alt=""
+                />
+              </Box>
+              <Box sx={{ width: "80%" }}>
+                <Typography
+                  sx={{
+                    color: "#0063F5",
+                    fontWeight: "600",
+                    fontSize: "20px",
+                    fontFamily: "Inter",
+                  }}
+                >
+                  $789,996.00
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#6C6C6C",
+                    fontWeight: "400",
+                    fontSize: "9px",
+                    fontFamily: "Inter",
+                  }}
+                >
+                  $789,996.00
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                paddingTop: "15px",
+              }}
+            >
+              <hr
+                style={{ width: "95%", borderColor: "#DCD9CE", opacity: "0.2" }}
               />
             </Box>
-            <Box sx={{ width: "80%" }}>
-              <Typography
-                sx={{ color: "#0063F5", fontWeight: "600", fontSize: "20px" }}
-              >
-                $789,996.00
-              </Typography>
-              <Typography
-                sx={{ color: "#6C6C6C", fontWeight: "400", fontSize: "9px" }}
-              >
-                $789,996.00
-              </Typography>
-            </Box>
+            <Grid container>
+              <Grid item xs={3} sx={{ p: 2 }}>
+                <Box sx={{ width: "100%" }}>
+                  <Typography
+                    sx={{
+                      color: "#0063F5",
+                      fontWeight: "500",
+                      fontSize: "12px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    $36,526.00
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#6C6C6C",
+                      fontWeight: "400",
+                      fontSize: "9px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    Copy trading
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid item xs={3} sx={{ p: 2 }}>
+                <Box sx={{ width: "80%" }}>
+                  <Typography
+                    sx={{
+                      color: "#0063F5",
+                      fontWeight: "500",
+                      fontSize: "12px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    $36,526.00
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#6C6C6C",
+                      fontWeight: "400",
+                      fontSize: "9px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    Savings
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid item xs={3} sx={{ p: 2 }}>
+                <Box sx={{ width: "80%" }}>
+                  <Typography
+                    sx={{
+                      color: "#0063F5",
+                      fontWeight: "500",
+                      fontSize: "12px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    $36,526.00
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#6C6C6C",
+                      fontWeight: "400",
+                      fontSize: "9px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    Stocks
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid item xs={3} sx={{ p: 2 }}>
+                <Box sx={{ width: "100%" }}>
+                  <Typography
+                    sx={{
+                      color: "#0063F5",
+                      fontWeight: "500",
+                      fontSize: "12px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    $36,526.00
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#6C6C6C",
+                      fontWeight: "400",
+                      fontSize: "9px",
+                      fontFamily: "Inter",
+                    }}
+                  >
+                    Copy trading
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
           </Box>
-          <Grid container>
-            <Grid item xs={3} sx={{ p: 2 }}>
-              <Box sx={{ width: "100%" }}>
-                <Typography
-                  sx={{ color: "#0063F5", fontWeight: "600", fontSize: "12px" }}
-                >
-                  $36,526.00
-                </Typography>
-                <Typography
-                  sx={{ color: "#6C6C6C", fontWeight: "400", fontSize: "9px" }}
-                >
-                  Copy trading
-                </Typography>
-              </Box>
-            </Grid>
-            <Grid item xs={3} sx={{ p: 2 }}>
-              <Box sx={{ width: "80%" }}>
-                <Typography
-                  sx={{ color: "#0063F5", fontWeight: "600", fontSize: "12px" }}
-                >
-                  $36,526.00
-                </Typography>
-                <Typography
-                  sx={{ color: "#6C6C6C", fontWeight: "400", fontSize: "9px" }}
-                >
-                  Savings
-                </Typography>
-              </Box>
-            </Grid>
-            <Grid item xs={3} sx={{ p: 2 }}>
-              <Box sx={{ width: "80%" }}>
-                <Typography
-                  sx={{ color: "#0063F5", fontWeight: "600", fontSize: "12px" }}
-                >
-                  $36,526.00
-                </Typography>
-                <Typography
-                  sx={{ color: "#6C6C6C", fontWeight: "400", fontSize: "9px" }}
-                >
-                  Stocks
-                </Typography>
-              </Box>
-            </Grid>
-            <Grid item xs={3} sx={{ p: 2 }}>
-              <Box sx={{ width: "100%" }}>
-                <Typography
-                  sx={{ color: "#0063F5", fontWeight: "600", fontSize: "12px" }}
-                >
-                  $36,526.00
-                </Typography>
-                <Typography
-                  sx={{ color: "#6C6C6C", fontWeight: "400", fontSize: "9px" }}
-                >
-                  Copy trading
-                </Typography>
-              </Box>
-            </Grid>
-          </Grid>
           {article_data.map((item, index) => {
             return (
               <>
-              <LandingCardContainer>
-                <img
-                  src="/landing/image.png"
-                  alt="profile"
-                  style={{ width: "80px", height: "80px" }}
-                />
-                <Box
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "5px",
-                    justifyContent: "start",
-                    alignItems: "start",
-                    // height: "100%",
-                  }}
-                >
-                  <span
-                    className="sub-header"
-                    style={{
-                      fontSize: "14px",
-                      color: "#415156",
-                      fontWeight: "500",
-                    }}
-                  >
-                    {item.title}
-                  </span>
-                  <span className="landing-text" style={{ fontSize: "12px" }}>
-                    Mimic our pro expert traders, earn with dollar markets...
-                    Easy follow, smart trades.
-                  </span>
+                <LandingCardContainer key={index}>
+                  <Image
+                    src="/landing/image.png"
+                    alt="profile"
+                    width={140}
+                    height={140}
+                    priority
+                  />
                   <Box
-                    sx={{
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "7px",
+                      justifyContent: "start",
+                      alignItems: "start",
                     }}
                   >
-                    <BlueButton sx={{width:"100%"}} onClick={() => {router.push("/copytrading")}}>
+                    <span
+                      className="sub-header"
+                      style={{
+                        fontSize: "14px",
+                        color: "#415156",
+                        fontWeight: "500",
+                        fontFamily: "Inter",
+                      }}
+                    >
+                      {item.title}
+                    </span>
+                    <span
+                      className="landing-text"
+                      style={{ fontSize: "12px", fontFamily: "Inter" }}
+                    >
+                      Mimic our pro expert traders, earn with dollar markets...
+                      Easy follow, smart trades.
+                    </span>
+                    <BlueButton
+                      sx={{
+                        width: "auto",
+                        fontWeight: "400",
+                        fontSize: "12px",
+                        height: "35px",
+                        margin: "0",
+                        paddingX: "14px"
+                      }}
+                      onClick={() => {
+                        router.push("/copytrading/home");
+                      }}
+                    >
                       View More
                     </BlueButton>
                   </Box>
-                </Box>
-              </LandingCardContainer>
-              <br />
+                </LandingCardContainer>
+                <br />
               </>
             );
           })}

@@ -9,12 +9,17 @@ const TopNavbar = () => {
   return (
     <NavContainer>
       <NavWrapper>
-        <img src="/Logo.svg" alt="logo" className="logo" onClick={() => router.push("/")} />
+        <img
+          src="/Logo.svg"
+          alt="logo"
+          className="logo"
+          onClick={() => router.push("/")}
+        />
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: "20px",
+            gap: "20px"
           }}
         >
           <Image
