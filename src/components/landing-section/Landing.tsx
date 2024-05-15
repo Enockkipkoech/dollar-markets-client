@@ -42,7 +42,7 @@ const Landing = () => {
   const carddata = [
     {
       icon: "/landing/make.svg",
-      title: "make Money",
+      title: "Make Money",
       text: "Empower Your Hustle. Learn, Earn, Repeat.",
       text1:
         "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs.",
