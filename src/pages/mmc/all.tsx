@@ -91,7 +91,7 @@ function All() {
                       </Typography>
                     </Grid>
                     <Grid item xs={3} sx={{ p: 2 }}>
-                      <Link href={`/blog/tag/${post.slug}`}>
+                      <Link href={`/blog/${post.slug}`}>
                         <Typography
                           sx={{
                             color: "#0063F5",
