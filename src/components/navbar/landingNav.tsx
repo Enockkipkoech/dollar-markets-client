@@ -1,6 +1,6 @@
 import {
   LandingNavWrapper,
-  NavContainer
+  NavContainer,
 } from "@/styles/navbar-styles/topbar-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";
@@ -10,10 +10,17 @@ import React from "react";
 const LandingNav = () => {
   const router = useRouter();
   return (
-    <NavContainer>
+    <NavContainer
+      sx={{
+        position: "absolute",
+        top: "0",
+        left: "0",
+        background: "transparent",
+      }}
+    >
       <LandingNavWrapper>
         <img
-          src="/Logo.svg"
+          src="/logo2.svg"
           alt="logo"
           className="logo"
           onClick={() => router.push("/")}
