@@ -15,7 +15,7 @@ function GMC() {
       image: "/landing/image.png",
     },
     {
-      title: "Copy trading",
+      title: "Save and earn",
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
