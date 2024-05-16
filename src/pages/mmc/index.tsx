@@ -13,7 +13,7 @@ function MMC() {
   const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
     butter.post.list({ page: 1, page_size: 10 }).then((res) => {
-      console.log(res);
+      // console.log(res);
       if (res && res.data) {
         console.log("post found ", res.data);
         setPosts(res.data);
@@ -23,7 +23,6 @@ function MMC() {
 
   useEffect(() => {
     getPosts();
-    console.log("posts ", posts);
   }, [posts.length]);
 
   return (
@@ -105,7 +104,7 @@ function MMC() {
             </Typography>
             <br />
             <Box sx={{ display: "flex", width: "100%", overflowX: "scroll" }}>
-              <Link href="https://www.tiktok.com" target="_black">
+              <Link href="https://www.tiktok.com/@ngenilabs" target="_black">
                 <Image
                   src={"tiktok1.svg"}
                   width={120}
@@ -314,7 +313,7 @@ function MMC() {
                         sx={{
                           color: "#415156",
                           fontSize: "14px",
-                          fontWeight: "600",
+                          fontWeight: "600"
                         }}
                       >
                         {post.title}
@@ -323,19 +322,19 @@ function MMC() {
                         sx={{
                           color: "#707070",
                           fontSize: "12px",
-                          fontWeight: "400",
+                          fontWeight: "400"
                         }}
                       >
                         {post.meta_description}
                       </Typography>
                     </Grid>
                     <Grid item xs={3} sx={{ p: 2 }}>
-                      <Link href={`/blog/tag/${post.slug}`}>
+                      <Link href={`/blog/${post.slug}`}>
                         <Typography
                           sx={{
                             color: "#0063F5",
                             fontSize: "10px",
-                            fontWeight: "400",
+                            fontWeight: "400"
                           }}
                         >
                           {" "}
