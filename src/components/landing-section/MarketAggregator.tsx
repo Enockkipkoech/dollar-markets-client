@@ -1,5 +1,5 @@
-import { CountryBtn, FlexRow, TableWrapper } from "@/styles/landing-styles";
 import React, { useState } from "react";
+import { CountryBtn, FlexRow, TableWrapper } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -9,8 +9,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { FormControl, InputLabel, NativeSelect } from "@mui/material";
-
-// import { StaticImageData } from "next/image";
+import Image from "next/image";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
@@ -18,7 +17,7 @@ export default function MarketAggregator() {
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
   ];
 
   const rowsData = [
@@ -32,7 +31,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "133.05%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
+          date: "12/09/2021",
         },
         {
           id: 2,
@@ -42,9 +41,9 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "7%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
+          date: "12/09/2021",
+        },
+      ],
     },
     {
       uganda: [
@@ -56,7 +55,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "6%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
+          date: "12/09/2021",
         },
         {
           id: 2,
@@ -66,9 +65,9 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "5%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
+          date: "12/09/2021",
+        },
+      ],
     },
     {
       rwanda: [
@@ -80,7 +79,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "4%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
+          date: "12/09/2021",
         },
         {
           id: 2,
@@ -90,10 +89,10 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "4%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
-    }
+          date: "12/09/2021",
+        },
+      ],
+    },
   ];
 
   const getDataByActiveTab = () => {
@@ -106,17 +105,15 @@ export default function MarketAggregator() {
     }
   };
 
-  // console.log(getDataByActiveTab(), activeTab);
-
   return (
-    <TableWrapper>
+    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px"}}>
       <FlexRow style={{ width: "100%" }}>
         <Box
           sx={{
-            width: "201px",
+            width: "220px",
             display: "flex",
             alignItems: "center",
-            gap: "5px"
+            gap: "5px",
           }}
         >
           {Data.map((item) => (
@@ -125,10 +122,11 @@ export default function MarketAggregator() {
               className={activeTab === item.name ? "active" : ""}
               onClick={() => setActiveTab(item.name)}
             >
-              <img
+              <Image
                 src={item.icon.toString()}
                 alt="country"
-                style={{ width: "11px", height: "11px" }}
+                width={11}
+                height={11}
               />
               {item.title}
             </CountryBtn>
@@ -161,7 +159,7 @@ export default function MarketAggregator() {
               defaultValue={10}
               inputProps={{
                 name: "Bank",
-                id: "uncontrolled-native"
+                id: "uncontrolled-native",
               }}
             >
               <option value={10}>Bank</option>
@@ -177,8 +175,8 @@ export default function MarketAggregator() {
           overflowX: "auto",
           width: "100%",
           "&::-webkit-scrollbar": {
-            display: "none"
-          }
+            display: "none",
+          },
         }}
       >
         {activeTab === "kenya" && <TableContent data={getDataByActiveTab()} />}
@@ -189,6 +187,14 @@ export default function MarketAggregator() {
   );
 }
 
+const commonCellStyle = {
+  color: "#0063F5",
+  fontSize: "12px",
+  fontWeight: "500",
+  fontFamily: "Inter",
+  gap: "2px",
+};
+
 const TableContent = ({ data }: { data: any }) => {
   return (
     <>
@@ -196,42 +202,64 @@ const TableContent = ({ data }: { data: any }) => {
         <Table aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ color: "#0063F5" }}>Icon</TableCell>
-              <TableCell
-                align="left"
-                scope="row"
-                sx={{
-                  color: "#0063F5",
-                  gap: "2px"
-                }}
-              >
-                Bank <img src="/landing/arrows.svg" alt="arrows" />
+              <TableCell sx={commonCellStyle}>Icon</TableCell>
+              <TableCell align="left" scope="row" sx={commonCellStyle}>
+                Bank{" "}
+                <Image
+                  src="/landing/arrows.svg"
+                  alt="arrows"
+                  height={10}
+                  width={12}
+                />
               </TableCell>
-              <TableCell
-                align="left"
-                scope="row"
-                sx={{
-                  gap: "2px",
-                  color: "#0063F5"
-                }}
-              >
+              <TableCell align="left" scope="row" sx={commonCellStyle}>
                 <Box sx={{ width: "70px" }}>
-                  Sell($) <img src="/landing/arrows.svg" alt="arrows" />
+                  Sell($){" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
                 </Box>
               </TableCell>
-              <TableCell sx={{ color: "#0063F5" }}>
-                Buy <img src="/landing/arrows.svg" alt="arrows" />
+              <TableCell sx={commonCellStyle}>
+                Buy{" "}
+                <Image
+                  src="/landing/arrows.svg"
+                  alt="arrows"
+                  height={10}
+                  width={12}
+                />
               </TableCell>
-              <TableCell sx={{ color: "#0063F5" }}>
+              <TableCell sx={commonCellStyle}>
                 <Box sx={{ width: "100px" }}>
-                  Monthly($) <img src="/landing/arrows.svg" alt="arrows" />
+                  Monthly($){" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
                 </Box>
               </TableCell>
-              <TableCell sx={{ color: "#0063F5" }}>
-                Chart <img src="/landing/arrows.svg" alt="arrows" />
+              <TableCell sx={commonCellStyle}>
+                Chart{" "}
+                <Image
+                  src="/landing/arrows.svg"
+                  alt="arrows"
+                  height={10}
+                  width={12}
+                />
               </TableCell>
-              <TableCell sx={{ color: "#0063F5" }}>
-                Date <img src="/landing/arrows.svg" alt="arrows" />
+              <TableCell sx={commonCellStyle}>
+                Date{" "}
+                <Image
+                  src="/landing/arrows.svg"
+                  alt="arrows"
+                  height={10}
+                  width={12}
+                />
               </TableCell>
             </TableRow>
           </TableHead>
@@ -242,36 +270,71 @@ const TableContent = ({ data }: { data: any }) => {
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
                 <TableCell component="th" scope="row">
-                  <img src={row.icon.toString()} alt="icon" />
+                  <Image
+                    src={row.icon.toString()}
+                    alt="icon"
+                    height={20}
+                    width={20}
+                  />
                 </TableCell>
                 <TableCell align="left" scope="row">
                   <Box
                     sx={{
-                      display: "flex",
+                      ...commonCellStyle,
+                      color: "#647082",
                       width: "100px",
-                      color: "#647082"
                     }}
                   >
                     {row.bank}
                   </Box>
                 </TableCell>
-                <TableCell align="left" sx={{ color: "#647082" }}>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px",
+                  }}
+                >
                   {row.sell}
                 </TableCell>
-                <TableCell align="left" sx={{ color: "#647082" }}>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px",
+                  }}
+                >
                   {row.buy}
                 </TableCell>
-                <TableCell align="left" sx={{ color: "#647082" }}>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px",
+                  }}
+                >
                   {row.monthly}
                 </TableCell>
                 <TableCell component="th" scope="row">
-                  <img
+                  <Image
                     src={row.chart.toString()}
                     alt="icon"
                     style={{ color: "#0063F5" }}
+                    height={30}
+                    width={70}
                   />
                 </TableCell>
-                <TableCell align="left" sx={{ color: "#647082" }}>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px",
+                  }}
+                >
                   {row.date}
                 </TableCell>
               </TableRow>
