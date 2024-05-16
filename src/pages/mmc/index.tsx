@@ -329,7 +329,7 @@ function MMC() {
                       </Typography>
                     </Grid>
                     <Grid item xs={3} sx={{ p: 2 }}>
-                      <Link href={`/blog/${post.slug}`}>
+                      <Link href={`/mmc/guides/${post.slug}`}>
                         <Typography
                           sx={{
                             color: "#0063F5",
