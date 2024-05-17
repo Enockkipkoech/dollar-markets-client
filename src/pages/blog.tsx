@@ -5,7 +5,6 @@ const Blog = () => {
   const [posts, setPosts] = useState([]);
   const butterApi = process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY;
   const butter = Butter(butterApi || "");
-  console.log("%%%%%", butter);
 
   
     async function getPosts() {
@@ -21,7 +20,6 @@ const Blog = () => {
     }
 
     getPosts();
-  console.log("first", posts);
   return <div></div>;
 };
 
