@@ -10,10 +10,13 @@ import {
   LandingCardContainer,
   LandingFooter,
   LandingWrapper,
+  LandingWrapper2,
 } from "@/styles/landing-styles";
+import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
+import HeadMetaData from "../headMetadata";
 const Landing = () => {
   const router = useRouter();
   const data = [
@@ -58,25 +61,28 @@ const Landing = () => {
   ];
 
   return (
-    <DefaultLayout
-      pageTitle="Landing Page"
-      mainWrapperHeight={"calc(100% - 49px)"}
-    >
+    <>
+      <HeadMetaData pageTitle="Dollar Markets" />
       <LandingWrapper>
-        <h1>
-          Africa&apos;s First Super app, <br /> you go-to stop for <br /> making
-          money
-        </h1>
-        <br />
-        <ImageContainer src="/landing/landing.svg" alt="profi<le" />
+        <LandingWrapper2>
+          <LandingNav />
+          <h1>
+            Earn & Grow your money, <br />{" "}
+            <span style={{ color: "#B8F5F8" }}>Learn to make even more</span>{" "}
+            <br /> on Africa&apos;s first super App.
+          </h1>
+          <br />
+          <ImageContainer src="/landing/landing2.svg" alt="profile" />
 
-        <Box className="landing-header-text">
-          Simplify, Trade, Learn, Earn, Repeat! <br /> The ultimate toolkit to
-          make money in one place.
-        </Box>
-        <LandingButton onClick={() => router.push("/landing/query")}>
-          Get the Experience now!
-        </LandingButton>
+          <Box className="landing-header-text">
+            The ultimate toolkit to trade multiple
+            <br /> currencies,invest in diversified assets and <br /> access
+            verified information.
+          </Box>
+          <LandingButton onClick={() => router.push("/landing/query")}>
+            Get the Experience now!
+          </LandingButton>
+        </LandingWrapper2>
         {carddata.map((item, index) => (
           <Box
             sx={{
@@ -237,7 +243,7 @@ const Landing = () => {
           © {new Date().getFullYear()} Dollar Markets. All rights reserved
         </FooterText>
       </LandingFooter>
-    </DefaultLayout>
+    </>
   );
 };
 

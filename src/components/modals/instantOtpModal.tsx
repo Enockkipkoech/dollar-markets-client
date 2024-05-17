@@ -63,10 +63,8 @@ const InstantOtpModal: React.FC<InstantOtpModalProps> = ({
   };
 
   const handleLogin = async () => {
-    console.log("clicked");
     try {
       const response = await login({ variables: { phone: phone } });
-      console.log("====", response);
     } catch (error) {
       console.error("Error occurred:", error);
     }

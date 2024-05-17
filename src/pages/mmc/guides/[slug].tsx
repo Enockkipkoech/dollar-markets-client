@@ -35,9 +35,7 @@ function Guide() {
     butter.post
       .retrieve(slug)
       .then((res) => {
-        console.log(res);
         if (res && res.data) {
-          console.log("Post ", res);
           setPost(res.data);
         }
       })
@@ -46,7 +44,6 @@ function Guide() {
       });
   };
 
-  console.log("slug ", slug, post);
 
   useEffect(() => {
     if (slug) {

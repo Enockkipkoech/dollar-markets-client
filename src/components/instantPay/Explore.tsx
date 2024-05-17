@@ -173,12 +173,11 @@ const Explore = () => {
               >
                 <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
                   <Box>
-                    <Image src="/mpesa.png" width={53} height={21} alt="" />
+                    <Image src="" width={53} height={21} alt="payment-icon" />
                   </Box>
                   <BlackTypo>Top up with {method.name}</BlackTypo>
                 </Box>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  {" "}
                   <GreyTypo>Recommended</GreyTypo>
                   <KeyboardArrowRightIcon
                     sx={{
