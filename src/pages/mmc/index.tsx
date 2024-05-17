@@ -13,9 +13,7 @@ function MMC() {
   const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
     butter.post.list({ page: 1, page_size: 10 }).then((res) => {
-      // console.log(res);
       if (res && res.data) {
-        console.log("post found ", res.data);
         setPosts(res.data);
       }
     });
@@ -45,9 +43,6 @@ function MMC() {
                 mt: "4%"
               }}
             >
-              <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
-                Start Now
-              </WhiteButton>
               <Image src="/thumbs.svg" width={74} height={41} alt="" />
             </Box>
           </Box>
@@ -104,7 +99,7 @@ function MMC() {
             </Typography>
             <br />
             <Box sx={{ display: "flex", width: "100%", overflowX: "scroll" }}>
-              <Link href="https://www.tiktok.com/@ngenilabs" target="_black">
+              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
                 <Image
                   src={"tiktok1.svg"}
                   width={120}
@@ -206,7 +201,7 @@ function MMC() {
                     mb: 2
                   }}
                 >
-                  Zoom
+                  Schedule
                 </Typography>
                 <Button
                   sx={{
