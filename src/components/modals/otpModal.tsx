@@ -21,7 +21,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { LOGIN_QUERY, VERIFY_0TP_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
-import { toast } from "react-hot-toast";
+import toast, { Toaster } from 'react-hot-toast';
 import CircularProgress from '@mui/material/CircularProgress';
 interface OtpModalProps {
   isOtpModalOpen: boolean;
@@ -66,26 +66,31 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
 
   const handleLogin = async () => {
-    console.log("clicked");
     try {
       const response = await login({ variables: { "phone": phoneNumber } });
-      console.log("====",response);
+      const notify = () => toast.success('Otp sent Successfully.');
+      notify();
     } catch (error) {
-      console.error("Error occurred:", error);
+      const notify = () => toast.error(`an error occured,  Please try again later`);
+      notify();
     }
   };
 
   const verifyOtpFx = async () => {
     try {
       const response = await otpverify({ variables: { "otp": OtpValue } });
-      console.log("====",response);
+      const notify = () => toast.success('Otp Verified Successfully.');
+      notify();
     } catch (error) {
-      console.error("Error occurred:", error);
+      const notify = () => toast.error(`an error occured,  Please try again later`);
+      notify();
     }
   }
 
 
   return (
+    <>
+    <Toaster />
     <SwipeableDrawer
       anchor="bottom"
       open={isOtpModalOpen}
@@ -144,7 +149,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 color: "#415156",
               },
             }}
-            // onClick={sendOtp}
             onClick={() =>handleLogin()} 
           >
             send otp
@@ -198,6 +202,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         </BlueButton>
       </InnerDrawer>
     </SwipeableDrawer>
+    </>
   );
 };
 

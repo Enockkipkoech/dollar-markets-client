@@ -45,7 +45,7 @@ function Articles() {
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
-      category: "Copy trading",
+      category: "Save and earn",
       link: "/articles/copy-trading"
     },
     {
@@ -53,7 +53,7 @@ function Articles() {
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
-      category: "Copy trading",
+      category: "Otc exchange",
       link: "/articles/copy-trading"
     },
     {
@@ -61,7 +61,7 @@ function Articles() {
       description:
         "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
       image: "/landing/image.png",
-      category: "Copy trading",
+      category: "Stocks Trading",
       link: "/articles/copy-trading"
     },
     {

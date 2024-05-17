@@ -11,9 +11,7 @@ function All() {
   const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
     butter.post.list({ page: 1, page_size: 10 }).then((res) => {
-      console.log(res);
       if (res && res.data) {
-        console.log("post found ", res.data);
         setPosts(res.data);
       }
     });
@@ -21,7 +19,6 @@ function All() {
 
   useEffect(() => {
     getPosts();
-    console.log("posts ", posts);
   }, [posts.length]);
 
   return (

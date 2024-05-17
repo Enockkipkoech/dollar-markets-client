@@ -28,6 +28,7 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
+            onClick={() => router.push("/instant-pay")}
           />
 
           <Image
@@ -38,7 +39,8 @@ const TopNavbar = () => {
             onClick={() => router.push("/instant-pay")}
           />
 
-          <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20} />
+            
+          <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20}   onClick={() => router.push("/instant-pay")} />
         </Box>
       </NavWrapper>
     </NavContainer>

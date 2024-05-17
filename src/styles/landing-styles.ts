@@ -8,11 +8,11 @@ export const LandingWrapper = styled(Box)(() => ({
   justifyContent: "center",
   height: "auto",
   fontFamily: "Inter",
-  padding: "20px",
+
   h1: {
     fontSize: "24px",
     fontWeight: "700",
-    color: "#0063F5",
+    color: "#FFFFFF",
     textAlign: "center",
     marginTop: "20px",
   },
@@ -20,7 +20,7 @@ export const LandingWrapper = styled(Box)(() => ({
   ".landing-header-text": {
     fontSize: "12px",
     fontWeight: "400",
-    color: "#393939",
+    color: "#FFFFFF",
     textAlign: "center",
     margin: "10px 0",
   },
@@ -53,17 +53,32 @@ export const LandingWrapper = styled(Box)(() => ({
     color: "#415156",
   },
 }));
+
+export const LandingWrapper2 = styled(Box)(() => ({
+  backgroundImage: "url(/wallpaper.svg)",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "center",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100vw",
+  height: "67vh",
+  position: "relative",
+}));
+
 export const ImageContainer = styled("img")(() => ({
   maxWidth: "80%",
-  width: "300px",
+  width: "338px",
 }));
 
 export const LandingButton = styled("button")(() => ({
-  color: "#fff",
+  color: "#663590",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#0063F5",
+  backgroundColor: "#B8F5F8",
   width: "80%",
   height: "40px",
   borderRadius: "5px",
