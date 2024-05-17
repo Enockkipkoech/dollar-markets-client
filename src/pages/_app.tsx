@@ -29,7 +29,8 @@ const httpLinkPayments = new HttpLink({
 
 // Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   operation.setContext({
     headers: {
@@ -42,14 +43,14 @@ const authLink = new ApolloLink((operation, forward) => {
 // Function to decide which link to use based on the operation name
 const link = split(
   ({ query }) => {
-    const { kind, operation, name } = getMainDefinition(query);
+    const { kind, name } = getMainDefinition(query);
     if (kind === "OperationDefinition" && name) {
       const operationName = name.value;
       if (operationName.startsWith("Users")) {
         return true; // Use httpLinkUsers
       } else if (operationName.startsWith("Rates")) {
         return false; // Continue to the next split
-      } else if (operationName.startsWith("Payments")) {
+      } else if (operationName.startsWith("Payments" || "Advertisements")) {
         return false; // Continue to the next split
       }
     }
@@ -58,7 +59,7 @@ const link = split(
   authLink.concat(httpLinkUsers), // Link for Users
   split(
     ({ query }) => {
-      const { kind, operation, name } = getMainDefinition(query);
+      const { kind, name } = getMainDefinition(query);
       if (kind === "OperationDefinition" && name) {
         const operationName = name.value;
         if (operationName.startsWith("Rates")) {
