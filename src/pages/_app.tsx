@@ -19,13 +19,16 @@ const httpLinkUsers = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/users/graphql",
 });
 
+
 const httpLinkRates = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/rates/graphql",
 });
 
+
 const httpLinkPayments = new HttpLink({
   uri: "https://0a68-41-72-200-174.ngrok-free.app/",
 });
+
 
 // Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
