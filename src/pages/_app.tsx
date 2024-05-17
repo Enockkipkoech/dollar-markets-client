@@ -19,13 +19,16 @@ const httpLinkUsers = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/users/graphql",
 });
 
+
 const httpLinkRates = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/rates/graphql",
 });
 
+
 const httpLinkPayments = new HttpLink({
   uri: "https://0a68-41-72-200-174.ngrok-free.app/",
 });
+
 
 // Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
@@ -42,7 +45,7 @@ const authLink = new ApolloLink((operation, forward) => {
 // Function to decide which link to use based on the operation name
 const link = split(
   ({ query }) => {
-    const { kind, operation, name } = getMainDefinition(query);
+    const { kind,  name } = getMainDefinition(query);
     if (kind === "OperationDefinition" && name) {
       const operationName = name.value;
       if (operationName.startsWith("Users")) {
@@ -58,7 +61,7 @@ const link = split(
   authLink.concat(httpLinkUsers), // Link for Users
   split(
     ({ query }) => {
-      const { kind, operation, name } = getMainDefinition(query);
+      const { kind,  name } = getMainDefinition(query);
       if (kind === "OperationDefinition" && name) {
         const operationName = name.value;
         if (operationName.startsWith("Rates")) {
