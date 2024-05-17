@@ -28,34 +28,34 @@ const Landing = () => {
     {
       image: "/landing/dollar.svg",
       title: "Growing Money",
-      text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto",
+      text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto.",
     },
     {
       image: "/landing/dollar.svg",
       title: "Learning",
-      text: "Knowledge is power. Equip yourself with skills and stay informed.",
+      text: "Curated Content, Boost your skills to stay ahead of the curve.",
     },
     {
       image: "/landing/dollar.svg",
       title: "Copy Trading",
-      text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow",
+      text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow.",
     },
   ];
 
   const carddata = [
     {
-      icon: "/landing/make.svg",
+      icon: "/landing/grow.svg",
       title: "Make Money",
-      text: "Empower Your Hustle. Learn, Earn, Repeat.",
+      text: "Level Up Your Skills, Find Work & Get Paid!",
       text1:
-        "Level Up to Earn BigTurn your Skills to Money: Explore masterclasses and expert guides for high-paying gigs.",
+        "Fast and Easy Ways to Monetize your Skills. Personalized expert guides for high-paying gigs.",
       link: "/mmc",
     },
     {
-      icon: "/landing/grow.svg",
-      title: "Grow Money",
-      text: "Save Money Smarter, Grow Money Faster",
-      text1: "Copy trades, Trade with crypto and save money to earn interest",
+      icon: "/landing/make.svg",
+      title: "Grow Your Money",
+      text: "Simple & Verified strategies to Earn Passive Income",
+      text1: "Copy Trading and Trusted Analysis Trade, Save & Invest in Crypto, FX, Stocks and more!",
       link: "/gmc",
     },
   ];
@@ -72,12 +72,10 @@ const Landing = () => {
             <br /> on Africa&apos;s first super App.
           </h1>
           <br />
-          <ImageContainer src="/landing/landing2.svg" alt="profile" />
+          <ImageContainer src="/landing/new.svg" alt="profile" />
 
           <Box className="landing-header-text">
-            The ultimate toolkit to trade multiple
-            <br /> currencies,invest in diversified assets and <br /> access
-            verified information.
+          Your Personal Guide on Trading, <br />Investing and Learning!
           </Box>
           <LandingButton onClick={() => router.push("/landing/query")}>
             Get the Experience now!
@@ -155,7 +153,7 @@ const Landing = () => {
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
         <br />
-        {data.map((item, index) => (
+        {data.map((item: any, index: any) => (
           <LandingCardContainer key={index}>
             <img src={item.image} alt="profile" />
             <Box
@@ -200,7 +198,7 @@ const Landing = () => {
         </Box>
         <br />
         <span className="discover-text">
-          Make money all in one place. Make <br /> and Grow Money.
+        Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
         </span>
         <LandingButton>Make Money Now</LandingButton>
         <br />

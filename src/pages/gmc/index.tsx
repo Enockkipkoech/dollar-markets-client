@@ -65,7 +65,6 @@ function GMC() {
                     gap: "5px",
                     justifyContent: "start",
                     alignItems: "start",
-                    // height: "100%",
                   }}
                 >
                   <span
