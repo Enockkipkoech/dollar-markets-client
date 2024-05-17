@@ -155,7 +155,7 @@ const Landing = () => {
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
         <br />
-        {data.map((item, index) => (
+        {data.map((item: any, index: any) => (
           <LandingCardContainer key={index}>
             <img src={item.image} alt="profile" />
             <Box
