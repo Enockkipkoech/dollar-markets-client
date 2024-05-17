@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box, Grid } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
@@ -12,6 +12,8 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import { useQuery } from "@apollo/client";
+import { PAYMENT_METHODS_QUERY } from "@/queries/paymentMethods";
 
 interface ExploreProps {
   title: string;
@@ -26,20 +28,20 @@ const Explore = () => {
   const Menu: ExploreProps[] = [
     {
       title: "deposit",
-      icon: Deposit
+      icon: Deposit,
     },
     {
       title: "withdraw",
-      icon: Withdraw
+      icon: Withdraw,
     },
     {
       title: "transfer",
-      icon: Transfer
+      icon: Transfer,
     },
     {
       title: "history",
-      icon: History
-    }
+      icon: History,
+    },
   ];
 
   const data = [
@@ -47,29 +49,34 @@ const Explore = () => {
       amount: "KES. 28,000",
       duration: "1-2 Hrs",
       exchange: "Binance P2P",
-      rate: "Ksh 140.00= $1.00"
+      rate: "Ksh 140.00= $1.00",
     },
     {
       amount: "KES. 28,000",
       duration: "1 Day",
       exchange: "Card",
-      rate: "Ksh 140.00= $1.00"
+      rate: "Ksh 140.00= $1.00",
     },
     {
       amount: "KES. 28,000",
       duration: "1 Day",
       exchange: "Card",
-      rate: "Ksh 140.00= $1.00"
-    }
+      rate: "Ksh 140.00= $1.00",
+    },
   ];
   const transactions = [
     {
       title: "Total Balance",
       amountKsh: "Ksh 87, 092.65",
       amount$: "$ 52,325",
-      change: "KES 624(+0.23%) Today"
-    }
+      change: "KES 624(+0.23%) Today",
+    },
   ];
+
+  //use PAYMENT_METHODS_QUERY to fetch payment methods
+  const { data: paymentData } = useQuery(PAYMENT_METHODS_QUERY);
+  console.log(paymentData?.paymentMethods);
+
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "2%" }}>
@@ -126,7 +133,7 @@ const Explore = () => {
                   width: "95%",
                   margin: "auto",
                   gap: "5px",
-                  cursor: "pointer"
+                  cursor: "pointer",
                 }}
               >
                 <Image src={item.icon} width={32} height={32} alt="" />
@@ -135,7 +142,7 @@ const Explore = () => {
                     color: "#6C757D",
                     fontFamily: "Roboto",
                     fontWeight: "400",
-                    fontSize: "12px"
+                    fontSize: "12px",
                   }}
                 >
                   {item.title}
@@ -144,31 +151,46 @@ const Explore = () => {
             </Grid>
           ))}
         </Grid>
-
         <Box
           sx={{
-            p: "18px 10px  18px  10px",
-            background: "#fff",
-            mt: "7%",
             display: "flex",
-            borderRadius: "12px",
-            boxShadow: "rgba(0, 0, 0, 0.075)",
-            justifyContent: "space-between"
+            gap: "5px",
+            mt: "7%",
+            flexDirection: "column",
           }}
         >
-          <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
-            <Box>
-              <Image src="/mpesa.png" width={53} height={21} alt="" />
-            </Box>
-            <BlackTypo>Deposit from M-Pesa</BlackTypo>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            {" "}
-            <GreyTypo>Recommended</GreyTypo>
-            <KeyboardArrowRightIcon
-              sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
-            />
-          </Box>
+          {paymentData?.paymentMethods.map((method: any, index: number) => (
+            <>
+              <Box
+                sx={{
+                  p: "18px 10px  18px  10px",
+                  background: "#fff",
+                  display: "flex",
+                  borderRadius: "12px",
+                  boxShadow: "rgba(0, 0, 0, 0.075)",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+                  <Box>
+                    <Image src="/mpesa.png" width={53} height={21} alt="" />
+                  </Box>
+                  <BlackTypo>Top up with {method.name}</BlackTypo>
+                </Box>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  {" "}
+                  <GreyTypo>Recommended</GreyTypo>
+                  <KeyboardArrowRightIcon
+                    sx={{
+                      color: "#6C757D",
+                      height: "14.07px",
+                      width: "14.9px",
+                    }}
+                  />
+                </Box>
+              </Box>
+            </>
+          ))}
         </Box>
 
         <Grid container spacing={1} sx={{ marginTop: "10px" }}>
@@ -184,7 +206,7 @@ const Explore = () => {
                 fontSize: "12px",
                 justifyContent: "center",
                 fontWeight: "400",
-                fontFamily: "Roboto"
+                fontFamily: "Roboto",
               }}
             >
               KES. 28,000
@@ -203,7 +225,7 @@ const Explore = () => {
                 justifyContent: "center",
                 gap: "5px",
                 paddingLeft: "10px",
-                fontFamily: "Roboto"
+                fontFamily: "Roboto",
               }}
             >
               <Box
@@ -211,13 +233,13 @@ const Explore = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  gap: "35px"
+                  gap: "35px",
                 }}
               >
                 <Box
                   sx={{
                     fontSize: "15px",
-                    fontWeight: "700"
+                    fontWeight: "700",
                   }}
                 >
                   Instant
@@ -235,7 +257,7 @@ const Explore = () => {
                     fontWeight: "400",
                     fontFamily: "Roboto",
                     borderRadius: "5px",
-                    gap: "5px"
+                    gap: "5px",
                   }}
                 >
                   {/* buttons */}
@@ -247,7 +269,7 @@ const Explore = () => {
               <Box
                 sx={{
                   fontWeight: "400",
-                  fontSize: "12px"
+                  fontSize: "12px",
                 }}
               >
                 Ksh 140.00= $1.00
@@ -266,7 +288,7 @@ const Explore = () => {
                 fontSize: "12px",
                 justifyContent: "center",
                 fontWeight: "400",
-                fontFamily: "Roboto"
+                fontFamily: "Roboto",
               }}
             >
               $ 200.00
@@ -288,7 +310,7 @@ const Explore = () => {
                   justifyContent: "center",
                   fontWeight: "400",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5"
+                  border: "1px solid #116DF5",
                 }}
               >
                 {item.amount}
@@ -308,7 +330,7 @@ const Explore = () => {
                   gap: "5px",
                   paddingLeft: "10px",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5"
+                  border: "1px solid #116DF5",
                 }}
               >
                 <Box
@@ -316,14 +338,14 @@ const Explore = () => {
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    gap: "35px"
+                    gap: "35px",
                   }}
                 >
                   <Box
                     sx={{
                       fontSize: "15px",
                       fontWeight: "700",
-                      color: "#116DF5"
+                      color: "#116DF5",
                     }}
                   >
                     {item.duration}
@@ -334,7 +356,7 @@ const Explore = () => {
                       fontSize: "12px",
                       justifyContent: "center",
                       fontWeight: "400",
-                      fontFamily: "Roboto"
+                      fontFamily: "Roboto",
                     }}
                   >
                     {item.exchange}
@@ -344,7 +366,7 @@ const Explore = () => {
                 <Box
                   sx={{
                     fontWeight: "400",
-                    fontSize: "12px"
+                    fontSize: "12px",
                   }}
                 >
                   {item.rate}
@@ -364,7 +386,7 @@ const Explore = () => {
                   justifyContent: "center",
                   fontWeight: "400",
                   fontFamily: "Roboto",
-                  border: "1px solid #116DF5"
+                  border: "1px solid #116DF5",
                 }}
               >
                 $ 200.00
