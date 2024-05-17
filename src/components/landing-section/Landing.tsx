@@ -58,7 +58,10 @@ const Landing = () => {
   ];
 
   return (
-    <DefaultLayout pageTitle="Landing Page">
+    <DefaultLayout
+      pageTitle="Landing Page"
+      mainWrapperHeight={"calc(100% - 49px)"}
+    >
       <LandingWrapper>
         <h1>
           Africa&apos;s First Super app, <br /> you go-to stop for <br /> making
