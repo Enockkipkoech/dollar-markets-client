@@ -156,7 +156,7 @@ const Product = () => {
                 gap: "10px",
               }}
             >
-              <LandingBtn>Attention</LandingBtn>
+              {/* <LandingBtn>Attention</LandingBtn> */}
               <LandingBtn>News</LandingBtn>
             </Box>
             <Button>
@@ -174,10 +174,10 @@ const Product = () => {
             sx={{ width: "100%", borderBottom: "0.5px solid #DCD9CE" }}
           ></Box>
           <span className="home-text">
-            Lorem ipsum dolor sit amet consectetur. Faucibus nulla egestas vitae
-            vel etiam ac. Ut euismod erat sed pulvinar sem. Ac adipiscing morbi
-            orci maecenas magnis arcu. Diam placerat aliquet sollicitudin sed
-            vulputate posuere.
+            Podcasts come in various formats, including interviews, solo
+            monologues, panel discussions, and narrative storytelling.
+            Experiment with different formats to find what resonates most with
+            you.
           </span>
           <Box
             sx={{
