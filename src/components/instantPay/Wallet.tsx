@@ -83,8 +83,6 @@ const WelcomePage = (props: any) => {
             <WhiteButton
               sx={{ height: "30px", alignSelf: "self-end" }}
               onClick={toggleOtpWithdrawModal(true)}
-
-              // onClick={toggleDrawer(true)}
             >
               Start Now
             </WhiteButton>
