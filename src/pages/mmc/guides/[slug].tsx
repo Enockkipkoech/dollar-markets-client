@@ -2,6 +2,7 @@ import DefaultLayout from "@/components/layouts";
 import { Box, Typography, styled } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import { GuideWrapper } from "@/styles/guides";
 import Butter from "buttercms";
 
 export const CategoryTitle = styled(Typography)({
@@ -23,6 +24,14 @@ export const SubTitle = styled(Typography)({
   color: "#415156",
   lineHeight: "20px",
 });
+
+export const h2Style = styled(Typography)({
+  fontSize: "18px",
+  fontWeight: "500",
+  color: "#0063F5",
+  lineHeight: "30px",
+});
+
 function Guide() {
   const [post, setPost] = useState<any>(null);
 
@@ -58,31 +67,43 @@ function Guide() {
   return (
     <>
       <DefaultLayout pageTitle="Articles">
-        <Box sx={{ width: "90%", m: "auto" }}>
-          <Box sx={{ width: "100%" }}>
-            <br />
-            <CategoryTitle>{post.title}</CategoryTitle>
-            <ArticleCategoryDescription>
-              {post.meta_description}
-            </ArticleCategoryDescription>
-            <br />
-            <hr />
-            <br />
-            <br />
-            <ArticleCategoryDescription>
-              {post.summary}
-            </ArticleCategoryDescription>
-            <br />
-            <Box sx={{ textAlign: "center" }}>
-              <img
-                src={post.featured_image ? post.featured_image : "/mic.svg"}
-                alt="profile"
-                style={{ width: "100%" }}
-              />
+        <GuideWrapper>
+          <Box sx={{ width: "98%", m: "auto" }}>
+            <Box
+              sx={{
+                width: "100%",
+                "*": {
+                  img: { maxWidth: "80vw", height: "auto" },
+                  ul: { paddingLeft: "20px" },
+                  h1: { fontSize: "30px", fontWeight: "500", color: "#0063F5" },
+                  h2: {
+                    fontSize: "25px",
+                    fontWeight: "500",
+                    marginTop: "25px",
+                    marginBottom: "10px",
+                  },
+                  h3: {
+                    fontSize: "20px",
+                    fontWeight: "500",
+                    marginTop: "20px",
+                    marginBottom: "10px",
+                  },
+                },
+              }}
+            >
+              <br />
+              <CategoryTitle>{post.title}</CategoryTitle>
+              <br />
+              <hr />
+              <br />
+              <br />
+              <ArticleCategoryDescription>
+                <div dangerouslySetInnerHTML={{ __html: post.body }}></div>
+              </ArticleCategoryDescription>
+              <br />
             </Box>
-            <br />
           </Box>
-        </Box>
+        </GuideWrapper>
       </DefaultLayout>
     </>
   );
