@@ -25,9 +25,9 @@ const Configure = () => {
           <Box
             sx={{ display: "flex", justifyContent: "space-between", mt: "4%" }}
           >
-            <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
+            {/* <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
               Save and earn
-            </WhiteButton>
+            </WhiteButton> */}
             <Image src="/dollar.png" width={74} height={41} alt="" />
           </Box>
         </Box>

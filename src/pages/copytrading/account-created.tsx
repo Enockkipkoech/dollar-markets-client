@@ -71,7 +71,6 @@ const AccountCreated = () => {
   const [hideRecommended, setHideRecommended] = useState<boolean>(true);
 
   const toggleTabsChange = (index: number) => {
-    console.log(index);
     if (index === 0) {
       router.push("/copytrading/deposit");
     } else if (index === 3) {

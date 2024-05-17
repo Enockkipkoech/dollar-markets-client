@@ -10,24 +10,23 @@ import {
   InMemoryCache,
   HttpLink,
   ApolloLink,
-} from '@apollo/client';
+} from "@apollo/client";
 
 const httpLink = new HttpLink({
-  uri:'https://dollarmarkets.xyz/api/users/graphql',
+  uri: "https://dollarmarkets.xyz/api/users/graphql",
 });
 
 const authLink = new ApolloLink((operation, forward) => {
   const token =
-    typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   operation.setContext({
     headers: {
-      authorization: token ? `Bearer ${token}` : '',
+      authorization: token ? `Bearer ${token}` : "",
     },
   });
   return forward(operation);
 });
-
 
 const client = new ApolloClient({
   link: authLink.concat(httpLink),
@@ -46,11 +45,11 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
   return (
     <>
-     <ApolloProvider client={client}>
+      <ApolloProvider client={client}>
         <Box sx={{ background: "" }}>
           <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
         </Box>
-        </ApolloProvider>
+      </ApolloProvider>
     </>
   );
 }
