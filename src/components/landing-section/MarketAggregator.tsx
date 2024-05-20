@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CountryBtn, FlexRow, TableWrapper } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -10,9 +10,24 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { FormControl, InputLabel, NativeSelect } from "@mui/material";
 import Image from "next/image";
+import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
+  const { data: rateCategories, refetch: refetchRateCategories } =
+    useQuery(GET_RATE_CATEGORIES);
+  const [categories, setCategories] = useState([]);
+  const [rateProviders, setRateProviders] = useState([]);
+  const [activeRateCategoryId, setActiveRateCategoryId] = useState(0);
+
+  const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
+    GET_RATES_BY_CATEGORY,
+    {
+      variables: { id: activeRateCategoryId },
+    }
+  );
+  const [rates, setRates] = useState([]);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -105,8 +120,45 @@ export default function MarketAggregator() {
     }
   };
 
+  const getAllRates = async () => {
+    try {
+      // const response = await rates();
+      // console.log("response", response);
+    } catch (error) {
+      console.error("Error occurred:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (rateCategories && rateCategories.rateCategories) {
+      setCategories(rateCategories.rateCategories);
+    }
+
+    if (categories && categories.length > 0) {
+      categories.map((category: any) => {
+        if (category.name === "Bank") {
+          setActiveRateCategoryId(category.id);
+        }
+      });
+    }
+
+    console.log("activeRateCategoryId", activeRateCategoryId);
+
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+      setRates(rateProvidersFiltered.rateProvidersFiltered);
+    }
+
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+      setRateProviders(rateProvidersFiltered.rateProvidersFiltered);
+    }
+
+    console.log("cat", rateCategories);
+    console.log("rates", rates);
+    console.log("rateProviders", rateProviders);
+  }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
+
   return (
-    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px"}}>
+    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px" }}>
       <FlexRow style={{ width: "100%" }}>
         <Box
           sx={{
@@ -150,7 +202,7 @@ export default function MarketAggregator() {
             style={{ width: "11px", height: "8px" }}
           />
         </Box> */}
-        <Box sx={{ minWidth: 50 }}>
+        <Box sx={{ minWidth: 50, textAlign: "center" }}>
           <FormControl fullWidth>
             {/* <InputLabel variant="standard" htmlFor="uncontrolled-native">
               Bank
@@ -162,10 +214,17 @@ export default function MarketAggregator() {
                 id: "uncontrolled-native",
               }}
             >
-              <option value={10}>Bank</option>
-              <option value={20}>Forex</option>
-              <option value={30}>FintechApp</option>
-              <option value={30}>DigitalMarket</option>
+              {categories ? (
+                categories.map((rateCategory: any) => {
+                  return (
+                    <option key={rateCategory.id} value={rateCategory.id}>
+                      {rateCategory.name}
+                    </option>
+                  );
+                })
+              ) : (
+                <option value={1}>Jay</option>
+              )}
             </NativeSelect>
           </FormControl>
         </Box>
@@ -179,9 +238,8 @@ export default function MarketAggregator() {
           },
         }}
       >
-        {activeTab === "kenya" && <TableContent data={getDataByActiveTab()} />}
-        {activeTab === "uganda" && <TableContent data={getDataByActiveTab()} />}
-        {activeTab === "rwanda" && <TableContent data={getDataByActiveTab()} />}
+        {/* TODO: map through countries */}
+        {activeTab === "kenya" && <TableContent data={rateProviders} />}
       </Box>
     </TableWrapper>
   );
@@ -264,81 +322,82 @@ const TableContent = ({ data }: { data: any }) => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {data?.map((row: any, index: any) => (
-              <TableRow
-                key={index}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-              >
-                <TableCell component="th" scope="row">
-                  <Image
-                    src={row.icon.toString()}
-                    alt="icon"
-                    height={20}
-                    width={20}
-                  />
-                </TableCell>
-                <TableCell align="left" scope="row">
-                  <Box
+            {data &&
+              data?.map((row: any, index: any) => (
+                <TableRow
+                  key={index}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                >
+                  <TableCell component="th" scope="row">
+                    <Image
+                      src={row.icon.toString()}
+                      alt="icon"
+                      height={20}
+                      width={20}
+                    />
+                  </TableCell>
+                  <TableCell align="left" scope="row">
+                    <Box
+                      sx={{
+                        ...commonCellStyle,
+                        color: "#647082",
+                        width: "100px",
+                      }}
+                    >
+                      {row.name}
+                    </Box>
+                  </TableCell>
+                  <TableCell
+                    align="left"
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
                       width: "100px",
                     }}
                   >
-                    {row.bank}
-                  </Box>
-                </TableCell>
-                <TableCell
-                  align="left"
-                  sx={{
-                    ...commonCellStyle,
-                    color: "#647082",
-                    width: "100px",
-                  }}
-                >
-                  {row.sell}
-                </TableCell>
-                <TableCell
-                  align="left"
-                  sx={{
-                    ...commonCellStyle,
-                    color: "#647082",
-                    width: "100px",
-                  }}
-                >
-                  {row.buy}
-                </TableCell>
-                <TableCell
-                  align="left"
-                  sx={{
-                    ...commonCellStyle,
-                    color: "#647082",
-                    width: "100px",
-                  }}
-                >
-                  {row.monthly}
-                </TableCell>
-                <TableCell component="th" scope="row">
-                  <Image
-                    src={row.chart.toString()}
-                    alt="icon"
-                    style={{ color: "#0063F5" }}
-                    height={30}
-                    width={70}
-                  />
-                </TableCell>
-                <TableCell
-                  align="left"
-                  sx={{
-                    ...commonCellStyle,
-                    color: "#647082",
-                    width: "100px",
-                  }}
-                >
-                  {row.date}
-                </TableCell>
-              </TableRow>
-            ))}
+                    {row.rates[0] && row.rates[0].sell}
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{
+                      ...commonCellStyle,
+                      color: "#647082",
+                      width: "100px",
+                    }}
+                  >
+                    {row.rates[0] && row.rates[0].buy}
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{
+                      ...commonCellStyle,
+                      color: "#647082",
+                      width: "100px",
+                    }}
+                  >
+                    {row.monthly}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    <Image
+                      src="/traders/graphs.svg"
+                      alt="icon"
+                      style={{ color: "#0063F5" }}
+                      height={30}
+                      width={70}
+                    />
+                  </TableCell>
+                  <TableCell
+                    align="left"
+                    sx={{
+                      ...commonCellStyle,
+                      color: "#647082",
+                      width: "100px",
+                    }}
+                  >
+                    {row.rates[0] && row.rates[0].updatedAt}
+                  </TableCell>
+                </TableRow>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>
