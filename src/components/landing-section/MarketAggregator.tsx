@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CountryBtn, FlexRow, TableWrapper } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -10,14 +10,28 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { FormControl, InputLabel, NativeSelect } from "@mui/material";
 import Image from "next/image";
+import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
+  const { data: rateCategories, refetch: refetchRateCategories } =
+    useQuery(GET_RATE_CATEGORIES);
+  const [categories, setCategories] = useState([]);
+  const [activeRateCategoryId, setActiveRateCategoryId] = useState(0);
+
+  const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
+    GET_RATES_BY_CATEGORY,
+    {
+      variables: { id: activeRateCategoryId }
+    }
+  );
+  const [rates, setRates] = useState([]);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
   const rowsData = [
@@ -31,7 +45,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "133.05%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
+          date: "12/09/2021"
         },
         {
           id: 2,
@@ -41,9 +55,9 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "7%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
+          date: "12/09/2021"
+        }
+      ]
     },
     {
       uganda: [
@@ -55,7 +69,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "6%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
+          date: "12/09/2021"
         },
         {
           id: 2,
@@ -65,9 +79,9 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "5%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
+          date: "12/09/2021"
+        }
+      ]
     },
     {
       rwanda: [
@@ -79,7 +93,7 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "4%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
+          date: "12/09/2021"
         },
         {
           id: 2,
@@ -89,11 +103,33 @@ export default function MarketAggregator() {
           buy: "107.00",
           monthly: "4%",
           chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
-    },
+          date: "12/09/2021"
+        }
+      ]
+    }
   ];
+
+  const getAllRates = async () => {
+    try {
+      // const response = await rates();
+      // console.log("response", response);
+    } catch (error) {
+      console.error("Error occurred:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (rateCategories && rateCategories.rateCategories) {
+      setCategories(rateCategories.rateCategories);
+    }
+
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+      setRates(rateProvidersFiltered.rateProvidersFiltered);
+    }
+
+    console.log("cat", rateCategories);
+    console.log("rates", rates);
+  }, [rateCategories, activeRateCategoryId]);
 
   const getDataByActiveTab = () => {
     // Filter data based on activeTab
@@ -106,14 +142,14 @@ export default function MarketAggregator() {
   };
 
   return (
-    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px"}}>
+    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px" }}>
       <FlexRow style={{ width: "100%" }}>
         <Box
           sx={{
             width: "220px",
             display: "flex",
             alignItems: "center",
-            gap: "5px",
+            gap: "5px"
           }}
         >
           {Data.map((item) => (
@@ -159,13 +195,20 @@ export default function MarketAggregator() {
               defaultValue={10}
               inputProps={{
                 name: "Bank",
-                id: "uncontrolled-native",
+                id: "uncontrolled-native"
               }}
             >
-              <option value={10}>Bank</option>
-              <option value={20}>Forex</option>
-              <option value={30}>FintechApp</option>
-              <option value={30}>DigitalMarket</option>
+              {categories ? (
+                categories.map((rateCategory: any) => {
+                  return (
+                    <option key={rateCategory.id} value={rateCategory.name}>
+                      {rateCategory.name}
+                    </option>
+                  );
+                })
+              ) : (
+                <option value={1}>Bank</option>
+              )}
             </NativeSelect>
           </FormControl>
         </Box>
@@ -175,8 +218,8 @@ export default function MarketAggregator() {
           overflowX: "auto",
           width: "100%",
           "&::-webkit-scrollbar": {
-            display: "none",
-          },
+            display: "none"
+          }
         }}
       >
         {activeTab === "kenya" && <TableContent data={getDataByActiveTab()} />}
@@ -192,7 +235,7 @@ const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px",
+  gap: "2px"
 };
 
 const TableContent = ({ data }: { data: any }) => {
@@ -204,7 +247,7 @@ const TableContent = ({ data }: { data: any }) => {
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                Bank{" "}
+                Bank
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
@@ -282,7 +325,7 @@ const TableContent = ({ data }: { data: any }) => {
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.bank}
@@ -293,7 +336,7 @@ const TableContent = ({ data }: { data: any }) => {
                   sx={{
                     ...commonCellStyle,
                     color: "#647082",
-                    width: "100px",
+                    width: "100px"
                   }}
                 >
                   {row.sell}
@@ -303,7 +346,7 @@ const TableContent = ({ data }: { data: any }) => {
                   sx={{
                     ...commonCellStyle,
                     color: "#647082",
-                    width: "100px",
+                    width: "100px"
                   }}
                 >
                   {row.buy}
@@ -313,7 +356,7 @@ const TableContent = ({ data }: { data: any }) => {
                   sx={{
                     ...commonCellStyle,
                     color: "#647082",
-                    width: "100px",
+                    width: "100px"
                   }}
                 >
                   {row.monthly}
@@ -332,7 +375,7 @@ const TableContent = ({ data }: { data: any }) => {
                   sx={{
                     ...commonCellStyle,
                     color: "#647082",
-                    width: "100px",
+                    width: "100px"
                   }}
                 >
                   {row.date}
