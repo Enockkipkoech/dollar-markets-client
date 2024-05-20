@@ -23,22 +23,22 @@ const Landing = () => {
   const router = useRouter();
   const data = [
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/earn.svg",
       title: "Earning",
       text: "Turn your skills into cash. Find work or get paid instantly with P2P.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/growing.svg",
       title: "Growing Money",
       text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/learning.svg",
       title: "Learning",
       text: "Curated Content, Boost your skills to stay ahead of the curve.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/copy.svg",
       title: "Copy Trading",
       text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow.",
     },
