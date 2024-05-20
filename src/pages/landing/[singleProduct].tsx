@@ -34,10 +34,7 @@ const Product = () => {
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "20px", mt: "4%" }}>
         <CommonCard />
-        <FlexRow style={{ marginTop: "20px" }}>
-          <MarketAggText>Market Aggregator</MarketAggText>
-          <TimeTypo>Last updated: {timestamp}</TimeTypo>
-        </FlexRow>
+       
         <MarketAggregator />
         <TableWrapper sx={{ boxShadow: 2, borderRadius: "10px", p: "10px" }}>
           <FlexRow style={{ width: "100%" }}>
