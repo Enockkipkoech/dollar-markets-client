@@ -18,6 +18,7 @@ export default function MarketAggregator() {
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState([]);
+  const [rateProviders, setRateProviders] = useState([]);
   const [activeRateCategoryId, setActiveRateCategoryId] = useState(0);
 
   const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
@@ -133,13 +134,28 @@ export default function MarketAggregator() {
       setCategories(rateCategories.rateCategories);
     }
 
+    if (categories && categories.length > 0) {
+      categories.map((category: any) => {
+        if (category.name === "Bank") {
+          setActiveRateCategoryId(category.id);
+        }
+      });
+    }
+
+    console.log("activeRateCategoryId", activeRateCategoryId);
+
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRates(rateProvidersFiltered.rateProvidersFiltered);
     }
 
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+      setRateProviders(rateProvidersFiltered.rateProvidersFiltered);
+    }
+
     console.log("cat", rateCategories);
     console.log("rates", rates);
-  }, [rateCategories, activeRateCategoryId]);
+    console.log("rateProviders", rateProviders);
+  }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
 
   return (
     <TableWrapper sx={{ boxShadow: 2, paddingY: "15px" }}>
@@ -222,9 +238,8 @@ export default function MarketAggregator() {
           },
         }}
       >
-        {activeTab === "kenya" && <TableContent data={getDataByActiveTab()} />}
-        {activeTab === "uganda" && <TableContent data={getDataByActiveTab()} />}
-        {activeTab === "rwanda" && <TableContent data={getDataByActiveTab()} />}
+        {/* TODO: map through countries */}
+        {activeTab === "kenya" && <TableContent data={rateProviders} />}
       </Box>
     </TableWrapper>
   );
@@ -329,7 +344,7 @@ const TableContent = ({ data }: { data: any }) => {
                         width: "100px",
                       }}
                     >
-                      {row.bank}
+                      {row.name}
                     </Box>
                   </TableCell>
                   <TableCell
@@ -340,7 +355,7 @@ const TableContent = ({ data }: { data: any }) => {
                       width: "100px",
                     }}
                   >
-                    {row.sell}
+                    {row.rates[0] && row.rates[0].sell}
                   </TableCell>
                   <TableCell
                     align="left"
@@ -350,7 +365,7 @@ const TableContent = ({ data }: { data: any }) => {
                       width: "100px",
                     }}
                   >
-                    {row.buy}
+                    {row.rates[0] && row.rates[0].buy}
                   </TableCell>
                   <TableCell
                     align="left"
@@ -364,7 +379,7 @@ const TableContent = ({ data }: { data: any }) => {
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
-                      src={row.chart.toString()}
+                      src="/traders/graphs.svg"
                       alt="icon"
                       style={{ color: "#0063F5" }}
                       height={30}
@@ -379,7 +394,7 @@ const TableContent = ({ data }: { data: any }) => {
                       width: "100px",
                     }}
                   >
-                    {row.date}
+                    {row.rates[0] && row.rates[0].updatedAt}
                   </TableCell>
                 </TableRow>
               ))}
