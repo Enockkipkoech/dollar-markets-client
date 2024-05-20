@@ -41,81 +41,6 @@ export default function MarketAggregator() {
     { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
-  const rowsData = [
-    {
-      kenya: [
-        {
-          id: 1,
-          icon: "/landing/bank.svg",
-          bank: "KCB",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "133.05%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity Bank",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "7%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
-    },
-    {
-      uganda: [
-        {
-          id: 1,
-          icon: "/landing/kenya.svg",
-          bank: "ug",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "6%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "5%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
-    },
-    {
-      rwanda: [
-        {
-          id: 1,
-          icon: "/landing/kenya.svg",
-          bank: "rwanda",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "4%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity",
-          sell: "10.00",
-          buy: "107.00",
-          monthly: "4%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021"
-        }
-      ]
-    }
-  ];
-
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
       setCategories(rateCategories.rateCategories);
@@ -128,16 +53,6 @@ export default function MarketAggregator() {
     console.log("cat", rateCategories);
     console.log("rates", rates);
   }, [rateCategories, activeRateCategoryId]);
-
-  const getDataByActiveTab = () => {
-    // Filter data based on activeTab
-    const data: any = rowsData.filter((item: any) => item[activeTab]);
-    if (activeTab) {
-      if (activeTab === "kenya") return data[0]?.kenya;
-      if (activeTab === "uganda") return data[0]?.uganda;
-      if (activeTab === "rwanda") return data[0]?.rwanda;
-    }
-  };
 
   const getAllRates = async () => {
     try {
@@ -406,6 +321,7 @@ const TableContent = ({ data }: { data: any }) => {
                     }}
                   >
                     {row.monthly}
+                    13%
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
