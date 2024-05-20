@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import DefaultLayout from "@/components/layouts";
-import { CardWhiteTypo } from "@/styles/Typos";
 import {
   FlexRow,
   LandingBtn,
@@ -8,27 +7,13 @@ import {
   TableWrapper,
   TimeTypo,
 } from "@/styles/landing-styles";
-import {
-  Box,
-  Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Select,
-  SelectChangeEvent,
-} from "@mui/material";
+import { Box, Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MarketAggregator } from "@/components/landing-section";
 import { useRouter } from "next/router";
-import Image from "next/image";
+import CommonCard from "./commonCard";
 
 const Product = () => {
-  const [age, setAge] = React.useState("");
-
-  const handleChange = (event: SelectChangeEvent) => {
-    setAge(event.target.value);
-  };
-
   const router = useRouter();
   const currentDate = new Date();
 
@@ -48,100 +33,7 @@ const Product = () => {
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "20px", mt: "4%" }}>
-        <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              mt: "4%",
-            }}
-          >
-            <Box
-              sx={{
-                color: "#FFFFFF",
-                fontFamily: "Inter",
-                fontSize: "9px",
-                fontWeight: "400",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                  alignItems: "start",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Box>
-                  {/* <FormControl sx={{ m: 1, minWidth: 70 }} size="small">
-                    <InputLabel id="demo-select-small-label">Age</InputLabel>
-                    <Select
-                      labelId="demo-select-small-label"
-                      id="demo-select-small"
-                      value={age}
-                      label="Age"
-                      onChange={handleChange}
-                    >
-                      <MenuItem value="">
-                        <em>None</em>
-                      </MenuItem>
-                      <MenuItem value={10}>Ten</MenuItem>
-                      <MenuItem value={20}>Twenty</MenuItem>
-                      <MenuItem value={30}>Thirty</MenuItem>
-                    </Select>
-                  </FormControl> */}
-                  Select
-                </Box>
-                <CardWhiteTypo
-                  style={{ fontSize: "20px", fontFamily: "Inter" }}
-                >
-                  Ksh. 5,000
-                </CardWhiteTypo>
-              </Box>
-            </Box>
-            <Box>
-              <Image
-                src="/landing/graph.svg"
-                alt="landing graph"
-                width={150}
-                height={50}
-              />
-            </Box>
-          </Box>
-          <Box
-            sx={{ display: "flex", justifyContent: "space-between", mt: "2px" }}
-          >
-            <Box
-              sx={{
-                color: "#FFFFFF",
-                fontFamily: "Inter",
-                fontSize: "9px",
-                fontWeight: "400",
-              }}
-            >
-              +0.17
-            </Box>
-            <Box
-              sx={{
-                height: "19px",
-                width: "130px",
-                color: "#FFFFFF",
-                borderRadius: "4px",
-                fontFamily: "Inter",
-                fontSize: "9px",
-                fontWeight: "400",
-                background: "skyblue",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              $1.000 = +01565BTC
-            </Box>
-          </Box>
-        </Box>
-
+        <CommonCard />
         <FlexRow style={{ marginTop: "20px" }}>
           <MarketAggText>Market Aggregator</MarketAggText>
           <TimeTypo>Last updated: {timestamp}</TimeTypo>
@@ -156,7 +48,7 @@ const Product = () => {
                 gap: "10px",
               }}
             >
-              <LandingBtn>Attention</LandingBtn>
+              {/* <LandingBtn>Attention</LandingBtn> */}
               <LandingBtn>News</LandingBtn>
             </Box>
             <Button>
@@ -174,10 +66,10 @@ const Product = () => {
             sx={{ width: "100%", borderBottom: "0.5px solid #DCD9CE" }}
           ></Box>
           <span className="home-text">
-            Lorem ipsum dolor sit amet consectetur. Faucibus nulla egestas vitae
-            vel etiam ac. Ut euismod erat sed pulvinar sem. Ac adipiscing morbi
-            orci maecenas magnis arcu. Diam placerat aliquet sollicitudin sed
-            vulputate posuere.
+            Podcasts come in various formats, including interviews, solo
+            monologues, panel discussions, and narrative storytelling.
+            Experiment with different formats to find what resonates most with
+            you.
           </span>
           <Box
             sx={{
