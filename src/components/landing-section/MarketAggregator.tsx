@@ -14,13 +14,14 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { FormControl, InputLabel, NativeSelect } from "@mui/material";
+import { FormControl, NativeSelect } from "@mui/material";
 import Image from "next/image";
 import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
+
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState([]);
@@ -50,8 +51,6 @@ export default function MarketAggregator() {
       setRates(rateProvidersFiltered.rateProvidersFiltered);
     }
 
-    console.log("cat", rateCategories);
-    console.log("rates", rates);
   }, [rateCategories, activeRateCategoryId]);
 
   const getAllRates = async () => {

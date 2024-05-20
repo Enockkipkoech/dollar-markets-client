@@ -1,9 +1,9 @@
 import React from "react";
+import Image from "next/image";
 import DefaultLayout from "../layouts";
 import { Box, Typography, styled } from "@mui/material";
 import { BigWhiteTypo, CardWhiteTypo } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
-import Image from "next/image";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { ProTraderCard } from "@/styles/traders-styles";
 import { FlexRow, SliderContainer } from "@/styles/landing-styles";
