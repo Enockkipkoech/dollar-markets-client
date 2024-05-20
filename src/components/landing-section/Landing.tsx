@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box } from "@mui/material";
 import {
@@ -17,26 +17,28 @@ import { useRouter } from "next/router";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
 import HeadMetaData from "../headMetadata";
+import OtpModal from "../modals/otpModal";
+import { BlueButton } from "@/styles/Buttons";
 const Landing = () => {
   const router = useRouter();
   const data = [
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/earn.svg",
       title: "Earning",
       text: "Turn your skills into cash. Find work or get paid instantly with P2P.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/growing.svg",
       title: "Growing Money",
       text: "Grow your wealth with ease. Copy successful traders, invest in stocks & crypto.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/learning.svg",
       title: "Learning",
       text: "Curated Content, Boost your skills to stay ahead of the curve.",
     },
     {
-      image: "/landing/dollar.svg",
+      image: "/landing/copy.svg",
       title: "Copy Trading",
       text: "Effortless investing. Copy the pros, diversify your portfolio and watch it grow.",
     },
@@ -55,10 +57,19 @@ const Landing = () => {
       icon: "/landing/make.svg",
       title: "Grow Your Money",
       text: "Simple & Verified strategies to Earn Passive Income",
-      text1: "Copy Trading and Trusted Analysis Trade, Save & Invest in Crypto, FX, Stocks and more!",
+      text1:
+        "Copy Trading and Trusted Analysis Trade, Save & Invest in Crypto, FX, Stocks and more!",
       link: "/gmc",
     },
   ];
+
+  const [open, setOpen] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [OtpValue, setOtpValue] = useState("");
+
+  const toggleDrawer = (newOpen: boolean) => () => {
+    setOpen(newOpen);
+  };
 
   return (
     <>
@@ -75,9 +86,20 @@ const Landing = () => {
           <ImageContainer src="/landing/new.svg" alt="profile" />
 
           <Box className="landing-header-text">
-          Your Personal Guide on Trading, <br />Investing and Learning!
+            Your Personal Guide on Trading, <br />
+            Investing and Learning!
           </Box>
-          <LandingButton onClick={() => router.push("/landing/query")}>
+          <OtpModal
+            isOtpModalOpen={open}
+            onClose={toggleDrawer(false)}
+            onOpen={toggleDrawer(true)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            OtpValue={OtpValue}
+            setOtpValue={setOtpValue}
+            ButtonTitle="Continue"
+          />
+          <LandingButton onClick={toggleDrawer(true)}>
             Get the Experience now!
           </LandingButton>
         </LandingWrapper2>
@@ -198,7 +220,7 @@ const Landing = () => {
         </Box>
         <br />
         <span className="discover-text">
-        Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
+          Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
         </span>
         <LandingButton>Make Money Now</LandingButton>
         <br />

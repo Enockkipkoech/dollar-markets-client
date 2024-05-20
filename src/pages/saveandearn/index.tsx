@@ -53,8 +53,8 @@ function Otp(props: any) {
           setPhoneNumber={setPhoneNumber}
           OtpValue={OtpValue}
           setOtpValue={setOtpValue}
-          //TODO: Implement sendOtp and verifyOtp
-        />
+          ButtonTitle="Continue"
+          />
       </DefaultLayout>
     </>
   );

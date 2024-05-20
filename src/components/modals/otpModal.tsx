@@ -24,7 +24,8 @@ import { useMutation } from "@apollo/client";
 import toast, { Toaster } from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
 import Modal from "@mui/material/Modal";
-
+import Cookies from 'js-cookie';
+import { useRouter } from "next/router";
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -47,6 +48,7 @@ interface OtpModalProps {
   setOtpValue: React.Dispatch<React.SetStateAction<string>>;
   sendOtp?: () => void;
   verifyOtp?: () => void;
+  ButtonTitle?: string;
 }
 
 const OtpModal: React.FC<OtpModalProps> = ({
@@ -59,11 +61,13 @@ const OtpModal: React.FC<OtpModalProps> = ({
   setOtpValue,
   sendOtp,
   verifyOtp,
+  ButtonTitle,
 }) => {
   const [open, setOpen] = useState(false);
   const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const router = useRouter();
   const [login, { loading: LoginLoading, data: LoginData, error: LoginError }] =
     useMutation(LOGIN_QUERY);
   const [
@@ -121,10 +125,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
       const response = await otpverify({ variables: { otp: OtpValue } });
       const notify = () => toast.success("Otp Verified Successfully.");
       notify();
+      Cookies.set('token', response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
+      setTimeout(() => {
+        router.push("/landing/query");
+      }, 3000);
     } catch (error) {
       const notify = () =>
         toast.error(`an error occured,  Please try again later`);
       notify();
+      console.log(error, "=-=-=-=-")
     }
   };
 
