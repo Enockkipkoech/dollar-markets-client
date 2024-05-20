@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { CardWhiteTypo } from "@/styles/Typos";
-import { Box, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import { Box } from "@mui/material";
 
 const CommonCard = () => {
   return (
