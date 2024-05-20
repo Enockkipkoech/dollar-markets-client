@@ -367,7 +367,7 @@ const Explore = () => {
           </Box>
           <hr />
           <br />
-          <SubTitle>Italy trade balance EU dipped from previuos </SubTitle>
+          <SubTitle>Italy trade balance EU dipped from previous </SubTitle>
           <br />
           <TimeText>FtxStreet Team. Apr 16:02 EAT</TimeText>
           <Box sx={{ textAlign: "center" }}>
@@ -396,7 +396,7 @@ const Explore = () => {
           </Box>
           <hr />
           <br />
-          <SubTitle>Italy trade balance EU dipped from previuos </SubTitle>
+          <SubTitle>Italy trade balance EU dipped from previous </SubTitle>
           <br />
           <TimeText>FtxStreet Team. Apr 16:02 EAT</TimeText>
           <Box sx={{ textAlign: "center" }}>
