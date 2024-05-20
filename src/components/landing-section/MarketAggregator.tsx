@@ -21,6 +21,7 @@ import { useQuery } from "@apollo/client";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
+  const [activeCountry, setActiveCountry] = useState("kenya");
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState([]);
@@ -29,9 +30,7 @@ export default function MarketAggregator() {
 
   const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
     GET_RATES_BY_CATEGORY,
-    {
-      variables: { id: activeRateCategoryId }
-    }
+    { variables: { id: activeRateCategoryId, country: activeCountry } }
   );
   const [rates, setRates] = useState([]);
 
@@ -54,15 +53,6 @@ export default function MarketAggregator() {
     console.log("rates", rates);
   }, [rateCategories, activeRateCategoryId]);
 
-  const getAllRates = async () => {
-    try {
-      // const response = await rates();
-      // console.log("response", response);
-    } catch (error) {
-      console.error("Error occurred:", error);
-    }
-  };
-
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
       setCategories(rateCategories.rateCategories);
@@ -75,8 +65,6 @@ export default function MarketAggregator() {
         }
       });
     }
-
-    console.log("activeRateCategoryId", activeRateCategoryId);
 
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRates(rateProvidersFiltered.rateProvidersFiltered);
@@ -123,29 +111,9 @@ export default function MarketAggregator() {
               </CountryBtn>
             ))}
           </Box>
-          {/* <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: "5px",
-        fontSize: "13px",
-        fontWeight: "500",
-        color: "#6C6C6C",
-        padding: "0 4px"
-      }}
-    >
-      Bank
-      <img
-        src="/landing/drop.svg"
-        alt="drop"
-        style={{ width: "11px", height: "8px" }}
-      />
-    </Box> */}
+
           <Box sx={{ minWidth: 50, textAlign: "center" }}>
             <FormControl fullWidth>
-              {/* <InputLabel variant="standard" htmlFor="uncontrolled-native">
-      Bank
-    </InputLabel> */}
               <NativeSelect
                 defaultValue={10}
                 inputProps={{
@@ -179,7 +147,7 @@ export default function MarketAggregator() {
         >
           {/* TODO: map through countries */}
           {activeTab === "kenya" && <TableContent data={rateProviders} />}
-          {activeTab === "uganda" && <TableContent data={rateProviders} />}
+          {activeTab === "uganda" && <TableContent data={rates} />}
         </Box>
       </TableWrapper>
     </>
