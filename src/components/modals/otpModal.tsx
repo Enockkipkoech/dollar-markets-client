@@ -47,6 +47,7 @@ interface OtpModalProps {
   setOtpValue: React.Dispatch<React.SetStateAction<string>>;
   sendOtp?: () => void;
   verifyOtp?: () => void;
+  ButtonTitle?: string;
 }
 
 const OtpModal: React.FC<OtpModalProps> = ({
@@ -59,6 +60,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   setOtpValue,
   sendOtp,
   verifyOtp,
+  ButtonTitle,
 }) => {
   const [open, setOpen] = useState(false);
   const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
