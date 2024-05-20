@@ -308,7 +308,7 @@ function MMC() {
                         sx={{
                           color: "#415156",
                           fontSize: "14px",
-                          fontWeight: "600",
+                          fontWeight: "600"
                         }}
                       >
                         {post.title}
@@ -317,7 +317,7 @@ function MMC() {
                         sx={{
                           color: "#707070",
                           fontSize: "12px",
-                          fontWeight: "400",
+                          fontWeight: "400"
                         }}
                       >
                         {post.meta_description}
@@ -329,7 +329,7 @@ function MMC() {
                           sx={{
                             color: "#0063F5",
                             fontSize: "10px",
-                            fontWeight: "400",
+                            fontWeight: "400"
                           }}
                         >
                           {" "}
