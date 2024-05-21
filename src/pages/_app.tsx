@@ -24,7 +24,7 @@ const httpLinkRates = new HttpLink({
 });
 
 const httpLinkPayments = new HttpLink({
-  uri: "https://0a68-41-72-200-174.ngrok-free.app/",
+  uri: "https://be84-41-72-200-174.ngrok-free.app",
 });
 
 // Auth link to add the token to headers
