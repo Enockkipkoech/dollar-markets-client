@@ -3,7 +3,6 @@ import DefaultLayout from "@/components/layouts";
 import {
   FlexRow,
   LandingBtn,
-  MarketAggText,
   TableWrapper,
   TimeTypo,
 } from "@/styles/landing-styles";
