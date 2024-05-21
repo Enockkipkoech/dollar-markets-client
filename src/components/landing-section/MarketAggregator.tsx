@@ -14,7 +14,13 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { FormControl, InputLabel, NativeSelect } from "@mui/material";
+import {
+  CircularProgress,
+  FormControl,
+  InputLabel,
+  NativeSelect,
+  Typography
+} from "@mui/material";
 import Image from "next/image";
 import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
@@ -22,16 +28,24 @@ import { useQuery } from "@apollo/client";
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
   const [activeCountry, setActiveCountry] = useState("kenya");
-  const { data: rateCategories, refetch: refetchRateCategories } =
-    useQuery(GET_RATE_CATEGORIES);
+  const {
+    data: rateCategories,
+    loading: loadingCategories,
+    error: errorCategories,
+    refetch: refetchRateCategories
+  } = useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState([]);
   const [rateProviders, setRateProviders] = useState([]);
   const [activeRateCategoryId, setActiveRateCategoryId] = useState(0);
 
-  const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
-    GET_RATES_BY_CATEGORY,
-    { variables: { id: activeRateCategoryId, country: activeCountry } }
-  );
+  const {
+    data: rateProvidersFiltered,
+    refetch: refetchRates,
+    loading: loadingRates,
+    error: errorRates
+  } = useQuery(GET_RATES_BY_CATEGORY, {
+    variables: { id: activeRateCategoryId, country: activeCountry }
+  });
   const [rates, setRates] = useState([]);
 
   const Data = [
@@ -43,19 +57,13 @@ export default function MarketAggregator() {
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
       setCategories(rateCategories.rateCategories);
-    }
-
-    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
-      setRates(rateProvidersFiltered.rateProvidersFiltered);
-    }
-
-    console.log("cat", rateCategories);
-    console.log("rates", rates);
-  }, [rateCategories, activeRateCategoryId]);
-
-  useEffect(() => {
-    if (rateCategories && rateCategories.rateCategories) {
-      setCategories(rateCategories.rateCategories);
+      const defaultCategory = rateCategories.rateCategories.find(
+        (category: any) => category.name === "Bank"
+      );
+      // setActiveRateCategoryId(defaultCategory.id);
+      if (defaultCategory) {
+        setActiveRateCategoryId(defaultCategory.id);
+      }
     }
 
     if (categories && categories.length > 0) {
@@ -73,11 +81,41 @@ export default function MarketAggregator() {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRateProviders(rateProvidersFiltered.rateProvidersFiltered);
     }
-
-    console.log("cat", rateCategories);
-    console.log("rates", rates);
-    console.log("rateProviders", rateProviders);
+    refetchRates();
+    refetchRateCategories();
   }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
+
+  if (loadingCategories || loadingRates) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: "20px"
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (errorCategories || errorRates) {
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: "20px"
+        }}
+      >
+        <Typography color="error">
+          Failed to load data. Please try again later.
+        </Typography>
+      </Box>
+    );
+  }
 
   return (
     <>
@@ -99,7 +137,10 @@ export default function MarketAggregator() {
               <CountryBtn
                 key={item.id}
                 className={activeTab === item.name ? "active" : ""}
-                onClick={() => setActiveTab(item.name)}
+                onClick={() => {
+                  setActiveTab(item.name);
+                  setActiveCountry(item.name);
+                }}
               >
                 <Image
                   src={item.icon.toString()}
@@ -130,7 +171,7 @@ export default function MarketAggregator() {
                     );
                   })
                 ) : (
-                  <option value={1}>jay</option>
+                  <option value={1}>Bank</option>
                 )}
               </NativeSelect>
             </FormControl>
@@ -146,8 +187,10 @@ export default function MarketAggregator() {
           }}
         >
           {/* TODO: map through countries */}
-          {activeTab === "kenya" && <TableContent data={rateProviders} />}
+          {activeTab && <TableContent data={rates} />}
+          {/* {activeTab === "kenya" && <TableContent data={rateProviders} />}
           {activeTab === "uganda" && <TableContent data={rates} />}
+          {activeTab === "rwanda" && <TableContent data={rates} />} */}
         </Box>
       </TableWrapper>
     </>
