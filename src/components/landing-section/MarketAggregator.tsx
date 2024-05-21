@@ -17,7 +17,6 @@ import Paper from "@mui/material/Paper";
 import {
   CircularProgress,
   FormControl,
-  InputLabel,
   NativeSelect,
   Typography
 } from "@mui/material";
@@ -66,14 +65,6 @@ export default function MarketAggregator() {
       }
     }
 
-    if (categories && categories.length > 0) {
-      categories.map((category: any) => {
-        if (category.name === "Bank") {
-          setActiveRateCategoryId(category.id);
-        }
-      });
-    }
-
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRates(rateProvidersFiltered.rateProvidersFiltered);
     }
@@ -110,8 +101,8 @@ export default function MarketAggregator() {
           marginTop: "20px"
         }}
       >
-        <Typography color="error">
-          Failed to load data. Please try again later.
+        <Typography sx={{ color: "#0063F5" }}>
+          Failed to load data. Please try again.
         </Typography>
       </Box>
     );
@@ -186,11 +177,9 @@ export default function MarketAggregator() {
             }
           }}
         >
-          {/* TODO: map through countries */}
-          {activeTab && <TableContent data={rates} />}
-          {/* {activeTab === "kenya" && <TableContent data={rateProviders} />}
-          {activeTab === "uganda" && <TableContent data={rates} />}
-          {activeTab === "rwanda" && <TableContent data={rates} />} */}
+          {activeTab && (
+            <TableContent data={rates} activeCountry={activeCountry} />
+          )}
         </Box>
       </TableWrapper>
     </>
@@ -205,11 +194,37 @@ const commonCellStyle = {
   gap: "2px"
 };
 
-const TableContent = ({ data }: { data: any }) => {
+const TableContent = ({
+  data,
+  activeCountry
+}: {
+  data: any;
+  activeCountry: string;
+}) => {
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
+  const getCountryCode = (countryName: any) => {
+    // Implement logic to retrieve currency code based on country name
+    // You can use an external API or a local mapping
+
+    // Example using a local mapping (replace with your actual implementation)
+    const countryCodes: { [key: string]: string } = {
+      kenya: "KES",
+      uganda: "UGX",
+      rwanda: "RWF"
+    };
+    return countryCodes[countryName] || null;
+  };
+
+  const filteredData = data?.filter((row: any) => {
+    const hasCurrencyCode =
+      row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
+    // Filter based on active country code
+    return hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
+  });
+
   return (
     <>
       <TableContainer component={Paper}>
@@ -278,8 +293,8 @@ const TableContent = ({ data }: { data: any }) => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {data &&
-              data?.map((row: any, index: any) => (
+            {filteredData &&
+              filteredData?.map((row: any, index: any) => (
                 <TableRow
                   key={index}
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -331,7 +346,7 @@ const TableContent = ({ data }: { data: any }) => {
                       width: "100px"
                     }}
                   >
-                    {row.monthly}
+                    {/* {row.rates[0] && row.rates[0].monthly} */}
                     13%
                   </TableCell>
                   <TableCell component="th" scope="row">
