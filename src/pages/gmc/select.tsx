@@ -256,7 +256,10 @@ function Select() {
                         fontSize: "12px",
                         height: "35px",
                         margin: "0",
-                        paddingX: "14px"
+                        paddingX: "14px",
+                        "&:hover": {
+                          backgroundColor: "#0063F5",
+                        }
                       }}
                       onClick={() => {
                         router.push("/copytrading/home");
