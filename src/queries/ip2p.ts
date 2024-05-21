@@ -18,17 +18,18 @@ export const ADVERTSIMENTS__QUERY = gql`
     ads {
       id
       advertiser {
+        createdAt
+        email
+        emailVerified
+        firstName
         id
+        isActive
+        lastName
         phone
         phoneVerified
-        email
-        lastName
-        firstName
         photo
-        username
-        isActive
-        createdAt
         updatedAt
+        username
       }
       advertiserId
       price
@@ -36,11 +37,20 @@ export const ADVERTSIMENTS__QUERY = gql`
         id
         name
         symbol
+        country {
+          code
+          dial
+          name
+          isActive
+          updatedAt
+        }
         countryId
         isActive
         createdAt
         updatedAt
       }
+      fiatId
+      coinId
       limit
       available
       side
@@ -48,16 +58,35 @@ export const ADVERTSIMENTS__QUERY = gql`
         id
         name
         category
-        countryId
         isActive
         createdAt
         updatedAt
+        countryId
       }
       duration
       terms
       isActive
       createdAt
       updatedAt
+      coin {
+        id
+        name
+        symbol
+        networkId
+        network {
+          id
+          name
+          symbol
+          explorer
+          nativeToken
+          isActive
+          createdAt
+          updatedAt
+        }
+        status
+        createdAt
+        updatedAt
+      }
     }
   }
 `;

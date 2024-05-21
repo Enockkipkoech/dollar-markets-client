@@ -1,5 +1,6 @@
 import { Margin } from "@mui/icons-material";
 import { Box, Button, styled } from "@mui/material";
+import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
   background: "#EDF1F7",
@@ -51,7 +52,7 @@ export const InstantText = styled(Box)(() => ({
 
 //ip2p
 export const Ip2pContainer = styled(Box)(() => ({
-  padding: "5%",
+  padding: "0 5%",
   marginTop: "10px",
   h1: {
     fontFamily: "Plus Jakarta Sans",
@@ -110,6 +111,8 @@ export const AdContainer = styled(Box)(() => ({
   overflowY: "auto",
   marginTop: "10px",
   gap: "10px",
+  height: "calc(100vh - 300px)",
+  padding: "10px 0",
 }));
 
 export const AdCard = styled(Box)(() => ({
@@ -202,4 +205,96 @@ export const BuySellBtn = styled(Button)(() => ({
   color: "#FFFFFF",
   background: "#2EBD85",
   transition: "all 0.3s ease-in-out",
+}));
+
+export const OrderCreatedContainer = styled(Box)(() => ({
+  position: "relative",
+  top: "0",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  padding: "0 3%",
+  ".ad-poster-name": {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: "40px",
+    gap: "10px",
+    h1: {
+      fontFamily: "Montserrat",
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#000E08",
+    },
+    h6: {
+      fontFamily: "Montserrat",
+      fontSize: "10px",
+      fontWeight: "400",
+      color: "#797C7B",
+    },
+  },
+  ".orderTitle": {
+    fontFamily: "Montserrat",
+    fontSize: "14px",
+    fontWeight: "600",
+    color: "#242424",
+  },
+  ".payWithin": {
+    fontFamily: "Roboto",
+    fontSize: "12px",
+    fontWeight: "500",
+    color: "#000E08",
+    textAlign: "end",
+  },
+  ".timeLeft": {
+    fontFamily: "Roboto",
+    fontSize: "12px",
+    fontWeight: "500",
+    color: "#5474FD",
+    textAlign: "end",
+    marginTop: "5px",
+  },
+  ".text": {
+    fontFamily: "Montserrat",
+    fontSize: "12px",
+    fontWeight: "600",
+    color: "#242424",
+  },
+  ".desc": {
+    fontFamily: "Montserrat",
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#707070",
+    svg: {
+      cursor: "pointer",
+    },
+  },
+}));
+
+export const ViewSellerBtn = styled(Button)(() => ({
+  textTransform: "none",
+  color: "#000E08",
+  fontFamily: "Montserrat",
+  fontWeight: "400",
+  fontSize: "12px",
+  background: "#F2F7FB",
+  svg: {
+    marginLeft: "5px",
+  },
+  ":hover": {
+    background: "#F2F7FB",
+  },
+}));
+
+export const ToChatBtn = styled(Button)(() => ({
+  textTransform: "none",
+  background: "#F2F7FB",
+  minWidth: "29px",
+  height: "29px",
+  width: "29px",
+  borderRadius: "50%",
+
+  ":hover": {
+    background: "#F2F7FB",
+  },
 }));
