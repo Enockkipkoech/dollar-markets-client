@@ -1,5 +1,5 @@
-import { Explore } from "@/components/explore";
 import React from "react";
+import { Explore } from "@/components/explore";
 
 const explore = () => {
   return (
