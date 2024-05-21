@@ -44,6 +44,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeTab, setActiveTab] = useState("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
 
+  const [activeCountry, setActiveCountry] = useState("kenya");
+
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState<RateCategory[]>([]);
@@ -53,9 +55,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
 
   const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
     GET_RATES_BY_CATEGORY,
-    {
-      variables: { id: activeRateCategoryId },
-    }
+    { variables: { id: activeRateCategoryId, country: activeCountry } }
   );
   const [rates, setRates] = useState([]);
 
@@ -98,7 +98,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     const seconds = String(now.getSeconds()).padStart(2, "0");
     return `${hours}:${minutes}:${seconds}`;
   }
-
+  console.log("rateProviders", rateProviders);
+  
   return (
     <>
       <FlexRow style={{ marginTop: "20px" }}>
