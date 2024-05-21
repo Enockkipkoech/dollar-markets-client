@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { CountryBtn, FlexRow, TableWrapper } from "@/styles/landing-styles";
+import {
+  CountryBtn,
+  FlexRow,
+  MarketAggText,
+  TableWrapper,
+  TimeTypo
+} from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -15,6 +21,7 @@ import { useQuery } from "@apollo/client";
 
 export default function MarketAggregator() {
   const [activeTab, setActiveTab] = useState("kenya");
+  const [activeCountry, setActiveCountry] = useState("kenya");
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState([]);
@@ -23,111 +30,28 @@ export default function MarketAggregator() {
 
   const { data: rateProvidersFiltered, refetch: refetchRates } = useQuery(
     GET_RATES_BY_CATEGORY,
-    {
-      variables: { id: activeRateCategoryId },
-    }
+    { variables: { id: activeRateCategoryId, country: activeCountry } }
   );
   const [rates, setRates] = useState([]);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
-  const rowsData = [
-    {
-      kenya: [
-        {
-          id: 1,
-          icon: "/landing/bank.svg",
-          bank: "KCB",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "133.05%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity Bank",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "7%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
-    },
-    {
-      uganda: [
-        {
-          id: 1,
-          icon: "/landing/kenya.svg",
-          bank: "ug",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "6%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "5%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
-    },
-    {
-      rwanda: [
-        {
-          id: 1,
-          icon: "/landing/kenya.svg",
-          bank: "rwanda",
-          sell: "108.00",
-          buy: "107.00",
-          monthly: "4%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-        {
-          id: 2,
-          icon: "/landing/kenya.svg",
-          bank: "Equity",
-          sell: "10.00",
-          buy: "107.00",
-          monthly: "4%",
-          chart: "/traders/graphs.svg",
-          date: "12/09/2021",
-        },
-      ],
-    },
-  ];
-
-  const getDataByActiveTab = () => {
-    // Filter data based on activeTab
-    const data: any = rowsData.filter((item: any) => item[activeTab]);
-    if (activeTab) {
-      if (activeTab === "kenya") return data[0]?.kenya;
-      if (activeTab === "uganda") return data[0]?.uganda;
-      if (activeTab === "rwanda") return data[0]?.rwanda;
+  useEffect(() => {
+    if (rateCategories && rateCategories.rateCategories) {
+      setCategories(rateCategories.rateCategories);
     }
-  };
 
-  const getAllRates = async () => {
-    try {
-      // const response = await rates();
-      // console.log("response", response);
-    } catch (error) {
-      console.error("Error occurred:", error);
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+      setRates(rateProvidersFiltered.rateProvidersFiltered);
     }
-  };
+
+    console.log("cat", rateCategories);
+    console.log("rates", rates);
+  }, [rateCategories, activeRateCategoryId]);
 
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
@@ -141,8 +65,6 @@ export default function MarketAggregator() {
         }
       });
     }
-
-    console.log("activeRateCategoryId", activeRateCategoryId);
 
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRates(rateProvidersFiltered.rateProvidersFiltered);
@@ -158,90 +80,77 @@ export default function MarketAggregator() {
   }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
 
   return (
-    <TableWrapper sx={{ boxShadow: 2, paddingY: "15px" }}>
-      <FlexRow style={{ width: "100%" }}>
+    <>
+      <FlexRow style={{ marginTop: "20px" }}>
+        <MarketAggText>Market Aggregator</MarketAggText>
+        <TimeTypo>Last updated:</TimeTypo>
+      </FlexRow>
+      <TableWrapper sx={{ boxShadow: 2, paddingY: "15px" }}>
+        <FlexRow style={{ width: "100%" }}>
+          <Box
+            sx={{
+              width: "220px",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px"
+            }}
+          >
+            {Data.map((item) => (
+              <CountryBtn
+                key={item.id}
+                className={activeTab === item.name ? "active" : ""}
+                onClick={() => setActiveTab(item.name)}
+              >
+                <Image
+                  src={item.icon.toString()}
+                  alt="country"
+                  width={11}
+                  height={11}
+                />
+                {item.title}
+              </CountryBtn>
+            ))}
+          </Box>
+
+          <Box sx={{ minWidth: 50, textAlign: "center" }}>
+            <FormControl fullWidth>
+              <NativeSelect
+                defaultValue={10}
+                inputProps={{
+                  name: "Bank",
+                  id: "uncontrolled-native"
+                }}
+              >
+                {categories ? (
+                  categories.map((rateCategory: any) => {
+                    return (
+                      <option key={rateCategory.id} value={rateCategory.name}>
+                        {rateCategory.name}
+                      </option>
+                    );
+                  })
+                ) : (
+                  <option value={1}>jay</option>
+                )}
+              </NativeSelect>
+            </FormControl>
+          </Box>
+        </FlexRow>
         <Box
           sx={{
-            width: "220px",
-            display: "flex",
-            alignItems: "center",
-            gap: "5px",
+            overflowX: "auto",
+            width: "100%",
+            "&::-webkit-scrollbar": {
+              display: "none"
+            }
           }}
         >
-          {Data.map((item) => (
-            <CountryBtn
-              key={item.id}
-              className={activeTab === item.name ? "active" : ""}
-              onClick={() => setActiveTab(item.name)}
-            >
-              <Image
-                src={item.icon.toString()}
-                alt="country"
-                width={11}
-                height={11}
-              />
-              {item.title}
-            </CountryBtn>
-          ))}
+          {/* TODO: map through countries */}
+          {activeTab === "kenya" && <TableContent data={rateProviders} />}
+          {activeTab === "uganda" && <TableContent data={rates} />}
         </Box>
-        {/* <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "5px",
-            fontSize: "13px",
-            fontWeight: "500",
-            color: "#6C6C6C",
-            padding: "0 4px"
-          }}
-        >
-          Bank
-          <img
-            src="/landing/drop.svg"
-            alt="drop"
-            style={{ width: "11px", height: "8px" }}
-          />
-        </Box> */}
-        <Box sx={{ minWidth: 50, textAlign: "center" }}>
-          <FormControl fullWidth>
-            {/* <InputLabel variant="standard" htmlFor="uncontrolled-native">
-              Bank
-            </InputLabel> */}
-            <NativeSelect
-              defaultValue={10}
-              inputProps={{
-                name: "Bank",
-                id: "uncontrolled-native",
-              }}
-            >
-              {categories ? (
-                categories.map((rateCategory: any) => {
-                  return (
-                    <option key={rateCategory.id} value={rateCategory.id}>
-                      {rateCategory.name}
-                    </option>
-                  );
-                })
-              ) : (
-                <option value={1}>Jay</option>
-              )}
-            </NativeSelect>
-          </FormControl>
-        </Box>
-      </FlexRow>
-      <Box
-        sx={{
-          overflowX: "auto",
-          width: "100%",
-          "&::-webkit-scrollbar": {
-            display: "none",
-          },
-        }}
-      >
-        {/* TODO: map through countries */}
-        {activeTab === "kenya" && <TableContent data={rateProviders} />}
-      </Box>
-    </TableWrapper>
+      </TableWrapper>
+    </>
   );
 }
 
@@ -250,10 +159,14 @@ const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px",
+  gap: "2px"
 };
 
 const TableContent = ({ data }: { data: any }) => {
+  const formatTimestamp = (timestamp: any) => {
+    const date = new Date(parseInt(timestamp));
+    return date.toLocaleDateString();
+  };
   return (
     <>
       <TableContainer component={Paper}>
@@ -262,7 +175,7 @@ const TableContent = ({ data }: { data: any }) => {
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                Bank{" "}
+                Bank
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
@@ -341,7 +254,7 @@ const TableContent = ({ data }: { data: any }) => {
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px",
+                        width: "100px"
                       }}
                     >
                       {row.name}
@@ -352,7 +265,7 @@ const TableContent = ({ data }: { data: any }) => {
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -362,7 +275,7 @@ const TableContent = ({ data }: { data: any }) => {
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -372,10 +285,11 @@ const TableContent = ({ data }: { data: any }) => {
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.monthly}
+                    13%
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
@@ -391,10 +305,10 @@ const TableContent = ({ data }: { data: any }) => {
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].updatedAt}
+                    {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
                   </TableCell>
                 </TableRow>
               ))}
