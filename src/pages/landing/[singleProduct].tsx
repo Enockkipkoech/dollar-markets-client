@@ -7,7 +7,7 @@ import {
   TimeTypo,
 } from "@/styles/landing-styles";
 import { Box, Button } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+// import CloseIcon from "@mui/icons-material/Close";
 import { MarketAggregator } from "@/components/landing-section";
 import { useRouter } from "next/router";
 import CommonCard from "./commonCard";
@@ -47,7 +47,7 @@ const Product = () => {
               {/* <LandingBtn>Attention</LandingBtn> */}
               <LandingBtn>News</LandingBtn>
             </Box>
-            <Button>
+            {/* <Button>
               <CloseIcon
                 sx={{
                   color: "#0063F5",
@@ -56,7 +56,7 @@ const Product = () => {
                   borderRadius: "50%",
                 }}
               />
-            </Button>
+            </Button> */}
           </FlexRow>
           <Box
             sx={{ width: "100%", borderBottom: "0.5px solid #DCD9CE" }}
