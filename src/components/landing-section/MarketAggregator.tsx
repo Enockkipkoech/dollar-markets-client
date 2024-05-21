@@ -347,7 +347,7 @@ const TableContent = ({
                     }}
                   >
                     {/* {row.rates[0] && row.rates[0].monthly} */}
-                    13%
+                    10%
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
