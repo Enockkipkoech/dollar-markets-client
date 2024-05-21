@@ -76,6 +76,7 @@ export default function MarketAggregator() {
     refetchRateCategories();
   }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
 
+  console.log("first", rates);
   if (loadingCategories || loadingRates) {
     return (
       <Box
