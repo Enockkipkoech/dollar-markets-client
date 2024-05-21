@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import Image from "next/image";
-import { Box, Button, styled } from "@mui/material";
+import {
+  Box,
+  Button,
+  FormControl,
+  Select,
+  SelectChangeEvent,
+  styled,
+} from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
@@ -9,7 +16,8 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
-
+import InputLabel from "@mui/material/InputLabel";
+import SelectModal from "@/components/modals/selectModal";
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -20,8 +28,16 @@ const Deposit = () => {
 
   const [depositAmount, setDepositAmount] = useState("");
 
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
+
+  const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
+
   const toggleSuccessModal = () => {
     setIsSuccessModalOpen((prev) => !prev);
+  };
+
+  const toggleSelectModal = () => {
+    setIsSelectModalOpen((prev) => !prev);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -29,10 +45,16 @@ const Deposit = () => {
     setDepositAmount(numberWithCommas(input));
   };
 
+  const handlePaymentChange = (paymentMethod: any) => {
+    setSelectedPaymentMethod(paymentMethod);
+    setIsSelectModalOpen(false);
+  };
+
   return (
     <DefaultLayout>
-      <SubPagesWrapper>
-        <Box
+      <SubPagesWrapper style={{height:"70vh"}}>
+        <h2 style={{ color: "#116DF5", marginTop: "60px", fontFamily: "Inter", fontWeight: "500" }}>Topup</h2>
+        {/* <Box
           sx={{
             p: "18px 10px  18px  10px",
             background: "#fff",
@@ -57,7 +79,7 @@ const Deposit = () => {
               sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
             />
           </Box>
-        </Box>
+        </Box> */}
 
         <Box
           sx={{
@@ -96,6 +118,36 @@ const Deposit = () => {
           <label>Amount(Kes)</label>
         </Box>
 
+        <FormControl
+          style={{
+            width: "383px",
+            padding: "18px 10px 18px 10px",
+            justifyContent: "space-between",
+            display: "flex",
+            alignItems: "center",
+            border: "1px solid #00000013",
+          }}
+          onClick={toggleSelectModal}
+        >
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <InputLabel style={{ marginTop: "0px" }}>
+              {selectedPaymentMethod === ""
+                ? "Payment Method"
+                : selectedPaymentMethod === "mpesa"
+                ? "Pay with M-Pesa"
+                : "Pay with Card"}
+            </InputLabel>
+          </Box>
+          <Box sx={{ display: "flex", marginLeft: "90%" }}>
+            <img src="/arrow.svg" alt="mpesa" width="20px" />
+          </Box>
+        </FormControl>
+        {isSelectModalOpen && (
+          <SelectModal
+          onClose={() => setIsSelectModalOpen(false)}
+          handlePaymentChange={handlePaymentChange}
+        />
+        )}
         <Box
           sx={{
             display: "flex",
@@ -104,32 +156,87 @@ const Deposit = () => {
             mt: "30px",
           }}
         >
+          {selectedPaymentMethod === "mpesa" && (
+            <>
+              <FieldBoxWithAButton>
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <h1>Paybill Number</h1>
+                  <input type="text" placeholder="857 81 94" />
+                </FlexColumnItems>
+                <CopyButton>
+                  Copy
+                  <ContentCopyOutlinedIcon />
+                </CopyButton>
+              </FieldBoxWithAButton>
+              <FieldBoxWithAButton sx={{ mt: "30px" }}>
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <h1>Account Number</h1>
+                  <input type="text" placeholder="0712896799" />
+                </FlexColumnItems>
+                <CopyButton>
+                  Copy
+                  <ContentCopyOutlinedIcon />
+                </CopyButton>
+              </FieldBoxWithAButton>
+            </>
+          )}
+          {selectedPaymentMethod === "card" && (
+            <FieldBoxWithAButton>
+              <FlexColumnItems sx={{ gap: "5px" }}>
+                <h1>Card Details</h1>
+                <input type="text" placeholder="Enter card details" />
+              </FlexColumnItems>
+              <CopyButton>
+                Copy
+                <ContentCopyOutlinedIcon />
+              </CopyButton>
+            </FieldBoxWithAButton>
+          )}
           <FieldBoxWithAButton>
             <FlexColumnItems sx={{ gap: "5px" }}>
-              <h1>Paybill Number</h1>
-              <input type="text" placeholder="857 81 94" />
+              <h1>Wallet Address</h1>
+              <input type="text" placeholder="Enter" />
             </FlexColumnItems>
             <CopyButton>
               Copy
               <ContentCopyOutlinedIcon />
             </CopyButton>
           </FieldBoxWithAButton>
-
-          <FieldBoxWithAButton sx={{ mt: "30px" }}>
-            <FlexColumnItems sx={{ gap: "5px" }}>
-              <h1>Account Number</h1>
-              <input type="text" placeholder="0712896799" />
-            </FlexColumnItems>
-            <CopyButton>
-              Copy
-              <ContentCopyOutlinedIcon />
-            </CopyButton>
-          </FieldBoxWithAButton>
+          
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              width: "95%",
+              mt: "15px",
+              justifyContent: "space-between",
+              gap: "50px",
+            }}
+          >
+            <h1
+              style={{
+                fontSize: "12px",
+                fontFamily: "Inter",
+                fontWeight: "400",
+              }}
+            >
+              You&apos;ll receive
+            </h1>
+            <h1
+              style={{
+                fontSize: "12px",
+                fontFamily: "Inter",
+                fontWeight: "400",
+              }}
+            >
+              0.00 USDT
+            </h1>
+          </Box>
           <BlueButton
             sx={{ ":hover": { background: "#0063F5" } }}
             onClick={toggleSuccessModal}
           >
-            Complete Transaction
+            Buy USDT
           </BlueButton>
         </Box>
       </SubPagesWrapper>
