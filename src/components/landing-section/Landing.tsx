@@ -176,7 +176,7 @@ const Landing = () => {
         </Box>
         <br />
         {data.map((item: any, index: any) => (
-          <LandingCardContainer key={index}>
+          <LandingCardContainer key={index} style={{width:"80%"}}>
             <img src={item.image} alt="profile" />
             <Box
               style={{
