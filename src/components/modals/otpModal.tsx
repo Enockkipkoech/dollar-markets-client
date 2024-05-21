@@ -13,7 +13,7 @@
  */
 
 import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
@@ -24,7 +24,7 @@ import { useMutation } from "@apollo/client";
 import toast, { Toaster } from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
 import Modal from "@mui/material/Modal";
-import Cookies from 'js-cookie';
+import Cookies from "js-cookie";
 import { useRouter } from "next/router";
 const style = {
   position: "absolute" as "absolute",
@@ -63,6 +63,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   verifyOtp,
   ButtonTitle,
 }) => {
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
   const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
   const handleOpen = () => setOpen(true);
@@ -77,14 +78,20 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const [otpverify, { loading: otpLoading, data: otpData, error: otpError }] =
     useMutation(VERIFY_0TP_QUERY);
 
-  const handleChange = async (index: any, newValue: string) => {
-    // Limit input to 4 characters
-    if (newValue.length > 6) return;
+  const handleChange = async (index: number, newValue: string) => {
+    if (newValue.length > 1) return; // Each input should only contain one digit
 
-    // Update the value of the input field
-    const newValueArray = [...OtpValue];
+    const newValueArray = [...OtpValue.split("")];
     newValueArray[index] = newValue;
-    setOtpValue(newValueArray.join(""));
+
+    const updatedOtpValue = newValueArray.join("");
+    setOtpValue(updatedOtpValue);
+
+    // Move focus to the next input field
+    if (newValue && index < inputRefs.current.length - 1) {
+      inputRefs.current[index + 1]?.focus();
+    }
+
   };
 
   const handleRegister = async () => {
@@ -125,7 +132,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       const response = await otpverify({ variables: { otp: OtpValue } });
       const notify = () => toast.success("Otp Verified Successfully.");
       notify();
-      Cookies.set('token', response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
+      Cookies.set("token", response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
         router.push("/landing/query");
       }, 3000);
@@ -133,7 +140,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       const notify = () =>
         toast.error(`an error occured,  Please try again later`);
       notify();
-      console.log(error, "=-=-=-=-")
+      console.log(error, "=-=-=-=-");
     }
   };
 
@@ -161,16 +168,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
               placeholder="Enter phone number"
               value={registerPhoneNumber}
               onChange={(e) => setRegisterPhoneNumber(e.target.value)}
-              sx={{width:"100%"}}
+              sx={{ width: "100%" }}
             />
           </Box>
           <BlueButton sx={{ mt: 3 }} onClick={() => handleRegister()}>
-          {registerLoading ? (
-                <CircularProgress sx={{ color: "#fff" }} />
-              ) : (
-                <>Continue</>
-              )}
-            
+            {registerLoading ? (
+              <CircularProgress sx={{ color: "#fff" }} />
+            ) : (
+              <>Continue</>
+            )}
           </BlueButton>
         </Box>
       </Modal>
@@ -257,6 +263,8 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 type="text"
                 value={OtpValue[index] || ""}
                 onChange={(e) => handleChange(index, e.target.value)}
+                ref={(el) => (inputRefs.current[index] = el)}
+                maxLength={1} // Ensure each input field can only take one character
               />
             ))}
           </Container>
