@@ -11,6 +11,9 @@ export const BlueButton = styled(Button)({
   fontSize: "14px",
   fontWeight: "600",
   height: "50px",
+  ":hover": {
+    backgroundColor: "#0063F5",
+  },
 });
 
 export const WhiteButton = styled(Button)({
