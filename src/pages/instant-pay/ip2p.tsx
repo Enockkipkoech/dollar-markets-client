@@ -32,20 +32,7 @@ const Ip2p = () => {
   const { data: Ads, refetch: refetchAds } = useQuery(ADVERTSIMENTS__QUERY);
   console.log("Ads", Ads);
 
-  //filter add by side(Buy, Sell) or payment method or token
-  const filterAds = () => {
-    if (!Ads) return [];
-
-    return Ads.ads.filter((ad: any) => {
-      if (tab === "Buy" && ad.side === "Buy") return true;
-      if (tab === "Sell" && ad.side === "Sell") return true;
-      if (ad.paymentMethods.name === paymentMethod) return true;
-      if (ad.fiat.symbol === token) return true;
-      return false;
-    });
-  };
-
-  console.log("filteredAds", filterAds());
+  //TODO:filter add by side(Buy, Sell) or payment method or token
 
   const toNativeCurrency = (
     amount: number,

@@ -20,7 +20,7 @@ const httpLinkUsers = new HttpLink({
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://86a2-41-72-200-174.ngrok-free.app/api/rates/graphql"
+  uri: "http://localhost:4000/api/rates/graphql"
 });
 
 const httpLinkPayments = new HttpLink({
