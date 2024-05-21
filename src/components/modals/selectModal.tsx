@@ -4,7 +4,7 @@ import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
-const InnerBoxWrapper = styled(Box)(() => ({
+const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
@@ -18,18 +18,29 @@ const InnerBoxWrapper = styled(Box)(() => ({
   header: {
     fontSize: "11px",
     fontWeight: "400",
-    color: "#9B9B9B"
-  }
+    color: "#9B9B9B",
+  },
+  [theme.breakpoints.down("sm")]: {
+    width: "90vw",
+    height: "auto",
+  },
 }));
+
 interface SelectModalProps {
   onClose: () => void;
+  handlePaymentChange: (paymentMethod: string) => void;
 }
-const SelectModal: React.FC<SelectModalProps> = ({ onClose }) => {
+
+const SelectModal: React.FC<SelectModalProps> = ({
+  onClose,
+  handlePaymentChange,
+}) => {
+  
   return (
     <Box
       sx={{
         backdropFilter: "blur(1px)",
-        backgroundColor: "#00000040", //#00000040
+        backgroundColor: "#00000040",
         display: "flex",
         position: "fixed",
         top: 0,
@@ -38,7 +49,7 @@ const SelectModal: React.FC<SelectModalProps> = ({ onClose }) => {
         height: "100%",
         zIndex: 102,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
@@ -49,24 +60,24 @@ const SelectModal: React.FC<SelectModalProps> = ({ onClose }) => {
               justifyContent: "space-between",
               alignItems: "center",
               width: "100%",
-              padding: "0 10px"
+              padding: "0 10px",
             }}
           >
             <header>Payment Method</header>
             <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
           </Box>
-
           <Box
             sx={{
-              p: "18px 10px  18px  10px",
+              p: "18px 10px 18px 10px",
               background: "#fff",
               mt: "15px",
               display: "flex",
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013"
+              border: "1px solid #00000013",
             }}
+            onClick={() => handlePaymentChange("mpesa")}
           >
             <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
               <Box>
@@ -82,18 +93,18 @@ const SelectModal: React.FC<SelectModalProps> = ({ onClose }) => {
               />
             </Box>
           </Box>
-
           <Box
             sx={{
-              p: "18px 10px  18px  10px",
+              p: "18px 10px 18px 10px",
               background: "#fff",
               mt: "20px",
               display: "flex",
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013"
+              border: "1px solid #00000013",
             }}
+            onClick={() => handlePaymentChange("card")}
           >
             <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
               <Box>
