@@ -92,6 +92,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       inputRefs.current[index + 1]?.focus();
     }
 
+
   };
 
   const handleRegister = async () => {
@@ -263,7 +264,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 type="text"
                 value={OtpValue[index] || ""}
                 onChange={(e) => handleChange(index, e.target.value)}
-                ref={(el) => (inputRefs.current[index] = el)}
+                ref={(el) => {
+                  inputRefs.current[index] = el;
+                }}
                 maxLength={1} // Ensure each input field can only take one character
               />
             ))}

@@ -11,7 +11,6 @@ import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
 import SelectModal from "@/components/modals/selectModal";
 
-
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -49,13 +48,14 @@ const Topup = () => {
 
   return (
     <DefaultLayout>
-      <SubPagesWrapper style={{ height: "70vh" }}>
+      <SubPagesWrapper style={{ height: "75vh" }}>
         <h2
           style={{
             color: "#116DF5",
-            marginTop: "60px",
+            marginTop: "30px",
             fontFamily: "Inter",
             fontWeight: "500",
+            fontSize: "14px",
           }}
         >
           Topup
@@ -63,9 +63,14 @@ const Topup = () => {
         <img
           src="/right.svg"
           alt="topup"
-          width="24px"
-          height="24px"
-          style={{ color: "transparent", marginRight: "80%", marginTop: "-6%", cursor: "pointer" }}
+          width="14px"
+          height="14px"
+          style={{
+            color: "transparent",
+            marginRight: "90%",
+            marginTop: "-4%",
+            cursor: "pointer",
+          }}
           onClick={resetForm}
         />
         <Box
@@ -90,7 +95,7 @@ const Topup = () => {
               fontWeight: "700",
             },
             label: {
-              fontSize: "6px",
+              fontSize: "10px",
               fontWeight: "400",
             },
           }}
@@ -112,11 +117,22 @@ const Topup = () => {
             display: "flex",
             alignItems: "center",
             border: "1px solid #00000013",
+            marginBottom: "0px",
+            boxShadow: "0px 2px 4px 0px #00000013",
+            borderRadius: "5px",
           }}
           onClick={toggleSelectModal}
         >
           <Box sx={{ display: "flex", alignItems: "center" }}>
-            <InputLabel style={{ marginTop: "0px" }}>
+            <InputLabel
+              style={{
+                marginTop: "0px",
+                fontFamily: "Montserrat",
+                fontSize: "16px",
+                fontWeight: "400",
+                color: "#415156",
+              }}
+            >
               {selectedPaymentMethod === ""
                 ? "Payment Method"
                 : selectedPaymentMethod === "mpesa"
@@ -125,7 +141,7 @@ const Topup = () => {
             </InputLabel>
           </Box>
           <Box sx={{ display: "flex", marginLeft: "90%" }}>
-            <img src="/arrow.svg" alt="mpesa" width="20px" />
+            <img src="/arrow.svg" alt="mpesa" width="15px" height="15px" />
           </Box>
         </FormControl>
 
@@ -161,12 +177,40 @@ const Topup = () => {
                   <h1>Account Number</h1>
                   <input type="text" placeholder="0712896799" />
                 </FlexColumnItems>
-                
+
                 <CopyButton>
                   Copy
                   <ContentCopyOutlinedIcon />
                 </CopyButton>
               </FieldBoxWithAButton>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  width: "95%",
+                  justifyContent: "space-between",
+                }}
+              >
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                    color: "#000000",
+                  }}
+                >
+                  You&apos;ll receive
+                </h1>
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                  }}
+                >
+                  0.00 USDT
+                </h1>
+              </Box>
             </>
           )}
           {selectedPaymentMethod === "card" && (
@@ -203,62 +247,104 @@ const Topup = () => {
                   </FlexColumnItems>
                 </FieldBoxWithAButton>
               </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  width: "95%",
+                  justifyContent: "space-between",
+                }}
+              >
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                    color: "#000000",
+                  }}
+                >
+                  You&apos;ll receive
+                </h1>
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                  }}
+                >
+                  0.00 USDT
+                </h1>
+              </Box>
             </>
           )}
 
           {!selectedPaymentMethod && (
-            <FieldBoxWithAButton sx={{ mt: "30px" }}>
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <h1>Wallet Address</h1>
-                <input type="text" placeholder="Enter" />
-              </FlexColumnItems>
-              <CopyButton>
-                Copy
-                <ContentCopyOutlinedIcon />
-              </CopyButton>
-            </FieldBoxWithAButton>
-            
+            <>
+              <FieldBoxWithAButton sx={{ mb: "10px" }}>
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <h1 style={{ fontFamily: "Roboto", fontSize: "10px", fontWeight: "300", color: "#6C6C6C" }}>
+                    Wallet Address
+                  </h1>
+                  <input
+                    type="text"
+                    placeholder="Enter"
+                    style={{ fontFamily: "Roboto", fontSize: "12px", fontWeight: "400", color: "#415156" }}
+                  />
+                </FlexColumnItems>
+                <CopyButton>
+                  Copy
+                  <ContentCopyOutlinedIcon />
+                </CopyButton>
+              </FieldBoxWithAButton>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  width: "95%",
+                  mb: "60%",
+                  justifyContent: "space-between",
+                  gap: "50px",
+                }}
+              >
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                    color: "#000000",
+                  }}
+                >
+                  You&apos;ll receive
+                </h1>
+                <h1
+                  style={{
+                    fontSize: "12px",
+                    fontFamily: "Inter",
+                    fontWeight: "400",
+                  }}
+                >
+                  0.00 USDT
+                </h1>
+              </Box>
+            </>
           )}
 
           {selectedPaymentMethod && (
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                width: "95%",
-                mt: "15px",
-                justifyContent: "space-between",
-                gap: "50px",
-              }}
-            >
-              <h1
-                style={{
-                  fontSize: "12px",
-                  fontFamily: "Inter",
-                  fontWeight: "400",
-                }}
+            <>
+              <ListHeader style={{fontSize:"12px", fontFamily:"Inter", fontWeight:"400", color:"#000000"}}>TERMS</ListHeader>
+              <ul style={{fontFamily:"Inter", fontWeight:"300", fontSize:"12px", color:"#000000"}}>
+                1. Wallets should help protect our financial resources from
+                theft. 
+                 <br />2. Wallets should help protect our financial resources
+                from theft.
+              </ul>
+              <BlueButton
+                sx={{ ":hover": { background: "#0063F5" } }}
+                onClick={toggleSuccessModal}
               >
-                You&apos;ll receive
-              </h1>
-              <h1
-                style={{
-                  fontSize: "12px",
-                  fontFamily: "Inter",
-                  fontWeight: "400",
-                }}
-              >
-                0.00 USDT
-              </h1>
-            </Box>
-          )}
-
-          {selectedPaymentMethod && (
-            <BlueButton
-              sx={{ ":hover": { background: "#0063F5" } }}
-              onClick={toggleSuccessModal}
-            >
-              Buy USDT
-            </BlueButton>
+                BUY USDT
+              </BlueButton>
+            </>
           )}
         </Box>
       </SubPagesWrapper>
@@ -302,4 +388,13 @@ const CopyButton = styled(Button)(() => ({
     height: "16px",
     color: "#C9C9C9",
   },
+}));
+
+const ListHeader = styled(Box)(() => ({
+  fontSize: "16px",
+  fontFamily: "Inter",
+  fontWeight: "500",
+  marginTop: "20px",
+  marginBottom: "10px",
+  gap: "30px",
 }));
