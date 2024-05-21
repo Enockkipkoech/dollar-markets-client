@@ -45,7 +45,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
 
   const [activeCountry, setActiveCountry] = useState("kenya");
-
   const { data: rateCategories, refetch: refetchRateCategories } =
     useQuery(GET_RATE_CATEGORIES);
   const [categories, setCategories] = useState<RateCategory[]>([]);
@@ -82,6 +81,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const newCategory = event.target.value;
     setSelectedCategory(newCategory);
+    
     const selectedCategory: any = categories.find(
       (category: any) => category.name === newCategory
     );
@@ -99,7 +99,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     return `${hours}:${minutes}:${seconds}`;
   }
   console.log("rateProviders", rateProviders);
-  
+
   return (
     <>
       <FlexRow style={{ marginTop: "20px" }}>
@@ -286,12 +286,12 @@ const TableContent: React.FC<TableContentProps> = ({ data, category }) => {
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell component="th" scope="row">
-                    {/* <Image
+                    <Image
                       src={row.icon.toString()}
                       alt="icon"
                       height={20}
                       width={20}
-                    /> */}
+                    />
                   </TableCell>
                   <TableCell align="left" scope="row">
                     <Box
