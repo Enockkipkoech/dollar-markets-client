@@ -95,6 +95,8 @@ export const BuySellTab = styled(Button)(() => ({
 export const ItemsSelectBox = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
   width: "100%",
   height: "59px",
   background: "#FFFFFF",
@@ -102,6 +104,7 @@ export const ItemsSelectBox = styled(Box)(() => ({
   border: "1px solid #8282821A",
   boxShadow: "0px 2px 114px 0px #0000000D",
   borderRadius: "4px",
+  padding: "0 10px",
 }));
 
 export const AdContainer = styled(Box)(() => ({

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -13,15 +13,39 @@ import {
 import { Box } from "@mui/material";
 import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
 import VerifiedIcon from "@mui/icons-material/Verified";
-import { ADVERTSIMENTS__QUERY } from "@/queries/ip2p";
+import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
 import { useQuery } from "@apollo/client";
+import HandleSelectItems from "@/components/handleSelectItems";
 
 const Ip2p = () => {
-  const [tab, setTab] = React.useState("Buy");
+  const [tab, setTab] = useState("Buy");
+  const [token, setTokens] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [filterByName, setFilterByName] = useState("");
+
   const isBuy = tab === "Buy";
 
+  const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
+    PAYMENT_METHODS_QUERY
+  );
+  console.log("paymentData", paymentData);
   const { data: Ads, refetch: refetchAds } = useQuery(ADVERTSIMENTS__QUERY);
   console.log("Ads", Ads);
+
+  //filter add by side(Buy, Sell) or payment method or token
+  const filterAds = () => {
+    if (!Ads) return [];
+
+    return Ads.ads.filter((ad: any) => {
+      if (tab === "Buy" && ad.side === "Buy") return true;
+      if (tab === "Sell" && ad.side === "Sell") return true;
+      if (ad.paymentMethods.name === paymentMethod) return true;
+      if (ad.fiat.symbol === token) return true;
+      return false;
+    });
+  };
+
+  console.log("filteredAds", filterAds());
 
   const toNativeCurrency = (
     amount: number,
@@ -30,7 +54,7 @@ const Ip2p = () => {
   ) => {
     //amount is the amount in dollars
     //price is current market price in eg.Ksh
-    return fiatSymbol + (amount * price).toFixed(2);
+    return `${fiatSymbol} ` + (amount * price).toFixed(2);
   };
 
   // Format duration time to minutes, hours, and days
@@ -52,9 +76,10 @@ const Ip2p = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       refetchAds();
+      refetchPaymentMethods();
     }, 1000 * 60);
     return () => clearInterval(interval);
-  }, [refetchAds]);
+  }, [refetchAds, refetchPaymentMethods]);
 
   return (
     <DefaultLayout>
@@ -71,7 +96,26 @@ const Ip2p = () => {
             </BuySellTab>
           ))}
         </BuySellTabsWrapper>
-        <ItemsSelectBox></ItemsSelectBox>
+        <ItemsSelectBox>
+          <HandleSelectItems
+            selectItem={token}
+            setSelectItem={setTokens}
+            selectDataItems={["USDT", "KES"]}
+            placeholder=""
+          />
+
+          <HandleSelectItems
+            selectItem={paymentMethod}
+            setSelectItem={setPaymentMethod}
+            //map through the payment methods
+            selectDataItems={paymentData?.paymentMethods?.map(
+              (method: { name: string }) => {
+                return method.name;
+              }
+            )}
+            placeholder="Payment"
+          />
+        </ItemsSelectBox>
         <AdContainer>
           {Ads?.ads?.map((ad: any, index: number) => (
             <AdCard key={index}>
