@@ -292,8 +292,8 @@ function MMC() {
               }}
             >
               {posts &&
-                posts.map((post: any) => (
-                  <Grid container>
+                posts.map((post: any, index: any) => (
+                  <Grid container key={index}>
                     <Grid item xs={2} sx={{ p: 2 }}>
                       <Avatar
                         src={
