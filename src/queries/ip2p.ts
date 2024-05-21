@@ -90,3 +90,72 @@ export const ADVERTSIMENTS__QUERY = gql`
     }
   }
 `;
+
+export const GET_SINGLE_AD = gql`
+  query AdvertisementsSingle($where: AdWhereUniqueInput!) {
+    ad(where: $where) {
+      advertiser {
+        id
+        phone
+        phoneVerified
+        email
+        emailVerified
+        firstName
+        lastName
+        photo
+        username
+        isActive
+        createdAt
+        updatedAt
+      }
+      advertiserId
+      available
+      coin {
+        createdAt
+        id
+        name
+        status
+        symbol
+        updatedAt
+      }
+      duration
+      coinId
+      createdAt
+      fiat {
+        id
+        name
+        symbol
+        country {
+          id
+          name
+          code
+          dial
+          isActive
+          createdAt
+          updatedAt
+        }
+        countryId
+        isActive
+        createdAt
+        updatedAt
+      }
+      fiatId
+      id
+      isActive
+      limit
+      paymentMethods {
+        id
+        name
+        category
+        countryId
+        isActive
+        createdAt
+        updatedAt
+      }
+      price
+      side
+      terms
+      updatedAt
+    }
+  }
+`;
