@@ -18,11 +18,13 @@ import {
   CircularProgress,
   FormControl,
   NativeSelect,
+  Skeleton,
   Typography
 } from "@mui/material";
 import Image from "next/image";
 import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
+import Skeletone from "./skeletone";
 
 interface RateCategory {
   id: string;
@@ -48,7 +50,6 @@ interface MarketAggregatorProps {}
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeTab, setActiveTab] = useState("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
-
   const [activeCountry, setActiveCountry] = useState("kenya");
   const {
     data: rateCategories,
@@ -68,7 +69,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     variables: { id: activeRateCategoryId, country: activeCountry }
   });
   const [categories, setCategories] = useState<RateCategory[]>([]);
-  const [rates, setRates] = useState([]);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -90,31 +90,13 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
 
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
-      setRates(rateProvidersFiltered.rateProvidersFiltered);
-    }
-
-    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
       setRateProviders(rateProvidersFiltered.rateProvidersFiltered);
     }
     refetchRates();
     refetchRateCategories();
   }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
-
-  console.log("first", rates);
-
   if (loadingCategories || loadingRates) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "20px"
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    );
+    return <Skeletone />;
   }
 
   if (errorCategories || errorRates) {
@@ -238,17 +220,11 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
         >
           {activeTab && (
             <TableContent
-              data={rates}
+              data={rateProviders}
               activeCountry={activeCountry}
               category={selectedCategory}
             />
           )}
-          {/* {activeTab === "kenya" && (
-            <TableContent data={rateProviders} category={selectedCategory} />
-          )}
-          {activeTab === "uganda" && (
-            <TableContent data={rateProviders} category={selectedCategory} />
-          )} */}
         </Box>
       </TableWrapper>
     </>
@@ -378,8 +354,9 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src={row.icon.toString()}
                       alt="icon"
-                      height={20}
-                      width={20}
+                      height={30}
+                      width={30}
+                      style={{ borderRadius: "50%" }}
                     />
                   </TableCell>
                   <TableCell align="left" scope="row">
