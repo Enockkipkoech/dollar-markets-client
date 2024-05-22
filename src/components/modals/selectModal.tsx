@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import CloseSharpIcon from "@mui/icons-material/CloseSharp";
 
 const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -14,7 +15,7 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   backgroundColor: "#FFFFFF",
   borderRadius: "16px",
   fontFamily: "Inter",
-  padding: "5% 2%",
+  padding: "35px 20px",
   header: {
     fontSize: "11px",
     fontWeight: "400",
@@ -23,6 +24,11 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.down("sm")]: {
     width: "90vw",
     height: "auto",
+  },
+  ".img-close": {
+    position: "absolute",
+    right: "15px",
+    top: "20px",
   },
 }));
 
@@ -35,7 +41,6 @@ const SelectModal: React.FC<SelectModalProps> = ({
   onClose,
   handlePaymentChange,
 }) => {
-  
   return (
     <Box
       sx={{
@@ -64,7 +69,11 @@ const SelectModal: React.FC<SelectModalProps> = ({
             }}
           >
             <header>Payment Method</header>
-            <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+            <CloseSharpIcon
+              onClick={onClose}
+              className="img-close"
+              sx={{ color: "#415156" }}
+            />
           </Box>
           <Box
             sx={{
