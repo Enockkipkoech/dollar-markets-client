@@ -102,7 +102,7 @@ const Topup = () => {
         >
           <input
             type="text"
-            placeholder="Enter Amount"
+            placeholder="0.00"
             value={numberWithCommas(depositAmount)}
             onChange={handleInputChange}
           />
@@ -111,7 +111,7 @@ const Topup = () => {
 
         <FormControl
           style={{
-            width: "383px",
+            width: "100%",
             padding: "18px 10px 18px 10px",
             justifyContent: "space-between",
             display: "flex",
@@ -189,6 +189,7 @@ const Topup = () => {
                   flexDirection: "row",
                   width: "95%",
                   justifyContent: "space-between",
+                  marginTop: "8px",
                 }}
               >
                 <h1
@@ -253,6 +254,7 @@ const Topup = () => {
                   flexDirection: "row",
                   width: "95%",
                   justifyContent: "space-between",
+                  marginTop: "8px",
                 }}
               >
                 <h1
@@ -280,15 +282,27 @@ const Topup = () => {
 
           {!selectedPaymentMethod && (
             <>
-              <FieldBoxWithAButton sx={{ mb: "10px" }}>
+              <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
                 <FlexColumnItems sx={{ gap: "5px" }}>
-                  <h1 style={{ fontFamily: "Roboto", fontSize: "10px", fontWeight: "300", color: "#6C6C6C" }}>
+                  <h1
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "10px",
+                      fontWeight: "300",
+                      color: "#6C6C6C",
+                    }}
+                  >
                     Wallet Address
                   </h1>
                   <input
                     type="text"
                     placeholder="Enter"
-                    style={{ fontFamily: "Roboto", fontSize: "12px", fontWeight: "400", color: "#415156" }}
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "12px",
+                      fontWeight: "400",
+                      color: "#415156",
+                    }}
                   />
                 </FlexColumnItems>
                 <CopyButton>
@@ -304,6 +318,7 @@ const Topup = () => {
                   mb: "60%",
                   justifyContent: "space-between",
                   gap: "50px",
+                  marginTop: "8px",
                 }}
               >
                 <h1
@@ -331,13 +346,36 @@ const Topup = () => {
 
           {selectedPaymentMethod && (
             <>
-              <ListHeader style={{fontSize:"12px", fontFamily:"Inter", fontWeight:"400", color:"#000000"}}>TERMS</ListHeader>
-              <ul style={{fontFamily:"Inter", fontWeight:"300", fontSize:"12px", color:"#000000"}}>
-                1. Wallets should help protect our financial resources from
-                theft. 
-                 <br />2. Wallets should help protect our financial resources
-                from theft.
-              </ul>
+              <ListHeader
+                style={{
+                  fontSize: "12px",
+                  fontFamily: "Inter",
+                  fontWeight: "400",
+                  color: "#000000",
+                }}
+              >
+                TERMS
+              </ListHeader>
+              <ol
+                style={{
+                  fontFamily: "Inter",
+                  fontWeight: "300",
+                  fontSize: "12px",
+                  color: "#000000",
+                  lineHeight: "16px",
+                  letterSpacing: "0.5px",
+                  listStylePosition: "inside",
+                }}
+              >
+                <li>
+                  Wallets should help protect our financial resources from
+                  theft.
+                </li>
+                <li>
+                  Wallets should help protect our financial resources from
+                  theft.
+                </li>
+              </ol>
               <BlueButton
                 sx={{ ":hover": { background: "#0063F5" } }}
                 onClick={toggleSuccessModal}

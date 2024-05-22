@@ -18,17 +18,18 @@ export const ADVERTSIMENTS__QUERY = gql`
     ads {
       id
       advertiser {
+        createdAt
+        email
+        emailVerified
+        firstName
         id
+        isActive
+        lastName
         phone
         phoneVerified
-        email
-        lastName
-        firstName
         photo
-        username
-        isActive
-        createdAt
         updatedAt
+        username
       }
       advertiserId
       price
@@ -36,14 +37,112 @@ export const ADVERTSIMENTS__QUERY = gql`
         id
         name
         symbol
+        country {
+          code
+          dial
+          name
+          isActive
+          updatedAt
+        }
         countryId
         isActive
         createdAt
         updatedAt
       }
+      fiatId
+      coinId
       limit
       available
       side
+      paymentMethods {
+        id
+        name
+        category
+        isActive
+        createdAt
+        updatedAt
+        countryId
+      }
+      duration
+      terms
+      isActive
+      createdAt
+      updatedAt
+      coin {
+        id
+        name
+        symbol
+        networkId
+        network {
+          id
+          name
+          symbol
+          explorer
+          nativeToken
+          isActive
+          createdAt
+          updatedAt
+        }
+        status
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;
+
+export const GET_SINGLE_AD = gql`
+  query AdvertisementsSingle($where: AdWhereUniqueInput!) {
+    ad(where: $where) {
+      advertiser {
+        id
+        phone
+        phoneVerified
+        email
+        emailVerified
+        firstName
+        lastName
+        photo
+        username
+        isActive
+        createdAt
+        updatedAt
+      }
+      advertiserId
+      available
+      coin {
+        createdAt
+        id
+        name
+        status
+        symbol
+        updatedAt
+      }
+      duration
+      coinId
+      createdAt
+      fiat {
+        id
+        name
+        symbol
+        country {
+          id
+          name
+          code
+          dial
+          isActive
+          createdAt
+          updatedAt
+        }
+        countryId
+        isActive
+        createdAt
+        updatedAt
+      }
+      fiatId
+      id
+      isActive
+      limit
       paymentMethods {
         id
         name
@@ -53,10 +152,9 @@ export const ADVERTSIMENTS__QUERY = gql`
         createdAt
         updatedAt
       }
-      duration
+      price
+      side
       terms
-      isActive
-      createdAt
       updatedAt
     }
   }
