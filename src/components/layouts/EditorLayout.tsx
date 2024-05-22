@@ -49,13 +49,13 @@ const EditorLayout: React.FC<DefaultLayoutProps> = ({
   const EditorSubNav = () => {
     const [age, setAge] = React.useState('');
 
-    const handleChange = (event: SelectChangeEvent) => {
+    const handleChange = (event: any) => {
       setAge(event.target.value as string);
     };
     return (
       <>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems:"center", mb:3 }}>
-          <Box sx={{ minWidth: 120, ".MuiSelect-select":{height:"36px"} }}>
+          <Box sx={{ minWidth: 120,ml:2, ".MuiSelect-select":{height:"36px"} }}>
             <FormControl fullWidth sx={{height:"36px"}}>
               <InputLabel id="demo-simple-select-label">Age</InputLabel>
               <Select
@@ -83,7 +83,7 @@ const EditorLayout: React.FC<DefaultLayoutProps> = ({
                 fontSize: "11px",
               }}
             >
-              pubish
+              Pubish
             </BlueButton>
             <BlueButton
               sx={{
@@ -96,7 +96,7 @@ const EditorLayout: React.FC<DefaultLayoutProps> = ({
                 background:"#3C4464"
               }}
             >
-              pubish
+              Preview
             </BlueButton>
           </Box>
         </Box>

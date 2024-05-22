@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import DefaultLayout from "@/components/layouts";
 import EditorLayout from "@/components/layouts/EditorLayout";
-import { Box, Input } from "@mui/material";
+import { Box, Input, Typography } from "@mui/material";
 import { CustomTextField } from "@/components/textFields/textFields";
 
 const Editor = dynamic(
@@ -51,12 +51,74 @@ function index() {
         )}
         {/* <button onClick={logContent}>Log editor content</button> */}
       </div>
-      <Box sx={{ width: "95%", m:"auto" }}>
+      <Box sx={{ width: "95%", m: "auto", mt: 3 }}>
         <form>
-        <CustomTextField
+          <Box sx={{ display: "flex", flexWrap: "wrap" }}>
+            <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+              Author
+            </Typography>
+            <CustomTextField
               placeholder="Enter phone number"
-              sx={{ width: "95%", m:"auto" }}
+              sx={{ width: "95%", m: "auto", mt: 1 }}
             />
+            <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+              Publish Date
+            </Typography>
+            <CustomTextField
+              placeholder="Enter phone number"
+              sx={{ width: "95%", m: "auto", mt: 1 }}
+            />
+            <Box sx={{ width: "60%" }}>
+              <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+                Category
+              </Typography>
+              <CustomTextField
+                placeholder="Enter phone number"
+                sx={{ width: "95%", m: "auto", mt: 1 }}
+              />
+            </Box>
+            <Box sx={{ width: "40%" }}>
+              <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+                Manage
+              </Typography>
+              <CustomTextField
+                placeholder="Enter phone number"
+                sx={{ width: "95%", m: "auto", mt: 1 }}
+              />
+            </Box>
+            <Box sx={{ width: "60%" }}>
+              <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+                Category
+              </Typography>
+              <CustomTextField
+                placeholder="Enter phone number"
+                sx={{ width: "95%", m: "auto", mt: 1 }}
+              />
+            </Box>
+            <Box sx={{ width: "40%" }}>
+              <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+                Manage
+              </Typography>
+              <CustomTextField
+                placeholder="Enter phone number"
+                sx={{ width: "95%", m: "auto", mt: 1 }}
+              />
+            </Box>
+            <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+              Hyperlink
+            </Typography>
+            <CustomTextField
+              placeholder="Enter phone number"
+              sx={{ width: "95%", m: "auto", mt: 1 }}
+            />
+            <Typography sx={{ width: "95%", m: "auto", mt: 1 }}>
+              Image Alt Text
+            </Typography>
+            <CustomTextField
+              placeholder="Enter phone number"
+              sx={{ width: "95%", m: "auto", mt: 1 }}
+            />
+          </Box>
         </form>
       </Box>
     </EditorLayout>
