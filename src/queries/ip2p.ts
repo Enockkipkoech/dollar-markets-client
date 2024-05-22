@@ -159,3 +159,22 @@ export const GET_SINGLE_AD = gql`
     }
   }
 `;
+
+export const GET_COINS = gql`
+  query AdvertisementsGetCoins {
+    coins {
+      id
+      name
+      symbol
+      networkId
+      network {
+        id
+      }
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+

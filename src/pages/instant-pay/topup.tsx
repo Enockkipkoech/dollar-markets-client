@@ -1,25 +1,78 @@
-import React, { useState } from "react";
-import Image from "next/image";
-import { Box, Button, FormControl, styled } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, FormControl, Typography, styled } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
 import SelectModal from "@/components/modals/selectModal";
+import toast from "react-hot-toast";
+import { useRouter } from "next/router";
+import { useQuery } from "@apollo/client";
+import { GET_SINGLE_AD } from "@/queries/ip2p";
 
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
+const YouWillReceive = () => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        // width: "95%",
+        justifyContent: "space-between",
+        marginTop: "10px",
+
+        span: {
+          fontSize: "12px",
+          fontFamily: "Inter",
+          fontWeight: "400",
+          color: "#000000",
+        },
+      }}
+    >
+      <span>You&apos;ll receive</span>
+      <span>0.00 USDT</span>
+    </Box>
+  );
+};
+
 const Topup = () => {
+  const router = useRouter();
+
+  const { query } = router;
+
+  const adId = query.adId;
+
+  const { data: SingleAd, refetch: refetchSingleAd } = useQuery(GET_SINGLE_AD, {
+    variables: {
+      where: {
+        id: adId,
+      },
+    },
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (adId) {
+        refetchSingleAd();
+        //TODO: monitor if refetchSingleAd is working
+        console.log(SingleAd, adId);
+      }
+    }, 1000 * 60);
+    return () => clearInterval(interval);
+  }, [refetchSingleAd, adId]);
+
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
+  const [payBillNO, setPayBillNO] = useState("8578194");
+  const [accountNumber, setAccountNumber] = useState("0712896799");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
 
   const toggleSuccessModal = () => {
@@ -41,14 +94,24 @@ const Topup = () => {
   };
 
   const resetForm = () => {
+    if (selectedPaymentMethod.trim() === "") {
+      router.push("/instant-pay/ip2p");
+    }
     setDepositAmount("");
     setSelectedPaymentMethod("");
     setIsSelectModalOpen(false);
   };
 
+  const handleCopy = (text: string) => {
+    if (text) {
+      navigator.clipboard.writeText(text);
+      toast("copied");
+    }
+  };
+
   return (
     <DefaultLayout>
-      <SubPagesWrapper style={{ height: "75vh" }}>
+      <SubPagesWrapper>
         <h2
           style={{
             color: "#116DF5",
@@ -80,7 +143,7 @@ const Topup = () => {
             justifyContent: "center",
             alignItems: "center",
             gap: "10px",
-            height: "calc(100vh - 470px)",
+            height: "200px",
             "*": {
               color: "#415156",
               fontFamily: "Inter",
@@ -126,18 +189,17 @@ const Topup = () => {
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <InputLabel
               style={{
-                marginTop: "0px",
                 fontFamily: "Montserrat",
-                fontSize: "16px",
-                fontWeight: "400",
+                fontSize: "12px",
+                fontWeight: "600",
                 color: "#415156",
               }}
             >
               {selectedPaymentMethod === ""
                 ? "Payment Method"
                 : selectedPaymentMethod === "mpesa"
-                ? "Pay with M-Pesa"
-                : "Pay with Card"}
+                ? "MPESA"
+                : "Card"}
             </InputLabel>
           </Box>
           <Box sx={{ display: "flex", marginLeft: "90%" }}>
@@ -165,9 +227,14 @@ const Topup = () => {
               <FieldBoxWithAButton>
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <h1>Paybill Number</h1>
-                  <input type="text" placeholder="857 81 94" />
+                  <input
+                    type="text"
+                    placeholder="857 81 94"
+                    value={payBillNO}
+                    disabled
+                  />
                 </FlexColumnItems>
-                <CopyButton>
+                <CopyButton onClick={() => handleCopy(payBillNO)}>
                   Copy
                   <ContentCopyOutlinedIcon />
                 </CopyButton>
@@ -175,43 +242,20 @@ const Topup = () => {
               <FieldBoxWithAButton sx={{ mt: "30px" }}>
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <h1>Account Number</h1>
-                  <input type="text" placeholder="0712896799" />
+                  <input
+                    type="text"
+                    placeholder="0712896799"
+                    value={accountNumber}
+                    disabled
+                  />
                 </FlexColumnItems>
 
-                <CopyButton>
+                <CopyButton onClick={() => handleCopy(accountNumber)}>
                   Copy
                   <ContentCopyOutlinedIcon />
                 </CopyButton>
               </FieldBoxWithAButton>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  width: "95%",
-                  justifyContent: "space-between",
-                  marginTop: "8px",
-                }}
-              >
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                    color: "#000000",
-                  }}
-                >
-                  You&apos;ll receive
-                </h1>
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                  }}
-                >
-                  0.00 USDT
-                </h1>
-              </Box>
+              <YouWillReceive />
             </>
           )}
           {selectedPaymentMethod === "card" && (
@@ -248,42 +292,14 @@ const Topup = () => {
                   </FlexColumnItems>
                 </FieldBoxWithAButton>
               </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  width: "95%",
-                  justifyContent: "space-between",
-                  marginTop: "8px",
-                }}
-              >
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                    color: "#000000",
-                  }}
-                >
-                  You&apos;ll receive
-                </h1>
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                  }}
-                >
-                  0.00 USDT
-                </h1>
-              </Box>
+              <YouWillReceive />
             </>
           )}
 
           {!selectedPaymentMethod && (
             <>
               <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
-                <FlexColumnItems sx={{ gap: "5px" }}>
+                <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
                   <h1
                     style={{
                       fontFamily: "Roboto",
@@ -305,68 +321,19 @@ const Topup = () => {
                     }}
                   />
                 </FlexColumnItems>
-                <CopyButton>
+                {/* <CopyButton>
                   Copy
                   <ContentCopyOutlinedIcon />
-                </CopyButton>
+                </CopyButton> */}
               </FieldBoxWithAButton>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  width: "95%",
-                  mb: "60%",
-                  justifyContent: "space-between",
-                  gap: "50px",
-                  marginTop: "8px",
-                }}
-              >
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                    color: "#000000",
-                  }}
-                >
-                  You&apos;ll receive
-                </h1>
-                <h1
-                  style={{
-                    fontSize: "12px",
-                    fontFamily: "Inter",
-                    fontWeight: "400",
-                  }}
-                >
-                  0.00 USDT
-                </h1>
-              </Box>
+              <YouWillReceive />
             </>
           )}
 
           {selectedPaymentMethod && (
-            <>
-              <ListHeader
-                style={{
-                  fontSize: "12px",
-                  fontFamily: "Inter",
-                  fontWeight: "400",
-                  color: "#000000",
-                }}
-              >
-                TERMS
-              </ListHeader>
-              <ol
-                style={{
-                  fontFamily: "Inter",
-                  fontWeight: "300",
-                  fontSize: "12px",
-                  color: "#000000",
-                  lineHeight: "16px",
-                  letterSpacing: "0.5px",
-                  listStylePosition: "inside",
-                }}
-              >
+            <TermsContainer>
+              <TermsHeader>TERMS</TermsHeader>
+              <ol>
                 <li>
                   Wallets should help protect our financial resources from
                   theft.
@@ -377,12 +344,12 @@ const Topup = () => {
                 </li>
               </ol>
               <BlueButton
-                sx={{ ":hover": { background: "#0063F5" } }}
+                sx={{ ":hover": { background: "#0063F5" }, fontSize: "12px" }}
                 onClick={toggleSuccessModal}
               >
                 BUY USDT
               </BlueButton>
-            </>
+            </TermsContainer>
           )}
         </Box>
       </SubPagesWrapper>
@@ -428,11 +395,25 @@ const CopyButton = styled(Button)(() => ({
   },
 }));
 
-const ListHeader = styled(Box)(() => ({
-  fontSize: "16px",
+const TermsHeader = styled(Typography)(() => ({
   fontFamily: "Inter",
-  fontWeight: "500",
-  marginTop: "20px",
+  fontWeight: "400",
+  marginTop: "25px",
   marginBottom: "10px",
-  gap: "30px",
+  fontSize: "12px",
+  color: "#000000",
+}));
+
+const TermsContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  ol: {
+    fontFamily: "Inter",
+    fontWeight: "300",
+    fontSize: "12px",
+    color: "#000000",
+    lineHeight: "16px",
+    letterSpacing: "0.5px",
+    listStylePosition: "inside",
+  },
 }));
