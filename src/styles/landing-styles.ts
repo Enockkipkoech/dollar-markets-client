@@ -102,6 +102,35 @@ export const LandingButton = styled("button")(() => ({
   },
  }));
 
+ export const LandingButton2 = styled("button")(() => ({
+  color: "#663590",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#B8F5F8",
+  width: "80%",
+  height: "40px",
+  borderRadius: "5px",
+  marginTop: "20px",
+  border: "none",
+  cursor: "pointer",
+  fontSize: "14px",
+  fontWeight: "600",
+  background: "linear-gradient(145deg, #8F5F8, #B8F5F8)",
+  // boxShadow: "-1px -5px 15px #41465b, 5px 5px 15px #B8F5F8, inset 5px 5px 10px #B8F5F8, inset -5px -5px 10px #B8F5F8",
+  transition: "500ms",
+ 
+  "&:hover": {
+    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 13px #B8F5F8",
+    transition: "500ms",
+  },
+ 
+  "&:active": {
+    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 33px #B8F5F8",
+    transition: "100ms",
+  },
+ }));
+
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
