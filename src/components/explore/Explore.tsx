@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import DefaultLayout from "../layouts";
-import { Box, Typography, styled } from "@mui/material";
+import { Box, CircularProgress, Typography, styled } from "@mui/material";
 import { BigWhiteTypo, CardWhiteTypo } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
@@ -47,22 +47,33 @@ const Explore = () => {
     loading: cryptoRatesLoading,
     error: cryptoRatesError
   } = useQuery(GET_CRYPTO_RATES);
-  const [cryptoRates, setCryptoRates] = useState<CryptoRate[]>([]);
+  // const [cryptoRates, setCryptoRates] = useState<CryptoRate[]>([]);
 
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
+  // useEffect(() => {
+  //   if (RatesCountries && RatesCountries.RatesCountries) {
+  //     setCryptoRates(RatesCountries.cryptoRate);
+  //   }
+  //   refetchCryptoRates();
+  // }, [RatesCountries]);
 
-  useEffect(() => {
-    if (RatesCountries && RatesCountries.RatesCountries) {
-      setCryptoRates(RatesCountries.cryptoRate);
-    }
-    refetchCryptoRates();
-  }, [RatesCountries]);
-
-  if (cryptoRatesLoading) return <p>Loading...</p>;
+  if (cryptoRatesLoading)
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: "50%"
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
   if (cryptoRatesError) return <p>Error </p>;
 
-  const cryptodata = RatesCountries.cryptoRate;
+  const cryptodata = RatesCountries.cryptoRates;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", mt: "4%" }}>
@@ -104,118 +115,42 @@ const Explore = () => {
           }}
         >
           <SliderContainer>
-            {/* map */}
-            <ProTraderCard
-              key={cryptodata.id}
-              sx={{
-                width: "400px",
-                padding: "10px 7px"
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">
-                  {cryptodata.price.toLocaleString("en-US")}
-                </span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">{cryptodata.market}</span>
-                <span
-                  className="deviation-text"
-                  style={{
-                    color:
-                      cryptodata.percentageChange > 0
-                        ? "deviation-text"
-                        : "#DD4B4B"
-                  }}
-                >
-                  {cryptodata.percentageChange > 0 ? "+" : "-"}
-                  {cryptodata.percentageChange}%
-                </span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                {cryptodata.percentageChange > 0 ? (
-                  <img src="/landing/trade-graph.svg" alt="" />
-                ) : (
-                  <img src="/landing/trade-graph2.svg" alt="" />
-                )}
-              </FlexRow>
-            </ProTraderCard>
-
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px"
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+0.81%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px"
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">3,439.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text" style={{ color: "#DD4B4B" }}>
-                  -0.81%
-                </span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph2.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px"
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+24%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px"
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+31%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
+            {cryptodata.map((item: CryptoRate) => (
+              <ProTraderCard
+                key={item.id}
+                sx={{
+                  width: "400px",
+                  padding: "10px 7px"
+                }}
+              >
+                <FlexRow>
+                  <span className="number-text">
+                    {item.price.toLocaleString("en-US")}
+                  </span>
+                  <img src="/landing/icon.svg" alt="profile" />
+                </FlexRow>
+                <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                  <span className="btc-text">{item.market}</span>
+                  <span
+                    className="deviation-text"
+                    style={{
+                      color:
+                        item.percentageChange > 0 ? "deviation-text" : "#DD4B4B"
+                    }}
+                  >
+                    {item.percentageChange > 0 ? "+" : "-"}
+                    {item.percentageChange}%
+                  </span>
+                </FlexRowItems>
+                <FlexRow style={{ marginTop: "1rem" }}>
+                  {item.percentageChange > 0 ? (
+                    <img src="/landing/trade-graph.svg" alt="" />
+                  ) : (
+                    <img src="/landing/trade-graph2.svg" alt="" />
+                  )}
+                </FlexRow>
+              </ProTraderCard>
+            ))}
           </SliderContainer>
         </Box>
 
