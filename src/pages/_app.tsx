@@ -16,7 +16,7 @@ import { getMainDefinition } from "@apollo/client/utilities";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
-  uri: "https://7616-41-72-200-174.ngrok-free.app/api/users/graphql"
+  uri: "https://dollarmarkets.xyz/api/users/graphql"
 });
 
 const httpLinkRates = new HttpLink({
@@ -24,7 +24,7 @@ const httpLinkRates = new HttpLink({
 });
 
 const httpLinkPayments = new HttpLink({
-  uri: "https://be84-41-72-200-174.ngrok-free.app",
+  uri: "https://dollarmarkets.xyz/api/ip2p/graphql",
 });
 
 // Auth link to add the token to headers
