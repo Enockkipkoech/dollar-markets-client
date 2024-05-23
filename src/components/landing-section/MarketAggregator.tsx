@@ -86,6 +86,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
     { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
   ];
+  console.log("rateCategories", rateProvidersFiltered);
 
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
@@ -403,8 +404,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px",
                     }}
                   >
-                    {/* {row.rates[0] && row.rates[0].monthly} */}
-                    10%
+                    {row.rates[0] && row.rates[0].monthlyChange}
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
