@@ -10,8 +10,8 @@ export const GET_RATE_CATEGORIES = gql`
 `;
 
 export const GET_RATES_BY_CATEGORY = gql`
-  query RatesProvidersFiltered {
-    rateProvidersFiltered {
+  query RatesProvidersFiltered($rateCategoryId: String) {
+    rateProvidersFiltered(rateCategoryId: $rateCategoryId) {
       id
       icon
       name
@@ -28,10 +28,9 @@ export const GET_RATES_BY_CATEGORY = gql`
 `;
 
 export const GET_RATE_PROVIDERS = gql`
-  query RateProviders {
-    rateProviders {
+  query RateProviders($rateCategoryId: String) {
+    rateProviders(rateCategoryId: $rateCategoryId) {
       name
-      icon
       id
     }
   }

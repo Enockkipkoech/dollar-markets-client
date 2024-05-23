@@ -57,7 +57,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
   >(null);
-
+  
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
@@ -73,17 +73,15 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     loading: loadingRates,
     error: errorRates,
   } = useQuery(GET_RATES_BY_CATEGORY, {
-    variables: { id: activeRateCategoryId, country: activeCountry },
+    variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
     skip: activeRateCategoryId === null,
   });
 
   const { data: rateProviders, refetch: refetchRateProviders, } = useQuery(GET_RATE_PROVIDERS, {
-    variables: { id: activeRateCategoryId },
+    variables: { rateCategoryId: activeRateCategoryId },
     skip: activeRateCategoryId === null,
   });
 
-  console.log("rateProviders**", rateProviders);
-  console.log("rateProvidersFiltered**", rateProvidersFiltered);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -157,13 +155,11 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     const selectedCategory: any = categories.find(
       (category: any) => category.name === newCategory
     );
-    console.log("selectedCategory", selectedCategory)
     if (selectedCategory) {
       setActiveRateCategoryId(selectedCategory.id);
     }
   };
 
-  console.log("activeRateCategoryId", activeRateCategoryId);
 
   function getCurrentTimeWithSeconds() {
     const now = new Date();
