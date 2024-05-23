@@ -10,7 +10,7 @@ import { FlexRow, SliderContainer } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import {
   ArticleCategoryDescription,
-  SubTitle,
+  SubTitle
 } from "@/pages/Content/Read/[title]";
 
 const TimeText = styled(Typography)({
@@ -18,7 +18,7 @@ const TimeText = styled(Typography)({
   fontWeight: "400",
   color: "#777777",
   lineHeight: "10px",
-  marginBottom: "5px",
+  marginBottom: "5px"
 });
 
 const ButtonStyle = styled(Box)({
@@ -29,22 +29,32 @@ const ButtonStyle = styled(Box)({
   fontWeight: "400",
   padding: "2px 4px",
   fontFamily: "Inter",
-  cursor: "pointer",
+  cursor: "pointer"
 });
 
 const Explore = () => {
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
 
-  const buttonStyle = {
-    background: "#F0F0F0",
-    color: "#16930C",
-    borderRadius: "4px",
-    fontSize: "10px",
-    fontWeight: "400",
-    padding: "2px 4px",
-    fontFamily: "Inter",
-  };
+  // const buttonStyle = {
+  //   background: "#F0F0F0",
+  //   color: "#16930C",
+  //   borderRadius: "4px",
+  //   fontSize: "10px",
+  //   fontWeight: "400",
+  //   padding: "2px 4px",
+  //   fontFamily: "Inter",
+  // };
+  // const fetchCoinData = async () => {
+  //   const response = await fetch(
+  //     "https://www.coingecko.com/en/highlights"
+  //   );
+  //   const tokenListJSON = await response.json();
+  //   console.log("listing available tokens: ", tokenListJSON);
+  //   // const tokens = tokenListJSON.tokens;
+  //   // console.log("tokens: ", tokens);
+  // };
+  // fetchCoinData();
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", mt: "4%" }}>
@@ -57,7 +67,7 @@ const Explore = () => {
               backgroundImage: `url("/gmc_frame.png")`,
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
+              backgroundPosition: "center"
             }}
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
@@ -68,7 +78,7 @@ const Explore = () => {
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
-                mt: "4%",
+                mt: "4%"
               }}
             >
               <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
@@ -82,14 +92,14 @@ const Explore = () => {
           sx={{
             paddingLeft: "2%",
             marginTop: "10px",
-            paddingX: "10px",
+            paddingX: "10px"
           }}
         >
           <SliderContainer>
             <ProTraderCard
               sx={{
                 width: "400px",
-                padding: "10px 7px",
+                padding: "10px 7px"
               }}
             >
               <FlexRow>
@@ -107,7 +117,7 @@ const Explore = () => {
             <ProTraderCard
               sx={{
                 width: "400px",
-                padding: "10px 7px",
+                padding: "10px 7px"
               }}
             >
               <FlexRow>
@@ -127,7 +137,7 @@ const Explore = () => {
             <ProTraderCard
               sx={{
                 width: "400px",
-                padding: "10px 7px",
+                padding: "10px 7px"
               }}
             >
               <FlexRow>
@@ -145,7 +155,7 @@ const Explore = () => {
             <ProTraderCard
               sx={{
                 width: "400px",
-                padding: "10px 7px",
+                padding: "10px 7px"
               }}
             >
               <FlexRow>
@@ -174,7 +184,7 @@ const Explore = () => {
               width: "100%",
               fontFamily: "Inter",
               marginBottom: "20px",
-              border: "none",
+              border: "none"
             }}
           >
             Top Traders
@@ -200,7 +210,7 @@ const Explore = () => {
                     width: "52px",
                     m: 0,
                     height: "100%",
-                    ":hover": { background: "#0063F5" },
+                    ":hover": { background: "#0063F5" }
                   }}
                   onClick={() => router.push("/copytrading/super")}
                 >
@@ -213,7 +223,7 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between",
+                  justifyContent: "space-between"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -236,7 +246,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px",
+                  mt: "15px"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -284,7 +294,7 @@ const Explore = () => {
                     width: "52px",
                     m: 0,
                     height: "100%",
-                    ":hover": { background: "#0063F5" },
+                    ":hover": { background: "#0063F5" }
                   }}
                 >
                   View
@@ -296,7 +306,7 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between",
+                  justifyContent: "space-between"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -319,7 +329,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px",
+                  mt: "15px"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -354,7 +364,7 @@ const Explore = () => {
               color: "#0063F5",
               textAlign: "left",
               width: "100%",
-              fontFamily: "Inter",
+              fontFamily: "Inter"
             }}
           >
             Trends
@@ -387,7 +397,7 @@ const Explore = () => {
               justifyContent: "flex-start",
               marginTop: "10px",
               marginBottom: "10px",
-              gap: "10px",
+              gap: "10px"
             }}
           >
             <ButtonStyle>Copy Trading</ButtonStyle>
@@ -416,7 +426,7 @@ const Explore = () => {
               justifyContent: "flex-start",
               marginTop: "10px",
               marginBottom: "10px",
-              gap: "10px",
+              gap: "10px"
             }}
           >
             <ButtonStyle>Copy Trading</ButtonStyle>
