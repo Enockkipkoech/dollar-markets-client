@@ -24,7 +24,7 @@ const httpLinkRates = new HttpLink({
 });
 
 const httpLinkPayments = new HttpLink({
-  uri: "https://be84-41-72-200-174.ngrok-free.app",
+  uri: "https://dollarmarkets.xyz/api/ip2p/graphql",
 });
 
 // Auth link to add the token to headers
