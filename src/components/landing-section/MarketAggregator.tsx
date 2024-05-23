@@ -14,13 +14,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import {
-  CircularProgress,
-  FormControl,
-  NativeSelect,
-  Skeleton,
-  Typography,
-} from "@mui/material";
+import { FormControl, NativeSelect } from "@mui/material";
 import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
@@ -29,6 +23,7 @@ import {
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
+import ErrorContent from "./errorContent";
 
 interface RateCategory {
   id: number;
@@ -119,40 +114,14 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   }, [activeRateCategoryId, refetchRates, refetchRateProviders]);
 
-  if (loadingCategories || loadingRates) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "20px",
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    );
-  }
+
 
   if (loadingCategories || loadingRates) {
     return <Skeletone />;
   }
 
   if (errorCategories || errorRates) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "20px",
-        }}
-      >
-        <Typography sx={{ color: "#0063F5" }}>
-          Failed to load data. Please try again.
-        </Typography>
-      </Box>
-    );
+    return <ErrorContent />;
   }
 
   const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
@@ -276,7 +245,7 @@ interface TableContentProps {
   activeCountry: string;
 }
 
-const commonCellStyle = {
+export const commonCellStyle = {
   color: "#0063F5",
   fontSize: "12px",
   fontWeight: "500",
@@ -295,10 +264,6 @@ const TableContent: React.FC<TableContentProps> = ({
   };
 
   const getCountryCode = (countryName: any) => {
-    // Implement logic to retrieve currency code based on country name
-    // You can use an external API or a local mapping
-
-    // Example using a local mapping (replace with your actual implementation)
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
