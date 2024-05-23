@@ -177,4 +177,32 @@ export const GET_COINS = gql`
   }
 `;
 
-
+export const CREATE_TRANSACTION_MUTATION = gql`
+  mutation CreateTransaction($data: TransactionCreateInput) {
+    createTransaction(data: $data) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      sender {
+        id
+      }
+      senderId
+      receiver {
+        id
+      }
+      receiverId
+      receiverAddress
+      amount
+      fiat {
+        symbol
+      }
+      fiatId
+      coinId
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;

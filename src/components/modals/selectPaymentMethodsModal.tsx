@@ -5,7 +5,7 @@ import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CloseSharpIcon from "@mui/icons-material/CloseSharp";
 
-export interface PaymentMethod {
+export interface PaymentMethodProps {
   id: string;
   name: string;
   category: string;
@@ -46,7 +46,7 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
 interface SelectPaymentMethodModalProps {
   onClose: () => void;
   handlePaymentChange: (paymentMethod: string) => void;
-  paymentMethods?: PaymentMethod[];
+  paymentMethods?: PaymentMethodProps[];
 }
 
 const PaymentOption = ({
