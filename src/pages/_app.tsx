@@ -17,11 +17,11 @@ import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
-  uri: "https://7616-41-72-200-174.ngrok-free.app/api/users/graphql",
+  uri: "https://dollarmarkets.xyz/api/users/graphql"
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://1bff-41-72-200-174.ngrok-free.app/api/rates/graphql",
+  uri: "https://9911-41-72-200-174.ngrok-free.app/api/rates/graphql"
 });
 
 const httpLinkPayments = new HttpLink({
