@@ -13,7 +13,11 @@ import SelectPaymentMethodModalProps, {
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 import { useMutation, useQuery } from "@apollo/client";
-import { CREATE_TRANSACTION_MUTATION, GET_SINGLE_AD } from "@/queries/ip2p";
+import {
+  CREATE_TRANSACTION_MUTATION,
+  GET_SINGLE_AD,
+  GET_TRANSACTION,
+} from "@/queries/ip2p";
 import Cookies from "js-cookie";
 import { jwtDecode } from "jwt-decode";
 import OrderCreatedModal, { orderDataProps } from "./orderCreated";
@@ -62,6 +66,7 @@ const Topup = () => {
   const [orderCreated, setOrderCreated] = useState(false);
   const [wallet, setWallet] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [invoiceNumber, setInvoiceNumber] = useState("");
   const [orderData, setOrderData] = useState<orderDataProps>({
     advertiserPhoneNumber: "",
     orderId: "",
@@ -101,6 +106,20 @@ const Topup = () => {
   //create transaction query
   const [createTx, {}] = useMutation(CREATE_TRANSACTION_MUTATION);
 
+  //get transaction data
+  const { data: transactionData, refetch: refecthTxData } = useQuery(
+    GET_TRANSACTION,
+    {
+      variables: {
+        where: {
+          invoiceNumber: invoiceNumber,
+        },
+      },
+    }
+  );
+  console.log("transactionData", transactionData);
+  const isPending = transactionData?.transaction?.status !== "Pending";
+
   //handle create tx
   const handleCreateTx = async () => {
     try {
@@ -129,6 +148,7 @@ const Topup = () => {
       });
 
       if (res.data.createTransaction) {
+        setInvoiceNumber(res.data.createTransaction.invoiceNumber);
         setIsLoading(false);
         toast.success(
           "A transaction has been sent to your phone. Please enter your PIN to complete it",
@@ -203,6 +223,16 @@ const Topup = () => {
     }, 1000 * 60);
     return () => clearInterval(interval);
   }, [refetchSingleAd, adId]);
+
+  //refetch transaction data
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (adId) {
+        refecthTxData();
+      }
+    }, 1000 * 5);
+    return () => clearInterval(interval);
+  }, [transactionData]);
 
   return (
     <DefaultLayout>
@@ -450,6 +480,7 @@ const Topup = () => {
         <OrderCreatedModal
           onClose={() => setOrderCreated(false)}
           orderData={orderData}
+          isTxPending={isPending}
         />
       )}
 
