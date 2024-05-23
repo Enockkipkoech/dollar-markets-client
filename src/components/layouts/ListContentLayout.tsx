@@ -116,7 +116,7 @@ const ListContentLayout: React.FC<DefaultLayoutProps> = ({
       <Container maxWidth="xs" sx={{ padding: "0" }}>
         <MainWrapper>{children}</MainWrapper>
       </Container>
-      <BottomNavbar />
+      <BottomNavbar/>
     </>
   );
 };

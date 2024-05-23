@@ -32,6 +32,14 @@ export const GET_RATE_PROVIDERS = gql`
     rateProviders {
       name
       id
+    }}`
+export const GET_CRYPTO_RATES = gql`
+  query RatesCountries {
+    cryptoRates {
+      id
+      market
+      percentageChange
+      price
     }
   }
 `;
