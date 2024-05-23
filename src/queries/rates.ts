@@ -29,11 +29,11 @@ export const GET_RATES_BY_CATEGORY = gql`
 
 export const GET_CRYPTO_RATES = gql`
   query RatesCountries {
-    cryptoRate {
+    cryptoRates {
       id
       market
-      price
       percentageChange
+      price
     }
   }
 `;
