@@ -8,7 +8,7 @@ const TopNavbar = () => {
   const router = useRouter();
   return (
     <NavContainer>
-      <NavWrapper>
+      <NavWrapper >
         <img
           src="/Logo.svg"
           alt="logo"
