@@ -29,6 +29,7 @@ export interface orderDataProps {
 interface orderCreatedProps {
   onClose: () => void;
   orderData: orderDataProps;
+  isTxPending: boolean;
 }
 
 const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
@@ -57,6 +58,7 @@ const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
 const OrderCreatedModal: React.FC<orderCreatedProps> = ({
   onClose,
   orderData,
+  isTxPending,
 }) => {
   let initialMinutes = 15;
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
@@ -172,12 +174,14 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
       </FlexRowItems>
 
       <Box sx={{ mt: "100px" }}>
-        <BlueButton
-          sx={{ textTransform: "capitalize" }}
-          onClick={() => setIsOrderCompletedModalOpen(true)}
-        >
-          Funds sent, Notify seller
-        </BlueButton>
+        {isTxPending && (
+          <BlueButton
+            sx={{ textTransform: "capitalize" }}
+            onClick={() => setIsOrderCompletedModalOpen(true)}
+          >
+            Funds sent, Notify seller
+          </BlueButton>
+        )}
 
         <CancelButton onClick={onClose}>Cancel</CancelButton>
       </Box>
@@ -190,7 +194,7 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
             orderData.orderId
           } was completed and ${Number(orderData?.quantity).toFixed(
             2
-          )} USDT will be credited to your account.`}
+          )} USDT credited to your account.`}
         />
       )}
 

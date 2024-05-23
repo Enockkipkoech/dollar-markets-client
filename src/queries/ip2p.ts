@@ -206,3 +206,34 @@ export const CREATE_TRANSACTION_MUTATION = gql`
     }
   }
 `;
+
+export const GET_TRANSACTION = gql`
+  query Transaction($where: TransactionWhereUniqueInput) {
+    transaction(where: $where) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      sender {
+        id
+        firstName
+      }
+      senderId
+      receiver {
+        phone
+      }
+      receiverId
+      receiverAddress
+      amount
+      fiat {
+        id
+      }
+      fiatId
+      coinId
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
