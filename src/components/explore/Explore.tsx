@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import DefaultLayout from "../layouts";
 import { Box, Typography, styled } from "@mui/material";
@@ -12,6 +12,14 @@ import {
   ArticleCategoryDescription,
   SubTitle
 } from "@/pages/Content/Read/[title]";
+import { GET_CRYPTO_RATES } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
+interface CryptoRate {
+  id: string;
+  market: string;
+  price: number;
+  percentageChange: number;
+}
 
 const TimeText = styled(Typography)({
   fontSize: "9px",
@@ -33,28 +41,28 @@ const ButtonStyle = styled(Box)({
 });
 
 const Explore = () => {
+  const {
+    data: RatesCountries,
+    refetch: refetchCryptoRates,
+    loading: cryptoRatesLoading,
+    error: cryptoRatesError
+  } = useQuery(GET_CRYPTO_RATES);
+  const [cryptoRates, setCryptoRates] = useState<CryptoRate[]>([]);
+
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
 
-  // const buttonStyle = {
-  //   background: "#F0F0F0",
-  //   color: "#16930C",
-  //   borderRadius: "4px",
-  //   fontSize: "10px",
-  //   fontWeight: "400",
-  //   padding: "2px 4px",
-  //   fontFamily: "Inter",
-  // };
-  // const fetchCoinData = async () => {
-  //   const response = await fetch(
-  //     "https://www.coingecko.com/en/highlights"
-  //   );
-  //   const tokenListJSON = await response.json();
-  //   console.log("listing available tokens: ", tokenListJSON);
-  //   // const tokens = tokenListJSON.tokens;
-  //   // console.log("tokens: ", tokens);
-  // };
-  // fetchCoinData();
+  useEffect(() => {
+    if (RatesCountries && RatesCountries.RatesCountries) {
+      setCryptoRates(RatesCountries.cryptoRate);
+    }
+    refetchCryptoRates();
+  }, [RatesCountries]);
+
+  if (cryptoRatesLoading) return <p>Loading...</p>;
+  if (cryptoRatesError) return <p>Error </p>;
+
+  const cryptodata = RatesCountries.cryptoRate;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", mt: "4%" }}>
@@ -96,6 +104,44 @@ const Explore = () => {
           }}
         >
           <SliderContainer>
+            {/* map */}
+            <ProTraderCard
+              key={cryptodata.id}
+              sx={{
+                width: "400px",
+                padding: "10px 7px"
+              }}
+            >
+              <FlexRow>
+                <span className="number-text">
+                  {cryptodata.price.toLocaleString("en-US")}
+                </span>
+                <img src="/landing/icon.svg" alt="profile" />
+              </FlexRow>
+              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                <span className="btc-text">{cryptodata.market}</span>
+                <span
+                  className="deviation-text"
+                  style={{
+                    color:
+                      cryptodata.percentageChange > 0
+                        ? "deviation-text"
+                        : "#DD4B4B"
+                  }}
+                >
+                  {cryptodata.percentageChange > 0 ? "+" : "-"}
+                  {cryptodata.percentageChange}%
+                </span>
+              </FlexRowItems>
+              <FlexRow style={{ marginTop: "1rem" }}>
+                {cryptodata.percentageChange > 0 ? (
+                  <img src="/landing/trade-graph.svg" alt="" />
+                ) : (
+                  <img src="/landing/trade-graph2.svg" alt="" />
+                )}
+              </FlexRow>
+            </ProTraderCard>
+
             <ProTraderCard
               sx={{
                 width: "400px",
