@@ -7,7 +7,7 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
-import SelectModal from "@/components/modals/selectModal";
+import SelectPaymentMethodModalProps from "@/components/modals/selectPaymentMethodsModal";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
@@ -57,12 +57,12 @@ const Topup = () => {
     },
   });
 
+  const paymentMethods = SingleAd?.ad?.paymentMethods;
+
   useEffect(() => {
     const interval = setInterval(() => {
       if (adId) {
         refetchSingleAd();
-        //TODO: monitor if refetchSingleAd is working
-        console.log(SingleAd, adId);
       }
     }, 1000 * 60);
     return () => clearInterval(interval);
@@ -208,9 +208,10 @@ const Topup = () => {
         </FormControl>
 
         {isSelectModalOpen && (
-          <SelectModal
+          <SelectPaymentMethodModalProps
             onClose={() => setIsSelectModalOpen(false)}
             handlePaymentChange={handlePaymentChange}
+            paymentMethods={paymentMethods}
           />
         )}
 
@@ -333,16 +334,9 @@ const Topup = () => {
           {selectedPaymentMethod && (
             <TermsContainer>
               <TermsHeader>TERMS</TermsHeader>
-              <ol>
-                <li>
-                  Wallets should help protect our financial resources from
-                  theft.
-                </li>
-                <li>
-                  Wallets should help protect our financial resources from
-                  theft.
-                </li>
-              </ol>
+              <ul>
+                <li>{SingleAd?.ad?.terms}</li>
+              </ul>
               <BlueButton
                 sx={{ ":hover": { background: "#0063F5" }, fontSize: "12px" }}
                 onClick={toggleSuccessModal}
@@ -407,7 +401,7 @@ const TermsHeader = styled(Typography)(() => ({
 const TermsContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  ol: {
+  ul: {
     fontFamily: "Inter",
     fontWeight: "300",
     fontSize: "12px",
