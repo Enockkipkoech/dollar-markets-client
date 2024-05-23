@@ -70,6 +70,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
     { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
+  console.log("rateCategories", rateCategories);
 
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
