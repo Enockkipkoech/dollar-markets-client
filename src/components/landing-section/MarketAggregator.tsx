@@ -18,7 +18,8 @@ import {
   CircularProgress,
   FormControl,
   NativeSelect,
-  Typography,
+  Skeleton,
+  Typography
 } from "@mui/material";
 import Image from "next/image";
 import {
@@ -27,6 +28,7 @@ import {
   GET_RATE_PROVIDERS,
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
+import Skeletone from "./skeletone";
 
 interface RateCategory {
   id: number;
@@ -52,7 +54,6 @@ interface MarketAggregatorProps {}
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeTab, setActiveTab] = useState("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
-
   const [activeCountry, setActiveCountry] = useState("kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
@@ -129,6 +130,10 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
         <CircularProgress />
       </Box>
     );
+  }
+  
+  if (loadingCategories || loadingRates) {
+    return <Skeletone />;
   }
 
   if (errorCategories || errorRates) {
@@ -253,7 +258,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
         >
           {activeTab && (
             <TableContent
-              data={rates}
+              data={rateProviders}
               activeCountry={activeCountry}
               category={selectedCategory}
             />
@@ -387,8 +392,9 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src={row.icon.toString()}
                       alt="icon"
-                      height={20}
-                      width={20}
+                      height={30}
+                      width={30}
+                      style={{ borderRadius: "50%" }}
                     />
                   </TableCell>
                   <TableCell align="left" scope="row">
