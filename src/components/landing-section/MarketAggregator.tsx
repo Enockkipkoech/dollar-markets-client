@@ -19,7 +19,7 @@ import {
   FormControl,
   NativeSelect,
   Skeleton,
-  Typography
+  Typography,
 } from "@mui/material";
 import Image from "next/image";
 import {
@@ -58,7 +58,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
   >(null);
-  
+
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
@@ -78,11 +78,13 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     skip: activeRateCategoryId === null,
   });
 
-  const { data: rateProviders, refetch: refetchRateProviders, } = useQuery(GET_RATE_PROVIDERS, {
-    variables: { rateCategoryId: activeRateCategoryId },
-    skip: activeRateCategoryId === null,
-  });
-
+  const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
+    GET_RATE_PROVIDERS,
+    {
+      variables: { rateCategoryId: activeRateCategoryId },
+      skip: activeRateCategoryId === null,
+    }
+  );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -131,7 +133,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       </Box>
     );
   }
-  
+
   if (loadingCategories || loadingRates) {
     return <Skeletone />;
   }
@@ -164,7 +166,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       setActiveRateCategoryId(selectedCategory.id);
     }
   };
-
 
   function getCurrentTimeWithSeconds() {
     const now = new Date();
@@ -258,7 +259,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
         >
           {activeTab && (
             <TableContent
-              data={rateProviders}
+              data={rateProvidersFiltered}
               activeCountry={activeCountry}
               category={selectedCategory}
             />
@@ -270,7 +271,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
 };
 
 interface TableContentProps {
-  data: RateProvider[];
+  data: any;
   category: string;
   activeCountry: string;
 }
@@ -292,6 +293,7 @@ const TableContent: React.FC<TableContentProps> = ({
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
+
   const getCountryCode = (countryName: any) => {
     // Implement logic to retrieve currency code based on country name
     // You can use an external API or a local mapping
@@ -305,7 +307,7 @@ const TableContent: React.FC<TableContentProps> = ({
     return countryCodes[countryName] || null;
   };
 
-  const filteredData = data?.filter((row: any) => {
+  const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
     // Filter based on active country code
