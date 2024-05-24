@@ -5,7 +5,6 @@ import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 import { Avatar, Box, Button, Grid, Link, Typography } from "@mui/material";
 import Image from "next/image";
 import Butter from "buttercms";
-import { useEffect, useState } from "react";
 import {useRouter} from "next/router";
 
 function MMC() {
