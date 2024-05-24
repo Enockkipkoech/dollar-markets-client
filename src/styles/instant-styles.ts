@@ -119,11 +119,14 @@ export const AdContainer = styled(Box)(() => ({
 }));
 
 export const AdCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
   background: "#FFFFFF",
   width: "100%",
-  minHeight: "124px",
+  // minHeight: "124px",
+  height: "auto",
   borderRadius: "8px",
-  padding: "10px 12px",
+  padding: "10px 12px 20px 10px",
   ".ad-user-icon": {
     display: "flex",
     alignItems: "center",

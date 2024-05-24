@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box, Grid, styled } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
