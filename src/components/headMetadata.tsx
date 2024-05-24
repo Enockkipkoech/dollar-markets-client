@@ -5,8 +5,8 @@ type HeadMetaDataProps = {
   pageTitle?: string;
 };
 
-const DEFAULT_TITLE = "Dollar Markets Pro";
-const DESCRIPTION = "Dollar Markets Pro";
+const DEFAULT_TITLE = "Dollar App Pro";
+const DESCRIPTION = "Dollar App Pro";
 const LOGO_URL = "https://www.dollarmarkets.africa/Logo.svg";
 
 const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
