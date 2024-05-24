@@ -29,7 +29,7 @@ export interface orderDataProps {
 interface orderCreatedProps {
   onClose: () => void;
   orderData: orderDataProps;
-  isTxPending: boolean;
+  notifySender: boolean;
 }
 
 const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
@@ -58,7 +58,7 @@ const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
 const OrderCreatedModal: React.FC<orderCreatedProps> = ({
   onClose,
   orderData,
-  isTxPending,
+  notifySender,
 }) => {
   let initialMinutes = 15;
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
@@ -174,7 +174,7 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
       </FlexRowItems>
 
       <Box sx={{ mt: "100px" }}>
-        {isTxPending && (
+        {notifySender && (
           <BlueButton
             sx={{ textTransform: "capitalize" }}
             onClick={() => setIsOrderCompletedModalOpen(true)}
