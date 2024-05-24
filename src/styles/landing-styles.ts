@@ -134,12 +134,15 @@ export const LandingButton = styled("button")(() => ({
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
-  width: "80%",
+  width: "100%",
   alignItems: "start",
   justifyContent: "start",
   fontFamily: "Inter",
   gap: "20px",
-  marginTop: "20px",
+  // marginTop: "10px",
+  boxShadow:"rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
+  padding:"15px",
+  borderRadius:"10px",
 
   ".title": {
     fontSize: "12px",
@@ -189,11 +192,10 @@ export const FooterText = styled(Box)(() => ({
 }));
 
 export const SliderContainer = styled(Box)(() => ({
-  position: "relative",
   display: "flex",
   width: "100%",
   height: "auto",
-  overflowX: "auto",
+  overflowX: "scroll",
   gap: "10px",
   "&::-webkit-scrollbar": {
     display: "none",

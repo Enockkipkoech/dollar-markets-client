@@ -24,12 +24,13 @@ export interface orderDataProps {
   quantity: string;
   orderAmount: string;
   paymentMethod: string;
+  paymentUrl?: string;
 }
 
 interface orderCreatedProps {
   onClose: () => void;
   orderData: orderDataProps;
-  isTxPending: boolean;
+  notifySender: boolean;
 }
 
 const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
@@ -58,7 +59,7 @@ const CopyIcon = ({ handleCopy }: { handleCopy: () => void }) => {
 const OrderCreatedModal: React.FC<orderCreatedProps> = ({
   onClose,
   orderData,
-  isTxPending,
+  notifySender,
 }) => {
   let initialMinutes = 15;
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
@@ -115,10 +116,15 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
       </FlexRowItems>
 
       <FlexRowItems sx={{ justifyContent: "space-between", mt: "20px" }}>
-        {/* <ViewSellerBtn>
-            View Seller
-            <ArrowForwardIosSharpIcon sx={{ fontSize: "10px" }} />
-          </ViewSellerBtn> */}
+        {orderData?.paymentUrl && (
+          <Link href={`${orderData.paymentUrl}`} target="_blank">
+            <ViewSellerBtn sx={{ background: "#0063F5", color: "#fff" }}>
+              Follow Link
+              <ArrowForwardIosSharpIcon sx={{ fontSize: "10px" }} />
+            </ViewSellerBtn>
+          </Link>
+        )}
+
         <div id="//this will be replced with above ViewSellerBtn" />
         <Link
           href={`https://api.whatsapp.com/send?phone=${orderData?.advertiserPhoneNumber.replace(
@@ -173,8 +179,8 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
         <span className="desc">{orderData?.paymentMethod}</span>
       </FlexRowItems>
 
-      <Box sx={{ mt: "100px" }}>
-        {isTxPending && (
+      <Box sx={{ mt: notifySender ? "100px" : "50px" }}>
+        {notifySender && (
           <BlueButton
             sx={{ textTransform: "capitalize" }}
             onClick={() => setIsOrderCompletedModalOpen(true)}

@@ -4,7 +4,7 @@ import {
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo,
+  TimeTypo
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -19,7 +19,7 @@ import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
-  GET_RATE_PROVIDERS,
+  GET_RATE_PROVIDERS
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
@@ -60,31 +60,31 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const {
     data: rateCategories,
     loading: loadingCategories,
-    error: errorCategories,
+    error: errorCategories
   } = useQuery(GET_RATE_CATEGORIES);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates,
+    error: errorRates
   } = useQuery(GET_RATES_BY_CATEGORY, {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null,
+    skip: activeRateCategoryId === null
   });
 
   const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
     GET_RATE_PROVIDERS,
     {
       variables: { rateCategoryId: activeRateCategoryId },
-      skip: activeRateCategoryId === null,
+      skip: activeRateCategoryId === null
     }
   );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
   useEffect(() => {
@@ -100,6 +100,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       }
     }
   }, [rateCategories]);
+  console.log("rateProvidersFiltered", rateProvidersFiltered);
 
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
@@ -113,8 +114,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       refetchRateProviders();
     }
   }, [activeRateCategoryId, refetchRates, refetchRateProviders]);
-
-
 
   if (loadingCategories || loadingRates) {
     return <Skeletone />;
@@ -136,12 +135,12 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   };
 
-  function getCurrentTimeWithSeconds() {
+  function getCurrentTimeWithSeconds(hoursToSubtract = 3) {
     const now = new Date();
+    now.setHours(now.getHours() - hoursToSubtract);
     const hours = String(now.getHours()).padStart(2, "0");
     const minutes = String(now.getMinutes()).padStart(2, "0");
-    const seconds = String(now.getSeconds()).padStart(2, "0");
-    return `${hours}:${minutes}:${seconds}`;
+    return `${hours}:${minutes}`;
   }
 
   return (
@@ -157,7 +156,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px",
+              gap: "5px"
             }}
           >
             {Data.map((item) => (
@@ -186,14 +185,14 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                 onChange={handleCategoryChange}
                 inputProps={{
                   name: "category",
-                  id: "category-native",
+                  id: "category-native"
                 }}
                 sx={{
                   borderRadius: "5px",
                   width: "120px",
                   fontFamily: "Inter",
                   paddingLeft: "3px",
-                  fontSize: "13px",
+                  fontSize: "13px"
                 }}
               >
                 {categories ? (
@@ -203,7 +202,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                         key={rateCategory.id}
                         value={rateCategory.name}
                         style={{
-                          borderRadius: "3px",
+                          borderRadius: "3px"
                         }}
                       >
                         {rateCategory.name}
@@ -222,8 +221,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none",
-            },
+              display: "none"
+            }
           }}
         >
           {activeTab && (
@@ -250,13 +249,13 @@ export const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px",
+  gap: "2px"
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry,
+  activeCountry
 }) => {
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
@@ -267,7 +266,7 @@ const TableContent: React.FC<TableContentProps> = ({
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF",
+      rwanda: "RWF"
     };
     return countryCodes[countryName] || null;
   };
@@ -356,20 +355,14 @@ const TableContent: React.FC<TableContentProps> = ({
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell component="th" scope="row">
-                    <Image
-                      src={row.icon.toString()}
-                      alt="icon"
-                      height={30}
-                      width={30}
-                      style={{ borderRadius: "50%" }}
-                    />
+                    <Box>{row.icon}</Box>
                   </TableCell>
                   <TableCell align="left" scope="row">
                     <Box
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px",
+                        width: "100px"
                       }}
                     >
                       {row.name}
@@ -380,7 +373,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -390,7 +383,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -400,7 +393,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].monthlyChange}
@@ -419,7 +412,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}

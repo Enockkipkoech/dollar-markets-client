@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, CircularProgress, FormControl, Typography, styled } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  FormControl,
+  Typography,
+  styled,
+} from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
@@ -77,6 +84,7 @@ const Topup = () => {
     unitPrice: "",
     quantity: "",
     paymentMethod: "",
+    paymentUrl: "",
   });
 
   //get cookies
@@ -92,9 +100,7 @@ const Topup = () => {
     },
   });
 
-  console.log(SingleAd);
-
-  let usdtEquivalent = Number(SingleAd?.ad?.price) * Number(depositAmount);
+  let usdtEquivalent = Number(depositAmount) / Number(SingleAd?.ad?.price);
 
   //get payment methods
   const paymentMethods: PaymentMethodProps[] = SingleAd?.ad?.paymentMethods;
@@ -119,7 +125,11 @@ const Topup = () => {
     }
   );
   console.log("transactionData", transactionData);
-  const isPending = transactionData?.transaction?.status !== "Pending";
+  const notifySender =
+    transactionData?.transaction?.amount ===
+    transactionData?.transaction?.amountReceived;
+
+  const isCompleted = transactionData?.transaction?.status !== "Pending";
 
   //handle create tx
   const handleCreateTx = async () => {
@@ -127,16 +137,16 @@ const Topup = () => {
       if (!decoded || !("id" in decoded)) return;
       if (Number(depositAmount) <= 0 || isNaN(Number(depositAmount))) {
         toast.error("Please enter a valid amount");
+        return;
       }
       if (!isAddress(wallet)) {
         toast.error("Please enter a valid wallet address");
+        return;
       }
-
-      console.log(decoded.id);
-
       setIsLoading(true);
+      //createTx payload data
       const data = {
-        receiverId: "33cddc19-14eb-496a-ac4a-055e823f6f19", //decoded.id,
+        receiverId: decoded.id,
         amount: Number(depositAmount),
         coinId: SingleAd?.ad?.coinId,
         senderId: SingleAd?.ad?.advertiser?.id,
@@ -144,26 +154,22 @@ const Topup = () => {
         receiverAddress: wallet,
         paymentMethodId: paymentMethodId,
       };
-
       const res = await createTx({
         variables: {
           data,
         },
       });
 
-      if (res.data.createTransaction) {
-        setInvoiceNumber(res.data.createTransaction.invoiceNumber);
+      if (res.data.createTransaction.success) {
+        setInvoiceNumber(res.data.createTransaction.transaction.invoiceNumber);
         setIsLoading(false);
-        toast.success(
-          "A transaction has been sent to your phone. Please enter your PIN to complete it",
-          {
-            duration: 5000, //5 second
-          }
-        );
+        toast.success(res.data.createTransaction.message.toString(), {
+          duration: 5000, //5 second
+        });
         setOrderCreated(true);
         setOrderData({
           advertiserPhoneNumber: SingleAd?.ad?.advertiser?.phone,
-          orderId: res.data.createTransaction.invoiceNumber,
+          orderId: res.data.createTransaction.transaction.invoiceNumber,
           advertiser:
             SingleAd?.ad?.advertiser?.firstName +
             " " +
@@ -171,8 +177,9 @@ const Topup = () => {
           advertiserIsActive: SingleAd?.ad?.advertiser?.isActive,
           orderAmount: depositAmount,
           unitPrice: SingleAd?.ad?.price,
-          quantity: String(Number(SingleAd?.ad?.price) * Number(depositAmount)),
+          quantity: String(Number(depositAmount) / Number(SingleAd?.ad?.price)),
           paymentMethod: hasMpesa ? "Mpesa" : "Card",
+          paymentUrl: res.data.createTransaction.transaction.paymentUrl,
         });
       } else {
         setIsLoading(false);
@@ -208,7 +215,7 @@ const Topup = () => {
     if (selectedPaymentMethod.trim() === "") {
       router.push("/instant-pay/ip2p");
     }
-    setDepositAmount("");
+    // setDepositAmount("");
     setSelectedPaymentMethod("");
     setIsSelectModalOpen(false);
   };
@@ -231,13 +238,15 @@ const Topup = () => {
 
   //refetch transaction data
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (adId) {
-        refecthTxData();
-      }
-    }, 1000 * 5);
-    return () => clearInterval(interval);
-  }, [transactionData]);
+    if (!isCompleted) {
+      const interval = setInterval(() => {
+        if (adId) {
+          refecthTxData();
+        }
+      }, 1000 * 5);
+      return () => clearInterval(interval);
+    }
+  }, [transactionData, isCompleted]);
 
   return (
     <DefaultLayout>
@@ -393,7 +402,7 @@ const Topup = () => {
             )}
             {selectedPaymentMethod === "card" && (
               <>
-                <FieldBoxWithAButton>
+                {/* <FieldBoxWithAButton>
                   <FlexColumnItems sx={{ gap: "5px" }}>
                     <h1>Email Address</h1>
                     <input type="text" placeholder="eg. janedoe@gmail.com" />
@@ -424,7 +433,7 @@ const Topup = () => {
                       <input type="text" placeholder="xxx" />
                     </FlexColumnItems>
                   </FieldBoxWithAButton>
-                </Box>
+                </Box> */}
                 <YouWillReceive usdt={usdtEquivalent} />
               </>
             )}
@@ -490,7 +499,7 @@ const Topup = () => {
         <OrderCreatedModal
           onClose={() => setOrderCreated(false)}
           orderData={orderData}
-          isTxPending={isPending}
+          notifySender={notifySender}
         />
       )}
 
