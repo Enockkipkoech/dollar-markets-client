@@ -11,7 +11,12 @@ import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
 import SelectModal from "@/components/modals/selectModal";
 import { useMutation } from "@apollo/client";
-import { LOAD_WALLET_WITH_MPESA } from "@/queries/payment";
+import {
+  LOAD_WALLET_WITH_CARD,
+  LOAD_WALLET_WITH_MPESA,
+} from "@/queries/payment";
+import toast from "react-hot-toast";
+import { useRouter } from "next/router";
 
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
@@ -25,12 +30,53 @@ const LoadWallet = () => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
 
-  const {} = useMutation(LOAD_WALLET_WITH_MPESA, {
+  const [cardPaymentLinkUrl, setCardPaymentLinkUrl] = useState("");
+
+  const router = useRouter();
+
+  const [loadWithMpesaMutation] = useMutation(LOAD_WALLET_WITH_MPESA, {
     variables: {
       input: {
         amount: depositAmount,
         phone: phone,
       },
+    },
+    onCompleted: (data) => {
+      console.log(data);
+      if (data.loadFiatWallet) {
+        // notify the user with messsage
+        let notify = () => toast.success(data.loadFiatWallet.message);
+        notify();
+      } else {
+        let notify = () =>
+          toast.success("Error loading to your wallet. Try again");
+        notify();
+      }
+    },
+  });
+
+  const [loadWithCardMutation] = useMutation(LOAD_WALLET_WITH_CARD, {
+    variables: {
+      input: {
+        amount: depositAmount,
+      },
+    },
+    onCompleted: (data) => {
+      console.log(data);
+      if (data.loadFiatWalletWithCard) {
+        // notify the user with messsage
+        setCardPaymentLinkUrl(data.loadFiatWalletWithCard.paymentUrl);
+        let notify = () => toast.success(data.loadFiatWalletWithCard.message);
+        notify();
+      } else {
+        let notify = () =>
+          toast.success("Error loading to your wallet. Try again");
+        notify();
+      }
+    },
+    onError: (error) => {
+      const notify = () => toast.error(`Error loading to you wallet`);
+      notify();
     },
   });
 
@@ -83,7 +129,7 @@ const LoadWallet = () => {
             marginTop: "-4%",
             cursor: "pointer",
           }}
-          onClick={resetForm}
+          onClick={() => router.push("/wallet")}
         />
         <Box
           sx={{
@@ -221,6 +267,7 @@ const LoadWallet = () => {
                   color: "white",
                   fontWeight: "400",
                 }}
+                onClick={() => loadWithCardMutation()}
               >
                 Deposit
               </BlueButton>
@@ -263,9 +310,15 @@ const LoadWallet = () => {
                   color: "white",
                   fontWeight: "400",
                 }}
+                onClick={() => loadWithCardMutation()}
               >
                 Deposit
               </BlueButton>
+              {cardPaymentLinkUrl ? (
+                <a href={cardPaymentLinkUrl} target="_blank">
+                  Click to continue
+                </a>
+              ) : null}
             </>
           )}
 
