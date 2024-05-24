@@ -50,6 +50,21 @@ const CommonCard = () => {
             </FormControl> */}
               {/* Select */}
             {/* </Box> */}
+             {/* <FormControl sx={{ m: 1 }} variant="standard">
+        <Select
+          labelId="demo-customized-select-label"
+          id="demo-customized-select"
+          value={age}
+          onChange={handleChange}
+          input={<BootstrapInput />}
+        >
+          <MenuItem value="">
+            <em>None</em>
+          </MenuItem>
+          <MenuItem value={10}>Ten</MenuItem>
+          <MenuItem value={20}>Twenty</MenuItem>
+          <MenuItem value={30}>Thirty</MenuItem>
+        </Select> */}
             <CardWhiteTypo style={{ fontSize: "20px", fontFamily: "Inter" }}>
               Ksh. 131.55
             </CardWhiteTypo>
