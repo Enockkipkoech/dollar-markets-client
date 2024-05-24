@@ -9,7 +9,7 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
-import SelectModal from "@/components/modals/selectModal";
+import SelectModal from "@/components/modals/SelectModal";
 import { useMutation } from "@apollo/client";
 import {
   LOAD_WALLET_WITH_CARD,

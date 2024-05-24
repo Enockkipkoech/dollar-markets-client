@@ -13,6 +13,7 @@ import {
   split,
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
@@ -20,7 +21,7 @@ const httpLinkUsers = new HttpLink({
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://1bff-41-72-200-174.ngrok-free.app/api/rates/graphql",
+  uri: "https://dollarmarkets.xyz/api/rates/graphql",
 });
 
 const httpLinkPayments = new HttpLink({
@@ -154,7 +155,8 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box sx={{ background: "" }}>
+        <Box>
+          <Toaster />
           <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
         </Box>
       </ApolloProvider>
