@@ -21,14 +21,14 @@ const httpLinkUsers = new HttpLink({
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://c63f-105-163-2-135.ngrok-free.app/api/rates/graphql",
+  uri: "https://60f0-41-80-119-57.ngrok-free.app/api/rates/graphql",
 });
 const httpLinkPayments = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/payments/graphql",
 });
 
 const httpLinkIp2p = new HttpLink({
-  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql", //"https://dollarmarkets.xyz/api/ip2p/graphql",
+  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql",
 });
 
 const httpLinkExplore = new HttpLink({

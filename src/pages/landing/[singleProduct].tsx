@@ -30,7 +30,6 @@ const Product = () => {
     loading: newsLoading,
     error: newsError,
   } = useQuery(EXPLORE_NEWS_QUERY);
-
   // Construct the timestamp string
   const timestamp = `Today at ${formattedHours}:${formattedMinutes}${ampm}`;
   return (
