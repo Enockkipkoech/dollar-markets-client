@@ -42,7 +42,7 @@ const SavingsAccModal: React.FC<SavingsAccModalProps> = ({
           onClick={onClose}
         />
         <header>Savings Account</header>
-        <p>You are opening a savings lock account with dollar markets</p>
+        <p>You are opening a savings lock account with Dollar App</p>
         <FieldBoxWithAButton sx={{ mt: "30px" }}>
           <FlexColumnItems sx={{ gap: "5px" }}>
             <h1>Amount</h1>
