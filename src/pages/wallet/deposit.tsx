@@ -216,42 +216,18 @@ const LoadWallet = () => {
                   {`KES ${depositAmount} `}
                 </h1>
               </Box>
+              <BlueButton
+                sx={{
+                  color: "white",
+                  fontWeight: "400",
+                }}
+              >
+                Deposit
+              </BlueButton>
             </>
           )}
           {selectedPaymentMethod === "card" && (
             <>
-              <FieldBoxWithAButton>
-                <FlexColumnItems sx={{ gap: "5px" }}>
-                  <h1>Email Address</h1>
-                  <input type="text" placeholder="eg. janedoe@gmail.com" />
-                </FlexColumnItems>
-              </FieldBoxWithAButton>
-              <FieldBoxWithAButton>
-                <FlexColumnItems sx={{ gap: "5px" }}>
-                  <h1>Credit Card Number</h1>
-                  <input type="text" placeholder="xxxx xxxx xxxx xxxx" />
-                </FlexColumnItems>
-              </FieldBoxWithAButton>
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "20px",
-                }}
-              >
-                <FieldBoxWithAButton>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Expiry Date</h1>
-                    <input type="text" placeholder="mm/yy" />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-                <FieldBoxWithAButton>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>CVV</h1>
-                    <input type="text" placeholder="xxx" />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-              </Box>
               <Box
                 sx={{
                   display: "flex",
@@ -281,6 +257,15 @@ const LoadWallet = () => {
                   {`KES ${depositAmount} `}
                 </h1>
               </Box>
+
+              <BlueButton
+                sx={{
+                  color: "white",
+                  fontWeight: "400",
+                }}
+              >
+                Deposit
+              </BlueButton>
             </>
           )}
 
