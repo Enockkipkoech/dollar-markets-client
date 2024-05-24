@@ -12,25 +12,25 @@ function Select() {
     {
       title: "Copy trading",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "Save and earn",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "OTC Exchange",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "Stock Trading",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
   ];
@@ -52,7 +52,7 @@ function Select() {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar Markets savings account
+              Dollar App savings account
             </BigWhiteTypo>
             <Box
               sx={{
@@ -68,7 +68,14 @@ function Select() {
             </Box>
           </Box>
           <br />
-          <Box sx={{ boxShadow: 3, paddingTop: 2, borderRadius: "10px", mb: "1rem" }}>
+          <Box
+            sx={{
+              boxShadow: 3,
+              paddingTop: 2,
+              borderRadius: "10px",
+              mb: "1rem",
+            }}
+          >
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Box sx={{ width: "20%" }}>
                 <Image
@@ -246,8 +253,8 @@ function Select() {
                       className="landing-text"
                       style={{ fontSize: "12px", fontFamily: "Inter" }}
                     >
-                      Mimic our pro expert traders, earn with dollar markets...
-                      Easy follow, smart trades.
+                      Mimic our pro expert traders, earn with Dollar App... Easy
+                      follow, smart trades.
                     </span>
                     <BlueButton
                       sx={{
@@ -259,7 +266,7 @@ function Select() {
                         paddingX: "14px",
                         "&:hover": {
                           backgroundColor: "#0063F5",
-                        }
+                        },
                       }}
                       onClick={() => {
                         router.push("/copytrading/home");
