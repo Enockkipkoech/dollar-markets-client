@@ -192,11 +192,10 @@ export const FooterText = styled(Box)(() => ({
 }));
 
 export const SliderContainer = styled(Box)(() => ({
-  position: "relative",
   display: "flex",
   width: "100%",
   height: "auto",
-  overflowX: "auto",
+  overflowX: "scroll",
   gap: "10px",
   "&::-webkit-scrollbar": {
     display: "none",
