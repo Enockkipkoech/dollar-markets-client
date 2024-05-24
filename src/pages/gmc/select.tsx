@@ -35,7 +35,7 @@ function Select() {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar App savings account
+              Grow your Money
             </BigWhiteTypo>
             <Box
               sx={{

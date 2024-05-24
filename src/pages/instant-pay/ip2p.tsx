@@ -31,7 +31,7 @@ const router=useRouter();
 
   const isBuy = tab === "Buy";
 
-  // ------Fetch data from the server------
+  // --------Fetch data from the server--------
   const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
     PAYMENT_METHODS_QUERY
   );
@@ -70,7 +70,7 @@ const router=useRouter();
     price: number,
     fiatSymbol: string
   ) => {
-    //amount is the amount in dollars 
+    //amount is the amount in dollars
     //price is current market price in eg.Ksh
     return `${fiatSymbol} ` + (amount * price).toFixed(2);
   };
