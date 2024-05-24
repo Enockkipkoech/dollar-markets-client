@@ -200,7 +200,7 @@ function MMC() {
                     background: "rgba(255,255,255,0.2)"
                   }}
                   onClick={() => {
-                    router.push("https://calendly.com/d/ck74-b4f-rxk/speak-to-an-expert");
+                    router.push("https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert");
                   }}
                 >
                   Schedule
