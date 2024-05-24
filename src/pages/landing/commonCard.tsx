@@ -2,20 +2,9 @@ import React from "react";
 import Image from "next/image";
 import { CardWhiteTypo } from "@/styles/Typos";
 import { Box } from "@mui/material";
-import { useQuery } from "@apollo/client";
-import { GET_FIAT_WALLET_QUERY } from "./../../queries/payment";
 
 const CommonCard = () => {
-  const { loading, error, data } = useQuery(GET_FIAT_WALLET_QUERY, {
-    variables: {},
-  });
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
-
-  // get BTC price
-
-  return data.fiatWallet ? (
+  return (
     <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
       <Box
         sx={{
@@ -62,10 +51,7 @@ const CommonCard = () => {
               Select
             </Box>
             <CardWhiteTypo style={{ fontSize: "20px", fontFamily: "Inter" }}>
-              KES{" "}
-              {Number(
-                data.fiatWallet.balance ? data.fiatWallet.balance : 0
-              ).toFixed(2)}
+              Ksh. 5,000
             </CardWhiteTypo>
           </Box>
         </Box>
@@ -108,8 +94,6 @@ const CommonCard = () => {
         </Box>
       </Box>
     </Box>
-  ) : (
-    <p>Loading...</p>
   );
 };
 

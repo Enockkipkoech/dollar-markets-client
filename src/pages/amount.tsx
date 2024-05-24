@@ -8,7 +8,6 @@ import {
   CardWhiteTypo,
   GreyTypo,
 } from "@/styles/Typos";
-import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { CustomTextField } from "@/components/textFields/textFields";

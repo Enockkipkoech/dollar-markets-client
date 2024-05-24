@@ -8,7 +8,7 @@ const TopNavbar = () => {
   const router = useRouter();
   return (
     <NavContainer>
-      <NavWrapper >
+      <NavWrapper>
         <img
           src="/Logo.svg"
           alt="logo"
@@ -19,7 +19,7 @@ const TopNavbar = () => {
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: "20px"
+            gap: "20px",
           }}
         >
           <Image
@@ -36,11 +36,16 @@ const TopNavbar = () => {
             alt="menu icon"
             width={20}
             height={20}
-            onClick={() => router.push("/instant-pay")}
+            onClick={() => router.push("/instant-pay/wallet")}
           />
 
-            
-          <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20}   onClick={() => router.push("/instant-pay")} />
+          <Image
+            src="/nav/menu.svg"
+            alt="menu icon"
+            width={20}
+            height={20}
+            onClick={() => router.push("/instant-pay")}
+          />
         </Box>
       </NavWrapper>
     </NavContainer>
