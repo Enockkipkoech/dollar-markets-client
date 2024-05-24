@@ -18,6 +18,7 @@ export const GET_RATES_BY_CATEGORY = gql`
       rates {
         buy
         sell
+        monthlyChange
         currency {
           code
         }
