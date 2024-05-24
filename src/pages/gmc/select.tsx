@@ -255,7 +255,7 @@ function Select() {
                         },
                       }}
                       onClick={() => {
-                        router.push("/copytrading/home");
+                        router.push("/instant-pay/ip2p");
                       }}
                     >
                       View More
