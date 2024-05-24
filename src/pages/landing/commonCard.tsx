@@ -51,7 +51,7 @@ const CommonCard = () => {
               Select
             </Box>
             <CardWhiteTypo style={{ fontSize: "20px", fontFamily: "Inter" }}>
-              Ksh. 5,000
+              Ksh. 0
             </CardWhiteTypo>
           </Box>
         </Box>
