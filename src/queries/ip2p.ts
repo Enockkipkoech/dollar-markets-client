@@ -161,7 +161,7 @@ export const GET_SINGLE_AD = gql`
 `;
 
 export const GET_COINS = gql`
-  query AdvertisementsGetCoins {
+  query Ip2pAdvertisementsGetCoins {
     coins {
       id
       name
@@ -178,7 +178,7 @@ export const GET_COINS = gql`
 `;
 
 export const CREATE_TRANSACTION_MUTATION = gql`
-  mutation CreateTransaction($data: TransactionCreateInput) {
+  mutation Ip2pCreateTransaction($data: TransactionCreateInput) {
     createTransaction(data: $data) {
       message
       success
@@ -222,7 +222,7 @@ export const CREATE_TRANSACTION_MUTATION = gql`
 `;
 
 export const GET_TRANSACTION = gql`
-  query Transaction($where: TransactionWhereUniqueInput) {
+  query Ip2pTransaction($where: TransactionWhereUniqueInput) {
     transaction(where: $where) {
       id
       invoiceNumber
