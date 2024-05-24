@@ -28,7 +28,7 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            onClick={() => router.push("/instant-pay")}
+            onClick={() => router.push("/instant-pay/ip2p")}
           />
 
           <Image
@@ -44,7 +44,7 @@ const TopNavbar = () => {
             alt="menu icon"
             width={20}
             height={20}
-            onClick={() => router.push("/instant-pay")}
+            onClick={() => router.push("/instant-pay/ip2p")}
           />
         </Box>
       </NavWrapper>

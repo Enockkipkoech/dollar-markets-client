@@ -159,3 +159,82 @@ export const GET_SINGLE_AD = gql`
     }
   }
 `;
+
+export const GET_COINS = gql`
+  query AdvertisementsGetCoins {
+    coins {
+      id
+      name
+      symbol
+      networkId
+      network {
+        id
+      }
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const CREATE_TRANSACTION_MUTATION = gql`
+  mutation CreateTransaction($data: TransactionCreateInput) {
+    createTransaction(data: $data) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      sender {
+        id
+      }
+      senderId
+      receiver {
+        id
+      }
+      receiverId
+      receiverAddress
+      amount
+      fiat {
+        symbol
+      }
+      fiatId
+      coinId
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const GET_TRANSACTION = gql`
+  query Transaction($where: TransactionWhereUniqueInput) {
+    transaction(where: $where) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      sender {
+        id
+        firstName
+      }
+      senderId
+      receiver {
+        phone
+      }
+      receiverId
+      receiverAddress
+      amount
+      amountReceived
+      fiat {
+        id
+      }
+      fiatId
+      coinId
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
