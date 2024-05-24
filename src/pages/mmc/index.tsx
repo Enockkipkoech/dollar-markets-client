@@ -110,7 +110,7 @@ function MMC() {
                   style={{ margin: "10px" }}
                 />
               </Link>
-
+              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
               <Image
                 src={"tiktok2.svg"}
                 width={120}
@@ -118,6 +118,8 @@ function MMC() {
                 alt=""
                 style={{ margin: "10px" }}
               />
+              </Link>
+              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
               <Image
                 src={"tiktok1.svg"}
                 width={120}
@@ -125,6 +127,7 @@ function MMC() {
                 alt=""
                 style={{ margin: "10px" }}
               />
+              </Link>
             </Box>
           </Box>
           <Box>
