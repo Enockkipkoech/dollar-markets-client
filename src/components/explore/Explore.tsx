@@ -91,7 +91,7 @@ const Explore = () => {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar App Savings Account
+              Explore
             </BigWhiteTypo>
             <Box
               sx={{
