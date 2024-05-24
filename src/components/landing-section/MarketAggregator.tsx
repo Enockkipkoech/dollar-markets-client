@@ -4,7 +4,7 @@ import {
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo
+  TimeTypo,
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -14,20 +14,19 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import {
-  CircularProgress,
-  FormControl,
-  NativeSelect,
-  Skeleton,
-  Typography
-} from "@mui/material";
+import { FormControl, NativeSelect } from "@mui/material";
 import Image from "next/image";
-import { GET_RATES_BY_CATEGORY, GET_RATE_CATEGORIES } from "@/queries/rates";
+import {
+  GET_RATES_BY_CATEGORY,
+  GET_RATE_CATEGORIES,
+  GET_RATE_PROVIDERS,
+} from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
+import ErrorContent from "./errorContent";
 
 interface RateCategory {
-  id: string;
+  id: number;
   name: string;
 }
 
@@ -51,78 +50,87 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeTab, setActiveTab] = useState("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
   const [activeCountry, setActiveCountry] = useState("kenya");
+  const [activeRateCategoryId, setActiveRateCategoryId] = useState<
+    string | null
+  >(null);
+
+  const [categories, setCategories] = useState<RateCategory[]>([]);
+  const [rates, setRates] = useState([]);
+
   const {
     data: rateCategories,
     loading: loadingCategories,
     error: errorCategories,
-    refetch: refetchRateCategories
   } = useQuery(GET_RATE_CATEGORIES);
-  const [rateProviders, setRateProviders] = useState([]);
-  const [activeRateCategoryId, setActiveRateCategoryId] = useState(0);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates
+    error: errorRates,
   } = useQuery(GET_RATES_BY_CATEGORY, {
-    variables: { id: activeRateCategoryId, country: activeCountry }
+    variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
+    skip: activeRateCategoryId === null,
   });
-  const [categories, setCategories] = useState<RateCategory[]>([]);
+
+  const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
+    GET_RATE_PROVIDERS,
+    {
+      variables: { rateCategoryId: activeRateCategoryId },
+      skip: activeRateCategoryId === null,
+    }
+  );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
   ];
 
   useEffect(() => {
     if (rateCategories && rateCategories.rateCategories) {
-      setCategories(rateCategories.rateCategories);
+      const categories = rateCategories.rateCategories;
+      setCategories(categories);
 
-      const defaultCategory = rateCategories.rateCategories.find(
+      const defaultCategory = categories.find(
         (category: any) => category.name === "Bank"
       );
-      // setActiveRateCategoryId(defaultCategory.id);
       if (defaultCategory) {
         setActiveRateCategoryId(defaultCategory.id);
       }
     }
+  }, [rateCategories]);
 
+  useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
-      setRateProviders(rateProvidersFiltered.rateProvidersFiltered);
+      setRates(rateProvidersFiltered.rateProvidersFiltered);
     }
-    refetchRates();
-    refetchRateCategories();
-  }, [rateCategories, activeRateCategoryId, rateProvidersFiltered]);
+  }, [rateProvidersFiltered]);
+
+  useEffect(() => {
+    if (activeRateCategoryId !== null) {
+      refetchRates();
+      refetchRateProviders();
+    }
+  }, [activeRateCategoryId, refetchRates, refetchRateProviders]);
+
+
+
   if (loadingCategories || loadingRates) {
     return <Skeletone />;
   }
 
   if (errorCategories || errorRates) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginTop: "20px"
-        }}
-      >
-        <Typography sx={{ color: "#0063F5" }}>
-          Failed to load data. Please try again.
-        </Typography>
-      </Box>
-    );
+    return <ErrorContent />;
   }
 
   const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const newCategory = event.target.value;
     setSelectedCategory(newCategory);
+
     const selectedCategory: any = categories.find(
       (category: any) => category.name === newCategory
     );
-
     if (selectedCategory) {
       setActiveRateCategoryId(selectedCategory.id);
     }
@@ -149,7 +157,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             {Data.map((item) => (
@@ -178,14 +186,14 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                 onChange={handleCategoryChange}
                 inputProps={{
                   name: "category",
-                  id: "category-native"
+                  id: "category-native",
                 }}
                 sx={{
                   borderRadius: "5px",
                   width: "120px",
                   fontFamily: "Inter",
                   paddingLeft: "3px",
-                  fontSize: "13px"
+                  fontSize: "13px",
                 }}
               >
                 {categories ? (
@@ -195,7 +203,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                         key={rateCategory.id}
                         value={rateCategory.name}
                         style={{
-                          borderRadius: "3px"
+                          borderRadius: "3px",
                         }}
                       >
                         {rateCategory.name}
@@ -214,13 +222,13 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none"
-            }
+              display: "none",
+            },
           }}
         >
           {activeTab && (
             <TableContent
-              data={rateProviders}
+              data={rateProvidersFiltered}
               activeCountry={activeCountry}
               category={selectedCategory}
             />
@@ -232,42 +240,39 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
 };
 
 interface TableContentProps {
-  data: RateProvider[];
+  data: any;
   category: string;
   activeCountry: string;
 }
 
-const commonCellStyle = {
+export const commonCellStyle = {
   color: "#0063F5",
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px"
+  gap: "2px",
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry
+  activeCountry,
 }) => {
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
-  const getCountryCode = (countryName: any) => {
-    // Implement logic to retrieve currency code based on country name
-    // You can use an external API or a local mapping
 
-    // Example using a local mapping (replace with your actual implementation)
+  const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF"
+      rwanda: "RWF",
     };
     return countryCodes[countryName] || null;
   };
 
-  const filteredData = data?.filter((row: any) => {
+  const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
     // Filter based on active country code
@@ -364,7 +369,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px"
+                        width: "100px",
                       }}
                     >
                       {row.name}
@@ -375,7 +380,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -385,7 +390,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -395,11 +400,10 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
-                    {/* {row.rates[0] && row.rates[0].monthly} */}
-                    10%
+                    {row.rates[0] && row.rates[0].monthlyChange}
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
@@ -415,7 +419,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}

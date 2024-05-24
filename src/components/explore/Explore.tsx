@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import DefaultLayout from "../layouts";
-import { Box, Typography, styled } from "@mui/material";
+import { Box, CircularProgress, Typography, styled } from "@mui/material";
 import { BigWhiteTypo, CardWhiteTypo } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
@@ -10,15 +10,23 @@ import { FlexRow, SliderContainer } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import {
   ArticleCategoryDescription,
-  SubTitle,
+  SubTitle
 } from "@/pages/Content/Read/[title]";
+import { GET_CRYPTO_RATES } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
+interface CryptoRate {
+  id: string;
+  market: string;
+  price: number;
+  percentageChange: number;
+}
 
 const TimeText = styled(Typography)({
   fontSize: "9px",
   fontWeight: "400",
   color: "#777777",
   lineHeight: "10px",
-  marginBottom: "5px",
+  marginBottom: "5px"
 });
 
 const ButtonStyle = styled(Box)({
@@ -29,22 +37,43 @@ const ButtonStyle = styled(Box)({
   fontWeight: "400",
   padding: "2px 4px",
   fontFamily: "Inter",
-  cursor: "pointer",
+  cursor: "pointer"
 });
 
 const Explore = () => {
+  const {
+    data: RatesCountries,
+    refetch: refetchCryptoRates,
+    loading: cryptoRatesLoading,
+    error: cryptoRatesError
+  } = useQuery(GET_CRYPTO_RATES);
+  // const [cryptoRates, setCryptoRates] = useState<CryptoRate[]>([]);
+
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
+  // useEffect(() => {
+  //   if (RatesCountries && RatesCountries.RatesCountries) {
+  //     setCryptoRates(RatesCountries.cryptoRate);
+  //   }
+  //   refetchCryptoRates();
+  // }, [RatesCountries]);
 
-  const buttonStyle = {
-    background: "#F0F0F0",
-    color: "#16930C",
-    borderRadius: "4px",
-    fontSize: "10px",
-    fontWeight: "400",
-    padding: "2px 4px",
-    fontFamily: "Inter",
-  };
+  if (cryptoRatesLoading)
+    return (
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: "50%"
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  if (cryptoRatesError) return <p>Error </p>;
+
+  const cryptodata = RatesCountries.cryptoRates;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", mt: "4%" }}>
@@ -57,7 +86,7 @@ const Explore = () => {
               backgroundImage: `url("/gmc_frame.png")`,
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
+              backgroundPosition: "center"
             }}
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
@@ -68,7 +97,7 @@ const Explore = () => {
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
-                mt: "4%",
+                mt: "4%"
               }}
             >
               <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
@@ -82,84 +111,46 @@ const Explore = () => {
           sx={{
             paddingLeft: "2%",
             marginTop: "10px",
-            paddingX: "10px",
+            paddingX: "10px"
           }}
         >
           <SliderContainer>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px",
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+0.81%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px",
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">3,439.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text" style={{ color: "#DD4B4B" }}>
-                  -0.81%
-                </span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph2.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px",
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+24%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
-            <ProTraderCard
-              sx={{
-                width: "400px",
-                padding: "10px 7px",
-              }}
-            >
-              <FlexRow>
-                <span className="number-text">70,059.83</span>
-                <img src="/landing/icon.svg" alt="profile" />
-              </FlexRow>
-              <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                <span className="btc-text">BTC/USD</span>
-                <span className="deviation-text">+31%</span>
-              </FlexRowItems>
-              <FlexRow style={{ marginTop: "1rem" }}>
-                <img src="/landing/trade-graph.svg" alt="" />
-              </FlexRow>
-            </ProTraderCard>
+            {cryptodata.map((item: CryptoRate) => (
+              <ProTraderCard
+                key={item.id}
+                sx={{
+                  width: "400px",
+                  padding: "10px 7px"
+                }}
+              >
+                <FlexRow>
+                  <span className="number-text">
+                    {item.price.toLocaleString("en-US")}
+                  </span>
+                  <img src="/landing/icon.svg" alt="profile" />
+                </FlexRow>
+                <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
+                  <span className="btc-text">{item.market}</span>
+                  <span
+                    className="deviation-text"
+                    style={{
+                      color:
+                        item.percentageChange > 0 ? "deviation-text" : "#DD4B4B"
+                    }}
+                  >
+                    {item.percentageChange > 0 ? "+" : "-"}
+                    {item.percentageChange}%
+                  </span>
+                </FlexRowItems>
+                <FlexRow style={{ marginTop: "1rem" }}>
+                  {item.percentageChange > 0 ? (
+                    <img src="/landing/trade-graph.svg" alt="" />
+                  ) : (
+                    <img src="/landing/trade-graph2.svg" alt="" />
+                  )}
+                </FlexRow>
+              </ProTraderCard>
+            ))}
           </SliderContainer>
         </Box>
 
@@ -174,7 +165,7 @@ const Explore = () => {
               width: "100%",
               fontFamily: "Inter",
               marginBottom: "20px",
-              border: "none",
+              border: "none"
             }}
           >
             Top Traders
@@ -200,7 +191,7 @@ const Explore = () => {
                     width: "52px",
                     m: 0,
                     height: "100%",
-                    ":hover": { background: "#0063F5" },
+                    ":hover": { background: "#0063F5" }
                   }}
                   onClick={() => router.push("/copytrading/super")}
                 >
@@ -213,7 +204,7 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between",
+                  justifyContent: "space-between"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -236,7 +227,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px",
+                  mt: "15px"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -284,7 +275,7 @@ const Explore = () => {
                     width: "52px",
                     m: 0,
                     height: "100%",
-                    ":hover": { background: "#0063F5" },
+                    ":hover": { background: "#0063F5" }
                   }}
                 >
                   View
@@ -296,7 +287,7 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between",
+                  justifyContent: "space-between"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -319,7 +310,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px",
+                  mt: "15px"
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -354,7 +345,7 @@ const Explore = () => {
               color: "#0063F5",
               textAlign: "left",
               width: "100%",
-              fontFamily: "Inter",
+              fontFamily: "Inter"
             }}
           >
             Trends
@@ -387,7 +378,7 @@ const Explore = () => {
               justifyContent: "flex-start",
               marginTop: "10px",
               marginBottom: "10px",
-              gap: "10px",
+              gap: "10px"
             }}
           >
             <ButtonStyle>Copy Trading</ButtonStyle>
@@ -416,7 +407,7 @@ const Explore = () => {
               justifyContent: "flex-start",
               marginTop: "10px",
               marginBottom: "10px",
-              gap: "10px",
+              gap: "10px"
             }}
           >
             <ButtonStyle>Copy Trading</ButtonStyle>

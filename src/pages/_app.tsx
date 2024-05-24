@@ -13,6 +13,7 @@ import {
   split,
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
@@ -154,7 +155,8 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box sx={{ background: "" }}>
+        <Box>
+          <Toaster />
           <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
         </Box>
       </ApolloProvider>

@@ -21,7 +21,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { LOGIN_QUERY, VERIFY_0TP_QUERY, REGISTER_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
 import Modal from "@mui/material/Modal";
 import Cookies from "js-cookie";
@@ -91,8 +91,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
     if (newValue && index < inputRefs.current.length - 1) {
       inputRefs.current[index + 1]?.focus();
     }
-
-
   };
 
   const handleRegister = async () => {
@@ -131,6 +129,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const verifyOtpFx = async () => {
     try {
       const response = await otpverify({ variables: { otp: OtpValue } });
+      response.data
       const notify = () => toast.success("Otp Verified Successfully.");
       notify();
       Cookies.set("token", response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
@@ -182,7 +181,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
         </Box>
       </Modal>
 
-      <Toaster />
       <SwipeableDrawer
         anchor="bottom"
         open={isOtpModalOpen}
