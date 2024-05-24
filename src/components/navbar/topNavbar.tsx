@@ -36,7 +36,7 @@ const TopNavbar = () => {
             alt="menu icon"
             width={20}
             height={20}
-            onClick={() => router.push("/instant-pay/ip2p")}
+            onClick={() => router.push("/instant/wallet")}
           />
 
           <Image
