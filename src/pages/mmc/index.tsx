@@ -101,33 +101,24 @@ function MMC() {
             </Typography>
             <br />
             <Box sx={{ display: "flex", width: "100%", overflowX: "scroll" }}>
-              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
-                <Image
-                  src={"tiktok1.svg"}
-                  width={120}
-                  height={182}
-                  alt=""
-                  style={{ margin: "10px" }}
-                />
-              </Link>
-              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
-              <Image
-                src={"tiktok2.svg"}
-                width={120}
-                height={182}
-                alt=""
-                style={{ margin: "10px" }}
-              />
-              </Link>
-              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
-              <Image
-                src={"tiktok1.svg"}
-                width={120}
-                height={182}
-                alt=""
-                style={{ margin: "10px" }}
-              />
-              </Link>
+            <iframe
+                  src="https://www.tiktok.com/embed/7286473944390044934"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
+            <iframe
+                  src="https://www.tiktok.com/embed/7303992686623657222"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
+            <iframe
+                  src="https://www.tiktok.com/embed/7299423760292138241"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
             </Box>
           </Box>
           <Box>
@@ -200,17 +191,7 @@ function MMC() {
                 }}
               >
                 <Image src={"zoom.svg"} width={40} height={40} alt="" />
-                <Typography
-                  sx={{
-                    color: "#fff",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    mt: 2,
-                    mb: 2
-                  }}
-                >
-                  Schedule
-                </Typography>
+                <br/><br/><br/>
                 <Button
                   sx={{
                     height: "23px",
@@ -220,55 +201,15 @@ function MMC() {
                     background: "rgba(255,255,255,0.2)"
                   }}
                   onClick={() => {
-                    router.push("https://chat.whatsapp.com/GpFDCuaVtbHLCegg9Okp2D");
+                    router.push("https://calendly.com/d/ck74-b4f-rxk/speak-to-an-expert");
                   }}
                 >
-                  Join
+                  Schedule
                 </Button>
               </Box>
               <Typography sx={{ width: "50%", p: 2, color: "#415156" }}>
                 Question and Answer with <br />
                 the Speaker
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  width: "50%",
-                  mt: 3,
-                  background: "#000",
-                  p: 2,
-                  borderRadius: "10px"
-                }}
-              >
-                <Image src={"x.svg"} width={40} height={40} alt="" />
-                <Typography
-                  sx={{
-                    color: "#fff",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    mt: 2,
-                    mb: 2
-                  }}
-                >
-                  X spaces
-                </Typography>
-                <Button
-                  sx={{
-                    height: "23px",
-                    width: "90%",
-                    borderRadius: "5px",
-                    color: "#fff",
-                    background: "rgba(255,255,255,0.2)"
-                  }}
-                >
-                  Join
-                </Button>
-              </Box>
-              <Typography sx={{ width: "50%", p: 2, color: "#415156" }}>
-                Connect With <br />
-                an Expert
               </Typography>
             </Box>
           </Box>
