@@ -12,7 +12,7 @@ const image = "https://source.unsplash.com/1000x1000/?man";
 const OurProTraders = () => {
   const router = useRouter();
   return (
-    <DefaultLayout pageTitle="Dollar Markets Pro | trader">
+    <DefaultLayout pageTitle="Dollar App Pro | trader">
       <OurProTradersWrapper>
         <h1>Our pro traders</h1>
 

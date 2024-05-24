@@ -18,7 +18,7 @@ const MyPrpTrader = () => {
   const router = useRouter();
 
   return (
-    <DefaultLayout pageTitle="Dollar Markets Pro | My prp Trader">
+    <DefaultLayout pageTitle="Dollar App Pro | My prp Trader">
       <OurProTradersWrapper>
         <InvestmentCard sx={{ mt: "20px" }}>
           <FlexColumnItems sx={{ gap: "5px" }}>

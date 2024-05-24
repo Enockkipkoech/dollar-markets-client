@@ -75,7 +75,7 @@ const Landing = () => {
 
   return (
     <>
-      <HeadMetaData pageTitle="Dollar Markets" />
+      <HeadMetaData pageTitle="Dollar App" />
       <LandingWrapper>
         <LandingWrapper2>
           <LandingNav />
@@ -272,7 +272,7 @@ const Landing = () => {
         </FooterFlexRow>
         <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
         <FooterText>
-          © {new Date().getFullYear()} Dollar Markets. All rights reserved
+          © {new Date().getFullYear()} Dollar App. All rights reserved
         </FooterText>
       </LandingFooter>
     </>

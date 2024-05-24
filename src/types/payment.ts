@@ -1,0 +1,27 @@
+export interface Currency {
+  id: string;
+  name: string;
+  code: string;
+  createdAt: string; // Assuming createdAt is of type string, change as needed
+  isActive: boolean;
+  countryId: string;
+}
+
+export interface User {
+  id: string;
+  email: string;
+  phone: string;
+  firstName: string;
+  lastName: string;
+}
+
+export interface Transaction {
+  id: string;
+  amount: number;
+  invoiceNumber: string;
+  status: string;
+  updatedAt: string; // Assuming updatedAt is of type string, change as needed
+  type: string;
+  currency: Currency;
+  user: User;
+}

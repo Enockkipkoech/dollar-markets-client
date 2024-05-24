@@ -91,7 +91,7 @@ const Explore = () => {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar Markets Savings Account
+              Dollar App Savings Account
             </BigWhiteTypo>
             <Box
               sx={{
@@ -100,9 +100,6 @@ const Explore = () => {
                 mt: "4%"
               }}
             >
-              <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
-                Explore
-              </WhiteButton>
               <Image src="/dollar.png" width={74} height={41} alt="" />
             </Box>
           </Box>
@@ -172,21 +169,21 @@ const Explore = () => {
           </Box>
 
           <SliderContainer>
-            <ProTraderCard style={{ width: "300px" }}>
+            <ProTraderCard style={{ width: "50px !important" }}>
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
                   <img src={image} alt="profile" />
                   <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                    <Box className="name">Smith Doe</Box>
+                    <Box className="name">Daniel</Box>
                     <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                       <Box className="followers">10 followers</Box>
                       <div className="gray-tag-box">
-                        <span className="green_text">10%</span>
+                        <span className="green_text">89.65%</span>
                       </div>
                     </FlexRowItems>
                   </FlexColumnItems>
                 </FlexRowItems>
-                <BlueButton
+                {/* <BlueButton
                   sx={{
                     width: "52px",
                     m: 0,
@@ -196,7 +193,7 @@ const Explore = () => {
                   onClick={() => router.push("/copytrading/super")}
                 >
                   View
-                </BlueButton>
+                </BlueButton> */}
               </Box>
 
               <FlexRowItems
@@ -211,10 +208,10 @@ const Explore = () => {
                   <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                     <span style={{ fontSize: "9px" }}>ROI</span>
                     <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                      24hrs
+                    3 months
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">26 wins</span>
                 </FlexColumnItems>
 
                 {/*TODO: implement a line & area chart*/}
@@ -237,12 +234,12 @@ const Explore = () => {
                       24hrs
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">1 breakeven</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <span style={{ fontSize: "9px" }}>Drawdown</span>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">3 losses</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -251,35 +248,31 @@ const Explore = () => {
                 </FlexColumnItems>
               </FlexRowItems>
             </ProTraderCard>
-            <ProTraderCard style={{ width: "100%" }}>
+            <ProTraderCard style={{ width: "50px !important" }}>
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
                   <img src={image} alt="profile" />
                   <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                    <Box className="name">Smith Doe</Box>
+                    <Box className="name">Severin</Box>
                     <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                       <Box className="followers">10 followers</Box>
                       <div className="gray-tag-box">
-                        <span
-                          className="green_text"
-                          style={{ color: "#0063F5" }}
-                        >
-                          10%
-                        </span>
+                        <span className="green_text">100%</span>
                       </div>
                     </FlexRowItems>
                   </FlexColumnItems>
                 </FlexRowItems>
-                <BlueButton
+                {/* <BlueButton
                   sx={{
                     width: "52px",
                     m: 0,
                     height: "100%",
                     ":hover": { background: "#0063F5" }
                   }}
+                  onClick={() => router.push("/copytrading/super")}
                 >
                   View
-                </BlueButton>
+                </BlueButton> */}
               </Box>
 
               <FlexRowItems
@@ -294,10 +287,10 @@ const Explore = () => {
                   <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                     <span style={{ fontSize: "9px" }}>ROI</span>
                     <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                      24hrs
+                    2 months
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">19 wins</span>
                 </FlexColumnItems>
 
                 {/*TODO: implement a line & area chart*/}
@@ -320,17 +313,17 @@ const Explore = () => {
                       24hrs
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">1 breakeven</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <span style={{ fontSize: "9px" }}>Drawdown</span>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">0 losses</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <span style={{ fontSize: "9px" }}>AUM</span>
-                  <span className="green_text">KES 6,500.00</span>
+                  <span className="green_text">KES 9,800.00</span>
                 </FlexColumnItems>
               </FlexRowItems>
             </ProTraderCard>
