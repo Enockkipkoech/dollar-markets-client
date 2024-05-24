@@ -4,9 +4,8 @@ import {
   FlexRow,
   LandingBtn,
   TableWrapper,
-  TimeTypo,
 } from "@/styles/landing-styles";
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 // import CloseIcon from "@mui/icons-material/Close";
 import { MarketAggregator } from "@/components/landing-section";
 import { useRouter } from "next/router";
