@@ -1,14 +1,15 @@
+import React from "react";
 import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import React from "react";
+import ModalWithDropdown from "./MenuDropdown";
 
 const TopNavbar = () => {
   const router = useRouter();
   return (
     <NavContainer>
-      <NavWrapper >
+      <NavWrapper>
         <img
           src="/Logo.svg"
           alt="logo"
@@ -19,7 +20,7 @@ const TopNavbar = () => {
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: "20px"
+            gap: "20px",
           }}
         >
           <Image
@@ -28,7 +29,7 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            onClick={() => router.push("/instant-pay")}
+            onClick={() => router.push("/instant-pay/ip2p")}
           />
 
           <Image
@@ -36,11 +37,10 @@ const TopNavbar = () => {
             alt="menu icon"
             width={20}
             height={20}
-            onClick={() => router.push("/instant-pay")}
+            onClick={() => router.push("/instant/wallet")}
           />
 
-            
-          <Image src="/nav/menu.svg" alt="menu icon" width={20} height={20}   onClick={() => router.push("/instant-pay")} />
+          <ModalWithDropdown />
         </Box>
       </NavWrapper>
     </NavContainer>

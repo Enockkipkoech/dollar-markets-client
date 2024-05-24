@@ -1,6 +1,6 @@
 import React from "react";
 import HeadMetaData from "../headMetadata";
-import { BottomNavbar, LandingNav } from "../navbar";
+import { BottomNavbar } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
 import { Container } from "@mui/material";
 import TopNavbar from "../navbar/topNavbar";
@@ -17,16 +17,21 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
 }) => {
   const { pathname } = useRouter();
   const isIndex = pathname === "/";
+  
+  // Define paths that should not include the BottomNavbar
+  const noBottomNavPaths = ["/about-us", "/privacy", "/policy"];
+  const showBottomNav = !noBottomNavPaths.includes(pathname);
+
   return (
     <>
       <HeadMetaData pageTitle={pageTitle} />
       {/* <TopNavbar /> */}
-      {isIndex ? null: <TopNavbar />}
+      {isIndex ? null : <TopNavbar />}
 
       <Container maxWidth="xs" sx={{ padding: "0" }}>
         <MainWrapper>{children}</MainWrapper>
       </Container>
-      {isIndex ? null : <BottomNavbar />}
+      {showBottomNav && <BottomNavbar />}
     </>
   );
 };

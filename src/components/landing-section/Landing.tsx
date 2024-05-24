@@ -7,6 +7,7 @@ import {
   FooterText,
   ImageContainer,
   LandingButton,
+  LandingButton2,
   LandingCardContainer,
   LandingFooter,
   LandingWrapper,
@@ -19,6 +20,7 @@ import Link from "next/link";
 import HeadMetaData from "../headMetadata";
 import OtpModal from "../modals/otpModal";
 import { BlueButton } from "@/styles/Buttons";
+
 const Landing = () => {
   const router = useRouter();
   const data = [
@@ -84,7 +86,6 @@ const Landing = () => {
           </h1>
           <br />
           <ImageContainer src="/landing/new.svg" alt="profile" />
-
           <Box className="landing-header-text">
             Your Personal Guide on Trading, <br />
             Investing and Learning!
@@ -175,35 +176,37 @@ const Landing = () => {
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
         <br />
-        {data.map((item: any, index: any) => (
-          <LandingCardContainer key={index} style={{width:"80%"}}>
-            <img src={item.image} alt="profile" />
-            <Box
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                width: "236px",
-                gap: "5px",
-                justifyContent: "start",
-                alignItems: "start",
-                height: "100%",
-              }}
-            >
-              <span className="title">{item.title}</span>
-              <span
+        <Box sx={{ paddingY: 3 }}>
+          {data.map((item: any, index: any) => (
+            <LandingCardContainer key={index} style={{ width: "80%" }}>
+              <img src={item.image} alt="profile" />
+              <Box
                 style={{
-                  fontSize: "12px",
-                  fontWeight: "400",
-                  color: "#6C6C6C",
-                  textAlign: "start",
-                  fontFamily: "Inter",
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "236px",
+                  gap: "5px",
+                  justifyContent: "start",
+                  alignItems: "start",
+                  height: "100%",
                 }}
               >
-                {item.text}
-              </span>
-            </Box>
-          </LandingCardContainer>
-        ))}
+                <span className="title">{item.title}</span>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    color: "#6C6C6C",
+                    textAlign: "start",
+                    fontFamily: "Inter",
+                  }}
+                >
+                  {item.text}
+                </span>
+              </Box>
+            </LandingCardContainer>
+          ))}
+        </Box>
 
         <Box
           style={{
@@ -222,28 +225,37 @@ const Landing = () => {
         <span className="discover-text">
           Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
         </span>
-        <LandingButton>Make Money Now</LandingButton>
+        <LandingButton2>Make Money Now</LandingButton2>
         <br />
       </LandingWrapper>
       <LandingFooter>
         <FooterFlexRow>
           <img src="/Logo.svg" alt="logo" />
           <FooterFlexColumn>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/about-us")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Company
+                About Us
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/policy")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Legal
+                Cookie Policy
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/privacy")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Community
+                Privacy Policy
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
