@@ -174,6 +174,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                   width={11}
                   height={11}
                 />
+                {/* <span>{item.icon.toString()}</span> */}
                 {item.title}
               </CountryBtn>
             ))}
@@ -355,17 +356,15 @@ const TableContent: React.FC<TableContentProps> = ({
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell component="th" scope="row">
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        width: "30px",
-                        height: "30px",
-                        borderRadius: "50%",
-                      }}
-                    >
-                      {row.icon}
-                    </Box>
+                    {/* <Image
+                      src={row.icon.toString()}
+                      alt="icon"
+                      height={30}
+                      width={30}
+                      style={{ borderRadius: "50%" }}
+                    /> */}
+
+                    <span style={{ borderRadius: "50%" }}>{row.icon}</span>
                   </TableCell>
                   <TableCell align="left" scope="row">
                     <Box
