@@ -6,9 +6,11 @@ import React from "react";
 import Image from "next/image";
 import Butter from "buttercms";
 import { useEffect, useState } from "react";
+import {useRouter} from "next/router";
 
 function MMC() {
   const [posts, setPosts] = useState<any>([]);
+  const router = useRouter();
 
   const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
@@ -99,30 +101,24 @@ function MMC() {
             </Typography>
             <br />
             <Box sx={{ display: "flex", width: "100%", overflowX: "scroll" }}>
-              <Link href="https://www.tiktok.com/search?q=code3camp&t=1715870713262" target="_black">
-                <Image
-                  src={"tiktok1.svg"}
-                  width={120}
-                  height={182}
-                  alt=""
-                  style={{ margin: "10px" }}
-                />
-              </Link>
-
-              <Image
-                src={"tiktok2.svg"}
-                width={120}
-                height={182}
-                alt=""
-                style={{ margin: "10px" }}
-              />
-              <Image
-                src={"tiktok1.svg"}
-                width={120}
-                height={182}
-                alt=""
-                style={{ margin: "10px" }}
-              />
+            <iframe
+                  src="https://www.tiktok.com/embed/7286473944390044934"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
+            <iframe
+                  src="https://www.tiktok.com/embed/7303992686623657222"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
+            <iframe
+                  src="https://www.tiktok.com/embed/7299423760292138241"
+                  scrolling="no"
+                  allow="encrypted-media;"
+                  style={{width:"auto", height:"350px", margin:"10px", borderRadius:"10px", border:"none"}}
+                ></iframe>
             </Box>
           </Box>
           <Box>
@@ -172,6 +168,9 @@ function MMC() {
                     color: "#fff",
                     background: "rgba(255,255,255,0.2)"
                   }}
+                  onClick={() => {
+                    router.push("https://chat.whatsapp.com/GpFDCuaVtbHLCegg9Okp2D");
+                  }}
                 >
                   Join
                 </Button>
@@ -192,17 +191,7 @@ function MMC() {
                 }}
               >
                 <Image src={"zoom.svg"} width={40} height={40} alt="" />
-                <Typography
-                  sx={{
-                    color: "#fff",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    mt: 2,
-                    mb: 2
-                  }}
-                >
-                  Schedule
-                </Typography>
+                <br/><br/><br/>
                 <Button
                   sx={{
                     height: "23px",
@@ -211,53 +200,16 @@ function MMC() {
                     color: "#fff",
                     background: "rgba(255,255,255,0.2)"
                   }}
+                  onClick={() => {
+                    router.push("https://calendly.com/d/ck74-b4f-rxk/speak-to-an-expert");
+                  }}
                 >
-                  Join
+                  Schedule
                 </Button>
               </Box>
               <Typography sx={{ width: "50%", p: 2, color: "#415156" }}>
                 Question and Answer with <br />
                 the Speaker
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  width: "50%",
-                  mt: 3,
-                  background: "#000",
-                  p: 2,
-                  borderRadius: "10px"
-                }}
-              >
-                <Image src={"x.svg"} width={40} height={40} alt="" />
-                <Typography
-                  sx={{
-                    color: "#fff",
-                    fontSize: "14px",
-                    fontWeight: "600",
-                    mt: 2,
-                    mb: 2
-                  }}
-                >
-                  X spaces
-                </Typography>
-                <Button
-                  sx={{
-                    height: "23px",
-                    width: "90%",
-                    borderRadius: "5px",
-                    color: "#fff",
-                    background: "rgba(255,255,255,0.2)"
-                  }}
-                >
-                  Join
-                </Button>
-              </Box>
-              <Typography sx={{ width: "50%", p: 2, color: "#415156" }}>
-                Connect With <br />
-                an Expert
               </Typography>
             </Box>
           </Box>
@@ -371,7 +323,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      Mcardy
                     </Typography>
                     <Typography
                       sx={{
@@ -391,7 +343,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      Trading has never been easier
                     </Typography>
                   </Grid>
                 </Grid>
@@ -418,7 +370,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      CK
                     </Typography>
                     <Typography
                       sx={{
@@ -427,7 +379,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      My first $1000
                     </Typography>
                   </Grid>
                   <Grid item xs={12} sx={{ p: 2 }}>
@@ -438,7 +390,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      Let's see where this goes 
                     </Typography>
                   </Grid>
                 </Grid>
@@ -465,7 +417,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      Jane
                     </Typography>
                     <Typography
                       sx={{
@@ -474,7 +426,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      I made $4000 in 2 weeks
                     </Typography>
                   </Grid>
                   <Grid item xs={12} sx={{ p: 2 }}>
@@ -485,7 +437,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      to the moon.
                     </Typography>
                   </Grid>
                 </Grid>

@@ -16,8 +16,17 @@ const OtherModals = () => {
   return (
     <DefaultLayout>
       <Box>
-        <Box sx={{margin:"auto", textAlign:"center", display:"flex", width:"100vw", justifyContent:"center", mt:3}}>
-        <BalanceCard  />
+        <Box
+          sx={{
+            margin: "auto",
+            textAlign: "center",
+            display: "flex",
+            width: "100vw",
+            justifyContent: "center",
+            mt: 3,
+          }}
+        >
+          <BalanceCard />
         </Box>
         <Button
           sx={{

@@ -1,0 +1,31 @@
+import React from "react";
+import { Stack, Skeleton } from "@mui/material";
+
+interface TransactionsSkeletonProps {
+  numberOfSkeletons: number;
+  variant: "largeCard" | "table";
+}
+const SkeletonLoader = ({
+  numberOfSkeletons,
+  variant,
+}: TransactionsSkeletonProps) => {
+  const renderSkeletons = () => {
+    const skeletons: JSX.Element[] = [];
+    for (let i = 0; i < numberOfSkeletons; i++) {
+      skeletons.push(<Skeleton key={i} variant="rectangular" height={20} />);
+    }
+    return skeletons;
+  };
+
+  return (
+    <Stack spacing={1}>
+      {variant === "largeCard" ? (
+        <Skeleton variant="rounded" height={100} />
+      ) : (
+        renderSkeletons()
+      )}
+    </Stack>
+  );
+};
+
+export default SkeletonLoader;

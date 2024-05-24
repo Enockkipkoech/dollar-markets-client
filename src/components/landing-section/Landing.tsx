@@ -7,6 +7,7 @@ import {
   FooterText,
   ImageContainer,
   LandingButton,
+  LandingButton2,
   LandingCardContainer,
   LandingFooter,
   LandingWrapper,
@@ -70,10 +71,11 @@ const Landing = () => {
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
+  
 
   return (
     <>
-      <HeadMetaData pageTitle="Dollar Markets" />
+      <HeadMetaData pageTitle="Dollar App" />
       <LandingWrapper>
         <LandingWrapper2>
           <LandingNav />
@@ -84,7 +86,6 @@ const Landing = () => {
           </h1>
           <br />
           <ImageContainer src="/landing/new.svg" alt="profile" />
-
           <Box className="landing-header-text">
             Your Personal Guide on Trading, <br />
             Investing and Learning!
@@ -176,7 +177,7 @@ const Landing = () => {
         </Box>
         <br />
         {data.map((item: any, index: any) => (
-          <LandingCardContainer key={index} style={{width:"80%"}}>
+          <LandingCardContainer key={index} style={{ width: "80%" }}>
             <img src={item.image} alt="profile" />
             <Box
               style={{
@@ -222,28 +223,28 @@ const Landing = () => {
         <span className="discover-text">
           Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
         </span>
-        <LandingButton>Make Money Now</LandingButton>
+        <LandingButton2>Make Money Now</LandingButton2>
         <br />
       </LandingWrapper>
       <LandingFooter>
         <FooterFlexRow>
           <img src="/Logo.svg" alt="logo" />
           <FooterFlexColumn>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/about-us')}>
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Company
+                About Us
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/policy')}>
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Legal
+                Cookie Policy
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }}>
+            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/privacy')}>
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Community
+                Privacy Policy
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
@@ -260,7 +261,7 @@ const Landing = () => {
         </FooterFlexRow>
         <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
         <FooterText>
-          © {new Date().getFullYear()} Dollar Markets. All rights reserved
+          © {new Date().getFullYear()} Dollar App. All rights reserved
         </FooterText>
       </LandingFooter>
     </>
