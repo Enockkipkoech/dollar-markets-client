@@ -31,7 +31,7 @@ const router=useRouter();
 
   const isBuy = tab === "Buy";
 
-  // ------Fetch data from the server------
+  // --------Fetch data from the server--------
   const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
     PAYMENT_METHODS_QUERY
   );
@@ -103,7 +103,7 @@ const router=useRouter();
   return (
     <DefaultLayout>
       <Ip2pContainer>
-        <h1>P2P</h1>
+        <h1>IP2P</h1>
         <BuySellTabsWrapper>
           {["Buy", "Sell"].map((item) => (
             <BuySellTab
