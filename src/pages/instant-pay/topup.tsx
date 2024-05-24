@@ -1,5 +1,5 @@
-import React, { use, useEffect, useState } from "react";
-import { Box, Button, FormControl, Typography, styled } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, CircularProgress, FormControl, Typography, styled } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
@@ -67,6 +67,7 @@ const Topup = () => {
   const [wallet, setWallet] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState("");
+  const [paymentMethodId, setPaymentMethodId] = useState<string>("");
   const [orderData, setOrderData] = useState<orderDataProps>({
     advertiserPhoneNumber: "",
     orderId: "",
@@ -131,14 +132,17 @@ const Topup = () => {
         toast.error("Please enter a valid wallet address");
       }
 
+      console.log(decoded.id);
+
       setIsLoading(true);
       const data = {
-        receiverId: "132abbba-dcae-466a-9476-314d7c772b34", //decoded.id,
+        receiverId: "33cddc19-14eb-496a-ac4a-055e823f6f19", //decoded.id,
         amount: Number(depositAmount),
         coinId: SingleAd?.ad?.coinId,
         senderId: SingleAd?.ad?.advertiser?.id,
         fiatId: SingleAd?.ad?.fiatId,
         receiverAddress: wallet,
+        paymentMethodId: paymentMethodId,
       };
 
       const res = await createTx({
@@ -170,7 +174,7 @@ const Topup = () => {
           quantity: String(Number(SingleAd?.ad?.price) * Number(depositAmount)),
           paymentMethod: hasMpesa ? "Mpesa" : "Card",
         });
-      } else if (!res) {
+      } else {
         setIsLoading(false);
         toast.error("An error occurred. Please try again");
       }
@@ -197,6 +201,7 @@ const Topup = () => {
   const handlePaymentChange = (paymentMethod: any) => {
     setSelectedPaymentMethod(paymentMethod);
     setIsSelectModalOpen(false);
+    console.log;
   };
 
   const resetForm = () => {
@@ -338,6 +343,7 @@ const Topup = () => {
               onClose={() => setIsSelectModalOpen(false)}
               handlePaymentChange={handlePaymentChange}
               paymentMethods={paymentMethods}
+              setPaymentMethodId={setPaymentMethodId}
             />
           )}
 
@@ -351,7 +357,7 @@ const Topup = () => {
           >
             {selectedPaymentMethod === "mpesa" && (
               <>
-                <FieldBoxWithAButton>
+                {/* <FieldBoxWithAButton>
                   <FlexColumnItems sx={{ gap: "5px" }}>
                     <h1>Paybill Number</h1>
                     <input
@@ -381,7 +387,7 @@ const Topup = () => {
                     Copy
                     <ContentCopyOutlinedIcon />
                   </CopyButton>
-                </FieldBoxWithAButton>
+                </FieldBoxWithAButton> */}
                 <YouWillReceive usdt={usdtEquivalent} />
               </>
             )}
@@ -469,7 +475,11 @@ const Topup = () => {
                   sx={{ ":hover": { background: "#0063F5" }, fontSize: "12px" }}
                   onClick={handleCreateTx}
                 >
-                  BUY USDT
+                  {isLoading ? (
+                    <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+                  ) : (
+                    "BUY USDT"
+                  )}
                 </BlueButton>
               </TermsContainer>
             )}
