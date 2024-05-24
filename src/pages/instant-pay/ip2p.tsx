@@ -103,7 +103,7 @@ const router=useRouter();
   return (
     <DefaultLayout>
       <Ip2pContainer>
-        <h1>P2P</h1>
+        <h1>IP2P</h1>
         <BuySellTabsWrapper>
           {["Buy", "Sell"].map((item) => (
             <BuySellTab
