@@ -226,6 +226,7 @@ export const GET_TRANSACTION = gql`
       receiverId
       receiverAddress
       amount
+      amountReceived
       fiat {
         id
       }
