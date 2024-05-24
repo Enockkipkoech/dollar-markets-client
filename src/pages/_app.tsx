@@ -13,18 +13,26 @@ import {
   split
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/users/graphql"
+  uri: "https://dollarmarkets.xyz/api/users/graphql",
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://1bff-41-72-200-174.ngrok-free.app/api/rates/graphql"
+  uri: "https://dollarmarkets.xyz/api/rates/graphql",
+});
+const httpLinkPayments = new HttpLink({
+  uri: "https://dollarmarkets.xyz/api/payments/graphql",
 });
 
-const httpLinkPayments = new HttpLink({
+const httpLinkIp2p = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/ip2p/graphql",
+});
+
+const httpLinkExplore = new HttpLink({
+  uri: "https://dollarmarkets.xyz/api/explore/graphql",
 });
 
 // Auth link to add the token to headers
@@ -50,7 +58,11 @@ const link = split(
         return true; // Use httpLinkUsers
       } else if (operationName.startsWith("Rate")) {
         return false; // Continue to the next split
-      } else if (operationName.startsWith("Payments" || "Advertisements")) {
+      } else if (operationName.startsWith("Payments")) {
+        return false; // Continue to the next split
+      } else if (operationName.startsWith("Ip2p")) {
+        return false; // Continue to the next split
+      } else if (operationName.startsWith("Explore")) {
         return false; // Continue to the next split
       }
     }
@@ -62,16 +74,65 @@ const link = split(
       const { kind, name } = getMainDefinition(query);
       if (kind === "OperationDefinition" && name) {
         const operationName = name.value;
-        if (operationName.startsWith("Rate")) {
-          return true; // Use httpLinkRates
+        if (operationName.startsWith("Users")) {
+          return false; // Use httpLinkUsers
+        } else if (operationName.startsWith("Rate")) {
+          return false; // Continue to the next split
         } else if (operationName.startsWith("Payments")) {
           return false; // Continue to the next split
+        } else if (operationName.startsWith("Ip2p")) {
+          return false; // Continue to the next split
+        } else if (operationName.startsWith("Explore")) {
+          return true; // Continue to the next split
         }
       }
-      return false; // Continue to the next split if no match
+      return false;
     },
-    authLink.concat(httpLinkRates), // Link for Rates
-    authLink.concat(httpLinkPayments) // Link for Payments (fallback)
+    authLink.concat(httpLinkExplore), // Link for Explore
+
+    split(
+      ({ query }) => {
+        const { kind, name } = getMainDefinition(query);
+        if (kind === "OperationDefinition" && name) {
+          const operationName = name.value;
+          if (operationName.startsWith("Users")) {
+            return false; // Use httpLinkUsers
+          } else if (operationName.startsWith("Rate")) {
+            return true; // Continue to the next split
+          } else if (operationName.startsWith("Payments")) {
+            return false; // Continue to the next split
+          } else if (operationName.startsWith("Ip2p")) {
+            return false; // Continue to the next split
+          } else if (operationName.startsWith("Explore")) {
+            return false; // Continue to the next split
+          }
+        }
+        return false; // Continue to the next split if no match
+      },
+      authLink.concat(httpLinkRates),
+      split(
+        ({ query }) => {
+          const { kind, name } = getMainDefinition(query);
+          if (kind === "OperationDefinition" && name) {
+            const operationName = name.value;
+            if (operationName.startsWith("Users")) {
+              return false; // Use httpLinkUsers
+            } else if (operationName.startsWith("Rate")) {
+              return false; // Continue to the next split
+            } else if (operationName.startsWith("Payments")) {
+              return false; // Continue to the next split
+            } else if (operationName.startsWith("Ip2p")) {
+              return true; // Continue to the next split
+            } else if (operationName.startsWith("Explore")) {
+              return false; // Continue to the next split
+            }
+          }
+          return false; // Continue to the next split if no match
+        },
+        authLink.concat(httpLinkIp2p), // Link for Rates
+        authLink.concat(httpLinkPayments) // Link for Payments (fallback)
+      ) // Link for Rates
+    )
   )
 );
 
@@ -93,7 +154,8 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box sx={{ background: "" }}>
+        <Box>
+          <Toaster />
           <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
         </Box>
       </ApolloProvider>

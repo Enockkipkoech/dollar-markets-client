@@ -6,7 +6,7 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   height: "57px",
-  width: "100%",
+  width: "100vw",
   padding: "0 28px",
   background: "#F8F9FA",
   boxShadow: "8px 0px 16px 0px #00000026",

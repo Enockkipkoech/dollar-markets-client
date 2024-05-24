@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box, Grid, styled } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
@@ -15,6 +15,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { useQuery } from "@apollo/client";
 import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
 import { FlexRowItems } from "@/styles/account-styles";
+import { GET_FIAT_WALLET_QUERY } from "./../../queries/payment";
 
 interface AdsContainerProps {
   isDuration5Less: boolean;
@@ -129,35 +130,6 @@ const Explore = () => {
     },
   ];
 
-  const data = [
-    {
-      amount: "KES. 28,000",
-      duration: "1-2 Hrs",
-      exchange: "Binance P2P",
-      rate: "Ksh 140.00= $1.00",
-    },
-    {
-      amount: "KES. 28,000",
-      duration: "1 Day",
-      exchange: "Card",
-      rate: "Ksh 140.00= $1.00",
-    },
-    {
-      amount: "KES. 28,000",
-      duration: "1 Day",
-      exchange: "Card",
-      rate: "Ksh 140.00= $1.00",
-    },
-  ];
-  const transactions = [
-    {
-      title: "Total Balance",
-      amountKsh: "Ksh 87, 092.65",
-      amount$: "$ 52,325",
-      change: "KES 624(+0.23%) Today",
-    },
-  ];
-
   //use PAYMENT_METHODS_QUERY to fetch payment methods
   const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
     PAYMENT_METHODS_QUERY
@@ -196,15 +168,26 @@ const Explore = () => {
     return () => clearInterval(interval);
   }, [refetchPaymentMethods]);
 
+  const {
+    loading,
+    error,
+    data: wallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    variables: {},
+  });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "2%" }}>
         <CardContainer>
           <ItemsRow>
-            {transactions.map((transaction, index) => (
-              <ItemsColumn key={index}>
+            {wallet.fiatWallet ? (
+              <ItemsColumn>
                 <ItemsRow sx={{ gap: "10px" }}>
-                  <span className="title">{transaction.title}</span>
+                  <span className="title">Total Balance</span>
                   {hideAmounts ? (
                     <RemoveRedEyeOutlinedIcon
                       fontSize="small"
@@ -220,17 +203,15 @@ const Explore = () => {
                   )}
                 </ItemsRow>
                 <span className="balance">
-                  {hideAmounts ? "*******" : transaction.amountKsh}
+                  {hideAmounts ? "*******" : "KES"}
                 </span>
                 <span className="currency">
-                  {hideAmounts ? "*****" : transaction.amount$}
+                  {hideAmounts ? "*****" : wallet.fiatWallet.balance}
                 </span>
                 <br />
-                <span className="title">
-                  {hideAmounts ? "******" : transaction.change}
-                </span>
+                <span className="title">{hideAmounts ? "******" : ""}</span>
               </ItemsColumn>
-            ))}
+            ) : null}
             {/* graph */}
             <Image src="/explorer/graph.svg" width={74} height={41} alt="" />
           </ItemsRow>

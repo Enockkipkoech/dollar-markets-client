@@ -102,15 +102,47 @@ export const LandingButton = styled("button")(() => ({
   },
  }));
 
+ export const LandingButton2 = styled("button")(() => ({
+  color: "#663590",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#B8F5F8",
+  width: "80%",
+  height: "40px",
+  borderRadius: "5px",
+  marginTop: "20px",
+  border: "none",
+  cursor: "pointer",
+  fontSize: "14px",
+  fontWeight: "600",
+  background: "linear-gradient(145deg, #8F5F8, #B8F5F8)",
+  // boxShadow: "-1px -5px 15px #41465b, 5px 5px 15px #B8F5F8, inset 5px 5px 10px #B8F5F8, inset -5px -5px 10px #B8F5F8",
+  transition: "500ms",
+ 
+  "&:hover": {
+    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 13px #B8F5F8",
+    transition: "500ms",
+  },
+ 
+  "&:active": {
+    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 33px #B8F5F8",
+    transition: "100ms",
+  },
+ }));
+
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
-  width: "80%",
+  width: "100%",
   alignItems: "start",
   justifyContent: "start",
   fontFamily: "Inter",
   gap: "20px",
-  marginTop: "20px",
+  // marginTop: "10px",
+  boxShadow:"rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
+  padding:"15px",
+  borderRadius:"10px",
 
   ".title": {
     fontSize: "12px",
@@ -160,11 +192,10 @@ export const FooterText = styled(Box)(() => ({
 }));
 
 export const SliderContainer = styled(Box)(() => ({
-  position: "relative",
   display: "flex",
   width: "100%",
   height: "auto",
-  overflowX: "auto",
+  overflowX: "scroll",
   gap: "10px",
   "&::-webkit-scrollbar": {
     display: "none",
