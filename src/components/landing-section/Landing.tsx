@@ -176,9 +176,19 @@ const Landing = () => {
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
         <br />
-        <Box sx={{ paddingY: 3 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 2,
+            width: "80%",
+            justifyItems: "center",
+            alignItems: "center",
+            paddingY: "1rem"
+          }}
+        >
           {data.map((item: any, index: any) => (
-            <LandingCardContainer key={index} style={{ width: "80%" }}>
+            <LandingCardContainer key={index} style={{ width: "100%" }}>
               <img src={item.image} alt="profile" />
               <Box
                 style={{
