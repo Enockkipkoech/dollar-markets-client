@@ -4,8 +4,8 @@ import DefaultLayout from "@/components/layouts";
 import EditorLayout from "@/components/layouts/EditorLayout";
 import { Box, Input, Typography } from "@mui/material";
 import { CustomTextField } from "@/components/textFields/textFields";
-const Editor = dynamic(
-  () => import("@tinymce/tinymce-react").then((mod) => mod.Editor)
+const Editor:any = dynamic(
+  () => import("@tinymce/tinymce-react").then((mod):any => mod.Editor)
 );
 
 function index() {
