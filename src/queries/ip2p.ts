@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const PAYMENT_METHODS_QUERY = gql`
-  query PaymentMethods {
+  query Ip2pMethods {
     paymentMethods {
       category
       countryId
@@ -14,7 +14,7 @@ export const PAYMENT_METHODS_QUERY = gql`
   }
 `;
 export const ADVERTSIMENTS__QUERY = gql`
-  query Advertisements {
+  query Ip2pAdvertisements {
     ads {
       id
       advertiser {
@@ -92,7 +92,7 @@ export const ADVERTSIMENTS__QUERY = gql`
 `;
 
 export const GET_SINGLE_AD = gql`
-  query AdvertisementsSingle($where: AdWhereUniqueInput!) {
+  query Ip2pAdvertisementsSingle($where: AdWhereUniqueInput!) {
     ad(where: $where) {
       advertiser {
         id

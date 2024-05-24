@@ -49,7 +49,7 @@ function Select() {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar Markets savings account
+              Dollar App savings account
             </BigWhiteTypo>
             <Box
               sx={{
@@ -62,7 +62,14 @@ function Select() {
             </Box>
           </Box>
           <br />
-          <Box sx={{ boxShadow: 3, paddingTop: 2, borderRadius: "10px", mb: "1rem" }}>
+          <Box
+            sx={{
+              boxShadow: 3,
+              paddingTop: 2,
+              borderRadius: "10px",
+              mb: "1rem",
+            }}
+          >
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Box sx={{ width: "20%" }}>
                 <Image
@@ -257,7 +264,7 @@ function Select() {
                         paddingX: "14px",
                         "&:hover": {
                           backgroundColor: "#0063F5",
-                        }
+                        },
                       }}
                       onClick={() => {
                         router.push("/copytrading/home");
