@@ -181,7 +181,7 @@ const Landing = () => {
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            width: "80%",
+            width: "100%",
             justifyItems: "center",
             alignItems: "center",
             paddingY: "1rem"
