@@ -227,7 +227,7 @@ const InstantOtpModal: React.FC<InstantOtpModalProps> = ({
             }
           }}
           //   onClick={verifyOtp}
-          onClick={() => router.push("/instant-pay/wallet")}
+          onClick={() => router.push("/instant-pay/ip2p")}
         >
           Continue
         </BlueButton>
