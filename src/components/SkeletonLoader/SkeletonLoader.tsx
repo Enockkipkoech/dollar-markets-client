@@ -10,7 +10,7 @@ const SkeletonLoader = ({
   variant,
 }: TransactionsSkeletonProps) => {
   const renderSkeletons = () => {
-    const skeletons = [];
+    const skeletons: JSX.Element[] = [];
     for (let i = 0; i < numberOfSkeletons; i++) {
       skeletons.push(<Skeleton key={i} variant="rectangular" height={20} />);
     }

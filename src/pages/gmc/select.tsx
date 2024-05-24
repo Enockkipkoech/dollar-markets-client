@@ -9,13 +9,13 @@ import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 
 function Select() {
   const article_data = [
-    {
-      title: "Copy trading",
-      description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
-      image: "https://source.unsplash.com/1000x1000/?trading",
-      lnk:"/copytrading"
-    },
+    // {
+    //   title: "Copy trading",
+    //   description:
+    //     "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+    //   image: "https://source.unsplash.com/1000x1000/?trading",
+    //   lnk:"/copytrading"
+    // },
     {
       title: "Save and earn",
       description:
@@ -24,9 +24,9 @@ function Select() {
       lnk:"/instant/wallet"
     },
     {
-      title: "OTC Exchange",
+      title: "IP2P",
       description:
-        "InstantOTC trades on the go,  multiple vendors to choose from, best rates, best deals. ",
+        "Instant OTC trades on the go,  multiple vendors to choose from, best rates, best deals. ",
       image: "https://source.unsplash.com/1000x1000/?binance",
       lnk:"/instant-pay/ip2p"
     },
@@ -114,31 +114,7 @@ function Select() {
               />
             </Box>
             <Grid container>
-              <Grid item xs={3} sx={{ p: 2 }}>
-                <Box sx={{ width: "100%" }}>
-                  <Typography
-                    sx={{
-                      color: "#0063F5",
-                      fontWeight: "500",
-                      fontSize: "10px",
-                      fontFamily: "Inter",
-                    }}
-                  >
-                    $36,526.00
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: "#6C6C6C",
-                      fontWeight: "400",
-                      fontSize: "9px",
-                      fontFamily: "Inter",
-                    }}
-                  >
-                    Copy trading
-                  </Typography>
-                </Box>
-              </Grid>
-              <Grid item xs={3} sx={{ p: 2 }}>
+              <Grid item xs={4} sx={{ p: 2 }}>
                 <Box sx={{ width: "80%" }}>
                   <Typography
                     sx={{
@@ -162,7 +138,7 @@ function Select() {
                   </Typography>
                 </Box>
               </Grid>
-              <Grid item xs={3} sx={{ p: 2 }}>
+              <Grid item xs={4} sx={{ p: 2 }}>
                 <Box sx={{ width: "80%" }}>
                   <Typography
                     sx={{
@@ -183,30 +159,6 @@ function Select() {
                     }}
                   >
                     Stocks
-                  </Typography>
-                </Box>
-              </Grid>
-              <Grid item xs={3} sx={{ p: 2 }}>
-                <Box sx={{ width: "100%" }}>
-                  <Typography
-                    sx={{
-                      color: "#0063F5",
-                      fontWeight: "500",
-                      fontSize: "10px",
-                      fontFamily: "Inter",
-                    }}
-                  >
-                    $36,526.00
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: "#6C6C6C",
-                      fontWeight: "400",
-                      fontSize: "9px",
-                      fontFamily: "Inter",
-                    }}
-                  >
-                    Copy trading
                   </Typography>
                 </Box>
               </Grid>
