@@ -84,6 +84,7 @@ const Topup = () => {
     unitPrice: "",
     quantity: "",
     paymentMethod: "",
+    paymentUrl: "",
   });
 
   //get cookies
@@ -130,19 +131,8 @@ const Topup = () => {
 
   const isCompleted = transactionData?.transaction?.status !== "Pending";
 
-  //createTx payload data
-  const payLoadData = {
-    receiverId: "33cddc19-14eb-496a-ac4a-055e823f6f19", //decoded.id,
-    amount: Number(depositAmount),
-    coinId: SingleAd?.ad?.coinId,
-    senderId: SingleAd?.ad?.advertiser?.id,
-    fiatId: SingleAd?.ad?.fiatId,
-    receiverAddress: wallet,
-    paymentMethodId: paymentMethodId,
-  };
-
   //handle create tx
-  const handleMpesaCreateTx = async () => {
+  const handleCreateTx = async () => {
     try {
       if (!decoded || !("id" in decoded)) return;
       if (Number(depositAmount) <= 0 || isNaN(Number(depositAmount))) {
@@ -154,25 +144,33 @@ const Topup = () => {
         return;
       }
       setIsLoading(true);
+      //createTx payload data
+      const data = {
+        receiverId: "33cddc19-14eb-496a-ac4a-055e823f6f19", //decoded.id,
+        amount: Number(depositAmount),
+        coinId: SingleAd?.ad?.coinId,
+        senderId: SingleAd?.ad?.advertiser?.id,
+        fiatId: SingleAd?.ad?.fiatId,
+        receiverAddress: wallet,
+        paymentMethodId: paymentMethodId,
+      };
+      console.log("data", data);
       const res = await createTx({
         variables: {
-          payLoadData,
+          data,
         },
       });
 
-      if (res.data.createTransaction) {
-        setInvoiceNumber(res.data.createTransaction.invoiceNumber);
+      if (res.data.createTransaction.success) {
+        setInvoiceNumber(res.data.createTransaction.transaction.invoiceNumber);
         setIsLoading(false);
-        toast.success(
-          "A transaction has been sent to your phone. Please enter your PIN to complete it",
-          {
-            duration: 5000, //5 second
-          }
-        );
+        toast.success(res.data.createTransaction.message.toString(), {
+          duration: 5000, //5 second
+        });
         setOrderCreated(true);
         setOrderData({
           advertiserPhoneNumber: SingleAd?.ad?.advertiser?.phone,
-          orderId: res.data.createTransaction.invoiceNumber,
+          orderId: res.data.createTransaction.transaction.invoiceNumber,
           advertiser:
             SingleAd?.ad?.advertiser?.firstName +
             " " +
@@ -182,6 +180,7 @@ const Topup = () => {
           unitPrice: SingleAd?.ad?.price,
           quantity: String(Number(depositAmount) / Number(SingleAd?.ad?.price)),
           paymentMethod: hasMpesa ? "Mpesa" : "Card",
+          paymentUrl: res.data.createTransaction.transaction.paymentUrl,
         });
       } else {
         setIsLoading(false);
@@ -484,7 +483,7 @@ const Topup = () => {
                 </ul>
                 <BlueButton
                   sx={{ ":hover": { background: "#0063F5" }, fontSize: "12px" }}
-                  onClick={handleMpesaCreateTx}
+                  onClick={handleCreateTx}
                 >
                   {isLoading ? (
                     <CircularProgress sx={{ color: "#fff", width: "20px" }} />
