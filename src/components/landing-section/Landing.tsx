@@ -27,7 +27,7 @@ const Landing = () => {
     {
       image: "/landing/earn.svg",
       title: "Earning",
-      text: "Turn your skills into cash. Find work or get paid instantly with P2P.",
+      text: "Turn your skills into cash. Find work and earn ",
     },
     {
       image: "/landing/growing.svg",

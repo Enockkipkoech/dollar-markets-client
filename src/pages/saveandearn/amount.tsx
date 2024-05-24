@@ -23,7 +23,7 @@ const Amount = () => {
         <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
           <CardWhiteTypo>Welcome,</CardWhiteTypo>
           <BigWhiteTypo sx={{ mt: "4%" }}>
-            Dollar App savings account
+            Grow your Money
           </BigWhiteTypo>
           <Box
             sx={{ display: "flex", justifyContent: "space-between", mt: "4%" }}
