@@ -11,25 +11,25 @@ function GMC() {
     {
       title: "Copy trading",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "Save and earn",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "Copy trading",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
     {
       title: "Copy trading",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
     },
   ];
@@ -78,8 +78,8 @@ function GMC() {
                     Copy trading
                   </span>
                   <span className="landing-text" style={{ fontSize: "12px" }}>
-                    Mimic our pro expert traders, earn with dollar markets...
-                    Easy follow, smart trades.
+                    Mimic our pro expert traders, earn with Dollar App... Easy
+                    follow, smart trades.
                   </span>
                   <Box
                     sx={{
@@ -146,7 +146,9 @@ function GMC() {
             width: "95%",
             ml: "2.5%",
           }}
-          onClick={() => {router.push("/gmc/select")}}
+          onClick={() => {
+            router.push("/gmc/select");
+          }}
         >
           Grow $$
         </BlueButton>

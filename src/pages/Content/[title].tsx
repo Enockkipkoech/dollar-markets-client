@@ -10,76 +10,76 @@ function Articles() {
     fontWeight: "500",
     color: "#0063F5",
     marginBottom: "20px",
-    lineHeight: "30px"
+    lineHeight: "30px",
   });
   const ArticleTextTitle = styled(Typography)({
     fontSize: "16px",
     fontWeight: "500",
     color: "#415156",
-    lineHeight: "20px"
+    lineHeight: "20px",
   });
   const ArticleDescription = styled(Typography)({
     fontSize: "10px",
     fontWeight: "400",
     color: "#000",
-    lineHeight: "20px"
+    lineHeight: "20px",
   });
   const ArticleCategoryDescription = styled(Typography)({
     fontSize: "12px",
     fontWeight: "400",
     color: "#393939",
-    lineHeight: "20px"
+    lineHeight: "20px",
   });
 
   const articles_data = [
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Copy trading",
-      link: "/articles/copy-trading"
+      link: "/articles/copy-trading",
     },
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Save and earn",
-      link: "/articles/copy-trading"
+      link: "/articles/copy-trading",
     },
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Otc exchange",
-      link: "/articles/copy-trading"
+      link: "/articles/copy-trading",
     },
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Stocks Trading",
-      link: "/articles/copy-trading"
+      link: "/articles/copy-trading",
     },
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Copy trading",
-      link: "/articles/copy-trading"
+      link: "/articles/copy-trading",
     },
     {
       title: "Unleash your inner creative NINJA",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
+        "Mimic our pro expert traders, earn with Dollar App... Easy follow, smart trades.",
       image: "/landing/image.png",
       category: "Copy trading",
-      link: "/articles/copy-trading"
-    }
+      link: "/articles/copy-trading",
+    },
   ];
 
   const router = useRouter();
@@ -91,8 +91,8 @@ function Articles() {
             <br />
             <CategoryTitle>Unleash your inner creative NINJA</CategoryTitle>
             <ArticleCategoryDescription>
-              Learn and earn through Dollar markets comprehensive content
-              creation guides!
+              Learn and earn through Dollar App comprehensive content creation
+              guides!
             </ArticleCategoryDescription>
           </Box>
           {articles_data.map((article, index) => {
@@ -106,7 +106,7 @@ function Articles() {
                     gap: "5px",
                     justifyContent: "start",
                     alignItems: "start",
-                    height: "100%"
+                    height: "100%",
                   }}
                 >
                   <ArticleTextTitle>{article.category}</ArticleTextTitle>
@@ -120,7 +120,7 @@ function Articles() {
                       color: "#fff",
                       textTransform: "none",
 
-                      ":hover": { background: "#0063F5" }
+                      ":hover": { background: "#0063F5" },
                     }}
                     onClick={() => router.push("/Content/Read/explore")}
                   >
