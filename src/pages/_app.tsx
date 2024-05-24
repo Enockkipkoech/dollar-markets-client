@@ -10,9 +10,10 @@ import {
   InMemoryCache,
   HttpLink,
   ApolloLink,
-  split
+  split,
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
@@ -24,7 +25,7 @@ const httpLinkRates = new HttpLink({
 });
 
 const httpLinkPayments = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/ip2p/graphql",
+  uri: "https://7eb8-41-72-200-174.ngrok-free.app/graphql",
 });
 
 // Auth link to add the token to headers
@@ -34,8 +35,8 @@ const authLink = new ApolloLink((operation, forward) => {
 
   operation.setContext({
     headers: {
-      authorization: token ? `Bearer ${token}` : ""
-    }
+      authorization: token ? `Bearer ${token}` : "",
+    },
   });
   return forward(operation);
 });
@@ -77,7 +78,7 @@ const link = split(
 
 const client = new ApolloClient({
   link: link,
-  cache: new InMemoryCache()
+  cache: new InMemoryCache(),
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
@@ -93,7 +94,8 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box sx={{ background: "" }}>
+        <Box>
+          <Toaster />
           <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
         </Box>
       </ApolloProvider>
