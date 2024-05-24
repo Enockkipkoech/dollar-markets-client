@@ -1,11 +1,10 @@
+import React from "react";
+import { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import { WhiteButton } from "@/styles/Buttons";
 import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 import { Avatar, Box, Button, Grid, Link, Typography } from "@mui/material";
-import React from "react";
 import Image from "next/image";
 import Butter from "buttercms";
-import { useEffect, useState } from "react";
 import {useRouter} from "next/router";
 
 function MMC() {
