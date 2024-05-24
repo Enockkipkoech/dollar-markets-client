@@ -1,5 +1,5 @@
 import { Box, ClickAwayListener, styled } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
@@ -47,16 +47,21 @@ interface SelectPaymentMethodModalProps {
   onClose: () => void;
   handlePaymentChange: (paymentMethod: string) => void;
   paymentMethods?: PaymentMethodProps[];
+  setPaymentMethodId: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const PaymentOption = ({
   paymentMethod,
+  paymentMethodId,
   onClick,
   isRecommended,
+  setPaymentMethodId,
 }: {
   paymentMethod: string;
+  paymentMethodId?: string;
   onClick: (paymentMethod: string) => void;
   isRecommended: boolean;
+  setPaymentMethodId: React.Dispatch<React.SetStateAction<string>>;
 }) => {
   return (
     <Box
@@ -70,7 +75,10 @@ const PaymentOption = ({
         width: "100%",
         border: "1px solid #00000013",
       }}
-      onClick={() => onClick(paymentMethod)}
+      onClick={() => {
+        onClick(paymentMethod);
+        setPaymentMethodId(paymentMethodId || ""); // Provide a default value for paymentMethodId
+      }}
     >
       <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
         <Box>
@@ -101,6 +109,7 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
   onClose,
   handlePaymentChange,
   paymentMethods,
+  setPaymentMethodId,
 }) => {
   //check if payment methods include mpesa
   const hasMpesa = paymentMethods?.some((method) =>
@@ -151,6 +160,12 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
               paymentMethod="mpesa"
               onClick={handlePaymentChange}
               isRecommended={true}
+              paymentMethodId={
+                paymentMethods?.find((method) =>
+                  method.name.toLowerCase().includes("m-pesa")
+                )?.id
+              }
+              setPaymentMethodId={setPaymentMethodId}
             />
           )}
           {hasCard && (
@@ -158,6 +173,12 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
               paymentMethod="card"
               onClick={handlePaymentChange}
               isRecommended={false}
+              paymentMethodId={
+                paymentMethods?.find((method) =>
+                  method.name.toLowerCase().includes("card")
+                )?.id
+              }
+              setPaymentMethodId={setPaymentMethodId}
             />
           )}
         </InnerBoxWrapper>
