@@ -181,7 +181,7 @@ const Explore = () => {
 
           <SliderContainer>
             <ProTraderCard
-              style={{ width: "50px !important", border: "1px solid red" }}
+              style={{ width: "50px !important" }}
             >
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
@@ -262,7 +262,7 @@ const Explore = () => {
               </FlexRowItems>
             </ProTraderCard>
             <ProTraderCard
-              style={{ width: "350px !important", border: "1px solid red" }}
+              style={{ width: "350px !important" }}
             >
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
@@ -343,7 +343,7 @@ const Explore = () => {
               </FlexRowItems>
             </ProTraderCard>
             <ProTraderCard
-              style={{ width: "350px !important", border: "1px solid red" }}
+              style={{ width: "350px !important" }}
             >
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
