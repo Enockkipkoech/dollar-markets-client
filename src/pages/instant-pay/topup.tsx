@@ -146,7 +146,7 @@ const Topup = () => {
       setIsLoading(true);
       //createTx payload data
       const data = {
-        receiverId: decoded.id,
+        receiverId: "431c5211-bfa2-490b-8f93-eefb4d5786e7", //decoded.id,
         amount: Number(depositAmount),
         coinId: SingleAd?.ad?.coinId,
         senderId: SingleAd?.ad?.advertiser?.id,
