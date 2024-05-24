@@ -168,13 +168,13 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                   setActiveCountry(item.name);
                 }}
               >
-                {/* <Image
+                <Image
                   src={item.icon.toString()}
                   alt="country"
                   width={11}
                   height={11}
-                /> */}
-                <span>{item.icon}</span>
+                />
+                {/* <span>{item.icon.toString()}</span> */}
                 {item.title}
               </CountryBtn>
             ))}
