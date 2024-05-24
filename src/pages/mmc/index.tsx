@@ -6,9 +6,11 @@ import React from "react";
 import Image from "next/image";
 import Butter from "buttercms";
 import { useEffect, useState } from "react";
+import {useRouter} from "next/router";
 
 function MMC() {
   const [posts, setPosts] = useState<any>([]);
+  const router = useRouter();
 
   const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
   const getPosts = async () => {
@@ -172,6 +174,9 @@ function MMC() {
                     color: "#fff",
                     background: "rgba(255,255,255,0.2)"
                   }}
+                  onClick={() => {
+                    router.push("https://chat.whatsapp.com/GpFDCuaVtbHLCegg9Okp2D");
+                  }}
                 >
                   Join
                 </Button>
@@ -210,6 +215,9 @@ function MMC() {
                     borderRadius: "5px",
                     color: "#fff",
                     background: "rgba(255,255,255,0.2)"
+                  }}
+                  onClick={() => {
+                    router.push("https://chat.whatsapp.com/GpFDCuaVtbHLCegg9Okp2D");
                   }}
                 >
                   Join
@@ -371,7 +379,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      Mcardy
                     </Typography>
                     <Typography
                       sx={{
@@ -391,7 +399,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      Trading has never been easier
                     </Typography>
                   </Grid>
                 </Grid>
@@ -418,7 +426,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      CK
                     </Typography>
                     <Typography
                       sx={{
@@ -427,7 +435,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      My first $1000
                     </Typography>
                   </Grid>
                   <Grid item xs={12} sx={{ p: 2 }}>
@@ -438,7 +446,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      Let's see where this goes 
                     </Typography>
                   </Grid>
                 </Grid>
@@ -465,7 +473,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      John Doe
+                      Jane
                     </Typography>
                     <Typography
                       sx={{
@@ -474,7 +482,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      I made $4000 in 2 weeks
                     </Typography>
                   </Grid>
                   <Grid item xs={12} sx={{ p: 2 }}>
@@ -485,7 +493,7 @@ function MMC() {
                         fontWeight: "500"
                       }}
                     >
-                      I made $1000 in 2 weeks
+                      to the moon.
                     </Typography>
                   </Grid>
                 </Grid>
