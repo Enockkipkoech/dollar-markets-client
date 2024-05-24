@@ -180,29 +180,43 @@ export const GET_COINS = gql`
 export const CREATE_TRANSACTION_MUTATION = gql`
   mutation CreateTransaction($data: TransactionCreateInput) {
     createTransaction(data: $data) {
-      id
-      invoiceNumber
-      paymentSecureId
-      phone
-      type
-      sender {
+      message
+      success
+      transaction {
         id
+        invoiceNumber
+        paymentSecureId
+        phone
+        type
+        sender {
+          id
+        }
+        senderId
+        receiver {
+          id
+        }
+        receiverId
+        receiverAddress
+        amount
+        amountReceived
+        fiat {
+          id
+        }
+        fiatId
+        coin {
+          id
+        }
+        coinId
+        paymentMethod {
+          id
+        }
+        paymentMethodId
+        status
+        paymentUrl
+        note
+        createdAt
+        updatedAt
       }
-      senderId
-      receiver {
-        id
-      }
-      receiverId
-      receiverAddress
-      amount
-      fiat {
-        symbol
-      }
-      fiatId
-      coinId
-      status
-      createdAt
-      updatedAt
     }
   }
 `;
@@ -217,11 +231,10 @@ export const GET_TRANSACTION = gql`
       type
       sender {
         id
-        firstName
       }
       senderId
       receiver {
-        phone
+        id
       }
       receiverId
       receiverAddress
@@ -231,8 +244,17 @@ export const GET_TRANSACTION = gql`
         id
       }
       fiatId
+      coin {
+        id
+      }
       coinId
+      paymentMethod {
+        id
+      }
+      paymentMethodId
       status
+      paymentUrl
+      note
       createdAt
       updatedAt
     }
