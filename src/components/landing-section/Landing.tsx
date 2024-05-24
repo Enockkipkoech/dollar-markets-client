@@ -26,7 +26,7 @@ const Landing = () => {
     {
       image: "/landing/earn.svg",
       title: "Earning",
-      text: "Turn your skills into cash. Find work or get paid instantly with P2P.",
+      text: "Turn your skills into cash. Find work and earn ",
     },
     {
       image: "/landing/growing.svg",
@@ -177,7 +177,7 @@ const Landing = () => {
         </Box>
         <br />
         {data.map((item: any, index: any) => (
-          <LandingCardContainer key={index} style={{ width: "80%" }}>
+          <LandingCardContainer key={index} style={{ width: "90%" }}>
             <img src={item.image} alt="profile" />
             <Box
               style={{
