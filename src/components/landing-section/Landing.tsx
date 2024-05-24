@@ -20,6 +20,7 @@ import Link from "next/link";
 import HeadMetaData from "../headMetadata";
 import OtpModal from "../modals/otpModal";
 import { BlueButton } from "@/styles/Buttons";
+
 const Landing = () => {
   const router = useRouter();
   const data = [
@@ -71,7 +72,6 @@ const Landing = () => {
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
-  
 
   return (
     <>
@@ -176,35 +176,37 @@ const Landing = () => {
           <img src="/landing/lpic.png" alt="picture" />
         </Box>
         <br />
-        {data.map((item: any, index: any) => (
-          <LandingCardContainer key={index} style={{ width: "90%" }}>
-            <img src={item.image} alt="profile" />
-            <Box
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                width: "236px",
-                gap: "5px",
-                justifyContent: "start",
-                alignItems: "start",
-                height: "100%",
-              }}
-            >
-              <span className="title">{item.title}</span>
-              <span
+        <Box sx={{ paddingY: 3 }}>
+          {data.map((item: any, index: any) => (
+            <LandingCardContainer key={index} style={{ width: "80%" }}>
+              <img src={item.image} alt="profile" />
+              <Box
                 style={{
-                  fontSize: "12px",
-                  fontWeight: "400",
-                  color: "#6C6C6C",
-                  textAlign: "start",
-                  fontFamily: "Inter",
+                  display: "flex",
+                  flexDirection: "column",
+                  width: "236px",
+                  gap: "5px",
+                  justifyContent: "start",
+                  alignItems: "start",
+                  height: "100%",
                 }}
               >
-                {item.text}
-              </span>
-            </Box>
-          </LandingCardContainer>
-        ))}
+                <span className="title">{item.title}</span>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: "400",
+                    color: "#6C6C6C",
+                    textAlign: "start",
+                    fontFamily: "Inter",
+                  }}
+                >
+                  {item.text}
+                </span>
+              </Box>
+            </LandingCardContainer>
+          ))}
+        </Box>
 
         <Box
           style={{
@@ -230,19 +232,28 @@ const Landing = () => {
         <FooterFlexRow>
           <img src="/Logo.svg" alt="logo" />
           <FooterFlexColumn>
-            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/about-us')}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/about-us")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
                 About Us
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/policy')}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/policy")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
                 Cookie Policy
               </FooterText>
               <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
             </FooterFlexRow>
-            <FooterFlexRow style={{ cursor: "pointer" }} onClick={() => router.push('/privacy')}>
+            <FooterFlexRow
+              style={{ cursor: "pointer" }}
+              onClick={() => router.push("/privacy")}
+            >
               <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
                 Privacy Policy
               </FooterText>
