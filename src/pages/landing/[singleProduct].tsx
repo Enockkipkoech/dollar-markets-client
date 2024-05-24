@@ -1,10 +1,6 @@
 import React from "react";
 import DefaultLayout from "@/components/layouts";
-import {
-  FlexRow,
-  LandingBtn,
-  TableWrapper,
-} from "@/styles/landing-styles";
+import { FlexRow, LandingBtn, TableWrapper } from "@/styles/landing-styles";
 import { Box } from "@mui/material";
 // import CloseIcon from "@mui/icons-material/Close";
 import { MarketAggregator } from "@/components/landing-section";
@@ -15,24 +11,11 @@ const Product = () => {
   const router = useRouter();
   const currentDate = new Date();
 
-  // Get hours and minutes
-  const hours = currentDate.getHours();
-  const minutes = currentDate.getMinutes();
-
-  // Format hours to 12-hour format
-  const formattedHours = hours > 12 ? hours - 12 : hours;
-  const ampm = hours >= 12 ? "pm" : "am";
-
-  // Format minutes to two digits
-  const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
-
-  // Construct the timestamp string
-  const timestamp = `Today at ${formattedHours}:${formattedMinutes}${ampm}`;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "20px", mt: "4%" }}>
         <CommonCard />
-       
+
         <MarketAggregator />
         <TableWrapper sx={{ boxShadow: 2, borderRadius: "10px", p: "10px" }}>
           <FlexRow style={{ width: "100%" }}>
@@ -40,22 +23,13 @@ const Product = () => {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: "10px",
+                gap: "10px"
               }}
             >
               {/* <LandingBtn>Attention</LandingBtn> */}
               <LandingBtn>News</LandingBtn>
             </Box>
-            {/* <Button>
-              <CloseIcon
-                sx={{
-                  color: "#0063F5",
-                  width: "24px",
-                  cursor: "pointer",
-                  borderRadius: "50%",
-                }}
-              />
-            </Button> */}
+          
           </FlexRow>
           <Box
             sx={{ width: "100%", borderBottom: "0.5px solid #DCD9CE" }}
@@ -71,7 +45,7 @@ const Product = () => {
               width: "100%",
               display: "flex",
               alignItems: "center",
-              justifyContent: "right",
+              justifyContent: "right"
             }}
           >
             <LandingBtn
