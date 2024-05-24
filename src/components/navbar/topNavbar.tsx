@@ -19,7 +19,7 @@ const TopNavbar = () => {
           sx={{
             display: "flex",
             alignItems: "center",
-            gap: "20px"
+            gap: "20px",
           }}
         >
           <Image
@@ -36,7 +36,7 @@ const TopNavbar = () => {
             alt="menu icon"
             width={20}
             height={20}
-            onClick={() => router.push("/instant-pay/ip2p")}
+            onClick={() => router.push("/wallet")}
           />
 
           <Image

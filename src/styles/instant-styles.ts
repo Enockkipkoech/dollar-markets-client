@@ -1,5 +1,5 @@
 import { Margin } from "@mui/icons-material";
-import { Box, Button, styled } from "@mui/material";
+import { Box, Button, keyframes, styled } from "@mui/material";
 import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
@@ -277,6 +277,13 @@ export const OrderCreatedContainer = styled(Box)(() => ({
   },
 }));
 
+// Define the shake keyframes
+const shake = keyframes`
+0%, 100% { transform: rotate(0); }
+50% { transform: rotate(1deg); }
+50% { transform: rotate(-1deg); }
+`;
+
 export const ViewSellerBtn = styled(Button)(() => ({
   textTransform: "none",
   color: "#000E08",
@@ -287,6 +294,7 @@ export const ViewSellerBtn = styled(Button)(() => ({
   svg: {
     marginLeft: "5px",
   },
+  animation: `${shake} 0.8s ease-in-out infinite`,
   ":hover": {
     background: "#F2F7FB",
   },

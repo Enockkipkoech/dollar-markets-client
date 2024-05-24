@@ -355,7 +355,17 @@ const TableContent: React.FC<TableContentProps> = ({
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell component="th" scope="row">
-                    <Box>{row.icon}</Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        width: "30px",
+                        height: "30px",
+                        borderRadius: "50%",
+                      }}
+                    >
+                      {row.icon}
+                    </Box>
                   </TableCell>
                   <TableCell align="left" scope="row">
                     <Box
