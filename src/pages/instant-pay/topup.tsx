@@ -238,7 +238,7 @@ const Topup = () => {
 
   //refetch transaction data
   useEffect(() => {
-    if (isCompleted) {
+    if (!isCompleted) {
       const interval = setInterval(() => {
         if (adId) {
           refecthTxData();
