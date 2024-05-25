@@ -99,7 +99,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         variables: { phone: registerPhoneNumber },
       });
       const notify = () =>
-        toast.success("Register Successfully, proceed to login with an OTP.");
+        toast.success("Registration Successfully, proceed to login with an OTP.");
       notify();
       setTimeout(() => {
         handleClose();
