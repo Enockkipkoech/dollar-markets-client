@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const PAYMENT_METHODS_QUERY = gql`
-  query PaymentMethods {
+  query Ip2pMethods {
     paymentMethods {
       category
       countryId
@@ -14,7 +14,7 @@ export const PAYMENT_METHODS_QUERY = gql`
   }
 `;
 export const ADVERTSIMENTS__QUERY = gql`
-  query Advertisements {
+  query Ip2pAdvertisements {
     ads {
       id
       advertiser {
@@ -92,7 +92,7 @@ export const ADVERTSIMENTS__QUERY = gql`
 `;
 
 export const GET_SINGLE_AD = gql`
-  query AdvertisementsSingle($where: AdWhereUniqueInput!) {
+  query Ip2pAdvertisementsSingle($where: AdWhereUniqueInput!) {
     ad(where: $where) {
       advertiser {
         id
@@ -155,6 +155,107 @@ export const GET_SINGLE_AD = gql`
       price
       side
       terms
+      updatedAt
+    }
+  }
+`;
+
+export const GET_COINS = gql`
+  query Ip2pAdvertisementsGetCoins {
+    coins {
+      id
+      name
+      symbol
+      networkId
+      network {
+        id
+      }
+      status
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const CREATE_TRANSACTION_MUTATION = gql`
+  mutation Ip2pCreateTransaction($data: TransactionCreateInput) {
+    createTransaction(data: $data) {
+      message
+      success
+      transaction {
+        id
+        invoiceNumber
+        paymentSecureId
+        phone
+        type
+        sender {
+          id
+        }
+        senderId
+        receiver {
+          id
+        }
+        receiverId
+        receiverAddress
+        amount
+        amountReceived
+        fiat {
+          id
+        }
+        fiatId
+        coin {
+          id
+        }
+        coinId
+        paymentMethod {
+          id
+        }
+        paymentMethodId
+        status
+        paymentUrl
+        note
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;
+
+export const GET_TRANSACTION = gql`
+  query Ip2pTransaction($where: TransactionWhereUniqueInput) {
+    transaction(where: $where) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      sender {
+        id
+      }
+      senderId
+      receiver {
+        id
+      }
+      receiverId
+      receiverAddress
+      amount
+      amountReceived
+      fiat {
+        id
+      }
+      fiatId
+      coin {
+        id
+      }
+      coinId
+      paymentMethod {
+        id
+      }
+      paymentMethodId
+      status
+      paymentUrl
+      note
+      createdAt
       updatedAt
     }
   }

@@ -175,7 +175,7 @@ const TraderSingle = () => {
   };
 
   return (
-    <DefaultLayout pageTitle="Dollar Markets Pro | trader ">
+    <DefaultLayout pageTitle="Dollar App Pro | trader ">
       <OurProTradersWrapper sx={{ padding: "20px 25x", position: "relative" }}>
         <ProTraderCard sx={{ mt: "20px" }}>
           <Box

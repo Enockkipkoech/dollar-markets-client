@@ -1,5 +1,5 @@
 import { Margin } from "@mui/icons-material";
-import { Box, Button, styled } from "@mui/material";
+import { Box, Button, keyframes, styled } from "@mui/material";
 import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
@@ -119,11 +119,14 @@ export const AdContainer = styled(Box)(() => ({
 }));
 
 export const AdCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
   background: "#FFFFFF",
   width: "100%",
-  minHeight: "124px",
+  // minHeight: "124px",
+  height: "auto",
   borderRadius: "8px",
-  padding: "10px 12px",
+  padding: "10px 12px 20px 10px",
   ".ad-user-icon": {
     display: "flex",
     alignItems: "center",
@@ -274,6 +277,13 @@ export const OrderCreatedContainer = styled(Box)(() => ({
   },
 }));
 
+// Define the shake keyframes
+const shake = keyframes`
+0%, 100% { transform: rotate(0); }
+50% { transform: rotate(1deg); }
+50% { transform: rotate(-1deg); }
+`;
+
 export const ViewSellerBtn = styled(Button)(() => ({
   textTransform: "none",
   color: "#000E08",
@@ -284,6 +294,7 @@ export const ViewSellerBtn = styled(Button)(() => ({
   svg: {
     marginLeft: "5px",
   },
+  animation: `${shake} 0.8s ease-in-out infinite`,
   ":hover": {
     background: "#F2F7FB",
   },

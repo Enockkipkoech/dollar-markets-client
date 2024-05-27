@@ -6,7 +6,7 @@ import {
   BlackTypo,
   BoldTypo,
   CardWhiteTypo,
-  GreyTypo
+  GreyTypo,
 } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
@@ -23,7 +23,7 @@ const Amount = () => {
         <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
           <CardWhiteTypo>Welcome,</CardWhiteTypo>
           <BigWhiteTypo sx={{ mt: "4%" }}>
-            Dollar Markets savings account
+            Grow your Money
           </BigWhiteTypo>
           <Box
             sx={{ display: "flex", justifyContent: "space-between", mt: "4%" }}
@@ -42,7 +42,7 @@ const Amount = () => {
             display: "flex",
             borderRadius: "12px",
             boxShadow: "rgba(0, 0, 0, 0.075)",
-            justifyContent: "space-between"
+            justifyContent: "space-between",
           }}
         >
           <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
@@ -80,14 +80,14 @@ const Amount = () => {
                       alignItems: "center",
                       gap: 1,
                       borderLeft: "0.5px solid #DCD9CE",
-                      paddingLeft: "7px"
+                      paddingLeft: "7px",
                     }}
                   >
                     <GreyTypo>Copy</GreyTypo>
                     <ContentCopyIcon />
                   </Box>
                 </InputAdornment>
-              )
+              ),
             }}
           />
         </Box>
@@ -106,14 +106,14 @@ const Amount = () => {
                       alignItems: "center",
                       gap: 1,
                       borderLeft: "0.5px solid #DCD9CE",
-                      paddingLeft: "7px"
+                      paddingLeft: "7px",
                     }}
                   >
                     <GreyTypo>Copy</GreyTypo>
                     <ContentCopyIcon />
                   </Box>
                 </InputAdornment>
-              )
+              ),
             }}
           />
         </Box>
@@ -122,7 +122,7 @@ const Amount = () => {
             position: "absolute",
             width: "98%",
             margin: "auto",
-            bottom: 75
+            bottom: 75,
           }}
         >
           <BasicModal />

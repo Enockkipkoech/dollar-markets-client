@@ -10,28 +10,11 @@ import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 function Select() {
   const article_data = [
     {
-      title: "Copy trading",
+      title: "ip2p",
       description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
-      image: "/landing/image.png",
-    },
-    {
-      title: "Save and earn",
-      description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
-      image: "/landing/image.png",
-    },
-    {
-      title: "OTC Exchange",
-      description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
-      image: "/landing/image.png",
-    },
-    {
-      title: "Stock Trading",
-      description:
-        "Mimic our pro expert traders, earn with dollar markets... Easy follow, smart trades.",
-      image: "/landing/image.png",
+        "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
+      image: "https://source.unsplash.com/1000x1000/?binance",
+      lnk: "/instant-pay/ip2p",
     },
   ];
   return (
@@ -52,7 +35,7 @@ function Select() {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar Markets savings account
+              Grow your Money
             </BigWhiteTypo>
             <Box
               sx={{
@@ -61,14 +44,18 @@ function Select() {
                 mt: "4%",
               }}
             >
-              <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
-                Save and earn
-              </WhiteButton>
               <Image src="/dollar.png" width={74} height={41} alt="" />
             </Box>
           </Box>
           <br />
-          <Box sx={{ boxShadow: 3, paddingTop: 2, borderRadius: "10px", mb: "1rem" }}>
+          <Box
+            sx={{
+              boxShadow: 3,
+              paddingTop: 2,
+              borderRadius: "10px",
+              mb: "1rem",
+            }}
+          >
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Box sx={{ width: "20%" }}>
                 <Image
@@ -87,7 +74,7 @@ function Select() {
                     fontFamily: "Inter",
                   }}
                 >
-                  $789,996.00
+                  KES {Number(0.0).toFixed(2)}
                 </Typography>
                 <Typography
                   sx={{
@@ -97,7 +84,7 @@ function Select() {
                     fontFamily: "Inter",
                   }}
                 >
-                  $789,996.00
+                  Saving Balance
                 </Typography>
               </Box>
             </Box>
@@ -112,14 +99,14 @@ function Select() {
                 style={{ width: "95%", borderColor: "#DCD9CE", opacity: "0.2" }}
               />
             </Box>
-            <Grid container>
+            {/* <Grid container>
               <Grid item xs={3} sx={{ p: 2 }}>
                 <Box sx={{ width: "100%" }}>
                   <Typography
                     sx={{
                       color: "#0063F5",
                       fontWeight: "500",
-                      fontSize: "12px",
+                      fontSize: "10px",
                       fontFamily: "Inter",
                     }}
                   >
@@ -143,7 +130,7 @@ function Select() {
                     sx={{
                       color: "#0063F5",
                       fontWeight: "500",
-                      fontSize: "12px",
+                      fontSize: "10px",
                       fontFamily: "Inter",
                     }}
                   >
@@ -161,13 +148,13 @@ function Select() {
                   </Typography>
                 </Box>
               </Grid>
-              <Grid item xs={3} sx={{ p: 2 }}>
+              <Grid item xs={4} sx={{ p: 2 }}>
                 <Box sx={{ width: "80%" }}>
                   <Typography
                     sx={{
                       color: "#0063F5",
                       fontWeight: "500",
-                      fontSize: "12px",
+                      fontSize: "10px",
                       fontFamily: "Inter",
                     }}
                   >
@@ -191,7 +178,7 @@ function Select() {
                     sx={{
                       color: "#0063F5",
                       fontWeight: "500",
-                      fontSize: "12px",
+                      fontSize: "10px",
                       fontFamily: "Inter",
                     }}
                   >
@@ -209,18 +196,19 @@ function Select() {
                   </Typography>
                 </Box>
               </Grid>
-            </Grid>
+            </Grid> */}
           </Box>
           {article_data.map((item, index) => {
             return (
               <>
                 <LandingCardContainer key={index}>
                   <Image
-                    src="/landing/image.png"
+                    src={item.image}
                     alt="profile"
                     width={140}
                     height={140}
                     priority
+                    style={{ borderRadius: "10px" }}
                   />
                   <Box
                     style={{
@@ -229,6 +217,7 @@ function Select() {
                       gap: "7px",
                       justifyContent: "start",
                       alignItems: "start",
+                      width: "100%",
                     }}
                   >
                     <span
@@ -238,16 +227,20 @@ function Select() {
                         color: "#415156",
                         fontWeight: "500",
                         fontFamily: "Inter",
+                        width: "100%",
                       }}
                     >
                       {item.title}
                     </span>
                     <span
                       className="landing-text"
-                      style={{ fontSize: "12px", fontFamily: "Inter" }}
+                      style={{
+                        fontSize: "12px",
+                        fontFamily: "Inter",
+                        width: "100%",
+                      }}
                     >
-                      Mimic our pro expert traders, earn with dollar markets...
-                      Easy follow, smart trades.
+                      {item.description}
                     </span>
                     <BlueButton
                       sx={{
@@ -259,10 +252,10 @@ function Select() {
                         paddingX: "14px",
                         "&:hover": {
                           backgroundColor: "#0063F5",
-                        }
+                        },
                       }}
                       onClick={() => {
-                        router.push("/copytrading/home");
+                        router.push("/instant-pay/ip2p");
                       }}
                     >
                       View More
