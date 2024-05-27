@@ -10,10 +10,12 @@ import { FlexRow, SliderContainer } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
 import {
   ArticleCategoryDescription,
-  SubTitle
+  SubTitle,
 } from "@/pages/Content/Read/[title]";
 import { GET_CRYPTO_RATES } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
+import { EXPLORE_NEWS_QUERY, EXPLORE_TOKENS_QUERY } from "@/queries/explore";
+import { formattedNumber } from "./../../utils";
 interface CryptoRate {
   id: string;
   market: string;
@@ -26,7 +28,7 @@ const TimeText = styled(Typography)({
   fontWeight: "400",
   color: "#777777",
   lineHeight: "10px",
-  marginBottom: "5px"
+  marginBottom: "5px",
 });
 
 const ButtonStyle = styled(Box)({
@@ -37,7 +39,7 @@ const ButtonStyle = styled(Box)({
   fontWeight: "400",
   padding: "2px 4px",
   fontFamily: "Inter",
-  cursor: "pointer"
+  cursor: "pointer",
 });
 
 const Explore = () => {
@@ -45,35 +47,44 @@ const Explore = () => {
     data: RatesCountries,
     refetch: refetchCryptoRates,
     loading: cryptoRatesLoading,
-    error: cryptoRatesError
+    error: cryptoRatesError,
   } = useQuery(GET_CRYPTO_RATES);
   // const [cryptoRates, setCryptoRates] = useState<CryptoRate[]>([]);
 
+  const {
+    data: tokens,
+    loading: tokensLoading,
+    error: tokensError,
+  } = useQuery(EXPLORE_TOKENS_QUERY);
+
+  const {
+    data: news,
+    loading: newsLoading,
+    error: newsError,
+  } = useQuery(EXPLORE_NEWS_QUERY);
+
   const router = useRouter();
   const image = "https://source.unsplash.com/100x100";
-  // useEffect(() => {
+  // useEffect(() => {r
   //   if (RatesCountries && RatesCountries.RatesCountries) {
   //     setCryptoRates(RatesCountries.cryptoRate);
   //   }
   //   refetchCryptoRates();
   // }, [RatesCountries]);
 
-  if (cryptoRatesLoading)
+  if (tokensLoading)
     return (
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          marginTop: "50%"
+          marginTop: "50%",
         }}
       >
         <CircularProgress />
       </Box>
     );
-  if (cryptoRatesError) return <p>Error </p>;
-
-  const cryptodata = RatesCountries.cryptoRates;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", mt: "4%" }}>
@@ -86,23 +97,18 @@ const Explore = () => {
               backgroundImage: `url("/gmc_frame.png")`,
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
-              backgroundPosition: "center"
+              backgroundPosition: "center",
             }}
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
-            <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar Markets Savings Account
-            </BigWhiteTypo>
+            <BigWhiteTypo sx={{ mt: "4%" }}>Explore Dollar App</BigWhiteTypo>
             <Box
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
-                mt: "4%"
+                mt: "4%",
               }}
             >
-              <WhiteButton sx={{ height: "30px", alignSelf: "self-end" }}>
-                Explore
-              </WhiteButton>
               <Image src="/dollar.png" width={74} height={41} alt="" />
             </Box>
           </Box>
@@ -111,39 +117,41 @@ const Explore = () => {
           sx={{
             paddingLeft: "2%",
             marginTop: "10px",
-            paddingX: "10px"
+            paddingX: "10px",
           }}
         >
           <SliderContainer>
-            {cryptodata.map((item: CryptoRate) => (
+            {tokens?.trendingTokens.map((item: any) => (
               <ProTraderCard
-                key={item.id}
+                key={item.symbol}
                 sx={{
                   width: "400px",
-                  padding: "10px 7px"
+                  padding: "10px 7px",
                 }}
               >
                 <FlexRow>
                   <span className="number-text">
-                    {item.price.toLocaleString("en-US")}
+                    {formattedNumber(Number(item.price))}
                   </span>
                   <img src="/landing/icon.svg" alt="profile" />
                 </FlexRow>
                 <FlexRowItems style={{ marginTop: "6px", gap: "25px" }}>
-                  <span className="btc-text">{item.market}</span>
+                  <span className="btc-text">{item.symbol}</span>
                   <span
                     className="deviation-text"
                     style={{
                       color:
-                        item.percentageChange > 0 ? "deviation-text" : "#DD4B4B"
+                        item.percent_change_24h > 0
+                          ? "deviation-text"
+                          : "#DD4B4B",
                     }}
                   >
-                    {item.percentageChange > 0 ? "+" : "-"}
-                    {item.percentageChange}%
+                    {item.percent_change_24h > 0 ? "+" : "-"}
+                    {Number(item.percent_change_24h).toFixed(5)}%
                   </span>
                 </FlexRowItems>
                 <FlexRow style={{ marginTop: "1rem" }}>
-                  {item.percentageChange > 0 ? (
+                  {item.percent_change_24h > 0 ? (
                     <img src="/landing/trade-graph.svg" alt="" />
                   ) : (
                     <img src="/landing/trade-graph2.svg" alt="" />
@@ -165,28 +173,30 @@ const Explore = () => {
               width: "100%",
               fontFamily: "Inter",
               marginBottom: "20px",
-              border: "none"
+              border: "none",
             }}
           >
             Top Traders
           </Box>
 
           <SliderContainer>
-            <ProTraderCard style={{ width: "300px" }}>
+            <ProTraderCard
+              style={{ width: "50px !important" }}
+            >
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
                   <img src={image} alt="profile" />
                   <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                    <Box className="name">Smith Doe</Box>
+                    <Box className="name">Daniel</Box>
                     <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                       <Box className="followers">10 followers</Box>
                       <div className="gray-tag-box">
-                        <span className="green_text">10%</span>
+                        <span className="green_text">89.65%</span>
                       </div>
                     </FlexRowItems>
                   </FlexColumnItems>
                 </FlexRowItems>
-                <BlueButton
+                {/* <BlueButton
                   sx={{
                     width: "52px",
                     m: 0,
@@ -196,7 +206,7 @@ const Explore = () => {
                   onClick={() => router.push("/copytrading/super")}
                 >
                   View
-                </BlueButton>
+                </BlueButton> */}
               </Box>
 
               <FlexRowItems
@@ -204,17 +214,17 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between"
+                  justifyContent: "space-between",
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                     <span style={{ fontSize: "9px" }}>ROI</span>
                     <span className="gray-tag-box" style={{ fontSize: "9px" }}>
-                      24hrs
+                      3 months
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">26 wins</span>
                 </FlexColumnItems>
 
                 {/*TODO: implement a line & area chart*/}
@@ -227,7 +237,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px"
+                  mt: "15px",
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -237,12 +247,12 @@ const Explore = () => {
                       24hrs
                     </span>
                   </FlexRowItems>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">1 breakeven</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
                   <span style={{ fontSize: "9px" }}>Drawdown</span>
-                  <span className="green_text">+75.5%</span>
+                  <span className="green_text">3 losses</span>
                 </FlexColumnItems>
 
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -251,35 +261,33 @@ const Explore = () => {
                 </FlexColumnItems>
               </FlexRowItems>
             </ProTraderCard>
-            <ProTraderCard style={{ width: "100%" }}>
+            <ProTraderCard
+              style={{ width: "350px !important" }}
+            >
               <Box className="trader" sx={{ minHeight: "32px" }}>
                 <FlexRowItems>
                   <img src={image} alt="profile" />
                   <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
-                    <Box className="name">Smith Doe</Box>
+                    <Box className="name">Severin</Box>
                     <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
                       <Box className="followers">10 followers</Box>
                       <div className="gray-tag-box">
-                        <span
-                          className="green_text"
-                          style={{ color: "#0063F5" }}
-                        >
-                          10%
-                        </span>
+                        <span className="green_text">100%</span>
                       </div>
                     </FlexRowItems>
                   </FlexColumnItems>
                 </FlexRowItems>
-                <BlueButton
+                {/* <BlueButton
                   sx={{
                     width: "52px",
                     m: 0,
                     height: "100%",
                     ":hover": { background: "#0063F5" }
                   }}
+                  onClick={() => router.push("/copytrading/super")}
                 >
                   View
-                </BlueButton>
+                </BlueButton> */}
               </Box>
 
               <FlexRowItems
@@ -287,7 +295,30 @@ const Explore = () => {
                   height: "50px",
                   alignItems: "center",
                   padding: "0 10px",
-                  justifyContent: "space-between"
+                  justifyContent: "space-between",
+                }}
+              >
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
+                    <span style={{ fontSize: "9px" }}>ROI</span>
+                    <span className="gray-tag-box" style={{ fontSize: "9px" }}>
+                      3 months
+                    </span>
+                  </FlexRowItems>
+                  <span className="green_text">19 wins</span>
+                </FlexColumnItems>
+
+                {/*TODO: implement a line & area chart*/}
+                <Box sx={{ width: "152px", height: "40px" }}>
+                  <img src="/traders/graphs.svg" alt="" />
+                </Box>
+              </FlexRowItems>
+
+              <FlexRowItems
+                sx={{
+                  padding: "0 10px",
+                  justifyContent: "space-between",
+                  mt: "15px",
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -295,6 +326,64 @@ const Explore = () => {
                     <span style={{ fontSize: "9px" }}>ROI</span>
                     <span className="gray-tag-box" style={{ fontSize: "9px" }}>
                       24hrs
+                    </span>
+                  </FlexRowItems>
+                  <span className="green_text">1 breakeven</span>
+                </FlexColumnItems>
+
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <span style={{ fontSize: "9px" }}>Drawdown</span>
+                  <span className="green_text">0 losses</span>
+                </FlexColumnItems>
+
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <span style={{ fontSize: "9px" }}>AUM</span>
+                  <span className="green_text">KES 6,500.00</span>
+                </FlexColumnItems>
+              </FlexRowItems>
+            </ProTraderCard>
+            <ProTraderCard
+              style={{ width: "350px !important" }}
+            >
+              <Box className="trader" sx={{ minHeight: "32px" }}>
+                <FlexRowItems>
+                  <img src={image} alt="profile" />
+                  <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
+                    <Box className="name">Daniel</Box>
+                    <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
+                      <Box className="followers">10 followers</Box>
+                      <div className="gray-tag-box">
+                        <span className="green_text">89.65%</span>
+                      </div>
+                    </FlexRowItems>
+                  </FlexColumnItems>
+                </FlexRowItems>
+                {/* <BlueButton
+                  sx={{
+                    width: "52px",
+                    m: 0,
+                    height: "100%",
+                    ":hover": { background: "#0063F5" }
+                  }}
+                  onClick={() => router.push("/copytrading/super")}
+                >
+                  View
+                </BlueButton> */}
+              </Box>
+
+              <FlexRowItems
+                sx={{
+                  height: "50px",
+                  alignItems: "center",
+                  padding: "0 10px",
+                  justifyContent: "space-between",
+                }}
+              >
+                <FlexColumnItems sx={{ gap: "5px" }}>
+                  <FlexRowItems sx={{ alignItems: "center", gap: "10px" }}>
+                    <span style={{ fontSize: "9px" }}>ROI</span>
+                    <span className="gray-tag-box" style={{ fontSize: "9px" }}>
+                      3 months
                     </span>
                   </FlexRowItems>
                   <span className="green_text">+75.5%</span>
@@ -310,7 +399,7 @@ const Explore = () => {
                 sx={{
                   padding: "0 10px",
                   justifyContent: "space-between",
-                  mt: "15px"
+                  mt: "15px",
                 }}
               >
                 <FlexColumnItems sx={{ gap: "5px" }}>
@@ -345,7 +434,7 @@ const Explore = () => {
               color: "#0063F5",
               textAlign: "left",
               width: "100%",
-              fontFamily: "Inter"
+              fontFamily: "Inter",
             }}
           >
             Trends
@@ -356,65 +445,46 @@ const Explore = () => {
             {/* TODO:creating tabs containg three heading, "All, Binance, USD?JPY" */}
             All
           </Box>
-          <hr />
-          <br />
-          <SubTitle>Italy trade balance EU dipped from previous </SubTitle>
-          <br />
-          <TimeText>FtxStreet Team. Apr 16:02 EAT</TimeText>
-          <Box sx={{ textAlign: "center" }}>
-            <img src="/mic.svg" alt="profile" style={{ width: "100%" }} />
-          </Box>
-          <br />
-          <ArticleCategoryDescription>
-            Podcasts come in various formats, including interviews, solo
-            monologues, panel discussions, and narrative storytelling.
-            Experiment with different formats to find what resonates most with
-            you.
-          </ArticleCategoryDescription>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-start",
-              marginTop: "10px",
-              marginBottom: "10px",
-              gap: "10px"
-            }}
-          >
-            <ButtonStyle>Copy Trading</ButtonStyle>
-            <ButtonStyle>Save to earn</ButtonStyle>
-            <ButtonStyle>Locked Saving</ButtonStyle>
-          </Box>
-          <hr />
-          <br />
-          <SubTitle>Italy trade balance EU dipped from previous </SubTitle>
-          <br />
-          <TimeText>FtxStreet Team. Apr 16:02 EAT</TimeText>
-          <Box sx={{ textAlign: "center" }}>
-            <img src="/mic.svg" alt="profile" style={{ width: "100%" }} />
-          </Box>
-          <br />
-          <ArticleCategoryDescription>
-            Podcasts come in various formats, including interviews, solo
-            monologues, panel discussions, and narrative storytelling.
-            Experiment with different formats to find what resonates most with
-            you.
-          </ArticleCategoryDescription>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-start",
-              marginTop: "10px",
-              marginBottom: "10px",
-              gap: "10px"
-            }}
-          >
-            <ButtonStyle>Copy Trading</ButtonStyle>
-            <ButtonStyle>Save to earn</ButtonStyle>
-            <ButtonStyle>Locked Saving</ButtonStyle>
-          </Box>
-          <hr />
+          {newsLoading ? (
+            <CircularProgress />
+          ) : (
+            news.news.map((item: any) => (
+              <a href={item.link} target="_blank">
+                <hr />
+                <br />
+                <SubTitle>{item.title}</SubTitle>
+                <br />
+                <Box sx={{ textAlign: "center" }}>
+                  <img
+                    src={item.imageUrl}
+                    alt="profile"
+                    style={{
+                      width: "100%",
+                      height: "200px",
+                      borderRadius: "5px",
+                    }}
+                  />
+                </Box>
+                <br />
+                <ArticleCategoryDescription>
+                  {item.description}
+                </ArticleCategoryDescription>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-start",
+                    marginTop: "10px",
+                    marginBottom: "10px",
+                    gap: "10px",
+                  }}
+                >
+                  <ButtonStyle>Read More</ButtonStyle>
+                </Box>
+                <br />
+              </a>
+            ))
+          )}
         </Box>
       </Box>
     </DefaultLayout>

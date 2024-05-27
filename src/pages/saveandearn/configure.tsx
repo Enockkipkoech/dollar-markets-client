@@ -5,7 +5,7 @@ import {
   BigWhiteTypo,
   BlackTypo,
   CardWhiteTypo,
-  GreyTypo
+  GreyTypo,
 } from "@/styles/Typos";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
 import Image from "next/image";
@@ -24,7 +24,7 @@ const Configure = () => {
         <Box sx={{ background: "#0063F5", borderRadius: "12px", p: "5%" }}>
           <CardWhiteTypo>Welcome,</CardWhiteTypo>
           <BigWhiteTypo sx={{ mt: "4%" }}>
-            Dollar Markets savings account
+            Grow your Money
           </BigWhiteTypo>
           <Box
             sx={{ display: "flex", justifyContent: "space-between", mt: "4%" }}
@@ -43,7 +43,7 @@ const Configure = () => {
             display: "flex",
             borderRadius: "12px",
             boxShadow: "rgba(0, 0, 0, 0.075)",
-            justifyContent: "space-between"
+            justifyContent: "space-between",
           }}
         >
           <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>

@@ -30,7 +30,7 @@ const OrderCancelledModal: React.FC<OrderCancelledModalProps> = ({
         justifyContent: "center",
       }}
     >
-      <ClickAwayListener onClickAway={onClose}>
+      {/* <ClickAwayListener onClickAway={onClose}> */}
         <InnerBoxWrapper>
           <ReportSharpIcon sx={{ color: "#0063F5", fontSize: "64px" }} />
           <header>Order Completed!</header>
@@ -42,7 +42,7 @@ const OrderCancelledModal: React.FC<OrderCancelledModalProps> = ({
             UNDERSTOOD
           </BlueButton>
         </InnerBoxWrapper>
-      </ClickAwayListener>
+      {/* </ClickAwayListener> */}
     </Box>
   );
 };

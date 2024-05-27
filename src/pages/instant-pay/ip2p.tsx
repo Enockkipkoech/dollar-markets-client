@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -13,26 +13,57 @@ import {
 import { Box } from "@mui/material";
 import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
 import VerifiedIcon from "@mui/icons-material/Verified";
-import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
+import {
+  ADVERTSIMENTS__QUERY,
+  GET_COINS,
+  PAYMENT_METHODS_QUERY,
+} from "@/queries/ip2p";
 import { useQuery } from "@apollo/client";
 import HandleSelectItems from "@/components/handleSelectItems";
+import { useRouter } from "next/router";
 
 const Ip2p = () => {
+const router=useRouter();
+
   const [tab, setTab] = useState("Buy");
   const [token, setTokens] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
-  const [filterByName, setFilterByName] = useState("");
 
   const isBuy = tab === "Buy";
 
+  // --------Fetch data from the server--------
   const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
     PAYMENT_METHODS_QUERY
   );
-  console.log("paymentData", paymentData);
   const { data: Ads, refetch: refetchAds } = useQuery(ADVERTSIMENTS__QUERY);
-  console.log("Ads", Ads);
+  const { data: Coins, refetch: refetchCoins } = useQuery(GET_COINS);
 
-  //TODO:filter add by side(Buy, Sell) or payment method or token
+  //filter Ad by side(Buy, Sell) or payment method or token
+  const filteredAds = useMemo(() => {
+    return Ads?.ads?.filter(
+      (ad: { coin: any; side: string; paymentMethods: { name: string }[] }) => {
+        // Check if the ad side matches the selected tab (Buy or Sell)
+        const sideMatch = ad.side === tab;
+
+        // Check if the ad's payment methods include the selected payment method
+        const paymentMethodMatch = ad.paymentMethods.some(
+          (method: { name: string }) => method.name === paymentMethod
+        );
+
+        // Check if the ad's coin symbol matches the selected token
+        const tokenMatch = ad.coin.symbol === token;
+
+        // Return true if both conditions are met
+        return (
+          sideMatch &&
+          (token === "" || token === "All coins" || tokenMatch) &&
+          (paymentMethod === "" ||
+            paymentMethod === "All payment methods" ||
+            paymentMethodMatch)
+        );
+      }
+    );
+  }, [Ads, tab, paymentMethod, token]);
 
   const toNativeCurrency = (
     amount: number,
@@ -64,14 +95,15 @@ const Ip2p = () => {
     const interval = setInterval(() => {
       refetchAds();
       refetchPaymentMethods();
+      refetchCoins();
     }, 1000 * 60);
     return () => clearInterval(interval);
-  }, [refetchAds, refetchPaymentMethods]);
+  }, [refetchAds, refetchPaymentMethods, refetchCoins]);
 
   return (
     <DefaultLayout>
       <Ip2pContainer>
-        <h1>P2P</h1>
+        <h1>IP2P</h1>
         <BuySellTabsWrapper>
           {["Buy", "Sell"].map((item) => (
             <BuySellTab
@@ -87,31 +119,37 @@ const Ip2p = () => {
           <HandleSelectItems
             selectItem={token}
             setSelectItem={setTokens}
-            selectDataItems={["USDT", "KES"]}
-            placeholder=""
+            selectDataItems={[
+              "All coins",
+              ...(Coins?.coins?.map(
+                (token: { symbol: string }) => token.symbol
+              ) || []),
+            ]}
+            placeholder="Coins"
           />
 
           <HandleSelectItems
             selectItem={paymentMethod}
             setSelectItem={setPaymentMethod}
             //map through the payment methods
-            selectDataItems={paymentData?.paymentMethods?.map(
-              (method: { name: string }) => {
-                return method.name;
-              }
-            )}
+            selectDataItems={[
+              "All payment methods",
+              ...(paymentData?.paymentMethods?.map(
+                (method: { name: string }) => method.name
+              ) || []),
+            ]}
             placeholder="Payment"
           />
         </ItemsSelectBox>
         <AdContainer>
-          {Ads?.ads?.map((ad: any, index: number) => (
+          {filteredAds?.map((ad: any, index: number) => (
             <AdCard key={index}>
               <FlexRowItems sx={{ alignItems: "center" }}>
                 <Box className="ad-user-icon">
                   <img src={ad.advertiser.photo} alt="" />
                 </Box>
                 <header>{ad.advertiser.username}</header>
-                {ad.advertiser.emailVerified && (
+                {ad.advertiser.phoneVerified && (
                   <VerifiedIcon
                     sx={{
                       display: "flex",
@@ -130,13 +168,15 @@ const Ip2p = () => {
                 }}
               >
                 <Box className="desc">
-                  <p>122 Trades</p>|<p>Completion 99%</p>|
+                  {/* <p>122 Trades</p>|<p>Completion 99%</p>| */}
                   <p>
                     <AccessTimeFilledIcon sx={{ fontSize: "8px" }} />
                     {formatTimeToMinsHourDays(ad.duration)}
                   </p>
                 </Box>
-                <Box className="instant-pay-tag">instant</Box>
+                {ad.duration <= 5 && (
+                  <Box className="instant-pay-tag">instant</Box>
+                )}
               </FlexRowItems>
 
               <FlexRowItems
@@ -169,10 +209,15 @@ const Ip2p = () => {
                         background: isBuy ? "#2EBD85" : "#EF454A",
                       },
                     }}
+                    onClick={() => router.push(`/instant-pay/topup?adId=${ad.id}`)}
                   >
                     {isBuy ? "Buy" : "Sell"}
                   </BuySellBtn>
-                  <Box className="grayFade">MPESA</Box>
+                  {ad.paymentMethods.map((method: any, index: number) => (
+                    <Box className="grayFade" key={index}>
+                      {method.name}
+                    </Box>
+                  ))}
                 </FlexColumnItems>
               </FlexRowItems>
             </AdCard>
