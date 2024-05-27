@@ -1,6 +1,6 @@
 import React from "react";
 import HeadMetaData from "../headMetadata";
-import { BottomNavbar, LandingNav } from "../navbar";
+import { BottomNavbar } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
 import { Container } from "@mui/material";
 import TopNavbar from "../navbar/topNavbar";
