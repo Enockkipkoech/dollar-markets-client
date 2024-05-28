@@ -15,7 +15,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { useQuery } from "@apollo/client";
 import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
 import { FlexRowItems } from "@/styles/account-styles";
-import { GET_FIAT_WALLET_QUERY } from "./../../queries/payment";
+import { GET_FIAT_WALLET_QUERY } from "../../queries/payment";
 
 interface AdsContainerProps {
   isDuration5Less: boolean;
@@ -177,7 +177,7 @@ const Explore = () => {
   });
 
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
+  // if (error) return <p>Error: {error.message}</p>;
 
   return (
     <DefaultLayout>

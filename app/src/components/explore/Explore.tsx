@@ -15,7 +15,7 @@ import {
 import { GET_CRYPTO_RATES } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import { EXPLORE_NEWS_QUERY, EXPLORE_TOKENS_QUERY } from "@/queries/explore";
-import { formattedNumber } from "./../../utils";
+import { formattedNumber } from "../../utils";
 interface CryptoRate {
   id: string;
   market: string;
