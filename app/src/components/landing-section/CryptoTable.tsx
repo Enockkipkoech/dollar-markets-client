@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const commonCellStyle = {
   color: "#111111",
@@ -23,35 +24,35 @@ const CryptoTable = () => {
   const rows = [
     {
       id: 1,
-      icon: "/landing/uganda.svg",
+      icon: "/landing/binance.svg",
       name: "Binance",
-      buy: "-11.48%",
-      sell: "+11.48%",
-      link: "Start Trading"
+      buy: "+11.48%",
+      sell: "-11.48%",
+      link: "https://www.binance.com"
     },
     {
       id: 2,
-      icon: "/landing/uganda.svg",
+      icon: "/landing/bybit.svg",
       name: "Bybit",
-      buy: "-11.48%",
-      sell: "+11.48%",
-      link: "Start Trading"
+      buy: "+11.48%",
+      sell: "-11.48%",
+      link: "https://www.bybit.com"
     },
     {
       id: 3,
-      icon: "/landing/uganda.svg",
+      icon: "/landing/noones.svg",
       name: "Noones",
-      buy: "-11.48%",
-      sell: "+11.48%",
-      link: "Start Trading"
+      buy: "+11.48%",
+      sell: "-11.48%",
+      link: "https://www.noones.com"
     },
     {
       id: 4,
-      icon: "/landing/uganda.svg",
+      icon: "/landing/gate.svg",
       name: "gate io",
-      buy: "-11.48%",
-      sell: "+11.48%",
-      link: "Start Trading"
+      buy: "+11.48%",
+      sell: "-11.48%",
+      link: "https://gate.io"
     }
   ];
   return (
@@ -61,10 +62,10 @@ const CryptoTable = () => {
           <TableRow>
             <TableCell sx={commonCellStyle}></TableCell>
             <TableCell align="left" scope="row" sx={commonCellStyle}>
-              <Box sx={{ width: "50px", border: "1px solid red" }}>Buy</Box>
+              <Box sx={{ width: "50px" }}>Buy</Box>
             </TableCell>
             <TableCell align="left" scope="row" sx={commonCellStyle}>
-              <Box sx={{ width: "50px", border: "1px solid red" }}>Sell</Box>
+              <Box sx={{ width: "50px" }}>Sell</Box>
             </TableCell>
 
             <TableCell sx={commonCellStyle}>
@@ -74,58 +75,62 @@ const CryptoTable = () => {
         </TableHead>
         <TableBody>
           {/* map */}
-          <TableRow sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-            <TableCell component="th" scope="row">
-              <Box
+          {rows.map((row) => (
+            <TableRow key={row.id}>
+              <TableCell component="th" scope="row">
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "start",
+                    gap: "5px"
+                  }}
+                >
+                  <Image
+                    src={row.icon}
+                    alt="icon"
+                    height={20}
+                    width={20}
+                    style={{ borderRadius: "50%" }}
+                  />
+                  {row.name}
+                </Box>
+              </TableCell>
+
+              <TableCell
+                align="left"
                 sx={{
-                  display: "flex",
-                  alignItems: "start",
-                  gap: "5px",
-                  border: "1px solid red"
+                  ...commonCellStyle,
+                  color: "#5ED5A8"
                 }}
               >
-                <Image
-                  src="/landing/uganda.svg"
-                  alt="icon"
-                  height={20}
-                  width={20}
-                  style={{ borderRadius: "50%" }}
-                />
-                Binance
-              </Box>
-            </TableCell>
+                {row.buy}
+              </TableCell>
+              <TableCell
+                align="left"
+                sx={{
+                  ...commonCellStyle,
+                  color: "#E25C5C",
+                  width: "50px"
+                }}
+              >
+                {row.sell}
+              </TableCell>
 
-            <TableCell
-              align="left"
-              sx={{
-                ...commonCellStyle,
-                color: "#5ED5A8"
-              }}
-            >
-              -11.48%
-            </TableCell>
-            <TableCell
-              align="left"
-              sx={{
-                ...commonCellStyle,
-                color: "#E25C5C",
-                width: "50px"
-              }}
-            >
-              +11.48%
-            </TableCell>
-            <TableCell
-              align="left"
-              sx={{
-                ...commonCellStyle,
-                color: "#2752E7",
-                fontSize: "10px"
-                // width: "100px"
-              }}
-            >
-              Start Trading
-            </TableCell>
-          </TableRow>
+              <TableCell
+                align="left"
+                sx={{
+                  ...commonCellStyle,
+                  color: "#2752E7",
+                  fontSize: "10px"
+                  // width: "100px"
+                }}
+              >
+                <Link href={row.link} target="_blank">
+                  Start Trading
+                </Link>
+              </TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </TableContainer>
