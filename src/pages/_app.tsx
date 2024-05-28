@@ -10,7 +10,7 @@ import {
   InMemoryCache,
   HttpLink,
   ApolloLink,
-  split
+  split,
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { Toaster } from "react-hot-toast";
@@ -21,14 +21,14 @@ const httpLinkUsers = new HttpLink({
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://60f0-41-80-119-57.ngrok-free.app/api/rates/graphql"
+  uri: "https://60f0-41-80-119-57.ngrok-free.app/api/rates/graphql",
 });
 const httpLinkPayments = new HttpLink({
   uri: "https://dollarmarkets.xyz/api/payments/graphql",
 });
 
 const httpLinkIp2p = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/ip2p/graphql",
+  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql",
 });
 
 const httpLinkExplore = new HttpLink({
@@ -42,8 +42,8 @@ const authLink = new ApolloLink((operation, forward) => {
 
   operation.setContext({
     headers: {
-      authorization: token ? `Bearer ${token}` : ""
-    }
+      authorization: token ? `Bearer ${token}` : "",
+    },
   });
   return forward(operation);
 });
@@ -138,7 +138,7 @@ const link = split(
 
 const client = new ApolloClient({
   link: link,
-  cache: new InMemoryCache()
+  cache: new InMemoryCache(),
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
