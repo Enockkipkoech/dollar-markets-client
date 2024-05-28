@@ -3,7 +3,7 @@ import DefaultLayout from "@/components/layouts";
 import { FlexRow, LandingBtn, TableWrapper } from "@/styles/landing-styles";
 import { Box, Typography } from "@mui/material";
 // import CloseIcon from "@mui/icons-material/Close";
-import { MarketAggregator } from "@/components/landing-section";
+import { CryptoTable, MarketAggregator } from "@/components/landing-section";
 import { useRouter } from "next/router";
 import CommonCard from "./commonCard";
 import { EXPLORE_NEWS_QUERY } from "@/queries/explore";
@@ -28,16 +28,17 @@ const Product = () => {
   const {
     data: news,
     loading: newsLoading,
-    error: newsError,
+    error: newsError
   } = useQuery(EXPLORE_NEWS_QUERY);
   // Construct the timestamp string
   const timestamp = `Today at ${formattedHours}:${formattedMinutes}${ampm}`;
   return (
     <DefaultLayout>
-      <Box sx={{ background: "#F8F9FA", p: "20px", mt: "4%" }}>
-        <CommonCard />
-
-        <MarketAggregator />
+      <Box sx={{ background: "#F8F9FA", p: "15px", mt: "4%" }}>
+        <CryptoTable />
+        <Box sx={{ marginTop: "20px" }}>
+          <MarketAggregator />
+        </Box>
         {newsLoading ? (
           <SkeletonLoader numberOfSkeletons={3} variant="table" />
         ) : (
@@ -50,7 +51,7 @@ const Product = () => {
                   sx={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "10px",
+                    gap: "10px"
                   }}
                 >
                   {/* <LandingBtn>Attention</LandingBtn> */}
@@ -79,7 +80,7 @@ const Product = () => {
                     style={{
                       width: "100%",
                       height: "200px",
-                      borderRadius: "5px",
+                      borderRadius: "5px"
                     }}
                   />
                 </Box>
@@ -90,7 +91,7 @@ const Product = () => {
                     width: "100%",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "right",
+                    justifyContent: "right"
                   }}
                 >
                   <LandingBtn
