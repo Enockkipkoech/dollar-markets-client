@@ -117,7 +117,6 @@ export const LandingButton = styled("button")(() => ({
   fontSize: "14px",
   fontWeight: "600",
   background: "linear-gradient(145deg, #8F5F8, #B8F5F8)",
-  // boxShadow: "-1px -5px 15px #41465b, 5px 5px 15px #B8F5F8, inset 5px 5px 10px #B8F5F8, inset -5px -5px 10px #B8F5F8",
   transition: "500ms",
  
   "&:hover": {
@@ -139,7 +138,6 @@ export const LandingCardContainer = styled(Box)(() => ({
   justifyContent: "start",
   fontFamily: "Inter",
   gap: "20px",
-  // marginTop: "10px",
   boxShadow:"rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
   padding:"15px",
   borderRadius:"10px",
@@ -157,7 +155,6 @@ export const LandingCardContainer = styled(Box)(() => ({
     fontWeight: "400",
     color: "#6C6C6C",
     textAlign: "start",
-    // lineHeight: "14.52px",
     fontFamily: "Inter",
   },
 }));
