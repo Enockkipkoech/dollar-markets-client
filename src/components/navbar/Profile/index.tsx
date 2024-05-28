@@ -8,14 +8,16 @@ import {
 import CommonInput from "./CommonInput";
 import { UPDATE_USER_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
+import { FaChevronLeft } from "react-icons/fa";
+import { FaRegUser } from "react-icons/fa";
+import { useRouter } from "next/router";
 
 const UserProfile = () => {
   const [
     updateProfile,
     { loading: profileLoading, data: userData, error: profileError },
   ] = useMutation(UPDATE_USER_QUERY);
-
-  console.log("userData", userData);
+  const router = useRouter();
 
   const handleUpdateProfile = async () => {
     try {
@@ -29,8 +31,6 @@ const UserProfile = () => {
           },
         },
       });
-
-      console.log("response", response);
     } catch (error) {
       console.log("error", error);
     }
@@ -39,7 +39,15 @@ const UserProfile = () => {
   return (
     <DefaultLayout>
       <ProfileContainer>
-        <UserAvator>Profile</UserAvator>
+        <Box
+          sx={{ display: "flex", alignItems: "left", width: "100%" }}
+          onClick={() => router.push("/")}
+        >
+          <FaChevronLeft style={{ color: "gray" }} />
+        </Box>
+        <UserAvator>
+          <FaRegUser style={{ fontSize: "70" }} />
+        </UserAvator>
         <Box>
           <CommonInput
             fields={[

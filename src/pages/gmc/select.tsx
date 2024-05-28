@@ -35,7 +35,7 @@ function Select() {
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
             <BigWhiteTypo sx={{ mt: "4%" }}>
-              Dollar App savings account
+              Grow your Money
             </BigWhiteTypo>
             <Box
               sx={{
@@ -255,7 +255,7 @@ function Select() {
                         },
                       }}
                       onClick={() => {
-                        router.push("/copytrading/home");
+                        router.push("/instant-pay/ip2p");
                       }}
                     >
                       View More
