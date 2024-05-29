@@ -14,24 +14,6 @@ export const CurrencyBox = styled(Box)(() => ({
   width: "100%",
 }));
 
-export const CurrencyCard = styled(Box)(() => ({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "space-between",
-  border: "1px solid gray",
-  borderRadius: "10px",
-  width: "180px",
-  padding: "15px",
-}));
-
-export const CurrencyTitle = styled(Box)(() => ({
-  display: "flex",
-  fontFamily: "Montserrat",
-  paddingBottom: "10px",
-  fontSize: "18px",
-  fontWeight: "600",
-}));
-
 export const CurrencyCards = styled(Box)(({ theme }) => ({
   display: "flex",
   overflow: "auto",
@@ -50,18 +32,36 @@ export const CurrencyCards = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const RateTitle = styled(Typography)(() => ({
-  fontFamily: "Montserrat", //Graphik
+export const CurrencyCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-between",
+  border: "1px solid #CFCFCF",
+  borderRadius: "10px",
+  minWidth: "200px",
+  padding: "15px",
+}));
+
+export const CurrencyTitle = styled(Box)(() => ({
+  display: "flex",
+  fontFamily: "Montserrat",
+  paddingBottom: "10px",
+  fontSize: "18px",
   fontWeight: "600",
-  fontSize: "14px",
-  paddingTop: "15px",
+}));
+
+export const RateTitle = styled(Typography)(() => ({
+  fontFamily: "Montserrat",
+  fontWeight: "600",
+  fontSize: "16px",
 }));
 
 export const RateValue = styled(Typography)(() => ({
-  fontFamily: "Montserrat", //Graphik
-  fontWeight: "600",
-  fontSize: "2rem",
-  color: "#3F845F",
+  fontFamily: "Montserrat",
+  fontWeight: "500",
+  fontSize: "11px",
+  color: "#707070",
+  paddingLeft: "5px",
 }));
 
 export const MoneyCard = styled(Box)(() => ({
