@@ -62,7 +62,7 @@ const SelectItems = styled(Select)({
       padding: "0 !important",
     },
     "& .MuiSelect-icon": {
-      // display: "none",
+      display: "none",
     },
   },
 });
