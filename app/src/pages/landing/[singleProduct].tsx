@@ -9,6 +9,7 @@ import CommonCard from "./commonCard";
 import { EXPLORE_NEWS_QUERY } from "@/queries/explore";
 import { useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
+import RatesCardComponent from "@/components/ratesCard";
 
 const Product = () => {
   const router = useRouter();
@@ -22,7 +23,11 @@ const Product = () => {
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "15px", mt: "4%" }}>
-        <CryptoTable />
+        <RatesCardComponent />
+        <Box sx={{ marginTop: "20px" }}>
+          <CryptoTable />
+        </Box>
+
         <Box sx={{ marginTop: "20px" }}>
           <MarketAggregator />
         </Box>
