@@ -1,4 +1,5 @@
-import { Box, styled } from "@mui/material";
+import { styled } from "@mui/material";
+import { Box } from "@mui/material";
 
 export const PWAContainer = styled(Box)(() => ({
   display: "flex",
