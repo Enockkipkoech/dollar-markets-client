@@ -1,9 +1,10 @@
-import { Box, ClickAwayListener, styled } from "@mui/material";
+import { Box, ClickAwayListener, Typography, styled } from "@mui/material";
 import React from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CloseSharpIcon from "@mui/icons-material/CloseSharp";
+import { useRouter } from "next/router";
 
 const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -19,17 +20,17 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   header: {
     fontSize: "11px",
     fontWeight: "400",
-    color: "#9B9B9B"
+    color: "#9B9B9B",
   },
   [theme.breakpoints.down("sm")]: {
     width: "90vw",
-    height: "auto"
+    height: "auto",
   },
   ".img-close": {
     position: "absolute",
     right: "15px",
-    top: "20px"
-  }
+    top: "20px",
+  },
 }));
 
 interface SelectModalProps {
@@ -39,8 +40,9 @@ interface SelectModalProps {
 
 const SubscriptionModal: React.FC<SelectModalProps> = ({
   onClose,
-  handlePaymentChange
+  handlePaymentChange,
 }) => {
+  const router = useRouter();
   return (
     <Box
       sx={{
@@ -54,7 +56,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
         height: "100%",
         zIndex: 102,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
@@ -65,10 +67,12 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               alignItems: "center",
               width: "100%",
-              padding: "0 10px"
+              padding: "0 10px",
             }}
           >
-            <header>Payment Method</header>
+            <Typography sx={{ fontFamily: "Montserrat" }}>
+              Payment Method
+            </Typography>
             <CloseSharpIcon
               onClick={onClose}
               className="img-close"
@@ -84,7 +88,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013"
+              border: "1px solid #00000013",
             }}
             onClick={() => handlePaymentChange("mpesa")}
           >
@@ -111,11 +115,14 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013"
+              border: "1px solid #00000013",
             }}
             onClick={() => handlePaymentChange("card")}
           >
-            <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+            <Box
+              sx={{ display: "flex", gap: 2, alignItems: "center" }}
+              onClick={() => router.push("/card")}
+            >
               <Box>
                 <Image src="/card.svg" width={53} height={21} alt="" />
               </Box>
