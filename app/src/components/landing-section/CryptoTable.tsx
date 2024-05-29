@@ -34,8 +34,8 @@ const CryptoTable = () => {
       id: 2,
       icon: "/landing/bybit.svg",
       name: "Bybit",
-      buy: "+11.48%",
-      sell: "-11.48%",
+      buy: "-1.48%",
+      sell: "+1.48%",
       link: "https://www.bybit.com"
     },
     {
@@ -56,7 +56,7 @@ const CryptoTable = () => {
     }
   ];
   return (
-    <TableContainer component={Paper} style={{ backgroundColor: "inherit" }}>
+    <TableContainer style={{ backgroundColor: "inherit" }}>
       <Table aria-label="simple table">
         <TableHead>
           <TableRow>
@@ -100,7 +100,7 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: "#5ED5A8"
+                  color: parseFloat(row.buy) > 0 ? "#5ED5A8" : "#E25C5C"
                 }}
               >
                 {row.buy}
@@ -109,7 +109,7 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: "#E25C5C",
+                  color: parseFloat(row.sell) > 0 ? "#5ED5A8" : "#E25C5C",
                   width: "50px"
                 }}
               >
