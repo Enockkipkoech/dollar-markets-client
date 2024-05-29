@@ -1,26 +1,22 @@
 import React, { useState } from "react";
-import {
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  styled,
-} from "@mui/material";
+import { Select, MenuItem, styled } from "@mui/material";
 
-const CurrencySelect = () => {
-  const [currency, setCurrency] = useState("USD");
-  const currencies = [
-    { code: "USD", label: "USD", image: "/usd-flag.png" },
-    { code: "KES", label: "KES", image: "/ke-flag.png" },
-  ];
+const CurrencySelect = ({
+  selectData,
+  id,
+}: {
+  selectData: any;
+  id: string;
+}) => {
+  const [currency, setCurrency] = useState(selectData[0].code);
 
   const handleChange = (event) => {
     setCurrency(event.target.value);
   };
 
   return (
-    <SelectItems id="currency-select" value={currency} onChange={handleChange}>
-      {currencies.map((option) => (
+    <SelectItems id={id} value={currency} onChange={handleChange}>
+      {selectData.map((option) => (
         <MenuItem key={option.code} value={option.code}>
           <img
             src={option.image}
@@ -37,7 +33,7 @@ const CurrencySelect = () => {
 export default CurrencySelect;
 
 const SelectItems = styled(Select)({
-  minWidth: "64px",
+  // minWidth: "64px",
   borderRadius: "4px ",
   height: "32px",
   padding: "4px 10px",
@@ -61,7 +57,14 @@ const SelectItems = styled(Select)({
       padding: "0 !important",
     },
     "& .MuiSelect-icon": {
-      display: "none",
+      display: "flex",
+      position: "relative",
+      marginLeft: "10px",
     },
+  },
+  img: {
+    width: "22px",
+    height: "22px",
+    borderRadius: "50%",
   },
 });
