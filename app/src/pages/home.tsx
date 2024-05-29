@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   CarouselContainer,
+  CarouselCustomDotsContainer,
   CarouselItem,
   PWAContainer,
 } from "@/styles/pwaHome.styles";
@@ -22,23 +23,26 @@ interface dataProps {
 const data: dataProps[] = [
   {
     imgSrc: "/carouselCoverImg.png",
-    description: "I am a description",
-    userProfileicon: "/profileIcon.png",
+    description: "University Student Makes $470 in 1 day Copy Trading",
+    userProfileicon: "/carouselCoverImg.png",
     userName: "Roy Mavitu",
-    lastSeen: "5m ago",
+    lastSeen: "25m ago",
   },
   {
     imgSrc: "/carouselCoverImg.png",
-    description: "I am a description",
+    description: "University Student Makes $470 in 1 day Copy Trading",
     userProfileicon: "/carouselCoverImg.png",
-    userName: "Will Doe",
-    lastSeen: "25m ago",
+    userName: "John Doe",
+    lastSeen: "20m ago",
+  },
+  {
+    imgSrc: "/carouselCoverImg.png",
+    description: "University Student Makes $470 in 1 day Copy Trading",
+    userProfileicon: "/carouselCoverImg.png",
+    userName: "Will Smith",
+    lastSeen: "15m ago",
   },
 ];
-
-const CarouselDot = () => {
-  return <Box className="dot" />;
-};
 
 const PWAHome = () => {
   const [infinite, setInfinite] = useState(false);
@@ -50,6 +54,37 @@ const PWAHome = () => {
     // 800: { items: 2 },
     // 1000: { items: 3 },
   });
+  const carouselRef: any = useRef();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const onDotClick = useCallback((index: number) => {
+    carouselRef.current.slideTo(index); // Function to change slide
+  }, []);
+
+  const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
+    return (
+      <CarouselCustomDotsContainer
+        sx={{ display: itemsCount === 1 ? "none" : "" }}
+      >
+        {Array.from({ length: itemsCount }).map((_, index) => (
+          <Box
+            className="carousel_customDots__button"
+            onClick={() => onDotClick(index)}
+            key={index}
+          >
+            <Box
+              className={
+                activeIndex === index
+                  ? "carousel_customDots"
+                  : "carousel_customDots active"
+              }
+            />
+          </Box>
+        ))}
+      </CarouselCustomDotsContainer>
+    );
+  };
+
   return (
     <DefaultLayout>
       <PWAContainer>
@@ -73,7 +108,7 @@ const PWAHome = () => {
             ))}
             responsive={responsive}
             disableDotsControls={true}
-            infinite={infinite}
+            infinite={true}
             autoPlay={true}
             autoPlayInterval={3000}
             disableButtonsControls={true}
@@ -82,9 +117,17 @@ const PWAHome = () => {
             touchTracking={true}
             mouseTracking={true}
             autoPlayStrategy={"default"}
-            // ref={carouselRef}
-            onSlideChanged={() => setInfinite(true)}
+            ref={carouselRef}
+            onSlideChanged={(event) => {
+              const correctIndex = event.item % data.length;
+              setActiveIndex(correctIndex);
+            }}
             onResized={() => setInfinite(false)}
+          />
+          <CarouselCustomDots
+            itemsCount={data.length}
+            onDotClick={onDotClick}
+            activeIndex={activeIndex}
           />
         </CarouselContainer>
         <PWAPage />
