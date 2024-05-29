@@ -122,7 +122,7 @@ const PWAPage: React.FC = () => {
                 <MoneyTitle>
                   {data.title}{" "}
                   <span className="currency-earn">{data.text}</span>:{" "}
-                  {data.subTitle}
+                  <span className="currency-subTitle">{data.subTitle}</span>
                 </MoneyTitle>
                 <MoneySubTitle>
                   Recommend Dollar App to Your friends.
