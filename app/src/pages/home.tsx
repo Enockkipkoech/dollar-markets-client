@@ -5,12 +5,11 @@ import {
   CarouselContainer,
   CarouselItem,
   PWAContainer,
-  RatesCard,
-  RatesCardContainer,
 } from "@/styles/pwaHome.styles";
 import { FlexRowItems } from "@/styles/account-styles";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
+import RatesCardComponent from "@/components/ratesCard";
 
 interface dataProps {
   imgSrc: string;
@@ -53,51 +52,7 @@ const PWAHome = () => {
   return (
     <DefaultLayout>
       <PWAContainer>
-        <RatesCardContainer>
-          <RatesCard>
-            <h1>Today’s Dollar Rates</h1>
-            <FlexRowItems
-              sx={{
-                justifyContent: "space-between",
-                mt: "15px",
-                width: "100%",
-              }}
-            >
-              <Box className="graph">
-                <img src="/ratesGraph.svg" />
-              </Box>
-              <h2>
-                <span>KES</span>132.34
-              </h2>
-              <Box className="arrowUPDown">
-                <img src="/arrowUpDown.svg" />
-              </Box>
-            </FlexRowItems>
-            <Box className="rates-token-switcher"></Box>
-          </RatesCard>
-          <RatesCard>
-            <h1>Today’s Crypto Rates</h1>
-            <FlexRowItems
-              sx={{
-                justifyContent: "space-between",
-                mt: "15px",
-                width: "100%",
-              }}
-            >
-              <Box className="graph">
-                <img src="/ratesGraph.svg" />
-              </Box>
-              <h2>
-                <span>KES</span>132.34
-              </h2>
-              <Box className="arrowUPDown">
-                <img src="/arrowUpDown.svg" />
-              </Box>
-            </FlexRowItems>
-            <Box className="rates-token-switcher"></Box>
-          </RatesCard>
-        </RatesCardContainer>
-
+        <RatesCardComponent />
         <CarouselContainer>
           <AliceCarousel
             items={data.map((item, index) => (

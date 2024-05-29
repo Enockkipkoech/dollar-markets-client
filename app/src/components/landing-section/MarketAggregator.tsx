@@ -14,7 +14,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { FormControl, NativeSelect } from "@mui/material";
+import { Button, FormControl, NativeSelect } from "@mui/material";
 import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
@@ -174,7 +174,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                   width={11}
                   height={11}
                 />
-               
+
                 {item.title}
               </CountryBtn>
             ))}
@@ -258,6 +258,11 @@ const TableContent: React.FC<TableContentProps> = ({
   category,
   activeCountry
 }) => {
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscribe = () => {
+    setIsSubscribed(true);
+  };
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
