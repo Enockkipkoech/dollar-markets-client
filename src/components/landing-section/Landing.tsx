@@ -184,7 +184,7 @@ const Landing = () => {
             width: "80%",
             justifyItems: "center",
             alignItems: "center",
-            paddingY: "1rem"
+            paddingY: "1rem",
           }}
         >
           {data.map((item: any, index: any) => (
