@@ -10,29 +10,29 @@ import {
   InMemoryCache,
   HttpLink,
   ApolloLink,
-  split,
+  split
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { Toaster } from "react-hot-toast";
 
 // Define your different HttpLinks
 const httpLinkUsers = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/users/graphql",
+  uri: "https://dollarmarkets.xyz/api/users/graphql"
 });
 
 const httpLinkRates = new HttpLink({
-  uri: "https://6b90-41-72-200-174.ngrok-free.app/api/rates/graphql"
+  uri: "https://1c7b-41-72-200-174.ngrok-free.app/api/rates/graphql"
 });
 const httpLinkPayments = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/payments/graphql",
+  uri: "https://dollarmarkets.xyz/api/payments/graphql"
 });
 
 const httpLinkIp2p = new HttpLink({
-  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql",
+  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql"
 });
 
 const httpLinkExplore = new HttpLink({
-  uri: "https://dollarmarkets.xyz/api/explore/graphql",
+  uri: "https://dollarmarkets.xyz/api/explore/graphql"
 });
 
 // Auth link to add the token to headers
@@ -42,8 +42,8 @@ const authLink = new ApolloLink((operation, forward) => {
 
   operation.setContext({
     headers: {
-      authorization: token ? `Bearer ${token}` : "",
-    },
+      authorization: token ? `Bearer ${token}` : ""
+    }
   });
   return forward(operation);
 });
@@ -138,7 +138,7 @@ const link = split(
 
 const client = new ApolloClient({
   link: link,
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache()
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
