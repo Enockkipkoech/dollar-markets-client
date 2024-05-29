@@ -3,7 +3,6 @@ import { Box } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import KNC from "../../../public/KNCLogo.svg";
 import ATOM from "../../../public/ATOMLogo.svg";
-import Crypt from "../../../public/CryptLogo.svg";
 import Profile from "../../../public/profil.png";
 import {
   CurrencyBox,
@@ -21,9 +20,8 @@ import {
 
 interface PWADataType {
   image: StaticImageData;
-  currency: string;
-  rate: string;
-  percentage: string;
+  title: string;
+  content: string;
 }
 
 interface CurrencyDataType {
@@ -36,21 +34,18 @@ interface CurrencyDataType {
 const PWAData: PWADataType[] = [
   {
     image: KNC,
-    currency: "KNC",
-    rate: "$2.66",
-    percentage: "+22.27%",
+    title: "Copy Trading",
+    content: "Invest Like a Pro: Copy expert trades to maximize your returns",
   },
   {
     image: ATOM,
-    currency: "ATOM",
-    rate: "$16.39",
-    percentage: "+16.07%",
+    title: "IP2P",
+    content: "Invest Like a Pro: Copy expert trades to maximize your returns",
   },
   {
-    image: Crypt,
-    currency: "CRYPT",
-    rate: "$0.66",
-    percentage: "+10.7%",
+    image: ATOM,
+    title: "IP2P",
+    content: "Invest Like a Pro: Copy expert trades to maximize your returns",
   },
 ];
 
@@ -77,14 +72,26 @@ const PWAPage: React.FC = () => {
         <CurrencyCards>
           {PWAData.map((data, index) => (
             <CurrencyCard key={index}>
-              <Box>
-                <Image src={data.image} height={40} width={40} alt="KNCLogo" />
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: "10px",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  pb: "5px",
+                }}
+              >
+                <Box>
+                  <Image
+                    src={data.image}
+                    height={40}
+                    width={40}
+                    alt="KNCLogo"
+                  />
+                </Box>
+                <RateTitle>{data.title} </RateTitle>
               </Box>
-              <RateTitle>
-                {data.currency}{" "}
-                <span className="currency-rate">{data.rate}</span>
-              </RateTitle>
-              <RateValue>{data.percentage}</RateValue>
+              <RateValue>{data.content}</RateValue>
             </CurrencyCard>
           ))}
         </CurrencyCards>
