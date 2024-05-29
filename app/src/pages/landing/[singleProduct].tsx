@@ -12,18 +12,6 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 const Product = () => {
   const router = useRouter();
-  const currentDate = new Date();
-
-  // Get hours and minutes
-  const hours = currentDate.getHours();
-  const minutes = currentDate.getMinutes();
-
-  // Format hours to 12-hour format
-  const formattedHours = hours > 12 ? hours - 12 : hours;
-  const ampm = hours >= 12 ? "pm" : "am";
-
-  // Format minutes to two digits
-  const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
 
   const {
     data: news,
@@ -31,7 +19,6 @@ const Product = () => {
     error: newsError
   } = useQuery(EXPLORE_NEWS_QUERY);
   // Construct the timestamp string
-  const timestamp = `Today at ${formattedHours}:${formattedMinutes}${ampm}`;
   return (
     <DefaultLayout>
       <Box sx={{ background: "#F8F9FA", p: "15px", mt: "4%" }}>

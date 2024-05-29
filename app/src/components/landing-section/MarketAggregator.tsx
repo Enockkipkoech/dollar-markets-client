@@ -405,7 +405,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].monthlyChange}
+                    {row.rates[0] && row.rates[0].monthlyChange}%
                   </TableCell>
                   <TableCell component="th" scope="row">
                     <Image
