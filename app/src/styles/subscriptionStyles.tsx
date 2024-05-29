@@ -5,7 +5,7 @@ export const SubscriptionContainer = styled(Box)(() => ({
   display: "flex",
   alignItems: "start",
   justifyContent: "center",
-  paddingTop: "7%",
+  paddingTop: "10%",
   height: "100vh"
 }));
 export const SubscriptionWrapper = styled(Box)(() => ({
@@ -16,9 +16,10 @@ export const SubscriptionWrapper = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "flex-start",
   fontFamily: "Montserrat",
-  boxShadow: "0px 2px 4px 0px rgba(0, 0, 0, 0.25)",
+  boxShadow: "0px 2px 4px 0px #00000013",
   borderRadius: "8px",
   paddingTop: "20px",
+  backgroundColor: "#FFFFFF",
 
   ".heading": {
     fontSize: "18px",
@@ -52,3 +53,21 @@ export const SubRow = styled(Box)(() => ({
   marginTop: "20px"
 }));
 
+export const TextContainer = styled(Box)(() => ({
+  width: "90%",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  margginTop: "40px",
+  border: "1px solid #CFCFCF",
+  borderRadius: "10px",
+  marginTop: "20px",
+  gap: "10px",
+  height: "65px",
+  ".text": {
+    color: "#707070",
+    fontSize: "13px",
+    fontWeight: "400"
+  }
+}));
