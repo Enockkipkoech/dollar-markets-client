@@ -12,7 +12,6 @@ const CurrencySelect = () => {
   const currencies = [
     { code: "USD", label: "USD", image: "/usd-flag.png" },
     { code: "KES", label: "KES", image: "/ke-flag.png" },
-    // Add more currencies as needed
   ];
 
   const handleChange = (event) => {
