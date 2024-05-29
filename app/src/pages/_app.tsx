@@ -28,7 +28,7 @@ const httpLinkPayments = new HttpLink({
 });
 
 const httpLinkIp2p = new HttpLink({
-  uri: "https://f1e9-41-72-200-174.ngrok-free.app/graphql"
+  uri: "https://51e6-41-72-200-174.ngrok-free.app/graphql"
 });
 
 const httpLinkExplore = new HttpLink({
