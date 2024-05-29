@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 export const PWAContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  height: "100%",
+  // height: "100%",
   padding: "20px 15px 0 15px",
   position: "relative",
 }));
@@ -56,11 +56,15 @@ export const RatesCard = styled(Box)(() => ({
 
   h2: {
     fontFamily: "Montserrat",
-    fontSize: "40px",
+    fontSize: "30px",//40px
     fontWeight: "500",
     color: "#2752E7",
+    width: "200px",
+    overflowY: "hidden",
+    overflowX: "auto",
+
     span: {
-      fontSize: "24px",
+      fontSize: "18px",//24px
       fontWeight: "400",
     },
   },
@@ -96,6 +100,7 @@ export const CarouselContainer = styled(Box)(() => ({
   overflowY: "hidden",
   overflowX: "auto",
   zIndex: 1,
+  marginTop: "10px",
 
   "&::-webkit-scrollbar": {
     display: "none",
