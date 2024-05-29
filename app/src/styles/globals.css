@@ -41,3 +41,10 @@ a {
   width: 4px;
   background-color: red;
 }
+.currency-rate {
+  color: #707070;
+  font-weight: 400;
+}
+.currency-earn {
+  color: #175CE1;
+}
