@@ -7,11 +7,10 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**"
-      }
+        hostname: "**",
+      },
     ],
-    domains: ["source.unsplash.com"]
-  }
+  },
 };
 
 export default withPWA({

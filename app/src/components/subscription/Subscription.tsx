@@ -7,6 +7,7 @@ import {
 import { Box } from "@mui/material";
 import React, { useState } from "react";
 import SubscriptionModal from "../modals/subscriptionModal";
+import CommonButton from "../commonBtn";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
