@@ -14,7 +14,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { FormControl, NativeSelect } from "@mui/material";
+import { Button, FormControl, NativeSelect } from "@mui/material";
 import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
@@ -174,7 +174,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                   width={11}
                   height={11}
                 />
-               
+
                 {item.title}
               </CountryBtn>
             ))}
@@ -251,6 +251,7 @@ export const commonCellStyle = {
   fontWeight: "500",
   fontFamily: "Inter",
   gap: "2px"
+  // color: "#647082"
 };
 
 const TableContent: React.FC<TableContentProps> = ({
@@ -258,6 +259,12 @@ const TableContent: React.FC<TableContentProps> = ({
   category,
   activeCountry
 }) => {
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscribe = () => {
+    setIsSubscribed(true);
+  };
+
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
@@ -280,159 +287,276 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   return (
-    <>
-      <TableContainer component={Paper}>
-        <Table aria-label="simple table">
-          <TableHead>
-            <TableRow>
-              <TableCell sx={commonCellStyle}>Icon</TableCell>
-              <TableCell align="left" scope="row" sx={commonCellStyle}>
-                {category}
+    <TableContainer
+      component={Paper}
+      style={{ position: "relative", backgroundColor: "inherit" }}
+    >
+      <Table aria-label="simple table">
+        <TableHead>
+          <TableRow>
+            <TableCell sx={commonCellStyle}>Icon</TableCell>
+            <TableCell align="left" scope="row" sx={commonCellStyle}>
+              {category}
+              <Image
+                src="/landing/arrows.svg"
+                alt="arrows"
+                height={10}
+                width={12}
+              />
+            </TableCell>
+            <TableCell align="left" scope="row" sx={commonCellStyle}>
+              <Box sx={{ width: "70px" }}>
+                Sell($){" "}
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
                   height={10}
                   width={12}
                 />
-              </TableCell>
-              <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
-                  Sell($){" "}
-                  <Image
-                    src="/landing/arrows.svg"
-                    alt="arrows"
-                    height={10}
-                    width={12}
-                  />
-                </Box>
-              </TableCell>
-              <TableCell sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
-                  Buy($){" "}
-                  <Image
-                    src="/landing/arrows.svg"
-                    alt="arrows"
-                    height={10}
-                    width={12}
-                  />
-                </Box>
-              </TableCell>
-              <TableCell sx={commonCellStyle}>
-                <Box sx={{ width: "100px" }}>
-                  Monthly($){" "}
-                  <Image
-                    src="/landing/arrows.svg"
-                    alt="arrows"
-                    height={10}
-                    width={12}
-                  />
-                </Box>
-              </TableCell>
-              <TableCell sx={commonCellStyle}>
-                Chart{" "}
+              </Box>
+            </TableCell>
+            <TableCell sx={commonCellStyle}>
+              <Box sx={{ width: "70px" }}>
+                Buy($){" "}
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
                   height={10}
                   width={12}
                 />
-              </TableCell>
-              <TableCell sx={commonCellStyle}>
-                Date{" "}
+              </Box>
+            </TableCell>
+            <TableCell sx={commonCellStyle}>
+              <Box sx={{ width: "100px" }}>
+                Monthly($){" "}
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
                   height={10}
                   width={12}
                 />
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filteredData &&
-              filteredData?.map((row: any, index: any) => (
-                <TableRow
-                  key={index}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              </Box>
+            </TableCell>
+            <TableCell sx={commonCellStyle}>
+              Chart{" "}
+              <Image
+                src="/landing/arrows.svg"
+                alt="arrows"
+                height={10}
+                width={12}
+              />
+            </TableCell>
+            <TableCell sx={commonCellStyle}>
+              Date{" "}
+              <Image
+                src="/landing/arrows.svg"
+                alt="arrows"
+                height={10}
+                width={12}
+              />
+            </TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {isSubscribed &&
+            filteredData?.slice(0, 3).map((row: any, index: any) => (
+              <TableRow
+                key={index}
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell component="th" scope="row">
+                  <Image
+                    src={row.icon.toString()}
+                    alt="icon"
+                    height={30}
+                    width={30}
+                    style={{ borderRadius: "50%" }}
+                  />
+                </TableCell>
+                <TableCell align="left" scope="row">
+                  <Box
+                    sx={{
+                      ...commonCellStyle,
+                      color: "#647082",
+                      width: "100px"
+                    }}
+                  >
+                    {row.name}
+                  </Box>
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
                 >
-                  <TableCell component="th" scope="row">
-                    <Image
-                      src={row.icon.toString()}
-                      alt="icon"
-                      height={30}
-                      width={30}
-                      style={{ borderRadius: "50%" }}
-                    />
-
-                    {/* <span style={{ borderRadius: "50%" }}>{row.icon}</span> */}
-                  </TableCell>
-                  <TableCell align="left" scope="row">
-                    <Box
-                      sx={{
-                        ...commonCellStyle,
-                        color: "#647082",
-                        width: "100px"
-                      }}
-                    >
-                      {row.name}
-                    </Box>
-                  </TableCell>
-                  <TableCell
-                    align="left"
+                  {row.rates[0] && row.rates[0].sell}
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && row.rates[0].buy}
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && row.rates[0].monthlyChange}%
+                </TableCell>
+                <TableCell component="th" scope="row">
+                  <Image
+                    src="/traders/graphs.svg"
+                    alt="icon"
+                    style={{ color: "#0063F5" }}
+                    height={30}
+                    width={70}
+                  />
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
+                </TableCell>
+              </TableRow>
+            ))}
+          {isSubscribed &&
+            filteredData?.slice(3).map((row: any, index: any) => (
+              <TableRow
+                key={index}
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell component="th" scope="row">
+                  <Image
+                    src={row.icon.toString()}
+                    alt="icon"
+                    height={30}
+                    width={30}
+                    style={{ borderRadius: "50%" }}
+                  />
+                </TableCell>
+                <TableCell align="left" scope="row">
+                  <Box
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].sell}
-                  </TableCell>
-                  <TableCell
-                    align="left"
-                    sx={{
-                      ...commonCellStyle,
-                      color: "#647082",
-                      width: "100px"
-                    }}
-                  >
-                    {row.rates[0] && row.rates[0].buy}
-                  </TableCell>
-                  <TableCell
-                    align="left"
-                    sx={{
-                      ...commonCellStyle,
-                      color: "#647082",
-                      width: "100px"
-                    }}
-                  >
-                    {row.rates[0] && row.rates[0].monthlyChange}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    <Image
-                      src="/traders/graphs.svg"
-                      alt="icon"
-                      style={{ color: "#0063F5" }}
-                      height={30}
-                      width={70}
-                    />
-                  </TableCell>
-                  <TableCell
-                    align="left"
-                    sx={{
-                      ...commonCellStyle,
-                      color: "#647082",
-                      width: "100px"
-                    }}
-                  >
-                    {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
-                  </TableCell>
-                </TableRow>
-              ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </>
+                    {row.name}
+                  </Box>
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && row.rates[0].sell}
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && row.rates[0].buy}
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && row.rates[0].monthlyChange}%
+                </TableCell>
+                <TableCell component="th" scope="row">
+                  <Image
+                    src="/traders/graphs.svg"
+                    alt="icon"
+                    style={{ color: "#0063F5" }}
+                    height={30}
+                    width={70}
+                  />
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#647082",
+                    width: "100px"
+                  }}
+                >
+                  {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
+                </TableCell>
+              </TableRow>
+            ))}
+        </TableBody>
+      </Table>
+      {!isSubscribed && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: "0",
+            left: "0",
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(255, 255, 255, 0.8)",
+            backdropFilter: "blur(5px)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            overflowX: "unset",
+            zIndex: "1"
+          }}
+        >
+          <Box
+            onClick={handleSubscribe}
+            sx={{
+              padding: "10px 20px",
+              backgroundColor: "#175CE1",
+              color: "#FFFFFF",
+              fontWeight: "500",
+              borderRadius: "8px",
+              fontSize: "12px"
+            }}
+          >
+            Subscribe to see more
+          </Box>
+        </Box>
+      )}
+    </TableContainer>
   );
 };
 
 export default MarketAggregator;
+
+// width: Fixed (266px)px;
+// height: Fixed (40px)px;
+// top: 53px;
+// left: 32px;
+// padding: 16px 173.94px 15px 175.06px;
+// gap: 0px;
+// border-radius: 8px 0px 0px 0px;
+// opacity: 0px;
