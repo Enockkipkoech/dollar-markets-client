@@ -6,7 +6,7 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "https",
+        protocol: "http",
         hostname: "**",
       },
     ],
@@ -16,4 +16,7 @@ const nextConfig = {
 
 export default withPWA({
   dest: 'public',
+  register: true, // Register the PWA service worker
+  skipWaiting: true, // Skip waiting for service worker activation
+  disable: false, // Disable PWA in development
 })(nextConfig);
