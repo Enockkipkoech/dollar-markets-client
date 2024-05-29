@@ -283,7 +283,7 @@ const TableContent: React.FC<TableContentProps> = ({
       ? hasCurrencyCode &&
           hasCurrencyCode === getCountryCode(activeCountry) &&
           (row.name === "CBK" ||
-            row.name === "Centenary Bank" ||
+            row.name === "Bank of Uganda" ||
             row.name === "National Bank of Rwanda")
       : hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
   });
