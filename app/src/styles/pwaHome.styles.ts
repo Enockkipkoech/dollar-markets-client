@@ -1,0 +1,177 @@
+import { Box, styled } from "@mui/material";
+
+export const PWAContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
+  padding: "20px 15px 0 15px",
+  position: "relative",
+}));
+
+export const RatesCardContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  height: "192px",
+  position: "relative",
+  overflowY: "hidden",
+  overflowX: "auto",
+  gap: "10px",
+
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+}));
+
+export const RatesCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "342px",
+  minWidth: "342px",
+  height: "192px",
+  padding: "10px",
+  position: "relative",
+  border: "1px solid #00000013",
+  boxShadow: "0px 2px 4px 0px #00000013", //top, right, bottom, left, color
+  borderRadius: "8px",
+
+  h1: {
+    fontFamily: "Montserrat",
+    fontSize: "14px",
+    fontWeight: "500",
+    color: "#111111",
+  },
+
+  ".graph": {
+    width: "72px",
+    height: "54px",
+    img: {
+      width: "100%",
+      height: "100%",
+    },
+  },
+
+  h2: {
+    fontFamily: "Montserrat",
+    fontSize: "40px",
+    fontWeight: "500",
+    color: "#2752E7",
+    span: {
+      fontSize: "24px",
+      fontWeight: "400",
+    },
+  },
+
+  ".arrowUpDown": {
+    width: "42px",
+    height: "42px",
+    img: {
+      width: "100%",
+      height: "100%",
+    },
+  },
+
+  ".rates-token-switcher": {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    height: "49px",
+    border: "1px solid #CFCFCF",
+    width: "100%",
+    borderRadius: "10px",
+    marginTop: "15px",
+  },
+}));
+
+export const CarouselContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  height: "192px",
+  position: "relative",
+  overflowY: "hidden",
+  overflowX: "auto",
+
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+}));
+
+interface CarouselItemProps {
+  backgroundImage: string;
+}
+
+export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "342px",
+  height: "172px",
+  backgroundImage: `url(${props.backgroundImage})`,
+  backgroundSize: "contain",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  borderRadius: "8px",
+
+  ".carouselContent": {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "inherit",
+    width: "100%",
+    height: "100%",
+    background:
+      "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(25, 29, 49, 0.4) 47.92%, rgba(25, 29, 49, 0.87) 79.17%)",
+  },
+
+  h1: {
+    fontFamily: "Montserrat",
+    fontSize: "18px",
+    fontWeight: "600",
+    color: "#FFFFFF",
+  },
+  ".user-details": {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: "5px",
+    ".profileIcon": {
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      width: "24px",
+      height: "24px",
+      border: "1px solid #FFFFFF",
+      borderRadius: "50%",
+
+      img: {
+        width: "22px",
+        height: "22px",
+        borderRadius: "50%",
+      },
+    },
+    ".name": {
+      fontFamily: "Montserrat",
+      fontSize: "10px",
+      fontWeight: "500",
+      color: "#FFFFFF",
+    },
+    ".dot": {
+      width: "4px",
+      height: "4px",
+      borderRadius: "50%",
+      backgroundColor: "#FFFFFF",
+    },
+    ".lastSeen": {
+      fontFamily: "Montserrat",
+      fontSize: "10px",
+      fontWeight: "400",
+      color: "#FFFFFF",
+    },
+  },
+}));
