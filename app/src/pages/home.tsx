@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box } from "@mui/material";
 import {
   CarouselContainer,
   CarouselItem,
@@ -11,6 +10,8 @@ import {
 import { FlexRowItems } from "@/styles/account-styles";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
+import { Box } from "@mui/material";
+import PWAPage from "@/components/pwaHome";
 
 interface dataProps {
   imgSrc: string;
@@ -131,6 +132,7 @@ const PWAHome = () => {
             onResized={() => setInfinite(false)}
           />
         </CarouselContainer>
+        <PWAPage />
       </PWAContainer>
     </DefaultLayout>
   );
