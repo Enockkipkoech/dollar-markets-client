@@ -2,6 +2,7 @@ import React from "react";
 import { FlexRowItems } from "@/styles/account-styles";
 import { RatesCard, RatesCardContainer } from "@/styles/pwaHome.styles";
 import { Box } from "@mui/material";
+import CurrencyAutocomplete from "./currencySelectOptions";
 
 const RatesCardComponent = () => {
   return (
@@ -25,7 +26,9 @@ const RatesCardComponent = () => {
             <img src="/arrowUpDown.svg" />
           </Box>
         </FlexRowItems>
-        <Box className="rates-token-switcher"></Box>
+        <Box className="rates-token-switcher">
+          <CurrencyAutocomplete />
+        </Box>
       </RatesCard>
       <RatesCard>
         <h1>Today’s Crypto Rates</h1>
