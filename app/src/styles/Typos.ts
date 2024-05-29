@@ -38,7 +38,7 @@ export const BlackTypo = styled(Typography)({
   fontSize: "12px",
   fontWeight: 400,
   color: "#415156",
-  fontFamily: "Roboto",
+  fontFamily: "Montserrat",
   lineHeight: "14.06px",
 });
 
@@ -46,7 +46,7 @@ export const GreyTypo = styled(Typography)({
   fontSize: "10px",
   fontWeight: 400,
   color: "#6C757D",
-  fontFamily: "Roboto",
+  fontFamily: "Montserrat",
   lineHeight: "11.72px",
 });
 
