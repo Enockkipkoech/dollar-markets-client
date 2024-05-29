@@ -1,6 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box } from "@mui/material";
 import {
   CarouselContainer,
   CarouselCustomDotsContainer,
@@ -10,6 +9,8 @@ import {
 import { FlexRowItems } from "@/styles/account-styles";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
+import { Box } from "@mui/material";
+import PWAPage from "@/components/pwaHome";
 import RatesCardComponent from "@/components/ratesCard";
 
 interface dataProps {
@@ -129,6 +130,7 @@ const PWAHome = () => {
             activeIndex={activeIndex}
           />
         </CarouselContainer>
+        <PWAPage />
       </PWAContainer>
     </DefaultLayout>
   );
