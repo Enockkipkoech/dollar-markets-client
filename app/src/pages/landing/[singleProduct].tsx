@@ -3,41 +3,34 @@ import DefaultLayout from "@/components/layouts";
 import { FlexRow, LandingBtn, TableWrapper } from "@/styles/landing-styles";
 import { Box, Typography } from "@mui/material";
 // import CloseIcon from "@mui/icons-material/Close";
-import { MarketAggregator } from "@/components/landing-section";
+import { CryptoTable, MarketAggregator } from "@/components/landing-section";
 import { useRouter } from "next/router";
 import CommonCard from "./commonCard";
 import { EXPLORE_NEWS_QUERY } from "@/queries/explore";
 import { useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
+import RatesCardComponent from "@/components/ratesCard";
 
 const Product = () => {
   const router = useRouter();
-  const currentDate = new Date();
-
-  // Get hours and minutes
-  const hours = currentDate.getHours();
-  const minutes = currentDate.getMinutes();
-
-  // Format hours to 12-hour format
-  const formattedHours = hours > 12 ? hours - 12 : hours;
-  const ampm = hours >= 12 ? "pm" : "am";
-
-  // Format minutes to two digits
-  const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
 
   const {
     data: news,
     loading: newsLoading,
-    error: newsError,
+    error: newsError
   } = useQuery(EXPLORE_NEWS_QUERY);
   // Construct the timestamp string
-  const timestamp = `Today at ${formattedHours}:${formattedMinutes}${ampm}`;
   return (
     <DefaultLayout>
-      <Box sx={{ background: "#F8F9FA", p: "20px", mt: "4%" }}>
-        <CommonCard />
+      <Box sx={{ background: "#F8F9FA", p: "15px", mt: "4%" }}>
+        <RatesCardComponent />
+        <Box sx={{ marginTop: "20px" }}>
+          <CryptoTable />
+        </Box>
 
-        <MarketAggregator />
+        <Box sx={{ marginTop: "20px" }}>
+          <MarketAggregator />
+        </Box>
         {newsLoading ? (
           <SkeletonLoader numberOfSkeletons={3} variant="table" />
         ) : (
@@ -50,7 +43,7 @@ const Product = () => {
                   sx={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "10px",
+                    gap: "10px"
                   }}
                 >
                   {/* <LandingBtn>Attention</LandingBtn> */}
@@ -79,7 +72,7 @@ const Product = () => {
                     style={{
                       width: "100%",
                       height: "200px",
-                      borderRadius: "5px",
+                      borderRadius: "5px"
                     }}
                   />
                 </Box>
@@ -90,7 +83,7 @@ const Product = () => {
                     width: "100%",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "right",
+                    justifyContent: "right"
                   }}
                 >
                   <LandingBtn
