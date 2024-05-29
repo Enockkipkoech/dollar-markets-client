@@ -7,7 +7,7 @@ import {
   TableCell,
 } from "@mui/material";
 
-import { Transaction } from "./../../types/payment";
+import { Transaction } from "../../types/payment";
 
 // create prop types for
 interface TransactionsTableProps {
