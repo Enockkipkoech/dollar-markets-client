@@ -12,6 +12,7 @@ import {
   LandingFooter,
   LandingWrapper,
   LandingWrapper2,
+  LandingWrapper3,
 } from "@/styles/landing-styles";
 import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
@@ -19,6 +20,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
 import HeadMetaData from "../headMetadata";
 import OtpModal from "../modals/otpModal";
+
 import { BlueButton } from "@/styles/Buttons";
 
 const Landing = () => {
@@ -49,7 +51,7 @@ const Landing = () => {
   const carddata = [
     {
       icon: "/landing/grow.svg",
-      title: "Make Money",
+      title: "Earn Online",
       text: "Level Up Your Skills, Find Work & Get Paid!",
       text1:
         "Fast and Easy Ways to Monetize your Skills. Personalized expert guides for high-paying gigs.",
@@ -78,18 +80,33 @@ const Landing = () => {
       <HeadMetaData pageTitle="Dollar App" />
       <LandingWrapper>
         <LandingWrapper2>
+          <LandingWrapper3>
           <LandingNav />
+          <LandingButton style={{width: "100px", marginLeft: "68%"}}>
+            Launch App
+          </LandingButton>
+          </LandingWrapper3>
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
           <h1>
-            Earn & Grow your money, <br />{" "}
-            <span style={{ color: "#B8F5F8" }}>Learn to make even more</span>{" "}
-            <br /> on Africa&apos;s first super App.
+            EARN & GROW<br />{" "}
+            <span style={{ color: "#B8F5F8" , fontFamily:"Integral CF"}}>YOUR MONEY</span>{" "}
+            <br /> TRIED, TESTED
           </h1>
           <br />
-          <ImageContainer src="/landing/new.svg" alt="profile" />
           <Box className="landing-header-text">
-            Your Personal Guide on Trading, <br />
-            Investing and Learning!
+          <h2 style={{fontFamily: "Montserrat",fontSize: "12px"}}>Join others in making and growing wealth on Africa&apos;s <br />first SuperApp</h2>
           </Box>
+          <LandingButton onClick={toggleDrawer(true)}>
+            MAKE MONEY NOW
+          </LandingButton>
+          <br />
+          <br />
+          <ImageContainer src="/pr1.svg" alt="picture" />
           <OtpModal
             isOtpModalOpen={open}
             onClose={toggleDrawer(false)}
@@ -100,9 +117,6 @@ const Landing = () => {
             setOtpValue={setOtpValue}
             ButtonTitle="Continue"
           />
-          <LandingButton onClick={toggleDrawer(true)}>
-            Get the Experience now!
-          </LandingButton>
         </LandingWrapper2>
         {carddata.map((item, index) => (
           <Box
@@ -172,10 +186,10 @@ const Landing = () => {
         <br />
         <br />
 
-        <Box>
-          <img src="/landing/lpic.png" alt="picture" />
-        </Box>
         <br />
+        <Box className="landing-header-text">
+          <h3 style={{fontSize: "24px", fontFamily:"Integral CF",fontWeight:"600",color:"#333333"}}>SKILL UP, GET PAID</h3>
+          </Box>
         <Box
           sx={{
             display: "flex",
@@ -188,7 +202,7 @@ const Landing = () => {
           }}
         >
           {data.map((item: any, index: any) => (
-            <LandingCardContainer key={index} style={{ width: "100%" }}>
+            <LandingCardContainer key={index} style={{ width: "90%" }}>
               <img src={item.image} alt="profile" />
               <Box
                 style={{
@@ -217,25 +231,7 @@ const Landing = () => {
             </LandingCardContainer>
           ))}
         </Box>
-
-        <Box
-          style={{
-            marginTop: "30px",
-            display: "flex",
-            alignItems: "center",
-            color: "#0063F5",
-            fontSize: "16px",
-            fontWeight: "600",
-            textAlign: "center",
-          }}
-        >
-          Discover the Ultimate toolkit
-        </Box>
-        <br />
-        <span className="discover-text">
-          Earn, Save,Trade, Invest & Learn <br /> Learn in One Place.
-        </span>
-        <LandingButton2>Make Money Now</LandingButton2>
+        <LandingButton2>MAKE MONEY NOW</LandingButton2>
         <br />
       </LandingWrapper>
       <LandingFooter>
