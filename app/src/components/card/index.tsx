@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   CardConstants,
   CardHead,
@@ -10,8 +10,18 @@ import {
 import { Box, InputAdornment, TextField, Typography } from "@mui/material";
 import Image from "next/image";
 import CommonButton from "../commonBtn";
+import SuccessCardPayment from "../modals/successCardPayment";
 
 const CardOption = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleSubscribe = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
   return (
     <CardOptionContainer>
       <CardWrapper>
@@ -146,7 +156,16 @@ const CardOption = () => {
             </CardLogos>
           </Box>
         </Box>
-        <CommonButton text="Subscribe" />
+        <CommonButton text="Subscribe" onClick={handleSubscribe} />
+
+        {isModalOpen && (
+          <SuccessCardPayment
+            onClose={handleCloseModal}
+            successMessage={
+              "You have subscribed to the DollarMarkets Monthly Plan"
+            }
+          />
+        )}
       </CardWrapper>
     </CardOptionContainer>
   );
