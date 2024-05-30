@@ -24,6 +24,7 @@ import {
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
 import ErrorContent from "./errorContent";
+import { useRouter } from "next/router";
 
 interface RateCategory {
   id: number;
@@ -259,10 +260,7 @@ const TableContent: React.FC<TableContentProps> = ({
   activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
-
-  const handleSubscribe = () => {
-    setIsSubscribed(true);
-  };
+  const router = useRouter();
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
@@ -281,8 +279,20 @@ const TableContent: React.FC<TableContentProps> = ({
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
     // Filter based on active country code
-    return hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
+    return !isSubscribed
+      ? hasCurrencyCode &&
+          hasCurrencyCode === getCountryCode(activeCountry) &&
+          (row.name === "CBK" ||
+            row.name === "Bank of Uganda" ||
+            row.name === "National Bank of Rwanda")
+      : hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
   });
+
+  const handleSubscribe = () => {
+    setIsSubscribed(true); // Update state to simulate subscription
+    router.push("/subscription");
+  };
+  const limitedData = filteredData?.slice(0, 1);
 
   return (
     <>
@@ -354,8 +364,8 @@ const TableContent: React.FC<TableContentProps> = ({
             </TableRow>
           </TableHead>
           <TableBody>
-            {filteredData &&
-              filteredData?.map((row: any, index: any) => (
+            {(isSubscribed ? filteredData : limitedData)?.map(
+              (row: any, index: any) => (
                 <TableRow
                   key={index}
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -368,8 +378,6 @@ const TableContent: React.FC<TableContentProps> = ({
                       width={30}
                       style={{ borderRadius: "50%" }}
                     />
-
-                    {/* <span style={{ borderRadius: "50%" }}>{row.icon}</span> */}
                   </TableCell>
                   <TableCell align="left" scope="row">
                     <Box
@@ -432,10 +440,40 @@ const TableContent: React.FC<TableContentProps> = ({
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
                   </TableCell>
                 </TableRow>
-              ))}
+              )
+            )}
           </TableBody>
         </Table>
       </TableContainer>
+      {!isSubscribed && (
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "120px",
+            background:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
+            borderRadius: "0px 0px 8px 8px"
+          }}
+        >
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleSubscribe}
+            sx={{
+              padding: "10px 20px",
+              backgroundColor: "#0063F5",
+              color: "#fff",
+              mt: "20px",
+              fontWeight: "bold"
+            }}
+          >
+            Subscribe to see more
+          </Button>
+        </Box>
+      )}
     </>
   );
 };
