@@ -16,8 +16,9 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   pageTitle
 }) => {
   const { pathname } = useRouter();
-  const isIndex = pathname === "/";
-  
+  const isIndex = ["/", "/subscription"];
+  const showTopNav = !isIndex.includes(pathname);
+
   // Define paths that should not include the BottomNavbar
   const noBottomNavPaths = ["/about-us", "/privacy", "/policy"];
   const showBottomNav = !noBottomNavPaths.includes(pathname);
