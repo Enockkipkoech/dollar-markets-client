@@ -289,7 +289,7 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   const handleSubscribe = () => {
-    setIsSubscribed(true); // Update state to simulate subscription
+    // setIsSubscribed(true); 
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
@@ -451,7 +451,7 @@ const TableContent: React.FC<TableContentProps> = ({
             width: "100%",
             display: "flex",
             justifyContent: "center",
-            alignItems: "center",
+            alignItems: "flex-start",
             height: "120px",
             background:
               "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
@@ -466,8 +466,10 @@ const TableContent: React.FC<TableContentProps> = ({
               padding: "10px 20px",
               backgroundColor: "#0063F5",
               color: "#fff",
-              mt: "20px",
-              fontWeight: "bold"
+              mt: "30px",
+              fontSize: "12px",
+              fontWeight: "500",
+              textDecoration: "uppercase"
             }}
           >
             Subscribe to see more
