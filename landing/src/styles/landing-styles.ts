@@ -97,6 +97,7 @@ export const LandingWrapper2 = styled(Box)(() => ({
   width: "100vw",
   height: "auto",
   position: "relative",
+  borderRadius: "20px",
   "@media (max-width: 768px)": {
     height: "67vh",
     display: "flex",
