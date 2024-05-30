@@ -1,5 +1,6 @@
 import React from "react";
 import SearchInput from "@/components/searchInput";
+import FeedCard from "@/components/feedCard";
 
 const data = [
   { id: 1, name: "Web Development", category: "Software Dev" },
@@ -15,7 +16,12 @@ const data = [
 ];
 
 const Search = () => {
-  return <SearchInput data={data} />;
+  return (
+    <div>
+      <SearchInput data={data} />
+      <FeedCard />
+    </div>
+  );
 };
 
 export default Search;

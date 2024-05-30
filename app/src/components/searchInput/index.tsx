@@ -14,11 +14,7 @@ import {
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 import Image from "next/image";
-import { Box, ButtonProps, TextField } from "@mui/material";
-
-interface TabButtonProps extends ButtonProps {
-  active?: boolean;
-}
+import { Box, ButtonProps } from "@mui/material";
 
 const TabContent = ({ activeTab, searchData }) => {
   const filteredData =
