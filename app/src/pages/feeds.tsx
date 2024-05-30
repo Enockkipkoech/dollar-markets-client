@@ -1,7 +1,10 @@
 import React from "react";
-import CommonCard, { Container } from "@/components/mmcCard/CommonCard";
+import CommonCard, {
+  Container,
+  FlexRow
+} from "@/components/mmcCard/CommonCard";
 import { Box } from "@mui/material";
-import { RowFlex, Wrapper } from "@/styles/feeds-styles";
+import { Communitycard, RowFlex, Wrapper } from "@/styles/feeds-styles";
 
 const Feeds = () => {
   const Data = [
@@ -76,6 +79,36 @@ const Feeds = () => {
       icon: "/google.png"
     }
   ];
+  const Community = [
+    {
+      backgroundImage: "#E0533D",
+      subscribers: 3.2,
+      writers: "Writers",
+      icon: "/people.png",
+      members: "Members"
+    },
+    {
+      backgroundImage: "#377CC8",
+      subscribers: 3.2,
+      writers: "Writers",
+      icon: "/people.png",
+      members: "Members"
+    },
+    {
+      backgroundImage: "#E0533D",
+      subscribers: 3.2,
+      writers: "Writers",
+      icon: "/people.png",
+      members: "Members"
+    },
+    {
+      backgroundImage: "#377CC8",
+      subscribers: 3.2,
+      writers: "Writers",
+      icon: "/people.png",
+      members: "Members"
+    }
+  ];
 
   return (
     <Box
@@ -85,9 +118,8 @@ const Feeds = () => {
         flexDirection: "column",
         alignItems: "center",
         height: "100vh",
-        background: "#9FAFFF"
-
-        // backgroundColor: "#9FAFFF"
+        background: "#9FAFFF",
+        // boxShadow: " 2px 4px 11px 0px #00000040"
       }}
     >
       <Wrapper>
@@ -108,12 +140,36 @@ const Feeds = () => {
             />
           ))}
         </Container>
+        {/* comminities */}
+        <RowFlex>
+          <span className="heading">Communities</span>
+          <span className="see-text">See All</span>
+        </RowFlex>
+        <Container>
+          <Container>
+            {Community.map((data, index) => (
+              <Communitycard background={data.backgroundImage} key={index}>
+                <span className="sub-text">{data.subscribers}K+</span>
+                <span className="writers-text">{data.writers}</span>
+                <FlexRow>
+                  <img
+                    src={data.icon}
+                    alt="img"
+                    style={{ width: "11px", height: "10px" }}
+                  />
+                  <span className="writers-text">{data.members}</span>
+                </FlexRow>
+              </Communitycard>
+            ))}
+          </Container>
+        </Container>
 
         {/* bootcamps */}
         <RowFlex>
           <span className="heading">Mentorships</span>
           <span className="see-text">See All</span>
         </RowFlex>
+
         <Container>
           {bootcamp.map((data, index) => (
             <CommonCard
