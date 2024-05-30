@@ -3,6 +3,7 @@ import { Box, Typography, styled } from "@mui/material";
 
 interface CommonButtonProps {
   text: string;
+  onClick?: () => void;
 }
 
 const CommonCardBox = styled(Box)(() => ({
@@ -13,7 +14,8 @@ const CommonCardBox = styled(Box)(() => ({
   borderRadius: "10px",
   width: "100%",
   height: "50px",
-  marginTop: "1rem"
+  marginTop: "1rem",
+  cursor: "pointer"
 }));
 
 const CommonText = styled(Typography)(() => ({
@@ -25,9 +27,9 @@ const CommonText = styled(Typography)(() => ({
   letterSpacing: "1px",
 }));
 
-const CommonButton: React.FC<CommonButtonProps> = ({ text }) => {
+const CommonButton: React.FC<CommonButtonProps> = ({ text, onClick }) => {
   return (
-    <CommonCardBox>
+    <CommonCardBox onClick={onClick}>
       <CommonText>{text}</CommonText>
     </CommonCardBox>
   );

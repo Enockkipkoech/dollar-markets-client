@@ -11,18 +11,21 @@ export const LandingWrapper = styled(Box)(() => ({
 
   h1: {
     fontSize: "24px",
-    fontWeight: "700",
+    fontWeight: "600",
     color: "#FFFFFF",
     textAlign: "center",
     marginTop: "20px",
+    fontFamily: "Integral CF",
   },
 
   ".landing-header-text": {
     fontSize: "12px",
-    fontWeight: "400",
+    fontWeight: "600",
     color: "#FFFFFF",
     textAlign: "center",
     margin: "10px 0",
+    fontFamily: "Monteserrat",
+    text: "Bold",
   },
   ".sub-header": {
     fontSize: "14px",
@@ -55,17 +58,24 @@ export const LandingWrapper = styled(Box)(() => ({
 }));
 
 export const LandingWrapper2 = styled(Box)(() => ({
-  backgroundImage: "url(/wallpaper.svg)",
-  backgroundSize: "cover",
-  backgroundRepeat: "no-repeat",
-  backgroundPosition: "center",
+  backgroundColor: "#09154D",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
   width: "100vw",
-  height: "67vh",
+  height: "auto",
   position: "relative",
+}));
+
+export const LandingWrapper3 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  gap: "18px",
+  width: "100vw",
+  position: "absolute",
+  marginBottom: "780px",
 }));
 
 export const ImageContainer = styled("img")(() => ({
@@ -74,62 +84,64 @@ export const ImageContainer = styled("img")(() => ({
 }));
 
 export const LandingButton = styled("button")(() => ({
-  color: "#663590",
+  color: "#F8F9FA",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#B8F5F8",
+  backgroundColor: "#0063F5",
   width: "80%",
   height: "40px",
   borderRadius: "5px",
   marginTop: "20px",
   border: "none",
   cursor: "pointer",
+  fontFamily: "Montserrat",
   fontSize: "14px",
   fontWeight: "600",
-  background: "linear-gradient(145deg, #8F5F8, #B8F5F8)",
-  boxShadow: "-1px -5px 15px #41465b, 5px 5px 15px #B8F5F8, inset 5px 5px 10px #B8F5F8, inset -5px -5px 10px #B8F5F8",
+  background: "linear-gradient(145deg, #0063F5, #0063F5)",
+  boxShadow:
+    "-1px -5px 15px #41465b, 5px 5px 15px #0063F5, inset 5px 5px 10px #0063F5, inset -5px -5px 10px #0063F5",
   transition: "500ms",
- 
-  "&:hover": {
-    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 13px #B8F5F8",
-    transition: "500ms",
-  },
- 
-  "&:active": {
-    boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 33px #B8F5F8",
-    transition: "100ms",
-  },
- }));
 
- export const LandingButton2 = styled("button")(() => ({
-  color: "#663590",
+  "&:hover": {
+    boxShadow: "1px 1px 13px #0063F5, -1px -1px 13px #0063F5",
+    transition: "500ms",
+  },
+
+  "&:active": {
+    boxShadow: "1px 1px 13px #0063F5, -1px -1px 33px #0063F5",
+    transition: "100ms",
+  },
+}));
+
+export const LandingButton2 = styled("button")(() => ({
+  color: "#F8F9FA",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#B8F5F8",
+  backgroundColor: "#0063F5",
   width: "80%",
   height: "40px",
   borderRadius: "5px",
   marginTop: "20px",
   border: "none",
   cursor: "pointer",
+  fontFamily: "Montserrat",
   fontSize: "14px",
   fontWeight: "600",
   background: "linear-gradient(145deg, #8F5F8, #B8F5F8)",
-  // boxShadow: "-1px -5px 15px #41465b, 5px 5px 15px #B8F5F8, inset 5px 5px 10px #B8F5F8, inset -5px -5px 10px #B8F5F8",
   transition: "500ms",
- 
+
   "&:hover": {
     boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 13px #B8F5F8",
     transition: "500ms",
   },
- 
+
   "&:active": {
     boxShadow: "1px 1px 13px #B8F5F8, -1px -1px 33px #B8F5F8",
     transition: "100ms",
   },
- }));
+}));
 
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
@@ -139,10 +151,9 @@ export const LandingCardContainer = styled(Box)(() => ({
   justifyContent: "start",
   fontFamily: "Inter",
   gap: "20px",
-  // marginTop: "10px",
-  boxShadow:"rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
-  padding:"15px",
-  borderRadius:"10px",
+  boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
+  padding: "15px",
+  borderRadius: "10px",
 
   ".title": {
     fontSize: "12px",
@@ -157,7 +168,6 @@ export const LandingCardContainer = styled(Box)(() => ({
     fontWeight: "400",
     color: "#6C6C6C",
     textAlign: "start",
-    // lineHeight: "14.52px",
     fontFamily: "Inter",
   },
 }));
