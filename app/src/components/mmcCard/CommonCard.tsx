@@ -16,7 +16,6 @@ export const Container = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "start",
-  height: "203px",
   gap: "15px",
   overflowX: "scroll"
 }));
@@ -58,7 +57,7 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
   })
 );
 
-const FlexRow = styled(Box)(() => ({
+export const FlexRow = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
