@@ -1,0 +1,9 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/_document": "pages/_document.js",
+  "/wallet": "pages/wallet.js",
+  "/landing/[singleProduct]": "pages/landing/[singleProduct].js",
+  "/explorer": "pages/explorer.js",
+  "/": "pages/index.js"
+}
