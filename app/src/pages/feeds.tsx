@@ -118,7 +118,7 @@ const Feeds = () => {
         flexDirection: "column",
         alignItems: "center",
         height: "100vh",
-        background: "#9FAFFF",
+        background: "#9FAFFF"
         // boxShadow: " 2px 4px 11px 0px #00000040"
       }}
     >
@@ -166,7 +166,7 @@ const Feeds = () => {
 
         {/* bootcamps */}
         <RowFlex>
-          <span className="heading">Mentorships</span>
+          <span className="heading">Bootcamps</span>
           <span className="see-text">See All</span>
         </RowFlex>
 
