@@ -9,24 +9,88 @@ import {
   SearchBox,
   TabButton,
   ContentBox,
-  TabContainer,
+  TabContainer
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 import Image from "next/image";
-import { Box, ButtonProps } from "@mui/material";
+import { Box } from "@mui/material";
+import { Communitycard, RowFlex } from "@/styles/feeds-styles";
+import CommonCard, { Container, FlexRow } from "../mmcCard/CommonCard";
 
 const TabContent = ({ activeTab, searchData }) => {
+  const categories = ["Software Dev", "Bootcamps", "Communities"];
   const filteredData =
     activeTab === "All"
       ? searchData
       : searchData.filter((item) => item.category === activeTab);
 
+  const renderCategoryContent = (category, data) => {
+    switch (category) {
+      case "Software Dev":
+      case "Bootcamps":
+        return data.map((item) => (
+          <CommonCard
+            key={item.name}
+            backgroundImage={item.backgroundImage}
+            mainText={item.mainText}
+            meetupText={item.meetupText}
+            image={item.image}
+            attendance={item.attendance}
+            attendanceText={item.attendanceText}
+            icon={item.icon}
+          />
+        ));
+      case "Communities":
+        return data.map((item, index) => (
+          <Communitycard background={item.backgroundImage} key={index}>
+            <span className="sub-text">{item.subscribers}K+</span>
+            <span className="writers-text">{item.writers}</span>
+            <FlexRow>
+              <img
+                src={item.icon}
+                alt="img"
+                style={{ width: "11px", height: "10px" }}
+              />
+              <span className="writers-text">{item.members}</span>
+            </FlexRow>
+          </Communitycard>
+        ));
+      default:
+        return null;
+    }
+  };
+
   return (
     <Box>
-      {filteredData.map((item) => (
-        <ContentBox key={item.id}>{item.name}</ContentBox>
-      ))}
+      {activeTab === "All" ? (
+        categories.map((category) => {
+          const categoryData = filteredData.filter(
+            (item: any) => item.category === category
+          );
+          return (
+            <Box key={category}>
+              <RowFlex>
+                <span className="heading">{category}</span>
+                <span className="see-text">See All</span>
+              </RowFlex>
+              <Container>
+                {renderCategoryContent(category, categoryData)}
+              </Container>
+            </Box>
+          );
+        })
+      ) : (
+        <Box>
+          <RowFlex>
+            <span className="heading">{activeTab}</span>
+            <span className="see-text">See All</span>
+          </RowFlex>
+          <Container>
+            {renderCategoryContent(activeTab, filteredData)}
+          </Container>
+        </Box>
+      )}
     </Box>
   );
 };
@@ -44,7 +108,7 @@ const SearchInput = ({ data }) => {
   };
 
   const filteredData = data.filter((item) =>
-    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    item.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -80,7 +144,7 @@ const SearchInput = ({ data }) => {
             >
               All
             </TabButton>
-            {["Software Dev", "Design", "Digital Marketing", "Communities"].map(
+            {["Software Dev", "Design", "Communities", "Bootcamps"].map(
               (tab) => (
                 <TabButton
                   key={tab}

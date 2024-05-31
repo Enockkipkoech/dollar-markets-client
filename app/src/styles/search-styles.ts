@@ -12,7 +12,7 @@ export const SearchContainer = styled(Box)(() => ({
   width: "100%",
   height: "100%",
   marginTop: "1rem",
-  fontFamily: "Montserrat",
+  fontFamily: "Montserrat"
 }));
 
 export const SearchWrapper = styled(Box)(() => ({
@@ -20,7 +20,7 @@ export const SearchWrapper = styled(Box)(() => ({
   flexDirection: "column",
   width: "100%",
   padding: "1rem",
-  position: "relative",
+  position: "relative"
 }));
 
 export const SearchBox = styled(Box)(() => ({
@@ -28,7 +28,7 @@ export const SearchBox = styled(Box)(() => ({
   width: "100%",
   height: "3rem",
   display: "flex",
-  alignItems: "center",
+  alignItems: "center"
 }));
 
 export const SearchBar = styled("input")(() => ({
@@ -41,8 +41,8 @@ export const SearchBar = styled("input")(() => ({
   border: "none",
   "::placeholder": {
     fontSize: "13px",
-    color: "#8C8C8C",
-  },
+    color: "#8C8C8C"
+  }
 }));
 
 export const SearchIconLeft = styled("img")(() => ({
@@ -51,7 +51,7 @@ export const SearchIconLeft = styled("img")(() => ({
   left: "0.75rem",
   transform: "translateY(-50%)",
   width: "1.5rem",
-  height: "1.5rem",
+  height: "1.5rem"
 }));
 
 export const SearchIconRight = styled("img")(() => ({
@@ -60,7 +60,7 @@ export const SearchIconRight = styled("img")(() => ({
   right: "0.75rem",
   transform: "translateY(-50%)",
   width: "1.5rem",
-  height: "1.5rem",
+  height: "1.5rem"
 }));
 
 export const FeedCategoryTitle = styled(Box)(() => ({
@@ -68,7 +68,7 @@ export const FeedCategoryTitle = styled(Box)(() => ({
   fontSize: "18px",
   fontWeight: 700,
   marginTop: "2rem",
-  color: "#1E2D7C",
+  color: "#1E2D7C"
 }));
 
 export const TabContainer = styled(Box)(() => ({
@@ -77,12 +77,12 @@ export const TabContainer = styled(Box)(() => ({
   overflow: "auto",
   "::-webkit-scrollbar": {
     width: 0,
-    height: 0,
-  },
+    height: 0
+  }
 }));
 
 export const TabButton = styled("button", {
-  shouldForwardProp: (prop) => prop !== "active",
+  shouldForwardProp: (prop) => prop !== "active"
 })<TabButtonProps>(({ active }) => ({
   fontFamily: "Montserrat",
   fontSize: "12px",
@@ -96,7 +96,7 @@ export const TabButton = styled("button", {
   backgroundColor: active ? "#175CE1" : "rgba(23, 92, 225, 0.3)",
   color: active ? "#fff" : "#175CE1",
   width: "auto",
-  whiteSpace: "nowrap",
+  whiteSpace: "nowrap"
 }));
 
 export const ContentBox = styled(Box)(() => ({
@@ -104,4 +104,5 @@ export const ContentBox = styled(Box)(() => ({
   border: "1px solid #ccc",
   borderRadius: "5px",
   marginTop: "1rem",
+  border: "1px solid red"
 }));
