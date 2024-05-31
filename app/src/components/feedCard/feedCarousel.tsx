@@ -103,7 +103,7 @@ const FeedCarousel = () => {
               backgroundImage={item.imgSrc}
               key={index}
               sx={{
-                minWidth: "375px",
+                // minWidth: "375px",
                 width: "auto",
                 height: "190px",
               }}
