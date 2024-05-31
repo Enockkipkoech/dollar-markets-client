@@ -18,7 +18,10 @@ export const Container = styled(Box)(() => ({
   justifyContent: "start",
   gap: "15px",
   overflowX: "scroll",
-  padding: "0 0 5% 0"
+  padding: "0 0 5% 0",
+  '&::-webkit-scrollbar': {
+    display: 'none',  
+  },
 }));
 
 const CardContainer = styled(Box)<{ backgroundImage: string }>(
@@ -45,16 +48,16 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
   `,
     span: {
       fontSize: "13px",
-      fontWeight: "600"
+      fontWeight: "600",
     },
     ".meetup-text": {
       fontSize: "10px",
-      fontWeight: "600"
+      fontWeight: "600",
     },
     ".attendance-text": {
       fontSize: "10px",
-      fontWeight: "300"
-    }
+      fontWeight: "300",
+    },
   })
 );
 
@@ -62,7 +65,7 @@ export const FlexRow = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: "5px"
+  gap: "5px",
 }));
 
 const CommonCard: React.FC<CardProps> = ({
@@ -72,10 +75,12 @@ const CommonCard: React.FC<CardProps> = ({
   attendanceText,
   image,
   attendance,
-  icon
+  icon,
 }) => {
   return (
-    <CardContainer backgroundImage={backgroundImage}>
+    <CardContainer
+      backgroundImage={backgroundImage}
+    >
       <FlexRow>
         {icon && (
           <img
