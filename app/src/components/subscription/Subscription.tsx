@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import {
   SubRow,
   SubscriptionContainer,
@@ -5,7 +6,6 @@ import {
   TextContainer
 } from "@/styles/subscriptionStyles";
 import { Box } from "@mui/material";
-import React, { useState } from "react";
 import SubscriptionModal from "../modals/subscriptionModal";
 import DefaultLayout from "../layouts";
 
@@ -21,7 +21,6 @@ const Subscription = () => {
   };
 
   const handlePaymentChange = (paymentMethod: string) => {
-    console.log(`Selected payment method: ${paymentMethod}`);
     setIsModalOpen(false);
   };
   return (
