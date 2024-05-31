@@ -8,7 +8,6 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  ContentBox,
   TabContainer
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
@@ -18,20 +17,37 @@ import { Box } from "@mui/material";
 import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import CommonCard, { Container, FlexRow } from "../mmcCard/CommonCard";
 
+interface CoomonCardProps {
+  backgroundImage: string;
+  mainText: string;
+  meetupText: string;
+  image: string;
+  attendance: number;
+  attendanceText: string;
+  icon: string;
+}
+interface CommunityCardProps {
+  backgroundImage: string;
+  subscribers: number;
+  writers: number;
+  members: number;
+  icon: string;
+}
+
 const TabContent = ({ activeTab, searchData }) => {
   const categories = ["Software Dev", "Bootcamps", "Communities"];
   const filteredData =
     activeTab === "All"
       ? searchData
-      : searchData.filter((item) => item.category === activeTab);
+      : searchData.filter((item: any) => item.category === activeTab);
 
-  const renderCategoryContent = (category, data) => {
+  const renderCategoryContent = (category: string, data: any) => {
     switch (category) {
       case "Software Dev":
       case "Bootcamps":
-        return data.map((item) => (
+        return data.map((item: CoomonCardProps, index: number) => (
           <CommonCard
-            key={item.name}
+            key={index}
             backgroundImage={item.backgroundImage}
             mainText={item.mainText}
             meetupText={item.meetupText}
@@ -42,7 +58,7 @@ const TabContent = ({ activeTab, searchData }) => {
           />
         ));
       case "Communities":
-        return data.map((item, index) => (
+        return data.map((item: CommunityCardProps, index: number) => (
           <Communitycard background={item.backgroundImage} key={index}>
             <span className="sub-text">{item.subscribers}K+</span>
             <span className="writers-text">{item.writers}</span>
@@ -68,17 +84,20 @@ const TabContent = ({ activeTab, searchData }) => {
           const categoryData = filteredData.filter(
             (item: any) => item.category === category
           );
-          return (
-            <Box key={category}>
-              <RowFlex>
-                <span className="heading">{category}</span>
-                <span className="see-text">See All</span>
-              </RowFlex>
-              <Container>
-                {renderCategoryContent(category, categoryData)}
-              </Container>
-            </Box>
-          );
+          if (categoryData.length > 0) {
+            return (
+              <Box key={category}>
+                <RowFlex>
+                  <span className="heading">{category}</span>
+                  <span className="see-text">See All</span>
+                </RowFlex>
+                <Container>
+                  {renderCategoryContent(category, categoryData)}
+                </Container>
+              </Box>
+            );
+          }
+          return null;
         })
       ) : (
         <Box>
@@ -99,17 +118,21 @@ const SearchInput = ({ data }) => {
   const [activeTab, setActiveTab] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const handleTabClick = (tab) => {
+  const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
   };
 
-  const handleSearchChange = (event) => {
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
 
-  const filteredData = data.filter((item) =>
+  const filteredData = data.filter((item: any) =>
     item.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  const categoryFilteredData =
+    activeTab === "All"
+      ? filteredData
+      : filteredData.filter((item: any) => item.category === activeTab);
 
   return (
     <SearchContainer>
@@ -156,7 +179,7 @@ const SearchInput = ({ data }) => {
               )
             )}
           </TabContainer>
-          <TabContent activeTab={activeTab} searchData={filteredData} />
+          <TabContent activeTab={activeTab} searchData={categoryFilteredData} />
         </Box>
       </SearchWrapper>
     </SearchContainer>
