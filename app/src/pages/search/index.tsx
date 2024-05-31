@@ -1,7 +1,8 @@
 import React from "react";
 import SearchInput from "@/components/searchInput";
 
-const Data = [
+// data to be fetched from the api
+export const Data = [
   {
     id: 1,
     category: "Software Dev",
