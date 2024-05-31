@@ -4,14 +4,16 @@ import { CurrencyCards } from "./pwa-styles";
 export const FeedContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
+  height: "100%",
   justifyContent: "center",
   alignItems: "center",
 }));
 
 export const FeedWrapper = styled(Box)(() => ({
   display: "flex",
-  width: "90%",
-  marginBottom: "1rem",
+  margin: "0 2rem",
+  width: "100%",
+  height: "100%",
 }));
 
 export const FeedCards = styled(CurrencyCards)(() => ({
@@ -20,5 +22,6 @@ export const FeedCards = styled(CurrencyCards)(() => ({
   gap: "1rem",
   flexWrap: "wrap",
   justifyContent: "center",
+  alignItems: "center",
   width: "100%",
 }));
