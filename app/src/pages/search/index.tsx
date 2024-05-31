@@ -1,9 +1,8 @@
 import React from "react";
 import SearchInput from "@/components/searchInput";
-import FeedCard from "@/components/feedCard";
 
 // data to be fetched from the api
-const Data = [
+export const Data = [
   {
     id: 1,
     category: "Software Dev",
@@ -12,7 +11,7 @@ const Data = [
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
-    attendanceText: "Attending"
+    attendanceText: "Attending",
   },
   {
     id: 2,
@@ -22,7 +21,7 @@ const Data = [
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
-    attendanceText: "Attending"
+    attendanceText: "Attending",
   },
   {
     id: 3,
@@ -32,7 +31,7 @@ const Data = [
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
-    attendanceText: "Attending"
+    attendanceText: "Attending",
   },
   {
     id: 4,
@@ -42,7 +41,7 @@ const Data = [
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
-    attendanceText: "Attending"
+    attendanceText: "Attending",
   },
   {
     id: 5,
@@ -53,7 +52,7 @@ const Data = [
     image: "/people.png",
     attendance: 112,
     attendanceText: "Attending",
-    icon: "/google.png"
+    icon: "/google.png",
   },
   {
     id: 6,
@@ -64,7 +63,7 @@ const Data = [
     image: "/people.png",
     attendance: 112,
     attendanceText: "Attending",
-    icon: "/google.png"
+    icon: "/google.png",
   },
   {
     id: 7,
@@ -75,7 +74,7 @@ const Data = [
     image: "/people.png",
     attendance: 112,
     attendanceText: "Attending",
-    icon: "/google.png"
+    icon: "/google.png",
   },
   {
     id: 8,
@@ -86,7 +85,7 @@ const Data = [
     image: "/people.png",
     attendance: 112,
     attendanceText: "Attending",
-    icon: "/google.png"
+    icon: "/google.png",
   },
   {
     id: 9,
@@ -95,7 +94,7 @@ const Data = [
     subscribers: 3.2,
     writers: "Writers",
     icon: "/people.png",
-    members: "Members"
+    members: "Members",
   },
   {
     id: 10,
@@ -104,7 +103,7 @@ const Data = [
     subscribers: 3.2,
     writers: "Writers",
     icon: "/people.png",
-    members: "Members"
+    members: "Members",
   },
   {
     id: 11,
@@ -113,7 +112,7 @@ const Data = [
     subscribers: 3.2,
     writers: "Writers",
     icon: "/people.png",
-    members: "Members"
+    members: "Members",
   },
   {
     id: 12,
@@ -122,14 +121,17 @@ const Data = [
     subscribers: 3.2,
     writers: "Writers",
     icon: "/people.png",
-    members: "Members"
+    members: "Members",
+  },
+  {
+    id: 13,
+    category: "Digital Marketing"
   }
 ];
 const Search = () => {
   return (
     <div>
       <SearchInput data={Data} />
-      <FeedCard />
     </div>
   );
 };
