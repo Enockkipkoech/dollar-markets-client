@@ -155,20 +155,25 @@ export const LandingWrapper3 = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
+  justifyContent: "center",
   gap: "18px",
   width: "100vw",
+  height: "10vh",
   position: "fixed",
-  padding: "1rem",
+  top: "0",
   margin: "auto",
   zIndex: 2,
   overflow: "hidden",
   background: "inherit",
-  marginBottom: "480px",
   backgroundColor: "#09154D",
   "@media (max-width: 768px)": {
-    marginBottom: "540px",
     width: "100vw",
     padding: "1rem",
+    overflow:"hidden",
+    height:"10vh",
+    alignItems:"center",
+    justifyContent:"center",
+    
   },
 }));
 
@@ -233,8 +238,8 @@ export const LandingButton3 = styled("button")(() => ({
   justifyContent: "center",
   backgroundColor: "#0063F5",
   width: "100px",
-  marginLeft: "85%",
-  position: "relative",
+  marginLeft: "80%",
+  position: "absolute",
   height: "40px",
   borderRadius: "5px",
   marginTop: "40px",
@@ -245,10 +250,10 @@ export const LandingButton3 = styled("button")(() => ({
   fontWeight: "600",
   "@media (max-width: 768px)": {
     display: "flex",
-    marginTop: "3px",
+    marginBottom: "53px",
     width: "120px",
     textAlign: "center",
-    marginLeft: "70%",
+    marginLeft: "60%",
   },
 }));
 
