@@ -15,6 +15,7 @@ export const RowFlex = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "space-between",
   fontFamily: "Montserrat",
+  margin: "15px 0",
 
   color: "#1E2D7C",
   ".heading": {

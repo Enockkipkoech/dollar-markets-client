@@ -17,7 +17,8 @@ export const Container = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "start",
   gap: "15px",
-  overflowX: "scroll"
+  overflowX: "scroll",
+  padding: "0 0 5% 0"
 }));
 
 const CardContainer = styled(Box)<{ backgroundImage: string }>(
