@@ -67,10 +67,12 @@ export const RateValue = styled(Typography)(() => ({
 export const MoneyCard = styled(Box)(() => ({
   display: "flex",
   borderRadius: "10px",
-  padding: "15px",
+  padding: "10px",
   background: "#fff",
-  width: "40rem",
   gap: "1rem",
+  // minWidth: "375px",
+  width: "auto",
+  height: "auto",
 }));
 
 export const ProfileCard = styled(Box)(() => ({
