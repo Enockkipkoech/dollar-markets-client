@@ -103,6 +103,5 @@ export const ContentBox = styled(Box)(() => ({
   padding: "1rem",
   border: "1px solid #ccc",
   borderRadius: "5px",
-  marginTop: "1rem",
-  border: "1px solid red"
+  marginTop: "1rem"
 }));
