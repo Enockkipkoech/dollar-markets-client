@@ -41,7 +41,7 @@ const Landing = () => {
       text: "Level Up Your Skills, Find Work & Get Paid!",
       text1:
         "Fast and Easy Ways to Monetize your Skills. Personalized expert guides for high-paying gigs.",
-      link: "https://www.dollarapp.me/mmc",
+      link: "https://app.dollarapp.me/mmc",
     },
     {
       icon: "/landing/make.svg",
@@ -49,7 +49,7 @@ const Landing = () => {
       text: "Simple & Verified strategies to Earn Passive Income",
       text1:
         "Copy Trading and Trusted Analysis Trade, Save & Invest in Crypto, FX, Stocks and more!",
-      link: "https://www.dollarapp.me/gmc/select",
+      link: "https://app.dollarapp.me/gmc/select",
     },
   ];
 
@@ -69,12 +69,15 @@ const Landing = () => {
           <LandingWrapper4>
             <LandingWrapper3>
               <LandingNav />
-              <LandingButton3>Launch App</LandingButton3>
-              {/* <h5>Sign in</h5> */}
+              
+              <LandingButton3
+                onClick={() => {
+                  router.push("https://app.dollarapp.me/");
+                }}
+              >
+                Launch App
+              </LandingButton3>
             </LandingWrapper3>
-            <br />
-            <br />
-            <br />
             <br />
             <Wrapper2>
               <Wrapper3>
@@ -85,24 +88,24 @@ const Landing = () => {
                 </h1>
                 <br />
                 <Box className="landing-header-text">
-                  <h2 style={{ fontFamily: "Montserrat", fontSize: "14px" }}>
-                    Join others in making and growing wealth on Africa&apos;s{" "}
-                    <br />
-                    first SuperApp
-                  </h2>
+                  Join others in making and growing wealth on Africa&apos;s{" "}
+                  <br />
+                  first SuperApp
                 </Box>
               </Wrapper3>
 
               <br />
               <Wrapper4>
                 <ImageContainer src="/landing/new.svg" alt="picture" />
-                <LandingButton
-                  onClick={() => {
-                    router.push("https://www.dollarapp.me/mmc");
-                  }}
-                >
-                  MAKE MONEY NOW
-                </LandingButton>
+                {isSmallScreen && (
+                  <LandingButton
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                  >
+                    MAKE MONEY NOW
+                  </LandingButton>
+                )}
               </Wrapper4>
             </Wrapper2>
           </LandingWrapper4>
@@ -178,16 +181,7 @@ const Landing = () => {
 
         <br />
         <Box className="landing-header-text">
-          <h3
-            style={{
-              fontSize: "24px",
-              fontFamily: "Integral CF",
-              fontWeight: "600",
-              color: "#333333",
-            }}
-          >
-            SKILL UP, GET PAID
-          </h3>
+          <h3>SKILL UP, GET PAID</h3>
         </Box>
         <Box
           style={{
@@ -210,7 +204,7 @@ const Landing = () => {
           <LandingCardContainer>
             <LandingCard>
               <img src="/landing/earn.svg" alt="Earning Icon" />
-              <h3>Earning</h3>
+              <h6>Earning</h6>
               <p>
                 Turn your skills into cash. Find work or get paid instantly with
                 P2P.
@@ -218,7 +212,7 @@ const Landing = () => {
             </LandingCard>
             <LandingCard>
               <img src="/landing/growing.svg" alt="Growing Money Icon" />
-              <h3>Growing Money</h3>
+              <h6>Growing Money</h6>
               <p>
                 Grow your wealth with ease. Copy successful traders, invest in
                 stocks & crypto.
@@ -226,14 +220,14 @@ const Landing = () => {
             </LandingCard>
             <LandingCard>
               <img src="/landing/learning.svg" alt="Learning Icon" />
-              <h3>Learning</h3>
+              <h6>Learning</h6>
               <p>
                 Curated Content. Boost your skills to stay ahead of the curve.
               </p>
             </LandingCard>
             <LandingCard>
               <img src="/landing/copy.svg" alt="Copy Trading Icon" />
-              <h3>Copy Trading</h3>
+              <h6>Copy Trading</h6>
               <p>
                 Effortless investing. Copy the pros, diversify your portfolio
                 and watch it grow.
@@ -243,7 +237,7 @@ const Landing = () => {
         </Box>
         <LandingButton2
           onClick={() => {
-            router.push("https://www.dollarapp.me/mmc");
+            router.push("https://app.dollarapp.me/mmc");
           }}
         >
           MAKE MONEY NOW
