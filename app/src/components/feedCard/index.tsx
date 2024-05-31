@@ -4,8 +4,9 @@ import {
   FeedContainer,
   FeedWrapper,
 } from "@/styles/feedCard-styles";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import Profile from "../../../public/profil.png";
+import Crypto from "../../../public/Crypo.svg";
 import {
   MoneyCard,
   MoneySubTitle,
@@ -13,78 +14,52 @@ import {
   ProfileCard,
 } from "@/styles/pwa-styles";
 import { Box } from "@mui/material";
-
-interface FeedDataType {
-  image: StaticImageData;
-  title: string;
-  text: string;
-  subTitle: string;
-  context: string;
-  time: string;
-}
-
-const CurrencyData: FeedDataType[] = [
-  {
-    image: Profile,
-    title: "Learn To",
-    text: "Earn",
-    subTitle: "Learn an income-generating skill from industry experts",
-    context: "Recommend Dollar App to Your friends.",
-    time: "25m ago",
-  },
-  {
-    image: Profile,
-    title: "Learn To",
-    text: "Earn",
-    subTitle: "Learn an income-generating skill from industry experts",
-    context: "Learn how to make money with crypto.",
-    time: "25m ago",
-  },
-];
+import FeedCarousel from "./feedCarousel";
+import SocialMediaFeed from "./socialMediaFeed";
 
 const FeedCard = () => {
   return (
     <FeedContainer>
       <FeedWrapper>
         <FeedCards>
-          {CurrencyData.map((data, index) => (
-            <MoneyCard
-              key={index}
-              sx={{ boxShadow: 2, border: "1px solid black", width: "100%" }}
+          <MoneyCard sx={{ boxShadow: 2, border: "1px solid white" }}>
+            <ProfileCard>
+              <Box
+                sx={{
+                  borderRadius: "10%",
+                  overflow: "hidden",
+                  width: 100,
+                  height: 120,
+                }}
+              >
+                <Image src={Profile} height={120} width={120} alt="person" />
+              </Box>
+            </ProfileCard>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "5px",
+                maxWidth: "220px",
+              }}
             >
-              <ProfileCard>
-                <Box
-                  sx={{
-                    borderRadius: "10%",
-                    overflow: "hidden",
-                    width: 100,
-                    height: 120,
-                  }}
-                >
-                  <Image
-                    src={data.image}
-                    height={120}
-                    width={120}
-                    alt="person"
-                  />
-                </Box>
-              </ProfileCard>
+              <MoneyTitle>
+                Learn To
+                <span className="currency-earn"> Earn</span>:{" "}
+                <span className="currency-subTitle">
+                  Learn an income-generating skill from industry experts
+                </span>
+              </MoneyTitle>
+              <MoneySubTitle>
+                Learn how to make money with crypto.
+              </MoneySubTitle>
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "column",
-                  gap: "5px",
-                  maxWidth: "220px",
+                  justifyContent: "space-between",
+                  pt: "5px",
                 }}
               >
-                <MoneyTitle>
-                  {data.title}{" "}
-                  <span className="currency-earn">{data.text}</span>:{" "}
-                  <span className="currency-subTitle">{data.subTitle}</span>
-                </MoneyTitle>
-                <MoneySubTitle>
-                  {data.context}
-                </MoneySubTitle>
                 <Box
                   sx={{
                     color: "#707070",
@@ -92,11 +67,66 @@ const FeedCard = () => {
                     fontFamily: "Montserrat",
                   }}
                 >
-                  {data.time}
+                  25m ago
+                </Box>
+                <Box>
+                  <SocialMediaFeed />
                 </Box>
               </Box>
-            </MoneyCard>
-          ))}
+            </Box>
+          </MoneyCard>
+          <FeedCarousel />
+          <MoneyCard sx={{ boxShadow: 2, border: "1px solid white" }}>
+            <ProfileCard>
+              <Box
+                sx={{
+                  borderRadius: "10%",
+                  overflow: "hidden",
+                  width: 100,
+                  height: 120,
+                }}
+              >
+                <Image src={Crypto} height={120} width={100} alt="person" />
+              </Box>
+            </ProfileCard>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "5px",
+                maxWidth: "220px",
+              }}
+            >
+              <MoneyTitle>
+                Making
+                <span className="currency-earn"> KES 10-10K</span>:{" "}
+                <span className="currency-subTitle">passive income</span>
+              </MoneyTitle>
+              <MoneySubTitle>
+                Learn how to make money with crypto.
+              </MoneySubTitle>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  pt: "5px",
+                }}
+              >
+                <Box
+                  sx={{
+                    color: "#707070",
+                    fontSize: "10px",
+                    fontFamily: "Montserrat",
+                  }}
+                >
+                  25m ago
+                </Box>
+                <Box>
+                  <SocialMediaFeed />
+                </Box>
+              </Box>
+            </Box>
+          </MoneyCard>
         </FeedCards>
       </FeedWrapper>
     </FeedContainer>
