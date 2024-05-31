@@ -24,7 +24,8 @@ export const RowFlex = styled(Box)(() => ({
   },
   ".see-text": {
     fontWeight: "400",
-    fontSize: "12px"
+    fontSize: "12px",
+    cursor: "pointer"
   }
 }));
 interface CardProps {

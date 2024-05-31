@@ -3,7 +3,7 @@ import SearchInput from "@/components/searchInput";
 import FeedCard from "@/components/feedCard";
 
 // data to be fetched from the api
-const Data = [
+export const Data = [
   {
     id: 1,
     category: "Software Dev",
