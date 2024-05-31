@@ -1,4 +1,4 @@
-import { Box, Button, styled } from "@mui/material";
+import { Box, styled } from "@mui/material";
 import { ButtonHTMLAttributes } from "react";
 
 interface TabButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -67,13 +67,13 @@ export const FeedCategoryTitle = styled(Box)(() => ({
   fontFamily: "Montserrat",
   fontSize: "18px",
   fontWeight: 700,
-  marginTop: "2rem",
+  marginTop: "1rem",
   color: "#1E2D7C"
 }));
 
 export const TabContainer = styled(Box)(() => ({
   display: "flex",
-  paddingTop: "1rem",
+  padding: "1rem 0",
   overflow: "auto",
   "::-webkit-scrollbar": {
     width: 0,
