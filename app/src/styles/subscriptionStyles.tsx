@@ -6,7 +6,7 @@ export const SubscriptionContainer = styled(Box)(() => ({
   alignItems: "start",
   justifyContent: "center",
   paddingTop: "10%",
-  height: "100vh"
+  height: "80vh"
 }));
 export const SubscriptionWrapper = styled(Box)(() => ({
   width: "343px",
