@@ -70,7 +70,7 @@ export const MoneyCard = styled(Box)(() => ({
   padding: "10px",
   background: "#fff",
   gap: "1rem",
-  minWidth: "375px",
+  // minWidth: "375px",
   width: "auto",
   height: "auto",
 }));
