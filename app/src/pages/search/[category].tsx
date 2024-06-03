@@ -6,6 +6,7 @@ import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
 import { Box, styled } from "@mui/material";
 import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
 import FeedCard from "@/components/feedCard";
+import DefaultLayout from "@/components/layouts";
 
 const CategoryContainer = styled(Box)(() => ({
   width: "100%",
@@ -47,7 +48,7 @@ const CategoryPage = ({ data }) => {
         ));
       case "Digital Marketing":
         return <FeedCard />;
-    
+
       case "Communities":
         return data.map((item: CommunityCardProps, index: number) => (
           <Communitycard background={item.backgroundImage} key={index}>
@@ -69,16 +70,18 @@ const CategoryPage = ({ data }) => {
   };
 
   return (
-    <CategoryContainer>
-      <Wrapper>
-        <RowFlex>
-          <span className="heading">{category}</span>
-        </RowFlex>
-        <Container style={{ flexWrap: "wrap" }}>
-          {renderCategoryContent(category, filteredData)}
-        </Container>
-      </Wrapper>
-    </CategoryContainer>
+    <DefaultLayout>
+      <CategoryContainer>
+        <Wrapper>
+          <RowFlex>
+            <span className="heading">{category}</span>
+          </RowFlex>
+          <Container style={{ flexWrap: "wrap" }}>
+            {renderCategoryContent(category, filteredData)}
+          </Container>
+        </Wrapper>
+      </CategoryContainer>
+    </DefaultLayout>
   );
 };
 
