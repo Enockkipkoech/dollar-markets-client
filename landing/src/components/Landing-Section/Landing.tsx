@@ -22,6 +22,9 @@ import {
   FooterFlexRow2,
   FooterText2,
   FooterFlexRow3,
+  ResponsiveImage,
+  ResponsiveImage2,
+  ResponsiveImage3,
 } from "@/styles/landing-styles";
 import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
@@ -29,6 +32,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
 import HeadMetaData from "../headMetadata";
 import { useMediaQuery } from "@mui/material";
+import Image from "next/image";
 
 const Landing = () => {
   const router = useRouter();
@@ -69,7 +73,7 @@ const Landing = () => {
           <LandingWrapper4>
             <LandingWrapper3>
               <LandingNav />
-              
+
               <LandingButton3
                 onClick={() => {
                   router.push("https://app.dollarapp.me/");
@@ -127,7 +131,7 @@ const Landing = () => {
                 router.push(item.link);
               }}
             >
-              <img src={item.icon} alt="icon" />
+              <ResponsiveImage3 src={item.icon} alt="icon" />
               <span
                 style={{
                   color: "#0063F5",
@@ -171,7 +175,12 @@ const Landing = () => {
                   right: "4px",
                 }}
               >
-                <img src="/landing/arrow.svg" alt="arrow" />
+                <Image
+                  src="/landing/arrow.svg"
+                  alt="arrow"
+                  width={24}
+                  height={24}
+                />
               </Box>
             </Box>
           ))}
@@ -203,7 +212,12 @@ const Landing = () => {
         >
           <LandingCardContainer>
             <LandingCard>
-              <img src="/landing/earn.svg" alt="Earning Icon" />
+              <ResponsiveImage2
+                src="/landing/earn.svg"
+                alt="Earning Icon"
+                width={106}
+                height={107}
+              />
               <h6>Earning</h6>
               <p>
                 Turn your skills into cash. Find work or get paid instantly with
@@ -211,7 +225,12 @@ const Landing = () => {
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/growing.svg" alt="Growing Money Icon" />
+              <ResponsiveImage2
+                src="/landing/growing.svg"
+                alt="Growing Money Icon"
+                width={106}
+                height={107}
+              />
               <h6>Growing Money</h6>
               <p>
                 Grow your wealth with ease. Copy successful traders, invest in
@@ -219,14 +238,24 @@ const Landing = () => {
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/learning.svg" alt="Learning Icon" />
+              <ResponsiveImage2
+                src="/landing/learning.svg"
+                alt="Learning Icon"
+                width={106}
+                height={107}
+              />
               <h6>Learning</h6>
               <p>
                 Curated Content. Boost your skills to stay ahead of the curve.
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/copy.svg" alt="Copy Trading Icon" />
+              <ResponsiveImage2
+                src="/landing/copy.svg"
+                alt="Copy Trading Icon"
+                width={106}
+                height={107}
+              />
               <h6>Copy Trading</h6>
               <p>
                 Effortless investing. Copy the pros, diversify your portfolio
@@ -247,7 +276,12 @@ const Landing = () => {
       <LandingFooter>
         <FooterFlexRow>
           <FooterFlexRow3>
-            <img src="/Logo.svg" alt="logo" />
+            <ResponsiveImage
+              src="/Logo.svg"
+              alt="logo"
+              width={133}
+              height={42}
+            />{" "}
           </FooterFlexRow3>
           <FooterFlexColumn>
             <FooterFlexRow
