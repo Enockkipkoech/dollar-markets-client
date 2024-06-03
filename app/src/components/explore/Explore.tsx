@@ -121,7 +121,7 @@ const Explore = () => {
           }}
         >
           <SliderContainer>
-            {tokens?.trendingTokens.map((item: any) => (
+            {tokens?.trendingTokens?.map((item: any) => (
               <ProTraderCard
                 key={item.symbol}
                 sx={{
@@ -448,7 +448,7 @@ const Explore = () => {
           {newsLoading ? (
             <CircularProgress />
           ) : (
-            news.news.map((item: any) => (
+            news?.news?.map((item: any) => (
               <a href={item.link} target="_blank">
                 <hr />
                 <br />
