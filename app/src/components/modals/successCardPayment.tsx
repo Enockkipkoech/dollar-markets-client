@@ -1,6 +1,5 @@
 import React from "react";
 import { Box, ClickAwayListener, Typography, styled } from "@mui/material";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 interface SuccessCardPaymentProps {
   onClose: () => void;
