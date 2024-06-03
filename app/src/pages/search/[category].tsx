@@ -5,6 +5,7 @@ import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
 import { Box, styled } from "@mui/material";
 import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
+import FeedCard from "@/components/feedCard";
 
 const CategoryContainer = styled(Box)(() => ({
   width: "100%",
@@ -44,6 +45,9 @@ const CategoryPage = ({ data }) => {
             icon={item.icon}
           />
         ));
+      case "Digital Marketing":
+        return <FeedCard />;
+    
       case "Communities":
         return data.map((item: CommunityCardProps, index: number) => (
           <Communitycard background={item.backgroundImage} key={index}>
@@ -80,11 +84,14 @@ const CategoryPage = ({ data }) => {
 
 // This function gets called at build time on server-side.
 export async function getStaticPaths() {
-  const paths = ["Software Dev", "Bootcamps", "Communities"].map(
-    (category) => ({
-      params: { category }
-    })
-  );
+  const paths = [
+    "Software Dev",
+    "Digital Marketing",
+    "Bootcamps",
+    "Communities"
+  ].map((category) => ({
+    params: { category }
+  }));
 
   return { paths, fallback: false };
 }
