@@ -134,7 +134,7 @@ const Topup = () => {
   //handle create tx
   const handleCreateTx = async () => {
     try {
-      if (!decoded || !("id" in decoded)) return;
+      // if (!decoded || !("id" in decoded)) return;
       if (Number(depositAmount) <= 0 || isNaN(Number(depositAmount))) {
         toast.error("Please enter a valid amount");
         return;
@@ -146,13 +146,14 @@ const Topup = () => {
       setIsLoading(true);
       //createTx payload data
       const data = {
-        receiverId: "431c5211-bfa2-490b-8f93-eefb4d5786e7", //decoded.id,
+        adId: adId,
         amount: Number(depositAmount),
-        coinId: SingleAd?.ad?.coinId,
-        senderId: SingleAd?.ad?.advertiser?.id,
-        fiatId: SingleAd?.ad?.fiatId,
-        receiverAddress: wallet,
+        receiverId: "431c5211-bfa2-490b-8f93-eefb4d5786e7", //decoded.id,
         paymentMethodId: paymentMethodId,
+        receiverAddress: wallet,
+        // coinId: SingleAd?.ad?.coinId,
+        // senderId: SingleAd?.ad?.advertiser?.id,
+        // fiatId: SingleAd?.ad?.fiatId,
       };
       const res = await createTx({
         variables: {

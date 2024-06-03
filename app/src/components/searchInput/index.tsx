@@ -8,7 +8,7 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer
+  TabContainer,
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
@@ -16,8 +16,10 @@ import Image from "next/image";
 import { Box } from "@mui/material";
 import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import CommonCard, { Container, FlexRow } from "../mmcCard/CommonCard";
+import FeedCard from "../feedCard";
+import Link from "next/link";
 
-interface CoomonCardProps {
+export interface CommonCardProps {
   backgroundImage: string;
   mainText: string;
   meetupText: string;
@@ -26,7 +28,7 @@ interface CoomonCardProps {
   attendanceText: string;
   icon: string;
 }
-interface CommunityCardProps {
+export interface CommunityCardProps {
   backgroundImage: string;
   subscribers: number;
   writers: number;
@@ -35,7 +37,13 @@ interface CommunityCardProps {
 }
 
 const TabContent = ({ activeTab, searchData }) => {
-  const categories = ["Software Dev", "Bootcamps", "Communities"];
+  const categories = [
+    "Software Dev",
+    "Digital Marketing",
+    "Communities",
+    "Bootcamps",
+    "Design",
+  ];
   const filteredData =
     activeTab === "All"
       ? searchData
@@ -45,7 +53,7 @@ const TabContent = ({ activeTab, searchData }) => {
     switch (category) {
       case "Software Dev":
       case "Bootcamps":
-        return data.map((item: CoomonCardProps, index: number) => (
+        return data.map((item: CommonCardProps, index: number) => (
           <CommonCard
             key={index}
             backgroundImage={item.backgroundImage}
@@ -57,6 +65,10 @@ const TabContent = ({ activeTab, searchData }) => {
             icon={item.icon}
           />
         ));
+      case "Digital Marketing":
+        return <FeedCard />;
+      default:
+        return null;
       case "Communities":
         return data.map((item: CommunityCardProps, index: number) => (
           <Communitycard background={item.backgroundImage} key={index}>
@@ -72,8 +84,6 @@ const TabContent = ({ activeTab, searchData }) => {
             </FlexRow>
           </Communitycard>
         ));
-      default:
-        return null;
     }
   };
 
@@ -89,7 +99,9 @@ const TabContent = ({ activeTab, searchData }) => {
               <Box key={category}>
                 <RowFlex>
                   <span className="heading">{category}</span>
-                  <span className="see-text">See All</span>
+                  <Link href={`/search/${category}`}>
+                    <span className="see-text">See All</span>
+                  </Link>
                 </RowFlex>
                 <Container>
                   {renderCategoryContent(category, categoryData)}
@@ -103,7 +115,9 @@ const TabContent = ({ activeTab, searchData }) => {
         <Box>
           <RowFlex>
             <span className="heading">{activeTab}</span>
-            <span className="see-text">See All</span>
+            <Link href={`/search/${activeTab}`}>
+              <span className="see-text">See All</span>
+            </Link>
           </RowFlex>
           <Container>
             {renderCategoryContent(activeTab, filteredData)}
@@ -167,17 +181,21 @@ const SearchInput = ({ data }) => {
             >
               All
             </TabButton>
-            {["Software Dev", "Design", "Communities", "Bootcamps"].map(
-              (tab) => (
-                <TabButton
-                  key={tab}
-                  active={activeTab === tab}
-                  onClick={() => handleTabClick(tab)}
-                >
-                  {tab}
-                </TabButton>
-              )
-            )}
+            {[
+              "Software Dev",
+              "Design",
+              "Communities",
+              "Bootcamps",
+              "Digital Marketing",
+            ].map((tab) => (
+              <TabButton
+                key={tab}
+                active={activeTab === tab}
+                onClick={() => handleTabClick(tab)}
+              >
+                {tab}
+              </TabButton>
+            ))}
           </TabContainer>
           <TabContent activeTab={activeTab} searchData={categoryFilteredData} />
         </Box>
