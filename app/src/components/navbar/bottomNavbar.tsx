@@ -19,9 +19,9 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
-    { Icon: HomeIcon, label: "home", link: "/home" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
+    { Icon: HomeIcon, label: "home", link: "/" },
     { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
     { Icon: ExploreIcon, label: "Explore", link: "/explorer" }
   ];
@@ -36,7 +36,7 @@ const BottomNavbar = () => {
     const active = navItems.find((item) => item.link === path);
     if (active) {
       setActiveItem(active.label);
-    } else if (path.startsWith("/home")) {
+    } else if (path.startsWith("/ ")) {
       setActiveItem("home");
     } else if (path.startsWith("/landing")) {
       setActiveItem("FX Data");
