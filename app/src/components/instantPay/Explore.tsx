@@ -184,7 +184,7 @@ const Explore = () => {
       <Box sx={{ background: "#F8F9FA", p: "2%" }}>
         <CardContainer>
           <ItemsRow>
-            {wallet.fiatWallet ? (
+            {wallet?.fiatWallet ? (
               <ItemsColumn>
                 <ItemsRow sx={{ gap: "10px" }}>
                   <span className="title">Total Balance</span>
