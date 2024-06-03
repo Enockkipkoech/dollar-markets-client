@@ -1,13 +1,22 @@
-import React from "react";
+import React, {useState} from "react";
 import DefaultLayout from "@/components/layouts";
 import Image from "next/image";
 import { Box, Button, Grid, Typography, styled } from "@mui/material";
 import { BlueButton, WhiteButton } from "@/styles/Buttons";
-import { LandingCardContainer } from "@/styles/landing-styles";
+import { LandingButton, LandingCardContainer } from "@/styles/landing-styles";
 import router from "next/router";
 import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
+import OtpModal from "@/components/modals/otpModal";
+import Cookies from "js-cookie";
 
 function Select() {
+  const [open, setOpen] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [OtpValue, setOtpValue] = useState("");
+
+  const toggleDrawer = (newOpen: boolean) => () => {
+    setOpen(newOpen);
+  };
   const article_data = [
     {
       title: "ip2p",
@@ -17,8 +26,20 @@ function Select() {
       lnk: "/instant-pay/ip2p",
     },
   ];
+  console.log(Cookies.get("token"))
+
   return (
     <>
+              <OtpModal
+            isOtpModalOpen={open}
+            onClose={toggleDrawer(false)}
+            onOpen={toggleDrawer(true)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            OtpValue={OtpValue}
+            setOtpValue={setOtpValue}
+            ButtonTitle="Continue"
+          />
       <DefaultLayout>
         <Box sx={{ width: "95%", margin: "auto" }}>
           <br />
@@ -39,12 +60,15 @@ function Select() {
             </BigWhiteTypo>
             <Box
               sx={{
-                display: "flex",
+                // display: "flex",
                 justifyContent: "space-between",
                 mt: "4%",
               }}
             >
               <Image src="/dollar.png" width={74} height={41} alt="" />
+              <LandingButton onClick={toggleDrawer(true)} sx={{width:"100%"}}>
+              Get Started
+            </LandingButton>
             </Box>
           </Box>
           <br />
