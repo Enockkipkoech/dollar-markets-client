@@ -7,6 +7,8 @@ import { Box, styled } from "@mui/material";
 import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
 import FeedCard from "@/components/feedCard";
 import DefaultLayout from "@/components/layouts";
+import Hackathon from "@/components/feeds/Hackathon";
+import { FaAlignJustify } from "react-icons/fa";
 
 const CategoryContainer = styled(Box)(() => ({
   width: "100%",
@@ -47,7 +49,7 @@ const CategoryPage = ({ data }) => {
           />
         ));
       case "Digital Marketing":
-        return <FeedCard />;
+        return <Hackathon data={data} />;
 
       case "Communities":
         return data.map((item: CommunityCardProps, index: number) => (
@@ -73,12 +75,11 @@ const CategoryPage = ({ data }) => {
     <DefaultLayout>
       <CategoryContainer>
         <Wrapper>
+          {renderCategoryContent(category, filteredData)}
           <RowFlex>
             <span className="heading">{category}</span>
           </RowFlex>
-          <Container style={{ flexWrap: "wrap" }}>
-            {renderCategoryContent(category, filteredData)}
-          </Container>
+          <FeedCard />
         </Wrapper>
       </CategoryContainer>
     </DefaultLayout>

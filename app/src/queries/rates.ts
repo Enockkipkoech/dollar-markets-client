@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const GET_RATE_CATEGORIES = gql`
-  query RatesCategoryId {
+  query rateCategories {
     rateCategories {
       id
       name
@@ -10,8 +10,8 @@ export const GET_RATE_CATEGORIES = gql`
 `;
 
 export const GET_RATES_BY_CATEGORY = gql`
-  query RatesProvidersFiltered($rateCategoryId: String) {
-    rateProvidersFiltered(rateCategoryId: $rateCategoryId) {
+  query rateProviders($where: String) {
+    rateProviders(rateCategoryId: $where) {
       id
       icon
       name
