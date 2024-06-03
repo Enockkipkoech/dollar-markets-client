@@ -90,6 +90,7 @@ const Topup = () => {
   //get cookies
   const token = Cookies.get("token");
   const decoded = token ? jwtDecode(token) : null;
+  console.log("decoded", decoded);
 
   //get single ad
   const { data: SingleAd, refetch: refetchSingleAd } = useQuery(GET_SINGLE_AD, {
@@ -148,7 +149,7 @@ const Topup = () => {
       const data = {
         adId: adId,
         amount: Number(depositAmount),
-        receiverId: "431c5211-bfa2-490b-8f93-eefb4d5786e7", //decoded.id,
+        receiverId: "2daa0f63-5fbd-4560-a655-f5bcb277f375", //decode.id,
         paymentMethodId: paymentMethodId,
         receiverAddress: wallet,
         // coinId: SingleAd?.ad?.coinId,
