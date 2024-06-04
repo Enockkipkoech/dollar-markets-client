@@ -11,7 +11,7 @@ export const GET_RATE_CATEGORIES = gql`
 
 export const GET_RATES_BY_CATEGORY = gql`
   query rateProviders($where: String) {
-    rateProviders(rateCategoryId: $where) {
+    rateProviders(where: $where) {
       id
       icon
       name
@@ -19,8 +19,9 @@ export const GET_RATES_BY_CATEGORY = gql`
         buy
         sell
         monthlyChange
-        currency {
-          code
+        fiat {
+          name
+          symbol
         }
         updatedAt
       }

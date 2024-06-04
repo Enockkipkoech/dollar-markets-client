@@ -5,7 +5,6 @@ import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
 import { Box, styled } from "@mui/material";
 import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
-import FeedCard from "@/components/feedCard";
 import DefaultLayout from "@/components/layouts";
 import Hackathon from "@/components/feeds/Hackathon";
 import { FaAlignJustify } from "react-icons/fa";
@@ -75,11 +74,10 @@ const CategoryPage = ({ data }) => {
     <DefaultLayout>
       <CategoryContainer>
         <Wrapper>
-          {renderCategoryContent(category, filteredData)}
           <RowFlex>
             <span className="heading">{category}</span>
           </RowFlex>
-          <FeedCard />
+          <Container sx={{flexWrap:"wrap"}}>{renderCategoryContent(category, filteredData)}</Container>
         </Wrapper>
       </CategoryContainer>
     </DefaultLayout>
