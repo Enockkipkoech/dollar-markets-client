@@ -1,6 +1,6 @@
 import React from "react";
 import { useRouter } from "next/router";
-import CommonCard from "@/components/mmcCard/CommonCard";
+import CommonCard, { ContainerWrapper } from "@/components/mmcCard/CommonCard";
 import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
 import { Box, styled } from "@mui/material";
@@ -22,7 +22,7 @@ const Wrapper = styled(Box)(() => ({
   alignItems: "center",
   flexDirection: "column",
   marginTop: "1rem",
-  width: "90%"
+  width: "100%"
 }));
 
 const CategoryPage = ({ data }) => {
@@ -35,18 +35,27 @@ const CategoryPage = ({ data }) => {
     switch (category) {
       case "Software Dev":
       case "Bootcamps":
-        return data.map((item: CommonCardProps, index: number) => (
-          <CommonCard
-            key={index}
-            backgroundImage={item.backgroundImage}
-            mainText={item.mainText}
-            meetupText={item.meetupText}
-            image={item.image}
-            attendance={item.attendance}
-            attendanceText={item.attendanceText}
-            icon={item.icon}
-          />
-        ));
+        return <Hackathon data={data} />;
+      // case "Software Dev":
+      // case "Bootcamps":
+      //   return (
+      //     <div>
+      //       <div>search</div>
+      //       {data.map((item: CommonCardProps, index: number) => (
+      //         <CommonCard
+      //           key={index}
+      //           backgroundImage={item.backgroundImage}
+      //           mainText={item.mainText}
+      //           meetupText={item.meetupText}
+      //           image={item.image}
+      //           attendance={item.attendance}
+      //           attendanceText={item.attendanceText}
+      //           icon={item.icon}
+      //         />
+      //       ))}
+      //     </div>
+      // );
+
       case "Digital Marketing":
         return <Hackathon data={data} />;
 
@@ -77,7 +86,9 @@ const CategoryPage = ({ data }) => {
           <RowFlex>
             <span className="heading">{category}</span>
           </RowFlex>
-          <Container sx={{flexWrap:"wrap"}}>{renderCategoryContent(category, filteredData)}</Container>
+          <ContainerWrapper sx={{ flexWrap: "wrap" }}>
+            {renderCategoryContent(category, filteredData)}
+          </ContainerWrapper>
         </Wrapper>
       </CategoryContainer>
     </DefaultLayout>

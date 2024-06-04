@@ -10,7 +10,7 @@ export const GET_RATE_CATEGORIES = gql`
 `;
 
 export const GET_RATES_BY_CATEGORY = gql`
-  query rateProviders($where: String) {
+  query rateProviders($where: RateProviderWhereInput) {
     rateProviders(where: $where) {
       id
       icon
