@@ -17,6 +17,13 @@ function Select() {
       image: "https://source.unsplash.com/1000x1000/?binance",
       lnk: "/instant-pay/ip2p",
     },
+    {
+      title: "Copy Trading",
+      description:
+        "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
+      image: "https://source.unsplash.com/1000x1000/?crypto",
+      lnk: "/instant-pay/ip2p",
+    },
   ];
   console.log(Cookies.get("token"))
 

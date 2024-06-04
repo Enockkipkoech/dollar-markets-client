@@ -5,6 +5,7 @@ import { LandingButton } from "@/styles/landing-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import Cookies from "js-cookie";
+import { WhiteButton } from "@/styles/Buttons";
 
 function AuthCard({title}: {title: string}) {
   const [open, setOpen] = useState(false);
@@ -73,18 +74,18 @@ function AuthCard({title}: {title: string}) {
             <BigWhiteTypo sx={{ mt: "4%" }}>{title}</BigWhiteTypo>
             <Box
               sx={{
-                // display: "flex",
+                display: "flex",
                 justifyContent: "space-between",
                 mt: "4%",
               }}
             >
-              <Image src="/dollar.png" width={74} height={41} alt="" />
-              <LandingButton
+              <WhiteButton
                 onClick={toggleDrawer(true)}
-                sx={{ width: "100%" }}
+                sx={{ width: "auto" }}
               >
-                Get Started
-              </LandingButton>
+                Log In / Sign Up
+              </WhiteButton>
+              <Image src="/dollar.png" width={74} height={41} alt="" />
             </Box>
           </Box>
         </>
