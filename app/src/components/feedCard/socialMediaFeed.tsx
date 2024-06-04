@@ -31,7 +31,7 @@ const SocialMediaFeed = () => {
         alignItems: "center",
         gap: "7px",
         fontFamily: "Montserrat",
-        fontSize: "13px",
+        fontSize: "13px"
       }}
     >
       <Box
@@ -41,7 +41,7 @@ const SocialMediaFeed = () => {
           justifyContent: "center",
           alignItems: "center",
           color: liked ? "red" : "#707070",
-          cursor: "pointer",
+          cursor: "pointer"
         }}
       >
         <CiHeart />{" "}
@@ -58,7 +58,7 @@ const SocialMediaFeed = () => {
           justifyContent: "center",
           alignItems: "center",
           cursor: "pointer",
-          color: "#707070",
+          color: "#707070"
         }}
       >
         <LuMessageCircle />{" "}
@@ -80,7 +80,7 @@ const SocialMediaFeed = () => {
           justifyContent: "center",
           alignItems: "center",
           cursor: "pointer",
-          color: "#707070",
+          color: "#707070"
         }}
       >
         <CiShare2 />{" "}

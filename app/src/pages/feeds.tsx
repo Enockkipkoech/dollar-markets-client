@@ -1,10 +1,14 @@
 import React from "react";
 import CommonCard, {
   Container,
-  FlexRow
+  FlexRow,
+  Container2,
 } from "@/components/mmcCard/CommonCard";
+import { HackathonCard } from "@/components/mmcCard/CommonCard";
+
 import { Box } from "@mui/material";
 import { Communitycard, RowFlex, Wrapper } from "@/styles/feeds-styles";
+import { time } from "console";
 
 const Feeds = () => {
   const Data = [
@@ -14,7 +18,7 @@ const Feeds = () => {
       meetupText: "Meetup",
       image: "/people.png",
       attendance: 112,
-      attendanceText: "Attending"
+      attendanceText: "Attending",
     },
     {
       backgroundImage: "/grl.png",
@@ -22,7 +26,7 @@ const Feeds = () => {
       meetupText: "Meetup",
       image: "/people.png",
       attendance: 112,
-      attendanceText: "Attending"
+      attendanceText: "Attending",
     },
     {
       backgroundImage: "/grl.png",
@@ -30,7 +34,7 @@ const Feeds = () => {
       meetupText: "Meetup",
       image: "/people.png",
       attendance: 112,
-      attendanceText: "Attending"
+      attendanceText: "Attending",
     },
     {
       backgroundImage: "/grl.png",
@@ -38,8 +42,8 @@ const Feeds = () => {
       meetupText: "Meetup",
       image: "/people.png",
       attendance: 112,
-      attendanceText: "Attending"
-    }
+      attendanceText: "Attending",
+    },
   ];
   const bootcamp = [
     {
@@ -49,7 +53,7 @@ const Feeds = () => {
       image: "/people.png",
       attendance: 112,
       attendanceText: "Attending",
-      icon: "/google.png"
+      icon: "/google.png",
     },
     {
       backgroundImage: "/bry.png",
@@ -58,7 +62,7 @@ const Feeds = () => {
       image: "/people.png",
       attendance: 112,
       attendanceText: "Attending",
-      icon: "/google.png"
+      icon: "/google.png",
     },
     {
       backgroundImage: "/cod.png",
@@ -67,7 +71,7 @@ const Feeds = () => {
       image: "/people.png",
       attendance: 112,
       attendanceText: "Attending",
-      icon: "/google.png"
+      icon: "/google.png",
     },
     {
       backgroundImage: "/bry.png",
@@ -76,8 +80,8 @@ const Feeds = () => {
       image: "/people.png",
       attendance: 112,
       attendanceText: "Attending",
-      icon: "/google.png"
-    }
+      icon: "/google.png",
+    },
   ];
   const Community = [
     {
@@ -85,29 +89,42 @@ const Feeds = () => {
       subscribers: 3.2,
       writers: "Writers",
       icon: "/people.png",
-      members: "Members"
+      members: "Members",
     },
     {
       backgroundImage: "#377CC8",
       subscribers: 3.2,
       writers: "Writers",
       icon: "/people.png",
-      members: "Members"
+      members: "Members",
     },
     {
       backgroundImage: "#E0533D",
       subscribers: 3.2,
       writers: "Writers",
       icon: "/people.png",
-      members: "Members"
+      members: "Members",
     },
     {
       backgroundImage: "#377CC8",
       subscribers: 3.2,
       writers: "Writers",
       icon: "/people.png",
-      members: "Members"
-    }
+      members: "Members",
+    },
+  ];
+
+  const Hackathons = [
+    {
+      backgroundImage: "",
+      mainText: "Making KES 10 - 20K passive income",
+      meetupText: "Learn how to make money with crypto.",
+      image: "/gold.png",
+      attendance: 112,
+      attendanceText: "Attending",
+      icon: "/people.png",
+      timeAgo: "51s",
+    },
   ];
 
   return (
@@ -117,9 +134,8 @@ const Feeds = () => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        height: "100vh",
-        background: "#9FAFFF"
-        // boxShadow: " 2px 4px 11px 0px #00000040"
+        height: "auto",
+        background: "#9FAFFF",
       }}
     >
       <Wrapper>
@@ -184,6 +200,27 @@ const Feeds = () => {
             />
           ))}
         </Container>
+
+        <RowFlex>
+          <span className="heading">Hackathons</span>
+          <span className="see-text">See All</span>
+        </RowFlex>
+
+        <Container2>
+          {Hackathons.map((data, index) => (
+            <HackathonCard
+              key={index}
+              backgroundImage={data.backgroundImage}
+              mainText={data.mainText}
+              meetupText={data.meetupText}
+              image={data.image}
+              attendance={data.attendance}
+              attendanceText={data.attendanceText}
+              icon={data.icon}
+              timeAgo={data.timeAgo}
+            />
+          ))}
+        </Container2>
       </Wrapper>
     </Box>
   );
