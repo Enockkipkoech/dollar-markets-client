@@ -3,7 +3,7 @@ import {
   SubRow,
   SubscriptionContainer,
   SubscriptionWrapper,
-  TextContainer
+  TextContainer,
 } from "@/styles/subscriptionStyles";
 import { Box } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
@@ -23,15 +23,12 @@ const Subscription = () => {
   const router = useRouter();
   const [paymentData, { data, error, loading }] =
     useMutation(RATES_SUBSCRIPTION);
-  const sub_data = {
-    payment_method: selectedPaymentMethod,
-    phone: "0728585337"
-  };
+
   const handleSubscribe = async () => {
     setIsModalOpen(true);
 
     const response = await paymentData({
-      variables: { sub_data }
+      variables: { data: {payment_method: selectedPaymentMethod, phone: "0728585337"}},
     });
     console.log("response", response);
     if (response.data) {
@@ -62,7 +59,7 @@ const Subscription = () => {
             <Box
               sx={{
                 display: "flex",
-                gap: "10px"
+                gap: "10px",
               }}
             >
               <span className="dollar-cut">$9.99</span>
@@ -89,7 +86,7 @@ const Subscription = () => {
               fontSize: "12px",
               color: "#fff",
               fontWeight: "500",
-              marginTop: "20px"
+              marginTop: "20px",
             }}
           >
             Pay
