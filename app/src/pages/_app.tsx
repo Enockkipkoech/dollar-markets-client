@@ -16,12 +16,12 @@ import Cookies from "js-cookie";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
-  uri: "https://api.dollarapp.me/graphql",
+  uri: "https://api.dollarapp.me/graphql"
 });
 
 // Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
-  const token = Cookies.get("token");
+  const token:String | undefined = Cookies.get("token");
 
   if (token) {
     operation.setContext({
@@ -40,7 +40,7 @@ const authLink = new ApolloLink((operation, forward) => {
 
 const client = new ApolloClient({
   link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache()
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
