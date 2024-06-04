@@ -21,7 +21,7 @@ const httpLink = new HttpLink({
 
 // Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
-  const token = Cookies.get("token");
+  const token:String | undefined = Cookies.get("token");
 
   if (token) {
     operation.setContext({

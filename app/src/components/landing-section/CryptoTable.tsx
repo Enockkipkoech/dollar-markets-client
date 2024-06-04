@@ -28,7 +28,7 @@ const CryptoTable = () => {
       name: "Binance",
       buy: "+11.48%",
       sell: "-11.48%",
-      link: "https://www.binance.com"
+      link: "https://www.binance.com/en/qr/dplk24330b77bcc64dda815ff32e5d807084"
     },
     {
       id: 2,
@@ -36,7 +36,7 @@ const CryptoTable = () => {
       name: "OKX",
       buy: "-1.48%",
       sell: "+1.48%",
-      link: "https://www.okx.com"
+      link: "https://www.okx.com/otc/transfer?shareCode=u9uFnDvGwfXqb"
     },
     {
       id: 3,
@@ -44,7 +44,7 @@ const CryptoTable = () => {
       name: "Noones",
       buy: "+11.48%",
       sell: "-11.48%",
-      link: "https://www.noones.com"
+      link: "https://noones.com/offer/Ab68mhDbZb1?r=DollarMarkets"
     },
     {
       id: 4,
