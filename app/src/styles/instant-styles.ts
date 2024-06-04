@@ -52,8 +52,6 @@ export const InstantText = styled(Box)(() => ({
 
 //ip2p
 export const Ip2pContainer = styled(Box)(() => ({
-  padding: "0 5%",
-  marginTop: "10px",
   h1: {
     fontFamily: "Plus Jakarta Sans",
     fontSize: "18px",
