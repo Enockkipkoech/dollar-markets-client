@@ -18,7 +18,7 @@ export const REGISTER_QUERY = gql`
 
 export const VERIFY_0TP_QUERY = gql`
   mutation UsersMutation($otp: String!) {
-    verifyLogin(data: { otp: $otp }) {
+    loginVerify(where: { token: $otp }) {
       msg
       token
     }

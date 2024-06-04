@@ -132,7 +132,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       response.data
       const notify = () => toast.success("Otp Verified Successfully.");
       notify();
-      Cookies.set("token", response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
+      Cookies.set("token", response.data.loginVerify.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
         router.push("/landing/query");
       }, 3000);
