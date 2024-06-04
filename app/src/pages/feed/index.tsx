@@ -128,7 +128,7 @@ export const Data = [
     category: "Digital Marketing"
   }
 ];
-const Search = () => {
+const Feed = () => {
   return (
     <div>
       <SearchInput data={Data} />
@@ -136,4 +136,4 @@ const Search = () => {
   );
 };
 
-export default Search;
+export default Feed;
