@@ -89,7 +89,8 @@ const Topup = () => {
 
   //get cookies
   const token = Cookies.get("token");
-  const decoded = token ? jwtDecode(token) : null;
+  const decoded: any = token ? jwtDecode(token) : null;
+  console.log("decoded", decoded);
 
   //get single ad
   const { data: SingleAd, refetch: refetchSingleAd } = useQuery(GET_SINGLE_AD, {
@@ -148,7 +149,7 @@ const Topup = () => {
       const data = {
         adId: adId,
         amount: Number(depositAmount),
-        receiverId: "431c5211-bfa2-490b-8f93-eefb4d5786e7", //decoded.id,
+        receiverId: decoded?.id,
         paymentMethodId: paymentMethodId,
         receiverAddress: wallet,
         // coinId: SingleAd?.ad?.coinId,
@@ -171,10 +172,7 @@ const Topup = () => {
         setOrderData({
           advertiserPhoneNumber: SingleAd?.ad?.advertiser?.phone,
           orderId: res.data.createTransaction.transaction.invoiceNumber,
-          advertiser:
-            SingleAd?.ad?.advertiser?.firstName +
-            " " +
-            SingleAd?.ad?.advertiser?.lastName,
+          advertiser: SingleAd?.ad?.advertiser?.firstName,
           advertiserIsActive: SingleAd?.ad?.advertiser?.isActive,
           orderAmount: depositAmount,
           unitPrice: SingleAd?.ad?.price,
@@ -365,9 +363,10 @@ const Topup = () => {
               mt: "30px",
             }}
           >
+            {/*
             {selectedPaymentMethod === "mpesa" && (
               <>
-                {/* <FieldBoxWithAButton>
+                <FieldBoxWithAButton>
                   <FlexColumnItems sx={{ gap: "5px" }}>
                     <h1>Paybill Number</h1>
                     <input
@@ -397,13 +396,14 @@ const Topup = () => {
                     Copy
                     <ContentCopyOutlinedIcon />
                   </CopyButton>
-                </FieldBoxWithAButton> */}
+                </FieldBoxWithAButton> 
                 <YouWillReceive usdt={usdtEquivalent} />
               </>
             )}
+          */}
+            {/* <FieldBoxWithAButton>
             {selectedPaymentMethod === "card" && (
               <>
-                {/* <FieldBoxWithAButton>
                   <FlexColumnItems sx={{ gap: "5px" }}>
                     <h1>Email Address</h1>
                     <input type="text" placeholder="eg. janedoe@gmail.com" />
@@ -434,46 +434,45 @@ const Topup = () => {
                       <input type="text" placeholder="xxx" />
                     </FlexColumnItems>
                   </FieldBoxWithAButton>
-                </Box> */}
+                </Box> 
                 <YouWillReceive usdt={usdtEquivalent} />
               </>
             )}
+                */}
 
-            {!selectedPaymentMethod && (
-              <>
-                <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
-                  <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
-                    <h1
-                      style={{
-                        fontFamily: "Roboto",
-                        fontSize: "10px",
-                        fontWeight: "300",
-                        color: "#6C6C6C",
-                      }}
-                    >
-                      Wallet Address
-                    </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter"
-                      value={wallet}
-                      onChange={(e) => setWallet(e.target.value)}
-                      style={{
-                        fontFamily: "Roboto",
-                        fontSize: "12px",
-                        fontWeight: "400",
-                        color: "#415156",
-                      }}
-                    />
-                  </FlexColumnItems>
-                  {/* <CopyButton>
+            <>
+              <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
+                <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
+                  <h1
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "10px",
+                      fontWeight: "300",
+                      color: "#6C6C6C",
+                    }}
+                  >
+                    Wallet Address
+                  </h1>
+                  <input
+                    type="text"
+                    placeholder="Enter"
+                    value={wallet}
+                    onChange={(e) => setWallet(e.target.value)}
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "12px",
+                      fontWeight: "400",
+                      color: "#415156",
+                    }}
+                  />
+                </FlexColumnItems>
+                {/* <CopyButton>
                   Copy
                   <ContentCopyOutlinedIcon />
                 </CopyButton> */}
-                </FieldBoxWithAButton>
-                <YouWillReceive usdt={usdtEquivalent} />
-              </>
-            )}
+              </FieldBoxWithAButton>
+              <YouWillReceive usdt={usdtEquivalent} />
+            </>
 
             {selectedPaymentMethod && (
               <TermsContainer>
