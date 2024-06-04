@@ -19,7 +19,7 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
-    { Icon: HomeIcon, label: "home", link: "/" },
+    { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
     { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
