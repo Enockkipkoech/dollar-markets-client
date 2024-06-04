@@ -274,10 +274,10 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-
+  console.log("data", data);
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
-      row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
+      row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
     // Filter based on active country code
     return !isSubscribed
       ? hasCurrencyCode &&
@@ -289,7 +289,7 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   const handleSubscribe = () => {
-    // setIsSubscribed(true); 
+    // setIsSubscribed(true);
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);

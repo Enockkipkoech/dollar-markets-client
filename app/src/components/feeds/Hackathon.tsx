@@ -14,6 +14,7 @@ import React, { useState } from "react";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 import Image from "next/image";
+import FeedCard from "@/components/feedCard";
 
 const Hackathon = ({ data }) => {
   const [activeTab, setActiveTab] = useState("All");
@@ -35,9 +36,18 @@ const Hackathon = ({ data }) => {
       ? filteredData
       : filteredData.filter((item: any) => item.category === activeTab);
   return (
-    <div>
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        flexDirection: "column",
+        gap: "20px",
+      }}
+    >
       <SearchContainer style={{ marginTop: "20px" }}>
-        <SearchWrapper>
+        <SearchWrapper sx={{ padding: "0px" }}>
           <SearchBox>
             <SearchIconLeft
               as={Image}
@@ -60,7 +70,6 @@ const Hackathon = ({ data }) => {
             />
           </SearchBox>
           <Box>
-            <FeedCategoryTitle>Browse Categories</FeedCategoryTitle>
             <TabContainer>
               <TabButton
                 active={activeTab === "All"}
@@ -78,6 +87,7 @@ const Hackathon = ({ data }) => {
                 </TabButton>
               ))}
             </TabContainer>
+
             {/* <TabContent
               activeTab={activeTab}
               searchData={categoryFilteredData}
@@ -85,7 +95,8 @@ const Hackathon = ({ data }) => {
           </Box>
         </SearchWrapper>
       </SearchContainer>
-    </div>
+      <FeedCard />
+    </Box>
   );
 };
 
