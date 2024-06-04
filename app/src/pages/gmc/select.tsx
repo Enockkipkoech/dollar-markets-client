@@ -1,11 +1,12 @@
 import React from "react";
 import DefaultLayout from "@/components/layouts";
 import Image from "next/image";
-import { Box, Button, Grid, Typography, styled } from "@mui/material";
-import { BlueButton, WhiteButton } from "@/styles/Buttons";
-import { LandingCardContainer } from "@/styles/landing-styles";
+import { Box, Typography } from "@mui/material";
+import { BlueButton } from "@/styles/Buttons";
+import {  LandingCardContainer } from "@/styles/landing-styles";
 import router from "next/router";
-import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
+import Cookies from "js-cookie";
+import AuthCard from "@/components/AuthCard";
 
 function Select() {
   const article_data = [
@@ -16,38 +17,20 @@ function Select() {
       image: "https://source.unsplash.com/1000x1000/?binance",
       lnk: "/instant-pay/ip2p",
     },
+    {
+      title: "Copy Trading",
+      description:
+        "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
+      image: "https://source.unsplash.com/1000x1000/?crypto",
+      lnk: "/instant-pay/ip2p",
+    },
   ];
+  console.log(Cookies.get("token"))
+
   return (
     <>
       <DefaultLayout>
-        <Box sx={{ width: "95%", margin: "auto" }}>
-          <br />
-          <Box
-            sx={{
-              background: "#0063F5",
-              borderRadius: "12px",
-              p: "5%",
-              backgroundImage: `url("/gmc_frame.png")`,
-              backgroundSize: "cover",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-            }}
-          >
-            <CardWhiteTypo>Welcome,</CardWhiteTypo>
-            <BigWhiteTypo sx={{ mt: "4%" }}>
-              Grow your Money
-            </BigWhiteTypo>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "space-between",
-                mt: "4%",
-              }}
-            >
-              <Image src="/dollar.png" width={74} height={41} alt="" />
-            </Box>
-          </Box>
-          <br />
+          <AuthCard title="Grow your money"/>
           <Box
             sx={{
               boxShadow: 3,
@@ -266,7 +249,6 @@ function Select() {
               </>
             );
           })}
-        </Box>
       </DefaultLayout>
     </>
   );

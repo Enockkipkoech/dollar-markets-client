@@ -1,11 +1,13 @@
 import React from "react";
 import { useRouter } from "next/router";
-import CommonCard from "@/components/mmcCard/CommonCard";
+import CommonCard, { ContainerWrapper } from "@/components/mmcCard/CommonCard";
 import { Communitycard, RowFlex } from "@/styles/feeds-styles";
 import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
 import { Box, styled } from "@mui/material";
 import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
-import FeedCard from "@/components/feedCard";
+import DefaultLayout from "@/components/layouts";
+import Hackathon from "@/components/feeds/Hackathon";
+import { FaAlignJustify } from "react-icons/fa";
 
 const CategoryContainer = styled(Box)(() => ({
   width: "100%",
@@ -20,7 +22,7 @@ const Wrapper = styled(Box)(() => ({
   alignItems: "center",
   flexDirection: "column",
   marginTop: "1rem",
-  width: "90%"
+  width: "100%"
 }));
 
 const CategoryPage = ({ data }) => {
@@ -33,21 +35,30 @@ const CategoryPage = ({ data }) => {
     switch (category) {
       case "Software Dev":
       case "Bootcamps":
-        return data.map((item: CommonCardProps, index: number) => (
-          <CommonCard
-            key={index}
-            backgroundImage={item.backgroundImage}
-            mainText={item.mainText}
-            meetupText={item.meetupText}
-            image={item.image}
-            attendance={item.attendance}
-            attendanceText={item.attendanceText}
-            icon={item.icon}
-          />
-        ));
+        return <Hackathon data={data} />;
+      // case "Software Dev":
+      // case "Bootcamps":
+      //   return (
+      //     <div>
+      //       <div>search</div>
+      //       {data.map((item: CommonCardProps, index: number) => (
+      //         <CommonCard
+      //           key={index}
+      //           backgroundImage={item.backgroundImage}
+      //           mainText={item.mainText}
+      //           meetupText={item.meetupText}
+      //           image={item.image}
+      //           attendance={item.attendance}
+      //           attendanceText={item.attendanceText}
+      //           icon={item.icon}
+      //         />
+      //       ))}
+      //     </div>
+      // );
+
       case "Digital Marketing":
-        return <FeedCard />;
-    
+        return <Hackathon data={data} />;
+
       case "Communities":
         return data.map((item: CommunityCardProps, index: number) => (
           <Communitycard background={item.backgroundImage} key={index}>
@@ -69,16 +80,18 @@ const CategoryPage = ({ data }) => {
   };
 
   return (
-    <CategoryContainer>
-      <Wrapper>
-        <RowFlex>
-          <span className="heading">{category}</span>
-        </RowFlex>
-        <Container style={{ flexWrap: "wrap" }}>
-          {renderCategoryContent(category, filteredData)}
-        </Container>
-      </Wrapper>
-    </CategoryContainer>
+    <DefaultLayout>
+      <CategoryContainer>
+        <Wrapper>
+          <RowFlex>
+            <span className="heading">{category}</span>
+          </RowFlex>
+          <ContainerWrapper sx={{ flexWrap: "wrap" }}>
+            {renderCategoryContent(category, filteredData)}
+          </ContainerWrapper>
+        </Wrapper>
+      </CategoryContainer>
+    </DefaultLayout>
   );
 };
 

@@ -2,24 +2,24 @@ import { gql } from "@apollo/client";
 
 export const LOGIN_QUERY = gql`
   mutation UsersLogin($phone: String!) {
-    login(input: { phone: $phone }) {
-      message
+    login(data: { phone: $phone }) {
+      msg
     }
   }
 `;
 
 export const REGISTER_QUERY = gql`
   mutation UsersRegister($phone: String!) {
-    register(input: { phone: $phone }) {
-      message
+    register(data: { phone: $phone }) {
+      msg
     }
   }
 `;
 
 export const VERIFY_0TP_QUERY = gql`
   mutation UsersMutation($otp: String!) {
-    verifyLoginOtp(input: { otp: $otp }) {
-      message
+    loginVerify(where: { token: $otp }) {
+      msg
       token
     }
   }
@@ -27,7 +27,7 @@ export const VERIFY_0TP_QUERY = gql`
 
 export const UPDATE_USER_QUERY = gql`
   mutation UpdateUserProfile($input: UserInput) {
-    updateUserProfile(input: $input) {
+    updateUserProfile(data: $input) {
       message
     }
   }
