@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
   BottomNavbarWrapper,
-  IconAndTextWrapper
+  IconAndTextWrapper,
 } from "@/styles/navbar-styles/navstyles";
 import {
   EarnIcon,
@@ -11,7 +11,7 @@ import {
   HomeIcon,
   MmcIcon,
   SocialsIcon,
-  WalletIcon
+  WalletIcon,
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
 
@@ -23,7 +23,7 @@ const BottomNavbar = () => {
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
     { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
-    { Icon: ExploreIcon, label: "Explore", link: "/explorer" }
+    { Icon: ExploreIcon, label: "Feed", link: "/feed" },
   ];
 
   const handleItemClick = (label: string) => {
