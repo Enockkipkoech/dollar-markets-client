@@ -30,6 +30,7 @@ interface ExploreProps {
   link: string;
 }
 
+
 const Explore = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
@@ -189,19 +190,15 @@ const Explore = () => {
             flexDirection: "column",
           }}
         >
-          {/* Title */}
           <Typography variant="h5" align="left" gutterBottom>
             My Transactions
           </Typography>
 
-          {/* Content */}
-          {transactionsLoading ? (
-            <SkeletonLoader numberOfSkeletons={5} variant="table" />
-          ) : transactionsError ? (
-            <SkeletonLoader numberOfSkeletons={5} variant="table" />
-          ) : (
-            <TransactionsTable transactions={transactions.transactions} />
-          )}
+          <TransactionsTable
+            isLoading={transactionsLoading}
+            isError={!!transactionsError}
+            transactions={transactions?.transactions || []}
+          />
         </Box>
       </Box>
     </DefaultLayout>
