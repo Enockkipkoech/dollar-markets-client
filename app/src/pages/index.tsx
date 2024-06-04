@@ -33,15 +33,15 @@ const data: dataProps[] = [
     imgSrc: "/carouselCoverImg.png",
     description: "University Student Makes $470 in 1 day Copy Trading",
     userProfileicon: "/carouselCoverImg.png",
-    userName: "John Doe",
-    lastSeen: "20m ago",
+    userName: "Dennoh Wafula",
+    lastSeen: "2m ago",
   },
   {
     imgSrc: "/carouselCoverImg.png",
     description: "University Student Makes $470 in 1 day Copy Trading",
     userProfileicon: "/carouselCoverImg.png",
-    userName: "Will Smith",
-    lastSeen: "15m ago",
+    userName: "Collins",
+    lastSeen: "1m ago",
   },
 ];
 
