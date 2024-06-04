@@ -1,5 +1,6 @@
 import React from "react";
 import SearchInput from "@/components/searchInput";
+import DefaultLayout from "@/components/layouts";
 
 // data to be fetched from the api
 export const Data = [
@@ -125,15 +126,17 @@ export const Data = [
   },
   {
     id: 13,
-    category: "Digital Marketing"
-  }
+    category: "Digital Marketing",
+  },
 ];
-const Search = () => {
+const Feed = () => {
   return (
-    <div>
-      <SearchInput data={Data} />
-    </div>
+    <DefaultLayout pageTitle="Dollar App | feed">
+      <div>
+        <SearchInput data={Data} />
+      </div>
+    </DefaultLayout>
   );
 };
 
-export default Search;
+export default Feed;
