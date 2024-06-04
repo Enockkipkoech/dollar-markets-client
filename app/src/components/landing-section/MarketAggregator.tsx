@@ -302,7 +302,7 @@ const TableContent: React.FC<TableContentProps> = ({
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                {category}
+                <Box sx={{ width: "100px" }}>{category}</Box>
                 <Image
                   src="/landing/arrows.svg"
                   alt="arrows"
