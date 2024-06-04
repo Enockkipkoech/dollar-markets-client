@@ -12,6 +12,7 @@ import "react-alice-carousel/lib/alice-carousel.css";
 import { Box } from "@mui/material";
 import PWAPage from "@/components/pwaHome";
 import RatesCardComponent from "@/components/ratesCard";
+import AuthCard from "@/components/AuthCard";
 
 interface dataProps {
   imgSrc: string;
@@ -87,7 +88,7 @@ const PWAHome = () => {
 
   return (
     <DefaultLayout>
-      <PWAContainer>
+        <AuthCard title="Dollar super app"/>
         <RatesCardComponent />
         <CarouselContainer>
           <AliceCarousel
@@ -131,7 +132,6 @@ const PWAHome = () => {
           />
         </CarouselContainer>
         <PWAPage />
-      </PWAContainer>
     </DefaultLayout>
   );
 };
