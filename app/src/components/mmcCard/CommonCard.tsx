@@ -17,8 +17,9 @@ export const ContainerWrapper = styled(Box)(() => ({
   display: "flex",
   justifyContent: "start",
   alignItems: "center",
-  flexWrap: "wrap",
-  gap: "4px",
+  // flexDirection: "column",
+  flexWrap: "wrap",  
+  gap: "4px"
 }));
 
 export const Container = styled(Box)(() => ({
@@ -71,16 +72,16 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
     `,
     span: {
       fontSize: "13px",
-      fontWeight: "600",
+      fontWeight: "600"
     },
     ".meetup-text": {
       fontSize: "10px",
-      fontWeight: "600",
+      fontWeight: "600"
     },
     ".attendance-text": {
       fontSize: "10px",
-      fontWeight: "300",
-    },
+      fontWeight: "300"
+    }
   })
 );
 
@@ -119,7 +120,7 @@ export const FlexRow = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: "5px",
+  gap: "5px"
 }));
 
 const CommonCard: React.FC<CardProps> = ({
@@ -129,7 +130,7 @@ const CommonCard: React.FC<CardProps> = ({
   attendanceText,
   image,
   attendance,
-  icon,
+  icon
 }) => {
   return (
     <CardContainer backgroundImage={backgroundImage}>

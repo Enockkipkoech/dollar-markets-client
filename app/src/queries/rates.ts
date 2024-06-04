@@ -47,3 +47,19 @@ export const GET_CRYPTO_RATES = gql`
     }
   }
 `;
+
+export const RATES_SUBSCRIPTION = gql`
+  mutation SubscribeToPlan($data: SubscriptionInput) {
+    subscribeToPlan(data: $data) {
+      msg
+      status
+      token
+      user {
+        phone
+        createdAt
+        phoneVerified
+        updatedAt
+      }
+    }
+  }
+`;
