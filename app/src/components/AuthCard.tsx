@@ -14,7 +14,6 @@ function AuthCard({title}: {title: string}) {
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
-  console.log(Cookies.get("token"));
   const is_authenticated = Cookies.get("token");
   return (
     <>
