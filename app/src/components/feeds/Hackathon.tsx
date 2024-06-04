@@ -43,12 +43,12 @@ const Hackathon = ({ data }) => {
         justifyContent: "center",
         width: "100%",
         flexDirection: "column",
-        gap: "20px",
+        gap: "20px"
       }}
     >
       <SearchContainer style={{ marginTop: "20px" }}>
         <SearchWrapper sx={{ padding: "0px" }}>
-          <SearchBox>
+          <SearchBox sx={{ padding: "4px 2px" }}>
             <SearchIconLeft
               as={Image}
               src={SearchIcon}
