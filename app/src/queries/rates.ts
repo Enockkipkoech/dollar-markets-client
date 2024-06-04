@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const GET_RATE_CATEGORIES = gql`
-  query RatesCategoryId {
+  query rateCategories {
     rateCategories {
       id
       name
@@ -10,8 +10,8 @@ export const GET_RATE_CATEGORIES = gql`
 `;
 
 export const GET_RATES_BY_CATEGORY = gql`
-  query RatesProvidersFiltered($rateCategoryId: String) {
-    rateProviders {
+  query rateProviders($where: RateProviderWhereInput) {
+    rateProviders(where: $where) {
       id
       icon
       name
@@ -19,8 +19,9 @@ export const GET_RATES_BY_CATEGORY = gql`
         buy
         sell
         monthlyChange
-        currency {
-          code
+        fiat {
+          name
+          symbol
         }
         updatedAt
       }
@@ -43,6 +44,22 @@ export const GET_CRYPTO_RATES = gql`
       market
       percentageChange
       price
+    }
+  }
+`;
+
+export const RATES_SUBSCRIPTION = gql`
+  mutation SubscribeToPlan($data: SubscriptionInput) {
+    subscribeToPlan(data: $data) {
+      msg
+      status
+      token
+      user {
+        phone
+        createdAt
+        phoneVerified
+        updatedAt
+      }
     }
   }
 `;
