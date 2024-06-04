@@ -39,12 +39,22 @@ const Explore = () => {
   };
   const Menu: ExploreProps[] = [
     {
-      title: "deposit",
+      title: "Deposit",
       icon: Deposit,
       link: "/wallet/deposit",
     },
     {
-      title: "history",
+      title: "Transfer",
+      icon: Transfer,
+      link: "/wallet/transfer",
+    },
+    {
+      title: "Withdraw",
+      icon: Withdraw,
+      link: "/wallet/withdraw",
+    },
+    {
+      title: "History",
       icon: History,
       link: "/wallet",
     },
@@ -99,8 +109,8 @@ const Explore = () => {
                       {hideAmounts
                         ? "*****"
                         : wallet.fiatWallet?.balance
-                        ? wallet.fiatWallet?.balance
-                        : 0.0}
+                          ? wallet.fiatWallet?.balance
+                          : 0.0}
                     </span>
                     <br />
                     <span className="title">{hideAmounts ? "******" : ""}</span>
