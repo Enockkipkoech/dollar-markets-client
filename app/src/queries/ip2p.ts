@@ -188,10 +188,6 @@ export const CREATE_TRANSACTION_MUTATION = gql`
         paymentSecureId
         phone
         type
-        sender {
-          id
-        }
-        senderId
         receiver {
           id
         }
@@ -229,10 +225,6 @@ export const GET_TRANSACTION = gql`
       paymentSecureId
       phone
       type
-      sender {
-        id
-      }
-      senderId
       receiver {
         id
       }
