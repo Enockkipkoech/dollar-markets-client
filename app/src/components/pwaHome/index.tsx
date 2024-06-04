@@ -1,5 +1,5 @@
-import React from "react";
-import { Box } from "@mui/material";
+import React, { useCallback, useRef, useState } from "react";
+import { Box, IconButton } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import KNC from "../../../public/KNCLogo.svg";
 import ATOM from "../../../public/ATOMLogo.svg";
@@ -17,11 +17,15 @@ import {
   RateTitle,
   RateValue,
 } from "@/styles/pwa-styles";
+import { CarouselButtons } from "@/styles/pwaHome.styles";
+import AliceCarousel from "react-alice-carousel";
+import { useRouter } from "next/router";
 
 interface PWADataType {
   image: StaticImageData;
   title: string;
   content: string;
+  path?: string;
 }
 
 interface CurrencyDataType {
@@ -29,6 +33,7 @@ interface CurrencyDataType {
   title: string;
   text: string;
   subTitle: string;
+  path?: string;
 }
 
 const PWAData: PWADataType[] = [
@@ -36,16 +41,13 @@ const PWAData: PWADataType[] = [
     image: KNC,
     title: "Copy Trading",
     content: "Invest Like a Pro: Copy expert trades to maximize your returns",
+    path: "/copytrading/home",
   },
   {
     image: ATOM,
     title: "IP2P",
     content: "Invest Like a Pro: Copy expert trades to maximize your returns",
-  },
-  {
-    image: ATOM,
-    title: "IP2P",
-    content: "Invest Like a Pro: Copy expert trades to maximize your returns",
+    path: "/instant-pay/ip2p",
   },
 ];
 
@@ -55,30 +57,46 @@ const CurrencyData: CurrencyDataType[] = [
     title: "Learn To",
     text: "Earn",
     subTitle: "Learn an income-generating skill from industry experts",
-  },
-  {
-    image: Profile,
-    title: "Learn To",
-    text: "Earn",
-    subTitle: "Learn an income-generating skill from industry experts",
+    path: "/feed",
   },
 ];
 
 const PWAPage: React.FC = () => {
+  const router = useRouter();
+
+  const [responsive] = useState({
+    0: { items: 1 },
+    599: { items: 1 },
+  });
+  const carouselRef: any = useRef();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const onDotClick = useCallback((index: number) => {
+    carouselRef.current.slideTo(index); // Function to change slide
+  }, []);
+
   return (
     <CurrencyContainer sx={{ mt: "1rem", mb: "1.5rem" }}>
       <CurrencyBox>
         <CurrencyTitle>Grow Money</CurrencyTitle>
         <CurrencyCards>
           {PWAData.map((data, index) => (
-            <CurrencyCard key={index}>
+            <CurrencyCard
+              key={index}
+              onClick={() => router.push(`${data.path}`)}
+            >
               <Box
                 sx={{
                   display: "flex",
                   gap: "10px",
-                  justifyContent: "center",
+                  // justifyContent: "center",
                   alignItems: "center",
                   pb: "5px",
+                  img: {
+                    borderRadius: "50%",
+                    width: "40px",
+                    height: "40px",
+                  },
                 }}
               >
                 <Box>
@@ -98,45 +116,85 @@ const PWAPage: React.FC = () => {
       </CurrencyBox>
       <CurrencyBox>
         <CurrencyTitle>Make Money</CurrencyTitle>
-        <CurrencyCards>
-          {CurrencyData.map((data, index) => (
-            <MoneyCard key={index} sx={{ boxShadow: 2 }}>
-              <ProfileCard>
+        <CurrencyCards sx={{ position: "relative" }}>
+          <AliceCarousel
+            items={CurrencyData.map((data, index) => (
+              <MoneyCard
+                key={index}
+                sx={{ border: "1px solid #00000013" }}
+                onClick={() => router.push(`${data.path}`)}
+              >
+                <ProfileCard>
+                  <Box
+                    sx={{
+                      borderRadius: "10%",
+                      overflow: "hidden",
+                      width: 100,
+                      height: 100,
+                    }}
+                  >
+                    <Image
+                      src={data.image}
+                      height={100}
+                      width={100}
+                      alt="person"
+                    />
+                  </Box>
+                </ProfileCard>
                 <Box
                   sx={{
-                    borderRadius: "10%",
-                    overflow: "hidden",
-                    width: 100,
-                    height: 100,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "10px",
+                    width: "200px",
                   }}
                 >
-                  <Image
-                    src={data.image}
-                    height={100}
-                    width={100}
-                    alt="person"
-                  />
+                  <MoneyTitle>
+                    {data.title}{" "}
+                    <span className="currency-earn">{data.text}</span>:{" "}
+                    <span className="currency-subTitle">{data.subTitle}</span>
+                  </MoneyTitle>
+                  <MoneySubTitle>
+                    Recommend Dollar App to Your friends.
+                  </MoneySubTitle>
                 </Box>
-              </ProfileCard>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                  width: "200px",
-                }}
-              >
-                <MoneyTitle>
-                  {data.title}{" "}
-                  <span className="currency-earn">{data.text}</span>:{" "}
-                  <span className="currency-subTitle">{data.subTitle}</span>
-                </MoneyTitle>
-                <MoneySubTitle>
-                  Recommend Dollar App to Your friends.
-                </MoneySubTitle>
-              </Box>
-            </MoneyCard>
-          ))}
+              </MoneyCard>
+            ))}
+            responsive={responsive}
+            disableDotsControls={true}
+            infinite={false}
+            autoPlay={true}
+            autoPlayInterval={3000}
+            disableButtonsControls={true}
+            autoPlayControls={false}
+            swipeDelta={50}
+            touchTracking={true}
+            mouseTracking={true}
+            autoPlayStrategy={"default"}
+            ref={carouselRef}
+            onSlideChanged={(event) => {
+              const correctIndex = event.item % CurrencyData.length;
+              setActiveIndex(correctIndex);
+            }}
+          />
+          <CarouselButtons
+            sx={{
+              bottom: "5px",
+              position: "absolute",
+              display: CurrencyData.length <= 1 ? "none" : "",
+            }}
+          >
+            {Array.from({ length: CurrencyData.length }).map((_, index) => (
+              <div key={index}>
+                <IconButton sx={{ padding: "5px" }}>
+                  <div
+                    className={activeIndex === index ? "dots" : "dots active"}
+                    onClick={() => onDotClick(index)}
+                  />
+                </IconButton>
+              </div>
+            ))}
+          </CarouselButtons>
         </CurrencyCards>
       </CurrencyBox>
     </CurrencyContainer>
