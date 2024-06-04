@@ -20,17 +20,17 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   header: {
     fontSize: "11px",
     fontWeight: "400",
-    color: "#9B9B9B",
+    color: "#9B9B9B"
   },
   [theme.breakpoints.down("sm")]: {
     width: "90vw",
-    height: "auto",
+    height: "auto"
   },
   ".img-close": {
     position: "absolute",
     right: "15px",
-    top: "20px",
-  },
+    top: "20px"
+  }
 }));
 
 interface SelectModalProps {
@@ -40,9 +40,10 @@ interface SelectModalProps {
 
 const SubscriptionModal: React.FC<SelectModalProps> = ({
   onClose,
-  handlePaymentChange,
+  handlePaymentChange
 }) => {
   const router = useRouter();
+
   return (
     <Box
       sx={{
@@ -56,7 +57,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
         height: "100%",
         zIndex: 102,
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "center"
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
@@ -67,7 +68,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               alignItems: "center",
               width: "100%",
-              padding: "0 10px",
+              padding: "0 10px"
             }}
           >
             <Typography sx={{ fontFamily: "Montserrat" }}>
@@ -88,7 +89,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013",
+              border: "1px solid #00000013"
             }}
             onClick={() => handlePaymentChange("mpesa")}
           >
@@ -115,7 +116,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013",
+              border: "1px solid #00000013"
             }}
             onClick={() => handlePaymentChange("card")}
           >

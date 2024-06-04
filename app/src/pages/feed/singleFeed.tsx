@@ -16,7 +16,7 @@ import {
 import Image from "next/image";
 import { Box } from "@mui/material";
 import CommonButton from "@/components/commonBtn";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 const SingleFeed = () => {
   const router = useRouter();

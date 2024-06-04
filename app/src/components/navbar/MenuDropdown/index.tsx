@@ -1,12 +1,23 @@
 import React, { useState } from "react";
 import Image from "next/image";
-import { Box, Modal, Fade, Backdrop } from "@mui/material";
+import { Box, Modal, Fade, Backdrop, Button } from "@mui/material";
 import { useRouter } from "next/router";
+import Cookies from "js-cookie";
 
 const DropDown = () => {
   const router = useRouter();
+  const LogoutFx = () => {
+    Cookies.remove("token");
+    router.push("/");
+  }
+
+  const is_authenticated = Cookies.get("token");
+
+
 
   return (
+    <>
+    {is_authenticated ? (<>
     <Box
       sx={{
         fontFamily: "Inter",
@@ -23,8 +34,12 @@ const DropDown = () => {
         Profile
       </Box>
       <hr />
-      <Box sx={{ pt: 1, cursor: "pointer" }}  onClick={() => router.push("/")}>Sign Out</Box>
+      <Box sx={{ pt: 1, cursor: "pointer" }}  onClick={() => LogoutFx()}>Sign Out</Box>
     </Box>
+    </>): (<>
+    <Button sx={{p:0}}>Sign In</Button>
+    </>)}
+    </>
   );
 };
 
