@@ -32,11 +32,11 @@ const CryptoTable = () => {
     },
     {
       id: 2,
-      icon: "/landing/bybit.svg",
-      name: "Bybit",
+      icon: "/landing/okx.svg",
+      name: "OKX",
       buy: "-1.48%",
       sell: "+1.48%",
-      link: "https://www.bybit.com"
+      link: "https://www.okx.com"
     },
     {
       id: 3,

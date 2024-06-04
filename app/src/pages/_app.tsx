@@ -10,14 +10,15 @@ import {
   InMemoryCache,
   HttpLink,
   ApolloLink,
-  split,
+  split
 } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { Toaster } from "react-hot-toast";
+// const token = Cookies.get("token");
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
-  uri: "https://api.dollarapp.me/graphql",
+  uri: "https://api.dollarapp.me/graphql"
 });
 
 // const httpLinkRates = new HttpLink({
@@ -42,8 +43,8 @@ const authLink = new ApolloLink((operation, forward) => {
 
   operation.setContext({
     headers: {
-      authorization: token ? `Bearer ${token}` : "",
-    },
+      authorization: token ? `Bearer ${token}` : ""
+    }
   });
   return forward(operation);
 });
@@ -138,7 +139,7 @@ const authLink = new ApolloLink((operation, forward) => {
 
 const client = new ApolloClient({
   link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
+  cache: new InMemoryCache()
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {

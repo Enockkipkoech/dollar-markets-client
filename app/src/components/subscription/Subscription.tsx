@@ -8,12 +8,33 @@ import {
 import { Box } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
 import DefaultLayout from "../layouts";
+import { useMutation } from "@apollo/client";
+import { RATES_SUBSCRIPTION } from "@/queries/rates";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [subPlan, setSubPlan] = useState(4.99);
 
-  const handleSubscribe = () => {
+  const [paymentData, { data, error, loading }] =
+    useMutation(RATES_SUBSCRIPTION);
+  const sub_data = {
+    payment_method: "mpesa",
+    phone: "072924101"
+  };
+  const handleSubscribe = async () => {
     setIsModalOpen(true);
+
+    const response = await paymentData({
+      variables: { data: sub_data }
+    });
+    console.log("response", response);
+    if (response.data) {
+      // Handle successful subscription (e.g., show confirmation message)
+      console.log("Subscription successful!", data);
+    } else if (error) {
+      // Handle subscription error (e.g., display error message to user)
+      console.error("Subscription failed:", error);
+    }
   };
 
   const handleCloseModal = () => {
@@ -22,6 +43,7 @@ const Subscription = () => {
 
   const handlePaymentChange = (paymentMethod: string) => {
     setIsModalOpen(false);
+    console.log("paymentMethod", paymentMethod);
   };
   return (
     <DefaultLayout>
