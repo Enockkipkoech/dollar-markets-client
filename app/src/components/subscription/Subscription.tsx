@@ -23,18 +23,17 @@ const Subscription = () => {
   const router = useRouter();
   const [paymentData, { data, error, loading }] =
     useMutation(RATES_SUBSCRIPTION);
-  const sub_data = {
-    payment_method: selectedPaymentMethod,
-    phone: "0728585337"
-  };
+
   const handleSubscribe = async () => {
     setIsModalOpen(true);
 
     const response = await paymentData({
-      variables: { sub_data }
+      variables: {
+        data: { payment_method: selectedPaymentMethod, phone: "0728585337" }
+      }
     });
     console.log("response", response);
-    if (response.data) {
+    if (response.data.subscribeToPlan.status === "success") {
       toast.success("Subscription successful!");
       router.push("/landing/singleProduct");
       console.log("Subscription successful!", data);
