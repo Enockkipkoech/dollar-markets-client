@@ -72,7 +72,7 @@ export const MoneyCard = styled(Box)(() => ({
   gap: "1rem",
   // minWidth: "375px",
   width: "auto",
-  height: "auto",
+  height: "155px",
 }));
 
 export const ProfileCard = styled(Box)(() => ({
