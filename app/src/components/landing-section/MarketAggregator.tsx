@@ -274,10 +274,10 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-
+  console.log("data", data);
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
-      row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
+      row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
     // Filter based on active country code
     return !isSubscribed
       ? hasCurrencyCode &&
@@ -289,7 +289,7 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   const handleSubscribe = () => {
-    // setIsSubscribed(true); 
+    // setIsSubscribed(true);
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
@@ -302,13 +302,15 @@ const TableContent: React.FC<TableContentProps> = ({
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                {category}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "80px" }}>
+                  {category}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
                 <Box sx={{ width: "70px" }}>
@@ -344,22 +346,26 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Chart{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Chart{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Date{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Date{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
             </TableRow>
           </TableHead>
