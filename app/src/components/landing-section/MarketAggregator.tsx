@@ -302,13 +302,15 @@ const TableContent: React.FC<TableContentProps> = ({
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "100px" }}>{category}</Box>
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "80px" }}>
+                  {category}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
                 <Box sx={{ width: "70px" }}>
@@ -344,22 +346,26 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Chart{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Chart{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Date{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Date{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
             </TableRow>
           </TableHead>
