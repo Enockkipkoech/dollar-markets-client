@@ -1,90 +1,29 @@
-import {
-  SearchContainer,
-  SearchWrapper,
-  SearchBox,
-  SearchIconLeft,
-  SearchBar,
-  SearchIconRight,
-  FeedCategoryTitle,
-  TabContainer,
-  TabButton
-} from "@/styles/search-styles";
+import React from "react";
+import { useRouter } from "next/router";
 import { Box } from "@mui/material";
-import React, { useState } from "react";
-import SearchIcon from "../../../public/searchIcon.svg";
-import SearchBarIcon from "../../../public/searchBarIcon.svg";
-import Image from "next/image";
+import CommonCard from "../mmcCard/CommonCard";
 
-const Bootcamp = ({ data }) => {
-  const [activeTab, setActiveTab] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+export const Bootcamp = ({ item }) => {
+  const router = useRouter();
 
-  const handleTabClick = (tab: React.SetStateAction<string>) => {
-    setActiveTab(tab);
+  const handleCardClick = () => {
+    router.push({
+      pathname: "/feed/singleFeed",
+      query: { ...item }
+    });
   };
 
-  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(event.target.value);
-  };
-
-  const filteredData = data.filter((item: any) =>
-    item.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-  const categoryFilteredData =
-    activeTab === "All"
-      ? filteredData
-      : filteredData.filter((item: any) => item.category === activeTab);
   return (
-    <div>
-      <SearchContainer>
-        <SearchWrapper>
-          <SearchBox>
-            <SearchIconLeft
-              as={Image}
-              src={SearchIcon}
-              alt="Search Icon Left"
-              width={24}
-              height={24}
-            />
-            <SearchBar
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={handleSearchChange}
-            />
-            <SearchIconRight
-              as={Image}
-              src={SearchBarIcon}
-              alt="Search Icon Right"
-              width={24}
-              height={24}
-            />
-          </SearchBox>
-          <Box>
-            <FeedCategoryTitle>Browse Categories</FeedCategoryTitle>
-            <TabContainer>
-              <TabButton
-                active={activeTab === "All"}
-                onClick={() => handleTabClick("All")}
-              >
-                All
-              </TabButton>
-              {["Web3", "Dapps", "Ai", "Web2"].map((tab) => (
-                <TabButton
-                  key={tab}
-                  active={activeTab === tab}
-                  onClick={() => handleTabClick(tab)}
-                >
-                  {tab}
-                </TabButton>
-              ))}
-            </TabContainer>
-            {/* <TabContent
-              activeTab={activeTab}
-              searchData={categoryFilteredData}
-            /> */}
-          </Box>
-        </SearchWrapper>
-      </SearchContainer>
+    <div onClick={handleCardClick}>
+      <CommonCard
+        backgroundImage={item.backgroundImage}
+        mainText={item.mainText}
+        meetupText={item.meetupText}
+        image={item.image}
+        attendance={item.attendance}
+        attendanceText={item.attendanceText}
+        icon={item.icon}
+      />
     </div>
   );
 };

@@ -8,7 +8,7 @@ interface CardProps {
   attendanceText: string;
   image: string;
   attendance: number;
-  icon?: string;
+  icon?: any;
 }
 
 export const ContainerWrapper = styled(Box)(() => ({
