@@ -20,19 +20,18 @@ function Select() {
     {
       title: "Copy Trading",
       description:
-        "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
+        "Earn like the pros with Dollar App's Copy Trading. Mirror the trades of top investors and watch your portfolio grow. It's easy, automated, and profitable. Start today and trade smarter!",
       image: "https://source.unsplash.com/1000x1000/?crypto",
       lnk: "/instant-pay/ip2p",
     },
     {
       title: "Save and Earn",
       description:
-        "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
-      image: "https://source.unsplash.com/1000x1000/?crypto",
-      lnk: "/instant-pay/ip2p",
+        "Secure your funds and watch them grow with competitive interest rates. Whether for a rainy day or a specific goal, every dollar saved earns you more. Start today and let your savings work for you!",
+      image: "https://source.unsplash.com/1000x1000/?save",
+      lnk: "/wallet",
     },
   ];
-  console.log(Cookies.get("token"))
 
   return (
     <>

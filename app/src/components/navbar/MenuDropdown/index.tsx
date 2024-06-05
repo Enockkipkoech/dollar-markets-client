@@ -37,7 +37,7 @@ const DropDown = () => {
       <Box sx={{ pt: 1, cursor: "pointer" }}  onClick={() => LogoutFx()}>Sign Out</Box>
     </Box>
     </>): (<>
-    <Button sx={{p:0}}>Sign In</Button>
+    <Button sx={{p:0}} onClick={() => router.push("/")}>Sign In</Button>
     </>)}
     </>
   );
