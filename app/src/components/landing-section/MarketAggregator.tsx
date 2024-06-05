@@ -102,7 +102,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       }
     }
   }, [rateCategories]);
-  console.log("rateProvidersFiltered", rateProvidersFiltered);
 
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
@@ -278,7 +277,6 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-  console.log("data", data);
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
