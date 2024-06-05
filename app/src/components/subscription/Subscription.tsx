@@ -33,13 +33,11 @@ const Subscription = () => {
         data: { payment_method: selectedPaymentMethod, phone: String(phone) }
       }
     });
-    console.log("response", response);
     if (response.data.subscribeToPlan.status === "success") {
       // have it pending for 10 seconds
 
       toast.success("Subscription successful!");
       router.push("/landing/singleProduct");
-      console.log("Subscription successful!", data);
     } else if (error) {
       // Handle subscription error (e.g., display error message to user)
       console.error("Subscription failed:", error);
@@ -53,7 +51,6 @@ const Subscription = () => {
   const handlePaymentChange = (paymentMethod: string) => {
     setSelectedPaymentMethod(paymentMethod);
     setIsModalOpen(false);
-    console.log("paymentMethod", paymentMethod);
   };
   return (
     <DefaultLayout>

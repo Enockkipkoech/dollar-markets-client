@@ -66,7 +66,7 @@ const LoadWallet = () => {
       if (response?.data?.loadFiatWalletWithMpesa) {
         let notify = () =>
           toast.success(response?.data?.loadFiatWalletWithMpesa.msg);
-        notify();
+         notify();
       } else {
         let notify = () =>
           toast.error("Error loading to your wallet. Try again");
@@ -102,7 +102,7 @@ const LoadWallet = () => {
         );
         let notify = () =>
           toast.success(response?.data?.loadFiatWalletWithCard.msg);
-        notify();
+          notify();
       } else {
         let notify = () =>
           toast.error("Error loading to your wallet. Try again");
@@ -296,7 +296,6 @@ const LoadWallet = () => {
                     value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
-                      console.log("Next", e.target.value);
                     }}
                     placeholder="073323..."
                   />

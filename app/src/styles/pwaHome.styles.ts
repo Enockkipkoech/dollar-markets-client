@@ -14,6 +14,7 @@ export const RatesCardContainer = styled(Box)(() => ({
   flexDirection: "column",
   // alignItems: "center",
   height: "auto",
+  // minHeight: "300px",
   position: "relative",
   overflowY: "hidden",
   overflowX: "auto",
