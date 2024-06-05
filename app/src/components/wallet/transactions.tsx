@@ -6,15 +6,18 @@ import {
   TableRow,
   TableCell,
 } from "@mui/material";
+import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 import { Transaction } from "../../types/payment";
 
 // create prop types for
 interface TransactionsTableProps {
+  isLoading: boolean;
+  isError: boolean;
   transactions: Transaction[];
 }
 
-const TransactionsTable = ({ transactions }: TransactionsTableProps) => {
+const TransactionsTable = ({ isLoading, isError, transactions }: TransactionsTableProps) => {
   return (
     <Table>
       <TableHead>
@@ -28,15 +31,30 @@ const TransactionsTable = ({ transactions }: TransactionsTableProps) => {
         </TableRow>
       </TableHead>
       <TableBody>
-        {transactions.map((transaction, index: number) => (
-          <TableRow key={transaction.id}>
-            <TableCell>{index + 1}</TableCell>
-            <TableCell>{transaction.type}</TableCell>
-            <TableCell>{transaction.invoiceNumber}</TableCell>
-            <TableCell>{`${transaction.currency.code} ${transaction.amount}`}</TableCell>
-            <TableCell>{transaction.status}</TableCell>
+        {isLoading ? (
+          <TableRow>
+            <SkeletonLoader numberOfSkeletons={5} variant="table" />          </TableRow>
+        ) : isError ? (
+          <TableRow>
+            <TableCell colSpan={6}>Error loading transactions.</TableCell>
           </TableRow>
-        ))}
+        ) : transactions.length === 0 ? (
+          <TableRow>
+            <TableCell colSpan={6}>No transactions found.</TableCell>
+          </TableRow>
+        ) : (
+          transactions.map((transaction, index) => (
+            <TableRow key={transaction.id}>
+              <TableCell>{transaction.id}</TableCell>
+              <TableCell>{transaction.type}</TableCell>
+              <TableCell>
+                {transaction.invoiceNumber}
+              </TableCell>
+              <TableCell>{`${transaction.amount} `}</TableCell>
+              <TableCell>{transaction.status}</TableCell>
+            </TableRow>
+          ))
+        )}
       </TableBody>
     </Table>
   );
