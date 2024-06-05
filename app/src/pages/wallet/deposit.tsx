@@ -1,12 +1,9 @@
 import React, { useState } from "react";
-import Image from "next/image";
-import { Box, Button, FormControl, styled } from "@mui/material";
+import { Box, Button, FormControl, styled, Typography } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FlexColumnItems } from "@/styles/account-styles";
-import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/successModal";
 import SelectModal from "@/components/modals/SelectModal";
@@ -18,7 +15,6 @@ import {
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 
-//input to display numbers with commas
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
@@ -44,16 +40,31 @@ const LoadWallet = () => {
     onCompleted: (data) => {
       console.log(data);
       if (data.loadFiatWallet) {
-        // notify the user with messsage
         let notify = () => toast.success(data.loadFiatWallet.message);
         notify();
       } else {
         let notify = () =>
-          toast.success("Error loading to your wallet. Try again");
+          toast.error("Error loading to your wallet. Try again");
         notify();
       }
     },
+    onError: (error) => {
+      console.error("M-Pesa Error:", error);
+      if (
+        error.message.includes("Unknown type") ||
+        error.message.includes("Cannot query field")
+      ) {
+        // Handle schema or query error
+        toast.error(
+          "Error processing M-Pesa payment. Please try again later or contact support."
+        );
+      } else {
+        // Handle other errors
+        toast.error("Failed to load your wallet. Please try again later.");
+      }
+    },
   });
+
 
   const [loadWithCardMutation] = useMutation(LOAD_WALLET_WITH_CARD, {
     variables: {
@@ -64,18 +75,17 @@ const LoadWallet = () => {
     onCompleted: (data) => {
       console.log(data);
       if (data.loadFiatWalletWithCard) {
-        // notify the user with messsage
         setCardPaymentLinkUrl(data.loadFiatWalletWithCard.paymentUrl);
         let notify = () => toast.success(data.loadFiatWalletWithCard.message);
         notify();
       } else {
         let notify = () =>
-          toast.success("Error loading to your wallet. Try again");
+          toast.error("Error loading to your wallet. Try again");
         notify();
       }
     },
     onError: (error) => {
-      const notify = () => toast.error(`Error loading to you wallet`);
+      const notify = () => toast.error(`Error loading to your wallet`);
       notify();
     },
   });
@@ -96,6 +106,32 @@ const LoadWallet = () => {
   const handlePaymentChange = (paymentMethod: any) => {
     setSelectedPaymentMethod(paymentMethod);
     setIsSelectModalOpen(false);
+  };
+
+  const validateInputs = () => {
+    let valid = true;
+
+    if (!depositAmount || parseFloat(depositAmount.replace(/,/g, "")) <= 0) {
+      toast.error("Amount must be more than 0");
+      valid = false;
+    }
+
+    if (selectedPaymentMethod === "mpesa" && !phone) {
+      toast.error("Phone number is required for M-Pesa");
+      valid = false;
+    }
+
+    return valid;
+  };
+
+  const handleDeposit = () => {
+    if (validateInputs()) {
+      if (selectedPaymentMethod === "mpesa") {
+        loadWithMpesaMutation();
+      } else if (selectedPaymentMethod === "card") {
+        loadWithCardMutation();
+      }
+    }
   };
 
   const resetForm = () => {
@@ -194,8 +230,8 @@ const LoadWallet = () => {
               {selectedPaymentMethod === ""
                 ? "Payment Method"
                 : selectedPaymentMethod === "mpesa"
-                ? "Pay with M-Pesa"
-                : "Pay with Card"}
+                  ? "Pay with M-Pesa"
+                  : "Pay with Card"}
             </InputLabel>
           </Box>
           <Box sx={{ display: "flex", marginLeft: "90%" }}>
@@ -267,7 +303,7 @@ const LoadWallet = () => {
                   color: "white",
                   fontWeight: "400",
                 }}
-                onClick={() => loadWithCardMutation()}
+                onClick={handleDeposit}
               >
                 Deposit
               </BlueButton>
@@ -310,7 +346,7 @@ const LoadWallet = () => {
                   color: "white",
                   fontWeight: "400",
                 }}
-                onClick={() => loadWithCardMutation()}
+                onClick={handleDeposit}
               >
                 Deposit
               </BlueButton>
@@ -377,7 +413,6 @@ const LoadWallet = () => {
 
 export default LoadWallet;
 
-//button styled component
 const CopyButton = styled(Button)(() => ({
   textTransform: "none",
   background: "transparent",
