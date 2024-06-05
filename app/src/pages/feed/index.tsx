@@ -17,7 +17,7 @@ export const Data = [
     id: 2,
     category: "Software Dev",
     backgroundImage: "/grl.png",
-    mainText: "LSM MENTORS",
+    mainText: "Ngeni MENTORS",
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
@@ -128,7 +128,7 @@ export const Data = [
     category: "Digital Marketing"
   }
 ];
-const Search = () => {
+const Feed = () => {
   return (
     <div>
       <SearchInput data={Data} />
@@ -136,4 +136,4 @@ const Search = () => {
   );
 };
 
-export default Search;
+export default Feed;
