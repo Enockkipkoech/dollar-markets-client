@@ -1,28 +1,23 @@
-import React, { use, useEffect, useState } from "react";
-import { Box, Grid, Skeleton, styled, Typography } from "@mui/material";
-import Stack from "@mui/material/Stack";
+import React, { useEffect, useState } from "react";
+import { Box, Grid, Typography, Button, tabClasses } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
-import Withdraw from "../../../public/explorer/widthraw.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
-import { BlackTypo, GreyTypo } from "@/styles/Typos";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { useQuery } from "@apollo/client";
-import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
-import { FlexRowItems } from "@/styles/account-styles";
 import {
   GET_FIAT_WALLET_QUERY,
-  TRANSACTION_QUERY,
+  FIAT_TRANSACTION_QUERY,
 } from "../../queries/payment";
 import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
+import toast from "react-hot-toast";
+
 
 interface ExploreProps {
   title: string;
@@ -37,18 +32,25 @@ const Explore = () => {
   const handleToggleAmountVisibility = () => {
     setHideAmounts(!hideAmounts);
   };
+
   const Menu: ExploreProps[] = [
     {
-      title: "deposit",
+      title: "Deposit",
       icon: Deposit,
       link: "/wallet/deposit",
     },
     {
-      title: "history",
+      title: "Transfer",
+      icon: Transfer,
+      link: "/wallet/transfer",
+    },
+    {
+      title: "History",
       icon: History,
       link: "/wallet",
     },
   ];
+
   const {
     loading: walletLoading,
     error,
@@ -61,62 +63,94 @@ const Explore = () => {
     loading: transactionsLoading,
     error: transactionsError,
     data: transactions,
-  } = useQuery(TRANSACTION_QUERY, {
-    variables: {},
+  } = useQuery(FIAT_TRANSACTION_QUERY, {
+    variables: {
+      take: 10,
+      skip: 0,
+    },
   });
 
-  return (
-    <DefaultLayout pageTitle="Dollar App |  Wallet">
-      <Box sx={{ background: "#F8F9FA", p: "2%" }}>
-        {walletLoading ? (
-          <SkeletonLoader numberOfSkeletons={5} variant="largeCard" />
-        ) : (
-          <CardContainer>
-            {wallet && (
-              <ItemsRow>
-                {wallet?.fiatWallet ? (
-                  <ItemsColumn>
-                    <ItemsRow sx={{ gap: "10px" }}>
-                      <span className="title">Total Balance</span>
-                      {hideAmounts ? (
-                        <RemoveRedEyeOutlinedIcon
-                          fontSize="small"
-                          sx={{ color: "#828282", cursor: "pointer" }}
-                          onClick={handleToggleAmountVisibility}
-                        />
-                      ) : (
-                        <VisibilityOffIcon
-                          fontSize="small"
-                          sx={{ color: "#828282", cursor: "pointer" }}
-                          onClick={handleToggleAmountVisibility}
-                        />
-                      )}
-                    </ItemsRow>
-                    <span className="balance">
-                      {hideAmounts ? "*******" : "KES"}
-                    </span>
-                    <span className="currency">
-                      {hideAmounts
-                        ? "*****"
-                        : wallet.fiatWallet?.balance
-                        ? wallet.fiatWallet?.balance
-                        : 0.0}
-                    </span>
-                    <br />
-                    <span className="title">{hideAmounts ? "******" : ""}</span>
-                  </ItemsColumn>
-                ) : null}
-                {/* graph */}
-                <Image
-                  src="/explorer/graph.svg"
-                  width={74}
-                  height={41}
-                  alt=""
+  useEffect(() => {
+    if (error) {
+      toast.error("An error occurred while fetching wallet data");
+    }
+  }, [transactions]);
+
+  console.log("Wallet: ", wallet);
+
+  const renderWalletContent = () => {
+    if (walletLoading) {
+      return <SkeletonLoader numberOfSkeletons={5} variant="largeCard" />;
+    }
+
+    if (!wallet || !wallet.fiatWallet) {
+      return (
+        <Box textAlign="center" sx={{ py: 4 }}>
+          <Typography variant="h6" gutterBottom>
+            No wallet data available.
+          </Typography>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => router.push("/wallet/deposit")}
+          >
+            Add Funds
+          </Button>
+        </Box>
+      );
+    }
+
+    return (
+      <CardContainer>
+        <ItemsRow>
+          <ItemsColumn>
+            <ItemsRow sx={{ gap: "10px" }}>
+              <span className="title">Total Balance</span>
+              {hideAmounts ? (
+                <RemoveRedEyeOutlinedIcon
+                  fontSize="small"
+                  sx={{ color: "#828282", cursor: "pointer" }}
+                  onClick={handleToggleAmountVisibility}
                 />
-              </ItemsRow>
-            )}
-          </CardContainer>
-        )}
+              ) : (
+                <VisibilityOffIcon
+                  fontSize="small"
+                  sx={{ color: "#828282", cursor: "pointer" }}
+                  onClick={handleToggleAmountVisibility}
+                />
+              )}
+            </ItemsRow>
+            <ItemsRow
+              style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
+            >
+              <span className="balance">
+                {hideAmounts
+                  ? "*******"
+                  : wallet.fiatWallet?.fiat.symbol || "KES"}
+              </span>
+              <span
+                className="currency"
+                style={{ fontWeight: "bold", fontSize: "18px" }}
+              >
+                {hideAmounts
+                  ? "*****"
+                  : wallet.fiatWallet?.balance
+                  ? wallet.fiatWallet?.balance
+                  : 0.0}
+              </span>
+            </ItemsRow>
+          </ItemsColumn>
+          {/* graph */}
+          <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" />
+        </ItemsRow>
+      </CardContainer>
+    );
+  };
+
+  return (
+    <DefaultLayout pageTitle="Dollar App | Wallet">
+      <Box sx={{ background: "#F8F9FA", p: "2%" }}>
+        {renderWalletContent()}
 
         <Grid
           container
@@ -155,7 +189,12 @@ const Explore = () => {
                   cursor: "pointer",
                 }}
               >
-                <Image src={item.icon} width={32} height={32} alt="" />
+                <Image
+                  src={item.icon}
+                  width={32}
+                  height={32}
+                  alt={item.title}
+                />
                 <Box
                   sx={{
                     color: "#6C757D",
@@ -179,19 +218,15 @@ const Explore = () => {
             flexDirection: "column",
           }}
         >
-          {/* Title */}
           <Typography variant="h5" align="left" gutterBottom>
             My Transactions
           </Typography>
 
-          {/* Content */}
-          {transactionsLoading ? (
-            <SkeletonLoader numberOfSkeletons={5} variant="table" />
-          ) : transactionsError ? (
-            <SkeletonLoader numberOfSkeletons={5} variant="table" />
-          ) : (
-            <TransactionsTable transactions={transactions.transactions} />
-          )}
+          <TransactionsTable
+            isLoading={transactionsLoading}
+            isError={!!transactionsError}
+            transactions={transactions?.fiatTransactions || []}
+          />
         </Box>
       </Box>
     </DefaultLayout>
