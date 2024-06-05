@@ -1,17 +1,3 @@
-/**
- * OTP Modal component
- *
- * @param {function} onClose - A function that closes the modal
- * @param {function} onOpen - A function that opens the modal
- * @param {function} sendOtp - A function that sends an OTP to the user's phone number
- * @param {function} verifyOtp - A function that verifies the OTP sent to the user's phone number on continue button
- * @param {string} phoneNumber - The user's phone number
- * @param {function} setPhoneNumber - A function that sets the user's phone number
- * @param {string} OtpValue - The OTP value
- * @param {function} setOtpValue - A function that sets the OTP value
- * @param {boolean} isOtpModalOpen - A boolean that determines if the modal is open
- */
-
 import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
 import React, { useState, useRef } from "react";
 import { CustomTextField } from "../textFields/textFields";
@@ -26,6 +12,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Modal from "@mui/material/Modal";
 import Cookies from "js-cookie";
 import { useRouter } from "next/router";
+
 const style = {
   position: "absolute" as "absolute",
   top: "50%",
@@ -38,6 +25,7 @@ const style = {
   p: 4,
   borderRadius: "10px",
 };
+
 interface OtpModalProps {
   isOtpModalOpen: boolean;
   onClose: () => void;
@@ -63,7 +51,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   verifyOtp,
   ButtonTitle,
 }) => {
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const inputRefs:any = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
   const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
   const handleOpen = () => setOpen(true);
@@ -99,7 +87,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         variables: { phone: registerPhoneNumber },
       });
       const notify = () =>
-        toast.success("Registration Successfully, proceed to login with an OTP.");
+        toast.success(response.data.msg || "Registration Successfully, proceed to login with an OTP.");
       notify();
       setTimeout(() => {
         handleClose();
@@ -117,7 +105,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const handleLogin = async () => {
     try {
       const response = await login({ variables: { phone: phoneNumber } });
-      const notify = () => toast.success("Otp sent Successfully.");
+      const notify = () => toast.success(response.data.msg || "Otp sent. Please verify your account");
       notify();
     } catch (error) {
       const notify = () =>
@@ -130,17 +118,36 @@ const OtpModal: React.FC<OtpModalProps> = ({
     try {
       const response = await otpverify({ variables: { otp: OtpValue } });
       response.data
-      const notify = () => toast.success("Otp Verified Successfully.");
+      const notify = () => toast.success(response.data.msg || "Otp Verified Successfully.");
       notify();
       Cookies.set("token", response.data.loginVerify.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
-        router.push("/landing/query");
+        onClose();
       }, 3000);
     } catch (error) {
       const notify = () =>
         toast.error(`an error occured,  Please try again later`);
       notify();
-      console.log(error, "=-=-=-=-");
+    }
+  };
+
+  const handlePasteOtp = async () => {
+    try {
+      console.log("=-=-")
+      const text = await navigator.clipboard.readText();
+      console.log(text, "=-=-")
+      if (text.length === 6 && /^\d+$/.test(text)) {
+        setOtpValue(text);
+        text.split("").forEach((char:any, index:any) => {
+          if (inputRefs.current[index]) {
+            inputRefs.current[index].value = char;
+          }
+        });
+      } else {
+        toast.error("Invalid OTP format");
+      }
+    } catch (error) {
+      toast.error("Failed to read clipboard content");
     }
   };
 
@@ -269,7 +276,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
               />
             ))}
           </Container>
-          <br />
+          <Button onClick={handlePasteOtp} sx={{ mt: 2, mb: 2 }}>
+            Paste OTP
+          </Button>
           <MiniTypo
             sx={{
               fontSize: "10px",
