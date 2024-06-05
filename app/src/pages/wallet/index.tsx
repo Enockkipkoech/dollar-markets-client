@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography, Button } from "@mui/material";
+import { Box, Grid, Typography, Button, tabClasses } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
@@ -8,7 +8,10 @@ import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { useQuery } from "@apollo/client";
-import { GET_FIAT_WALLET_QUERY, TRANSACTION_QUERY } from "../../queries/payment";
+import {
+  GET_FIAT_WALLET_QUERY,
+  FIAT_TRANSACTION_QUERY,
+} from "../../queries/payment";
 import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
@@ -46,19 +49,32 @@ const Explore = () => {
     },
   ];
 
-  const { loading: walletLoading, error, data: wallet } = useQuery(GET_FIAT_WALLET_QUERY, {
+  const {
+    loading: walletLoading,
+    error,
+    data: wallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
     variables: {},
   });
 
-  const { loading: transactionsLoading, error: transactionsError, data: transactions } = useQuery(TRANSACTION_QUERY, {
-    variables: {},
+  const {
+    loading: transactionsLoading,
+    error: transactionsError,
+    data: transactions,
+  } = useQuery(FIAT_TRANSACTION_QUERY, {
+    variables: {
+      take: 10,
+      skip: 0,
+    },
   });
 
   useEffect(() => {
     if (transactions) {
-      console.log('Transactions in useEffect:', transactions.fiatTransactions);
+      console.log("Transactions in useEffect:", transactions.fiatTransactions);
     }
   }, [transactions]);
+
+  console.log("Wallet: ", wallet);
 
   const renderWalletContent = () => {
     if (walletLoading) {
@@ -71,7 +87,11 @@ const Explore = () => {
           <Typography variant="h6" gutterBottom>
             No wallet data available.
           </Typography>
-          <Button variant="contained" color="primary" onClick={() => router.push('/wallet/deposit')}>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => router.push("/wallet/deposit")}
+          >
             Add Funds
           </Button>
         </Box>
@@ -98,26 +118,28 @@ const Explore = () => {
                 />
               )}
             </ItemsRow>
-            <span className="balance">
-              {hideAmounts ? "*******" : "KES"}
-            </span>
-            <span className="currency">
-              {hideAmounts
-                ? "*****"
-                : wallet.fiatWallet?.balance
+            <ItemsRow
+              style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
+            >
+              <span className="balance">
+                {hideAmounts
+                  ? "*******"
+                  : wallet.fiatWallet?.fiat.symbol || "KES"}
+              </span>
+              <span
+                className="currency"
+                style={{ fontWeight: "bold", fontSize: "18px" }}
+              >
+                {hideAmounts
+                  ? "*****"
+                  : wallet.fiatWallet?.balance
                   ? wallet.fiatWallet?.balance
                   : 0.0}
-            </span>
-            <br />
-            <span className="title">{hideAmounts ? "******" : ""}</span>
+              </span>
+            </ItemsRow>
           </ItemsColumn>
           {/* graph */}
-          <Image
-            src="/explorer/graph.svg"
-            width={74}
-            height={41}
-            alt="Graph"
-          />
+          <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" />
         </ItemsRow>
       </CardContainer>
     );
@@ -165,7 +187,12 @@ const Explore = () => {
                   cursor: "pointer",
                 }}
               >
-                <Image src={item.icon} width={32} height={32} alt={item.title} />
+                <Image
+                  src={item.icon}
+                  width={32}
+                  height={32}
+                  alt={item.title}
+                />
                 <Box
                   sx={{
                     color: "#6C757D",
