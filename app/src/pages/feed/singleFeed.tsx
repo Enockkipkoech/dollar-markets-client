@@ -11,35 +11,48 @@ import {
   SingleFeedContainer,
   SingleFeedDetails,
   SingleFeedTitle,
-  SingleWrapper,
+  SingleWrapper
 } from "@/styles/singleFeed-styles";
 import Image from "next/image";
 import { Box } from "@mui/material";
 import CommonButton from "@/components/commonBtn";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 
 const SingleFeed = () => {
   const router = useRouter();
+  const item = router.query;
+
+  if (!item) {
+    return <div>Loading...</div>;
+  }
 
   const handleGoBack = () => {
     router.back();
   };
+
   return (
     <SingleFeedContainer>
       <div onClick={handleGoBack}>
         <Chevron src="/LeftChevron.svg" alt="leftChevron" />
       </div>
-      <BackgroundSection />
+      <BackgroundSection
+        backgroundImageUrl={
+          Array.isArray(item.backgroundImage)
+            ? item.backgroundImage[0]
+            : item.backgroundImage || ""
+        }
+      />
       <SingleWrapper>
         <SingleContent>
           <SingleFeedTitle>
-            <Image
-              src="/GoogleLogo.svg"
-              height={13}
-              width={13}
-              alt="googleLogo"
-            />
-            Google GDE Bootcamp
+            {item.icon && (
+              <img
+                src={Array.isArray(item.icon) ? item.icon[0] : item.icon || ""}
+                alt="icon"
+                style={{ width: "13px", height: "13px" }}
+              />
+            )}
+            {item.mainText || "Google GDE Bootcamp"}
           </SingleFeedTitle>
           <SingleFeedDetails>
             <FeedDetails>
@@ -49,7 +62,7 @@ const SingleFeed = () => {
                 width={10}
                 alt="persons"
               />
-              <Box>112 Attending</Box>
+              <Box>{item.attendance || 112} Attending</Box>
             </FeedDetails>
             <FeedDetails>
               <Image
@@ -58,17 +71,20 @@ const SingleFeed = () => {
                 width={10}
                 alt="calender"
               />
-              <Box>2 sessions</Box>
+              <Box>{item.sessions || 2} sessions</Box>
             </FeedDetails>
           </SingleFeedDetails>
           <FeedData>
-            <FeedDataTitle>About GDE Bootcamp</FeedDataTitle>
+            <FeedDataTitle>
+              About {item.mainText || "GDE Bootcamp"}
+            </FeedDataTitle>
             <FeedText>
-              Lorem ipsum dolor sit amet consectetur. Sed integer am congue enim
+              {item.description ||
+                `Lorem ipsum dolor sit amet consectetur. Sed integer am congue enim
               libero urna odio. In accumsan odio mauris nibh. Et elementum enim
               at enim montes aliquam elit pellentesque nulla. Eget urna turpis
               nunc diam facilisis facilisis tempus. Lorem ipsum dolor sit amet
-              consectetur.
+              consectetur.`}
             </FeedText>
           </FeedData>
           <FeedSocials>
@@ -76,17 +92,17 @@ const SingleFeed = () => {
               sx={{
                 fontFamily: "Montserrat",
                 fontWeight: "500",
-                fontSize: "11px",
+                fontSize: "11px"
               }}
             >
-              Organised by Google
+              Organised by {item.organiser || "Google"}
             </Box>
             <Box
               sx={{
                 display: "flex",
                 gap: "1rem",
                 justifyContent: "center",
-                alignItems: "center",
+                alignItems: "center"
               }}
             >
               <Box
@@ -95,7 +111,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px",
+                  fontSize: "12px"
                 }}
               >
                 <Image
@@ -104,7 +120,7 @@ const SingleFeed = () => {
                   width={20}
                   alt="heartLogo"
                 />
-                13
+                {item.likes || 13}
               </Box>
               <Box
                 sx={{
@@ -112,7 +128,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px",
+                  fontSize: "12px"
                 }}
               >
                 <Image
@@ -121,7 +137,7 @@ const SingleFeed = () => {
                   width={20}
                   alt="messageLogo"
                 />
-                21
+                {item.comments || 21}
               </Box>
               <Box
                 sx={{
@@ -129,7 +145,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px",
+                  fontSize: "12px"
                 }}
               >
                 <Image
@@ -138,7 +154,7 @@ const SingleFeed = () => {
                   width={20}
                   alt="shareLogo"
                 />
-                33
+                {item.shares || 33}
               </Box>
             </Box>
           </FeedSocials>

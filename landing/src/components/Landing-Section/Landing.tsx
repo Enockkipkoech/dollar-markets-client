@@ -41,7 +41,7 @@ const Landing = () => {
   const carddata = [
     {
       icon: "/landing/grow.svg",
-      title: "Earn Online",
+      title: "Make Money",
       text: "Level Up Your Skills, Find Work & Get Paid!",
       text1:
         "Fast and Easy Ways to Monetize your Skills. Personalized expert guides for high-paying gigs.",
@@ -266,10 +266,10 @@ const Landing = () => {
         </Box>
         <LandingButton2
           onClick={() => {
-            router.push("https://app.dollarapp.me/mmc");
+            router.push("https://app.dollarapp.me/gmc");
           }}
         >
-          MAKE MONEY NOW
+          GROW MONEY
         </LandingButton2>
         <br />
       </LandingWrapper>
