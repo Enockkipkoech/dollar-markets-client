@@ -1,20 +1,13 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Grid, Skeleton, styled, Typography } from "@mui/material";
-import Stack from "@mui/material/Stack";
 import Deposit from "../../../public/explorer/deposit.svg";
-import Withdraw from "../../../public/explorer/widthraw.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
-import { BlackTypo, GreyTypo } from "@/styles/Typos";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { useQuery } from "@apollo/client";
-import { ADVERTSIMENTS__QUERY, PAYMENT_METHODS_QUERY } from "@/queries/ip2p";
-import { FlexRowItems } from "@/styles/account-styles";
 import {
   GET_FIAT_WALLET_QUERY,
   TRANSACTION_QUERY,
@@ -50,11 +43,6 @@ const Explore = () => {
       link: "/wallet/transfer",
     },
     {
-      title: "Withdraw",
-      icon: Withdraw,
-      link: "/wallet/withdraw",
-    },
-    {
       title: "History",
       icon: History,
       link: "/wallet",
@@ -75,6 +63,13 @@ const Explore = () => {
   } = useQuery(TRANSACTION_QUERY, {
     variables: {},
   });
+
+  useEffect(() => {
+    if (transactions) {
+      console.log('Transactions in useEffect:', transactions.fiatTransactions);
+    }
+  }, [transactions]);
+
 
   return (
     <DefaultLayout pageTitle="Dollar App |  Wallet">
@@ -197,7 +192,7 @@ const Explore = () => {
           <TransactionsTable
             isLoading={transactionsLoading}
             isError={!!transactionsError}
-            transactions={transactions?.transactions || []}
+            transactions={transactions?.fiatTransactions || []}
           />
         </Box>
       </Box>

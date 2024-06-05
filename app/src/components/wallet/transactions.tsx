@@ -45,10 +45,12 @@ const TransactionsTable = ({ isLoading, isError, transactions }: TransactionsTab
         ) : (
           transactions.map((transaction, index) => (
             <TableRow key={transaction.id}>
-              <TableCell>{index + 1}</TableCell>
+              <TableCell>{transaction.id}</TableCell>
               <TableCell>{transaction.type}</TableCell>
-              <TableCell>{transaction.invoiceNumber}</TableCell>
-              <TableCell>{`${transaction.currency.code} ${transaction.amount}`}</TableCell>
+              <TableCell>
+                {transaction.invoiceNumber}
+              </TableCell>
+              <TableCell>{`${transaction.amount} `}</TableCell>
               <TableCell>{transaction.status}</TableCell>
             </TableRow>
           ))
