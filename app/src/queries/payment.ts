@@ -1,68 +1,94 @@
 import { gql } from "@apollo/client";
 
 export const GET_FIAT_WALLET_QUERY = gql`
-  query PaymentsGetFiatWalletQuery {
+  query GetFiatWallet {
     fiatWallet {
       id
-      balance
-      status
+      user {
+        id
+        firstName
+        lastName
+        phone
+        phoneVerified
+      }
       userId
-      isActive
+      fiat {
+        id
+        symbol
+        name
+      }
+      fiatId
+      balance
       createdAt
       updatedAt
     }
   }
 `;
 
-export const TRANSACTION_QUERY = gql`
-  query PaymentsTransactions(
-    $skip: Int
+export const FIAT_TRANSACTION_QUERY = gql`
+  query FiatTransactions(
+    $where: FiatTransactionWhereInput
+    $orderBy: FiatTransactionOrderByInput
     $take: Int
-    $filter: GqlTransactionFilterInput
+    $skip: Int
   ) {
-    transactions(skip: $skip, take: $take, filter: $filter) {
+    fiatTransactions(
+      where: $where
+      orderBy: $orderBy
+      take: $take
+      skip: $skip
+    ) {
       id
-      amount
       invoiceNumber
-      status
-      updatedAt
-      type
-      currency {
-        id
-        name
-        code
-        createdAt
-        isActive
-        countryId
-      }
       user {
         id
-        email
-        phone
         firstName
         lastName
+        phone
+        phoneVerified
       }
+      userId
+      fiat {
+        id
+        symbol
+        name
+      }
+      amount
+      fiatId
+      status
+      type
+      narations
+      isActive
+      paymentSecureId
+      paymentLines {
+        id
+        paidOn
+        amount
+        fiatTransactionId
+        photo
+      }
+      phone
+      createdAt
+      updatedAt
     }
   }
 `;
 
 export const LOAD_WALLET_WITH_MPESA = gql`
-  mutation PaymentsLoadWalletWithMpesaMutation(
-    $input: GqlDepositFiatWalletInput
-  ) {
-    loadFiatWallet(input: $input) {
-      message
+  mutation LoadWalletWithMpesa($data: LoadFiatWalletMpesaInput!) {
+    loadFiatWalletWithMpesa(data: $data) {
+      status
+      msg
     }
   }
 `;
 
 export const LOAD_WALLET_WITH_CARD = gql`
-  mutation PaymentsLoadWalletWithCardMutation(
-    $input: GqlDepositFiatWalletWithCardInput
-  ) {
-    loadFiatWalletWithCard(input: $input) {
-      message
-      paymentUrl
+  mutation LoadWalletWithCard($data: LoadFiatWalletWithCardInput!) {
+    loadFiatWalletWithCard(data: $data) {
+      status
+      msg
+      token
     }
   }
 `;
