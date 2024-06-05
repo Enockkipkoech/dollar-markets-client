@@ -5,6 +5,8 @@ import {
   TableBody,
   TableRow,
   TableCell,
+  TableContainer,
+  Paper,
 } from "@mui/material";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
@@ -17,46 +19,48 @@ interface TransactionsTableProps {
   transactions: Transaction[];
 }
 
-const TransactionsTable = ({ isLoading, isError, transactions }: TransactionsTableProps) => {
+const TransactionsTable = ({
+  isLoading,
+  isError,
+  transactions,
+}: TransactionsTableProps) => {
   return (
-    <Table>
-      <TableHead>
-        <TableRow>
-          <TableCell>ID</TableCell>
-          <TableCell>Type</TableCell>
-          <TableCell>Inv</TableCell>
-          <TableCell>Amount</TableCell>
-          <TableCell>Status</TableCell>
-          <TableCell>User</TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-        {isLoading ? (
+    <TableContainer component={Paper} style={{ overflowX: "auto" }}>
+      <Table>
+        <TableHead>
           <TableRow>
-            <SkeletonLoader numberOfSkeletons={5} variant="table" />          </TableRow>
-        ) : isError ? (
-          <TableRow>
-            <TableCell colSpan={6}>Error loading transactions.</TableCell>
+            <TableCell>ID</TableCell>
+            <TableCell>Type</TableCell>
+            <TableCell>Amount</TableCell>
+            <TableCell>Status</TableCell>
           </TableRow>
-        ) : transactions.length === 0 ? (
-          <TableRow>
-            <TableCell colSpan={6}>No transactions found.</TableCell>
-          </TableRow>
-        ) : (
-          transactions.map((transaction, index) => (
-            <TableRow key={transaction.id}>
-              <TableCell>{transaction.id}</TableCell>
-              <TableCell>{transaction.type}</TableCell>
-              <TableCell>
-                {transaction.invoiceNumber}
-              </TableCell>
-              <TableCell>{`${transaction.amount} `}</TableCell>
-              <TableCell>{transaction.status}</TableCell>
+        </TableHead>
+        <TableBody>
+          {isLoading ? (
+            <TableRow>
+              <SkeletonLoader numberOfSkeletons={5} variant="table" />{" "}
             </TableRow>
-          ))
-        )}
-      </TableBody>
-    </Table>
+          ) : isError ? (
+            <TableRow>
+              <TableCell colSpan={6}>Error loading transactions.</TableCell>
+            </TableRow>
+          ) : transactions.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6}>No transactions found.</TableCell>
+            </TableRow>
+          ) : (
+            transactions.map((transaction, index) => (
+              <TableRow key={transaction.id}>
+                <TableCell>{index + 1}</TableCell>
+                <TableCell>{transaction.type}</TableCell>
+                <TableCell>{`${transaction?.fiat?.symbol} ${transaction.amount} `}</TableCell>
+                <TableCell>{transaction.status}</TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 };
 
