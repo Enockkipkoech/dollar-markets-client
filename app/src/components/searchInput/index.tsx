@@ -8,7 +8,7 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer,
+  TabContainer
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
@@ -42,7 +42,7 @@ const TabContent = ({ activeTab, searchData }) => {
     "Digital Marketing",
     "Communities",
     "Bootcamps",
-    "Design",
+    "Design"
   ];
   const filteredData =
     activeTab === "All"
@@ -99,7 +99,7 @@ const TabContent = ({ activeTab, searchData }) => {
               <Box key={category}>
                 <RowFlex>
                   <span className="heading">{category}</span>
-                  <Link href={`/search/${category}`}>
+                  <Link href={`/feed/${category}`}>
                     <span className="see-text">See All</span>
                   </Link>
                 </RowFlex>
@@ -115,7 +115,7 @@ const TabContent = ({ activeTab, searchData }) => {
         <Box>
           <RowFlex>
             <span className="heading">{activeTab}</span>
-            <Link href={`/search/${activeTab}`}>
+            <Link href={`/feed/${activeTab}`}>
               <span className="see-text">See All</span>
             </Link>
           </RowFlex>
@@ -186,7 +186,7 @@ const SearchInput = ({ data }) => {
               "Design",
               "Communities",
               "Bootcamps",
-              "Digital Marketing",
+              "Digital Marketing"
             ].map((tab) => (
               <TabButton
                 key={tab}
