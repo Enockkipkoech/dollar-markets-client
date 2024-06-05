@@ -3,7 +3,7 @@ import {
   SubRow,
   SubscriptionContainer,
   SubscriptionWrapper,
-  TextContainer,
+  TextContainer
 } from "@/styles/subscriptionStyles";
 import { Box } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
@@ -19,7 +19,8 @@ const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("mpesa");
   const token = Cookies.get("token");
-  const decoded = token ? jwtDecode(token) : null;
+  const decoded: any = token ? jwtDecode(token) : null;
+  const phone = decoded?.phone;
   const router = useRouter();
   const [paymentData, { data, error, loading }] =
     useMutation(RATES_SUBSCRIPTION);
@@ -28,14 +29,14 @@ const Subscription = () => {
     setIsModalOpen(true);
 
     const response = await paymentData({
-      variables: { data: {payment_method: selectedPaymentMethod, phone: "0728585337"}},
+      variables: {
+        data: { payment_method: selectedPaymentMethod, phone: String(phone) }
+      }
     });
     console.log("response", response);
     if (response.data.subscribeToPlan.status === "success") {
       // have it pending for 10 seconds
 
-      
-      
       toast.success("Subscription successful!");
       router.push("/landing/singleProduct");
       console.log("Subscription successful!", data);
@@ -63,7 +64,7 @@ const Subscription = () => {
             <Box
               sx={{
                 display: "flex",
-                gap: "10px",
+                gap: "10px"
               }}
             >
               <span className="dollar-cut">$9.99</span>
@@ -90,7 +91,7 @@ const Subscription = () => {
               fontSize: "12px",
               color: "#fff",
               fontWeight: "500",
-              marginTop: "20px",
+              marginTop: "20px"
             }}
           >
             Pay
