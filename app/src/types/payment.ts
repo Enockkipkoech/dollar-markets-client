@@ -23,5 +23,10 @@ export interface Transaction {
   updatedAt: string; // Assuming updatedAt is of type string, change as needed
   type: string;
   currency: Currency;
+  fiat: {
+    id: string;
+    symbol: string;
+    name: string;
+  };
   user: User;
 }
