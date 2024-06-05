@@ -11,7 +11,6 @@ const Blog = () => {
       butter.post
         .list({ page: 1, page_size: 10 })
         .then(function (response) {
-          console.log(response);
           // setPosts(response?.data);
         })
         .catch(function (error) {

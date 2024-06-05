@@ -136,7 +136,6 @@ const Explore = () => {
   );
 
   const { data: Ads, refetch: refetchAds } = useQuery(ADVERTSIMENTS__QUERY);
-  console.log(Ads);
 
   const toNativeCurrency = (amount: number, price: number) => {
     //amount is the amount in dollars
