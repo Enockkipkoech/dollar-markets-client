@@ -47,3 +47,43 @@ export const GET_CRYPTO_RATES = gql`
     }
   }
 `;
+
+export const RATES_SUBSCRIPTION = gql`
+  mutation SubscribeToPlan($data: SubscriptionInput) {
+    subscribeToPlan(data: $data) {
+      msg
+      status
+      token
+      user {
+        phone
+        createdAt
+        phoneVerified
+        updatedAt
+      }
+    }
+  }
+`;
+
+export const SUBSCRIPTION_PLAN = gql`
+  query MySubscriptionPlans {
+    mySubscriptionPlans {
+      userId
+      updatedAt
+      package
+      id
+      endDate
+      fiatTransaction {
+        userId
+        amount
+        status
+        isActive
+        paymentLines {
+          amount
+        }
+        phone
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;

@@ -19,7 +19,8 @@ import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
-  GET_RATE_PROVIDERS
+  GET_RATE_PROVIDERS,
+  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
@@ -260,7 +261,10 @@ const TableContent: React.FC<TableContentProps> = ({
   activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
+
   const router = useRouter();
+
+  const { data: subsPlan, error: error } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
