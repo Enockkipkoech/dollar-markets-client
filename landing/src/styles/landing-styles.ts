@@ -251,6 +251,32 @@ export const LandingButton3 = styled("button")(() => ({
   },
 }));
 
+export const LandingButton4 = styled("button")(() => ({
+  color: "#F8F9FA",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#0063F5",
+  width: "100px",
+  marginLeft: "80%",
+  position: "absolute",
+  height: "40px",
+  borderRadius: "5px",
+  marginTop: "40px",
+  border: "none",
+  cursor: "pointer",
+  fontFamily: "Montserrat",
+  fontSize: "14px",
+  fontWeight: "600",
+  "@media (max-width: 768px)": {
+    display: "flex",
+    marginBottom: "53px",
+    width: "120px",
+    textAlign: "center",
+    marginLeft: "60%",
+  },
+}));
+
 export const LandingButton2 = styled("button")(() => ({
   color: "#F8F9FA",
   display: "flex",

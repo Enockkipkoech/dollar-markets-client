@@ -2,7 +2,7 @@ import React from "react";
 import {
   FeedCards,
   FeedContainer,
-  FeedWrapper,
+  FeedWrapper
 } from "@/styles/feedCard-styles";
 import Image from "next/image";
 import Profile from "../../../public/profil.png";
@@ -11,25 +11,37 @@ import {
   MoneyCard,
   MoneySubTitle,
   MoneyTitle,
-  ProfileCard,
+  ProfileCard
 } from "@/styles/pwa-styles";
 import { Box } from "@mui/material";
 import FeedCarousel from "./feedCarousel";
 import SocialMediaFeed from "./socialMediaFeed";
+import { useRouter } from "next/router";
 
 const FeedCard = () => {
+  const router = useRouter();
+
+  const handleCardClick = (category: string) => {
+    router.push({
+      pathname: "/singleFeed",
+      query: { category }
+    });
+  };
   return (
     <FeedContainer>
       <FeedWrapper>
         <FeedCards>
-          <MoneyCard sx={{ boxShadow: 2, border: "1px solid white" }}>
+          <MoneyCard
+            sx={{ boxShadow: 2, border: "1px solid white" }}
+            onClick={() => handleCardClick("Digital Marketing")}
+          >
             <ProfileCard>
               <Box
                 sx={{
                   borderRadius: "10%",
                   overflow: "hidden",
                   width: 100,
-                  height: 120,
+                  height: 120
                 }}
               >
                 <Image src={Profile} height={120} width={120} alt="person" />
@@ -40,7 +52,7 @@ const FeedCard = () => {
                 display: "flex",
                 flexDirection: "column",
                 gap: "5px",
-                maxWidth: "220px",
+                maxWidth: "220px"
               }}
             >
               <MoneyTitle>
@@ -57,14 +69,14 @@ const FeedCard = () => {
                 sx={{
                   display: "flex",
                   justifyContent: "space-between",
-                  pt: "5px",
+                  pt: "5px"
                 }}
               >
                 <Box
                   sx={{
                     color: "#707070",
                     fontSize: "10px",
-                    fontFamily: "Montserrat",
+                    fontFamily: "Montserrat"
                   }}
                 >
                   25m ago
@@ -83,7 +95,7 @@ const FeedCard = () => {
                   borderRadius: "10%",
                   overflow: "hidden",
                   width: 100,
-                  height: 120,
+                  height: 120
                 }}
               >
                 <Image src={Crypto} height={120} width={100} alt="person" />
@@ -94,7 +106,7 @@ const FeedCard = () => {
                 display: "flex",
                 flexDirection: "column",
                 gap: "5px",
-                maxWidth: "220px",
+                maxWidth: "220px"
               }}
             >
               <MoneyTitle>
@@ -109,14 +121,14 @@ const FeedCard = () => {
                 sx={{
                   display: "flex",
                   justifyContent: "space-between",
-                  pt: "5px",
+                  pt: "5px"
                 }}
               >
                 <Box
                   sx={{
                     color: "#707070",
                     fontSize: "10px",
-                    fontFamily: "Montserrat",
+                    fontFamily: "Montserrat"
                   }}
                 >
                   25m ago

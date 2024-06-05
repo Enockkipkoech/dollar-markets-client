@@ -32,3 +32,31 @@ export const UPDATE_USER_QUERY = gql`
     }
   }
 `;
+
+export const GET_CURRENT_USER_QUERY = gql`
+  query GetCurrentUserQuery {
+    currentUser {
+      id
+      phone
+      phoneVerified
+      emailVerified
+      emailVerified
+      firstName
+      lastName
+      email
+      createdAt
+      photo
+      updatedAt
+      isActive
+      Subscription {
+        id
+        package
+        startDate
+        endDate
+        type
+        isActive
+      }
+      username
+    }
+  }
+`;

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { GuideWrapper } from "@/styles/guides";
 import Butter from "buttercms";
+import toast from "react-hot-toast";
 
 export const CategoryTitle = styled(Typography)({
   fontSize: "23px",
@@ -49,7 +50,7 @@ function Guide() {
         }
       })
       .catch((err) => {
-        console.log("Error ", err);
+        toast.error("Error fetching post");
       });
   };
 

@@ -19,7 +19,8 @@ import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
-  GET_RATE_PROVIDERS
+  GET_RATE_PROVIDERS,
+  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
@@ -101,7 +102,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       }
     }
   }, [rateCategories]);
-  console.log("rateProvidersFiltered", rateProvidersFiltered);
 
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
@@ -260,7 +260,10 @@ const TableContent: React.FC<TableContentProps> = ({
   activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
+
   const router = useRouter();
+
+  const { data: subsPlan, error: error } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
@@ -274,7 +277,6 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-  console.log("data", data);
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
