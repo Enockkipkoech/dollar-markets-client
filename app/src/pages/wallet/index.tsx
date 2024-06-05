@@ -13,6 +13,8 @@ import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
+import toast from "react-hot-toast";
+
 
 interface ExploreProps {
   title: string;
@@ -55,8 +57,8 @@ const Explore = () => {
   });
 
   useEffect(() => {
-    if (transactions) {
-      console.log('Transactions in useEffect:', transactions.fiatTransactions);
+    if (error) {
+      toast.error("An error occurred while fetching wallet data");
     }
   }, [transactions]);
 

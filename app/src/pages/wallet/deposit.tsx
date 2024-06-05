@@ -38,7 +38,6 @@ const LoadWallet = () => {
       },
     },
     onCompleted: (data) => {
-      console.log(data);
       if (data.loadFiatWallet) {
         let notify = () => toast.success(data.loadFiatWallet.message);
         notify();
@@ -73,7 +72,6 @@ const LoadWallet = () => {
       },
     },
     onCompleted: (data) => {
-      console.log(data);
       if (data.loadFiatWalletWithCard) {
         setCardPaymentLinkUrl(data.loadFiatWalletWithCard.paymentUrl);
         let notify = () => toast.success(data.loadFiatWalletWithCard.message);
@@ -263,7 +261,6 @@ const LoadWallet = () => {
                     type="text"
                     onChange={(e) => {
                       setPhone(e.target.value);
-                      console.log("Next", e.target.value);
                     }}
                     placeholder="0743808081"
                   />
