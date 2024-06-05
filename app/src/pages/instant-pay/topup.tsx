@@ -104,7 +104,6 @@ const Topup = () => {
   //get cookies
   const token = Cookies.get("token");
   const decoded: any = token ? jwtDecode(token) : null;
-  console.log("decoded", decoded);
 
   //get single ad
   const { data: SingleAd, refetch: refetchSingleAd } = useQuery(GET_SINGLE_AD, {
@@ -139,7 +138,7 @@ const Topup = () => {
       },
     }
   );
-  console.log("transactionData", transactionData);
+  
   const notifySender =
     transactionData?.transaction?.amount ===
     transactionData?.transaction?.amountReceived;
@@ -185,6 +184,7 @@ const Topup = () => {
           orderId: res.data.createTransaction.transaction.invoiceNumber,
           advertiser:
             SingleAd?.ad?.advertiser?.firstName +
+            " " +
             SingleAd?.ad?.advertiser?.lastName,
           advertiserIsActive: SingleAd?.ad?.advertiser?.isActive,
           orderAmount: depositAmount,
