@@ -120,7 +120,7 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
       const response = notifyTx({
         variables: { where: { invoiceNumber: orderData.orderId } },
       });
-      setNotifyTime(initialMinutes * 60);
+      setNotifyTime(5 * 60);
       console.log("response", response);
     } catch (error) {
       console.log(error);
