@@ -63,3 +63,27 @@ export const RATES_SUBSCRIPTION = gql`
     }
   }
 `;
+
+export const SUBSCRIPTION_PLAN = gql`
+  query MySubscriptionPlans {
+    mySubscriptionPlans {
+      userId
+      updatedAt
+      package
+      id
+      endDate
+      fiatTransaction {
+        userId
+        amount
+        status
+        isActive
+        paymentLines {
+          amount
+        }
+        phone
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;

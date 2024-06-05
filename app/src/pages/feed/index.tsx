@@ -18,7 +18,7 @@ export const Data = [
     id: 2,
     category: "Software Dev",
     backgroundImage: "/grl.png",
-    mainText: "LSM MENTORS",
+    mainText: "Ngeni MENTORS",
     meetupText: "Meetup",
     image: "/people.png",
     attendance: 112,
