@@ -14,6 +14,8 @@ import OrderCompletedModal from "@/components/modals/orderCompletedModal";
 import OrderCancelledModal from "@/components/modals/orderCancelledModal";
 import Link from "next/link";
 import toast from "react-hot-toast";
+import { useMutation } from "@apollo/client";
+import { NOTIFY_TRANSACTION } from "@/queries/ip2p";
 
 export interface orderDataProps {
   advertiser: string;
@@ -63,6 +65,7 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
 }) => {
   let initialMinutes = 15;
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
+  const [notifyTime, setNotifyTime] = useState(0);
   const [isOrderCancelledModalOpen, setIsOrderCancelledModalOpen] =
     useState(false);
   const [isOrderCompletedModalOpen, setIsOrderCompletedModalOpen] =
@@ -86,6 +89,17 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
     // Add timeLeft as a dependency to reset the interval when timeLeft changes
   }, [timeLeft]);
 
+  // Notify seller after funds are sent
+  useEffect(() => {
+    // Save intervalId to clear the interval when the component re-renders
+    const intervalId = setInterval(() => {
+      // Decrease time left by one second
+      setNotifyTime(notifyTime - 1);
+    }, 1000);
+    // Clear interval on re-render to avoid memory leaks
+    return () => clearInterval(intervalId);
+  }, [notifyTime]);
+
   const formatTime = () => {
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
@@ -96,6 +110,20 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
     if (text) {
       navigator.clipboard.writeText(text);
       toast("Copied");
+    }
+  };
+
+  const [notifyTx, { data, loading, error }] = useMutation(NOTIFY_TRANSACTION);
+
+  const handleFundsSend = () => {
+    try {
+      const response = notifyTx({
+        variables: { where: { invoiceNumber: orderData.orderId } },
+      });
+      setNotifyTime(5 * 60);
+      console.log("response", response);
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -183,7 +211,11 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
         {notifySender && (
           <BlueButton
             sx={{ textTransform: "capitalize" }}
-            onClick={() => setIsOrderCompletedModalOpen(true)}
+            disabled={notifyTime > 0}
+            onClick={() => {
+              handleFundsSend();
+              setIsOrderCompletedModalOpen(true);
+            }}
           >
             Funds sent, Notify seller
           </BlueButton>
