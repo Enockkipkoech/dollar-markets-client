@@ -29,6 +29,12 @@ import Cookies from "js-cookie";
 import { jwtDecode } from "jwt-decode";
 import OrderCreatedModal, { orderDataProps } from "./orderCreated";
 import { isAddress } from "ethers";
+import OtpModal from "@/components/modals/otpModal";
+
+const BtnStyles = {
+  ":hover": { background: "#0063F5" },
+  fontSize: "12px",
+};
 
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
@@ -86,6 +92,14 @@ const Topup = () => {
     paymentMethod: "",
     paymentUrl: "",
   });
+
+  const [otpOpen, setOtpOpen] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [OtpValue, setOtpValue] = useState("");
+
+  const toggleOtpDrawer = (newOpen: boolean) => () => {
+    setOtpOpen(newOpen);
+  };
 
   //get cookies
   const token = Cookies.get("token");
@@ -152,9 +166,6 @@ const Topup = () => {
         receiverId: decoded?.id,
         paymentMethodId: paymentMethodId,
         receiverAddress: wallet,
-        // coinId: SingleAd?.ad?.coinId,
-        // senderId: SingleAd?.ad?.advertiser?.id,
-        // fiatId: SingleAd?.ad?.fiatId,
       };
       const res = await createTx({
         variables: {
@@ -172,7 +183,9 @@ const Topup = () => {
         setOrderData({
           advertiserPhoneNumber: SingleAd?.ad?.advertiser?.phone,
           orderId: res.data.createTransaction.transaction.invoiceNumber,
-          advertiser: SingleAd?.ad?.advertiser?.firstName,
+          advertiser:
+            SingleAd?.ad?.advertiser?.firstName +
+            SingleAd?.ad?.advertiser?.lastName,
           advertiserIsActive: SingleAd?.ad?.advertiser?.isActive,
           orderAmount: depositAmount,
           unitPrice: SingleAd?.ad?.price,
@@ -363,83 +376,6 @@ const Topup = () => {
               mt: "30px",
             }}
           >
-            {/*
-            {selectedPaymentMethod === "mpesa" && (
-              <>
-                <FieldBoxWithAButton>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Paybill Number</h1>
-                    <input
-                      type="text"
-                      placeholder="857 81 94"
-                      value={payBillNO}
-                      disabled
-                    />
-                  </FlexColumnItems>
-                  <CopyButton onClick={() => handleCopy(payBillNO)}>
-                    Copy
-                    <ContentCopyOutlinedIcon />
-                  </CopyButton>
-                </FieldBoxWithAButton>
-                <FieldBoxWithAButton sx={{ mt: "30px" }}>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Account Number</h1>
-                    <input
-                      type="text"
-                      placeholder="0712896799"
-                      value={accountNumber}
-                      disabled
-                    />
-                  </FlexColumnItems>
-
-                  <CopyButton onClick={() => handleCopy(accountNumber)}>
-                    Copy
-                    <ContentCopyOutlinedIcon />
-                  </CopyButton>
-                </FieldBoxWithAButton> 
-                <YouWillReceive usdt={usdtEquivalent} />
-              </>
-            )}
-          */}
-            {/* <FieldBoxWithAButton>
-            {selectedPaymentMethod === "card" && (
-              <>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Email Address</h1>
-                    <input type="text" placeholder="eg. janedoe@gmail.com" />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-                <FieldBoxWithAButton>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Credit Card Number</h1>
-                    <input type="text" placeholder="xxxx xxxx xxxx xxxx" />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-                <Box
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "20px",
-                  }}
-                >
-                  <FieldBoxWithAButton>
-                    <FlexColumnItems sx={{ gap: "5px" }}>
-                      <h1>Expiry Date</h1>
-                      <input type="text" placeholder="mm/yy" />
-                    </FlexColumnItems>
-                  </FieldBoxWithAButton>
-                  <FieldBoxWithAButton>
-                    <FlexColumnItems sx={{ gap: "5px" }}>
-                      <h1>CVV</h1>
-                      <input type="text" placeholder="xxx" />
-                    </FlexColumnItems>
-                  </FieldBoxWithAButton>
-                </Box> 
-                <YouWillReceive usdt={usdtEquivalent} />
-              </>
-            )}
-                */}
-
             <>
               <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
                 <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
@@ -466,10 +402,6 @@ const Topup = () => {
                     }}
                   />
                 </FlexColumnItems>
-                {/* <CopyButton>
-                  Copy
-                  <ContentCopyOutlinedIcon />
-                </CopyButton> */}
               </FieldBoxWithAButton>
               <YouWillReceive usdt={usdtEquivalent} />
             </>
@@ -480,19 +412,36 @@ const Topup = () => {
                 <ul>
                   <li>{SingleAd?.ad?.terms}</li>
                 </ul>
-                <BlueButton
-                  sx={{ ":hover": { background: "#0063F5" }, fontSize: "12px" }}
-                  onClick={handleCreateTx}
-                >
-                  {isLoading ? (
-                    <CircularProgress sx={{ color: "#fff", width: "20px" }} />
-                  ) : (
-                    "BUY USDT"
-                  )}
-                </BlueButton>
+                {decoded?.id ? (
+                  <BlueButton
+                    sx={BtnStyles}
+                    onClick={() => handleCreateTx()}
+                    disabled={Number(depositAmount) <= 0}
+                  >
+                    {isLoading ? (
+                      <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+                    ) : (
+                      "BUY USDT"
+                    )}
+                  </BlueButton>
+                ) : (
+                  <BlueButton sx={BtnStyles} onClick={toggleOtpDrawer(true)}>
+                    Login to proceed
+                  </BlueButton>
+                )}
               </TermsContainer>
             )}
           </Box>
+          <OtpModal
+            isOtpModalOpen={otpOpen}
+            onClose={toggleOtpDrawer(false)}
+            onOpen={toggleOtpDrawer(true)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            OtpValue={OtpValue}
+            setOtpValue={setOtpValue}
+            ButtonTitle="Continue"
+          />
         </SubPagesWrapper>
       )}
       {orderCreated && (
