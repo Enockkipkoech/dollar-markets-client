@@ -31,7 +31,11 @@ const Subscription = () => {
       variables: { data: {payment_method: selectedPaymentMethod, phone: "0728585337"}},
     });
     console.log("response", response);
-    if (response.data) {
+    if (response.data.subscribeToPlan.status === "success") {
+      // have it pending for 10 seconds
+
+      
+      
       toast.success("Subscription successful!");
       router.push("/landing/singleProduct");
       console.log("Subscription successful!", data);
