@@ -21,6 +21,7 @@ import {
 import { useQuery } from "@apollo/client";
 import HandleSelectItems from "@/components/handleSelectItems";
 import { useRouter } from "next/router";
+import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 const Ip2p = () => {
   const router = useRouter();
@@ -146,7 +147,9 @@ const Ip2p = () => {
           />
         </ItemsSelectBox>
         <AdContainer>
-          {isLoading && <h2>Loading...</h2>}
+          {isLoading && (
+            <SkeletonLoader numberOfSkeletons={20} variant={"table"} />
+          )}
           {!isLoading && filteredAds?.length === 0 && <h2>No ads available</h2>}
           {!isLoading &&
             filteredAds?.map((ad: any, index: number) => (
