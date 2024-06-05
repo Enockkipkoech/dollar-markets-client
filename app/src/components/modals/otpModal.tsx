@@ -133,9 +133,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
   const handlePasteOtp = async () => {
     try {
-      console.log("=-=-")
       const text = await navigator.clipboard.readText();
-      console.log(text, "=-=-")
       if (text.length === 6 && /^\d+$/.test(text)) {
         setOtpValue(text);
         text.split("").forEach((char:any, index:any) => {

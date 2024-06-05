@@ -23,7 +23,7 @@ const BottomNavbar = () => {
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
     { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
-    { Icon: ExploreIcon, label: "Feed", link: "/feed" },
+    { Icon: ExploreIcon, label: "explore", link: "/feed" },
   ];
 
   const handleItemClick = (label: string) => {

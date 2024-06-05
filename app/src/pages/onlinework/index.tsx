@@ -16,11 +16,6 @@ function index() {
     setIsClient(true);
   }, []);
 
-  const logContent = () => {
-    if (editorRef.current) {
-      console.log(editorRef.current.getContent());
-    }
-  };
 
   return (
     <EditorLayout>
