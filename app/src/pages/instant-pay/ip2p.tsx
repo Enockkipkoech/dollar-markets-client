@@ -23,7 +23,7 @@ import HandleSelectItems from "@/components/handleSelectItems";
 import { useRouter } from "next/router";
 
 const Ip2p = () => {
-const router=useRouter();
+  const router = useRouter();
 
   const [tab, setTab] = useState("Buy");
   const [token, setTokens] = useState("");
@@ -142,6 +142,7 @@ const router=useRouter();
           />
         </ItemsSelectBox>
         <AdContainer>
+          {filteredAds?.length === 0 && <h2>No ads available</h2>}
           {filteredAds?.map((ad: any, index: number) => (
             <AdCard key={index}>
               <FlexRowItems sx={{ alignItems: "center" }}>
@@ -209,7 +210,9 @@ const router=useRouter();
                         background: isBuy ? "#2EBD85" : "#EF454A",
                       },
                     }}
-                    onClick={() => router.push(`/instant-pay/topup?adId=${ad.id}`)}
+                    onClick={() =>
+                      router.push(`/instant-pay/topup?adId=${ad.id}`)
+                    }
                   >
                     {isBuy ? "Buy" : "Sell"}
                   </BuySellBtn>

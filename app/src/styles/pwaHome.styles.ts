@@ -11,16 +11,71 @@ export const PWAContainer = styled(Box)(() => ({
 
 export const RatesCardContainer = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "row",
-  alignItems: "center",
-  height: "192px",
+  flexDirection: "column",
+  // alignItems: "center",
+  height: "auto",
   position: "relative",
   overflowY: "hidden",
   overflowX: "auto",
   gap: "10px",
+  // background: "red",
 
   "&::-webkit-scrollbar": {
     display: "none",
+  },
+}));
+
+export const CarouselButtons = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100%",
+  height: "10px",
+  // gap: "10px",
+  marginBottom: "5px",
+  ".dots": {
+    height: "8px",
+    width: "8px",
+    borderRadius: "50%",
+    backgroundColor: "#707070",
+
+    "&.active": {
+      backgroundColor: "#fff",
+      border: "1px solid #707070",
+    },
+  },
+}));
+
+export const RatesInput = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  marginTop: "20px",
+  width: "100%",
+  label: {
+    fontFamily: "Montserrat",
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#111111",
+    marginBottom: "5px",
+  },
+  input: {
+    width: "100%",
+    height: "48px",
+    border: "1px solid #CFCFCF",
+    borderRadius: "4px",
+    padding: "10px",
+    fontFamily: "Montserrat",
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#707070",
+    ":focus": {
+      border: "1px solid #0063F5",
+      outline: "none",
+    },
+    "::placeholder": {
+      color: "#707070",
+    },
   },
 }));
 
@@ -29,9 +84,10 @@ export const RatesCard = styled(Box)(() => ({
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  width: "342px",
-  minWidth: "342px",
-  height: "192px",
+  background: "#fff",
+  width: "100%",
+  minWidth: "100%",
+  minHeight: "192px",
   padding: "10px",
   position: "relative",
   border: "1px solid #00000013",
