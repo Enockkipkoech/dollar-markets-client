@@ -48,6 +48,8 @@ const SearchInput = () => {
     refetch: refetchSubscriptions,
   } = useQuery(FEEDS_PLAN);
 
+  console.log("subscriptionPlan", subscriptionPlan);
+
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
   };
@@ -138,7 +140,7 @@ const SearchInput = () => {
                 >
                   {item.name}
                 </span>
-                <Link href={`/feed/${item.name}`}>
+                <Link href={`/feed/${encodeURIComponent(item.name)}`}>
                   <span className="see-text">See All</span>
                 </Link>
               </RowFlex>
