@@ -14,7 +14,7 @@ const Product = () => {
         </Box>
         <Box sx={{ marginTop: "20px" }}>
           <MarketAggregator />
-        </Box>s
+        </Box>
        </>
     </DefaultLayout>
   );
