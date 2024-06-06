@@ -38,7 +38,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
 }) => {
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
-  const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
   const handleClose = () => setOpen(false);
   const [isOtpSent, setIsOtpSent] = useState(false);
 
