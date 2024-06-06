@@ -13,6 +13,7 @@ import {
 } from "@apollo/client";
 import { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
+import { AuthProvider } from "@/context/AuthProvider";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
@@ -58,10 +59,12 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box>
-          <Toaster />
-          <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
-        </Box>
+        <AuthProvider>
+          <Box>
+            <Toaster />
+            <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+          </Box>
+        </AuthProvider>
       </ApolloProvider>
     </>
   );
