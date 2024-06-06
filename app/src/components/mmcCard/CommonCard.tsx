@@ -19,7 +19,7 @@ export const ContainerWrapper = styled(Box)(() => ({
   alignItems: "center",
   // flexDirection: "column",
   flexWrap: "wrap",
-  gap: "4px"
+  gap: "4px",
 }));
 
 export const Container = styled(Box)(() => ({
@@ -31,8 +31,8 @@ export const Container = styled(Box)(() => ({
   overflowX: "scroll",
   padding: "0 0 5% 0",
   "&::-webkit-scrollbar": {
-    display: "none"
-  }
+    display: "none",
+  },
 }));
 
 export const Container2 = styled(Box)(() => ({
@@ -44,8 +44,8 @@ export const Container2 = styled(Box)(() => ({
   overflowX: "scroll",
   padding: "0 0 5% 0",
   "&::-webkit-scrollbar": {
-    display: "none"
-  }
+    display: "none",
+  },
 }));
 
 const CardContainer = styled(Box)<{ backgroundImage: string }>(
@@ -72,16 +72,16 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
     `,
     span: {
       fontSize: "13px",
-      fontWeight: "600"
+      fontWeight: "600",
     },
     ".meetup-text": {
       fontSize: "10px",
-      fontWeight: "600"
+      fontWeight: "600",
     },
     ".attendance-text": {
       fontSize: "10px",
-      fontWeight: "300"
-    }
+      fontWeight: "300",
+    },
   })
 );
 
@@ -101,23 +101,23 @@ export const HackathonCardContainer = styled(Box)(() => ({
   span: {
     fontSize: "10px",
     fontWeight: "400",
-    color: "#707070"
+    color: "#707070",
   },
   ".meetup-text": {
     fontSize: "14px",
-    fontWeight: "600"
+    fontWeight: "600",
   },
   ".attendance-text": {
     fontSize: "14px",
-    fontWeight: "300"
-  }
+    fontWeight: "300",
+  },
 }));
 
 export const FlexRow = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: "5px"
+  gap: "5px",
 }));
 
 const CommonCard: React.FC<CardProps> = ({
@@ -127,10 +127,10 @@ const CommonCard: React.FC<CardProps> = ({
   attendanceText,
   image,
   attendance,
-  icon
+  icon,
 }) => {
   return (
-    <CardContainer backgroundImage={backgroundImage} sx={{ minWidth: "155px" }}>
+    <CardContainer backgroundImage={backgroundImage} sx={{}}>
       <FlexRow>
         {icon && (
           <img
@@ -158,7 +158,7 @@ const HackathonCard: React.FC<CardProps> = ({
   attendanceText,
   attendance,
   icon,
-  timeAgo
+  timeAgo,
 }) => {
   return (
     <HackathonCardContainer>
@@ -198,7 +198,7 @@ export const ImageContainer = styled(Box)<{ backgroundImage: string }>(
     justifyContent: "center",
     backgroundImage: `url(${backgroundImage}) no-repeat center/cover`,
     width: "90px",
-    height: "102px"
+    height: "102px",
   })
 );
 
@@ -206,7 +206,7 @@ export const Wrapper = styled(Box)(() => ({
   width: "100%",
   display: "flex",
   alignItems: "center",
-  gap: "20px"
+  gap: "20px",
 }));
 
 export const TextContainer = styled(Box)(() => ({
@@ -214,7 +214,7 @@ export const TextContainer = styled(Box)(() => ({
   flexDirection: "column",
   alignItems: "flex-start",
   justifyContent: "center",
-  gap: "5px"
+  gap: "5px",
 }));
 
 export const EngagementContainer = styled(Box)(() => ({
@@ -222,7 +222,7 @@ export const EngagementContainer = styled(Box)(() => ({
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "flex-end",
-  gap: "10px"
+  gap: "10px",
 }));
 
 export const EngagementText = styled(Box)(() => ({
@@ -231,7 +231,7 @@ export const EngagementText = styled(Box)(() => ({
   alignItems: "center",
   gap: "25px",
   fontSize: "12px",
-  fontWeight: "300"
+  fontWeight: "300",
 }));
 
 export default CommonCard;

@@ -8,15 +8,14 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer
+  TabContainer,
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 import Image from "next/image";
 import { Box } from "@mui/material";
-import { Communitycard, RowFlex } from "@/styles/feeds-styles";
-import CommonCard, { Container, FlexRow } from "../mmcCard/CommonCard";
-import FeedCard from "../feedCard";
+import { RowFlex } from "@/styles/feeds-styles";
+import CommonCard from "../mmcCard/CommonCard";
 import Link from "next/link";
 import { useQuery } from "@apollo/client";
 import { FEEDS_PLAN } from "@/queries/subscription";
@@ -46,9 +45,9 @@ const SearchInput = () => {
     data: subscriptionPlan,
     loading: loadingSubscription,
     error: errorSubscription,
-    refetch: refetchSubscriptions
+    refetch: refetchSubscriptions,
   } = useQuery(FEEDS_PLAN);
-  console.log("dataSub", subscriptionPlan?.categories);
+
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
   };
@@ -131,30 +130,45 @@ const SearchInput = () => {
           {filteredData()?.map((item, index) => (
             <Box key={index}>
               <RowFlex>
-                <span className="heading">{item.name}</span>
+                <span
+                  className="heading"
+                  style={{
+                    textTransform: "capitalize",
+                  }}
+                >
+                  {item.name}
+                </span>
                 <Link href={`/feed/${item.name}`}>
                   <span className="see-text">See All</span>
                 </Link>
               </RowFlex>
-              {item.posts.map((item, index) => (
-                <Box
-                  sx={{
-                    flexDirection: "row !important",
-                    overflowX: "auto"
-                  }}
-                >
-                  <CommonCard
+              <Box
+                sx={{
+                  display: "flex",
+                  width: "100%",
+                  gap: "1rem",
+                  overflow: "auto",
+                }}
+              >
+                {item.posts.map((item, index) => (
+                  <Box
                     key={index}
-                    backgroundImage={item.backgroundImage}
-                    mainText={item.content}
-                    meetupText={item.summary}
-                    image={item.image}
-                    attendance={item.attendance}
-                    attendanceText={item.attendanceText}
-                    icon={item.icon}
-                  />
-                </Box>
-              ))}
+                    sx={{
+                      display: "flex",
+                    }}
+                  >
+                    <CommonCard
+                      backgroundImage={item.backgroundImage}
+                      mainText={item.content}
+                      meetupText={item.summary}
+                      image={item.image}
+                      attendance={item.attendance}
+                      attendanceText={item.attendanceText}
+                      icon={item.icon}
+                    />
+                  </Box>
+                ))}
+              </Box>
             </Box>
           ))}
         </Box>
