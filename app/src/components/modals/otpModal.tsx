@@ -291,7 +291,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
               },
             }}
           >
-            <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+            <img src="/CloseIcon.svg" alt="close icon" onClick={handleClose} />
             <header style={{ marginTop: "20px" }}>Get Started</header>
             <p>Onboard to earn</p>
             <label style={{ marginTop: "30px" }}>Phone Number</label>
@@ -392,7 +392,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 background: "transparent",
                 fontWeight: "400",
               }}
-              onClick={onClose}
+              onClick={handleClose}
             >
               cancel
             </BlueButton>
