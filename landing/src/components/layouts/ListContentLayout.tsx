@@ -27,7 +27,7 @@ const ListContentLayout: React.FC<DefaultLayoutProps> = ({
       <>
         <NavContainer>
           <NavWrapper sx={{ background: "#ffff" }}>
-            <img
+            <Image
               src="/Logo.svg"
               alt="logo"
               className="logo"

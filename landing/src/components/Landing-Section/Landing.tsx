@@ -290,13 +290,13 @@ const Landing = () => {
             href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
             target="_blank"
           >
-            <img src="/socio-icons/whatsapp.svg" alt="logo" />
+            <Image src="/socio-icons/whatsapp.svg" alt="logo" width={16} height={16}/>
           </Link>
           <Link href="https://t.me/+9cETVWMPMHc5OGI0" target="_blank">
-            <img src="/socio-icons/telegram.svg" alt="logo" />
+            <Image src="/socio-icons/telegram.svg" alt="logo" width={16} height={16}/>
           </Link>
           <Link href="https://x.com/dollarapp260?s=21" target="_blank">
-            <img src="/socio-icons/X.svg" alt="logo" />
+            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16}/>
           </Link>
         </FooterFlexRow2>
         {isSmallScreen && (
