@@ -16,9 +16,9 @@ import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
-import toast from "react-hot-toast";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-
+import { useAuth } from "@/context/AuthProvider";
+import { formattedNumber } from "@/utils";
 
 interface ExploreProps {
   title: string;
@@ -30,6 +30,7 @@ const Explore = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
 
+  const { user } = useAuth();
   const handleToggleAmountVisibility = () => {
     setHideAmounts(!hideAmounts);
   };
@@ -56,6 +57,7 @@ const Explore = () => {
     loading: walletLoading,
     error,
     data: wallet,
+    refetch: refetchWallet,
   } = useQuery(GET_FIAT_WALLET_QUERY, {
     variables: {},
   });
@@ -64,6 +66,7 @@ const Explore = () => {
     loading: transactionsLoading,
     error: transactionsError,
     data: transactions,
+    refetch: refetchTransactions,
   } = useQuery(FIAT_TRANSACTION_QUERY, {
     variables: {
       take: 10,
@@ -71,34 +74,17 @@ const Explore = () => {
     },
   });
 
-  // useEffect(() => {
-  //   if (error) {
-  //     toast.error("An error occurred while fetching wallet data");
-  //   }
-  // }, [transactions]);
-
-  console.log("Wallet: ", wallet);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchWallet();
+      refetchTransactions();
+    }, 1000 * 60);
+    return () => clearInterval(interval);
+  }, [refetchTransactions, refetchWallet]);
 
   const renderWalletContent = () => {
     if (walletLoading) {
       return <SkeletonLoader numberOfSkeletons={5} variant="largeCard" />;
-    }
-
-    if (!wallet || !wallet.fiatWallet) {
-      return (
-        <Box textAlign="center" sx={{ py: 4 }}>
-          <Typography variant="h6" gutterBottom>
-            No wallet data available.
-          </Typography>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => router.push("/wallet/deposit")}
-          >
-            Add Funds
-          </Button>
-        </Box>
-      );
     }
 
     return (
@@ -125,19 +111,15 @@ const Explore = () => {
               style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
               <span className="balance">
-                {hideAmounts
-                  ? "*******"
-                  : wallet.fiatWallet?.fiat.symbol || "KES"}
+                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
               </span>
               <span
                 className="currency"
                 style={{ fontWeight: "bold", fontSize: "18px" }}
               >
                 {hideAmounts
-                  ? "*****"
-                  : wallet.fiatWallet?.balance
-                  ? wallet.fiatWallet?.balance
-                  : 0.0}
+                  ? "********"
+                  : formattedNumber(wallet?.fiatWallet?.balance)}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -151,86 +133,86 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-      <Box sx={{ background: "#F8F9FA", p: "2%" }}>
-        {renderWalletContent()}
+        <Box sx={{ background: "#F8F9FA", p: "2%" }}>
+          {renderWalletContent()}
 
-        <Grid
-          container
-          spacing={2}
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: "20px",
-          }}
-        >
-          {Menu.map((item, index) => (
-            <Grid
-              item
-              xs={3}
-              key={index}
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-              }}
-              onClick={() => router.push(item.link)}
-            >
-              <Box
+          <Grid
+            container
+            spacing={2}
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: "20px",
+            }}
+          >
+            {Menu.map((item, index) => (
+              <Grid
+                item
+                xs={3}
+                key={index}
                 sx={{
                   display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
                   justifyContent: "center",
-                  background: "#FFFFFF",
-                  height: "72px",
-                  borderRadius: "5px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
-                  width: "95%",
-                  margin: "auto",
-                  gap: "5px",
-                  cursor: "pointer",
                 }}
+                onClick={() => router.push(item.link)}
               >
-                <Image
-                  src={item.icon}
-                  width={32}
-                  height={32}
-                  alt={item.title}
-                />
                 <Box
                   sx={{
-                    color: "#6C757D",
-                    fontFamily: "Roboto",
-                    fontWeight: "400",
-                    fontSize: "12px",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: "#FFFFFF",
+                    height: "72px",
+                    borderRadius: "5px",
+                    boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
+                    width: "95%",
+                    margin: "auto",
+                    gap: "5px",
+                    cursor: "pointer",
                   }}
                 >
-                  {item.title}
+                  <Image
+                    src={item.icon}
+                    width={32}
+                    height={32}
+                    alt={item.title}
+                  />
+                  <Box
+                    sx={{
+                      color: "#6C757D",
+                      fontFamily: "Roboto",
+                      fontWeight: "400",
+                      fontSize: "12px",
+                    }}
+                  >
+                    {item.title}
+                  </Box>
                 </Box>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
+              </Grid>
+            ))}
+          </Grid>
 
-        <Box
-          sx={{
-            display: "flex",
-            gap: "5px",
-            mt: "7%",
-            flexDirection: "column",
-          }}
-        >
-          <Typography variant="h5" align="left" gutterBottom>
-            My Transactions
-          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "5px",
+              mt: "7%",
+              flexDirection: "column",
+            }}
+          >
+            <Typography variant="h5" align="left" gutterBottom>
+              My Transactions
+            </Typography>
 
-          <TransactionsTable
-            isLoading={transactionsLoading}
-            isError={!!transactionsError}
-            transactions={transactions?.fiatTransactions || []}
-          />
+            <TransactionsTable
+              isLoading={transactionsLoading}
+              isError={!!transactionsError}
+              transactions={transactions?.fiatTransactions || []}
+            />
+          </Box>
         </Box>
-      </Box>
       </AuthRequireWrapper>
     </DefaultLayout>
   );

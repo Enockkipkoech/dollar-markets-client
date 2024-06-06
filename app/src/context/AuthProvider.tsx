@@ -4,6 +4,7 @@ import { AuthContext, AuthContextType } from "./authContext";
 
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import LoadingOverlay from "@/components/Loading/LoadingOverlay";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -17,7 +18,7 @@ export const AuthProvider = ({ children }) => {
     variables: {},
   });
 
-  console.log("currentUserData", currentUserData);
+  // console.log("currentUserData", currentUserData);
 
   useEffect(() => {
     if (currentUserData) {
@@ -27,9 +28,11 @@ export const AuthProvider = ({ children }) => {
       refetchCurrentUser();
     }, 1000 * 60);
     return () => clearInterval(interval);
-  }, [router]);
+  }, [router, currentUserData, refetchCurrentUser]);
 
-  return (
+  return currentUserLoading ? (
+    <LoadingOverlay />
+  ) : (
     <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
   );
 };

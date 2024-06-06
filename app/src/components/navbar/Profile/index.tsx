@@ -17,6 +17,7 @@ import { FaChevronLeft } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
+import toast from "react-hot-toast";
 
 interface UserProfileProps {
   currentUser: User | null;
@@ -48,7 +49,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           },
         },
       });
-    } catch (error) {}
+      toast.success("Succefully updated your profile!");
+    } catch (error) {
+      toast.error("Error updating profile");
+    }
   };
 
   const handleChangeUserInfo = (e: any) => {
