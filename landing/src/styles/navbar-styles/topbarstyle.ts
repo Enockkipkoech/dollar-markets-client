@@ -41,5 +41,8 @@ export const LandingNavWrapper = styled(Box)(() => ({
 
   ".logo": {
     cursor: "pointer"
+  },
+  "@media (max-width: 768px)": {
+    padding: "18% 0 0 5%"
   }
 }));
