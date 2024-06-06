@@ -11,6 +11,7 @@ import { useMutation } from "@apollo/client";
 import { FaChevronLeft } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import { useRouter } from "next/router";
+import toast from "react-hot-toast";
 
 const UserProfile = () => {
   const [
@@ -32,7 +33,7 @@ const UserProfile = () => {
         },
       });
     } catch (error) {
-      console.log("error", error);
+      toast.error("An error occurred");
     }
   };
 

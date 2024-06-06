@@ -16,6 +16,7 @@ import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import toast from "react-hot-toast";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -66,7 +67,7 @@ const LoadWallet = () => {
       if (response?.data?.loadFiatWalletWithMpesa) {
         let notify = () =>
           toast.success(response?.data?.loadFiatWalletWithMpesa.msg);
-        notify();
+         notify();
       } else {
         let notify = () =>
           toast.error("Error loading to your wallet. Try again");
@@ -102,7 +103,7 @@ const LoadWallet = () => {
         );
         let notify = () =>
           toast.success(response?.data?.loadFiatWalletWithCard.msg);
-        notify();
+          notify();
       } else {
         let notify = () =>
           toast.error("Error loading to your wallet. Try again");
@@ -174,6 +175,7 @@ const LoadWallet = () => {
 
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubPagesWrapper style={{ height: "75vh" }}>
         <h2
           style={{
@@ -296,7 +298,6 @@ const LoadWallet = () => {
                     value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
-                      console.log("Next", e.target.value);
                     }}
                     placeholder="073323..."
                   />
@@ -440,6 +441,7 @@ const LoadWallet = () => {
           }
         />
       )}
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };

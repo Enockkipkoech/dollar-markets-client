@@ -1,21 +1,5 @@
 import { gql } from "@apollo/client";
 
-export const LOGIN_QUERY = gql`
-  mutation UsersLogin($phone: String!) {
-    login(data: { phone: $phone }) {
-      msg
-    }
-  }
-`;
-
-export const REGISTER_QUERY = gql`
-  mutation UsersRegister($phone: String!) {
-    register(data: { phone: $phone }) {
-      msg
-    }
-  }
-`;
-
 export const AUTH_USER_QUERY = gql`
   mutation Mutation($data: AuthInput!) {
     authUser(data: $data) {
@@ -78,15 +62,6 @@ export const AUTH_VERIFY_QUERY = gql`
         }
         username
       }
-    }
-  }
-`;
-
-export const VERIFY_0TP_QUERY = gql`
-  mutation UsersMutation($otp: String!) {
-    loginVerify(where: { token: $otp }) {
-      msg
-      token
     }
   }
 `;

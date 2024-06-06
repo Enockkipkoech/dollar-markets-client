@@ -252,3 +252,44 @@ export const GET_TRANSACTION = gql`
     }
   }
 `;
+
+export const NOTIFY_TRANSACTION = gql`
+  mutation Mutation($where: TransactionWhereUniqueInput) {
+    notifyTransaction(where: $where) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      adId
+      receiver {
+        id
+        firstName
+        lastName
+      }
+      receiverId
+      receiverAddress
+      amount
+      amountReceived
+      quantity
+      fiat {
+        id
+      }
+      fiatId
+      coin {
+        id
+      }
+      coinId
+      paymentMethod {
+        id
+        name
+      }
+      paymentMethodId
+      status
+      paymentUrl
+      note
+      createdAt
+      updatedAt
+    }
+  }
+`;
