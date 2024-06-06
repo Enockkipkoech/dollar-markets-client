@@ -53,7 +53,7 @@ const Subscription = () => {
           setIsLoading(false);
           router.push("/landing/singleProduct");
           console.log("Subscription successful!", response.data);
-        }, 10000); // Adjust the delay as necessary
+        }, 5000); // Adjust the delay as necessary
       } else if (response.data.subscribeToPlan.status !== "success") {
         toast.error(response.data.subscribeToPlan.msg);
         setIsLoading(false);
