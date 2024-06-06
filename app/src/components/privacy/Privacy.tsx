@@ -297,7 +297,7 @@ const Privacy = () => {
       </AboutContainer>
       <LandingFooter>
         <FooterFlexRow>
-          <img src="/Logo.svg" alt="logo" />
+          <img src="/Logo.svg" alt="logo" width={76} height={24.25} />
           <FooterFlexColumn>
             <FooterFlexRow
               style={{ cursor: "pointer" }}

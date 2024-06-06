@@ -1,0 +1,24 @@
+export interface User {
+  id: string;
+  phone: string;
+  phoneVerified: boolean;
+  emailVerified: boolean;
+  firstName: string;
+  lastName: string;
+  email: string;
+  createdAt: string;
+  photo: string;
+  updatedAt: string;
+  isActive: boolean;
+  Subscription: [
+    {
+      id: string;
+      package: string;
+      startDate: string;
+      endDate: string;
+      type: string;
+      isActive: boolean;
+    }
+  ];
+  username: string;
+}

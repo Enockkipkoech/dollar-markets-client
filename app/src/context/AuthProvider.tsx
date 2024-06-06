@@ -1,0 +1,36 @@
+import { useContext, useState, useEffect } from "react";
+import { useRouter } from "next/router";
+import { AuthContext } from "./authContext";
+
+import { useQuery } from "@apollo/client";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const router = useRouter();
+
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
+  });
+
+
+  useEffect(() => {
+    if (currentUserData) {
+      setUser(currentUserData.currentUser);
+    }
+    const interval = setInterval(() => {
+      refetchCurrentUser();
+    }, 1000 * 60);
+    return () => clearInterval(interval);
+  }, [router]);
+
+  return (
+    <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => useContext(AuthContext);
