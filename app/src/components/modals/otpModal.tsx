@@ -120,19 +120,13 @@ const OtpModal: React.FC<OtpModalProps> = ({
       const notify = () =>
         toast.success(
           response.data.msg ||
-            "Registration Successfully, proceed to login with an OTP."
+            "Registration Successfully, paste OTP to verify account."
         );
       notify();
-      setTimeout(() => {
-        handleClose()
-      }, 3000);
     } catch (error) {
       const notify = () =>
         toast.error(`an error occured,  Please try again later`);
       notify();
-      setTimeout(() => {
-        handleClose()
-      }, 3000);
     }
   };
 
@@ -427,8 +421,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       >
         <InnerDrawer>
           <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header style={{ marginTop: "20px" }}>Get Started</header>
-          <p>Onboard to earn</p>
+          <header style={{ marginTop: "20px" }}>Welcome Back!</header>
           <label style={{ marginTop: "30px" }}>Phone Number</label>
           <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
             <CustomTextField
