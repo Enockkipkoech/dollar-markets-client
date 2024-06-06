@@ -17,8 +17,8 @@ import { AuthProvider } from "@/context/AuthProvider";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
-  uri: "http://localhost:4000/graphql",
-  // uri: "https://api.dollarapp.me/graphql",
+  // uri: "http://localhost:4000/graphql",
+  uri: "https://api.dollarapp.me/graphql",
 });
 
 // Auth link to add the token to headers

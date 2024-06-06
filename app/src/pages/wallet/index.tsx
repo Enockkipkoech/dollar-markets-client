@@ -77,7 +77,6 @@ const Explore = () => {
   //   }
   // }, [transactions]);
 
-  console.log("Wallet: ", wallet);
 
   const renderWalletContent = () => {
     if (walletLoading) {
