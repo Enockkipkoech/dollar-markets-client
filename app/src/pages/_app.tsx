@@ -13,10 +13,12 @@ import {
 } from "@apollo/client";
 import { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
+import { AuthProvider } from "@/context/AuthProvider";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
-  uri: "https://api.dollarapp.me/graphql",
+  uri: "http://localhost:4000/graphql",
+  // uri: "https://api.dollarapp.me/graphql",
 });
 
 // Auth link to add the token to headers
@@ -58,10 +60,12 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <>
       <ApolloProvider client={client}>
-        <Box>
-          <Toaster />
-          <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
-        </Box>
+        <AuthProvider>
+          <Box>
+            <Toaster />
+            <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+          </Box>
+        </AuthProvider>
       </ApolloProvider>
     </>
   );
