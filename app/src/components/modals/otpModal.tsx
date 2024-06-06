@@ -5,13 +5,7 @@ import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
-import {
-  LOGIN_QUERY,
-  VERIFY_0TP_QUERY,
-  REGISTER_QUERY,
-  AUTH_USER_QUERY,
-  AUTH_VERIFY_QUERY,
-} from "@/queries/auth";
+import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
 import toast from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -92,9 +86,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
         );
       setIsOtpSent(false);
       notify();
-      setTimeout(() => {
-        handleClose();
-      }, 3000);
     }
   };
 
