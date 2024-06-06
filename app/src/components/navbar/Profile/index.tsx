@@ -51,6 +51,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
     } catch (error) {}
   };
 
+  const handleChangeUserInfo = (e: any) => {
+    setUser({ ...user, [e.target.name]: e.target.value } as User);
+  };
+
   return (
     <DefaultLayout>
       <ProfileContainer>
@@ -65,6 +69,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
         </UserAvator>
         <Box>
           <CommonInput
+            handleChangeUserInfo={handleChangeUserInfo}
             fields={[
               { name: "email", value: user?.email! },
               { name: "firstName", value: user?.firstName! },

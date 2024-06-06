@@ -27,9 +27,6 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
     }
   }, [router, user]);
 
-  if (!user) {
-    return null; // or any other fallback behavior
-  }
 
   if (!user) {
     return (
