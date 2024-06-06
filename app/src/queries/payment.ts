@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const GET_FIAT_WALLET_QUERY = gql`
-  query PaymentsGetFiatWalletQuery {
+  query GetFiatWallet {
     fiatWallet {
       id
       user {
@@ -25,7 +25,7 @@ export const GET_FIAT_WALLET_QUERY = gql`
   }
 `;
 
-export const TRANSACTION_QUERY = gql`
+export const FIAT_TRANSACTION_QUERY = gql`
   query FiatTransactions(
     $where: FiatTransactionWhereInput
     $orderBy: FiatTransactionOrderByInput
@@ -75,17 +75,16 @@ export const TRANSACTION_QUERY = gql`
 `;
 
 export const LOAD_WALLET_WITH_MPESA = gql`
-  mutation PaymentsLoadWalletWithMpesaMutation(
-    $input: GqlDepositFiatWalletInput
-  ) {
-    loadFiatWallet(input: $input) {
-      message
+  mutation LoadWalletWithMpesa($data: LoadFiatWalletMpesaInput!) {
+    loadFiatWalletWithMpesa(data: $data) {
+      status
+      msg
     }
   }
 `;
 
 export const LOAD_WALLET_WITH_CARD = gql`
-  mutation LoadFiatWalletWithCard($data: LoadFiatWalletWithCardInput!) {
+  mutation LoadWalletWithCard($data: LoadFiatWalletWithCardInput!) {
     loadFiatWalletWithCard(data: $data) {
       status
       msg

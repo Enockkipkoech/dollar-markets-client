@@ -199,7 +199,7 @@ const Topup = () => {
       }
     } catch (error) {
       setIsLoading(false);
-      console.log(error);
+      toast.error("An error occurred. Please try again later");
     }
   };
 
@@ -220,7 +220,6 @@ const Topup = () => {
   const handlePaymentChange = (paymentMethod: any) => {
     setSelectedPaymentMethod(paymentMethod);
     setIsSelectModalOpen(false);
-    console.log;
   };
 
   const resetForm = () => {

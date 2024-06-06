@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, FormControl, styled, Typography } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
@@ -12,8 +12,11 @@ import {
   LOAD_WALLET_WITH_CARD,
   LOAD_WALLET_WITH_MPESA,
 } from "@/queries/payment";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import toast from "react-hot-toast";
+import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -26,69 +29,91 @@ const LoadWallet = () => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
 
+  const [currentUser, setCurrentUser] = useState<any>(null);
+
   const [cardPaymentLinkUrl, setCardPaymentLinkUrl] = useState("");
 
   const router = useRouter();
 
-  const [loadWithMpesaMutation] = useMutation(LOAD_WALLET_WITH_MPESA, {
-    variables: {
-      input: {
-        amount: depositAmount,
-        phone: phone,
-      },
-    },
-    onCompleted: (data) => {
-      console.log(data);
-      if (data.loadFiatWallet) {
-        let notify = () => toast.success(data.loadFiatWallet.message);
-        notify();
-      } else {
-        let notify = () =>
-          toast.error("Error loading to your wallet. Try again");
-        notify();
-      }
-    },
-    onError: (error) => {
-      console.error("M-Pesa Error:", error);
-      if (
-        error.message.includes("Unknown type") ||
-        error.message.includes("Cannot query field")
-      ) {
-        // Handle schema or query error
-        toast.error(
-          "Error processing M-Pesa payment. Please try again later or contact support."
-        );
-      } else {
-        // Handle other errors
-        toast.error("Failed to load your wallet. Please try again later.");
-      }
-    },
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
   });
+  console.log("Current User: ", currentUserData?.currentUser);
 
-
-  const [loadWithCardMutation] = useMutation(LOAD_WALLET_WITH_CARD, {
-    variables: {
-      input: {
-        amount: depositAmount,
-      },
+  const [
+    loadWithMpesa,
+    {
+      data: loadWithMpesaData,
+      loading: loadWithMpesaLoading,
+      error: loadWithMpesaError,
     },
-    onCompleted: (data) => {
-      console.log(data);
-      if (data.loadFiatWalletWithCard) {
-        setCardPaymentLinkUrl(data.loadFiatWalletWithCard.paymentUrl);
-        let notify = () => toast.success(data.loadFiatWalletWithCard.message);
-        notify();
+  ] = useMutation(LOAD_WALLET_WITH_MPESA);
+
+  const loadWithMpesaHandler = async () => {
+    try {
+      const response = await loadWithMpesa({
+        variables: {
+          data: {
+            amount: depositAmount,
+            phone: phone,
+          },
+        },
+      });
+
+      if (response?.data?.loadFiatWalletWithMpesa) {
+        let notify = () =>
+          toast.success(response?.data?.loadFiatWalletWithMpesa.msg);
+         notify();
       } else {
         let notify = () =>
           toast.error("Error loading to your wallet. Try again");
         notify();
       }
-    },
-    onError: (error) => {
-      const notify = () => toast.error(`Error loading to your wallet`);
+    } catch (error) {
+      let notify = () => toast.error("Error loading to your wallet. Try again");
       notify();
+    }
+  };
+
+  const [
+    loadWithCard,
+    {
+      data: loadWithCardData,
+      loading: loadingWithCardLoading,
+      error: loadWithCardError,
     },
-  });
+  ] = useMutation(LOAD_WALLET_WITH_CARD);
+
+  const loadWithCardHandler = async () => {
+    try {
+      const response = await loadWithCard({
+        variables: {
+          input: {
+            amount: depositAmount,
+          },
+        },
+      });
+      if (response.data.loadFiatWalletWithCard.token) {
+        setCardPaymentLinkUrl(
+          response?.data?.loadFiatWalletWithCard.paymentUrl
+        );
+        let notify = () =>
+          toast.success(response?.data?.loadFiatWalletWithCard.msg);
+          notify();
+      } else {
+        let notify = () =>
+          toast.error("Error loading to your wallet. Try again");
+        notify();
+      }
+    } catch (error) {
+      let notify = () => toast.error("Error loading to your wallet. Try again");
+      notify();
+    }
+  };
 
   const toggleSuccessModal = () => {
     setIsSuccessModalOpen((prev) => !prev);
@@ -127,9 +152,9 @@ const LoadWallet = () => {
   const handleDeposit = () => {
     if (validateInputs()) {
       if (selectedPaymentMethod === "mpesa") {
-        loadWithMpesaMutation();
+        loadWithMpesaHandler();
       } else if (selectedPaymentMethod === "card") {
-        loadWithCardMutation();
+        loadWithCardHandler();
       }
     }
   };
@@ -140,8 +165,17 @@ const LoadWallet = () => {
     setIsSelectModalOpen(false);
   };
 
+  useEffect(() => {
+    if (currentUserData?.currentUser) {
+      setCurrentUser(currentUserData.currentUser);
+      setPhone(currentUserData?.currentUser?.phone);
+      console.log("Phone Number: ", currentUser);
+    }
+  }, []);
+
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubPagesWrapper style={{ height: "75vh" }}>
         <h2
           style={{
@@ -230,8 +264,8 @@ const LoadWallet = () => {
               {selectedPaymentMethod === ""
                 ? "Payment Method"
                 : selectedPaymentMethod === "mpesa"
-                  ? "Pay with M-Pesa"
-                  : "Pay with Card"}
+                ? "Pay with M-Pesa"
+                : "Pay with Card"}
             </InputLabel>
           </Box>
           <Box sx={{ display: "flex", marginLeft: "90%" }}>
@@ -261,11 +295,11 @@ const LoadWallet = () => {
                   <h1>Phone Number</h1>
                   <input
                     type="text"
+                    value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
-                      console.log("Next", e.target.value);
                     }}
-                    placeholder="0743808081"
+                    placeholder="073323..."
                   />
                 </FlexColumnItems>
               </FieldBoxWithAButton>
@@ -407,6 +441,7 @@ const LoadWallet = () => {
           }
         />
       )}
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
