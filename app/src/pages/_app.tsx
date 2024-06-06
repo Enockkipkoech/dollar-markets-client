@@ -29,6 +29,8 @@ const authLink = new ApolloLink((operation, forward) => {
         authorization: `Bearer ${token}`,
       },
     });
+    // that checks if the token is valid
+    // query the current user to check if the token is valid
   } else {
     operation.setContext({
       headers: {},
