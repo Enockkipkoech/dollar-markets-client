@@ -42,7 +42,6 @@ const LoadWallet = () => {
   } = useQuery(GET_CURRENT_USER_QUERY, {
     variables: {},
   });
-  console.log("Current User: ", currentUserData?.currentUser);
 
   const [
     loadWithMpesa,
@@ -169,7 +168,6 @@ const LoadWallet = () => {
     if (currentUserData?.currentUser) {
       setCurrentUser(currentUserData.currentUser);
       setPhone(currentUserData?.currentUser?.phone);
-      console.log("Phone Number: ", currentUser);
     }
   }, []);
 

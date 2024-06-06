@@ -8,7 +8,7 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer,
+  TabContainer
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
@@ -45,10 +45,8 @@ const SearchInput = () => {
     data: subscriptionPlan,
     loading: loadingSubscription,
     error: errorSubscription,
-    refetch: refetchSubscriptions,
+    refetch: refetchSubscriptions
   } = useQuery(FEEDS_PLAN);
-
-  console.log("subscriptionPlan", subscriptionPlan);
 
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
@@ -57,6 +55,7 @@ const SearchInput = () => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
+console.log("first", subscriptionPlan?.categories)
 
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
@@ -64,7 +63,6 @@ const SearchInput = () => {
     if (activeTab === "All") {
       return categories;
     }
-
     const query = searchQuery.trim().toLowerCase();
     const filterBy = query !== "" ? query : activeTab.toLowerCase();
 
@@ -73,17 +71,10 @@ const SearchInput = () => {
     );
   };
 
-  console.log("filteredData", filteredData(), activeTab);
-  // const categoryFilteredData =
-  //   activeTab === "All"
-  //     ? filteredData
-  //     : filteredData.filter((item: any) => item.category === activeTab);
+  if (loadingSubscription) return <p>Loading...</p>;
+  if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
 
-  // useEffect(() => {
-  //   const interval=setTimeout
-
-  // }, [refetchSubscriptions]);
-
+  console.log("first data", filteredData())
   return (
     <SearchContainer>
       <SearchWrapper>
@@ -135,12 +126,12 @@ const SearchInput = () => {
                 <span
                   className="heading"
                   style={{
-                    textTransform: "capitalize",
+                    textTransform: "capitalize"
                   }}
                 >
                   {item.name}
                 </span>
-                <Link href={`/feed/${encodeURIComponent(item.name)}`}>
+                <Link href={`/feed/${item.id}`}>
                   <span className="see-text">See All</span>
                 </Link>
               </RowFlex>
@@ -149,14 +140,14 @@ const SearchInput = () => {
                   display: "flex",
                   width: "100%",
                   gap: "1rem",
-                  overflow: "auto",
+                  overflow: "auto"
                 }}
               >
                 {item.posts.map((item, index) => (
                   <Box
                     key={index}
                     sx={{
-                      display: "flex",
+                      display: "flex"
                     }}
                   >
                     <CommonCard

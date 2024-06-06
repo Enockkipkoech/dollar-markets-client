@@ -62,7 +62,6 @@ const Landing = () => {
           <LandingWrapper4>
             <LandingWrapper3>
               <LandingNav />
-
               <LandingButton3
                 onClick={() => {
                   router.push("https://app.dollarapp.me/");
