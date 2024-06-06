@@ -22,6 +22,7 @@ import { useQuery } from "@apollo/client";
 import HandleSelectItems from "@/components/handleSelectItems";
 import { useRouter } from "next/router";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 const Ip2p = () => {
   const router = useRouter();
@@ -107,6 +108,7 @@ const Ip2p = () => {
 
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <Ip2pContainer>
         <h1>IP2P</h1>
         <BuySellTabsWrapper>
@@ -246,6 +248,7 @@ const Ip2p = () => {
             ))}
         </AdContainer>
       </Ip2pContainer>
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };

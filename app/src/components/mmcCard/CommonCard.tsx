@@ -18,7 +18,7 @@ export const ContainerWrapper = styled(Box)(() => ({
   justifyContent: "start",
   alignItems: "center",
   // flexDirection: "column",
-  flexWrap: "wrap",  
+  flexWrap: "wrap",
   gap: "4px"
 }));
 
@@ -31,8 +31,8 @@ export const Container = styled(Box)(() => ({
   overflowX: "scroll",
   padding: "0 0 5% 0",
   "&::-webkit-scrollbar": {
-    display: "none",
-  },
+    display: "none"
+  }
 }));
 
 export const Container2 = styled(Box)(() => ({
@@ -44,8 +44,8 @@ export const Container2 = styled(Box)(() => ({
   overflowX: "scroll",
   padding: "0 0 5% 0",
   "&::-webkit-scrollbar": {
-    display: "none",
-  },
+    display: "none"
+  }
 }));
 
 const CardContainer = styled(Box)<{ backgroundImage: string }>(
@@ -85,36 +85,33 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
   })
 );
 
-const HackathonCardContainer = styled(Box)<{ backgroundImage: string }>(
-  ({ backgroundImage }) => ({
-    Width: "331px",
-    height: "180px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-end",
-    flexDirection: "column",
-    borderRadius: "20px",
-    border: "1px solid #F4F4F4",
-    padding: "20px",
-    gap: "5px",
-    fontFamily: "Montserrat",
-    color: "#FFFFFF",
-    background: "inherit",
-    span: {
-      fontSize: "10px",
-      fontWeight: "400",
-      color: "#707070",
-    },
-    ".meetup-text": {
-      fontSize: "14px",
-      fontWeight: "600",
-    },
-    ".attendance-text": {
-      fontSize: "14px",
-      fontWeight: "300",
-    },
-  })
-);
+export const HackathonCardContainer = styled(Box)(() => ({
+  Width: "331px",
+  height: "180px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "flex-end",
+  flexDirection: "column",
+  borderRadius: "20px",
+  border: "1px solid #F4F4F4",
+  padding: "20px",
+  gap: "15px",
+  fontFamily: "Montserrat",
+  color: "#FFFFFF",
+  span: {
+    fontSize: "10px",
+    fontWeight: "400",
+    color: "#707070"
+  },
+  ".meetup-text": {
+    fontSize: "14px",
+    fontWeight: "600"
+  },
+  ".attendance-text": {
+    fontSize: "14px",
+    fontWeight: "300"
+  }
+}));
 
 export const FlexRow = styled(Box)(() => ({
   display: "flex",
@@ -133,7 +130,7 @@ const CommonCard: React.FC<CardProps> = ({
   icon
 }) => {
   return (
-    <CardContainer backgroundImage={backgroundImage}>
+    <CardContainer backgroundImage={backgroundImage} sx={{ minWidth: "155px" }}>
       <FlexRow>
         {icon && (
           <img
@@ -159,21 +156,14 @@ const HackathonCard: React.FC<CardProps> = ({
   mainText,
   meetupText,
   attendanceText,
-  image,
   attendance,
   icon,
-  timeAgo,
+  timeAgo
 }) => {
   return (
-    <HackathonCardContainer backgroundImage={backgroundImage}>
+    <HackathonCardContainer>
       <Wrapper>
-        <ImageContainer>
-          <img
-            src={image}
-            alt="img"
-            style={{ width: "90px", height: "102px" }}
-          />
-        </ImageContainer>
+        <ImageContainer backgroundImage={backgroundImage} />
         <TextContainer>
           <Box sx={{ fontSize: "14px", fontWeight: "600", color: "#212124" }}>
             {mainText}
@@ -200,45 +190,48 @@ const HackathonCard: React.FC<CardProps> = ({
   );
 };
 
-const ImageContainer = styled(Box)(() => ({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "10px",
-}));
+export const ImageContainer = styled(Box)<{ backgroundImage: string }>(
+  ({ backgroundImage }) => ({
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundImage: `url(${backgroundImage}) no-repeat center/cover`,
+    width: "90px",
+    height: "102px"
+  })
+);
 
-const Wrapper = styled(Box)(() => ({
+export const Wrapper = styled(Box)(() => ({
   width: "100%",
   display: "flex",
   alignItems: "center",
-  gap: "20px",
+  gap: "20px"
 }));
 
-
-const TextContainer = styled(Box)(() => ({
+export const TextContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-start",
   justifyContent: "center",
-  gap: "5px",
+  gap: "5px"
 }));
 
-const EngagementContainer = styled(Box)(() => ({
+export const EngagementContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "flex-end",
-  gap: "10px",
+  gap: "10px"
 }));
 
-const EngagementText = styled(Box)(() => ({
+export const EngagementText = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
   gap: "25px",
   fontSize: "12px",
-  fontWeight: "300",
+  fontWeight: "300"
 }));
 
 export default CommonCard;

@@ -111,15 +111,16 @@ export const LandingWrapper2 = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "center",
   width: "100vw",
-  height: "auto",
+  height: "80vh",
   position: "relative",
-  borderRadius: "20px",
   "@media (max-width: 768px)": {
     height: "67vh",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+  borderRadius: "20px",
+
   },
 }));
 
@@ -749,4 +750,124 @@ export const IconWrapper = styled(Box)(() => ({
     width: "100vw",
     flexDirection: "column",
   },
+}));
+
+export const GWrapper = styled(Box)(() => ({
+  display: "flex",
+  width: "85%",
+  alignItems: "center",
+  fontFamily: "Inter",
+}));
+
+export const Grid1 = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  height: "auto",
+}));
+
+export const Grid2 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "end",
+  justifyContent: "center",
+  height: "auto",
+  gap: "40px",
+  width: "100%",
+  marginTop: "25px",
+  "@media (max-width: 768px)": {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "20px",
+    width: "100%",
+    marginTop: "25px",
+  },
+}));
+
+export const Preview = styled("img")(() => ({
+  width: "330px",
+  height: "542px",
+  "@media (max-width: 768px)": {
+    display: "none",
+  },
+}));
+
+export const GridCard = styled(Box)(() => ({
+  width: "625px",
+  padding: "20px",
+  borderRadius: "10px",
+  boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
+  backgroundColor: "#EEF0F2",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+  gap: "10px",
+  height: "200px",
+
+  h6: {
+    color: "#006CE0",
+    fontSize: "20px",
+    ontFamily: "Montserrat",
+    fontWeight: "600",
+  },
+
+  ".h7": {
+    color: "#666666",
+    fontSize: "13px",
+    fontFamily: "Montserrat",
+    fontWeight: "700",
+  },
+  p: {
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#888F9F",
+    fontFamily: "Inter",
+  },
+  "@media (max-width: 768px)": {
+    width: "340px",
+    height: "200px",
+    h6: {
+      color: "#006CE0",
+      fontSize: "18px",
+      ontFamily: "Montserrat",
+      fontWeight: "600",
+    },
+
+    ".h7": {
+      color: "#666666",
+      fontSize: "13px",
+      fontFamily: "Montserrat",
+      fontWeight: "700",
+    },
+    p: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#888F9F",
+      fontFamily: "Inter",
+    },
+  },
+}));
+
+export const ResponsiveImage4 = styled("img")(() => ({
+  width: "112px",
+  height: "90px",
+}));
+
+export const Grid4 = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "20px",
+}));
+
+export const Grid5 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  justifyContent: "center",
+  gap: "10px",
+  textAlign: "start",
 }));

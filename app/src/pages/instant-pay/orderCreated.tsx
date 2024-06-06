@@ -121,9 +121,8 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
         variables: { where: { invoiceNumber: orderData.orderId } },
       });
       setNotifyTime(5 * 60);
-      console.log("response", response);
     } catch (error) {
-      console.log(error);
+      toast.error("an error accured while processing your request");
     }
   };
 

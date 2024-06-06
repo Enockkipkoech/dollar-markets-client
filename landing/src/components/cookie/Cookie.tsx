@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import HeadMetaData from "../headMetadata";
 import TopNavbar from "../navbar/topNavbar";
+import Image from "next/image";
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -61,11 +62,12 @@ const Cookie = () => {
                 color: "#555555",
               }}
             >
-              This Cookie Policy explains how Eqam Capital Limited ('Dollar
-              Markets Africa', 'we', 'us', or 'our') uses cookies and similar
-              technologies to recognize you when you visit our website at
-              [Website URL]. It explains what these technologies are and why we
-              use them, as well as your rights to control our use of them.
+              This Cookie Policy explains how Eqam Capital Limited (&apos;Dollar
+              Markets Africa&apos;, &apos;we&apos;, &apos;us&apos;, or
+              &apos;our&apos;) uses cookies and similar technologies to
+              recognize you when you visit our website at [Website URL]. It
+              explains what these technologies are and why we use them, as well
+              as your rights to control our use of them.
             </span>
           </Box>
           <Box>
@@ -116,11 +118,11 @@ const Cookie = () => {
               <br />
               We use first-party and third-party cookies for several reasons.
               Some cookies are required for technical reasons in order for our
-              website to operate, and we refer to these as 'essential' or
-              'strictly necessary' cookies. Other cookies enable us to track and
-              target the interests of our users to enhance the experience on our
-              website. Third parties serve cookies through our website for
-              advertising, analytics, and other purposes.
+              website to operate, and we refer to these as &apos;essential&apos;
+              or &apos;strictly necessary&apos; cookies. Other cookies enable us
+              to track and target the interests of our users to enhance the
+              experience on our website. Third parties serve cookies through our
+              website for advertising, analytics, and other purposes.
             </span>
           </Box>
           <Box>
@@ -258,10 +260,10 @@ const Cookie = () => {
               }}
             >
               <br />
-              Some browsers include the ability to transmit 'Do Not Track'
-              signals. As there is no uniform standard for this yet, our website
-              does not currently respond to 'Do Not Track' browser signals or
-              mechanisms.{" "}
+              Some browsers include the ability to transmit &apos;Do Not
+              Track&apos; signals. As there is no uniform standard for this yet,
+              our website does not currently respond to &apos;Do Not Track&apos;
+              browser signals or mechanisms.
             </span>
           </Box>
           <Box>
@@ -295,7 +297,7 @@ const Cookie = () => {
       </AboutContainer>
       <LandingFooter>
         <FooterFlexRow>
-          <img src="/Logo.svg" alt="logo" />
+          <Image src="/Logo.svg" alt="logo" width={76} height={24.25}/>
           <FooterFlexColumn>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
@@ -329,11 +331,11 @@ const Cookie = () => {
         <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
           {/* links */}
           <Link href="https://facebook.com" target="_blank">
-            <img src="/socio-icons/facebook.svg" alt="logo" />
+            <Image src="/socio-icons/facebook.svg" alt="logo" width={16} height={16}/>
           </Link>
-          <img src="/socio-icons/insta.svg" alt="logo" />
-          <img src="/socio-icons/x.svg" alt="logo" />
-          <img src="/socio-icons/youtube.svg" alt="logo" />
+          <Image src="/socio-icons/insta.svg" alt="logo" width={16} height={16}/>
+          <Image src="/socio-icons/x.svg" alt="logo" width={16} height={16}/>
+          <Image src="/socio-icons/youtube.svg" alt="logo" width={16} height={16}/>
         </FooterFlexRow>
         <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
         <FooterText>
