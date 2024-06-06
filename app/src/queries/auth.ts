@@ -16,6 +16,72 @@ export const REGISTER_QUERY = gql`
   }
 `;
 
+export const AUTH_USER_QUERY = gql`
+  mutation Mutation($data: AuthInput!) {
+    authUser(data: $data) {
+      status
+      msg
+      token
+      user {
+        id
+        phone
+        phoneVerified
+        emailVerified
+        emailVerified
+        firstName
+        lastName
+        email
+        createdAt
+        photo
+        updatedAt
+        isActive
+        Subscription {
+          id
+          package
+          startDate
+          endDate
+          type
+          isActive
+        }
+        username
+      }
+    }
+  }
+`;
+
+export const AUTH_VERIFY_QUERY = gql`
+  mutation AuthVerify($where: UserOtpInput!) {
+    authVerify(where: $where) {
+      token
+      msg
+      status
+      user {
+        id
+        phone
+        phoneVerified
+        emailVerified
+        emailVerified
+        firstName
+        lastName
+        email
+        createdAt
+        photo
+        updatedAt
+        isActive
+        Subscription {
+          id
+          package
+          startDate
+          endDate
+          type
+          isActive
+        }
+        username
+      }
+    }
+  }
+`;
+
 export const VERIFY_0TP_QUERY = gql`
   mutation UsersMutation($otp: String!) {
     loginVerify(where: { token: $otp }) {

@@ -1,10 +1,5 @@
 import { createContext } from "react";
-
-interface User {
-  email: string;
-  phone: string;
-}
-
+import { User } from "@/types/auth";
 interface AuthContextType {
   user: User | null;
 }
