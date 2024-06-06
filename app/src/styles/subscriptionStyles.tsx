@@ -24,7 +24,8 @@ export const SubscriptionWrapper = styled(Box)(() => ({
   ".heading": {
     fontSize: "18px",
     fontWeight: "400",
-    color: "#111111"
+    color: "#111111",
+
   },
   ".dollar-cut": {
     fontSize: "27px",
