@@ -31,13 +31,13 @@ const CommonInput = ({ fields }: Props) => {
             label={field.name.charAt(0).toUpperCase() + field.name.slice(1)}
             type="text"
             autoComplete={field.name}
-            defaultValue={field.value}
+            value={field.value}
             sx={{
               width: "100%",
               mt: 2,
               borderRadius: "10px",
               "& .MuiInputBase-input::placeholder": {
-                fontFamily: "Inter", 
+                fontFamily: "Inter",
               },
             }}
           />

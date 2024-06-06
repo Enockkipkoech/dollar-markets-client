@@ -1,6 +1,11 @@
 import React, { useEffect } from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box, Button, CircularProgress } from "@mui/material";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  inputLabelClasses,
+} from "@mui/material";
 import {
   ProfileContainer,
   UserAvator,
@@ -26,15 +31,15 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const [user, setUser] = React.useState<User | null>(null);
 
   useEffect(() => {
-    console.log("User", currentUser);
     setUser(currentUser);
+    console.log("User", user);
   }, [currentUser]);
 
   const handleUpdateProfile = async () => {
     try {
       const response = await updateProfile({
         variables: {
-          data: {
+          input: {
             username: user?.username,
             email: user?.email,
             firstName: user?.firstName,
