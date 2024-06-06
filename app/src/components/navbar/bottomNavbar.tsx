@@ -22,8 +22,8 @@ const BottomNavbar = () => {
     { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
-    { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
-    { Icon: ExploreIcon, label: "explore", link: "/feed" },
+    { Icon: MmcIcon, label: "Make Money", link: "/feed" },
+    { Icon: ExploreIcon, label: "Explore", link: "/mmc" },
   ];
 
   const handleItemClick = (label: string) => {
@@ -44,7 +44,7 @@ const BottomNavbar = () => {
       setActiveItem("FX Data");
     } else if (path.startsWith("/gmc")) {
       setActiveItem("Grow Money");
-    } else if (path.startsWith("/mmc")) {
+    } else if (path.startsWith("/feed")) {
       setActiveItem("Make Money");
     } else {
       setActiveItem("");
