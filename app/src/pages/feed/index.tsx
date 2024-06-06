@@ -132,9 +132,7 @@ export const Data = [
 const Feed = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | feed">
-      <div>
         <SearchInput  />
-      </div>
     </DefaultLayout>
   );
 };
