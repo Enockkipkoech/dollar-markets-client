@@ -1,6 +1,6 @@
 import { useContext, useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { AuthContext } from "./authContext";
+import { AuthContext, AuthContextType } from "./authContext";
 
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
@@ -34,4 +34,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = (): AuthContextType => {
+  const context = useContext(AuthContext);
+  return context!;
+};
