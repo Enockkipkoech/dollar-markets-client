@@ -122,9 +122,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
   const handlePasteOtp = async () => {
     try {
-      console.log("=-=-");
       const text = await navigator.clipboard.readText();
-      console.log(text, "=-=-");
       if (text.length === 6 && /^\d+$/.test(text)) {
         setOtpValue(text);
         text.split("").forEach((char: any, index: any) => {
@@ -222,8 +220,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
                     value={OtpValue[index] || ""}
                     onChange={(e) => {
                       handleChange(index, e.target.value);
-
-                      console.log("OtpValue: ", OtpValue);
                     }}
                     ref={(el) => {
                       inputRefs.current[index] = el;
