@@ -22,7 +22,7 @@ function Select() {
       description:
         "Earn like the pros with Dollar App's Copy Trading. Mirror the trades of top investors and watch your portfolio grow. It's easy, automated, and profitable. Start today and trade smarter!",
       image: "https://source.unsplash.com/1000x1000/?crypto",
-      lnk: "/instant-pay/ip2p",
+      lnk: "/instant-pay/copytrading",
     },
     {
       title: "Save and Earn",
