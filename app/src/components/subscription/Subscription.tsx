@@ -14,6 +14,7 @@ import { jwtDecode } from "jwt-decode";
 import Cookies from "js-cookie";
 import { useRouter } from "next/router";
 import toast from "react-hot-toast";
+import AuthRequireWrapper from "../layouts/AuthRequireWrapper";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -58,18 +59,7 @@ const Subscription = () => {
         toast.error(response.data.subscribeToPlan.msg);
         setIsLoading(false);
       }
-<<<<<<< HEAD
     } catch (error) {
-=======
-    });
-    if (response.data.subscribeToPlan.status === "success") {
-      // have it pending for 10 seconds
-
-      toast.success("Subscription successful!");
-      router.push("/landing/singleProduct");
-    } else if (error) {
-      // Handle subscription error (e.g., display error message to user)
->>>>>>> edfa0b7229c9ea133b9ddbcb1089d0d5399f3d4d
       console.error("Subscription failed:", error);
       toast.error("Subscription failed. Please try again.");
       setIsLoading(false);
@@ -80,15 +70,9 @@ const Subscription = () => {
     setIsModalOpen(false);
   };
 
-<<<<<<< HEAD
-=======
-  const handlePaymentChange = (paymentMethod: string) => {
-    setSelectedPaymentMethod(paymentMethod);
-    setIsModalOpen(false);
-  };
->>>>>>> edfa0b7229c9ea133b9ddbcb1089d0d5399f3d4d
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubscriptionContainer>
         <SubscriptionWrapper>
           <Box className="heading">Monthly Access</Box>
@@ -142,6 +126,7 @@ const Subscription = () => {
           )}
         </SubscriptionWrapper>
       </SubscriptionContainer>
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };

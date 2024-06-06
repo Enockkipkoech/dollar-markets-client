@@ -16,6 +16,7 @@ import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import toast from "react-hot-toast";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/router";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -174,6 +175,7 @@ const LoadWallet = () => {
 
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubPagesWrapper style={{ height: "75vh" }}>
         <h2
           style={{
@@ -439,6 +441,7 @@ const LoadWallet = () => {
           }
         />
       )}
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
