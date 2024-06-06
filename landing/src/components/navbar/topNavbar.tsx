@@ -10,7 +10,7 @@ const TopNavbar = () => {
   return (
     <NavContainer>
       <NavWrapper>
-        <img
+        <Image
           src="/Logo.svg"
           alt="logo"
           className="logo"

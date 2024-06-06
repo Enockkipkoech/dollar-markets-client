@@ -22,6 +22,17 @@ import {
   FooterFlexRow2,
   FooterText2,
   FooterFlexRow3,
+  ResponsiveImage,
+  ResponsiveImage2,
+  ResponsiveImage3,
+  GWrapper,
+  Grid1,
+  Grid2,
+  Preview,
+  GridCard,
+  ResponsiveImage4,
+  Grid4,
+  Grid5,
 } from "@/styles/landing-styles";
 import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
@@ -29,29 +40,11 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
 import HeadMetaData from "../headMetadata";
 import { useMediaQuery } from "@mui/material";
+import Image from "next/image";
 
 const Landing = () => {
   const router = useRouter();
   const isSmallScreen = useMediaQuery("(max-width: 768px)");
-
-  const carddata = [
-    {
-      icon: "/landing/grow.svg",
-      title: "Earn Online",
-      text: "Level Up Your Skills, Find Work & Get Paid!",
-      text1:
-        "Fast and Easy Ways to Monetize your Skills. Personalized expert guides for high-paying gigs.",
-      link: "https://app.dollarapp.me/mmc",
-    },
-    {
-      icon: "/landing/make.svg",
-      title: "Grow Your Money",
-      text: "Simple & Verified strategies to Earn Passive Income",
-      text1:
-        "Copy Trading and Trusted Analysis Trade, Save & Invest in Crypto, FX, Stocks and more!",
-      link: "https://app.dollarapp.me/gmc/select",
-    },
-  ];
 
   const [open, setOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -69,7 +62,6 @@ const Landing = () => {
           <LandingWrapper4>
             <LandingWrapper3>
               <LandingNav />
-              
               <LandingButton3
                 onClick={() => {
                   router.push("https://app.dollarapp.me/");
@@ -111,70 +103,54 @@ const Landing = () => {
           </LandingWrapper4>
         </LandingWrapper2>
         <IconWrapper>
-          {carddata.map((item, index) => (
-            <Box
-              sx={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "5px",
-                marginTop: "40px",
-              }}
-              key={index}
-              onClick={() => {
-                router.push(item.link);
-              }}
-            >
-              <img src={item.icon} alt="icon" />
-              <span
-                style={{
-                  color: "#0063F5",
-                  fontSize: "16px",
-                  fontWeight: "600",
-                  textAlign: "center",
-                  fontFamily: "Inter",
-                }}
-              >
-                {item.title}
-              </span>
-              <span
-                style={{
-                  fontSize: "12px",
-                  fontWeight: "400",
-                  color: "#6C6C6C",
-                  textAlign: "center",
-                  fontFamily: "Inter",
-                  width: "274px",
-                }}
-              >
-                {item.text}
-              </span>
-              <span
-                style={{
-                  fontSize: "12px",
-                  fontWeight: "400",
-                  color: "#6C6C6C",
-                  textAlign: "center",
-                  fontFamily: "Inter",
-                  width: "274px",
-                  marginTop: "20px",
-                }}
-              >
-                {item.text1}
-              </span>
-              <Box
-                sx={{
-                  position: "absolute",
-                  top: "4px",
-                  right: "4px",
-                }}
-              >
-                <img src="/landing/arrow.svg" alt="arrow" />
-              </Box>
-            </Box>
-          ))}
+          <GWrapper>
+            <Grid1>
+              <Preview src="/pr1.svg" alt="Earning Icon" width={0} height={0} />
+            </Grid1>
+            <Grid2>
+              <GridCard>
+                <Grid4>
+                  <ResponsiveImage4
+                    src="/cash.png"
+                    alt="Earning Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <Grid5>
+                    <h6>Make Money</h6>
+                    <Box className="h7">
+                      Level Up Your Skills, Find Work & Get Paid!
+                    </Box>
+                    <p>
+                      Fast and Easy Ways to Monetize your Skills. Explore
+                      Masterclasses and Personalized expert guides for
+                      high-paying gigs.
+                    </p>
+                  </Grid5>
+                </Grid4>
+              </GridCard>
+              <GridCard>
+                <Grid4>
+                  <ResponsiveImage4
+                    src="/up.png"
+                    alt="Earning Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <Grid5>
+                    <h6>Grow your Money</h6>
+                    <Box className="h7">
+                      Simple & Verified strategies to Earn Passive Income
+                    </Box>
+                    <p>
+                      Copy Trading and Trusted Analysis Trade, Save & Invest in
+                      Crypto, FX, Stocks and more!
+                    </p>
+                  </Grid5>
+                </Grid4>
+              </GridCard>
+            </Grid2>
+          </GWrapper>
         </IconWrapper>
         <br />
         <br />
@@ -203,7 +179,12 @@ const Landing = () => {
         >
           <LandingCardContainer>
             <LandingCard>
-              <img src="/landing/earn.svg" alt="Earning Icon" />
+              <ResponsiveImage2
+                src="/landing/earn.svg"
+                alt="Earning Icon"
+                width={106}
+                height={107}
+              />
               <h6>Earning</h6>
               <p>
                 Turn your skills into cash. Find work or get paid instantly with
@@ -211,7 +192,12 @@ const Landing = () => {
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/growing.svg" alt="Growing Money Icon" />
+              <ResponsiveImage2
+                src="/landing/growing.svg"
+                alt="Growing Money Icon"
+                width={106}
+                height={107}
+              />
               <h6>Growing Money</h6>
               <p>
                 Grow your wealth with ease. Copy successful traders, invest in
@@ -219,14 +205,24 @@ const Landing = () => {
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/learning.svg" alt="Learning Icon" />
+              <ResponsiveImage2
+                src="/landing/learning.svg"
+                alt="Learning Icon"
+                width={106}
+                height={107}
+              />
               <h6>Learning</h6>
               <p>
                 Curated Content. Boost your skills to stay ahead of the curve.
               </p>
             </LandingCard>
             <LandingCard>
-              <img src="/landing/copy.svg" alt="Copy Trading Icon" />
+              <ResponsiveImage2
+                src="/landing/copy.svg"
+                alt="Copy Trading Icon"
+                width={106}
+                height={107}
+              />
               <h6>Copy Trading</h6>
               <p>
                 Effortless investing. Copy the pros, diversify your portfolio
@@ -237,22 +233,27 @@ const Landing = () => {
         </Box>
         <LandingButton2
           onClick={() => {
-            router.push("https://app.dollarapp.me/mmc");
+            router.push("https://app.dollarapp.me/gmc");
           }}
         >
-          MAKE MONEY NOW
+          GROW MONEY
         </LandingButton2>
         <br />
       </LandingWrapper>
       <LandingFooter>
         <FooterFlexRow>
           <FooterFlexRow3>
-            <img src="/Logo.svg" alt="logo" />
+            <ResponsiveImage
+              src="/Logo.svg"
+              alt="logo"
+              width={133}
+              height={42}
+            />{" "}
           </FooterFlexRow3>
           <FooterFlexColumn>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
-              onClick={() => router.push("https://www.dollarapp.me/about-us")}
+              onClick={() => router.push("/about-us")}
             >
               <FooterText style={{ padding: "0 4px" }}>About Us</FooterText>
               {isSmallScreen && (
@@ -261,7 +262,7 @@ const Landing = () => {
             </FooterFlexRow>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
-              onClick={() => router.push("https://www.dollarapp.me/policy")}
+              onClick={() => router.push("/policy")}
             >
               <FooterText style={{ padding: "0 4px" }}>
                 Cookie Policy
@@ -272,7 +273,7 @@ const Landing = () => {
             </FooterFlexRow>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
-              onClick={() => router.push("https://www.dollarapp.me/privacy")}
+              onClick={() => router.push("/privacy")}
             >
               <FooterText style={{ padding: "0 4px" }}>
                 Privacy Policy
@@ -288,13 +289,13 @@ const Landing = () => {
             href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
             target="_blank"
           >
-            <img src="/socio-icons/whatsapp.svg" alt="logo" />
+            <Image src="/socio-icons/whatsapp.svg" alt="logo" width={16} height={16}/>
           </Link>
           <Link href="https://t.me/+9cETVWMPMHc5OGI0" target="_blank">
-            <img src="/socio-icons/telegram.svg" alt="logo" />
+            <Image src="/socio-icons/telegram.svg" alt="logo" width={16} height={16}/>
           </Link>
           <Link href="https://x.com/dollarapp260?s=21" target="_blank">
-            <img src="/socio-icons/X.svg" alt="logo" />
+            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16}/>
           </Link>
         </FooterFlexRow2>
         {isSmallScreen && (

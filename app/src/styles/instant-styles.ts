@@ -52,8 +52,6 @@ export const InstantText = styled(Box)(() => ({
 
 //ip2p
 export const Ip2pContainer = styled(Box)(() => ({
-  padding: "0 5%",
-  marginTop: "10px",
   h1: {
     fontFamily: "Plus Jakarta Sans",
     fontSize: "18px",
@@ -116,6 +114,15 @@ export const AdContainer = styled(Box)(() => ({
   gap: "10px",
   height: "calc(100vh - 300px)",
   padding: "10px 0",
+  h2: {
+    fontFamily: "Montserrat",
+    fontSize: "10px",
+    fontWeight: "400",
+    color: "#2752E7",
+    width: "100%",
+    marginLeft: "10px",
+    // textAlign: "center",
+  },
 }));
 
 export const AdCard = styled(Box)(() => ({

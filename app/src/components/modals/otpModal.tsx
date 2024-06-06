@@ -1,17 +1,3 @@
-/**
- * OTP Modal component
- *
- * @param {function} onClose - A function that closes the modal
- * @param {function} onOpen - A function that opens the modal
- * @param {function} sendOtp - A function that sends an OTP to the user's phone number
- * @param {function} verifyOtp - A function that verifies the OTP sent to the user's phone number on continue button
- * @param {string} phoneNumber - The user's phone number
- * @param {function} setPhoneNumber - A function that sets the user's phone number
- * @param {string} OtpValue - The OTP value
- * @param {function} setOtpValue - A function that sets the OTP value
- * @param {boolean} isOtpModalOpen - A boolean that determines if the modal is open
- */
-
 import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
 import React, { useState, useRef } from "react";
 import { CustomTextField } from "../textFields/textFields";
@@ -19,25 +5,13 @@ import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
-import { LOGIN_QUERY, VERIFY_0TP_QUERY, REGISTER_QUERY } from "@/queries/auth";
+import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
 import toast from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
-import Modal from "@mui/material/Modal";
 import Cookies from "js-cookie";
-import { useRouter } from "next/router";
-const style = {
-  position: "absolute" as "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: 400,
-  maxWidth: "95vw",
-  bgcolor: "background.paper",
-  boxShadow: 24,
-  p: 4,
-  borderRadius: "10px",
-};
+import {useRouter} from "next/router";
+
 interface OtpModalProps {
   isOtpModalOpen: boolean;
   onClose: () => void;
@@ -63,20 +37,18 @@ const OtpModal: React.FC<OtpModalProps> = ({
   verifyOtp,
   ButtonTitle,
 }) => {
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
-  const [registerPhoneNumber, setRegisterPhoneNumber] = useState("");
-  const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const [isOtpSent, setIsOtpSent] = useState(false);
   const router = useRouter();
-  const [login, { loading: LoginLoading, data: LoginData, error: LoginError }] =
-    useMutation(LOGIN_QUERY);
+
+  const [authUser, { loading: authUserLoading, error: authUserError }] =
+    useMutation(AUTH_USER_QUERY);
   const [
-    register,
-    { loading: registerLoading, data: registerData, error: registerError },
-  ] = useMutation(REGISTER_QUERY);
-  const [otpverify, { loading: otpLoading, data: otpData, error: otpError }] =
-    useMutation(VERIFY_0TP_QUERY);
+    authVerifyOtp,
+    { loading: authVerifyOtpLoading, error: authVerifyError },
+  ] = useMutation(AUTH_VERIFY_QUERY);
 
   const handleChange = async (index: number, newValue: string) => {
     if (newValue.length > 1) return; // Each input should only contain one digit
@@ -93,94 +65,81 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
 
-  const handleRegister = async () => {
+  const handleAuthUser = async () => {
     try {
-      const response = await register({
-        variables: { phone: registerPhoneNumber },
+      const response = await authUser({
+        variables: { data: { phone: phoneNumber } },
       });
       const notify = () =>
-        toast.success("Registration Successfully, proceed to login with an OTP.");
+        toast.success(
+          response.data.authUser.msg ||
+            "An OTP has been sent. Proceed to verify your account."
+        );
       notify();
+      setIsOtpSent(true);
       setTimeout(() => {
         handleClose();
       }, 3000);
     } catch (error) {
       const notify = () =>
-        toast.error(`an error occured,  Please try again later`);
-      notify();
-      setTimeout(() => {
-        handleClose();
-      }, 3000);
-    }
-  };
-
-  const handleLogin = async () => {
-    try {
-      const response = await login({ variables: { phone: phoneNumber } });
-      const notify = () => toast.success("Otp sent Successfully.");
-      notify();
-    } catch (error) {
-      const notify = () =>
-        toast.error(`an error occured,  Please try again later`);
+        toast.error(
+          authUserError?.message! || "An error occured, Please try again later"
+        );
+      setIsOtpSent(false);
       notify();
     }
   };
 
-  const verifyOtpFx = async () => {
+  const handleAuthVerifyOTP = async () => {
     try {
-      const response = await otpverify({ variables: { otp: OtpValue } });
-      response.data
-      const notify = () => toast.success("Otp Verified Successfully.");
+      const response = await authVerifyOtp({
+        variables: {
+          where: {
+            token: OtpValue,
+          },
+        },
+      });
+      response.data;
+      const notify = () =>
+        toast.success(
+          response.data.authVerify.msg || "Otp Verified Successfully."
+        );
       notify();
-      Cookies.set("token", response.data.verifyLoginOtp.token, { expires: 1 }); // Expires in 1 day
+      Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
-        router.push("/landing/query");
-      }, 3000);
+        onClose();
+        router.reload();
+      }, 2000);
     } catch (error) {
       const notify = () =>
-        toast.error(`an error occured,  Please try again later`);
+        toast.error(
+          authVerifyError?.message! ||
+            "An error occured, Please try again later"
+        );
       notify();
-      console.log(error, "=-=-=-=-");
+    }
+  };
+
+  const handlePasteOtp = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text.length === 6 && /^\d+$/.test(text)) {
+        setOtpValue(text);
+        text.split("").forEach((char: any, index: any) => {
+          if (inputRefs.current[index]) {
+            inputRefs.current[index].value = char;
+          }
+        });
+      } else {
+        toast.error("Invalid OTP format");
+      }
+    } catch (error) {
+      toast.error("Failed to read clipboard content");
     }
   };
 
   return (
     <>
-      <Modal
-        open={open}
-        onClose={handleClose}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box sx={style}>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            New User Registration
-          </Typography>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              height: "55px",
-              mt: 3,
-            }}
-          >
-            <CustomTextField
-              placeholder="Enter phone number"
-              value={registerPhoneNumber}
-              onChange={(e) => setRegisterPhoneNumber(e.target.value)}
-              sx={{ width: "100%" }}
-            />
-          </Box>
-          <BlueButton sx={{ mt: 3 }} onClick={() => handleRegister()}>
-            {registerLoading ? (
-              <CircularProgress sx={{ color: "#fff" }} />
-            ) : (
-              <>Continue</>
-            )}
-          </BlueButton>
-        </Box>
-      </Modal>
-
       <SwipeableDrawer
         anchor="bottom"
         open={isOtpModalOpen}
@@ -203,7 +162,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         <InnerDrawer>
           <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
           <header style={{ marginTop: "20px" }}>Get Started</header>
-          <p>Onboard to earn</p>
+          <p>Onboard to Earn</p>
           <label style={{ marginTop: "30px" }}>Phone Number</label>
           <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
             <CustomTextField
@@ -239,37 +198,47 @@ const OtpModal: React.FC<OtpModalProps> = ({
                   color: "#415156",
                 },
               }}
-              onClick={() => handleLogin()}
+              onClick={() => handleAuthUser()}
             >
-              {LoginLoading ? (
+              {authUserLoading ? (
                 <CircularProgress sx={{ color: "#0063F5" }} />
               ) : (
                 <>send otp</>
               )}
             </Button>
           </Box>
-          <label style={{ marginTop: "30px" }} onClick={handleOpen}>
-            Don&apos;t have an account ? &nbsp;{" "}
-            <span style={{ color: "#0063F5" }}>Sign up</span>
-          </label>
-          <label style={{ marginTop: "30px" }}>
-            We&apos;ve sent a OTP to your number.
-          </label>
-          <Container sx={{ width: "100%" }}>
-            {[...Array(6)].map((_, index) => (
-              <CharacterInput
-                key={index}
-                type="text"
-                value={OtpValue[index] || ""}
-                onChange={(e) => handleChange(index, e.target.value)}
-                ref={(el) => {
-                  inputRefs.current[index] = el;
-                }}
-                maxLength={1} // Ensure each input field can only take one character
-              />
-            ))}
-          </Container>
-          <br />
+          {isOtpSent ? (
+            <>
+              <label style={{ marginTop: "30px" }}>
+                We&apos;ve sent a OTP to your number.
+              </label>
+              <Container sx={{ width: "100%" }}>
+                {[...Array(6)].map((_, index) => (
+                  <CharacterInput
+                    key={index}
+                    type="text"
+                    value={OtpValue[index] || ""}
+                    onChange={(e) => {
+                      handleChange(index, e.target.value);
+                    }}
+                    ref={(el) => {
+                      inputRefs.current[index] = el;
+                    }}
+                    maxLength={1} // Ensure each input field can only take one character
+                  />
+                ))}
+              </Container>
+              <Button onClick={handlePasteOtp} sx={{ mt: 2, mb: 2 }}>
+                Paste OTP
+              </Button>
+            </>
+          ) : (
+            <>
+              <Container
+                sx={{ width: "100%", minHeight: "2.0rem" }}
+              ></Container>
+            </>
+          )}
           <MiniTypo
             sx={{
               fontSize: "10px",
@@ -278,7 +247,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
               maxWidth: "100%",
             }}
           >
-            Didn&apos;t receive code? Resend.
+            {/* Didn&apos;t receive code? Resend. */}
           </MiniTypo>
           <BlueButton
             sx={{
@@ -287,10 +256,10 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 background: "#1D6FF2",
               },
             }}
-            onClick={verifyOtpFx}
-            disabled={otpLoading}
+            onClick={handleAuthVerifyOTP}
+            disabled={authVerifyOtpLoading}
           >
-            {otpLoading ? (
+            {authVerifyOtpLoading ? (
               <CircularProgress sx={{ color: "#fff" }} />
             ) : (
               <>Continue</>

@@ -9,6 +9,7 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { BlueButton } from "@/styles/Buttons";
 import OtpModal from "@/components/modals/otpModal";
 import { useRouter } from "next/router";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 const PeopleAreEarning = () => {
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
@@ -26,6 +27,7 @@ const PeopleAreEarning = () => {
 
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <PeopleEarninWrapper>
         <h1>People are earning</h1>
         <EarninContainer>
@@ -80,29 +82,8 @@ const PeopleAreEarning = () => {
             </Box>
           </Box>
         </EarninContainer>
-        <span>Wanna be the next one?</span>
-        <BlueButton
-          sx={{
-            height: "45px",
-            ":hover": {
-              backgroundColor: "#0063F5",
-              color: "#fff",
-            },
-          }}
-          onClick={toggleOtpWithdrawModal(true)}
-        >
-          Yes
-        </BlueButton>
       </PeopleEarninWrapper>
-      <OtpModal
-        isOtpModalOpen={isOtpModalOpen}
-        onClose={toggleOtpWithdrawModal(false)}
-        onOpen={toggleOtpWithdrawModal(true)}
-        phoneNumber={phoneNumber}
-        setPhoneNumber={setPhoneNumber}
-        OtpValue={OtpValue}
-        setOtpValue={setOtpValue}
-      />
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
