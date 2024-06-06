@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import DefaultLayout from "@/components/layouts";
 import { Box, Button, CircularProgress } from "@mui/material";
 import {
@@ -11,28 +11,39 @@ import { useMutation } from "@apollo/client";
 import { FaChevronLeft } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import { useRouter } from "next/router";
+import { User } from "@/types/auth";
 
-const UserProfile = () => {
+interface UserProfileProps {
+  currentUser: User | null;
+}
+
+const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const [
     updateProfile,
     { loading: profileLoading, data: userData, error: profileError },
   ] = useMutation(UPDATE_USER_QUERY);
   const router = useRouter();
+  const [user, setUser] = React.useState<User | null>(null);
+
+  useEffect(() => {
+    console.log("User", currentUser);
+    setUser(currentUser);
+  }, [currentUser]);
 
   const handleUpdateProfile = async () => {
     try {
       const response = await updateProfile({
         variables: {
-          input: {
-            email: "",
-            firstName: "",
-            lastName: "",
-            username: "",
+          data: {
+            username: user?.username,
+            email: user?.email,
+            firstName: user?.firstName,
+            lastName: user?.lastName,
+            photo: user?.photo,
           },
         },
       });
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   return (
@@ -50,10 +61,10 @@ const UserProfile = () => {
         <Box>
           <CommonInput
             fields={[
-              { name: "email", value: "" },
-              { name: "firstName", value: "" },
-              { name: "lastName", value: "" },
-              { name: "username", value: "" },
+              { name: "email", value: user?.email! },
+              { name: "firstName", value: user?.firstName! },
+              { name: "lastName", value: user?.lastName! },
+              { name: "username", value: user?.username! },
             ]}
           />
         </Box>
