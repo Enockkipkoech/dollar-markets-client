@@ -82,29 +82,7 @@ const PeopleAreEarning = () => {
             </Box>
           </Box>
         </EarninContainer>
-        <span>Wanna be the next one?</span>
-        <BlueButton
-          sx={{
-            height: "45px",
-            ":hover": {
-              backgroundColor: "#0063F5",
-              color: "#fff",
-            },
-          }}
-          onClick={toggleOtpWithdrawModal(true)}
-        >
-          Yes
-        </BlueButton>
       </PeopleEarninWrapper>
-      <OtpModal
-        isOtpModalOpen={isOtpModalOpen}
-        onClose={toggleOtpWithdrawModal(false)}
-        onOpen={toggleOtpWithdrawModal(true)}
-        phoneNumber={phoneNumber}
-        setPhoneNumber={setPhoneNumber}
-        OtpValue={OtpValue}
-        setOtpValue={setOtpValue}
-      />
       </AuthRequireWrapper>
     </DefaultLayout>
   );

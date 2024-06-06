@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { gql } from '@apollo/client'
 
 // export const FEEDS_PLAN = gql`
 //   query Query {
@@ -40,3 +40,40 @@ export const FEEDS_PLAN = gql`
     }
   }
 `
+
+export const SINGLE_FEED= gql`
+query Category($where: CategoryWhereUniqueInput) {
+  category(where: $where) {
+    id
+    name
+    posts {
+      id
+      title
+      content
+      summary
+      slug
+      link
+      author
+      status
+      createdAt
+      updatedAt     
+      topics
+    }
+    isActive
+    createdAt
+    updatedAt
+  }
+}
+`
+
+// query Query {
+//   categories {
+//     id
+//     name
+//     posts {
+//       title
+//       author
+//       content
+//     }
+//   }
+// }
