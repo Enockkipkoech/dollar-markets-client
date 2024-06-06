@@ -25,8 +25,8 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
     return <p>Loading...</p>;
   }
 
-  if (error || !data || !data.currentUser) {
-    toast.error("You need to be logged in to access this page");
+  if (!is_authenticated) {
+    // toast.error("You need to be logged in to access this page");
     return (
       <>
         <OtpModal
