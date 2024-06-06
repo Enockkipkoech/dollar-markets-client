@@ -14,6 +14,7 @@ import { jwtDecode } from "jwt-decode";
 import Cookies from "js-cookie";
 import { useRouter } from "next/router";
 import toast from "react-hot-toast";
+import AuthRequireWrapper from "../layouts/AuthRequireWrapper";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,6 +72,7 @@ const Subscription = () => {
 
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubscriptionContainer>
         <SubscriptionWrapper>
           <Box className="heading">Monthly Access</Box>
@@ -124,6 +126,7 @@ const Subscription = () => {
           )}
         </SubscriptionWrapper>
       </SubscriptionContainer>
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
