@@ -5,7 +5,7 @@ import {
   SubscriptionWrapper,
   TextContainer
 } from "@/styles/subscriptionStyles";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
 import DefaultLayout from "../layouts";
 import { useMutation } from "@apollo/client";
@@ -17,32 +17,51 @@ import toast from "react-hot-toast";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("mpesa");
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const token = Cookies.get("token");
   const decoded: any = token ? jwtDecode(token) : null;
   const phone = decoded?.phone;
   const router = useRouter();
-  const [paymentData, { data, error, loading }] =
-    useMutation(RATES_SUBSCRIPTION);
+  const [paymentData] = useMutation(RATES_SUBSCRIPTION);
 
-  const handleSubscribe = async () => {
+  const handleSubscribe = () => {
     setIsModalOpen(true);
+  };
 
-    const response = await paymentData({
-      variables: {
-        data: { payment_method: selectedPaymentMethod, phone: String(phone) }
+  const handlePayment = async (paymentMethod: string) => {
+    setSelectedPaymentMethod(paymentMethod);
+    setIsModalOpen(false);
+    setIsLoading(true);
+
+    try {
+      const response = await paymentData({
+        variables: {
+          data: { payment_method: paymentMethod, phone: String(phone) }
+        }
+      });
+
+      console.log("response", response);
+
+      if (response.data.subscribeToPlan.status === "success") {
+        toast.success("Wait for Mpesa pop up", {
+          duration: 5000
+        });
+
+        // Simulating a delay to represent pending status, if needed
+        setTimeout(() => {
+          setIsLoading(false);
+          router.push("/landing/singleProduct");
+          console.log("Subscription successful!", response.data);
+        }, 10000); // Adjust the delay as necessary
+      } else if (response.data.subscribeToPlan.status !== "success") {
+        toast.error(response.data.subscribeToPlan.msg);
+        setIsLoading(false);
       }
-    });
-    console.log("response", response);
-    if (response.data.subscribeToPlan.status === "success") {
-      // have it pending for 10 seconds
-
-      toast.success("Subscription successful!");
-      router.push("/landing/singleProduct");
-      console.log("Subscription successful!", data);
-    } else if (error) {
-      // Handle subscription error (e.g., display error message to user)
+    } catch (error) {
       console.error("Subscription failed:", error);
+      toast.error("Subscription failed. Please try again.");
+      setIsLoading(false);
     }
   };
 
@@ -50,11 +69,6 @@ const Subscription = () => {
     setIsModalOpen(false);
   };
 
-  const handlePaymentChange = (paymentMethod: string) => {
-    setSelectedPaymentMethod(paymentMethod);
-    setIsModalOpen(false);
-    console.log("paymentMethod", paymentMethod);
-  };
   return (
     <DefaultLayout>
       <SubscriptionContainer>
@@ -91,16 +105,21 @@ const Subscription = () => {
               fontSize: "12px",
               color: "#fff",
               fontWeight: "500",
-              marginTop: "20px"
+              marginTop: "20px",
+              cursor: "pointer"
             }}
           >
-            Pay
+            {isLoading ? (
+              <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+            ) : (
+              "Pay"
+            )}
           </Box>
 
           {isModalOpen && (
             <SubscriptionModal
               onClose={handleCloseModal}
-              handlePaymentChange={handlePaymentChange}
+              handlePaymentChange={handlePayment}
             />
           )}
         </SubscriptionWrapper>
