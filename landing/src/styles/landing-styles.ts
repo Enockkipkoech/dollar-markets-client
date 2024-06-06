@@ -18,13 +18,6 @@ export const LandingWrapper = styled(Box)(() => ({
     fontFamily: "Integral CF",
   },
 
-  p: {
-    fontSize: "16px",
-    fontWeight: "400",
-    color: "#5C667B",
-    fontFamily: "Montserrat",
-  },
-
   h3: {
     fontSize: "52px",
     fontFamily: "Integral CF",
@@ -41,20 +34,13 @@ export const LandingWrapper = styled(Box)(() => ({
     fontSize: "16px",
   },
 
-  h6: {
-    color: "#333333",
-    fontSize: "27px",
-    ontFamily: "Monteserrat",
-    fontWeight: "600",
-  },
-
   ".landing-header-text": {
     fontSize: "16px",
     fontWeight: "600",
     color: "#FFFFFF",
     textAlign: "start",
     margin: "10px 0",
-    fontFamily: "Monteserrat",
+    fontFamily: "Montserrat",
     text: "Bold",
   },
   ".sub-header": {
@@ -95,13 +81,6 @@ export const LandingWrapper = styled(Box)(() => ({
       fontFamily: "Integral CF",
     },
 
-    p: {
-      fontSize: "14px",
-      fontWeight: "400",
-      color: "#5C667B",
-      fontFamily: "Montserrat",
-    },
-
     h5: {
       display: "none",
     },
@@ -113,20 +92,13 @@ export const LandingWrapper = styled(Box)(() => ({
       color: "#333333",
     },
 
-    h6: {
-      color: "#333333",
-      fontSize: "18px",
-      ontFamily: "Monteserrat",
-      fontWeight: "600",
-    },
-
     ".landing-header-text": {
-      fontSize: "14px",
+      fontSize: "12px",
       fontWeight: "600",
       color: "#FFFFFF",
       textAlign: "center",
       margin: "10px 0",
-      fontFamily: "Monteserrat",
+      fontFamily: "Montserrat",
       text: "Bold",
     },
   },
@@ -139,15 +111,15 @@ export const LandingWrapper2 = styled(Box)(() => ({
   alignItems: "center",
   justifyContent: "center",
   width: "100vw",
-  height: "auto",
+  height: "80vh",
   position: "relative",
-  borderRadius: "20px",
   "@media (max-width: 768px)": {
-    height: "67vh",
+    height: "87vh",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    borderRadius: "20px",
   },
 }));
 
@@ -168,12 +140,11 @@ export const LandingWrapper3 = styled(Box)(() => ({
   backgroundColor: "#09154D",
   "@media (max-width: 768px)": {
     width: "100vw",
-    padding: "1rem",
-    overflow:"hidden",
-    height:"10vh",
-    alignItems:"center",
-    justifyContent:"center",
-    
+    padding: "2.5rem",
+    overflow: "hidden",
+    height: "10vh",
+    alignItems: "center",
+    justifyContent: "center",
   },
 }));
 
@@ -196,6 +167,29 @@ export const ImageContainer = styled("img")(() => ({
     maxWidth: "80%",
     width: "338px",
   },
+}));
+
+export const ResponsiveImage = styled("img")(() => ({
+  width: "133px",
+  height: "42px",
+  "@media (max-width: 768px)": {
+    width: "76px",
+    height: "24.25px",
+  },
+}));
+
+export const ResponsiveImage2 = styled("img")(() => ({
+  width: "106px",
+  height: "107px",
+  "@media (max-width: 768px)": {
+    width: "94px",
+    height: "94px",
+  },
+}));
+
+export const ResponsiveImage3 = styled("img")(() => ({
+  width: "116px",
+  height: "108px",
 }));
 
 export const LandingButton = styled("button")(() => ({
@@ -250,6 +244,31 @@ export const LandingButton3 = styled("button")(() => ({
   fontWeight: "600",
   "@media (max-width: 768px)": {
     display: "flex",
+    width: "120px",
+    textAlign: "center",
+    marginLeft: "60%",
+  },
+}));
+
+export const LandingButton4 = styled("button")(() => ({
+  color: "#F8F9FA",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "#0063F5",
+  width: "100px",
+  marginLeft: "80%",
+  position: "absolute",
+  height: "40px",
+  borderRadius: "5px",
+  marginTop: "40px",
+  border: "none",
+  cursor: "pointer",
+  fontFamily: "Montserrat",
+  fontSize: "14px",
+  fontWeight: "600",
+  "@media (max-width: 768px)": {
+    display: "flex",
     marginBottom: "53px",
     width: "120px",
     textAlign: "center",
@@ -279,7 +298,7 @@ export const LandingButton2 = styled("button")(() => ({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#0063F5",
-    width: "80%",
+    width: "70%",
     height: "40px",
     borderRadius: "5px",
     marginTop: "20px",
@@ -361,7 +380,31 @@ export const LandingCard = styled(Box)(() => ({
   textAlign: "center",
   gap: "10px",
   height: "45%",
+  h6: {
+    color: "#333333",
+    fontSize: "27px",
+    ontFamily: "Inter",
+    fontWeight: "600",
+  },
+  p: {
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#5C667B",
+    fontFamily: "Montserrat",
+  },
   "@media (max-width: 768px)": {
+    h6: {
+      color: "#333333",
+      fontSize: "18px",
+      ontFamily: "Montserrat",
+      fontWeight: "600",
+    },
+    p: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#5C667B",
+      fontFamily: "Montserrat",
+    },
     width: "100%",
     height: "25%",
   },
@@ -460,6 +503,7 @@ export const FooterText = styled(Box)(() => ({
   textAlign: "center",
   width: "100%",
   whiteSpace: "nowrap",
+  fontFamily: "Inter",
   "@media (max-width: 768px)": {
     fontSize: "12px",
     fontWeight: "400",
@@ -479,12 +523,14 @@ export const FooterText2 = styled(Box)(() => ({
   whiteSpace: "nowrap",
   position: "absolute",
   marginTop: "75px",
+  fontFamily: "Inter",
+
   "@media (max-width: 768px)": {
     fontSize: "12px",
     fontWeight: "400",
     color: "#393939",
     textAlign: "center",
-    width: "100%",
+    width: "90%",
     position: "none",
     marginTop: "135px",
   },
@@ -670,6 +716,7 @@ export const Wrapper3 = styled(Box)(() => ({
   width: "70vw",
   height: "auto",
   marginTop: "40px",
+
   "@media (max-width: 768px)": {
     width: "100vw",
     flexDirection: "column",
@@ -701,4 +748,124 @@ export const IconWrapper = styled(Box)(() => ({
     width: "100vw",
     flexDirection: "column",
   },
+}));
+
+export const GWrapper = styled(Box)(() => ({
+  display: "flex",
+  width: "85%",
+  alignItems: "center",
+  fontFamily: "Inter",
+}));
+
+export const Grid1 = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  height: "auto",
+}));
+
+export const Grid2 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "end",
+  justifyContent: "center",
+  height: "auto",
+  gap: "40px",
+  width: "100%",
+  marginTop: "25px",
+  "@media (max-width: 768px)": {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "20px",
+    width: "100%",
+    marginTop: "25px",
+  },
+}));
+
+export const Preview = styled("img")(() => ({
+  width: "330px",
+  height: "542px",
+  "@media (max-width: 768px)": {
+    display: "none",
+  },
+}));
+
+export const GridCard = styled(Box)(() => ({
+  width: "625px",
+  padding: "20px",
+  borderRadius: "10px",
+  boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
+  backgroundColor: "#EEF0F2",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+  gap: "10px",
+  height: "200px",
+
+  h6: {
+    color: "#006CE0",
+    fontSize: "20px",
+    ontFamily: "Montserrat",
+    fontWeight: "600",
+  },
+
+  ".h7": {
+    color: "#666666",
+    fontSize: "13px",
+    fontFamily: "Montserrat",
+    fontWeight: "700",
+  },
+  p: {
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#888F9F",
+    fontFamily: "Inter",
+  },
+  "@media (max-width: 768px)": {
+    width: "340px",
+    height: "200px",
+    h6: {
+      color: "#006CE0",
+      fontSize: "18px",
+      ontFamily: "Montserrat",
+      fontWeight: "600",
+    },
+
+    ".h7": {
+      color: "#666666",
+      fontSize: "13px",
+      fontFamily: "Montserrat",
+      fontWeight: "700",
+    },
+    p: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#888F9F",
+      fontFamily: "Inter",
+    },
+  },
+}));
+
+export const ResponsiveImage4 = styled("img")(() => ({
+  width: "112px",
+  height: "90px",
+}));
+
+export const Grid4 = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "20px",
+}));
+
+export const Grid5 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  justifyContent: "center",
+  gap: "10px",
+  textAlign: "start",
 }));

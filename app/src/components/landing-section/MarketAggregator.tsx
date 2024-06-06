@@ -19,7 +19,8 @@ import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
-  GET_RATE_PROVIDERS
+  GET_RATE_PROVIDERS,
+  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
@@ -101,7 +102,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       }
     }
   }, [rateCategories]);
-  console.log("rateProvidersFiltered", rateProvidersFiltered);
 
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
@@ -260,11 +260,33 @@ const TableContent: React.FC<TableContentProps> = ({
   activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
+
   const router = useRouter();
+
+  const {
+    data: subsPlan,
+    error: error,
+    refetch: refetchingPlan
+  } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
+  console.log(
+    "subscriptionPlan",
+    subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status
+  );
+
+  //refecthing the subscription plan, afeter every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchingPlan();
+      setIsSubscribed(
+        subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status === "Pending"
+      );
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [refetchingPlan]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
@@ -274,10 +296,9 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
-      row.rates[0] && row.rates[0].currency && row.rates[0].currency.code;
+      row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
     // Filter based on active country code
     return !isSubscribed
       ? hasCurrencyCode &&
@@ -289,7 +310,7 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   const handleSubscribe = () => {
-    // setIsSubscribed(true); 
+    // setIsSubscribed(true);
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
@@ -302,13 +323,15 @@ const TableContent: React.FC<TableContentProps> = ({
             <TableRow>
               <TableCell sx={commonCellStyle}>Icon</TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                {category}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "80px" }}>
+                  {category}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
                 <Box sx={{ width: "70px" }}>
@@ -344,22 +367,26 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Chart{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Chart{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
               <TableCell sx={commonCellStyle}>
-                Date{" "}
-                <Image
-                  src="/landing/arrows.svg"
-                  alt="arrows"
-                  height={10}
-                  width={12}
-                />
+                <Box sx={{ width: "70px" }}>
+                  Date{" "}
+                  <Image
+                    src="/landing/arrows.svg"
+                    alt="arrows"
+                    height={10}
+                    width={12}
+                  />
+                </Box>
               </TableCell>
             </TableRow>
           </TableHead>

@@ -1,22 +1,14 @@
-import React, {useState} from "react";
+import React from "react";
 import DefaultLayout from "@/components/layouts";
 import Image from "next/image";
-import { Box, Button, Grid, Typography, styled } from "@mui/material";
-import { BlueButton, WhiteButton } from "@/styles/Buttons";
-import { LandingButton, LandingCardContainer } from "@/styles/landing-styles";
+import { Box, Typography } from "@mui/material";
+import { BlueButton } from "@/styles/Buttons";
+import {  LandingCardContainer } from "@/styles/landing-styles";
 import router from "next/router";
-import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
-import OtpModal from "@/components/modals/otpModal";
 import Cookies from "js-cookie";
+import AuthCard from "@/components/AuthCard";
 
 function Select() {
-  const [open, setOpen] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [OtpValue, setOtpValue] = useState("");
-
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
-  };
   const article_data = [
     {
       title: "ip2p",
@@ -25,53 +17,26 @@ function Select() {
       image: "https://source.unsplash.com/1000x1000/?binance",
       lnk: "/instant-pay/ip2p",
     },
+    {
+      title: "Copy Trading",
+      description:
+        "Earn like the pros with Dollar App's Copy Trading. Mirror the trades of top investors and watch your portfolio grow. It's easy, automated, and profitable. Start today and trade smarter!",
+      image: "https://source.unsplash.com/1000x1000/?crypto",
+      lnk: "/copytrading/home",
+    },
+    {
+      title: "Save and Earn",
+      description:
+        "Secure your funds and watch them grow with competitive interest rates. Whether for a rainy day or a specific goal, every dollar saved earns you more. Start today and let your savings work for you!",
+      image: "https://source.unsplash.com/1000x1000/?save",
+      lnk: "/wallet",
+    },
   ];
-  console.log(Cookies.get("token"))
 
   return (
     <>
-              <OtpModal
-            isOtpModalOpen={open}
-            onClose={toggleDrawer(false)}
-            onOpen={toggleDrawer(true)}
-            phoneNumber={phoneNumber}
-            setPhoneNumber={setPhoneNumber}
-            OtpValue={OtpValue}
-            setOtpValue={setOtpValue}
-            ButtonTitle="Continue"
-          />
       <DefaultLayout>
-        <Box sx={{ width: "95%", margin: "auto" }}>
-          <br />
-          <Box
-            sx={{
-              background: "#0063F5",
-              borderRadius: "12px",
-              p: "5%",
-              backgroundImage: `url("/gmc_frame.png")`,
-              backgroundSize: "cover",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-            }}
-          >
-            <CardWhiteTypo>Welcome,</CardWhiteTypo>
-            <BigWhiteTypo sx={{ mt: "4%" }}>
-              Grow your Money
-            </BigWhiteTypo>
-            <Box
-              sx={{
-                // display: "flex",
-                justifyContent: "space-between",
-                mt: "4%",
-              }}
-            >
-              <Image src="/dollar.png" width={74} height={41} alt="" />
-              <LandingButton onClick={toggleDrawer(true)} sx={{width:"100%"}}>
-              Get Started
-            </LandingButton>
-            </Box>
-          </Box>
-          <br />
+          <AuthCard title="Grow your money"/>
           <Box
             sx={{
               boxShadow: 3,
@@ -290,7 +255,6 @@ function Select() {
               </>
             );
           })}
-        </Box>
       </DefaultLayout>
     </>
   );

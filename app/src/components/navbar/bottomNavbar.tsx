@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from "react";
 import {
   BottomNavbarWrapper,
-  IconAndTextWrapper
+  IconAndTextWrapper,
 } from "@/styles/navbar-styles/navstyles";
 import {
-  EarnIcon,
   ExploreIcon,
   FXDataIcon,
   GmcIcon,
   HomeIcon,
   MmcIcon,
-  SocialsIcon,
-  WalletIcon
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
 
@@ -19,11 +16,11 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
+    { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
-    { Icon: HomeIcon, label: "home", link: "/" },
-    { Icon: MmcIcon, label: "Make Money", link: "/mmc" },
-    { Icon: ExploreIcon, label: "Explore", link: "/explorer" }
+    { Icon: MmcIcon, label: "Make Money", link: "/feed" },
+    { Icon: ExploreIcon, label: "Explore", link: "/mmc" },
   ];
 
   const handleItemClick = (label: string) => {
@@ -44,7 +41,7 @@ const BottomNavbar = () => {
       setActiveItem("FX Data");
     } else if (path.startsWith("/gmc")) {
       setActiveItem("Grow Money");
-    } else if (path.startsWith("/mmc")) {
+    } else if (path.startsWith("/feed")) {
       setActiveItem("Make Money");
     } else {
       setActiveItem("");

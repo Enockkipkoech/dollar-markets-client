@@ -7,16 +7,15 @@ import RatesCardComponent from "@/components/ratesCard";
 const Product = () => {
   return (
     <DefaultLayout>
-      <Box sx={{ background: "#F8F9FA", p: "15px", mt: "4%" }}>
-        <RatesCardComponent />
+       <>
+       <RatesCardComponent />
         <Box sx={{ marginTop: "20px" }}>
           <CryptoTable />
         </Box>
-
         <Box sx={{ marginTop: "20px" }}>
           <MarketAggregator />
         </Box>
-      </Box>
+       </>
     </DefaultLayout>
   );
 };

@@ -188,7 +188,6 @@ export const CREATE_TRANSACTION_MUTATION = gql`
         paymentSecureId
         phone
         type
-        adId
         receiver {
           id
         }
@@ -230,10 +229,6 @@ export const GET_TRANSACTION = gql`
       paymentSecureId
       phone
       type
-      sender {
-        id
-      }
-      senderId
       receiver {
         id
       }
@@ -251,6 +246,47 @@ export const GET_TRANSACTION = gql`
       coinId
       paymentMethod {
         id
+      }
+      paymentMethodId
+      status
+      paymentUrl
+      note
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const NOTIFY_TRANSACTION = gql`
+  mutation Mutation($where: TransactionWhereUniqueInput) {
+    notifyTransaction(where: $where) {
+      id
+      invoiceNumber
+      paymentSecureId
+      phone
+      type
+      adId
+      receiver {
+        id
+        firstName
+        lastName
+      }
+      receiverId
+      receiverAddress
+      amount
+      amountReceived
+      quantity
+      fiat {
+        id
+      }
+      fiatId
+      coin {
+        id
+      }
+      coinId
+      paymentMethod {
+        id
+        name
       }
       paymentMethodId
       status

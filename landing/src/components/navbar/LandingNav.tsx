@@ -19,9 +19,11 @@ import {
         }}
       >
         <LandingNavWrapper>
-          <img
+          <Image
             src="/logo2.svg"
             alt="logo"
+            width={115}
+            height={37}
             className="logo"
             onClick={() => router.push("/")}
           />

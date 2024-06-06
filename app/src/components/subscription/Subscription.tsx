@@ -5,26 +5,72 @@ import {
   SubscriptionWrapper,
   TextContainer
 } from "@/styles/subscriptionStyles";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
 import DefaultLayout from "../layouts";
+import { useMutation } from "@apollo/client";
+import { RATES_SUBSCRIPTION } from "@/queries/rates";
+import { jwtDecode } from "jwt-decode";
+import Cookies from "js-cookie";
+import { useRouter } from "next/router";
+import toast from "react-hot-toast";
+import AuthRequireWrapper from "../layouts/AuthRequireWrapper";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
+  const token = Cookies.get("token");
+  const decoded: any = token ? jwtDecode(token) : null;
+  const phone = decoded?.phone;
+  const router = useRouter();
+  const [paymentData] = useMutation(RATES_SUBSCRIPTION);
 
   const handleSubscribe = () => {
     setIsModalOpen(true);
+  };
+
+  const handlePayment = async (paymentMethod: string) => {
+    setSelectedPaymentMethod(paymentMethod);
+    setIsModalOpen(false);
+    setIsLoading(true);
+
+    try {
+      const response = await paymentData({
+        variables: {
+          data: { payment_method: paymentMethod, phone: String(phone) }
+        }
+      });
+
+
+      if (response.data.subscribeToPlan.status === "success") {
+        toast.success("Wait for Mpesa pop up", {
+          duration: 5000
+        });
+
+        // Simulating a delay to represent pending status, if needed
+        setTimeout(() => {
+          setIsLoading(false);
+          router.push("/landing/singleProduct");
+        }, 5000); // Adjust the delay as necessary
+      } else if (response.data.subscribeToPlan.status !== "success") {
+        toast.error(response.data.subscribeToPlan.msg);
+        setIsLoading(false);
+      }
+    } catch (error) {
+      console.error("Subscription failed:", error);
+      toast.error("Subscription failed. Please try again.");
+      setIsLoading(false);
+    }
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
 
-  const handlePaymentChange = (paymentMethod: string) => {
-    setIsModalOpen(false);
-  };
   return (
     <DefaultLayout>
+      <AuthRequireWrapper>
       <SubscriptionContainer>
         <SubscriptionWrapper>
           <Box className="heading">Monthly Access</Box>
@@ -59,20 +105,26 @@ const Subscription = () => {
               fontSize: "12px",
               color: "#fff",
               fontWeight: "500",
-              marginTop: "20px"
+              marginTop: "20px",
+              cursor: "pointer"
             }}
           >
-            Pay
+            {isLoading ? (
+              <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+            ) : (
+              "Pay"
+            )}
           </Box>
 
           {isModalOpen && (
             <SubscriptionModal
               onClose={handleCloseModal}
-              handlePaymentChange={handlePaymentChange}
+              handlePaymentChange={handlePayment}
             />
           )}
         </SubscriptionWrapper>
       </SubscriptionContainer>
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };

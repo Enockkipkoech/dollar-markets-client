@@ -8,16 +8,17 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer,
+  TabContainer
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 import Image from "next/image";
 import { Box } from "@mui/material";
-import { Communitycard, RowFlex } from "@/styles/feeds-styles";
-import CommonCard, { Container, FlexRow } from "../mmcCard/CommonCard";
-import FeedCard from "../feedCard";
+import { RowFlex } from "@/styles/feeds-styles";
+import CommonCard from "../mmcCard/CommonCard";
 import Link from "next/link";
+import { useQuery } from "@apollo/client";
+import { FEEDS_PLAN } from "@/queries/subscription";
 
 export interface CommonCardProps {
   backgroundImage: string;
@@ -36,101 +37,16 @@ export interface CommunityCardProps {
   icon: string;
 }
 
-const TabContent = ({ activeTab, searchData }) => {
-  const categories = [
-    "Software Dev",
-    "Digital Marketing",
-    "Communities",
-    "Bootcamps",
-    "Design",
-  ];
-  const filteredData =
-    activeTab === "All"
-      ? searchData
-      : searchData.filter((item: any) => item.category === activeTab);
-
-  const renderCategoryContent = (category: string, data: any) => {
-    switch (category) {
-      case "Software Dev":
-      case "Bootcamps":
-        return data.map((item: CommonCardProps, index: number) => (
-          <CommonCard
-            key={index}
-            backgroundImage={item.backgroundImage}
-            mainText={item.mainText}
-            meetupText={item.meetupText}
-            image={item.image}
-            attendance={item.attendance}
-            attendanceText={item.attendanceText}
-            icon={item.icon}
-          />
-        ));
-      case "Digital Marketing":
-        return <FeedCard />;
-      default:
-        return null;
-      case "Communities":
-        return data.map((item: CommunityCardProps, index: number) => (
-          <Communitycard background={item.backgroundImage} key={index}>
-            <span className="sub-text">{item.subscribers}K+</span>
-            <span className="writers-text">{item.writers}</span>
-            <FlexRow>
-              <img
-                src={item.icon}
-                alt="img"
-                style={{ width: "11px", height: "10px" }}
-              />
-              <span className="writers-text">{item.members}</span>
-            </FlexRow>
-          </Communitycard>
-        ));
-    }
-  };
-
-  return (
-    <Box>
-      {activeTab === "All" ? (
-        categories.map((category) => {
-          const categoryData = filteredData.filter(
-            (item: any) => item.category === category
-          );
-          if (categoryData.length > 0) {
-            return (
-              <Box key={category}>
-                <RowFlex>
-                  <span className="heading">{category}</span>
-                  <Link href={`/search/${category}`}>
-                    <span className="see-text">See All</span>
-                  </Link>
-                </RowFlex>
-                <Container>
-                  {renderCategoryContent(category, categoryData)}
-                </Container>
-              </Box>
-            );
-          }
-          return null;
-        })
-      ) : (
-        <Box>
-          <RowFlex>
-            <span className="heading">{activeTab}</span>
-            <Link href={`/search/${activeTab}`}>
-              <span className="see-text">See All</span>
-            </Link>
-          </RowFlex>
-          <Container>
-            {renderCategoryContent(activeTab, filteredData)}
-          </Container>
-        </Box>
-      )}
-    </Box>
-  );
-};
-
-const SearchInput = ({ data }) => {
+const SearchInput = () => {
   const [activeTab, setActiveTab] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const {
+    data: subscriptionPlan,
+    loading: loadingSubscription,
+    error: errorSubscription,
+    refetch: refetchSubscriptions
+  } = useQuery(FEEDS_PLAN);
 
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
@@ -139,15 +55,23 @@ const SearchInput = ({ data }) => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
+console.log("first", subscriptionPlan?.categories)
 
-  const filteredData = data.filter((item: any) =>
-    item.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-  const categoryFilteredData =
-    activeTab === "All"
-      ? filteredData
-      : filteredData.filter((item: any) => item.category === activeTab);
+  const filteredData = () => {
+    const categories = subscriptionPlan?.categories || [];
 
+    if (activeTab === "All") {
+      return categories;
+    }
+    const query = searchQuery.trim().toLowerCase();
+    const filterBy = query !== "" ? query : activeTab.toLowerCase();
+
+    return categories.filter((item: any) =>
+      item.name?.toLowerCase().includes(filterBy)
+    );
+  };
+
+  console.log("first data", filteredData())
   return (
     <SearchContainer>
       <SearchWrapper>
@@ -181,23 +105,62 @@ const SearchInput = ({ data }) => {
             >
               All
             </TabButton>
-            {[
-              "Software Dev",
-              "Design",
-              "Communities",
-              "Bootcamps",
-              "Digital Marketing",
-            ].map((tab) => (
+            {subscriptionPlan?.categories?.map((tab, index) => (
               <TabButton
-                key={tab}
-                active={activeTab === tab}
-                onClick={() => handleTabClick(tab)}
+                key={index}
+                active={activeTab === tab.name}
+                onClick={() => handleTabClick(tab.name)}
               >
-                {tab}
+                {tab.name}
               </TabButton>
             ))}
           </TabContainer>
-          <TabContent activeTab={activeTab} searchData={categoryFilteredData} />
+          {/* <TabContent activeTab={activeTab} searchData={categoryFilteredData} /> */}
+
+          {filteredData()?.map((item, index) => (
+            <Box key={index}>
+              <RowFlex>
+                <span
+                  className="heading"
+                  style={{
+                    textTransform: "capitalize"
+                  }}
+                >
+                  {item.name}
+                </span>
+                <Link href={`/feed/${item?.id}`}>
+                  <span className="see-text">See All</span>
+                </Link>
+              </RowFlex>
+              <Box
+                sx={{
+                  display: "flex",
+                  width: "100%",
+                  gap: "1rem",
+                  overflow: "auto"
+                }}
+              >
+                {item.posts.map((item, index) => (
+                  <Box
+                    key={index}
+                    sx={{
+                      display: "flex"
+                    }}
+                  >
+                    <CommonCard
+                      backgroundImage={item.backgroundImage}
+                      mainText={item.content}
+                      meetupText={item.summary}
+                      image={item.image}
+                      attendance={item.attendance}
+                      attendanceText={item.attendanceText}
+                      icon={item.icon}
+                    />
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+          ))}
         </Box>
       </SearchWrapper>
     </SearchContainer>
