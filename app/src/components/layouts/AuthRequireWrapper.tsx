@@ -1,9 +1,9 @@
 import { useAuth } from "@/context/AuthProvider";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useState } from "react";
 import OtpModal from "../modals/otpModal";
 import { Box, Typography } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
+
 interface DefaultLayoutProps {
   children: React.ReactNode;
 }
@@ -17,16 +17,7 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
     setOpen(newOpen);
   };
 
-  const { user } = useAuth()!;
-
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!user) {
-      // router.push("/login");
-    }
-  }, [router, user]);
-
+  const { user } = useAuth();
 
   if (!user) {
     return (
