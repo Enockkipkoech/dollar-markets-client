@@ -133,7 +133,7 @@ const Feed = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | feed">
       <div>
-        <SearchInput data={Data} />
+        <SearchInput  />
       </div>
     </DefaultLayout>
   );
