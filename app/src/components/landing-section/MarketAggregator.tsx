@@ -268,7 +268,6 @@ const TableContent: React.FC<TableContentProps> = ({
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
-  console.log("subscriptionPlan",subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status)
 
  
 

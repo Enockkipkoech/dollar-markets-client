@@ -71,16 +71,6 @@ const SearchInput = () => {
     );
   };
 
-  console.log("filteredData", filteredData(), activeTab);
-  // const categoryFilteredData =
-  //   activeTab === "All"
-  //     ? filteredData
-  //     : filteredData.filter((item: any) => item.category === activeTab);
-
-  // useEffect(() => {
-  //   const interval=setTimeout
-
-  // }, [refetchSubscriptions]);
 
   return (
     <SearchContainer>
