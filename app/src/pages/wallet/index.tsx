@@ -17,6 +17,7 @@ import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import toast from "react-hot-toast";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 
 interface ExploreProps {
@@ -70,11 +71,11 @@ const Explore = () => {
     },
   });
 
-  useEffect(() => {
-    if (error) {
-      toast.error("An error occurred while fetching wallet data");
-    }
-  }, [transactions]);
+  // useEffect(() => {
+  //   if (error) {
+  //     toast.error("An error occurred while fetching wallet data");
+  //   }
+  // }, [transactions]);
 
   console.log("Wallet: ", wallet);
 
@@ -149,6 +150,7 @@ const Explore = () => {
 
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
+      <AuthRequireWrapper>
       <Box sx={{ background: "#F8F9FA", p: "2%" }}>
         {renderWalletContent()}
 
@@ -229,6 +231,7 @@ const Explore = () => {
           />
         </Box>
       </Box>
+      </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
