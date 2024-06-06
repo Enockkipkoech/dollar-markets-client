@@ -25,10 +25,53 @@ export const VERIFY_0TP_QUERY = gql`
   }
 `;
 
+export const VERIFY_REGISTER_0TP_QUERY = gql`
+  mutation registerVerifyMutation($otp: String!) {
+    registerVerify(data: { token: $otp }) {
+      msg
+      status
+      token
+      user {
+        Subscription {
+          isActive
+        }
+      }
+    }
+  }
+`;
+
 export const UPDATE_USER_QUERY = gql`
   mutation UpdateUserProfile($input: UserInput) {
     updateUserProfile(data: $input) {
       message
+    }
+  }
+`;
+
+export const GET_CURRENT_USER_QUERY = gql`
+  query GetCurrentUserQuery {
+    currentUser {
+      id
+      phone
+      phoneVerified
+      emailVerified
+      emailVerified
+      firstName
+      lastName
+      email
+      createdAt
+      photo
+      updatedAt
+      isActive
+      Subscription {
+        id
+        package
+        startDate
+        endDate
+        type
+        isActive
+      }
+      username
     }
   }
 `;
