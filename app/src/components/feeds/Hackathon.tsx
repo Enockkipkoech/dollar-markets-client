@@ -101,3 +101,96 @@ const Hackathon = ({ data }) => {
 };
 
 export default Hackathon;
+
+
+// const TabContent = ({ activeTab, searchData }) => {
+//   const categories = [
+//     "Software Dev",
+//     "Digital Marketing",
+//     "Communities",
+//     "Bootcamps",
+//     "Design"
+//   ];
+//   const filteredData =
+//     activeTab === "All"
+//       ? searchData
+//       : searchData.filter((item: any) => item.category === activeTab);
+
+//   const renderCategoryContent = (category: string, data: any) => {
+//     switch (category) {
+//       case "Software Dev":
+//       case "Bootcamps":
+//         return data.map((item: CommonCardProps, index: number) => (
+//           <CommonCard
+//             key={index}
+//             backgroundImage={item.backgroundImage}
+//             mainText={item.mainText}
+//             meetupText={item.meetupText}
+//             image={item.image}
+//             attendance={item.attendance}
+//             attendanceText={item.attendanceText}
+//             icon={item.icon}
+//           />
+//         ));
+//       case "Digital Marketing":
+//         return <FeedCard />;
+//       default:
+//         return null;
+//       case "Communities":
+//         return data.map((item: CommunityCardProps, index: number) => (
+//           <Communitycard background={item.backgroundImage} key={index}>
+//             <span className="sub-text">{item.subscribers}K+</span>
+//             <span className="writers-text">{item.writers}</span>
+//             <FlexRow>
+//               <img
+//                 src={item.icon}
+//                 alt="img"
+//                 style={{ width: "11px", height: "10px" }}
+//               />
+//               <span className="writers-text">{item.members}</span>
+//             </FlexRow>
+//           </Communitycard>
+//         ));
+//     }
+//   };
+
+//   return (
+//     <Box>
+//       {activeTab === "All" ? (
+//         categories.map((category) => {
+//           const categoryData = filteredData.filter(
+//             (item: any) => item.category === category
+//           );
+//           if (categoryData.length > 0) {
+//             return (
+//               <Box key={category}>
+//                 <RowFlex>
+//                   <span className="heading">{category}</span>
+//                   <Link href={`/feed/${category}`}>
+//                     <span className="see-text">See All</span>
+//                   </Link>
+//                 </RowFlex>
+//                 <Container>
+//                   {renderCategoryContent(category, categoryData)}
+//                 </Container>
+//               </Box>
+//             );
+//           }
+//           return null;
+//         })
+//       ) : (
+//         <Box>
+//           <RowFlex>
+//             <span className="heading">{activeTab}</span>
+//             <Link href={`/feed/${activeTab}`}>
+//               <span className="see-text">See All</span>
+//             </Link>
+//           </RowFlex>
+//           <Container>
+//             {renderCategoryContent(activeTab, filteredData)}
+//           </Container>
+//         </Box>
+//       )}
+//     </Box>
+//   );
+// };
