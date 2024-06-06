@@ -263,11 +263,25 @@ const TableContent: React.FC<TableContentProps> = ({
 
   const router = useRouter();
 
-  const { data: subsPlan, error: error } = useQuery(SUBSCRIPTION_PLAN);
+  const { data: subsPlan, error: error, refetch:refetchingPlan } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
+  console.log("subscriptionPlan",subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status)
+
+ 
+
+  //refecthing the subscription plan, afeter every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchingPlan();
+      setIsSubscribed(subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status === "Pending")
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [refetchingPlan,isSubscribed]);
+    
+  
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
