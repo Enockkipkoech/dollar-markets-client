@@ -8,6 +8,7 @@ import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
 import DefaultLayout from "@/components/layouts";
 import Hackathon from "@/components/feeds/Hackathon";
 import { FaAlignJustify } from "react-icons/fa";
+import { Bootcamp } from "@/components/feeds/Bootcamp";
 
 const CategoryContainer = styled(Box)(() => ({
   width: "100%",
@@ -33,28 +34,21 @@ const CategoryPage = ({ data }) => {
 
   const renderCategoryContent = (category: any, data: any) => {
     switch (category) {
-      case "Software Dev":
-      case "Bootcamps":
-        return <Hackathon data={data} />;
       // case "Software Dev":
       // case "Bootcamps":
-      //   return (
-      //     <div>
-      //       <div>search</div>
-      //       {data.map((item: CommonCardProps, index: number) => (
-      //         <CommonCard
-      //           key={index}
-      //           backgroundImage={item.backgroundImage}
-      //           mainText={item.mainText}
-      //           meetupText={item.meetupText}
-      //           image={item.image}
-      //           attendance={item.attendance}
-      //           attendanceText={item.attendanceText}
-      //           icon={item.icon}
-      //         />
-      //       ))}
-      //     </div>
-      // );
+      //   return <Hackathon data={data} />;
+      case "Software Dev":
+      case "Bootcamps":
+        return (
+          <div>
+            <div>search</div>
+            <div>
+              {data.map((item: any, index: any) => (
+                <Bootcamp key={index} item={item} />
+              ))}
+            </div>
+          </div>
+        );
 
       case "Digital Marketing":
         return <Hackathon data={data} />;
@@ -111,6 +105,8 @@ export async function getStaticPaths() {
 
 // This function gets called at build time on server-side.
 export async function getStaticProps() {
+  // Fecthing data from the end point given
+
   const data = [
     {
       id: 1,
@@ -128,10 +124,10 @@ export async function getStaticProps() {
       name: "Web Development",
       category: "Software Dev",
       backgroundImage: "/grl.png",
-      mainText: "LSM MENTORS",
+      mainText: "Ngeni MENTORS",
       meetupText: "Meetup",
       image: "/people.png",
-      attendance: 112,
+      attendance: 50,
       attendanceText: "Attending"
     },
     {
@@ -142,7 +138,7 @@ export async function getStaticProps() {
       mainText: "LSM MENTORS",
       meetupText: "Meetup",
       image: "/people.png",
-      attendance: 112,
+      attendance: 113,
       attendanceText: "Attending"
     },
     {
@@ -153,7 +149,7 @@ export async function getStaticProps() {
       mainText: "LSM MENTORS",
       meetupText: "Meetup",
       image: "/people.png",
-      attendance: 112,
+      attendance: 114,
       attendanceText: "Attending"
     },
     {
