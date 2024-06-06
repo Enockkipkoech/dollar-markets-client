@@ -1,7 +1,8 @@
-import { TextField } from "@mui/material";
+import React from "react";
 import { styled } from "@mui/material/styles";
+import TextField, { TextFieldProps } from "@mui/material/TextField";
 
-export const CustomTextField = styled(TextField)({
+const StyledTextField = styled(TextField)(({ theme }) => ({
   "& label.Mui-focused": {
     color: "#A0AAB4",
   },
@@ -23,4 +24,8 @@ export const CustomTextField = styled(TextField)({
     backgroundColor: "#fff",
     borderRadius: "10px",
   },
-});
+}));
+
+export const CustomTextField = ({ ...props }: TextFieldProps) => {
+  return <StyledTextField {...props} />;
+};
