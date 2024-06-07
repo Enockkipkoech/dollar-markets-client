@@ -55,7 +55,6 @@ const SearchInput = () => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
-console.log("first", subscriptionPlan?.categories)
 
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
@@ -71,7 +70,9 @@ console.log("first", subscriptionPlan?.categories)
     );
   };
 
-  console.log("first data", filteredData())
+  if (loadingSubscription) return <p>Loading...</p>;
+  if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
+
   return (
     <SearchContainer>
       <SearchWrapper>
@@ -128,7 +129,7 @@ console.log("first", subscriptionPlan?.categories)
                 >
                   {item.name}
                 </span>
-                <Link href={`/feed/${item?.id}`}>
+                <Link href={`/feed/${item.id}`}>
                   <span className="see-text">See All</span>
                 </Link>
               </RowFlex>
