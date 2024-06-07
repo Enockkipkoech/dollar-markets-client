@@ -8,9 +8,9 @@ import {
 } from "@/styles/account-styles";
 import React, { useState } from "react";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
-import SuccessModal from "./modals/successModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
 import OptOutModal from "./modals/optOutModal";
+import SuccessModal from "./modals/SuccessModal";
 
 function BalanceCard() {
   const [hideSavings, setHideSavings] = useState(false);
