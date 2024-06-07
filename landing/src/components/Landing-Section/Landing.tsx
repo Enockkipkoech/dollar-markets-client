@@ -33,6 +33,7 @@ import {
   ResponsiveImage4,
   Grid4,
   Grid5,
+  FooterFlexRow5,
 } from "@/styles/landing-styles";
 import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
@@ -118,7 +119,7 @@ const Landing = () => {
               <GridCard>
                 <Grid4>
                   <ResponsiveImage4
-                    src="/cash.png"
+                    src="/CI.png"
                     alt="Earning Icon"
                     width={106}
                     height={107}
@@ -139,7 +140,7 @@ const Landing = () => {
               <GridCard>
                 <Grid4>
                   <ResponsiveImage4
-                    src="/up.png"
+                    src="/GI.png"
                     alt="Earning Icon"
                     width={106}
                     height={107}
@@ -245,7 +246,7 @@ const Landing = () => {
         <br />
       </LandingWrapper>
       <LandingFooter>
-        <FooterFlexRow>
+        <FooterFlexRow5>
           <FooterFlexRow3>
             <ResponsiveImage
               src="/Logo.svg"
@@ -259,7 +260,7 @@ const Landing = () => {
               style={{ cursor: "pointer" }}
               onClick={() => router.push("/about-us")}
             >
-              <FooterText style={{ padding: "0 4px" }}>About Us</FooterText>
+              <FooterText style={{ padding: "0" }}>About Us</FooterText>
               {isSmallScreen && (
                 <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
               )}
@@ -268,7 +269,7 @@ const Landing = () => {
               style={{ cursor: "pointer" }}
               onClick={() => router.push("/policy")}
             >
-              <FooterText style={{ padding: "0 4px" }}>
+              <FooterText style={{ padding: "0" }}>
                 Cookie Policy
               </FooterText>
               {isSmallScreen && (
@@ -279,7 +280,7 @@ const Landing = () => {
               style={{ cursor: "pointer" }}
               onClick={() => router.push("/privacy")}
             >
-              <FooterText style={{ padding: "0 4px" }}>
+              <FooterText style={{ padding: "0" }}>
                 Privacy Policy
               </FooterText>
               {isSmallScreen && (
@@ -287,7 +288,7 @@ const Landing = () => {
               )}
             </FooterFlexRow>
           </FooterFlexColumn>
-        </FooterFlexRow>
+        </FooterFlexRow5>
         <FooterFlexRow2 style={{ justifyContent: "center", gap: "20px" }}>
           <Link
             href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"

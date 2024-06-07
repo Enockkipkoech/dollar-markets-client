@@ -6,6 +6,7 @@ import {
   FooterFlexColumn,
   FooterFlexRow,
   FooterText,
+  FooterText2,
   LandingFooter,
 } from "@/styles/landing-styles";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -14,6 +15,8 @@ import { useRouter } from "next/router";
 import HeadMetaData from "../headMetadata";
 import TopNavbar from "../navbar/topNavbar";
 import Image from "next/image";
+import { LandingNav } from "../navbar";
+
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -39,7 +42,9 @@ const Cookie = () => {
   return (
     <>
       <HeadMetaData pageTitle="Cookie Policies" />
-      <TopNavbar />
+      {/* <TopNavbar /> */}
+      {/* <LandingNav /> */}
+
       <AboutContainer>
         <AboutWrapper>
           <Box>
@@ -329,18 +334,33 @@ const Cookie = () => {
           </FooterFlexColumn>
         </FooterFlexRow>
         <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
-          {/* links */}
-          <Link href="https://facebook.com" target="_blank">
-            <Image src="/socio-icons/facebook.svg" alt="logo" width={16} height={16}/>
+        <Link
+            href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
+            target="_blank"
+          >
+            <Image
+              src="/socio-icons/whatsapp.svg"
+              alt="logo"
+              width={16}
+              height={16}
+            />
           </Link>
-          <Image src="/socio-icons/insta.svg" alt="logo" width={16} height={16}/>
-          <Image src="/socio-icons/x.svg" alt="logo" width={16} height={16}/>
-          <Image src="/socio-icons/youtube.svg" alt="logo" width={16} height={16}/>
+          <Link href="https://t.me/+9cETVWMPMHc5OGI0" target="_blank">
+            <Image
+              src="/socio-icons/telegram.svg"
+              alt="logo"
+              width={16}
+              height={16}
+            />
+          </Link>
+          <Link href="https://x.com/dollarapp260?s=21" target="_blank">
+            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16} />
+          </Link>
         </FooterFlexRow>
         <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
-        <FooterText>
+        <FooterText2>
           © {new Date().getFullYear()} Dollar Markets. All rights reserved
-        </FooterText>
+        </FooterText2>
       </LandingFooter>
     </>
   );
