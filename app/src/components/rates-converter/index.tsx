@@ -67,6 +67,7 @@ const RatesCardComponent = () => {
   //payload state
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+  const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
   const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
 
   //useEffect to update dollar section states onselect
@@ -83,10 +84,10 @@ const RatesCardComponent = () => {
   //useEffect to update crypto section states onselect
   useEffect(() => {
     if (activeCryptoRateType === "crypto") {
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedTransformedCurrencyItem);
     } else if (activeCryptoRateType === "africa") {
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedCryptoItem);
     }
   }, [
@@ -124,11 +125,11 @@ const RatesCardComponent = () => {
   const handleSwitchCryptoRates = useCallback(() => {
     if (activeCryptoRateType === "crypto") {
       setCryptoActiveRateType("africa");
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedTransformedCurrencyItem);
     } else if (activeCryptoRateType === "africa") {
       setCryptoActiveRateType("crypto");
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedCryptoItem);
     }
   }, [
@@ -158,7 +159,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCurrencyRates();
-    }, 1000);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [currencyInputAmount, refetchCurrencyRates]);
 
@@ -171,7 +172,7 @@ const RatesCardComponent = () => {
   } = useQuery(CRYPTO_RATES_CONVERTER, {
     variables: {
       input: {
-        currency: currency,
+        currency: currency1,
       },
     },
   });
@@ -181,7 +182,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCryptoRates();
-    }, 1000);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [cryptoInputAmount, refetchCryptoRates]);
 
