@@ -36,19 +36,8 @@ const LoadWallet = () => {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
 
   const router = useRouter();
-<<<<<<< HEAD
   const { user } = useAuth();
   console.log("Current User: ", user);
-=======
-
-  const {
-    loading: currentUserLoading,
-    refetch: refetchCurrentUser,
-    data: currentUserData,
-  } = useQuery(GET_CURRENT_USER_QUERY, {
-    variables: {},
-  });
->>>>>>> 509907b5985eb33bf01bed2529b8554ef767c32d
 
   const [
     loadWithMpesa,

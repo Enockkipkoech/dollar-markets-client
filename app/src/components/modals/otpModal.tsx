@@ -43,8 +43,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const [isOtpSent, setIsOtpSent] = useState(false);
   const router = useRouter();
 
-  const router = useRouter();
-
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
   const [
