@@ -18,6 +18,8 @@ import { Box } from "@mui/material";
 import CommonButton from "@/components/commonBtn";
 import { useRouter } from "next/router";
 import Link from "next/link";
+import DisqusComments from "@/components/feeds/Disqus";
+
 
 const SingleFeed = () => {
   const router = useRouter();
@@ -165,6 +167,8 @@ const SingleFeed = () => {
               </Link>
             )}
           </Box>
+        {/* <DisqusComments post={item} /> */}
+
         </SingleContent>
       </SingleWrapper>
     </SingleFeedContainer>
