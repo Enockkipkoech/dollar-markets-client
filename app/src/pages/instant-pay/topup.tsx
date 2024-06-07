@@ -103,12 +103,7 @@ const Topup = () => {
 
   //get cookies
   const token = Cookies.get("token");
-<<<<<<< HEAD
-  const decoded = token ? jwtDecode(token) : null;
-  console.log("decoded", decoded);
-=======
   const decoded: any = token ? jwtDecode(token) : null;
->>>>>>> 5a4933ddd0a20126c284df423481fe5b20d9a5a1
 
   //get single ad
   const { data: SingleAd, refetch: refetchSingleAd } = useQuery(GET_SINGLE_AD, {
