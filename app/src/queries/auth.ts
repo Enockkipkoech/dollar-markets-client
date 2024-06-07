@@ -67,9 +67,29 @@ export const AUTH_VERIFY_QUERY = gql`
 `;
 
 export const UPDATE_USER_QUERY = gql`
-  mutation UpdateUserProfile($input: UserInput) {
-    updateUserProfile(data: $input) {
-      message
+  mutation UpdateUserProfile($input: UserUpdateInput!) {
+    updateProfile(data: $input) {
+      id
+      phone
+      phoneVerified
+      emailVerified
+      emailVerified
+      firstName
+      lastName
+      email
+      createdAt
+      photo
+      updatedAt
+      isActive
+      Subscription {
+        id
+        package
+        startDate
+        endDate
+        type
+        isActive
+      }
+      username
     }
   }
 `;
