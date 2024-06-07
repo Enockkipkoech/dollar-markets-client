@@ -66,10 +66,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           sx={{ display: "flex", alignItems: "left", width: "100%" }}
           onClick={() => router.push("/")}
         >
-          <FaChevronLeft style={{ color: "gray" }} />
+          <FaChevronLeft style={{ color: "gray", fontSize: "5" }} />
         </Box>
         <UserAvator>
-          <FaRegUser style={{ fontSize: "70" }} />
+          <FaRegUser style={{ fontSize: "50" }} />
         </UserAvator>
         <Box>
           <CommonInput
