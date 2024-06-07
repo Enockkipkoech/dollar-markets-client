@@ -1,23 +1,26 @@
 import React, { useState } from "react";
 import { Select, MenuItem, styled } from "@mui/material";
-
-const CurrencySelect = ({
-  selectData,
-  id,
-}: {
+interface CurrencySelectProps {
   selectData: any;
   id: string;
-}) => {
-  const [currency, setCurrency] = useState(selectData[0].code);
+  selectedCurrencyItem: any;
+  setSelectedCurrencyItem: any;
+}
 
+const CurrencySelect: React.FC<CurrencySelectProps> = ({
+  selectData,
+  id,
+  selectedCurrencyItem,
+  setSelectedCurrencyItem,
+}) => {
   const handleChange = (event) => {
-    setCurrency(event.target.value);
+    setSelectedCurrencyItem(event.target.value);
   };
 
   return (
-    <SelectItems id={id} value={currency} onChange={handleChange}>
-      {selectData.map((option) => (
-        <MenuItem key={option.code} value={option.code}>
+    <SelectItems id={id} value={selectedCurrencyItem} onChange={handleChange}>
+      {selectData.map((option, index) => (
+        <MenuItem key={option.index} value={option.code}>
           <img
             src={option.image}
             alt={option.code}

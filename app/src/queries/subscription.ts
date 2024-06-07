@@ -1,5 +1,19 @@
 import { gql } from '@apollo/client'
 
+// export const FEEDS_PLAN = gql`
+//   query Query {
+//     categories {
+//       id
+//       name
+//       posts {
+//         title
+//         author
+//         content
+//       }
+//     }
+//   }
+// `;
+
 export const FEEDS_PLAN = gql`
   query Categories {
     categories {
@@ -38,6 +52,11 @@ query Category($where: CategoryWhereUniqueInput) {
       content
       summary
       slug
+      media {
+        name
+        type
+        url
+      }
       link
       author
       status

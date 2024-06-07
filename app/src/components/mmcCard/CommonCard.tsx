@@ -4,8 +4,8 @@ import { Box, styled } from "@mui/material";
 interface CardProps {
   backgroundImage: string;
   mainText: string;
-  meetupText: string;
-  attendanceText: string;
+  meetupText?: string;
+  attendanceText?: string;
   image: string;
   attendance?: number;
   icon?: string;
@@ -86,15 +86,16 @@ const CardContainer = styled(Box)<{ backgroundImage: string }>(
 );
 
 export const HackathonCardContainer = styled(Box)(() => ({
-  Width: "331px",
+  Width: "90%",
   height: "180px",
   display: "flex",
   alignItems: "center",
-  justifyContent: "flex-end",
+  justifyContent: "center",
   flexDirection: "column",
   borderRadius: "20px",
-  border: "1px solid #F4F4F4",
+  border: "1px solid red",
   padding: "20px",
+  marginTop:"10px",
   gap: "15px",
   fontFamily: "Montserrat",
   color: "#FFFFFF",
@@ -130,7 +131,7 @@ const CommonCard: React.FC<CardProps> = ({
   icon,
 }) => {
   return (
-    <CardContainer backgroundImage={backgroundImage} sx={{}}>
+    <CardContainer backgroundImage={backgroundImage} sx={{padding:"3px"}}>
       <FlexRow>
         {icon && (
           <img
@@ -142,8 +143,8 @@ const CommonCard: React.FC<CardProps> = ({
         <span>{mainText}</span>
       </FlexRow>
       <span className="meetup-text">{meetupText}</span>
-      <FlexRow>
-        <img src={image} alt="img" style={{ width: "11px", height: "10px" }} />
+      <FlexRow sx={{padding:"0 4px"}}>
+        {/* <img src={image} alt="img" style={{ width: "11px", height: "10px" }} /> */}
         <span className="attendance-text">{attendance}</span>
         <span className="attendance-text">{attendanceText}</span>
       </FlexRow>

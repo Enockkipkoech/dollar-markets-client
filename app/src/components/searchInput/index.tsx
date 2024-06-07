@@ -48,6 +48,8 @@ const SearchInput = () => {
     refetch: refetchSubscriptions
   } = useQuery(FEEDS_PLAN);
 
+  console.log("subscriptionPlan", subscriptionPlan);
+
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
   };
@@ -55,10 +57,11 @@ const SearchInput = () => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
-console.log("first", subscriptionPlan?.categories)
 
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
+
+    console.log("categories", categories);
 
     if (activeTab === "All") {
       return categories;
@@ -71,7 +74,8 @@ console.log("first", subscriptionPlan?.categories)
     );
   };
 
-  console.log("first data", filteredData())
+  if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
+
   return (
     <SearchContainer>
       <SearchWrapper>
@@ -128,7 +132,7 @@ console.log("first", subscriptionPlan?.categories)
                 >
                   {item.name}
                 </span>
-                <Link href={`/feed/${item?.id}`}>
+                <Link href={`/feed/${item.id}`}>
                   <span className="see-text">See All</span>
                 </Link>
               </RowFlex>
@@ -148,11 +152,10 @@ console.log("first", subscriptionPlan?.categories)
                     }}
                   >
                     <CommonCard
-                      backgroundImage={item.backgroundImage}
-                      mainText={item.content}
-                      meetupText={item.summary}
+                      backgroundImage={item.media?.[0]?.url || "/grl.png"}
+                      mainText={item.title}
+                      meetupText={item.summary.slice(0, 70) + (item.summary.length > 70 ? "..." : "")}
                       image={item.image}
-                      attendance={item.attendance}
                       attendanceText={item.attendanceText}
                       icon={item.icon}
                     />
