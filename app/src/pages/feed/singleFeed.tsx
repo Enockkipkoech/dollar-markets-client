@@ -167,7 +167,7 @@ const SingleFeed = () => {
               </Link>
             )}
           </Box>
-        {/* <DisqusComments post={item} /> */}
+        <DisqusComments post={item} />
 
         </SingleContent>
       </SingleWrapper>
