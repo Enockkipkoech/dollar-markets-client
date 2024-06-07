@@ -300,7 +300,7 @@ const TableContent: React.FC<TableContentProps> = ({
   useEffect(() => {
     const interval = setInterval(() => {
       setIsSubscribed(
-        findActivePlan().isActive === false
+        findActivePlan()?.isActive === false
       );
     }, 1000);
     return () => clearInterval(interval);
