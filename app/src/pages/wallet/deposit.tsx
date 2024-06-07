@@ -5,7 +5,7 @@ import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import SelectModal from "@/components/modals/SelectModal";
 import { useMutation } from "@apollo/client";
 import {
