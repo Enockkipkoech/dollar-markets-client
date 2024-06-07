@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
+import React, { ChangeEvent, use, useEffect, useState } from "react";
 import {
   CountryBtn,
   FlexRow,
@@ -26,6 +26,8 @@ import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
 import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
+import { useAuth } from "@/context/AuthProvider";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 
 interface RateCategory {
   id: number;
@@ -263,6 +265,7 @@ const TableContent: React.FC<TableContentProps> = ({
 
   const router = useRouter();
 
+
   const {
     data: subsPlan,
     error: error,
@@ -272,21 +275,38 @@ const TableContent: React.FC<TableContentProps> = ({
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
-  console.log(
-    "subscriptionPlan",
-    subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status
-  );
+ 
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
+  });
+  const user = useAuth();
+// console.log("user3", currentUserData.currentUser.Subscription);
+
+function findActivePlan() {
+  let data =currentUserData.currentUser.Subscription;
+  // Use find to locate the first element where isActive is true
+  const activePlan = data.find(plan => plan.isActive === false);
+
+  // Check if an active plan was found, otherwise return null
+  return activePlan || null;
+}
+
+console.log("findActivePlan", findActivePlan());
+ 
 
   //refecthing the subscription plan, afeter every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      refetchingPlan();
       setIsSubscribed(
-        subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status === "Pending"
+        findActivePlan().isActive === false
       );
-    }, 1000);
+    }, 5000);
     return () => clearInterval(interval);
-  }, [refetchingPlan]);
+  }, [ currentUserData.currentUser.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
@@ -317,7 +337,7 @@ const TableContent: React.FC<TableContentProps> = ({
 
   return (
     <>
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} >
         <Table aria-label="simple table">
           <TableHead>
             <TableRow>
