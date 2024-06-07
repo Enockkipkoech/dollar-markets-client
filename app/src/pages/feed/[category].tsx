@@ -16,7 +16,7 @@ const CategoryContainer = styled(Box)(() => ({
   width: "100%",
   display: "flex",
   justifyContent: "center",
-  alignItems: "center",
+  alignItems: "center"
 }));
 
 const Wrapper = styled(Box)(() => ({
@@ -25,55 +25,37 @@ const Wrapper = styled(Box)(() => ({
   alignItems: "center",
   flexDirection: "column",
   marginTop: "1rem",
-  width: "100%",
+  width: "100%"
 }));
 
 const CategoryPage = ({ data }) => {
   const router = useRouter();
-  const { id } = router.query;
+  const categoryId= router.query.category;
+const {data:singleData, error, loading} = useQuery(SINGLE_FEED,
+  {
+    variables: {where: {id:categoryId}}
+  }
+);
+console.log(" categoryId", singleData)
 
-  const {
-    data: singleData,
-    error,
-    loading,
-  } = useQuery(SINGLE_FEED, {
-    variables: { where: { id } },
-  });
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
-
-  console.log(" categoryId", singleData);
-
-  const renderCategoryContent = (posts) => {
-    return posts.map((post) => (
-      <CommonCard
-        key={post.id}
-        backgroundImage={post.backgroundImage}
-        mainText={post.title}
-        meetupText={post.summary}
-        image={post.image}
-        attendance={post.attendance}
-        attendanceText={post.attendanceText}
-        icon={post.icon}
-      />
-    ));
-  };
 
   return (
     <DefaultLayout>
       <CategoryContainer>
         <Wrapper>
           <RowFlex>
-            <span className="heading">{singleData.category.name}</span>
+            <span className="heading">{categoryId}</span>
           </RowFlex>
           <ContainerWrapper sx={{ flexWrap: "wrap" }}>
-            {renderCategoryContent(singleData.category.posts)}
+            {/* {renderCategoryContent(category, filteredData)} */}
           </ContainerWrapper>
         </Wrapper>
       </CategoryContainer>
     </DefaultLayout>
   );
 };
+
+
 
 export default CategoryPage;
