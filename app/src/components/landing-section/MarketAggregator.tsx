@@ -299,10 +299,19 @@ const TableContent: React.FC<TableContentProps> = ({
   //refecthing the subscription plan, afeter every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
+<<<<<<< HEAD
       setIsSubscribed(findActivePlan()?.isActive === false);
     }, 5000);
     return () => clearInterval(interval);
   }, [currentUserData?.currentUser.Subscription, findActivePlan()]);
+=======
+      setIsSubscribed(
+        findActivePlan().isActive === false
+      );
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [ currentUserData?.currentUser.Subscription, findActivePlan()]);
+>>>>>>> 4ecb22d0557acc1e0a1a6f85e20877a474d96e67
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
