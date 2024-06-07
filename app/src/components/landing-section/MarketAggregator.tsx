@@ -304,9 +304,9 @@ console.log("findActivePlan", findActivePlan());
       setIsSubscribed(
         findActivePlan().isActive === false
       );
-    }, 5000);
+    }, 1000);
     return () => clearInterval(interval);
-  }, [ currentUserData.currentUser.Subscription, findActivePlan()]);
+  }, [ currentUserData?.currentUser.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {

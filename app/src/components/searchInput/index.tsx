@@ -61,6 +61,8 @@ const SearchInput = () => {
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
 
+    console.log("categories", categories);
+
     if (activeTab === "All") {
       return categories;
     }
@@ -72,7 +74,6 @@ const SearchInput = () => {
     );
   };
 
-  if (loadingSubscription) return <p>Loading...</p>;
   if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
 
   return (
@@ -151,11 +152,10 @@ const SearchInput = () => {
                     }}
                   >
                     <CommonCard
-                      backgroundImage={item.backgroundImage}
-                      mainText={item.content}
-                      meetupText={item.summary}
+                      backgroundImage={item.media?.[0]?.url || "/grl.png"}
+                      mainText={item.title}
+                      meetupText={item.summary.slice(0, 70) + (item.summary.length > 70 ? "..." : "")}
                       image={item.image}
-                      attendance={item.attendance}
                       attendanceText={item.attendanceText}
                       icon={item.icon}
                     />
