@@ -1,12 +1,13 @@
 import { useContext, useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { AuthContext } from "./authContext";
-
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import LoadingOverlay from "@/components/Loading/LoadingOverlay";
+import { AuthContext } from "./authContext";
+import { User } from "@/types/auth";
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<User | null>(null);
   const router = useRouter();
 
   const {
@@ -17,20 +18,23 @@ export const AuthProvider = ({ children }) => {
     variables: {},
   });
 
-
   useEffect(() => {
     if (currentUserData) {
       setUser(currentUserData.currentUser);
     }
-    const interval = setInterval(() => {
-      refetchCurrentUser();
-    }, 1000 * 60);
-    return () => clearInterval(interval);
-  }, [router]);
+  }, [currentUserData]);
 
-  return (
+  return currentUserLoading ? (
+    <LoadingOverlay />
+  ) : (
     <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return context;
+};

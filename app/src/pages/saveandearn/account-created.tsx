@@ -13,7 +13,7 @@ import {
 import { Box, Divider } from "@mui/material";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import ConfirmWithDrawModal from "@/components/modals/confirmWithdrawModal";
 import BalanceCard from "@/components/BalanceCard";
 import OptOutModal from "@/components/modals/optOutModal";
