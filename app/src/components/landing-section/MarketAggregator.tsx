@@ -1,10 +1,10 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
+import React, { ChangeEvent, use, useEffect, useState } from "react";
 import {
   CountryBtn,
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo
+  TimeTypo,
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -20,12 +20,14 @@ import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
   GET_RATE_PROVIDERS,
-  SUBSCRIPTION_PLAN
+  SUBSCRIPTION_PLAN,
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
 import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
+import { useAuth } from "@/context/AuthProvider";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 
 interface RateCategory {
   id: number;
@@ -62,31 +64,31 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const {
     data: rateCategories,
     loading: loadingCategories,
-    error: errorCategories
+    error: errorCategories,
   } = useQuery(GET_RATE_CATEGORIES);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates
+    error: errorRates,
   } = useQuery(GET_RATES_BY_CATEGORY, {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null
+    skip: activeRateCategoryId === null,
   });
 
   const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
     GET_RATE_PROVIDERS,
     {
       variables: { rateCategoryId: activeRateCategoryId },
-      skip: activeRateCategoryId === null
+      skip: activeRateCategoryId === null,
     }
   );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
   ];
 
   useEffect(() => {
@@ -157,7 +159,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             {Data.map((item) => (
@@ -187,14 +189,14 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                 onChange={handleCategoryChange}
                 inputProps={{
                   name: "category",
-                  id: "category-native"
+                  id: "category-native",
                 }}
                 sx={{
                   borderRadius: "5px",
                   width: "120px",
                   fontFamily: "Inter",
                   paddingLeft: "3px",
-                  fontSize: "13px"
+                  fontSize: "13px",
                 }}
               >
                 {categories ? (
@@ -204,7 +206,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                         key={rateCategory.id}
                         value={rateCategory.name}
                         style={{
-                          borderRadius: "3px"
+                          borderRadius: "3px",
                         }}
                       >
                         {rateCategory.name}
@@ -223,8 +225,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none"
-            }
+              display: "none",
+            },
           }}
         >
           {activeTab && (
@@ -251,13 +253,13 @@ export const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px"
+  gap: "2px",
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry
+  activeCountry,
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
 
@@ -266,33 +268,49 @@ const TableContent: React.FC<TableContentProps> = ({
   const {
     data: subsPlan,
     error: error,
-    refetch: refetchingPlan
+    refetch: refetchingPlan,
   } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
     return date.toLocaleDateString();
   };
-  console.log(
-    "subscriptionPlan",
-    subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status
-  );
+
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
+  });
+  const user = useAuth();
+  // console.log("user3", currentUserData.currentUser.Subscription);
+
+  function findActivePlan() {
+    let data = currentUserData?.currentUser.Subscription;
+    // Use find to locate the first element where isActive is true
+    const activePlan = data?.find((plan) => plan.isActive === false);
+
+    // Check if an active plan was found, otherwise return null
+    return activePlan || null;
+  }
+
+  console.log("findActivePlan", findActivePlan());
 
   //refecthing the subscription plan, afeter every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      refetchingPlan();
       setIsSubscribed(
-        subsPlan?.mySubscriptionPlans[0]?.fiatTransaction?.status === "Pending"
+        findActivePlan()?.isActive === false
       );
     }, 1000);
     return () => clearInterval(interval);
-  }, [refetchingPlan]);
+  }, [ currentUserData?.currentUser.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF"
+      rwanda: "RWF",
     };
     return countryCodes[countryName] || null;
   };
@@ -411,7 +429,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px"
+                        width: "100px",
                       }}
                     >
                       {row.name}
@@ -422,7 +440,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -432,7 +450,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -442,7 +460,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].monthlyChange}%
@@ -461,7 +479,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
@@ -482,7 +500,7 @@ const TableContent: React.FC<TableContentProps> = ({
             height: "120px",
             background:
               "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
-            borderRadius: "0px 0px 8px 8px"
+            borderRadius: "0px 0px 8px 8px",
           }}
         >
           <Button
@@ -496,7 +514,7 @@ const TableContent: React.FC<TableContentProps> = ({
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
-              textDecoration: "uppercase"
+              textDecoration: "uppercase",
             }}
           >
             Subscribe to see more

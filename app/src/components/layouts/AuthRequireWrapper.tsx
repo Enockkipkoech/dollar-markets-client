@@ -1,11 +1,10 @@
-import React, { useState } from "react";
-import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
-import { useQuery } from "@apollo/client";
-import Cookies from "js-cookie";
+import { useAuth } from "@/context/AuthProvider";
+import { useState } from "react";
+import OtpModal from "../modals/otpModal";
 import { Box, Typography } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
-import OtpModal from "@/components/modals/otpModal";
-import toast from "react-hot-toast";
+import Cookies from "js-cookie"
+
 interface DefaultLayoutProps {
   children: React.ReactNode;
 }
@@ -18,49 +17,47 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
-  const is_authenticated = Cookies.get("token");
-  const { data, loading, error } = useQuery(GET_CURRENT_USER_QUERY);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (!is_authenticated) {
-    // toast.error("You need to be logged in to access this page");
-    return (
-      <>
-        <OtpModal
-          isOtpModalOpen={open}
-          onClose={toggleDrawer(false)}
-          onOpen={toggleDrawer(true)}
-          phoneNumber={phoneNumber}
-          setPhoneNumber={setPhoneNumber}
-          OtpValue={OtpValue}
-          setOtpValue={setOtpValue}
-          ButtonTitle="Continue"
-        />
-        <Box
-          sx={{
-            width: "100%",
-            height: "80vh",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Box>
+  const { user } = useAuth();
+const user_id = Cookies.get("token")  
+  return (
+    <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+      {children}
+      {!user_id && (
+        <>
+          <OtpModal
+            isOtpModalOpen={open}
+            onClose={toggleDrawer(false)}
+            onOpen={toggleDrawer(true)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            OtpValue={OtpValue}
+            setOtpValue={setOtpValue}
+            ButtonTitle="Continue"
+          />
+          <Box
+            sx={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              backdropFilter: 'blur(5px)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'rgba(255, 255, 255, 0.3)',
+              pt:20
+            }}
+          >
             <Typography>You need to be logged in to access</Typography>
-            <BlueButton onClick={toggleDrawer(true)}>
-              Login
-            </BlueButton>
+            <BlueButton onClick={toggleDrawer(true)}>Login</BlueButton>
           </Box>
-        </Box>
-      </>
-    );
-  }
-  Cookies.set("currentUser", JSON.stringify(data?.currentUser));
-  return <>{children}</>;
+        </>
+      )}
+    </Box>
+  );
 };
 
 export default AuthRequireWrapper;
