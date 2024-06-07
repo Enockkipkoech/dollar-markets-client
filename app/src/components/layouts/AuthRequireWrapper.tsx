@@ -1,11 +1,9 @@
-import React, { useState } from "react";
-import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
-import { useQuery } from "@apollo/client";
-import Cookies from "js-cookie";
+import { useAuth } from "@/context/AuthProvider";
+import { useState } from "react";
+import OtpModal from "../modals/otpModal";
 import { Box, Typography } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
-import OtpModal from "@/components/modals/otpModal";
-import toast from "react-hot-toast";
+
 interface DefaultLayoutProps {
   children: React.ReactNode;
 }
@@ -18,15 +16,10 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
-  const is_authenticated = Cookies.get("token");
-  const { data, loading, error } = useQuery(GET_CURRENT_USER_QUERY);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  const { user } = useAuth();
 
-  if (!is_authenticated) {
-    // toast.error("You need to be logged in to access this page");
+  if (!user) {
     return (
       <>
         <OtpModal
@@ -51,15 +44,13 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
         >
           <Box>
             <Typography>You need to be logged in to access</Typography>
-            <BlueButton onClick={toggleDrawer(true)}>
-              Login
-            </BlueButton>
+            <BlueButton onClick={toggleDrawer(true)}>Login</BlueButton>
           </Box>
         </Box>
       </>
     );
   }
-  Cookies.set("currentUser", JSON.stringify(data?.currentUser));
+
   return <>{children}</>;
 };
 

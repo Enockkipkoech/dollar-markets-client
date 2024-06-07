@@ -10,7 +10,7 @@ import { useMutation } from "@apollo/client";
 import toast from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
 import Cookies from "js-cookie";
-import {useRouter} from "next/router";
+import { useRouter } from "next/router";
 
 interface OtpModalProps {
   isOtpModalOpen: boolean;
@@ -108,15 +108,12 @@ const OtpModal: React.FC<OtpModalProps> = ({
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
         onClose();
-        router.reload();
-      }, 2000);
+      }, 3000);
+      router.reload();
     } catch (error) {
-      const notify = () =>
-        toast.error(
-          authVerifyError?.message! ||
-            "An error occured, Please try again later"
-        );
-      notify();
+      toast.error(
+        authVerifyError?.message! || "An error occured, Please try again later"
+      );
     }
   };
 
