@@ -26,7 +26,6 @@ const SingleFeed = () => {
   const item = router.query;
 
   if (!item) {
-    return <div>Loading...</div>;
   }
 
   const handleGoBack = () => {
@@ -40,11 +39,7 @@ const SingleFeed = () => {
         <Chevron src="/LeftChevron.svg" alt="leftChevron" />
       </div>
       <BackgroundSection
-        backgroundImageUrl={
-          Array.isArray(item.backgroundImage)
-            ? item.backgroundImage[0]
-            : item.backgroundImage || ""
-        }
+        backgroundImageUrl={Array.isArray(item.media) ? item.media[0] : item.media || "/grl.png"}
       />
       <SingleWrapper>
         <SingleContent>

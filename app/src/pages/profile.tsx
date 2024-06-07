@@ -1,10 +1,15 @@
-import React from 'react'
-import UserProfile from '@/components/navbar/Profile'
+import React from "react";
+import UserProfile from "@/components/navbar/Profile";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import { useAuth } from "@/context/AuthProvider";
 
 const index = () => {
+  const { user } = useAuth();
   return (
-    <UserProfile />
-  )
-}
+    <AuthRequireWrapper>
+      <UserProfile currentUser={user} />
+    </AuthRequireWrapper>
+  );
+};
 
-export default index
+export default index;
