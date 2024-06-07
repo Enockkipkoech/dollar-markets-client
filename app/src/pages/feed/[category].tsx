@@ -11,28 +11,9 @@ import {
   SearchIconLeft, SearchIconRight, SearchBar,
   TabButton, TabContainer
 } from "@/styles/search-styles";
-import { HackathonCardContainer, EngagementContainer, EngagementText } from "@/components/mmcCard/CommonCard";
-import { ImageContainer } from "@/styles/landing-styles";
-import { TextContainer } from "@/styles/subscriptionStyles";
-import { RowFlex } from "@/styles/feeds-styles";
 import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
 import { MoneyCard, ProfileCard, MoneyTitle, MoneySubTitle } from "@/styles/pwa-styles";
 
-const CategoryContainer = styled(Box)(() => ({
-  width: "100%",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center"
-}));
-
-const Wrapper = styled(Box)(() => ({
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  flexDirection: "column",
-  marginTop: "1rem",
-  width: "100%"
-}));
 
 const CategoryPage = () => {
   const [activeTab, setActiveTab] = useState<string>("All");
@@ -44,6 +25,25 @@ const CategoryPage = () => {
     variables: { where: { id: categoryId } }
   });
 
+  const calculateTimeDifference = (createdAt) => {
+    const now = new Date();
+    const postDate = new Date(createdAt);
+    const difference = Math.floor((Number(now) - Number(postDate)) / 1000); // Difference in seconds
+  
+    const minutes = Math.floor(difference / 60);
+    const hours = Math.floor(difference / 3600);
+    const days = Math.floor(difference / 86400);
+  
+    if (days > 0) {
+      return `${days}d ago`;
+    } else if (hours > 0) {
+      return `${hours}h ago`;
+    } else if (minutes > 0) {
+      return `${minutes}m ago`;
+    } else {
+      return `Just now`;
+    }
+  };
   const getUniqueTopics = (posts: any[]) => {
     const topics = posts.map(post => post.topics);
     return ["All", ...new Set(topics)];
@@ -72,8 +72,10 @@ const CategoryPage = () => {
       return categories;
     }
     const query = searchQuery.trim().toLowerCase();
-    return categories.filter((item) =>
-      item.topics.toLowerCase().includes(query || activeTab.toLowerCase())
+    const filterBy = query !== "" ? query : activeTab.toLowerCase();
+
+    return categories.filter((item: any) =>
+      item.topics?.toLowerCase().includes(filterBy)
     );
   };
 
@@ -128,7 +130,9 @@ const CategoryPage = () => {
 
         {/* map the filteredData */}
         {filteredData().map((item:any, index:number) => (
-          <MoneyCard key={index} sx={{ boxShadow: 2, border: "1px solid white",marginBottom:"15px" }}>
+          <MoneyCard key={index} sx={{ boxShadow: 2, border: "1px solid white",marginBottom:"15px" }}
+          onClick={() => router.push({ pathname: "/feed/singleFeed", query: { ...item } })}
+          >
           <ProfileCard>
             <Box
               sx={{
@@ -175,7 +179,7 @@ const CategoryPage = () => {
                   fontFamily: "Montserrat"
                 }}
               >
-                25m ago
+                {calculateTimeDifference(item.createdAt)}
               </Box>
               <Box>
                 <SocialMediaFeed />

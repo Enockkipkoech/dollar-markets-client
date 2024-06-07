@@ -17,6 +17,7 @@ import Image from "next/image";
 import { Box } from "@mui/material";
 import CommonButton from "@/components/commonBtn";
 import { useRouter } from "next/router";
+import Link from "next/link";
 
 const SingleFeed = () => {
   const router = useRouter();
@@ -52,7 +53,7 @@ const SingleFeed = () => {
                 style={{ width: "13px", height: "13px" }}
               />
             )}
-            {item.mainText || "Google GDE Bootcamp"}
+            {item.topics || "Google GDE Bootcamp"}
           </SingleFeedTitle>
           <SingleFeedDetails>
             <FeedDetails>
@@ -75,11 +76,9 @@ const SingleFeed = () => {
             </FeedDetails>
           </SingleFeedDetails>
           <FeedData>
-            <FeedDataTitle>
-              About {item.mainText || "GDE Bootcamp"}
-            </FeedDataTitle>
+            <FeedDataTitle>About {item.title || "GDE Bootcamp"}</FeedDataTitle>
             <FeedText>
-              {item.description ||
+              {item.summary ||
                 `Lorem ipsum dolor sit amet consectetur. Sed integer am congue enim
               libero urna odio. In accumsan odio mauris nibh. Et elementum enim
               at enim montes aliquam elit pellentesque nulla. Eget urna turpis
@@ -95,7 +94,7 @@ const SingleFeed = () => {
                 fontSize: "11px"
               }}
             >
-              Organised by {item.organiser || "Google"}
+              Organised by {item.author || "Google"}
             </Box>
             <Box
               sx={{
@@ -158,8 +157,12 @@ const SingleFeed = () => {
               </Box>
             </Box>
           </FeedSocials>
-          <Box sx={{}}>
-            <CommonButton text="Attend" />
+          <Box>
+            {typeof item.link === "string" && (
+              <Link href={item.link} target="_blank">
+                <CommonButton text="Attend" />
+              </Link>
+            )}
           </Box>
         </SingleContent>
       </SingleWrapper>
