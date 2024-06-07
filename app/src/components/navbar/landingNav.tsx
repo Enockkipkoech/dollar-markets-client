@@ -19,9 +19,11 @@ const LandingNav = () => {
       }}
     >
       <LandingNavWrapper>
-        <img
+        <Image
           src="/logo2.svg"
           alt="logo"
+          width={0}
+          height={0}
           className="logo"
           onClick={() => router.push("/")}
         />

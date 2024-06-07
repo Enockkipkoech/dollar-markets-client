@@ -1,248 +1,233 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import CommonCard, { ContainerWrapper } from "@/components/mmcCard/CommonCard";
-import { Communitycard, RowFlex } from "@/styles/feeds-styles";
-import { Container, FlexRow } from "@/components/mmcCard/CommonCard";
+import { useQuery } from "@apollo/client";
+import { SINGLE_FEED } from "@/queries/subscription";
 import { Box, styled } from "@mui/material";
-import { CommonCardProps, CommunityCardProps } from "@/components/searchInput";
+import Image from "next/image";
+import SearchIcon from "../../../public/searchIcon.svg";
+import SearchBarIcon from "../../../public/searchBarIcon.svg";
+import {
+  SearchContainer,
+  SearchWrapper,
+  SearchBox,
+  SearchIconLeft,
+  SearchIconRight,
+  SearchBar,
+  TabButton,
+  TabContainer,
+} from "@/styles/search-styles";
+import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
+import {
+  MoneyCard,
+  ProfileCard,
+  MoneyTitle,
+  MoneySubTitle,
+} from "@/styles/pwa-styles";
+import { RowFlex } from "@/styles/feeds-styles";
 import DefaultLayout from "@/components/layouts";
-import Hackathon from "@/components/feeds/Hackathon";
-import { FaAlignJustify } from "react-icons/fa";
-import { Bootcamp } from "@/components/feeds/Bootcamp";
 
-const CategoryContainer = styled(Box)(() => ({
-  width: "100%",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center"
-}));
-
-const Wrapper = styled(Box)(() => ({
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  flexDirection: "column",
-  marginTop: "1rem",
-  width: "100%"
-}));
-
-const CategoryPage = ({ data }) => {
+const CategoryPage = () => {
+  const [activeTab, setActiveTab] = useState<string>("All");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const router = useRouter();
-  const { category } = router.query;
+  const categoryId = router.query.category;
 
-  const filteredData = data.filter((item: any) => item.category === category);
+  const {
+    data: singleData,
+    error,
+    loading,
+  } = useQuery(SINGLE_FEED, {
+    variables: { where: { id: categoryId } },
+  });
 
-  const renderCategoryContent = (category: any, data: any) => {
-    switch (category) {
-      // case "Software Dev":
-      // case "Bootcamps":
-      //   return <Hackathon data={data} />;
-      case "Software Dev":
-      case "Bootcamps":
-        return (
-          <div>
-            <div>search</div>
-            <div>
-              {data.map((item: any, index: any) => (
-                <Bootcamp key={index} item={item} />
-              ))}
-            </div>
-          </div>
-        );
+  const calculateTimeDifference = (createdAt) => {
+    const now = new Date();
+    const postDate = new Date(createdAt);
+    const difference = Math.floor((Number(now) - Number(postDate)) / 1000); // Difference in seconds
 
-      case "Digital Marketing":
-        return <Hackathon data={data} />;
+    const minutes = Math.floor(difference / 60);
+    const hours = Math.floor(difference / 3600);
+    const days = Math.floor(difference / 86400);
 
-      case "Communities":
-        return data.map((item: CommunityCardProps, index: number) => (
-          <Communitycard background={item.backgroundImage} key={index}>
-            <span className="sub-text">{item.subscribers}K+</span>
-            <span className="writers-text">{item.writers}</span>
-            <FlexRow>
-              <img
-                src={item.icon}
-                alt="img"
-                style={{ width: "11px", height: "10px" }}
-              />
-              <span className="writers-text">{item.members}</span>
-            </FlexRow>
-          </Communitycard>
-        ));
-      default:
-        return null;
+    if (days > 0) {
+      return `${days}d ago`;
+    } else if (hours > 0) {
+      return `${hours}h ago`;
+    } else if (minutes > 0) {
+      return `${minutes}m ago`;
+    } else {
+      return `Just now`;
     }
   };
+  const getUniqueTopics = (posts: any[]) => {
+    const topics = posts.map((post) => post.topics);
+    return ["All", ...new Set(topics)];
+  };
 
+  useEffect(() => {
+    if (singleData && singleData.category) {
+      const topics = getUniqueTopics(singleData.category.posts);
+      if (topics.length > 0) {
+        setActiveTab("All"); // Set "All" as the initial active tab
+      }
+    }
+  }, [singleData]);
+
+  const handleTabClick = (topic: string) => {
+    setActiveTab(topic);
+  };
+
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const filteredData = () => {
+    const categories = singleData?.category?.posts || [];
+    if (activeTab === "All") {
+      return categories;
+    }
+    const query = searchQuery.trim().toLowerCase();
+    const filterBy = query !== "" ? query : activeTab.toLowerCase();
+
+    return categories.filter((item: any) =>
+      item.topics?.toLowerCase().includes(filterBy)
+    );
+  };
+
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  const uniqueTopics = getUniqueTopics(singleData?.category?.posts || []);
+
+  // const handleCardClick = () => {
+  //   router.push({
+  //     pathname: "/feed/singleFeed",
+  //     query: { ...item }
+  //   });
+  // };
   return (
-    <DefaultLayout>
-      <CategoryContainer>
-        <Wrapper>
-          <RowFlex>
-            <span className="heading">{category}</span>
-          </RowFlex>
-          <ContainerWrapper sx={{ flexWrap: "wrap" }}>
-            {renderCategoryContent(category, filteredData)}
-          </ContainerWrapper>
-        </Wrapper>
-      </CategoryContainer>
+    <DefaultLayout pageTitle="Feeds">
+      <SearchContainer>
+        <SearchWrapper>
+          <SearchBox>
+            <SearchIconLeft
+              as={Image}
+              src={SearchIcon}
+              alt="Search Icon Left"
+              width={24}
+              height={24}
+            />
+            <SearchBar
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={handleSearchChange}
+            />
+            <SearchIconRight
+              as={Image}
+              src={SearchBarIcon}
+              alt="Search Icon Right"
+              width={24}
+              height={24}
+            />
+          </SearchBox>
+          <TabContainer>
+            {uniqueTopics.map((topic) => (
+              <TabButton
+                key={topic}
+                active={activeTab === topic}
+                onClick={() => handleTabClick(topic)}
+              >
+                {topic}
+              </TabButton>
+            ))}
+          </TabContainer>
+
+          {/* Conditionally render activeTab */}
+          {activeTab !== "All" && (
+            <RowFlex>
+              <span
+                className="heading"
+                style={{
+                  textTransform: "capitalize",
+                }}
+              >
+                {activeTab}
+              </span>
+            </RowFlex>
+          )}
+
+          {/* map the filteredData */}
+          {filteredData().map((item: any, index: number) => (
+            <Box key={index}>
+              <MoneyCard
+                sx={{
+                  boxShadow: 2,
+                  border: "1px solid white",
+                  marginBottom: "15px",
+                }}
+                onClick={() =>
+                  router.push({
+                    pathname: "/feed/singleFeed",
+                    query: { ...item },
+                  })
+                }
+              >
+                {/* <Box>{activeTab}</Box> */}
+                <ProfileCard>
+                  <Box
+                    sx={{
+                      borderRadius: "10%",
+                      overflow: "hidden",
+                      width: 100,
+                      height: 120,
+                    }}
+                  >
+                    {/* <Image src={Crypto} height={120} width={100} alt="person" /> */}
+                  </Box>
+                </ProfileCard>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                    maxWidth: "220px",
+                  }}
+                >
+                  <MoneyTitle>
+                    <span className="currency-earn">{item.title}</span>:
+                  </MoneyTitle>
+                  <MoneySubTitle>{item.content}</MoneySubTitle>
+                  <MoneySubTitle>{item.summary}</MoneySubTitle>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      pt: "5px",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        color: "#707070",
+                        fontSize: "10px",
+                        fontFamily: "Montserrat",
+                      }}
+                    >
+                      {calculateTimeDifference(item.createdAt)}
+                    </Box>
+                    <Box>
+                      <SocialMediaFeed />
+                    </Box>
+                  </Box>
+                </Box>
+              </MoneyCard>
+            </Box>
+          ))}
+        </SearchWrapper>
+      </SearchContainer>
     </DefaultLayout>
   );
 };
-
-// This function gets called at build time on server-side.
-export async function getStaticPaths() {
-  const paths = [
-    "Software Dev",
-    "Digital Marketing",
-    "Bootcamps",
-    "Communities"
-  ].map((category) => ({
-    params: { category }
-  }));
-
-  return { paths, fallback: false };
-}
-
-// This function gets called at build time on server-side.
-export async function getStaticProps() {
-  // Fecthing data from the end point given
-
-  const data = [
-    {
-      id: 1,
-      name: "Web Development",
-      category: "Software Dev",
-      backgroundImage: "/grl.png",
-      mainText: "LSM MENTORS",
-      meetupText: "Meetup",
-      image: "/people.png",
-      attendance: 112,
-      attendanceText: "Attending"
-    },
-    {
-      id: 2,
-      name: "Web Development",
-      category: "Software Dev",
-      backgroundImage: "/grl.png",
-      mainText: "Ngeni MENTORS",
-      meetupText: "Meetup",
-      image: "/people.png",
-      attendance: 50,
-      attendanceText: "Attending"
-    },
-    {
-      id: 3,
-      name: "Web Development",
-      category: "Software Dev",
-      backgroundImage: "/grl.png",
-      mainText: "LSM MENTORS",
-      meetupText: "Meetup",
-      image: "/people.png",
-      attendance: 113,
-      attendanceText: "Attending"
-    },
-    {
-      id: 4,
-      name: "Web Development",
-      category: "Software Dev",
-      backgroundImage: "/grl.png",
-      mainText: "LSM MENTORS",
-      meetupText: "Meetup",
-      image: "/people.png",
-      attendance: 114,
-      attendanceText: "Attending"
-    },
-    {
-      id: 5,
-      name: "Bootcamps",
-      category: "Bootcamps",
-      backgroundImage: "/cod.png",
-      mainText: "GDE Flutter",
-      meetupText: "Bootcamp",
-      image: "/people.png",
-      attendance: 112,
-      attendanceText: "Attending",
-      icon: "/google.png"
-    },
-    {
-      id: 6,
-      name: "Bootcamps",
-      category: "Bootcamps",
-      backgroundImage: "/bry.png",
-      mainText: "Binance P2P",
-      meetupText: "Bootcamp",
-      image: "/people.png",
-      attendance: 112,
-      attendanceText: "Attending",
-      icon: "/google.png"
-    },
-    {
-      id: 7,
-      name: "Bootcamps",
-      category: "Bootcamps",
-      backgroundImage: "/cod.png",
-      mainText: "GDE Flutter",
-      meetupText: "Bootcamp",
-      image: "/people.png",
-      attendance: 112,
-      attendanceText: "Attending",
-      icon: "/google.png"
-    },
-    {
-      id: 8,
-      name: "Bootcamps",
-      category: "Bootcamps",
-      backgroundImage: "/bry.png",
-      mainText: "Binance P2P",
-      meetupText: "Bootcamp",
-      image: "/people.png",
-      attendance: 112,
-      attendanceText: "Attending",
-      icon: "/google.png"
-    },
-    {
-      id: 9,
-      name: "Communities",
-      category: "Communities",
-      backgroundImage: "#E0533D",
-      subscribers: 3.2,
-      writers: "Writers",
-      icon: "/people.png",
-      members: "Members"
-    },
-    {
-      id: 10,
-      name: "Communities",
-      category: "Communities",
-      backgroundImage: "#377CC8",
-      subscribers: 3.2,
-      writers: "Writers",
-      icon: "/people.png",
-      members: "Members"
-    },
-    {
-      id: 11,
-      name: "Communities",
-      category: "Communities",
-      backgroundImage: "#E0533D",
-      subscribers: 3.2,
-      writers: "Writers",
-      icon: "/people.png",
-      members: "Members"
-    },
-    {
-      id: 12,
-      name: "Communities",
-      category: "Communities",
-      backgroundImage: "#377CC8",
-      subscribers: 3.2,
-      writers: "Writers",
-      icon: "/people.png",
-      members: "Members"
-    }
-  ];
-
-  return { props: { data } };
-}
 
 export default CategoryPage;
