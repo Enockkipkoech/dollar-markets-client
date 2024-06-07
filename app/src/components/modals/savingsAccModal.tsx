@@ -24,6 +24,7 @@ const SavingsAccModal: React.FC<SavingsAccModalProps> = ({
       disableSwipeToOpen={true}
       onClose={onClose}
       onOpen={onOpen}
+      disableSwipeToOpen={true}
       ModalProps={{
         keepMounted: true,
       }}
