@@ -8,9 +8,10 @@ type Field = {
 
 type Props = {
   fields: Field[];
+  handleChangeUserInfo: (e) => void;
 };
 
-const CommonInput = ({ fields }: Props) => {
+const CommonInput = ({ fields, handleChangeUserInfo }: Props) => {
   return (
     <Box>
       <Box
@@ -30,14 +31,16 @@ const CommonInput = ({ fields }: Props) => {
             id={`outlined-${field.name}-input`}
             label={field.name.charAt(0).toUpperCase() + field.name.slice(1)}
             type="text"
+            name={field.name}
             autoComplete={field.name}
-            defaultValue={field.value}
+            value={field.value}
+            onChange={handleChangeUserInfo}
             sx={{
               width: "100%",
               mt: 2,
               borderRadius: "10px",
               "& .MuiInputBase-input::placeholder": {
-                fontFamily: "Inter", 
+                fontFamily: "Inter",
               },
             }}
           />
