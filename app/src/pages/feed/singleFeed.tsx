@@ -17,13 +17,15 @@ import Image from "next/image";
 import { Box } from "@mui/material";
 import CommonButton from "@/components/commonBtn";
 import { useRouter } from "next/router";
+import Link from "next/link";
+import DisqusComments from "@/components/feeds/Disqus";
+
 
 const SingleFeed = () => {
   const router = useRouter();
   const item = router.query;
 
   if (!item) {
-    return <div>Loading...</div>;
   }
 
   const handleGoBack = () => {
@@ -33,14 +35,11 @@ const SingleFeed = () => {
   return (
     <SingleFeedContainer>
       <div onClick={handleGoBack}>
+        {/* color should be changed to atleast black */}
         <Chevron src="/LeftChevron.svg" alt="leftChevron" />
       </div>
       <BackgroundSection
-        backgroundImageUrl={
-          Array.isArray(item.backgroundImage)
-            ? item.backgroundImage[0]
-            : item.backgroundImage || ""
-        }
+        backgroundImageUrl={Array.isArray(item.media) ? item.media[0] : item.media || "/grl.png"}
       />
       <SingleWrapper>
         <SingleContent>
@@ -52,7 +51,7 @@ const SingleFeed = () => {
                 style={{ width: "13px", height: "13px" }}
               />
             )}
-            {item.mainText || "Google GDE Bootcamp"}
+            {item.topics || "Google GDE Bootcamp"}
           </SingleFeedTitle>
           <SingleFeedDetails>
             <FeedDetails>
@@ -75,11 +74,9 @@ const SingleFeed = () => {
             </FeedDetails>
           </SingleFeedDetails>
           <FeedData>
-            <FeedDataTitle>
-              About {item.mainText || "GDE Bootcamp"}
-            </FeedDataTitle>
+            <FeedDataTitle> {item.title || "GDE Bootcamp"}</FeedDataTitle>
             <FeedText>
-              {item.description ||
+              {item.content ||
                 `Lorem ipsum dolor sit amet consectetur. Sed integer am congue enim
               libero urna odio. In accumsan odio mauris nibh. Et elementum enim
               at enim montes aliquam elit pellentesque nulla. Eget urna turpis
@@ -95,7 +92,7 @@ const SingleFeed = () => {
                 fontSize: "11px"
               }}
             >
-              Organised by {item.organiser || "Google"}
+              Written By: {item.author || "Google"}
             </Box>
             <Box
               sx={{
@@ -158,9 +155,15 @@ const SingleFeed = () => {
               </Box>
             </Box>
           </FeedSocials>
-          <Box sx={{}}>
-            <CommonButton text="Attend" />
+          <Box>
+            {typeof item.link === "string" && (
+              <Link href={item.link} target="_blank">
+                <CommonButton text="Attend" />
+              </Link>
+            )}
           </Box>
+        <DisqusComments post={item} />
+
         </SingleContent>
       </SingleWrapper>
     </SingleFeedContainer>
