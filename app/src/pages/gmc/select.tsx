@@ -190,7 +190,7 @@ function Select() {
           {article_data.map((item, index) => {
             return (
               <>
-                <LandingCardContainer key={index}>
+                <LandingCardContainer key={index} onClick={() => router.push(item.lnk)}>
                   <Image
                     src={item.image}
                     alt="profile"
@@ -244,7 +244,7 @@ function Select() {
                         },
                       }}
                       onClick={() => {
-                        router.push("/instant-pay/ip2p");
+                        router.push(item.lnk);
                       }}
                     >
                       View More

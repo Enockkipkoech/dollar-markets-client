@@ -3,7 +3,7 @@ import {
   SubRow,
   SubscriptionContainer,
   SubscriptionWrapper,
-  TextContainer
+  TextContainer,
 } from "@/styles/subscriptionStyles";
 import { Box, CircularProgress } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
@@ -38,8 +38,8 @@ const Subscription = () => {
     try {
       const response = await paymentData({
         variables: {
-          data: { payment_method: paymentMethod, phone: String(phone) }
-        }
+          data: { payment_method: paymentMethod, phone: String(phone) },
+        },
       });
 
       console.log("response", response);
