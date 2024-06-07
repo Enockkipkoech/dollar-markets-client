@@ -42,9 +42,10 @@ const Subscription = () => {
         },
       });
 
+      console.log("response", response);
       if (response.data.subscribeToPlan.status === "success") {
-        toast.success("Wait for Mpesa pop up", {
-          duration: 5000,
+        toast.success("Wait for Mpesa pop up then enter your pin", {
+          duration: 5000
         });
 
         // Simulating a delay to represent pending status, if needed
@@ -77,7 +78,11 @@ const Subscription = () => {
               <Box
                 sx={{
                   display: "flex",
+<<<<<<< HEAD
                   gap: "10px",
+=======
+                  gap: "10px"
+>>>>>>> 86163029c07355d7da862ec6558419010c8ef0a4
                 }}
               >
                 <span className="dollar-cut">$9.99</span>
@@ -105,7 +110,11 @@ const Subscription = () => {
                 color: "#fff",
                 fontWeight: "500",
                 marginTop: "20px",
+<<<<<<< HEAD
                 cursor: "pointer",
+=======
+                cursor: "pointer"
+>>>>>>> 86163029c07355d7da862ec6558419010c8ef0a4
               }}
             >
               {isLoading ? (
