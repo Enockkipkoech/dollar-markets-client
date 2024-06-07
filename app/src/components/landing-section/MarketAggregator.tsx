@@ -288,7 +288,7 @@ const TableContent: React.FC<TableContentProps> = ({
   function findActivePlan() {
     let data = currentUserData?.currentUser.Subscription;
     // Use find to locate the first element where isActive is true
-    const activePlan = data?.find((plan) => plan.isActive === false);
+    const activePlan = data?.find((plan) => plan.isActive === true);
 
     // Check if an active plan was found, otherwise return null
     return activePlan || null;
@@ -300,7 +300,7 @@ const TableContent: React.FC<TableContentProps> = ({
   useEffect(() => {
     const interval = setInterval(() => {
       setIsSubscribed(
-        findActivePlan()?.isActive === false
+        findActivePlan()?.isActive === true
       );
     }, 1000);
     return () => clearInterval(interval);
