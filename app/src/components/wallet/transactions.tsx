@@ -7,10 +7,12 @@ import {
   TableCell,
   TableContainer,
   Paper,
+  Typography,
 } from "@mui/material";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 import { Transaction } from "../../types/payment";
+import { formattedNumber } from "@/utils";
 
 // create prop types for
 interface TransactionsTableProps {
@@ -24,6 +26,22 @@ const TransactionsTable = ({
   isError,
   transactions,
 }: TransactionsTableProps) => {
+  const getStatusColor = (status) => {
+    switch (status) {
+      case "Pending":
+        return "lightyellow";
+      case "Completed":
+        return "lightgreen";
+      case "Failed":
+        return "lightcoral";
+      case "Cancelled":
+        return "lightgray";
+      default:
+        return "white";
+    }
+  };
+
+  // TODO: handle pagination
   return (
     <TableContainer component={Paper} style={{ overflowX: "auto" }}>
       <Table>
@@ -53,8 +71,21 @@ const TransactionsTable = ({
               <TableRow key={transaction.id}>
                 <TableCell>{index + 1}</TableCell>
                 <TableCell>{transaction.type}</TableCell>
-                <TableCell>{`${transaction?.fiat?.symbol} ${transaction.amount} `}</TableCell>
-                <TableCell>{transaction.status}</TableCell>
+                <TableCell>{`${transaction?.fiat?.symbol} ${formattedNumber(
+                  transaction.amount
+                )} `}</TableCell>
+                <TableCell>
+                  <Typography
+                    sx={{
+                      backgroundColor: getStatusColor(transaction.status),
+                      padding: "2px",
+                      borderRadius: "5px",
+                      textAlign: "center",
+                    }}
+                  >
+                    <span>{transaction.status}</span>
+                  </Typography>
+                </TableCell>
               </TableRow>
             ))
           )}
