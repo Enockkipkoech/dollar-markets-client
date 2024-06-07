@@ -195,6 +195,7 @@ export const CREATE_TRANSACTION_MUTATION = gql`
         receiverAddress
         amount
         amountReceived
+        quantity
         fiat {
           id
         }
@@ -212,6 +213,9 @@ export const CREATE_TRANSACTION_MUTATION = gql`
         note
         createdAt
         updatedAt
+        ad {
+          id
+        }
       }
     }
   }
