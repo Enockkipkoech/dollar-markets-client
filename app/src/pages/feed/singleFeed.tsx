@@ -34,6 +34,7 @@ const SingleFeed = () => {
   return (
     <SingleFeedContainer>
       <div onClick={handleGoBack}>
+        {/* color should be changed to atleast black */}
         <Chevron src="/LeftChevron.svg" alt="leftChevron" />
       </div>
       <BackgroundSection
