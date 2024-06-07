@@ -48,6 +48,8 @@ const SearchInput = () => {
     refetch: refetchSubscriptions
   } = useQuery(FEEDS_PLAN);
 
+  console.log("subscriptionPlan", subscriptionPlan);
+
   const handleTabClick = (tab: React.SetStateAction<string>) => {
     setActiveTab(tab);
   };
