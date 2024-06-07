@@ -11,7 +11,7 @@ export const SearchContainer = styled(Box)(() => ({
   alignItems: "center",
   width: "100%",
   height: "100%",
-  marginTop: "1rem",
+  paddingTop: "2px",
   fontFamily: "Montserrat"
 }));
 
