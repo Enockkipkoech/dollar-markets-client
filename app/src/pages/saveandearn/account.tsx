@@ -1,7 +1,7 @@
 import BalanceCard from "@/components/BalanceCard";
 import DefaultLayout from "@/components/layouts";
 import SavingsAccModal from "@/components/modals/savingsAccModal";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import { Box, Button } from "@mui/material";
 import React, { useState } from "react";
 
