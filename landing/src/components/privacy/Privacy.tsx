@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import HeadMetaData from "../headMetadata";
 import TopNavbar from "../navbar/topNavbar";
+import Image from "next/image";
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -60,11 +61,12 @@ const Privacy = () => {
                 color: "#555555",
               }}
             >
-              This Privacy Policy outlines how Dollar App
-              ('we', 'us', 'our') collects, uses, stores, and protects your
-              information when you use our services through the website [Website
-              URL] and its related services ('Service'). By using our Service,
-              you consent to the data practices described in this policy.
+              This Privacy Policy outlines how Dollar App (&apos;we&apos;,
+              &apos;us&apos;, &apos;our&apos;) collects, uses, stores, and
+              protects your information when you use our services through the
+              website [Website URL] and its related services
+              (&apos;Service&apos;). By using our Service, you consent to the
+              data practices described in this policy.
             </span>
           </Box>
           <Box>
@@ -297,7 +299,7 @@ const Privacy = () => {
       </AboutContainer>
       <LandingFooter>
         <FooterFlexRow>
-          <img src="/Logo.svg" alt="logo" />
+          <Image src="/Logo.svg" alt="logo" width={76} height={24.25} />
           <FooterFlexColumn>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
@@ -331,11 +333,11 @@ const Privacy = () => {
         <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
           {/* links */}
           <Link href="https://facebook.com" target="_blank">
-            <img src="/socio-icons/facebook.svg" alt="logo" />
+            <Image src="/socio-icons/facebook.svg" alt="logo" width={16} height={16}/>
           </Link>
-          <img src="/socio-icons/insta.svg" alt="logo" />
-          <img src="/socio-icons/x.svg" alt="logo" />
-          <img src="/socio-icons/youtube.svg" alt="logo" />
+          <Image src="/socio-icons/insta.svg" alt="logo" width={16} height={16}/>
+          <Image src="/socio-icons/x.svg" alt="logo" width={16} height={16}/>
+          <Image src="/socio-icons/youtube.svg" alt="logo" width={16} height={16}/>
         </FooterFlexRow>
         <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
         <FooterText>

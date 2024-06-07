@@ -42,7 +42,6 @@ const Subscription = () => {
         }
       });
 
-      console.log("response", response);
 
       if (response.data.subscribeToPlan.status === "success") {
         toast.success("Wait for Mpesa pop up", {
@@ -53,7 +52,6 @@ const Subscription = () => {
         setTimeout(() => {
           setIsLoading(false);
           router.push("/landing/singleProduct");
-          console.log("Subscription successful!", response.data);
         }, 5000); // Adjust the delay as necessary
       } else if (response.data.subscribeToPlan.status !== "success") {
         toast.error(response.data.subscribeToPlan.msg);
