@@ -84,11 +84,27 @@ export const LOAD_WALLET_WITH_MPESA = gql`
 `;
 
 export const LOAD_WALLET_WITH_CARD = gql`
-  mutation LoadWalletWithCard($data: LoadFiatWalletWithCardInput!) {
+  mutation LoadFiatWalletWithCard($data: LoadFiatWalletWithCardInput!) {
     loadFiatWalletWithCard(data: $data) {
       status
       msg
       token
+      user {
+        id
+        phone
+        firstName
+        lastName
+        email
+      }
+    }
+  }
+`;
+
+export const FIAT_WALLET_SEND_MONEY = gql`
+  mutation FiatWalletSendMoney($data: FiatWalletSendMoneyInput!) {
+    fiatWalletSendMoney(data: $data) {
+      msg
+      status
     }
   }
 `;
