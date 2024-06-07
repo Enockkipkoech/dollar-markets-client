@@ -113,12 +113,16 @@ export const LandingWrapper2 = styled(Box)(() => ({
   width: "100vw",
   height: "100vh",
   position: "relative",
-  backgroundImage: "url(/bh1.png)",
+  backgroundImage: "url(/bgn.png)",
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
   backgroundSize: "cover",
   "@media (max-width: 768px)": {
-    height: "100vh",
+    backgroundImage: "url(/pbg.png)",
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "center",
+    backgroundSize: "cover",
+    height: "90vh",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -140,15 +144,16 @@ export const LandingWrapper3 = styled(Box)(() => ({
   margin: "auto",
   zIndex: 2,
   overflow: "hidden",
-  background: "inherit",
-  // backgroundColor: "#09154D",
+  backgroundColor: "#06080F",
   "@media (max-width: 768px)": {
     width: "100vw",
-    padding: "2.5rem",
+    padding: "2.7rem",
     overflow: "hidden",
     height: "10vh",
     alignItems: "center",
     justifyContent: "center",
+    display: "flex",
+
   },
 }));
 
@@ -429,7 +434,7 @@ export const LandingFooter = styled(Box)(() => ({
     alignItems: "start",
     justifyContent: "start",
     width: "100%",
-    marginTop: "20px",
+    // marginTop: "20px",
     height: "auto",
     fontFamily: "Inter",
     padding: "20px",
@@ -444,14 +449,48 @@ export const FooterFlexRow = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   width: "auto%",
-  gap: "50px",
+  // gap: "50px",
+
+  "@media (max-width: 768px)": {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    width: "100%",
+    // gap: "20px",
+  },
+}));
+
+export const FooterFlexRow4 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "center",
+  alignItems: "center",
+  width: "auto%",
+  // gap: "50px",
 
   "@media (max-width: 768px)": {
     display: "flex",
     flexDirection: "row",
     alignItems: "start",
     width: "100%",
-    gap: "20px",
+    // gap: "20px",
+  },
+}));
+
+export const FooterFlexRow5 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "center",
+  alignItems: "center",
+  width: "auto%",
+  // gap: "50px",
+
+  "@media (max-width: 768px)": {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "start",
+    width: "100%",
+    // gap: "20px",
   },
 }));
 
@@ -494,8 +533,8 @@ export const FooterFlexRow3 = styled(Box)(() => ({
     alignItems: "start",
     width: "100%",
     gap: "20px",
-    position: "none",
-    marginRight: "-10%",
+    position: "relative",
+    marginRight: "-20%",
     marginTop: "0",
   },
 }));
@@ -610,7 +649,7 @@ export const FooterFlexColumn = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "start",
     justifyContent: "start",
-    gap: "10px",
+    // gap: "10px",
     width: "100%",
   },
 }));
@@ -722,15 +761,13 @@ export const Wrapper3 = styled(Box)(() => ({
   height: "auto",
   marginTop: "40px",
   gap: "20px",
-  // border: "1px solid red",
-
 
   "@media (max-width: 768px)": {
     width: "100vw",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    gap:"10px",
+    gap: "10px",
   },
 }));
 
@@ -878,3 +915,5 @@ export const Grid5 = styled(Box)(() => ({
   gap: "10px",
   textAlign: "start",
 }));
+
+
