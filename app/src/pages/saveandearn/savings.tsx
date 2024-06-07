@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { Box, Button } from "@mui/material";
 import SavingsAccModal from "@/components/modals/savingsAccModal";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import BalanceCard from "@/components/BalanceCard";
 
 const OtherModals = () => {

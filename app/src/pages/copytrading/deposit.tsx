@@ -8,7 +8,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 //input to display numbers with commas

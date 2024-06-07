@@ -4,14 +4,11 @@ import {
   IconAndTextWrapper,
 } from "@/styles/navbar-styles/navstyles";
 import {
-  EarnIcon,
   ExploreIcon,
   FXDataIcon,
   GmcIcon,
   HomeIcon,
   MmcIcon,
-  SocialsIcon,
-  WalletIcon,
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
 
