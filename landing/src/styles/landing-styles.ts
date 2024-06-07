@@ -13,7 +13,7 @@ export const LandingWrapper = styled(Box)(() => ({
     fontSize: "50px",
     fontWeight: "700",
     color: "#FFFFFF",
-    textAlign: "start",
+    textAlign: "center",
     marginTop: "20px",
     fontFamily: "Integral CF",
   },
@@ -38,7 +38,7 @@ export const LandingWrapper = styled(Box)(() => ({
     fontSize: "16px",
     fontWeight: "600",
     color: "#FFFFFF",
-    textAlign: "start",
+    textAlign: "center",
     margin: "10px 0",
     fontFamily: "Montserrat",
     text: "Bold",
@@ -73,7 +73,7 @@ export const LandingWrapper = styled(Box)(() => ({
   },
   "@media (max-width: 768px)": {
     h1: {
-      fontSize: "24px",
+      fontSize: "22px",
       fontWeight: "700",
       color: "#FFFFFF",
       textAlign: "center",
@@ -93,7 +93,7 @@ export const LandingWrapper = styled(Box)(() => ({
     },
 
     ".landing-header-text": {
-      fontSize: "12px",
+      fontSize: "13px",
       fontWeight: "600",
       color: "#FFFFFF",
       textAlign: "center",
@@ -105,22 +105,25 @@ export const LandingWrapper = styled(Box)(() => ({
 }));
 
 export const LandingWrapper2 = styled(Box)(() => ({
-  backgroundColor: "#09154D",
+  // backgroundColor: "#09154D",
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
   justifyContent: "center",
   width: "100vw",
-  height: "80vh",
+  height: "100vh",
   position: "relative",
+  backgroundImage: "url(/bh1.png)",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "center",
+  backgroundSize: "cover",
   "@media (max-width: 768px)": {
-    height: "67vh",
+    height: "100vh",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-  borderRadius: "20px",
-
+    borderRadius: "20px",
   },
 }));
 
@@ -138,10 +141,10 @@ export const LandingWrapper3 = styled(Box)(() => ({
   zIndex: 2,
   overflow: "hidden",
   background: "inherit",
-  backgroundColor: "#09154D",
+  // backgroundColor: "#09154D",
   "@media (max-width: 768px)": {
     width: "100vw",
-    padding: "1rem",
+    padding: "2.5rem",
     overflow: "hidden",
     height: "10vh",
     alignItems: "center",
@@ -232,8 +235,8 @@ export const LandingButton3 = styled("button")(() => ({
   alignItems: "center",
   justifyContent: "center",
   backgroundColor: "#0063F5",
-  width: "100px",
-  marginLeft: "80%",
+  width: "200px",
+  marginLeft: "70%",
   position: "absolute",
   height: "40px",
   borderRadius: "5px",
@@ -245,10 +248,9 @@ export const LandingButton3 = styled("button")(() => ({
   fontWeight: "600",
   "@media (max-width: 768px)": {
     display: "flex",
-    marginBottom: "53px",
     width: "120px",
     textAlign: "center",
-    marginLeft: "60%",
+    marginLeft: "55%",
   },
 }));
 
@@ -701,6 +703,7 @@ export const Wrapper2 = styled(Box)(() => ({
   width: "70vw",
   height: "auto",
   padding: "5% 0",
+
   "@media (max-width: 768px)": {
     width: "100vw",
     flexDirection: "column",
@@ -713,17 +716,21 @@ export const Wrapper2 = styled(Box)(() => ({
 export const Wrapper3 = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  alignItems: "flex-start",
+  alignItems: "center",
   justifyContent: "center",
-  width: "70vw",
+  width: "100vw",
   height: "auto",
   marginTop: "40px",
+  gap: "20px",
+  // border: "1px solid red",
+
 
   "@media (max-width: 768px)": {
     width: "100vw",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    gap:"10px",
   },
 }));
 

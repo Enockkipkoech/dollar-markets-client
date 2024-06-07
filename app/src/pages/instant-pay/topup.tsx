@@ -13,7 +13,7 @@ import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
-import SuccessModal from "@/components/modals/successModal";
+import SuccessModal from "@/components/modals/SuccessModal";
 import SelectPaymentMethodModalProps, {
   PaymentMethodProps,
 } from "@/components/modals/selectPaymentMethodsModal";

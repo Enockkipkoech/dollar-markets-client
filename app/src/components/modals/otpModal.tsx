@@ -41,6 +41,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
   const [isOtpSent, setIsOtpSent] = useState(false);
+  const router = useRouter();
 
   const router = useRouter();
 
@@ -112,20 +113,15 @@ const OtpModal: React.FC<OtpModalProps> = ({
       }, 3000);
       router.reload();
     } catch (error) {
-      const notify = () =>
-        toast.error(
-          authVerifyError?.message! ||
-            "An error occured, Please try again later"
-        );
-      notify();
+      toast.error(
+        authVerifyError?.message! || "An error occured, Please try again later"
+      );
     }
   };
 
   const handlePasteOtp = async () => {
     try {
-      console.log("=-=-");
       const text = await navigator.clipboard.readText();
-      console.log(text, "=-=-");
       if (text.length === 6 && /^\d+$/.test(text)) {
         setOtpValue(text);
         text.split("").forEach((char: any, index: any) => {
@@ -223,8 +219,6 @@ const OtpModal: React.FC<OtpModalProps> = ({
                     value={OtpValue[index] || ""}
                     onChange={(e) => {
                       handleChange(index, e.target.value);
-
-                      console.log("OtpValue: ", OtpValue);
                     }}
                     ref={(el) => {
                       inputRefs.current[index] = el;
