@@ -3,7 +3,7 @@ import {
   EarninContainer,
   PeopleEarninWrapper,
 } from "@/styles/copytrading-styles";
-import { Box } from "@mui/material";
+import { Box, duration } from "@mui/material";
 import React, { useState } from "react";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { BlueButton } from "@/styles/Buttons";
@@ -25,12 +25,47 @@ const PeopleAreEarning = () => {
     router.push("/copytrading/tradeSingle");
   };
 
+  const traders = [
+    {
+      name: "Daniel",
+      setups:"",
+      duration: "3 M",
+      wins:"26",
+      losses:"3",
+      followers: "10",
+      breakEven: "1",
+      winrate:"90%",
+    },
+    {
+      name: "Severin",
+      setups:"40",
+      duration: "2 M",
+      wins:"19",
+      losses:"0",
+      followers: "10",
+      breakEven: "1",
+      winrate:"90%",
+    },
+    {
+      name: "BVR",
+      setups:"28",
+      duration: "2 M",
+      wins:"19",
+      losses:"0",
+      followers: "10",
+      breakEven: "1",
+      winrate:"90%",
+    }
+  ]
+
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
       <PeopleEarninWrapper>
         <h1>People are earning</h1>
         <EarninContainer>
+          {traders.map((trader, index) => {
+            return(
           <Box className="people-earning" onClick={() => handlePersonClick()}>
             <Box className="individual-earning">
               <img
@@ -38,49 +73,17 @@ const PeopleAreEarning = () => {
                 alt="person"
               />
               <Box className="name_amount">
-                <header>Shiko</header>
-                <span>19% of Kes. 20,000</span>
+                <header>{trader.name}</header>
+                <span>{trader.winrate} of Kes. 20,000</span>
               </Box>
             </Box>
             <Box className="timer_box">
               <AccessTimeIcon sx={{ color: "#0063F5", fontSize: "16px" }} />
-              <span>24hrs</span>
+              <span>{trader.duration}</span>
             </Box>
           </Box>
-
-          <Box className="people-earning" onClick={() => handlePersonClick()}>
-            <Box className="individual-earning">
-              <img
-                src="https://source.unsplash.com/1000x1000/?man"
-                alt="person"
-              />
-              <Box className="name_amount">
-                <header>Vincent</header>
-                <span>19% of Kes. 20,000</span>
-              </Box>
-            </Box>
-            <Box className="timer_box">
-              <AccessTimeIcon sx={{ color: "#0063F5", fontSize: "16px" }} />
-              <span>24hrs</span>
-            </Box>
-          </Box>
-
-          <Box className="people-earning" onClick={()=> handlePersonClick()}>
-            <Box className="individual-earning">
-              <img
-                src="https://source.unsplash.com/1000x1000/?girl"
-                alt="person"
-              />
-              <Box className="name_amount">
-                <header>Gemini</header>
-                <span>19% of Kes. 20,000</span>
-              </Box>
-            </Box>
-            <Box className="timer_box">
-              <AccessTimeIcon sx={{ color: "#0063F5", fontSize: "16px" }} />
-              <span>24hrs</span>
-            </Box>
-          </Box>
+            )
+          })}
         </EarninContainer>
       </PeopleEarninWrapper>
       </AuthRequireWrapper>
