@@ -7,7 +7,7 @@ export const SingleFeedContainer = styled(Box)(() => ({
   flexDirection: "column",
   position: "relative",
   height: "100%",
-  width: "100%"
+  width: "100%",
 }));
 // bg image should be a prop since it is changing
 export const BackgroundSection = styled(Box)<BackgroundSectionProps>(({ backgroundImageUrl }) => ({
@@ -40,7 +40,7 @@ export const SingleWrapper = styled(Box)(() => ({
   marginTop: "-20px",
   zIndex: 1,
   position: "relative",
-  paddingTop: "20px"
+  paddingTop: "20px",
 }));
 
 export const SingleContent = styled(Box)(() => ({
@@ -53,7 +53,7 @@ export const SingleContent = styled(Box)(() => ({
   borderTopRightRadius: "19px",
   padding: "15px 17px 1px 17px",
   position: "absolute",
-  bottom: "0"
+  // bottom: "0"
 }));
 
 export const SingleFeedTitle = styled(Box)(() => ({
