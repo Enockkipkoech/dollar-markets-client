@@ -32,6 +32,9 @@ const SingleFeed = () => {
     router.back();
   };
 
+
+  console.log("item", item)
+
   return (
     <SingleFeedContainer>
       <div onClick={handleGoBack}>
@@ -40,7 +43,7 @@ const SingleFeed = () => {
       </div>
       <BackgroundSection
         backgroundImageUrl={Array.isArray(item.media) ? item.media[0] : item.media || "/grl.png"}
-      />
+        />
       <SingleWrapper>
         <SingleContent>
           <SingleFeedTitle>
