@@ -20,9 +20,9 @@ const currencies = [{ code: "USD", label: "USD", image: "/usd-flag.png" }];
 
 const cryptoData = [
   { code: "BTC", label: "BTC", image: "/BTC.png" },
-  { code: "ETH", label: "ETH", image: "/ETH.svg" },
-  { code: "BNB", label: "BNB", image: "/BNB.svg" },
-  { code: "SOL", label: "SOL", image: "/SOL.svg" },
+  { code: "ETH", label: "ETH", image: "/ETH.png" },
+  { code: "BNB", label: "BNB", image: "/BNB.png" },
+  { code: "SOL", label: "SOL", image: "/SOL.png" },
 ];
 
 const transformedCurrenciesData = () => {
@@ -67,6 +67,7 @@ const RatesCardComponent = () => {
   //payload state
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+  const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
   const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
 
   //useEffect to update dollar section states onselect
@@ -83,10 +84,10 @@ const RatesCardComponent = () => {
   //useEffect to update crypto section states onselect
   useEffect(() => {
     if (activeCryptoRateType === "crypto") {
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedTransformedCurrencyItem);
     } else if (activeCryptoRateType === "africa") {
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedCryptoItem);
     }
   }, [
@@ -124,11 +125,11 @@ const RatesCardComponent = () => {
   const handleSwitchCryptoRates = useCallback(() => {
     if (activeCryptoRateType === "crypto") {
       setCryptoActiveRateType("africa");
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedTransformedCurrencyItem);
     } else if (activeCryptoRateType === "africa") {
       setCryptoActiveRateType("crypto");
-      setCurrency(selectedTransformedCurrencyItem);
+      setCurrency1(selectedTransformedCurrencyItem);
       setCryptoBaseCurrency(selectedCryptoItem);
     }
   }, [
@@ -158,7 +159,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCurrencyRates();
-    }, 1000 * 60 * 5);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [currencyInputAmount, refetchCurrencyRates]);
 
@@ -171,7 +172,7 @@ const RatesCardComponent = () => {
   } = useQuery(CRYPTO_RATES_CONVERTER, {
     variables: {
       input: {
-        currency: currency,
+        currency: currency1,
       },
     },
   });
@@ -181,7 +182,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCryptoRates();
-    }, 1000 * 60 * 5);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [cryptoInputAmount, refetchCryptoRates]);
 
@@ -250,25 +251,14 @@ const RatesCardComponent = () => {
           }}
         >
           <span className="span">{currency}</span>
-          {isNaN(Number(formattedCurrencyRateValue)) &&
-          currencyInputAmount.trim() === "1" &&
-          activeRateType === "dollar"
-            ? "130.9"
-            : "0.01"}
-
-          {!isNaN(Number(formattedCurrencyRateValue)) && (
-            <>
-              {currencyInputAmount.trim() !== ""
-                ? (function () {
-                    const formattedValue =
-                      formattedCurrencyRateValue.toFixed(2);
-                    return formattedValue.length > 15
-                      ? Number(formattedValue).toExponential(2)
-                      : formattedValue;
-                  })()
-                : "0.00"}
-            </>
-          )}
+          {currencyInputAmount.trim() !== ""
+            ? (function () {
+                const formattedValue = formattedCurrencyRateValue.toFixed(2);
+                return formattedValue.length > 15
+                  ? Number(formattedValue).toExponential(2)
+                  : formattedValue;
+              })()
+            : "0.00"}
         </h2>
         <Box
           className="arrowUPDown"
@@ -334,23 +324,14 @@ const RatesCardComponent = () => {
         </Box>
         <h2>
           <span>{cryptoBaseCurrency}</span>
-
-          {isNaN(Number(getFormattedCryptoRateValue())) &&
-          cryptoInputAmount.trim() === "1" &&
-          activeCryptoRateType === "crypto"
-            ? "71,816.00"
-            : "0.0000139245"}
-
-          {!isNaN(Number(getFormattedCryptoRateValue())) && (
-            <>
-              {(function () {
-                const formattedValue = getFormattedCryptoRateValue();
-                return lengthBeforeDecimal(formattedValue) > 15
-                  ? Number(formattedValue).toExponential(2)
-                  : formattedValue;
-              })()}
-            </>
-          )}
+          <>
+            {(function () {
+              const formattedValue = getFormattedCryptoRateValue();
+              return lengthBeforeDecimal(formattedValue) > 15
+                ? Number(formattedValue).toExponential(2)
+                : formattedValue;
+            })()}
+          </>
         </h2>
         <Box
           className="arrowUPDown"
