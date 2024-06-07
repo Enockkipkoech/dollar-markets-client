@@ -74,9 +74,9 @@ const SingleFeed = () => {
             </FeedDetails>
           </SingleFeedDetails>
           <FeedData>
-            <FeedDataTitle>About {item.title || "GDE Bootcamp"}</FeedDataTitle>
+            <FeedDataTitle> {item.title || "GDE Bootcamp"}</FeedDataTitle>
             <FeedText>
-              {item.summary ||
+              {item.content ||
                 `Lorem ipsum dolor sit amet consectetur. Sed integer am congue enim
               libero urna odio. In accumsan odio mauris nibh. Et elementum enim
               at enim montes aliquam elit pellentesque nulla. Eget urna turpis
@@ -92,7 +92,7 @@ const SingleFeed = () => {
                 fontSize: "11px"
               }}
             >
-              Organised by {item.author || "Google"}
+              Written By: {item.author || "Google"}
             </Box>
             <Box
               sx={{
