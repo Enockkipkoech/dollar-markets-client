@@ -55,7 +55,6 @@ const SearchInput = () => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
-console.log("first", subscriptionPlan?.categories)
 
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
@@ -74,7 +73,6 @@ console.log("first", subscriptionPlan?.categories)
   if (loadingSubscription) return <p>Loading...</p>;
   if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
 
-  console.log("first data", filteredData())
   return (
     <SearchContainer>
       <SearchWrapper>

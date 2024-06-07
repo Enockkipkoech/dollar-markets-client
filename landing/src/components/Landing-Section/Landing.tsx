@@ -74,20 +74,27 @@ const Landing = () => {
             <Wrapper2>
               <Wrapper3>
                 <h1>
-                  EARN & GROW
-                  <br /> YOUR MONEY
+                  EARN & GROW YOUR MONEY
                   <br /> TRIED, TESTED
                 </h1>
                 <br />
                 <Box className="landing-header-text">
-                  Join others in making and growing wealth on Africa&apos;s{" "}
-                  <br />
-                  first SuperApp
+                  Join others in making and growing wealth on <br />
+                  Africa&apos;s first SuperApp
                 </Box>
+                {/* {isSmallScreen && ( */}
+                  <LandingButton
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                  >
+                    MAKE MONEY NOW
+                  </LandingButton>
+                {/* )} */}
               </Wrapper3>
 
               <br />
-              <Wrapper4>
+              {/* <Wrapper4>
                 <ImageContainer src="/landing/new.svg" alt="picture" />
                 {isSmallScreen && (
                   <LandingButton
@@ -98,7 +105,7 @@ const Landing = () => {
                     MAKE MONEY NOW
                   </LandingButton>
                 )}
-              </Wrapper4>
+              </Wrapper4> */}
             </Wrapper2>
           </LandingWrapper4>
         </LandingWrapper2>
@@ -186,10 +193,7 @@ const Landing = () => {
                 height={107}
               />
               <h6>Earning</h6>
-              <p>
-                Turn your skills into cash. Find work or get paid instantly with
-                P2P.
-              </p>
+              <p>Turn your skills into cash. Find work and get paid.</p>
             </LandingCard>
             <LandingCard>
               <ResponsiveImage2
@@ -289,13 +293,23 @@ const Landing = () => {
             href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
             target="_blank"
           >
-            <Image src="/socio-icons/whatsapp.svg" alt="logo" width={16} height={16}/>
+            <Image
+              src="/socio-icons/whatsapp.svg"
+              alt="logo"
+              width={16}
+              height={16}
+            />
           </Link>
           <Link href="https://t.me/+9cETVWMPMHc5OGI0" target="_blank">
-            <Image src="/socio-icons/telegram.svg" alt="logo" width={16} height={16}/>
+            <Image
+              src="/socio-icons/telegram.svg"
+              alt="logo"
+              width={16}
+              height={16}
+            />
           </Link>
           <Link href="https://x.com/dollarapp260?s=21" target="_blank">
-            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16}/>
+            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16} />
           </Link>
         </FooterFlexRow2>
         {isSmallScreen && (
