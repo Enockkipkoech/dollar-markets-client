@@ -87,3 +87,41 @@ export const SUBSCRIPTION_PLAN = gql`
     }
   }
 `;
+
+export const CURRENCY_RATES_CONVERTER = gql`
+  query CurrencyRate($input: CurrencyRateInput) {
+    currencyRate(input: $input) {
+      data {
+        code
+        value
+      }
+      meta {
+        last_updated_at
+      }
+    }
+  }
+`;
+
+export const CRYPTO_RATES_CONVERTER = gql`
+  query CryptoRate($input: CryptoRateInput) {
+    cryptoRate(input: $input) {
+      meta {
+        last_updated_at
+      }
+      data {
+        BTC {
+          value
+        }
+        ETH {
+          value
+        }
+        BNB {
+          value
+        }
+        SOL {
+          value
+        }
+      }
+    }
+  }
+`;

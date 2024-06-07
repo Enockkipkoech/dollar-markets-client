@@ -119,6 +119,10 @@ export const RatesCard = styled(Box)(() => ({
     width: "200px",
     overflowY: "hidden",
     overflowX: "auto",
+    //hide scroll bar
+    "&::-webkit-scrollbar": {
+      display: "none",
+    },
 
     span: {
       fontSize: "18px", //24px
