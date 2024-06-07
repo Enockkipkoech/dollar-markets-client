@@ -11,7 +11,7 @@ import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
 import { Box } from "@mui/material";
 import PWAPage from "@/components/pwaHome";
-import RatesCardComponent from "@/components/ratesCard";
+import RatesCardComponent from "@/components/rates-converter";
 import AuthCard from "@/components/AuthCard";
 
 interface dataProps {
