@@ -52,7 +52,7 @@ const CryptoTable = () => {
       name: "gate io",
       buy: "+11.48%",
       sell: "-11.48%",
-      link: "https://gate.io"
+      link: "https://www.gate.io/c2c/user/fLU79VyCveWLMPVhgHUHrKAZ3R92WX?from=merchant&is_night=1&is_phone=1&appLang=en&device_type=1"
     }
   ];
   return (

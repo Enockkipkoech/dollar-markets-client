@@ -42,9 +42,9 @@ const Subscription = () => {
         }
       });
 
-
+      console.log("response", response);
       if (response.data.subscribeToPlan.status === "success") {
-        toast.success("Wait for Mpesa pop up", {
+        toast.success("Wait for Mpesa pop up then enter your pin", {
           duration: 5000
         });
 
@@ -71,59 +71,59 @@ const Subscription = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
-      <SubscriptionContainer>
-        <SubscriptionWrapper>
-          <Box className="heading">Monthly Access</Box>
-          <SubRow>
+        <SubscriptionContainer>
+          <SubscriptionWrapper>
+            <Box className="heading">Monthly Access</Box>
+            <SubRow>
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: "10px"
+                }}
+              >
+                <span className="dollar-cut">$9.99</span>
+                <span className="dollar">$4.99</span>
+              </Box>
+              <Box className="monthly">monthly</Box>
+            </SubRow>
+
+            <TextContainer>
+              <span className="text">This package renews automatically.</span>
+              <span className="text">Cancel anytime.</span>
+            </TextContainer>
+
             <Box
+              onClick={handleSubscribe}
               sx={{
+                width: "90%",
+                height: "40px",
                 display: "flex",
-                gap: "10px"
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#175CE1",
+                borderRadius: "8px",
+                fontSize: "12px",
+                color: "#fff",
+                fontWeight: "500",
+                marginTop: "20px",
+                cursor: "pointer"
               }}
             >
-              <span className="dollar-cut">$9.99</span>
-              <span className="dollar">$4.99</span>
+              {isLoading ? (
+                <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+              ) : (
+                "Pay"
+              )}
             </Box>
-            <Box className="monthly">monthly</Box>
-          </SubRow>
 
-          <TextContainer>
-            <span className="text">This package renews automatically.</span>
-            <span className="text">Cancel anytime.</span>
-          </TextContainer>
-
-          <Box
-            onClick={handleSubscribe}
-            sx={{
-              width: "90%",
-              height: "40px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "#175CE1",
-              borderRadius: "8px",
-              fontSize: "12px",
-              color: "#fff",
-              fontWeight: "500",
-              marginTop: "20px",
-              cursor: "pointer"
-            }}
-          >
-            {isLoading ? (
-              <CircularProgress sx={{ color: "#fff", width: "20px" }} />
-            ) : (
-              "Pay"
+            {isModalOpen && (
+              <SubscriptionModal
+                onClose={handleCloseModal}
+                handlePaymentChange={handlePayment}
+              />
             )}
-          </Box>
-
-          {isModalOpen && (
-            <SubscriptionModal
-              onClose={handleCloseModal}
-              handlePaymentChange={handlePayment}
-            />
-          )}
-        </SubscriptionWrapper>
-      </SubscriptionContainer>
+          </SubscriptionWrapper>
+        </SubscriptionContainer>
       </AuthRequireWrapper>
     </DefaultLayout>
   );
