@@ -52,6 +52,11 @@ query Category($where: CategoryWhereUniqueInput) {
       content
       summary
       slug
+      media {
+        name
+        type
+        url
+      }
       link
       author
       status
