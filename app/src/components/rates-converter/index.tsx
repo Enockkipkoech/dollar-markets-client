@@ -159,7 +159,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCurrencyRates();
-    }, 1000 * 60 * 5);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [currencyInputAmount, refetchCurrencyRates]);
 
@@ -182,7 +182,7 @@ const RatesCardComponent = () => {
     //timeout interval
     const interval = setInterval(() => {
       refetchCryptoRates();
-    }, 1000 * 60 * 5);
+    }, 1000 * 60 * 60);
     return () => clearInterval(interval);
   }, [cryptoInputAmount, refetchCryptoRates]);
 
