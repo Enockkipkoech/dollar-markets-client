@@ -26,32 +26,32 @@ const CryptoTable = () => {
       id: 1,
       icon: "/landing/binance.svg",
       name: "Binance",
-      buy: "+11.48%",
-      sell: "-11.48%",
+      buy: "130.57",
+      sell: "129.9",
       link: "https://www.binance.com/en/qr/dplk24330b77bcc64dda815ff32e5d807084"
     },
     {
       id: 2,
       icon: "/landing/okx.svg",
       name: "OKX",
-      buy: "-1.48%",
-      sell: "+1.48%",
+      buy: "130.92",
+      sell: "129.4",
       link: "https://www.okx.com/otc/transfer?shareCode=u9uFnDvGwfXqb"
     },
     {
       id: 3,
       icon: "/landing/noones.svg",
       name: "Noones",
-      buy: "+11.48%",
-      sell: "-11.48%",
+      buy: "131.35",
+      sell: "129.4",
       link: "https://noones.com/offer/Ab68mhDbZb1?r=DollarMarkets"
     },
     {
       id: 4,
       icon: "/landing/gate.svg",
       name: "gate io",
-      buy: "+11.48%",
-      sell: "-11.48%",
+      buy: "137.95",
+      sell: "130.3",
       link: "https://www.gate.io/c2c/user/fLU79VyCveWLMPVhgHUHrKAZ3R92WX?from=merchant&is_night=1&is_phone=1&appLang=en&device_type=1"
     }
   ];
