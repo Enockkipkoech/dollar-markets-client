@@ -98,7 +98,6 @@ const CategoryPage = () => {
 
   console.log("filteredData", filteredData);
 
-  if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
   const uniqueTopics = getUniqueTopics(singleData?.category?.posts || []);
