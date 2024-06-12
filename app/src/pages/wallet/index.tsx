@@ -62,6 +62,8 @@ const Explore = () => {
     variables: {},
   });
 
+  console.log("wallet",wallet?.fiatWallet?.balance)
+
   const {
     loading: transactionsLoading,
     error: transactionsError,
