@@ -1,6 +1,6 @@
 import React from "react";
 import DefaultLayout from "../layouts";
-import { Box } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import { Typography, styled } from "@mui/material";
 import {
   FooterFlexColumn,
@@ -16,7 +16,7 @@ import HeadMetaData from "../headMetadata";
 import TopNavbar from "../navbar/topNavbar";
 import Image from "next/image";
 import { LandingNav } from "../navbar";
-
+import { IoArrowBackCircleOutline } from "react-icons/io5";
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -24,7 +24,7 @@ const AboutContainer = styled(Box)({
   width: "100%",
   position: "relative",
   flexDirection: "column",
-  padding: "5% 0 ",
+  padding: "30% 0 ",
   height: "100%",
 });
 
@@ -38,15 +38,40 @@ const AboutWrapper = styled(Box)({
 
 const Cookie = () => {
   const router = useRouter();
-
+  const handleBackClick = () => {
+    router.push("/");
+  };
   return (
     <>
       <HeadMetaData pageTitle="Cookie Policies" />
-      {/* <TopNavbar /> */}
-      {/* <LandingNav /> */}
+  
+      <TopNavbar />
 
       <AboutContainer>
         <AboutWrapper>
+          <IconButton
+            onClick={handleBackClick}
+            sx={{
+              position: "absolute",
+              top: "50px",
+              left: "10px",
+              color: "#0063F5",
+              display: "flex",
+              gap: "10px",
+            }}
+          >
+            <IoArrowBackCircleOutline />
+            <h1
+              style={{
+                fontFamily: "Inter",
+                fontSize: "16px",
+                fontWeight: "500",
+                color: "#0063F5",
+              }}
+            >
+              Back
+            </h1>
+          </IconButton>
           <Box>
             <h1
               style={{
@@ -302,7 +327,7 @@ const Cookie = () => {
       </AboutContainer>
       <LandingFooter>
         <FooterFlexRow>
-          <Image src="/Logo.svg" alt="logo" width={76} height={24.25}/>
+          <Image src="/Logo.svg" alt="logo" width={76} height={24.25} />
           <FooterFlexColumn>
             <FooterFlexRow
               style={{ cursor: "pointer" }}
@@ -334,7 +359,7 @@ const Cookie = () => {
           </FooterFlexColumn>
         </FooterFlexRow>
         <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
-        <Link
+          <Link
             href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
             target="_blank"
           >

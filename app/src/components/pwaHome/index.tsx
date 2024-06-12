@@ -41,7 +41,7 @@ const PWAData: PWADataType[] = [
     image: KNC,
     title: "Copy Trading",
     content: "Invest Like a Pro: Copy expert trades to maximize your returns",
-    path: "/copytrading/home",
+    path: "/copytrading/proTraders",
   },
   {
     image: ATOM,

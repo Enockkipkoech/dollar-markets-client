@@ -13,10 +13,12 @@ const TopNavbar = () => {
         <Image
           src="/Logo.svg"
           alt="logo"
+          width={110}
+          height={90}
           className="logo"
           onClick={() => router.push("/")}
         />
-        <Box
+        {/* <Box
           sx={{
             display: "flex",
             alignItems: "center",
@@ -41,7 +43,7 @@ const TopNavbar = () => {
           />
 
           <ModalWithDropdown />
-        </Box>
+        </Box> */}
       </NavWrapper>
     </NavContainer>
   );
