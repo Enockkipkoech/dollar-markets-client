@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography, Button, tabClasses } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";

@@ -39,9 +39,8 @@ const CategoryPage = () => {
   } = useQuery(SINGLE_FEED, {
     variables: { where: { id: categoryId } },
   });
- 
-console.log("datafirst",singleData)
 
+  console.log("datafirst", singleData);
 
   const calculateTimeDifference = (createdAt) => {
     const now = new Date();
@@ -80,7 +79,6 @@ console.log("datafirst",singleData)
     setActiveTab(topic);
   };
 
-
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
@@ -98,6 +96,7 @@ console.log("datafirst",singleData)
     );
   };
 
+  console.log("filteredData", filteredData);
 
   if (error) return <p>Error: {error.message}</p>;
 
@@ -172,7 +171,7 @@ console.log("datafirst",singleData)
                 onClick={() =>
                   router.push({
                     pathname: "/feed/singleFeed",
-                    query: { ...item },
+                    query: { ...item, imageUrl: item.imageUrl || "/grl.png" },
                   })
                 }
               >
@@ -186,7 +185,12 @@ console.log("datafirst",singleData)
                       height: 120,
                     }}
                   >
-                    <Image src={item.media?.[0]?.url || "/grl.png"}height={120} width={100} alt="person" />
+                    <Image
+                      src={item.media?.[0]?.url || "/grl.png"}
+                      height={120}
+                      width={100}
+                      alt="person"
+                    />
                   </Box>
                 </ProfileCard>
                 <Box
@@ -198,10 +202,16 @@ console.log("datafirst",singleData)
                   }}
                 >
                   <MoneyTitle>
-                    <span className="currency-earn">{item.title.slice(0, 40) + (item.summary.length > 40 ? "..." : "")}</span>
+                    <span className="currency-earn">
+                      {item.title.slice(0, 40) +
+                        (item.summary.length > 40 ? "..." : "")}
+                    </span>
                   </MoneyTitle>
-                  <Box sx={{height:"70px"}}>
-                  <MoneySubTitle>{item.summary.slice(0, 120) + (item.summary.length > 120 ? "..." : "")}</MoneySubTitle>
+                  <Box sx={{ height: "70px" }}>
+                    <MoneySubTitle>
+                      {item.summary.slice(0, 120) +
+                        (item.summary.length > 120 ? "..." : "")}
+                    </MoneySubTitle>
                   </Box>
                   <Box
                     sx={{
