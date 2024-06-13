@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { FlexRowItems } from "@/styles/account-styles";
 import {
   CarouselButtons,
@@ -8,7 +14,6 @@ import {
 } from "@/styles/pwaHome.styles";
 import { Box, IconButton } from "@mui/material";
 import CurrencyAutocomplete from "../currencySelectOptions";
-import AliceCarousel from "react-alice-carousel";
 import { useQuery } from "@apollo/client";
 import {
   CRYPTO_RATES_CONVERTER,
@@ -92,8 +97,6 @@ const RatesCardComponent = () => {
   const [cryptoBaseCurrency, setCryptoBaseCurrency] =
     useState(selectedCryptoItem);
 
-  let zeroValue = "0.0001"; //zero value to remove isNaN
-
   //useEffect to update dollar section states onselect
   useEffect(() => {
     if (activeRateType === "dollar") {
@@ -123,14 +126,40 @@ const RatesCardComponent = () => {
   //carousel states
   const carouselRef: any = useRef();
   const [activeIndex, setActiveIndex] = useState(1);
+  const [isDragging, setIsDragging] = useState(false);
+
   const [responsive] = useState({
     0: { items: 1 },
     599: { items: 1 },
   });
-  //carousel dot on click function
-  const onDotClick = useCallback((index: number) => {
-    carouselRef.current.slideTo(index); // Function to change slide
-  }, []);
+
+  // Function to go to a specific slide
+  const goToSlide = (index) => {
+    setActiveIndex(index);
+    // Example: Scroll to the slide using refs
+    carouselRef.current.scrollTo({
+      left: index * carouselRef.current.offsetWidth,
+      behavior: "smooth",
+    });
+  };
+
+  // Calculate the number of slides based on your data
+  const numberOfSlides = 2; // Assuming you have 2 cards (Dollar and Crypto rates)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!isDragging) {
+        const index = Math.round(
+          carouselRef.current.scrollLeft / carouselRef.current.offsetWidth
+        );
+        setActiveIndex(index);
+      }
+    };
+    carouselRef.current.addEventListener("scroll", handleScroll);
+    return () => {
+      carouselRef.current?.removeEventListener("scroll", handleScroll);
+    };
+  }, [isDragging]);
 
   //switch rates function, using a callback to avoid infinite loop
   const handleSwitchDollarRates = useCallback(() => {
@@ -222,227 +251,226 @@ const RatesCardComponent = () => {
     return isLoadingCryptoRates ? "" : cryptoRates?.currencyRate?.data.value;
   }
 
-  const cards = [
-    <RatesCard>
-      <h1>Today’s Dollar Rates</h1>
-      <FlexRowItems
-        sx={{
-          justifyContent: "space-between",
-          mt: "15px",
-          width: "100%",
-          alignItems:
-            Number(formattedCurrencyRateValue()).toFixed(2).length > 8
-              ? "center"
-              : "",
-          transition: "all 0.5s ease-in-out",
-          ".span": {
-            fontSize:
-              Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                .length > 15
-                ? ""
-                : Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                    .length > 8
-                ? "15px"
-                : "",
-          },
-        }}
-      >
-        <Box className="graph">
-          <img src="/ratesGraph.svg" />
-        </Box>
-        <h2
-          style={{
-            fontSize:
-              Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                .length > 15
-                ? ""
-                : Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                    .length > 8
-                ? "22px"
-                : "",
-          }}
-        >
-          <span className="span">{currency}</span>
-          {currencyInputAmount.trim() !== ""
-            ? (function () {
-                const formattedValue = Number(
-                  formattedCurrencyRateValue()
-                ).toFixed(2);
-                return formattedValue.length > 15
-                  ? Number(formattedValue).toExponential(2)
-                  : formattedValue;
-              })()
-            : "0.00"}
-        </h2>
-        <Box
-          className="arrowUPDown"
-          id="switcher-icon"
-          onClick={handleSwitchDollarRates}
-        >
-          <IconButton sx={{ padding: "5px" }}>
-            <img src="/arrowUpDown.svg" />
-          </IconButton>
-        </Box>
-      </FlexRowItems>
-
-      <RatesInput>
-        <label>Amount</label>
-        <input
-          type="number"
-          placeholder="1.00"
-          value={currencyInputAmount}
-          onChange={(e) => setCurrencyInputAmount(e.target.value)}
-          style={{
-            border:
-              currencyInputAmount.trim() !== "" &&
-              Number(currencyInputAmount) <= 0
-                ? "1px solid red"
-                : "",
-          }}
-        />
-      </RatesInput>
-
-      <Box
-        className="rates-token-switcher"
-        sx={{
-          //row-reverse
-          flexDirection:
-            activeRateType === "dollar" ? "row" : "row-reverse !important",
-        }}
-      >
-        <CurrencyAutocomplete
-          selectedCurrencyItem={selectedDollar}
-          setSelectedCurrencyItem={setSelectedDollar}
-          selectData={transformedCurrenciesData()}
-          id="usd"
-        />
-        <CurrencyAutocomplete
-          selectedCurrencyItem={selectedTransformedCurrencyItem}
-          setSelectedCurrencyItem={setSelectedTransformedCurrencyItem}
-          selectData={transformedCurrenciesData()}
-          id="other-currencies"
-        />
-      </Box>
-    </RatesCard>,
-    <RatesCard>
-      <h1>Today’s Crypto Rates</h1>
-      <FlexRowItems
-        sx={{
-          justifyContent: "space-between",
-          mt: "15px",
-          width: "100%",
-        }}
-      >
-        <Box className="graph">
-          <img src="/ratesGraph.svg" />
-        </Box>
-        <h2
-          style={{
-            fontSize:
-              Number(getFormattedCryptoRateValue()).toFixed(2).toString()
-                .length > 15
-                ? ""
-                : Number(getFormattedCryptoRateValue()).toFixed(2).toString()
-                    .length > 8
-                ? "22px"
-                : "",
-          }}
-        >
-          <span>{currency1}</span>
-          <>
-            {cryptoInputAmount.trim() !== "" ? (
-              <>
-                {(function () {
-                  const formattedValue = getFormattedCryptoRateValue();
-                  return lengthBeforeDecimal(formattedValue) > 10
-                    ? Number(formattedValue).toExponential(2)
-                    : numberWithCommas(
-                        String(Number(formattedValue).toFixed(9))
-                      );
-                })()}
-              </>
-            ) : (
-              "0.00"
-            )}
-          </>
-        </h2>
-        <Box
-          className="arrowUPDown"
-          id="switcher-icon"
-          onClick={handleSwitchCryptoRates}
-        >
-          <IconButton sx={{ padding: "5px" }}>
-            <img src="/arrowUpDown.svg" />
-          </IconButton>
-        </Box>
-      </FlexRowItems>
-      <RatesInput>
-        <label>Amount</label>
-        <input
-          type="number"
-          placeholder="1.00"
-          value={cryptoInputAmount}
-          onChange={(e) => setCryptoInputAmount(e.target.value)}
-          style={{
-            border:
-              cryptoInputAmount.trim() !== "" && Number(cryptoInputAmount) <= 0
-                ? "1px solid red"
-                : "",
-          }}
-        />
-      </RatesInput>
-      <Box
-        className="rates-token-switcher"
-        sx={{
-          flexDirection:
-            activeCryptoRateType === "crypto"
-              ? "row"
-              : "row-reverse !important",
-        }}
-      >
-        <CurrencyAutocomplete
-          selectedCurrencyItem={selectedCryptoItem}
-          setSelectedCurrencyItem={setSelectedCryptoItem}
-          selectData={cryptoData}
-          id="crypto-coins"
-        />
-        <CurrencyAutocomplete
-          selectedCurrencyItem={selectedTransformedCurrencyItem}
-          setSelectedCurrencyItem={setSelectedTransformedCurrencyItem}
-          selectData={transformedCurrenciesData()}
-          id="other-currencies"
-        />
-      </Box>
-    </RatesCard>,
-  ];
   return (
     <RatesCardContainer>
-      <AliceCarousel
-        items={cards}
-        responsive={responsive}
-        disableDotsControls={true}
-        infinite={false}
-        autoPlay={false}
-        // autoPlayInterval={3000}
-        disableButtonsControls={true}
-        autoPlayControls={false}
-        swipeDelta={50}
-        touchTracking={true}
-        mouseTracking={true}
-        autoPlayStrategy={"default"}
+      <Box
+        id="carousel-container"
         ref={carouselRef}
-        onSlideChanged={(event) => {
-          const correctIndex = event.item % cards.length;
-          setActiveIndex(correctIndex);
+        sx={{
+          display: "flex",
+          flexDirection: "row !important",
+          overflowY: "hidden",
+          overflowX: "auto",
+          scrollSnapType: "x mandatory", //
+          WebkitOverflowScrolling: "touch", //
+          "&::-webkit-scrollbar": {
+            display: "none",
+          },
+          // height: "192px",
         }}
-      />
+      >
+        <RatesCard>
+          <h1>Today’s Dollar Rates</h1>
+          <FlexRowItems
+            sx={{
+              justifyContent: "space-between",
+              mt: "15px",
+              width: "100%",
+              alignItems:
+                Number(formattedCurrencyRateValue()).toFixed(2).length > 8
+                  ? "center"
+                  : "",
+              transition: "all 0.5s ease-in-out",
+              ".span": {
+                fontSize:
+                  Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                    .length > 15
+                    ? ""
+                    : Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                        .length > 8
+                    ? "15px"
+                    : "",
+              },
+            }}
+          >
+            <Box className="graph">
+              <img src="/ratesGraph.svg" />
+            </Box>
+            <h2
+              style={{
+                fontSize:
+                  Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                    .length > 15
+                    ? ""
+                    : Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                        .length > 8
+                    ? "22px"
+                    : "",
+              }}
+            >
+              <span className="span">{currency}</span>
+              {currencyInputAmount.trim() !== ""
+                ? (function () {
+                    const formattedValue = Number(
+                      formattedCurrencyRateValue()
+                    ).toFixed(5);
+                    return formattedValue.length > 15
+                      ? Number(formattedValue).toExponential(2)
+                      : formattedValue;
+                  })()
+                : "0.00"}
+            </h2>
+            <Box
+              className="arrowUPDown"
+              id="switcher-icon"
+              onClick={handleSwitchDollarRates}
+            >
+              <IconButton sx={{ padding: "5px" }}>
+                <img src="/arrowUpDown.svg" />
+              </IconButton>
+            </Box>
+          </FlexRowItems>
+
+          <RatesInput>
+            <label>Amount</label>
+            <input
+              type="number"
+              placeholder="1.00"
+              value={currencyInputAmount}
+              onChange={(e) => setCurrencyInputAmount(e.target.value)}
+              style={{
+                border:
+                  currencyInputAmount.trim() !== "" &&
+                  Number(currencyInputAmount) <= 0
+                    ? "1px solid red"
+                    : "",
+              }}
+            />
+          </RatesInput>
+
+          <Box
+            className="rates-token-switcher"
+            sx={{
+              //row-reverse
+              flexDirection:
+                activeRateType === "dollar" ? "row" : "row-reverse !important",
+            }}
+          >
+            <CurrencyAutocomplete
+              selectedCurrencyItem={selectedDollar}
+              setSelectedCurrencyItem={setSelectedDollar}
+              selectData={transformedCurrenciesData()}
+              id="usd"
+            />
+            <CurrencyAutocomplete
+              selectedCurrencyItem={selectedTransformedCurrencyItem}
+              setSelectedCurrencyItem={setSelectedTransformedCurrencyItem}
+              selectData={transformedCurrenciesData()}
+              id="other-currencies"
+            />
+          </Box>
+        </RatesCard>
+        <RatesCard>
+          <h1>Today’s Crypto Rates</h1>
+          <FlexRowItems
+            sx={{
+              justifyContent: "space-between",
+              mt: "15px",
+              width: "100%",
+            }}
+          >
+            <Box className="graph">
+              <img src="/ratesGraph.svg" />
+            </Box>
+            <h2
+              style={{
+                fontSize:
+                  Number(getFormattedCryptoRateValue()).toFixed(2).toString()
+                    .length > 15
+                    ? ""
+                    : Number(getFormattedCryptoRateValue())
+                        .toFixed(2)
+                        .toString().length > 8
+                    ? "22px"
+                    : "",
+              }}
+            >
+              <span>{currency1}</span>
+              <>
+                {cryptoInputAmount.trim() !== "" ? (
+                  <>
+                    {(function () {
+                      const formattedValue = getFormattedCryptoRateValue();
+                      return lengthBeforeDecimal(formattedValue) > 10
+                        ? Number(formattedValue).toExponential(2)
+                        : numberWithCommas(
+                            String(Number(formattedValue).toFixed(9))
+                          );
+                    })()}
+                  </>
+                ) : (
+                  "0.00"
+                )}
+              </>
+            </h2>
+            <Box
+              className="arrowUPDown"
+              id="switcher-icon"
+              onClick={handleSwitchCryptoRates}
+            >
+              <IconButton sx={{ padding: "5px" }}>
+                <img src="/arrowUpDown.svg" />
+              </IconButton>
+            </Box>
+          </FlexRowItems>
+          <RatesInput>
+            <label>Amount</label>
+            <input
+              type="number"
+              placeholder="1.00"
+              value={cryptoInputAmount}
+              onChange={(e) => setCryptoInputAmount(e.target.value)}
+              style={{
+                border:
+                  cryptoInputAmount.trim() !== "" &&
+                  Number(cryptoInputAmount) <= 0
+                    ? "1px solid red"
+                    : "",
+              }}
+            />
+          </RatesInput>
+          <Box
+            className="rates-token-switcher"
+            sx={{
+              flexDirection:
+                activeCryptoRateType === "crypto"
+                  ? "row"
+                  : "row-reverse !important",
+            }}
+          >
+            <CurrencyAutocomplete
+              selectedCurrencyItem={selectedCryptoItem}
+              setSelectedCurrencyItem={setSelectedCryptoItem}
+              selectData={cryptoData}
+              id="crypto-coins"
+            />
+            <CurrencyAutocomplete
+              selectedCurrencyItem={selectedTransformedCurrencyItem}
+              setSelectedCurrencyItem={setSelectedTransformedCurrencyItem}
+              selectData={transformedCurrenciesData()}
+              id="other-currencies"
+            />
+          </Box>
+        </RatesCard>
+      </Box>
+
       <CarouselButtons>
-        {Array.from({ length: cards.length }).map((_, index) => (
+        {Array.from({ length: numberOfSlides }).map((_, index) => (
           <div key={index}>
             <IconButton sx={{ padding: "5px" }}>
               <div
                 className={activeIndex === index ? "dots" : "dots active"}
-                onClick={() => onDotClick(index)}
+                onClick={() => goToSlide(index)}
               />
             </IconButton>
           </div>
