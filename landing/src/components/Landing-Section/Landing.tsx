@@ -34,6 +34,12 @@ import {
   Grid4,
   Grid5,
   FooterFlexRow5,
+  LandingCard2,
+  LandingCardContainer2,
+  LandingCardContainer3,
+  TextContainer,
+  LandingCardContainer5,
+  ResponsiveImage5,
 } from "@/styles/landing-styles";
 import { LandingNav } from "../navbar";
 import { useRouter } from "next/router";
@@ -75,7 +81,8 @@ const Landing = () => {
             <Wrapper2>
               <Wrapper3>
                 <h1>
-                  EARN & GROW YOUR MONEY
+                  EARN & GROW <br />
+                  YOUR MONEY
                   <br /> TRIED, TESTED
                 </h1>
                 <br />
@@ -83,19 +90,9 @@ const Landing = () => {
                   Join others in making and growing wealth on <br />
                   Africa&apos;s first SuperApp
                 </Box>
-                {/* {isSmallScreen && ( */}
-                  <LandingButton
-                    onClick={() => {
-                      router.push("https://app.dollarapp.me/");
-                    }}
-                  >
-                    MAKE MONEY NOW
-                  </LandingButton>
-                {/* )} */}
               </Wrapper3>
-
               <br />
-              {/* <Wrapper4>
+              <Wrapper4>
                 <ImageContainer src="/landing/new.svg" alt="picture" />
                 {isSmallScreen && (
                   <LandingButton
@@ -106,10 +103,14 @@ const Landing = () => {
                     MAKE MONEY NOW
                   </LandingButton>
                 )}
-              </Wrapper4> */}
+              </Wrapper4>
             </Wrapper2>
           </LandingWrapper4>
         </LandingWrapper2>
+        <br />
+        <Box className="landing-header-text">
+          <h4>THE CORE</h4>
+        </Box>
         <IconWrapper>
           <GWrapper>
             <Grid1>
@@ -117,6 +118,17 @@ const Landing = () => {
             </Grid1>
             <Grid2>
               <GridCard>
+                {isSmallScreen && (
+                  <ResponsiveImage5
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/UA.png"
+                    alt="Right arrow"
+                    width={13.1}
+                    height={13.1}
+                  />
+                )}
                 <Grid4>
                   <ResponsiveImage4
                     src="/CI.png"
@@ -138,6 +150,17 @@ const Landing = () => {
                 </Grid4>
               </GridCard>
               <GridCard>
+                {isSmallScreen && (
+                  <ResponsiveImage5
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/UA.png"
+                    alt="Right arrow"
+                    width={13.1}
+                    height={13.1}
+                  />
+                )}
                 <Grid4>
                   <ResponsiveImage4
                     src="/GI.png"
@@ -164,86 +187,130 @@ const Landing = () => {
         <br />
 
         <br />
-        <Box className="landing-header-text">
-          <h3>SKILL UP, GET PAID</h3>
-        </Box>
-        <Box
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexDirection: "column",
-            width: "100%",
-            height: "auto",
-          }}
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-            width: "60%",
-            justifyItems: "center",
-            alignItems: "center",
-            paddingY: "1rem",
-          }}
-        >
-          <LandingCardContainer>
-            <LandingCard>
-              <ResponsiveImage2
-                src="/landing/earn.svg"
-                alt="Earning Icon"
-                width={106}
-                height={107}
-              />
-              <h6>Earning</h6>
-              <p>Turn your skills into cash. Find work and get paid.</p>
-            </LandingCard>
-            <LandingCard>
-              <ResponsiveImage2
-                src="/landing/growing.svg"
-                alt="Growing Money Icon"
-                width={106}
-                height={107}
-              />
-              <h6>Growing Money</h6>
-              <p>
-                Grow your wealth with ease. Copy successful traders, invest in
-                stocks & crypto.
-              </p>
-            </LandingCard>
-            <LandingCard>
-              <ResponsiveImage2
-                src="/landing/learning.svg"
-                alt="Learning Icon"
-                width={106}
-                height={107}
-              />
-              <h6>Learning</h6>
-              <p>
-                Curated Content. Boost your skills to stay ahead of the curve.
-              </p>
-            </LandingCard>
-            <LandingCard>
-              <ResponsiveImage2
-                src="/landing/copy.svg"
-                alt="Copy Trading Icon"
-                width={106}
-                height={107}
-              />
-              <h6>Copy Trading</h6>
-              <p>
-                Effortless investing. Copy the pros, diversify your portfolio
-                and watch it grow.
-              </p>
-            </LandingCard>
-          </LandingCardContainer>
-        </Box>
-        <LandingButton2
-          onClick={() => {
-            router.push("https://app.dollarapp.me/gmc");
-          }}
-        >
-          GROW MONEY
-        </LandingButton2>
-        <br />
+
+        <LandingCardContainer5>
+          <Box className="landing-header-text">
+            <h3>SKILL UP, GET PAID</h3>
+          </Box>
+          <Box
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              flexDirection: "column",
+              width: "100%",
+              height: "auto",
+            }}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              width: "60%",
+              justifyItems: "center",
+              alignItems: "center",
+              paddingY: "1rem",
+            }}
+          >
+            <LandingCardContainer>
+              <LandingCard2></LandingCard2>
+              <LandingCardContainer2>
+                <LandingCard>
+                  <ResponsiveImage2
+                    src="/landing/earn.svg"
+                    alt="Earning Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <TextContainer>
+                    <h6>Earning</h6>
+                    <p>Turn your skills into cash. Find work and get paid.</p>
+                  </TextContainer>
+                  <ResponsiveImage3
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/AR.png"
+                    alt="Right arrow"
+                    width={32.99}
+                    height={16.47}
+                  />
+                </LandingCard>
+                <LandingCard>
+                  <ResponsiveImage2
+                    src="/landing/growing.svg"
+                    alt="Growing Money Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <TextContainer>
+                    <h6>Growing Money</h6>
+                    <p>
+                      Grow your wealth with ease. Copy successful traders,
+                      invest in stocks & crypto.
+                    </p>
+                  </TextContainer>
+                  <ResponsiveImage3
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/AR.png"
+                    alt="Right arrow"
+                    width={32.99}
+                    height={16.47}
+                  />
+                </LandingCard>
+                <LandingCard>
+                  <ResponsiveImage2
+                    src="/landing/learning.svg"
+                    alt="Learning Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <TextContainer>
+                    <h6>Learning</h6>
+                    <p>
+                      Curated Content. Boost your skills to stay ahead of the
+                      curve.
+                    </p>
+                  </TextContainer>
+                  <ResponsiveImage3
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/AR.png"
+                    alt="Right arrow"
+                    width={32.99}
+                    height={16.47}
+                  />
+                </LandingCard>
+                <LandingCard>
+                  <ResponsiveImage2
+                    src="/landing/copy.svg"
+                    alt="Copy Trading Icon"
+                    width={106}
+                    height={107}
+                  />
+                  <TextContainer>
+                    <h6>Copy Trading</h6>
+                    <p>
+                      Effortless investing. Copy the pros, diversify your
+                      portfolio and watch it grow.
+                    </p>
+                  </TextContainer>
+
+                  <ResponsiveImage3
+                    onClick={() => {
+                      router.push("https://app.dollarapp.me/");
+                    }}
+                    src="/AR.png"
+                    alt="Right arrow"
+                    width={32.99}
+                    height={16.47}
+                  />
+                </LandingCard>
+              </LandingCardContainer2>
+            </LandingCardContainer>
+          </Box>
+        </LandingCardContainer5>
       </LandingWrapper>
       <LandingFooter>
         <FooterFlexRow5>
@@ -269,9 +336,7 @@ const Landing = () => {
               style={{ cursor: "pointer" }}
               onClick={() => router.push("/policy")}
             >
-              <FooterText style={{ padding: "0" }}>
-                Cookie Policy
-              </FooterText>
+              <FooterText style={{ padding: "0" }}>Cookie Policy</FooterText>
               {isSmallScreen && (
                 <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
               )}
@@ -280,9 +345,7 @@ const Landing = () => {
               style={{ cursor: "pointer" }}
               onClick={() => router.push("/privacy")}
             >
-              <FooterText style={{ padding: "0" }}>
-                Privacy Policy
-              </FooterText>
+              <FooterText style={{ padding: "0" }}>Privacy Policy</FooterText>
               {isSmallScreen && (
                 <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
               )}
