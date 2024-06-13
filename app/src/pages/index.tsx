@@ -23,22 +23,22 @@ interface dataProps {
 }
 const data: dataProps[] = [
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Roy Mavitu",
     lastSeen: "25m ago",
   },
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Dennoh Wafula",
     lastSeen: "2m ago",
   },
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Collins",
     lastSeen: "1m ago",
