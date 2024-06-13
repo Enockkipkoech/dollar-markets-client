@@ -8,7 +8,7 @@ import {
   SearchWrapper,
   SearchBox,
   TabButton,
-  TabContainer
+  TabContainer,
 } from "@/styles/search-styles";
 import SearchIcon from "../../../public/searchIcon.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
@@ -45,7 +45,7 @@ const SearchInput = () => {
     data: subscriptionPlan,
     loading: loadingSubscription,
     error: errorSubscription,
-    refetch: refetchSubscriptions
+    refetch: refetchSubscriptions,
   } = useQuery(FEEDS_PLAN);
 
   console.log("subscriptionPlan", subscriptionPlan);
@@ -61,8 +61,6 @@ const SearchInput = () => {
   const filteredData = () => {
     const categories = subscriptionPlan?.categories || [];
 
-    console.log("categories", categories);
-
     if (activeTab === "All") {
       return categories;
     }
@@ -74,6 +72,7 @@ const SearchInput = () => {
     );
   };
 
+  if (loadingSubscription) return <p>Loading...</p>;
   if (errorSubscription) return <p>Error: {errorSubscription.message}</p>;
 
   return (
@@ -127,7 +126,7 @@ const SearchInput = () => {
                 <span
                   className="heading"
                   style={{
-                    textTransform: "capitalize"
+                    textTransform: "capitalize",
                   }}
                 >
                   {item.name}
@@ -141,26 +140,32 @@ const SearchInput = () => {
                   display: "flex",
                   width: "100%",
                   gap: "1rem",
-                  overflow: "auto"
+                  overflow: "auto",
                 }}
               >
-                {item.posts.map((item, index) => (
-                  <Box
-                    key={index}
-                    sx={{
-                      display: "flex"
-                    }}
-                  >
-                    <CommonCard
-                      backgroundImage={item.media?.[0]?.url || "/grl.png"}
-                      mainText={item.title}
-                      meetupText={item.summary.slice(0, 70) + (item.summary.length > 70 ? "..." : "")}
-                      image={item.image}
-                      attendanceText={item.attendanceText}
-                      icon={item.icon}
-                    />
-                  </Box>
-                ))}
+                {item.posts.map((post, postIndex) => {
+                  console.log("post", post.media?.[0]?.url); // This will print each post item to the console
+                  return (
+                    <Box
+                      key={postIndex}
+                      sx={{
+                        display: "flex",
+                      }}
+                    >
+                      <CommonCard
+                        backgroundImage={post.media?.[0]?.url || "/grl.png"}
+                        mainText={post.title}
+                        meetupText={
+                          post.summary.slice(0, 70) +
+                          (post.summary.length > 70 ? "..." : "")
+                        }
+                        image={post.image}
+                        attendanceText={post.attendanceText}
+                        icon={post.icon}
+                      />
+                    </Box>
+                  );
+                })}
               </Box>
             </Box>
           ))}

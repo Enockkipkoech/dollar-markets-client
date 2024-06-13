@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -28,6 +28,9 @@ import { BlueButton, RedButton } from "@/styles/Buttons";
 import { PnLIcon } from "../../../public/PnlIcon";
 import CopyTraderModal from "@/components/modals/copyTraderModal";
 import OptOutModal from "@/components/modals/optOutModal";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { useQuery } from "@apollo/client";
+import { useRouter } from "next/navigation";
 
 //custom image url
 const image = "https://source.unsplash.com/1000x1000/?lady";
@@ -156,6 +159,15 @@ const TraderSingle = () => {
   const [isTraderCopied, setIsTraderCopied] = useState(false);
 
   const [openOptOutModal, setOpenOptOutModal] = useState(false);
+  const [walletBalance, setWalletBalance] = useState(null);
+
+  const {
+    loading: walletLoading,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY);
+
+  const router = useRouter();
 
   const toggleOptOutModal = () => {
     if (isTraderCopied) {
@@ -173,6 +185,32 @@ const TraderSingle = () => {
     const winPercentage = (winAmount / total) * 100;
     return winPercentage;
   };
+
+  const handleCopyButtonClick = () => {
+    if (walletBalance === null || walletLoading) {
+      alert("Loading wallet balance...");
+      return;
+    }
+    if (walletBalance <= 0) {
+      alert("Load your wallet before copy trading");
+      router.push("/wallet");
+    } else {
+      toggleCopyTraderModal(true);
+    }
+  };
+
+  useEffect(() => {
+    if (wallet) {
+      setWalletBalance(wallet.fiatWallet.balance);
+    }
+  }, [wallet]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchWallet();
+    }, 1000 * 60); // Refetch every minute
+    return () => clearInterval(interval);
+  }, [refetchWallet]);
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
@@ -495,7 +533,7 @@ const TraderSingle = () => {
                 background: "#1D6FF2",
               },
             }}
-            onClick={() => toggleCopyTraderModal(true)}
+            onClick={handleCopyButtonClick}
           >
             Copy
           </BlueButton>
