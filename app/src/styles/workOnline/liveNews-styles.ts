@@ -1,5 +1,4 @@
 import { Box, styled } from "@mui/material";
-import Image from "next/image";
 
 export const WorkOnlineContainer = styled(Box)(() => ({
   display: "flex",
@@ -14,7 +13,7 @@ export const WorkOnlineWrapper = styled(Box)(() => ({
   padding: "5px 10px",
   fontFamily: "Montserrat",
   width: "100%",
-  gap: "5px",
+  gap: "15px",
 }));
 
 export const WorkOnlineBox = styled(Box)(() => ({
