@@ -1,18 +1,20 @@
 import React from "react";
-import DefaultLayout from "@/components/layouts";
 import { Box } from "@mui/material";
-import { CryptoTable, MarketAggregator } from "@/components/landing-section";
+import DefaultLayout from "@/components/layouts";
 import RatesCardComponent from "@/components/rates-converter";
+import { CryptoTable, MarketAggregator } from "@/components/landing-section";
 
-const Product = () => {
+const singleProduct = () => {
   return (
     <DefaultLayout>
-      <Box sx={{ marginBottom:"20px"}}>
+      <Box
+        sx={{ display: "flex", flexDirection: "column", marginBottom: "20px" }}
+      >
         <RatesCardComponent />
         <Box sx={{ marginTop: "20px" }}>
           <CryptoTable />
         </Box>
-        <Box sx={{ marginTop: "20px", padding:"0 0 20px 0" }}>
+        <Box sx={{ marginTop: "20px", padding: "0 0 20px 0" }}>
           <MarketAggregator />
         </Box>
       </Box>
@@ -20,4 +22,4 @@ const Product = () => {
   );
 };
 
-export default Product;
+export default singleProduct;
