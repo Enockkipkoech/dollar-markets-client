@@ -1,8 +1,14 @@
 import React from "react";
 import {
   CardData,
+  FollowBtn,
+  IconWrapper,
   ImageWrapper,
+  MainNews,
+  NewsHeader,
   NewsSocials,
+  NewsSubtitle,
+  NewsUpdate,
   WorkOnlineBox,
   WorkOnlineCard,
   WorkOnlineCards,
@@ -13,7 +19,7 @@ import {
 } from "@/styles/workOnline/liveNews-styles";
 import Image from "next/image";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
-import NewsCard from "./newsCard";
+import { Box } from "@mui/material";
 
 const LiveNews = () => {
   return (
@@ -38,12 +44,26 @@ const LiveNews = () => {
               />
             </ImageWrapper>
             <CardData>
-              <NewsCard
-                backgroundImage="/path/to/background.jpg"
-                newsSubtitle="Tuko.co.ke"
-                newsSubtitleTime="3d"
-                mainNews="20 trustworthy online money making sites in Kenya in 2022"
-              />
+              <Box>
+                <NewsHeader>
+                  <NewsUpdate>
+                    <IconWrapper>
+                      <Image
+                        src="/TukoIcon.svg"
+                        layout="fill"
+                        objectFit="contain"
+                        alt="icon"
+                      />
+                    </IconWrapper>
+                    <NewsSubtitle >
+                    Tuko.co.ke
+                      <span>&#x0323; 3d</span>
+                    </NewsSubtitle>
+                  </NewsUpdate>
+                  <FollowBtn>Follow +</FollowBtn>
+                </NewsHeader>
+                <MainNews>20 trustworthy online money making sites in Kenya in 2022</MainNews>
+              </Box>
               <NewsSocials>
                 <SocialMediaFeed
                   initialLikeCount={23}

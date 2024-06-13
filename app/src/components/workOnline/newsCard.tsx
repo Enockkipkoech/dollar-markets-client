@@ -6,9 +6,11 @@ import {
   IconWrapper,
   MainNews,
   NewsHeader,
+  NewsSocials,
   NewsSubtitle,
   NewsUpdate,
 } from "@/styles/workOnline/liveNews-styles";
+import WorkSocials from "./workSocials";
 
 interface NewsCardProps {
   backgroundImage?: string;
@@ -52,14 +54,27 @@ const NewsCard: React.FC<NewsCardProps> = ({
             />
           </IconWrapper>
           <NewsSubtitle sx={{ ...subtitlePadding, color: textColor }}>
-            {newsSubtitle}
-            <span>.{newsSubtitleTime}</span>
+            {newsSubtitle}&#xa0;
+            <span> &#183; &#xa0;{newsSubtitleTime}</span>
           </NewsSubtitle>
         </NewsUpdate>
         <FollowBtn sx={{ color: textColor }}>Follow +</FollowBtn>
       </NewsHeader>
-      <MainNews sx={{ color: textColor }}>{mainNews}</MainNews>
-     
+      <MainNews
+        sx={{ color: textColor, fontSize: "1rem", padding: "0 0 1.5rem 0" }}
+      >
+        {mainNews}
+      </MainNews>
+      <NewsSocials>
+        <WorkSocials
+          initialLikeCount={12}
+          initialMessageCount={10}
+          initialShareCount={5}
+          iconSize={20}
+          fontSize={12}
+          fontFamily="Arial"
+        />
+      </NewsSocials>
     </Box>
   );
 };

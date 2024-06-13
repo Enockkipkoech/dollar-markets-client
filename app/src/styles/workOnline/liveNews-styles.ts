@@ -71,6 +71,7 @@ export const ImageWrapper = styled(Box)`
 export const NewsHeader = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
+  alignItems: "center",
   width: "100%",
   height: "auto",
 }));
@@ -102,6 +103,7 @@ export const FollowBtn = styled(Box)(() => ({
   padding: "2px 10px",
   justifyContent: "center",
   alignItems: "center",
+  height: "22px"
 }));
 
 export const MainNews = styled(Box)(() => ({
