@@ -15,6 +15,7 @@ export const WorkOnlineWrapper = styled(Box)(() => ({
   fontFamily: "Montserrat",
   width: "100%",
   gap: "5px",
+  height: "100%",
 }));
 
 export const WorkOnlineBox = styled(Box)(() => ({
@@ -51,6 +52,7 @@ export const WorkOnlineCard = styled(Box)(() => ({
   width: "100%",
   borderRadius: "10px",
   border: "1px solid #CCCCCC",
+  flex: "1",
 }));
 
 export const CardData = styled(Box)(() => ({
@@ -79,6 +81,8 @@ export const NewsHeader = styled(Box)(() => ({
 export const NewsSubtitle = styled(Box)(() => ({
   fontSize: "12px",
   color: "#242424",
+  fontFamily: "DM Sans",
+  fontWeight: 400,
 }));
 
 export const NewsUpdate = styled(Box)(() => ({
@@ -99,11 +103,13 @@ export const FollowBtn = styled(Box)(() => ({
   border: "1px solid #CCCCCC",
   color: "#2B2B2B",
   borderRadius: "3px",
-  fontSize: "9px",
+  fontSize: "10px",
   padding: "2px 10px",
   justifyContent: "center",
   alignItems: "center",
-  height: "22px"
+  height: "22px",
+  fontFamily: "DM Sans",
+
 }));
 
 export const MainNews = styled(Box)(() => ({
@@ -113,8 +119,81 @@ export const MainNews = styled(Box)(() => ({
   lineHeight: "26px",
   padding: "10px 0 15px 0",
   color: "#242424",
+  fontFamily: "DM Sans",
 }));
 
 export const NewsSocials = styled(Box)(() => ({
   display: "flex",
+}));
+
+export const JoinCard = styled(Box)(() => ({
+  display: "flex",
+  height: "232px",
+  width: "100%",
+  background: "#101010",
+  borderRadius: "8px",
+  alignItems: "center",
+  justifyContent: "center",
+  position: "relative",
+}));
+
+export const JoinGrid = styled(Box)(() => ({
+  display: "flex",
+  width: "97%",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: "10px",
+}));
+
+export const JoinGrid1 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  justifyContent: "center",
+  width: "auto",
+  gap: "10px",
+}));
+
+export const JoinGrid2 = styled(Box)(() => ({
+  display: "flex",
+  height: "100%",
+  width: "auto",
+}));
+
+export const JoinTitle = styled(Box)(() => ({
+  color: "#FFFFFF",
+  fontSize: "16px",
+  fontWeight: 700,
+  width: "100%",
+  fontFamily: "DM Sans",
+}));
+
+export const StartBtn = styled(Box)(() => ({
+  backgroundColor: "#D6FC3E",
+  alignItems: "center",
+  display: "flex",
+  height: "31px",
+  width: "90px",
+  borderRadius: "3px",
+  fontFamily: "Plus Jakarta Sans",
+  color: "#000000",
+  fontWeight: "600",
+  fontSize: "12px",
+  textAlign: "center",
+  justifyContent: "center",
+}));
+
+export const CarouselContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  height: "auto",
+  position: "relative",
+  overflowY: "hidden",
+  overflowX: "auto",
+  zIndex: 1,
+  marginTop: "10px",
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
 }));
