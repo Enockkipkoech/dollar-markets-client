@@ -168,7 +168,7 @@ export const CarouselContainer = styled(Box)(() => ({
 }));
 
 interface CarouselItemProps {
-  backgroundImage: string;
+  backgroundImage?: string;
 }
 
 export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({

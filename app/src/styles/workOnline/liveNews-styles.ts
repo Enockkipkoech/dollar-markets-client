@@ -3,6 +3,7 @@ import { Box, styled } from "@mui/material";
 export const WorkOnlineContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
+  
 }));
 
 export const WorkOnlineWrapper = styled(Box)(() => ({
@@ -14,6 +15,7 @@ export const WorkOnlineWrapper = styled(Box)(() => ({
   fontFamily: "Montserrat",
   width: "100%",
   gap: "15px",
+  
 }));
 
 export const WorkOnlineBox = styled(Box)(() => ({
@@ -21,6 +23,7 @@ export const WorkOnlineBox = styled(Box)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   width: "100%",
+  
 }));
 
 export const WorkOnlineTitle = styled(Box)(() => ({
@@ -57,6 +60,7 @@ export const CardData = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   padding: "15px",
+
 }));
 
 export const ImageWrapper = styled(Box)`
@@ -66,6 +70,7 @@ export const ImageWrapper = styled(Box)`
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   overflow: hidden;
+  
 `;
 
 export const NewsHeader = styled(Box)(() => ({
@@ -74,6 +79,8 @@ export const NewsHeader = styled(Box)(() => ({
   alignItems: "center",
   width: "100%",
   height: "auto",
+  
+  
 }));
 
 export const NewsSubtitle = styled(Box)(() => ({
@@ -88,12 +95,14 @@ export const NewsUpdate = styled(Box)(() => ({
   gap: "10px",
   justifyContent: "center",
   alignItems: "center",
+  
 }));
 
 export const IconWrapper = styled(Box)`
   position: relative;
   width: 50px;
   height: 35px;
+  
 `;
 
 export const FollowBtn = styled(Box)(() => ({
@@ -185,7 +194,7 @@ export const CarouselContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  height: "auto",
+  height: "100%",
   position: "relative",
   overflowY: "hidden",
   overflowX: "auto",

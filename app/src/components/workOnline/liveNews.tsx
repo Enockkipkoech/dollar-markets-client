@@ -25,7 +25,7 @@ import {
 } from "@/styles/workOnline/liveNews-styles";
 import Image from "next/image";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
-import { Box } from "@mui/material";
+import { Box, Menu, MenuItem, Typography, styled } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
 import {
@@ -63,18 +63,36 @@ const joinCardData = [
     imageHeight: 86,
     imageWidth: 69,
   },
-  // Add more objects for additional carousel items
 ];
+
+const SortByContainer = styled(Box)(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  cursor: "pointer",
+}));
 
 const LiveNews = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [selectedOption, setSelectedOption] = useState("Latest");
 
   const onDotClick = useCallback((index: number) => {
     if (carouselRef.current) {
       carouselRef.current.slideTo(index);
     }
   }, []);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = (option) => {
+    setSelectedOption(option);
+    setAnchorEl(null);
+  };
+
+  const sortOptions = ["Latest", "Trending", "Author", "Topic"];
 
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
     return (
@@ -106,9 +124,30 @@ const LiveNews = () => {
         <WorkOnlineBox>
           <WorkOnlineTitle>Make Money</WorkOnlineTitle>
           <WorkOnlineSort>
-            <Image src="/Sort.svg" height={20} width={18} alt="sortIcon" />
-            &#xa0; Sort By
+            <SortByContainer onClick={handleClick}>
+              <Image src="/Sort.svg" height={20} width={18} alt="sortIcon" />
+              <Typography ml={1}>&#xa0; Sort By: {selectedOption}</Typography>
+            </SortByContainer>
           </WorkOnlineSort>
+          <Menu
+            anchorEl={anchorEl}
+            open={Boolean(anchorEl)}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "left",
+            }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "left",
+            }}
+          >
+            {sortOptions.map((option) => (
+              <MenuItem key={option} onClick={() => handleClose(option)}>
+                {option}
+              </MenuItem>
+            ))}
+          </Menu>
         </WorkOnlineBox>
 
         <CarouselContainer
