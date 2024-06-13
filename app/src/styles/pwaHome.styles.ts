@@ -112,9 +112,6 @@ export const RatesCard = styled(Box)(() => ({
   },
 
   h2: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
     fontFamily: "Montserrat",
     fontSize: "25px",
     fontWeight: "500",
@@ -128,7 +125,7 @@ export const RatesCard = styled(Box)(() => ({
     },
 
     span: {
-      fontSize: "14px", //24px
+      fontSize: "14px",
       fontWeight: "400",
       marginTop: "5px",
       marginRight: "5px",
