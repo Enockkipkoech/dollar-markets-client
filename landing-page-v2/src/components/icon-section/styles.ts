@@ -8,7 +8,6 @@ export const IconSectionContainer = styled(Box)(() => ({
     justifyContent: "center",
     backgroundColor: "#000",
     position: "relative",
-    border: "1px solid red",
     padding: "20px",
 }));
 

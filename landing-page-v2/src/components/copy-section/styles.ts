@@ -20,6 +20,7 @@ export const CopySectionWrapper = styled(Box)(() => ({
   width: "100%",
   height: "auto",
   gap: "20px",
+  padding: "15% 0",
 }));
 
 export const CopyTitle = styled(Box)(() => ({

@@ -8,15 +8,15 @@ export const IndustrySectionContainer = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#131316",
+    // backgroundColor: "#131316",
     position: "relative",
-    // padding: "20px",
+    padding: "20px",
 }));
 
 export const IndustryWrapper = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
-    alignItems: "start",
+    alignItems: "center",
     justifyContent: "center",
     width: "100%",
     height: "auto",
@@ -30,9 +30,10 @@ export const IndustryTitle = styled(Box)(() => ({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    fontSize: "31px",
+    fontSize: "16px",
     color: "#FFFFFF",
     fontFamily: "Arial",
+    lineHeight: "24px",
     h2: {
         color: "#F4F5F7",
         fontFamily: "DM Sans",
@@ -43,15 +44,17 @@ export const IndustryTitle = styled(Box)(() => ({
 }));
 
 export const IndustryCard = styled(Box)(() => ({
-    width: "100%",
-    height: "auto",
+    width: "330px",
+    height: "189px",
     borderRadius: "8px",
     alignItems: "center",
     justifyContent: "center",
-    backgroundImage: "url('/industry-card-bg.png')",
+    backgroundImage: "url('/cbg.png')",
     backgroundSize: "cover",
     backgroundRepeat: "no-repeat",
     backgroundPosition: "center",
+    display: "flex",
+    
 }));
 
 export const CardContent = styled(Box)(() => ({
@@ -59,7 +62,6 @@ export const CardContent = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    gap: "10px",
 }));
 
 export const CardTitle = styled(Box)(() => ({
@@ -69,10 +71,12 @@ export const CardTitle = styled(Box)(() => ({
     fontSize: "16px",
     fontWeight: "700",
     color: "#FFFFFF",
+    lineHeight: "24px",
+
 }));
 
 export const CardBtn = styled(Box)(() => ({
-    width: "100%",
+    width: "35%",
     height: "31px",
     alignItems: "center",
     justifyContent: "center",
@@ -81,4 +85,6 @@ export const CardBtn = styled(Box)(() => ({
     color: "#000000",
     fontSize: "12px",
     fontFamily: "Plus Jakarta Sans",
+    textAlign: "center",
+    display: "flex",
 }));
