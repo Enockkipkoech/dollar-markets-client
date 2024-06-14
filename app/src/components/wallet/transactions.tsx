@@ -47,10 +47,10 @@ const TransactionsTable = ({
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>ID</TableCell>
-            <TableCell>Type</TableCell>
-            <TableCell>Amount</TableCell>
-            <TableCell>Status</TableCell>
+            <TableCell sx={{ fontFamily: "Montserrat" }}>ID</TableCell>
+            <TableCell sx={{ fontFamily: "Montserrat" }}>Type</TableCell>
+            <TableCell sx={{ fontFamily: "Montserrat" }}>Amount</TableCell>
+            <TableCell sx={{ fontFamily: "Montserrat" }}>Status</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -69,11 +69,15 @@ const TransactionsTable = ({
           ) : (
             transactions.map((transaction, index) => (
               <TableRow key={transaction.id}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{transaction.type}</TableCell>
-                <TableCell>{`${transaction?.fiat?.symbol} ${formattedNumber(
-                  transaction.amount
-                )} `}</TableCell>
+                <TableCell sx={{ fontFamily: "Montserrat" }}>
+                  {index + 1}
+                </TableCell>
+                <TableCell sx={{ fontFamily: "Montserrat" }}>
+                  {transaction.type}
+                </TableCell>
+                <TableCell sx={{ fontFamily: "Montserrat" }}>{`${
+                  transaction?.fiat?.symbol
+                } ${formattedNumber(transaction.amount)} `}</TableCell>
                 <TableCell>
                   <Typography
                     sx={{
@@ -81,6 +85,8 @@ const TransactionsTable = ({
                       padding: "2px",
                       borderRadius: "5px",
                       textAlign: "center",
+                      fontFamily: "Montserrat",
+                      fontSize: "12px"
                     }}
                   >
                     <span>{transaction.status}</span>
