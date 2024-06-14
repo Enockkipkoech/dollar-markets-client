@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
 import React from "react";
-import Image from "next/image";
 import {
   CopyContent,
   CopySectionContainer,
@@ -9,10 +9,12 @@ import {
   CopyLabel,
   CopyWrapper,
   CopyImage,
-  CopyBtn
+  CopyBtn,
 } from "./styles";
+import { useRouter } from "next/router";
 
 const CopySection = () => {
+  const router = useRouter();
   const items = [
     { number: "340+", label: "Experts" },
     { number: "250+", label: "Followers" },
@@ -23,7 +25,9 @@ const CopySection = () => {
     <>
       <CopySectionContainer>
         <CopySectionWrapper>
-          <CopyTitle>Copy The<h2>Experts</h2></CopyTitle>
+          <CopyTitle>
+            Copy The<h2>Experts</h2>
+          </CopyTitle>
           <CopyWrapper>
             {items.map((item, index) => (
               <CopyContent key={index}>
@@ -34,9 +38,15 @@ const CopySection = () => {
           </CopyWrapper>
         </CopySectionWrapper>
         <CopyImage>
-            <img src="/PBG.svg" alt="Copy Image" />
+          <img src="/PBG.svg" alt="Copy Image" />
         </CopyImage>
-        <CopyBtn>Start Copy Trading</CopyBtn>
+        <CopyBtn
+          onClick={() =>
+            router.push("https://app.dollarapp.me/copytrading/proTraders")
+          }
+        >
+          Start Copy Trading
+        </CopyBtn>
       </CopySectionContainer>
     </>
   );
