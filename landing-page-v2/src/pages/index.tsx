@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar";
 import HeadMetaData from "@/components/headMetaData";
 import HeroSection from "@/components/hero-section";
 import CurrenciesVsDollar from "@/components/currencies-vs-dollar-table";
+import Footer from "@/components/footer";
 
 export default function Home() {
   return (
@@ -12,7 +13,8 @@ export default function Home() {
       <Wrapper>
         <Navbar />
         <HeroSection />
-        <CurrenciesVsDollar />  
+        <CurrenciesVsDollar /> 
+        <Footer /> 
       </Wrapper>
     </>
   );
