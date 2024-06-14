@@ -100,4 +100,5 @@ export const CopyBtn = styled(Box)(() => ({
   fontFamily: "DM Sans",
   fontWeight: "400",
   fontSize: "16px",
+  cursor: "pointer",
 }));

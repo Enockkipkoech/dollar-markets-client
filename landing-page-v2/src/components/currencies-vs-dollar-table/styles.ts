@@ -52,6 +52,7 @@ export const TheTable = styled(Box)(() => ({
     td: {
       padding: "10px",
       fontFamily: "Arial",
+      border: "none",
     },
     tbody: {
       td: {
