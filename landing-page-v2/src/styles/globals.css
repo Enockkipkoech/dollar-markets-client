@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Arial;
+  src: url(/fonts/ARIALBD.TTF) format(opentype);
+  font-style: normal;
+}
+
 * {
   margin: 0;
   padding: 0;
