@@ -3,7 +3,7 @@ import { useState } from "react";
 import OtpModal from "../modals/otpModal";
 import { Box, Typography } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
-import Cookies from "js-cookie"
+import Cookies from "js-cookie";
 
 interface DefaultLayoutProps {
   children: React.ReactNode;
@@ -19,9 +19,10 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   };
 
   const { user } = useAuth();
-const user_id = Cookies.get("token")  
+
+  const user_id = Cookies.get("token");
   return (
-    <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box sx={{ position: "relative", width: "100%", height: "100%" }}>
       {children}
       {!user_id && (
         <>
@@ -37,18 +38,18 @@ const user_id = Cookies.get("token")
           />
           <Box
             sx={{
-              position: 'fixed',
+              position: "fixed",
               top: 0,
               left: 0,
-              width: '100vw',
-              height: '100vh',
-              backdropFilter: 'blur(5px)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: 'rgba(255, 255, 255, 0.3)',
-              pt:20
+              width: "100vw",
+              height: "100vh",
+              backdropFilter: "blur(5px)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: "rgba(255, 255, 255, 0.3)",
+              pt: 20,
             }}
           >
             <Typography>You need to be logged in to access</Typography>
