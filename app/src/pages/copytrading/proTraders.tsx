@@ -52,7 +52,7 @@ const traderData: TraderData[] = [
     roi90days: "+46.5%",
     maxDrawdown30days: "-3.11%",
     aum: "76,634.00 USD",
-    profileImage: "/Box5.png",
+    profileImage: "/Trader1.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/TraderGraph.svg",
   },
@@ -65,7 +65,7 @@ const traderData: TraderData[] = [
     roi90days: "+75.8%",
     maxDrawdown30days: "-5.09%",
     aum: "52,430.00 USD",
-    profileImage: "/Box5.png",
+    profileImage: "/Trader2.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/TraderGraph.svg",
   },
@@ -78,7 +78,7 @@ const traderData: TraderData[] = [
     roi90days: "+46.5%",
     maxDrawdown30days: "-3.87%",
     aum: "63,200.00 USD",
-    profileImage: "/Box5.png",
+    profileImage: "/Trader3.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/TraderGraph.svg",
   },
@@ -91,7 +91,7 @@ const traderData: TraderData[] = [
     roi90days: "+54.5%",
     maxDrawdown30days: "-6.44%",
     aum: "70,150.00 USD",
-    profileImage: "/Box5.png",
+    profileImage: "/Trader4.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/TraderGraph.svg",
   },
@@ -147,6 +147,7 @@ const ProTraders = () => {
                           height={50}
                           width={50}
                           alt="profile"
+                          loading="lazy"
                         />
                       </CardProfile>
                       <CardSubSection>

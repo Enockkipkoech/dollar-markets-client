@@ -64,23 +64,22 @@ const RatesCardComponent = () => {
   const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
     useState("KES");
 
-  //payload state
-  const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
-  const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
-  const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
-  const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
-
-  //useEffect to update dollar section states onselect
-  useEffect(() => {
-    if (activeRateType === "dollar") {
-      setBaseCurrency(selectedDollar);
-      setCurrency(selectedTransformedCurrencyItem);
-    } else if (activeRateType === "africa") {
-      setBaseCurrency(selectedTransformedCurrencyItem);
-      setCurrency(selectedDollar);
-    }
-  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
-
+    const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
+    const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+    const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
+    const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
+  
+    //useEffect to update dollar section states onselect
+    useEffect(() => {
+      if (activeRateType === "dollar") {
+        setBaseCurrency(selectedDollar);
+        setCurrency(selectedTransformedCurrencyItem);
+      } else if (activeRateType === "africa") {
+        setBaseCurrency(selectedTransformedCurrencyItem);
+        setCurrency(selectedDollar);
+      }
+    }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
+  
   //useEffect to update crypto section states onselect
   useEffect(() => {
     if (activeCryptoRateType === "crypto") {

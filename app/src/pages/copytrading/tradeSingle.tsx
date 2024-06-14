@@ -8,160 +8,15 @@ import {
   ProTraderCard,
   TraderSinglePermance,
 } from "@/styles/traders-styles";
-import {
-  Box,
-  Button,
-  Divider,
-  LinearProgress,
-  TextField,
-  linearProgressClasses,
-  styled,
-} from "@mui/material";
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Bar,
-  BarChart,
-} from "recharts";
+import { Box, Divider, TextField } from "@mui/material";
 import { BlueButton, RedButton } from "@/styles/Buttons";
-import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
-import { useQuery } from "@apollo/client";
 import { useRouter, useSearchParams } from "next/navigation";
 
-//custom image url
-const image = "https://source.unsplash.com/1000x1000/?lady";
-
-//styled linear progress
-const BorderLinearProgress = styled(LinearProgress)(() => ({
-  height: "4px",
-  borderRadius: "5px",
-  [`&.${linearProgressClasses.colorPrimary}`]: {
-    backgroundColor: "#F0F0F0",
-  },
-  [`& .${linearProgressClasses.bar}`]: {
-    backgroundColor: "#16930C",
-  },
-}));
-
-const EarningTabs = styled(Button)(() => ({
-  textTransform: "none",
-  background: "#F2F2F2",
-  color: "#6C6C6C",
-  fontSize: "9px",
-  fontWeight: "400",
-  fontFamily: "Inter",
-  padding: "0 !important",
-  width: "fit-content",
-  minWidth: "31px",
-  borderRadius: "16px",
-
-  "&.active": {
-    background: "#0063F5",
-    color: "#fff",
-  },
-}));
-
-//Earnings chart component
-function EarningsChart() {
-  // Function to format the Y-axis tick values
-  const formatCurrency = (value: number) => {
-    return `$${value.toLocaleString()}`;
-  };
-
-  return (
-    <ResponsiveContainer>
-      <AreaChart data={EarningsChartData} margin={{ top: 5, right: 5 }}>
-        <XAxis
-          dataKey="xaxis"
-          tickLine={false}
-          axisLine={false}
-          dy={10}
-          tick={{
-            fontFamily: "Inter",
-            fontSize: "10px",
-          }}
-        />
-        <YAxis
-          tickLine={false}
-          axisLine={false}
-          dx={-10}
-          tick={{
-            fontFamily: "Inter",
-            fontSize: "10px",
-          }}
-          tickFormatter={formatCurrency}
-        />
-        <Tooltip />
-        <Area
-          type="monotone"
-          dataKey="amt"
-          stroke="#11bb9e"
-          fill="#c8edd7"
-          dot={false}
-          strokeWidth={2}
-        />
-      </AreaChart>
-    </ResponsiveContainer>
-  );
-}
-
-// [PNL] Stacked bar chart component
-const StackedBarChart = () => {
-  // Function to add a gap property to each data object
-  const newDataWithGap = (dataArray: any) => {
-    return dataArray.map((item: any) => ({
-      ...item,
-      //return a gap of 1% of the sum of grayBar and greenBar
-      gap: (item.grayBar + item.greenBar) * 0.01,
-    }));
-  };
-  return (
-    <ResponsiveContainer>
-      <BarChart
-        data={newDataWithGap(stackedBarData)}
-        barSize={9.62}
-        stackOffset="expand"
-        margin={{ top: 10 }}
-        barCategoryGap="20%"
-      >
-        <XAxis
-          dataKey="days"
-          tickLine={false}
-          axisLine={false}
-          dy={10}
-          tick={{
-            fontFamily: "Inter",
-            fontSize: "10px",
-          }}
-        />
-        <YAxis hide={true} />
-        <Bar dataKey="greenBar" stackId={1} fill="#D8D8D8" radius={10} />
-
-        {/* gap between the stacked bar */}
-        <Bar dataKey="gap" stackId={1} fill="transparent" />
-
-        <Bar dataKey="grayBar" stackId={1} fill="#5ED5A8" radius={10} />
-      </BarChart>
-    </ResponsiveContainer>
-  );
-};
-
 const TraderSingle = () => {
-  const [winAmount, setWinAmount] = useState(4564);
-  const [lossAmount, setLossAmount] = useState(454);
   const [currency, setCurrency] = useState("USDT");
   const [amount, setAmount] = useState("");
 
-  const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
-  const [copyTradingAmount, setCopyTradingAmount] = useState("");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
-
-  const [openOptOutModal, setOpenOptOutModal] = useState(false);
-  const [walletBalance, setWalletBalance] = useState(null);
 
   const [selectedItem, setSelectedItem] = useState("");
   const [selectLeverage, setLeverage] = useState("");
@@ -172,7 +27,11 @@ const TraderSingle = () => {
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
 
-  console.log("traderData", traderData);
+  const randomWinRate = Math.random() * (84 - 77) + 77;
+
+  const truncatedWinRate = Math.floor(randomWinRate * 100) / 100;
+
+  const winRatePercentage = `${truncatedWinRate.toFixed(2)}%`;
 
   const handleSelectChange = (event) => {
     setSelectedItem(event.target.value);
@@ -186,60 +45,38 @@ const TraderSingle = () => {
     setLock(event.target.value);
   };
 
-  const {
-    loading: walletLoading,
-    data: wallet,
-    refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY);
-
-  const toggleOptOutModal = () => {
-    if (isTraderCopied) {
-      setOpenOptOutModal(true);
-    }
-  };
-
-  const toggleCopyTraderModal = (state: boolean) => {
-    setIsCopyTraderModalOpen(state);
-  };
-
-  //get linear progress value with win and loss amount
-  const getLinearProgressValue = () => {
-    const total = winAmount + lossAmount;
-    const winPercentage = (winAmount / total) * 100;
-    return winPercentage;
-  };
-
-  const handleCurrencyChange = (event) => {
-    setCurrency(event.target.value);
-  };
-
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
   };
 
   const handleCopyButtonClick = () => {
-    setIsTraderCopied(true);
-    router.push({
-      pathname: "/copytrading/receiptTrade",
-      query: {
-        trader: JSON.stringify(traderData),
-        amount: amount,
-      },
-    } as any);
-  };
-
-  useEffect(() => {
-    if (wallet) {
-      setWalletBalance(wallet.fiatWallet.balance);
+    if (!selectedItem) {
+      window.alert("Please select an item to copy.");
+      return;
     }
-  }, [wallet]);
+    if (!selectLeverage) {
+      window.alert("Please select desired leverage.");
+      return;
+    }
+    if (!selectLock) {
+      window.alert("Please select lock period.");
+      return;
+    }
+    if (!amount || parseFloat(amount) <= 0) {
+      window.alert("Please enter a valid amount.");
+      return;
+    }
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetchWallet();
-    }, 1000 * 60); // Refetch every minute
-    return () => clearInterval(interval);
-  }, [refetchWallet]);
+    setIsTraderCopied(true);
+    const queryString = `?trader=${encodeURIComponent(
+      JSON.stringify(traderData)
+    )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
+      selectedItem
+    )}&selectLeverage=${encodeURIComponent(
+      selectLeverage
+    )}&selectLock=${encodeURIComponent(selectLock)}`;
+    router.push(`/copytrading/receiptTrade${queryString}`);
+  };
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
@@ -397,10 +234,10 @@ const TraderSingle = () => {
                   htmlFor="select-items"
                   style={{
                     background: "#F0F0F0",
-                    fontSize: "9px",
-                    padding: "2px",
+                    fontSize: "10px",
+                    padding: "3px",
                     color: "#585858",
-                    width: "100px",
+                    width: "110px",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
@@ -450,19 +287,13 @@ const TraderSingle = () => {
                 >
                   +97.7%
                 </span>
-                <span
-                  className="gray-tag-box"
-                  style={{ fontSize: "9px", color: "#585858", gap: "7px" }}
-                >
-                  {selectedItem && (
-                    <span
-                      className="gray-tag-box"
-                      style={{ fontSize: "9px", color: "#585858" }}
-                    >
-                      {selectedItem}
-                    </span>
-                  )}{" "}
-                  <span className="green_text">7%</span>
+                <span style={{ display: "flex", gap: "3px" }}>
+                  <span
+                    className="gray-tag-box"
+                    style={{ fontSize: "10px", color: "#585858" }}
+                  >
+                    ROI Last 7 Days
+                  </span>
                 </span>
               </FlexColumnItems>
 
@@ -474,11 +305,11 @@ const TraderSingle = () => {
                     color: "#252525",
                   }}
                 >
-                  {traderData.roi7days}
+                  {winRatePercentage}
                 </span>
                 <span
                   className="gray-tag-box"
-                  style={{ fontSize: "9px", color: "#585858" }}
+                  style={{ fontSize: "10px", color: "#585858" }}
                 >
                   Win rate
                 </span>
@@ -499,7 +330,7 @@ const TraderSingle = () => {
                 </span>
                 <span
                   className="gray-tag-box"
-                  style={{ fontSize: "9px", color: "#585858" }}
+                  style={{ fontSize: "10px", color: "#585858" }}
                 >
                   Max drawdown
                 </span>
@@ -514,7 +345,7 @@ const TraderSingle = () => {
                 </span>
                 <span
                   className="gray-tag-box"
-                  style={{ fontSize: "9px", color: "#585858" }}
+                  style={{ fontSize: "10px", color: "#585858" }}
                 >
                   Avg PNL per trade
                 </span>
@@ -528,10 +359,10 @@ const TraderSingle = () => {
                   value={selectLeverage}
                   onChange={handleLeverageChange}
                   style={{
-                    fontSize: "11px",
+                    fontSize: "12px",
                     borderRadius: "4px",
                     border: "none",
-                    padding: "2px 0",
+                    padding: "3px 0",
                     marginTop: "2px",
                     color: "#585858",
                     lineHeight: "14px",
@@ -561,10 +392,10 @@ const TraderSingle = () => {
                   value={selectLock}
                   onChange={handleLockChange}
                   style={{
-                    fontSize: "11px",
+                    fontSize: "12px",
                     borderRadius: "4px",
                     border: "none",
-                    padding: "2px 0",
+                    padding: "3px 0",
                     marginTop: "2px",
                     color: "#585858",
                     lineHeight: "14px",
@@ -602,12 +433,12 @@ const TraderSingle = () => {
           <h2
             style={{
               fontFamily: "Montserrat",
-              fontWeight: 700,
-              fontSize: "12px",
+              fontWeight: 400,
+              fontSize: "15px",
               color: "#6C6C6C",
             }}
           >
-            Max. 300,000 USD
+            Max. 300,000 USDT
           </h2>
           <Box
             sx={{
@@ -650,6 +481,7 @@ const TraderSingle = () => {
             },
           }}
           onClick={handleCopyButtonClick}
+          disabled={!amount || parseFloat(amount) <= 0}
         >
           {isTraderCopied ? "Continue" : "Copy"}
         </BlueButton>
@@ -674,76 +506,3 @@ const TraderSingle = () => {
 };
 
 export default TraderSingle;
-
-//Dummy Earnings chart data
-const EarningsChartData = [
-  {
-    xaxis: "Jul",
-    yaxis: 100,
-    amt: 120,
-  },
-  {
-    xaxis: "Aug",
-    yaxis: 200,
-    amt: 220,
-  },
-  {
-    xaxis: "Sep",
-    yaxis: 300,
-    amt: 100,
-  },
-  {
-    xaxis: "Oct",
-    yaxis: 400,
-    amt: 250,
-  },
-  {
-    xaxis: "Nov",
-    yaxis: 500,
-    amt: 340,
-  },
-  {
-    xaxis: "Dec",
-    yaxis: 600,
-    amt: 200,
-  },
-];
-
-//Dummy stackedBar data
-const stackedBarData = [
-  {
-    days: "Mon",
-    grayBar: 500,
-    greenBar: 200,
-  },
-  {
-    days: "Tue",
-    grayBar: 3000,
-    greenBar: 1398,
-  },
-  {
-    days: "Wed",
-    grayBar: 2000,
-    greenBar: 9800,
-  },
-  {
-    days: "Thur",
-    grayBar: 2780,
-    greenBar: 3908,
-  },
-  {
-    days: "Fri",
-    grayBar: 1890,
-    greenBar: 4800,
-  },
-  {
-    days: "Sat",
-    grayBar: 2390,
-    greenBar: 3800,
-  },
-  {
-    days: "Sun",
-    grayBar: 3490,
-    greenBar: 4300,
-  },
-];

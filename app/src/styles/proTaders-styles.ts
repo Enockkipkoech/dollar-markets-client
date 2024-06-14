@@ -21,7 +21,7 @@ export const ProTitle = styled(Box)(() => ({
   fontFamily: "Montserrat",
   fontSize: "20px",
   color: "#0063F5",
-  fontWeight: "500",
+  fontWeight: "600",
 }));
 
 export const ProBox = styled(Box)(() => ({
