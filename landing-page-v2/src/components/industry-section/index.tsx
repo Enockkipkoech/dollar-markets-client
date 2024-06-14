@@ -12,6 +12,7 @@ const IndustrySection = () => {
                     <IndustryCard>
                         <CardContent>
                             <CardTitle>You&apos;re One Step Away from Making <br />your Money With Copy Trading</CardTitle>
+                            <br />
                             <CardBtn>Start Now</CardBtn>
                         </CardContent>
                     </IndustryCard>
