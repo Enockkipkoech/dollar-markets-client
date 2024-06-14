@@ -4,7 +4,7 @@ export const FooterContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   backgroundColor: "#212126",
-  minHeight: "100px",
+//   minHeight: "100px",
   padding: "30px",
   justifyContent: "center",
   alignItems: "center",

@@ -6,8 +6,8 @@ export const Wrapper = styled(Box)(() => ({
   width: "100%",
   height: "100vh",
   // border: "1px solid #D6FC3E",
-  overflowX: "hidden",
-  overflowY: "auto",
+  // overflowX: "hidden",
+  // overflowY: "auto",
   scrollSnapType: "y mandatory",
   WebkitOverflowScrolling: "touch",
 
