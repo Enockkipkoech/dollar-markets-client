@@ -65,7 +65,7 @@ const joinCardData = [
   },
 ];
 
-const SortByContainer = styled(Box)(({ theme }) => ({
+const SortByContainer = styled(Box)(({ }) => ({
   display: "flex",
   alignItems: "center",
   cursor: "pointer",
