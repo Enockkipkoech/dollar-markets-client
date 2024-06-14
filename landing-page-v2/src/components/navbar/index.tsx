@@ -1,30 +1,27 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
-import {
-  SharedNavWrapper,
-  NavbarComponent,
-  NavbarLogo,
-  OpenButton,
-} from "./styles";
-import { Box } from "@mui/material";
+import { SharedNavWrapper, NavbarComponent, NavbarLogo } from "./styles";
+import { Box, IconButton } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+import LaunchComponent from "./launch";
 
 const Navbar = () => {
   return (
     <NavbarComponent>
-      <SharedNavWrapper sx={{ paddingBottom: "30px" }}>
-        <NavbarLogo>
-          <img src="/logo.svg" alt="logo" />
-          <Box className="text-box">
-            <h1>Dollars App</h1>
-            <span>Earn & Grow Money</span>
-          </Box>
-        </NavbarLogo>
-        <OpenButton>Open</OpenButton>
-      </SharedNavWrapper>
+      <LaunchComponent />
       <SharedNavWrapper>
         <NavbarLogo>
           <img src="/logo1.svg" alt="logo" />
         </NavbarLogo>
+        <Box sx={{ display: "flex", flexDirection: "row" }}>
+          <IconButton>
+            <SearchOutlinedIcon sx={{ color: "#fff", fontSize: "24px" }} />
+          </IconButton>
+          <IconButton>
+            <MenuIcon sx={{ color: "#fff", fontSize: "24px" }} />
+          </IconButton>
+        </Box>
       </SharedNavWrapper>
     </NavbarComponent>
   );
