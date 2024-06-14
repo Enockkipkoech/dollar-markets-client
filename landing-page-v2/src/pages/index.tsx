@@ -22,7 +22,6 @@ export default function Home() {
         <CopySection />
         <CurrenciesVsDollar />
         <IndustrySection />
-        <CurrenciesVsDollar />
         <CryptoSection />
         <CollabSection />
         <Footer />
