@@ -1,11 +1,19 @@
 import React from "react";
 import { Wrapper } from "@/styles/common-styles";
 import Navbar from "@/components/navbar";
+import HeadMetaData from "@/components/headMetaData";
+import HeroSection from "@/components/hero-section";
+import CurrenciesVsDollar from "@/components/currencies-vs-dollar-table";
 
 export default function Home() {
   return (
-    <Wrapper>
-      <Navbar />
-    </Wrapper>
+    <>
+      <HeadMetaData />
+      <Wrapper>
+        <Navbar />
+        <HeroSection />
+        <CurrenciesVsDollar />  
+      </Wrapper>
+    </>
   );
 }
