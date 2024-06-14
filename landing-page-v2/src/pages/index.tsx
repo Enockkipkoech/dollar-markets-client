@@ -1,9 +1,14 @@
 import React from "react";
 import { Wrapper } from "@/styles/common-styles";
+import IconSection from "@/components/icon-section";
+import CopySection from "@/components/copy-section";
 import Navbar from "@/components/navbar";
 import HeadMetaData from "@/components/headMetaData";
 import HeroSection from "@/components/hero-section";
 import CurrenciesVsDollar from "@/components/currencies-vs-dollar-table";
+import IndustrySection from "@/components/industry-section";
+import CryptoSection from "@/components/crypto-section";
+import CollabSection from "@/components/collab-section";
 
 export default function Home() {
   return (
@@ -12,7 +17,12 @@ export default function Home() {
       <Wrapper>
         <Navbar />
         <HeroSection />
-        <CurrenciesVsDollar />  
+        <IconSection />
+        <CopySection />
+        <IndustrySection />
+        <CurrenciesVsDollar />
+        <CryptoSection />
+        <CollabSection />
       </Wrapper>
     </>
   );
