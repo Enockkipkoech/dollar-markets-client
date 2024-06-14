@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, TextField } from "@mui/material";
+import { Box, Grid, TextField } from "@mui/material";
 
 type Field = {
   name: string;
@@ -25,26 +25,32 @@ const CommonInput = ({ fields, handleChangeUserInfo }: Props) => {
         noValidate
         autoComplete="off"
       >
-        {fields.map((field, index) => (
-          <TextField
-            key={index}
-            id={`outlined-${field.name}-input`}
-            label={field.name.charAt(0).toUpperCase() + field.name.slice(1)}
-            type="text"
-            name={field.name}
-            autoComplete={field.name}
-            value={field.value}
-            onChange={handleChangeUserInfo}
-            sx={{
-              width: "100%",
-              mt: 2,
-              borderRadius: "10px",
-              "& .MuiInputBase-input::placeholder": {
-                fontFamily: "Inter",
-              },
-            }}
-          />
-        ))}
+        <Grid container spacing={2}>
+          {fields.map((field, index) => (
+            <Grid item xs={12} key={index}>
+              <TextField
+                fullWidth
+                id={`outlined-${field.name}-input`}
+                label={field.name.charAt(0).toUpperCase() + field.name.slice(1)}
+                type="text"
+                name={field.name}
+                autoComplete={field.name}
+                value={field.value}
+                onChange={handleChangeUserInfo}
+                variant="outlined"
+                sx={{
+                  "& .MuiInputBase-input::placeholder": {
+                    fontFamily: "Inter",
+                  },
+                }}
+                InputLabelProps={{
+                  shrink: true,
+                  style: { position: "absolute", top: 0 },
+                }}
+              />
+            </Grid>
+          ))}
+        </Grid>
       </Box>
     </Box>
   );
