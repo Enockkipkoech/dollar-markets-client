@@ -15,8 +15,8 @@ export default function Home() {
   return (
     <>
       <HeadMetaData />
+      <Navbar />
       <Wrapper>
-        <Navbar />
         <HeroSection />
         <IconSection />
         <CopySection />

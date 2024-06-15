@@ -1,24 +1,32 @@
-import { Box, styled } from "@mui/material";
+import { Box, Button, styled } from "@mui/material";
 
 export const CopySectionContainer = styled(Box)(() => ({
   width: "100%",
-  height: "fit-content",
+  height: "669px",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  justifyContent: "center",
-  backgroundColor: "#18181C",
   position: "relative",
   padding: "20px",
+}));
+export const OverLayer = styled(Box)(() => ({
+  position: "absolute",
+  top: "0",
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  opacity: "0.7",
+  zIndex: 2,
+  background:
+    " linear-gradient(180deg, rgba(28, 31, 31, 0.2) 53.74%, #1C1F1F 100%)",
 }));
 
 export const CopySectionWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  justifyContent: "center",
   width: "100%",
-  height: "auto",
+  height: "669px",
   gap: "20px",
   padding: "15% 0",
 }));
@@ -78,18 +86,23 @@ export const CopyWrapper = styled(Box)(() => ({
 }));
 
 export const CopyImage = styled(Box)(() => ({
+  position: "absolute",
   display: "flex",
   width: "100%",
   height: "auto",
   alignItems: "center",
   justifyContent: "center",
   opacity: "0.7",
+  zIndex: 1,
+  bottom: "0",
+  img: {
+    width: "100%",
+    height: "auto",
+  },
 }));
 
-export const CopyBtn = styled(Box)(() => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
+export const CopyBtn = styled(Button)(() => ({
+  textTransform: "none",
   width: "90%",
   height: "48px",
   backgroundColor: "#D6FC3E",
@@ -101,4 +114,9 @@ export const CopyBtn = styled(Box)(() => ({
   fontWeight: "400",
   fontSize: "16px",
   cursor: "pointer",
+  zIndex: 4,
+  ":hover": {
+    backgroundColor: "#D6FC3E",
+    color: "#000000",
+  },
 }));
