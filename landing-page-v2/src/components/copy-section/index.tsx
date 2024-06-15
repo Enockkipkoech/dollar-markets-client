@@ -23,7 +23,6 @@ const CopySection = () => {
   ];
 
   return (
-    <>
       <CopySectionContainer>
         <OverLayer />
         <CopyImage>
@@ -47,7 +46,6 @@ const CopySection = () => {
           Start Copy Trading
         </CopyBtn>
       </CopySectionContainer>
-    </>
   );
 };
 
