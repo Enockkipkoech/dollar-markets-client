@@ -27,14 +27,14 @@ const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
       <meta property="og:description" content={DESCRIPTION} />
       <meta property="og:url" content={ogUrl} />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content={PREVIEW_IMAGE} />
+      <meta property="og:image" content={"/favicon/dm-preview-image.png"} />
 
       {/* Twitter card protocol */}
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@DollarMarketsPro" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={DESCRIPTION} />
-      <meta name="twitter:image" content={PREVIEW_IMAGE} />
+      <meta name="twitter:image" content={"/favicon/dm-preview-image.png"} />
     </Head>
   );
 };
