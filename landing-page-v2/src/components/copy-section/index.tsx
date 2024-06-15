@@ -10,6 +10,7 @@ import {
   CopyWrapper,
   CopyImage,
   CopyBtn,
+  OverLayer,
 } from "./styles";
 import { useRouter } from "next/router";
 
@@ -24,6 +25,10 @@ const CopySection = () => {
   return (
     <>
       <CopySectionContainer>
+        <OverLayer />
+        <CopyImage>
+          <img src="/PBG.svg" alt="Copy Image" />
+        </CopyImage>
         <CopySectionWrapper>
           <CopyTitle>
             Copy The<h2>Experts</h2>
@@ -37,14 +42,8 @@ const CopySection = () => {
             ))}
           </CopyWrapper>
         </CopySectionWrapper>
-        <CopyImage>
-          <img src="/PBG.svg" alt="Copy Image" />
-        </CopyImage>
-        <CopyBtn
-          onClick={() =>
-            router.push("https://app.dollarapp.me/copytrading/proTraders")
-          }
-        >
+
+        <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders">
           Start Copy Trading
         </CopyBtn>
       </CopySectionContainer>
