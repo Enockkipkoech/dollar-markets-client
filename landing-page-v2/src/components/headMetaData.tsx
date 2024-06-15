@@ -8,6 +8,7 @@ type HeadMetaDataProps = {
 const DEFAULT_TITLE = "Dollars App";
 const DESCRIPTION = "Earn & Grow Money";
 const LOGO_URL = "/logo.svg";
+const PREVIEW_IMAGE = "/dm-preview-image.png";
 
 const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
   const router = useRouter();
@@ -26,14 +27,14 @@ const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
       <meta property="og:description" content={DESCRIPTION} />
       <meta property="og:url" content={ogUrl} />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content={LOGO_URL} />
+      <meta property="og:image" content={PREVIEW_IMAGE} />
 
       {/* Twitter card protocol */}
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@DollarMarketsPro" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={DESCRIPTION} />
-      <meta name="twitter:image" content={LOGO_URL} />
+      <meta name="twitter:image" content={PREVIEW_IMAGE} />
     </Head>
   );
 };
