@@ -12,10 +12,8 @@ import {
   CopyBtn,
   OverLayer,
 } from "./styles";
-import { useRouter } from "next/router";
 
 const CopySection = () => {
-  const router = useRouter();
   const items = [
     { number: "340+", label: "Experts" },
     { number: "250+", label: "Followers" },
@@ -23,29 +21,29 @@ const CopySection = () => {
   ];
 
   return (
-      <CopySectionContainer>
-        <OverLayer />
-        <CopyImage>
-          <img src="/PBG.svg" alt="Copy Image" />
-        </CopyImage>
-        <CopySectionWrapper>
-          <CopyTitle>
-            Copy The<h2>Experts</h2>
-          </CopyTitle>
-          <CopyWrapper>
-            {items.map((item, index) => (
-              <CopyContent key={index}>
-                <CopyNumber>{item.number}</CopyNumber>
-                <CopyLabel>{item.label}</CopyLabel>
-              </CopyContent>
-            ))}
-          </CopyWrapper>
-        </CopySectionWrapper>
+    <CopySectionContainer>
+      <OverLayer />
+      <CopyImage>
+        <img src="/PBG.svg" alt="Copy Image" />
+      </CopyImage>
+      <CopySectionWrapper>
+        <CopyTitle>
+          Copy The<h2>Experts</h2>
+        </CopyTitle>
+        <CopyWrapper>
+          {items.map((item, index) => (
+            <CopyContent key={index}>
+              <CopyNumber>{item.number}</CopyNumber>
+              <CopyLabel>{item.label}</CopyLabel>
+            </CopyContent>
+          ))}
+        </CopyWrapper>
+      </CopySectionWrapper>
 
-        <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders">
-          Start Copy Trading
-        </CopyBtn>
-      </CopySectionContainer>
+      <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders">
+        Start Copy Trading
+      </CopyBtn>
+    </CopySectionContainer>
   );
 };
 
