@@ -3,11 +3,23 @@ import { Box, Button, styled } from "@mui/material";
 export const NavbarComponent = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  // justifyContent: "space-between",
-  // alignItems: "center",
+  position: "sticky", // Fixed
   padding: "20px",
   background: "#000",
   gap: "20px",
+  left: "50%",
+  transform: " translateX(-50%)",
+  top: "0",
+  zIndex: 1000,
+
+  "@media (min-width: 600px)": {
+    width: "390px",
+  },
+  "@media (max-width: 599px)": {
+    width: "100vw",
+    left: "0",
+    transform: "none",
+  },
 }));
 
 export const NavbarLogo = styled(Box)(() => ({

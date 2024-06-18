@@ -4,12 +4,12 @@ export const HeroSectionComponent = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   padding: "20px",
+  backgroundColor: "#131316",
 
   ".hero_section__title_box": {
     display: "flex",
     flexDirection: "row",
     justifyContent: "center",
-    backgroundColor: "#131316",
     minHeight: "159px",
     fontFamily: "DM Sans",
 
