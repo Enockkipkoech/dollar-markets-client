@@ -10,15 +10,22 @@ export const LandingWrapper = styled(Box)(() => ({
   fontFamily: "Inter",
 
   h1: {
-    fontSize: "50px",
+    fontSize: "65px",
     fontWeight: "700",
     color: "#FFFFFF",
-    textAlign: "center",
+    textAlign: "start",
     marginTop: "20px",
     fontFamily: "Integral CF",
   },
 
   h3: {
+    fontSize: "52px",
+    fontFamily: "Integral CF",
+    fontWeight: "600",
+    color: "#FFFFFF",
+  },
+
+  h4: {
     fontSize: "52px",
     fontFamily: "Integral CF",
     fontWeight: "600",
@@ -35,10 +42,10 @@ export const LandingWrapper = styled(Box)(() => ({
   },
 
   ".landing-header-text": {
-    fontSize: "16px",
+    fontSize: "20px",
     fontWeight: "600",
     color: "#FFFFFF",
-    textAlign: "center",
+    textAlign: "start",
     margin: "10px 0",
     fontFamily: "Montserrat",
     text: "Bold",
@@ -73,7 +80,7 @@ export const LandingWrapper = styled(Box)(() => ({
   },
   "@media (max-width: 768px)": {
     h1: {
-      fontSize: "22px",
+      fontSize: "32px",
       fontWeight: "700",
       color: "#FFFFFF",
       textAlign: "center",
@@ -86,6 +93,13 @@ export const LandingWrapper = styled(Box)(() => ({
     },
 
     h3: {
+      fontSize: "24px",
+      fontFamily: "Integral CF",
+      fontWeight: "600",
+      color: "#FFFFFF",
+    },
+
+    h4: {
       fontSize: "24px",
       fontFamily: "Integral CF",
       fontWeight: "600",
@@ -105,7 +119,6 @@ export const LandingWrapper = styled(Box)(() => ({
 }));
 
 export const LandingWrapper2 = styled(Box)(() => ({
-  // backgroundColor: "#09154D",
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
@@ -127,7 +140,6 @@ export const LandingWrapper2 = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: "20px",
   },
 }));
 
@@ -153,7 +165,6 @@ export const LandingWrapper3 = styled(Box)(() => ({
     alignItems: "center",
     justifyContent: "center",
     display: "flex",
-
   },
 }));
 
@@ -197,6 +208,23 @@ export const ResponsiveImage2 = styled("img")(() => ({
 }));
 
 export const ResponsiveImage3 = styled("img")(() => ({
+  color: "#FFFFFF",
+  positon: "fixed",
+  marginLeft: "70%",
+  marginTop: "20px",
+  display: "flex",
+  cursor: "pointer",
+}));
+
+export const ResponsiveImage5 = styled("img")(() => ({
+  color: "#175CE1",
+  positon: "fixed",
+  marginLeft: "95%",
+  display: "flex",
+  cursor: "pointer",
+}));
+
+export const arrowRight = styled("img")(() => ({
   width: "116px",
   height: "108px",
 }));
@@ -319,10 +347,41 @@ export const LandingButton2 = styled("button")(() => ({
   },
 }));
 
+export const LandingCardContainer5 = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100%",
+  height: "auto",
+  backgroundColor: "#06080F",
+  padding: "15px",
+  "@media (max-width: 768px)": {
+    height: "auto",
+  }
+}));
+
 export const LandingCardContainer = styled(Box)(() => ({
   display: "flex",
-  width: "72%",
-  height: "50vh",
+  width: "65%",
+  height: "80vh",
+  alignItems: "center",
+  justifyContent: "space-evenly",
+  padding: "5px",
+  borderRadius: "10px",
+  backgroundColor: "#06080F",
+  "@media (max-width: 768px)": {
+    height: "auto",
+    width: "100%",
+    display: "flex",
+    flexDirection: "row",
+  }
+}));
+
+export const LandingCardContainer2 = styled(Box)(() => ({
+  display: "flex",
+  width: "65%",
+  height: "70vh",
   flexWrap: "wrap",
   alignItems: "flex-start",
   justifyContent: "space-evenly",
@@ -347,17 +406,16 @@ export const LandingCardContainer = styled(Box)(() => ({
   },
   "@media (max-width: 768px)": {
     display: "flex",
-    flexDirection: "column",
+    overflowX: "scroll",
     width: "100%",
     height: "auto",
     flexWrap: "nowrap",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "flex-start",
     fontFamily: "Inter",
     gap: "10px",
     padding: "15px",
     borderRadius: "10px",
-
     ".title": {
       fontSize: "12px",
       fontWeight: "600",
@@ -377,8 +435,73 @@ export const LandingCardContainer = styled(Box)(() => ({
 }));
 
 export const LandingCard = styled(Box)(() => ({
-  width: "40%",
+  width: "45%",
   padding: "20px",
+  borderRadius: "10px",
+  boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
+  backgroundColor: "#132436",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+  gap: "10px",
+  height: "45%",
+
+  h6: {
+    color: "#FFFFFF",
+    fontSize: "23px",
+    fontFamily: "Montserrat",
+    fontWeight: "700",
+  },
+  p: {
+    fontSize: "16px",
+    fontWeight: "400",
+    color: "#5C667B",
+    fontFamily: "Inter",
+    textAlign: "start",
+  },
+  "@media (max-width: 768px)": {
+    h6: {
+      color: "#FFFFFF",
+      fontSize: "18px",
+      fontFamily: "Montserrat",
+      fontWeight: "600",
+      textAlign: "start",
+    },
+    p: {
+      fontSize: "14px",
+      fontWeight: "400",
+      color: "#5C667B",
+      fontFamily: "Inter",
+      textAlign: "start",
+    },
+    width: "95%",
+    height: "350px",
+    marginRight: "10px",
+    flex: "0 0 auto",
+  },
+}));
+
+export const TextContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  gap: "10px",
+}));
+export const LandingCardContainer3 = styled(Box)(() => ({
+  display: "flex",
+  width: "10%",
+  height: "50vh",
+  alignItems: "center",
+  fontFamily: "Inter",
+  padding: "5px",
+  borderRadius: "10px",
+  backgroundColor: "pink",
+}));
+
+export const LandingCard2 = styled(Box)(() => ({
+  width: "25%",
   borderRadius: "10px",
   boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
   backgroundColor: "#FFFFFF",
@@ -388,7 +511,11 @@ export const LandingCard = styled(Box)(() => ({
   justifyContent: "center",
   textAlign: "center",
   gap: "10px",
-  height: "45%",
+  height: "85%",
+  backgroundImage: "url(/rbg.png)",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "center",
+  backgroundSize: "cover",
   h6: {
     color: "#333333",
     fontSize: "27px",
@@ -416,6 +543,7 @@ export const LandingCard = styled(Box)(() => ({
     },
     width: "100%",
     height: "25%",
+    display:"none",
   },
 }));
 
@@ -434,7 +562,6 @@ export const LandingFooter = styled(Box)(() => ({
     alignItems: "start",
     justifyContent: "start",
     width: "100%",
-    // marginTop: "20px",
     height: "auto",
     fontFamily: "Inter",
     padding: "20px",
@@ -449,14 +576,12 @@ export const FooterFlexRow = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   width: "auto%",
-  // gap: "50px",
 
   "@media (max-width: 768px)": {
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
     width: "100%",
-    // gap: "20px",
   },
 }));
 
@@ -466,14 +591,12 @@ export const FooterFlexRow4 = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   width: "auto%",
-  // gap: "50px",
 
   "@media (max-width: 768px)": {
     display: "flex",
     flexDirection: "row",
     alignItems: "start",
     width: "100%",
-    // gap: "20px",
   },
 }));
 
@@ -483,14 +606,12 @@ export const FooterFlexRow5 = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   width: "auto%",
-  // gap: "50px",
 
   "@media (max-width: 768px)": {
     display: "flex",
     flexDirection: "row",
     alignItems: "start",
     width: "100%",
-    // gap: "20px",
   },
 }));
 
@@ -649,7 +770,6 @@ export const FooterFlexColumn = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "start",
     justifyContent: "start",
-    // gap: "10px",
     width: "100%",
   },
 }));
@@ -738,8 +858,8 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
 export const Wrapper2 = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
-  justifyContent: "space-between",
-  width: "70vw",
+  justifyContent: "center",
+  width: "80vw",
   height: "auto",
   padding: "5% 0",
 
@@ -915,5 +1035,3 @@ export const Grid5 = styled(Box)(() => ({
   gap: "10px",
   textAlign: "start",
 }));
-
-

@@ -144,7 +144,6 @@ const CommonCard: React.FC<CardProps> = ({
       </FlexRow>
       <span className="meetup-text">{meetupText}</span>
       <FlexRow sx={{padding:"0 4px"}}>
-        {/* <img src={image} alt="img" style={{ width: "11px", height: "10px" }} /> */}
         <span className="attendance-text">{attendance}</span>
         <span className="attendance-text">{attendanceText}</span>
       </FlexRow>

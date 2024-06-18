@@ -1,0 +1,127 @@
+import { Box, styled } from "@mui/material";
+
+export const ProContainer = styled(Box)(() => ({
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  justifyContent: "center",
+  alignItems: "center",
+  padding: "1rem 0",
+  fontFamily: "Montserrat",
+}));
+
+export const ProWrapper = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  width: "97%",
+  gap: "1rem",
+}));
+
+export const ProTitle = styled(Box)(() => ({
+  fontFamily: "Montserrat",
+  fontSize: "20px",
+  color: "#0063F5",
+  fontWeight: "600",
+}));
+
+export const ProBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  padding: "10px 1px",
+  boxShadow: "0 5px 9px rgba(0, 0, 0, 0.2)",
+  borderRadius: "10px",
+}));
+
+export const ProCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+}));
+
+export const TopCard = styled(Box)(() => ({
+  display: "flex",
+  padding: "4px 10px",
+  gap: "5px",
+  width: "100%",
+  justifyContent: "space-between",
+  alignItems: "center",
+}));
+
+export const CardProfile = styled(Box)(() => ({
+  display: "flex",
+  borderRadius: "50%",
+  overflow: "hidden",
+  width: 50,
+  height: 50,
+}));
+
+export const CardSubSection = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  gap: "3px",
+}));
+
+export const ProSubTitle = styled(Box)(() => ({
+  display: "flex",
+  color: "#393939",
+  fontFamily: "Montserrat",
+  fontSize: "15px",
+  fontWeight: 600,
+}));
+
+export const CardValue = styled(Box)(() => ({
+  display: "flex",
+  color: "#0063F5",
+  fontSize: "11px",
+  fontWeight: "400",
+  gap: "1rem",
+}));
+
+export const CardRate = styled(Box)(() => ({
+  display: "flex",
+  color: "#16930C",
+  borderRadius: "2px",
+  backgroundColor: "#F0F0F0",
+  padding: "1px 5px",
+  alignItems: "center",
+}));
+
+export const ProBtn = styled(Box)(() => ({
+  fontSize: "12px",
+  borderRadius: "5px",
+  color: "#fff",
+  fontWeight: 500,
+  background: "#0063F5",
+  padding: "7px 2.2rem",
+}));
+
+export const RateCard = styled(Box)(() => ({
+  padding: "2px 10px",
+}));
+
+export const GraphRate = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+}));
+
+export const GraphData = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+}));
+
+export const GraphValues = styled(Box)(() => ({
+  display: "flex",
+  fontSize: "11px",
+  fontWeight: 400,
+  gap: "5px",
+  padding: "2px 3px",
+}));
+
+export const GraphValue = styled(Box)(() => ({
+  color: "#6C6C6C",
+}));
+
+export const TraderStats = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+}));
