@@ -1,0 +1,50 @@
+/* eslint-disable @next/next/no-img-element */
+import React from "react";
+import {
+  CopyContent,
+  CopySectionContainer,
+  CopySectionWrapper,
+  CopyTitle,
+  CopyNumber,
+  CopyLabel,
+  CopyWrapper,
+  CopyImage,
+  CopyBtn,
+  OverLayer,
+} from "./styles";
+
+const CopySection = () => {
+  const items = [
+    { number: "340+", label: "Experts" },
+    { number: "250+", label: "Followers" },
+    { number: "$263,550+", label: "Realized PNL" },
+  ];
+
+  return (
+    <CopySectionContainer>
+      <OverLayer />
+      <CopyImage>
+        <img src="/PBG.svg" alt="Copy Image" />
+      </CopyImage>
+      <CopySectionWrapper>
+        <CopyTitle>
+          Copy The<h2>Experts</h2>
+        </CopyTitle>
+        <CopyWrapper>
+          {items.map((item, index) => (
+            <CopyContent key={index}>
+              <CopyNumber>{item.number}</CopyNumber>
+              <CopyLabel>{item.label}</CopyLabel>
+            </CopyContent>
+          ))}
+        </CopyWrapper>
+      </CopySectionWrapper>
+
+      <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders">
+        Start Copy Trading
+      </CopyBtn>
+    </CopySectionContainer>
+  );
+};
+
+export default CopySection;
