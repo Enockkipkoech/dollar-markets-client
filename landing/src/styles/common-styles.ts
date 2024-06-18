@@ -1,154 +1,18 @@
 import { Box, styled } from "@mui/material";
 
-interface MainWrapperProps {
-  height?: string;
-}
-
-export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
-  height: props.height ? props.height : "calc(100vh - (57px + 49px))",
-  width: "100%",
-  backgroundColor: "#F8F9FA",
-  overflowY: "auto",
-  overflowX: "hidden",
-
-  //hide scrollbar
-  "&::-webkit-scrollbar": {
-    display: "none",
-  },
-}));
-
-export const SubPagesWrapper = styled(Box)(() => ({
+export const Wrapper = styled(Box)(() => ({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
-  alignItems: "center",
-  height: "100%",
-  padding: "20px 15px 0 15px",
-  position: "relative",
-}));
-
-export const FieldBoxWithAButton = styled(Box)(() => ({
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  height: "48px",
   width: "100%",
-  background: "#F8F9FA",
-  border: "0.5px dotted #DCD9CE",
-  borderRadius: "4px",
-  marginTop: "20px",
-  padding: "8px 10px",
+  height: "100vh",
+  left: "50%",
+  transform: " translateX(-50%)",
 
-  ".icon": {
-    cursor: "pointer",
-    width: "14px",
-    height: "14px",
+  "@media (min-width: 600px)": {
+    width: "390px",
   },
-
-  h1: {
-    fontSize: "10px",
-    fontWeight: "300",
-    color: "#6C6C6C",
-  },
-
-  input: {
-    width: "100%",
-    background: "transparent",
-    border: "none",
-    outline: "none",
-
-    fontSize: "12px",
-    fontWeight: "400",
-    color: "#415156",
-    "::placeholder": {
-      color: "#415156",
-    },
-  },
-
-  span: { fontSize: "12px", fontWeight: "400", color: "#415156" },
-}));
-
-export const InnerDrawer = styled(Box)(() => ({
-  position: "relative",
-  minHeight: "448px",
-  overflow: "auto",
-  color: "black",
-  borderTopLeftRadius: "30px",
-  borderTopRightRadius: "30px",
-  padding: "30px !important",
-  fontFamily: "Inter",
-
-  img: {
-    position: "absolute",
-    right: "30px",
-    top: "30px",
-    cursor: "pointer",
-  },
-  header: {
-    fontSize: "28px",
-    fontWeight: "600",
-    color: "#000000",
-  },
-  p: {
-    marginTop: "10px",
-    ontSize: "14px",
-    fontWeight: "400",
-    color: "#415156",
-  },
-  label: {
-    display: "flex",
-    fontSize: "10px",
-    fontWeight: "400",
-    fontFamily: "Roboto",
-    marginTop: "40px",
-    marginBottom: "10px",
-  },
-}));
-export const InstantDrawer = styled(Box)(() => ({
-  position: "relative",
-  minHeight: "448px",
-  overflow: "auto",
-  color: "black",
-  borderTopLeftRadius: "30px",
-  borderTopRightRadius: "30px",
-  padding: "30px !important",
-  fontFamily: "Inter",
-
-  header: {
-    fontSize: "28px",
-    fontWeight: "600",
-    color: "#000000",
-  },
-  p: {
-    marginTop: "10px",
-    ontSize: "14px",
-    fontWeight: "400",
-    color: "#415156",
-  },
-  label: {
-    display: "flex",
-    fontSize: "10px",
-    fontWeight: "400",
-    fontFamily: "Roboto",
-    marginTop: "40px",
-    marginBottom: "10px",
-  },
-}));
-
-export const ItemsSelect = styled("select")(() => ({
-  height: "30px",
-  maxWidth: "132.5px",
-  padding: "5px",
-  borderRadius: "5px",
-  backgroundColor: "#FAFAFA",
-  color: "#707070",
-  border: "none",
-  cursor: "pointer",
-  fontFamily: "Montserrat",
-  fontWeight: "500",
-  fontSize: "14px",
-
-  ":focus": {
-    outline: "none",
+  "@media (max-width: 599px)": {
+    width: "100vw",
   },
 }));
