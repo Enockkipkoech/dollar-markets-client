@@ -21,7 +21,7 @@ export const ProTitle = styled(Box)(() => ({
   fontFamily: "Montserrat",
   fontSize: "20px",
   color: "#0063F5",
-  fontWeight: "500",
+  fontWeight: "600",
 }));
 
 export const ProBox = styled(Box)(() => ({
@@ -58,15 +58,15 @@ export const CardProfile = styled(Box)(() => ({
 export const CardSubSection = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "5px",
+  gap: "3px",
 }));
 
 export const ProSubTitle = styled(Box)(() => ({
   display: "flex",
   color: "#393939",
   fontFamily: "Montserrat",
-  fontSize: "14px",
-  fontWeight: 500,
+  fontSize: "15px",
+  fontWeight: 600,
 }));
 
 export const CardValue = styled(Box)(() => ({
@@ -90,8 +90,9 @@ export const ProBtn = styled(Box)(() => ({
   fontSize: "12px",
   borderRadius: "5px",
   color: "#fff",
+  fontWeight: 500,
   background: "#0063F5",
-  padding: "5px 2.5rem",
+  padding: "7px 2.2rem",
 }));
 
 export const RateCard = styled(Box)(() => ({
@@ -110,7 +111,7 @@ export const GraphData = styled(Box)(() => ({
 
 export const GraphValues = styled(Box)(() => ({
   display: "flex",
-  fontSize: "9px",
+  fontSize: "11px",
   fontWeight: 400,
   gap: "5px",
   padding: "2px 3px",
