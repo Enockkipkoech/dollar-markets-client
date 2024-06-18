@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Box, Grid, Typography, Button, tabClasses } from "@mui/material";
+import React, { useCallback, useEffect, useState } from "react";
+import { Box, Grid, Typography } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
@@ -19,6 +19,7 @@ import { useRouter } from "next/router";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 
 interface ExploreProps {
   title: string;
@@ -34,6 +35,27 @@ const Explore = () => {
   const handleToggleAmountVisibility = () => {
     setHideAmounts(!hideAmounts);
   };
+
+  const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
+  const [cryptoInputAmount, setCryptoInputAmount] = useState("1");
+  const [activeRateType, setActiveRateType] = useState("dollar");
+  const [selectedDollar, setSelectedDollar] = useState("USD");
+  const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
+    useState("KES");
+
+  const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
+  const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+
+  //useEffect to update dollar section states onselect
+  useEffect(() => {
+    if (activeRateType === "dollar") {
+      setBaseCurrency(selectedDollar);
+      setCurrency(selectedTransformedCurrencyItem);
+    } else if (activeRateType === "africa") {
+      setBaseCurrency(selectedTransformedCurrencyItem);
+      setCurrency(selectedDollar);
+    }
+  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
 
   const Menu: ExploreProps[] = [
     {
@@ -52,6 +74,19 @@ const Explore = () => {
       link: "/wallet",
     },
   ];
+
+  //switch rates function, using a callback to avoid infinite loop
+  const handleSwitchDollarRates = useCallback(() => {
+    if (activeRateType === "dollar") {
+      setActiveRateType("africa");
+      setCurrency(selectedDollar);
+      setBaseCurrency(selectedTransformedCurrencyItem);
+    } else if (activeRateType === "africa") {
+      setBaseCurrency(selectedDollar);
+      setCurrency(selectedTransformedCurrencyItem);
+      setActiveRateType("dollar");
+    }
+  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
 
   const {
     loading: walletLoading,
@@ -74,6 +109,23 @@ const Explore = () => {
     },
   });
 
+  //get currency rates for Dollars section
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: baseCurrency,
+        currency: currency,
+        value: currencyInputAmount,
+      },
+    },
+  });
+
+
   useEffect(() => {
     const interval = setInterval(() => {
       refetchWallet();
@@ -92,7 +144,14 @@ const Explore = () => {
         <ItemsRow>
           <ItemsColumn>
             <ItemsRow sx={{ gap: "10px" }}>
-              <span className="title">Total Balance</span>
+              <span
+                className="title"
+                style={{
+                  fontFamily: "Montserrat",
+                }}
+              >
+                Total Balance
+              </span>
               {hideAmounts ? (
                 <RemoveRedEyeOutlinedIcon
                   fontSize="small"
@@ -110,12 +169,21 @@ const Explore = () => {
             <ItemsRow
               style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
-              <span className="balance">
+              <span
+                className="balance"
+                style={{
+                  fontFamily: "Montserrat",
+                }}
+              >
                 {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
               </span>
               <span
                 className="currency"
-                style={{ fontWeight: "bold", fontSize: "18px" }}
+                style={{
+                  fontWeight: "bold",
+                  fontSize: "18px",
+                  fontFamily: "Montserrat",
+                }}
               >
                 {hideAmounts
                   ? "********"
@@ -133,7 +201,7 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ background: "#F8F9FA", p: "2%" }}>
+        <Box sx={{ background: "#F8F9FA", p: "2%", fontFamily: "Montserrat" }}>
           {renderWalletContent()}
 
           <Grid
@@ -182,7 +250,7 @@ const Explore = () => {
                   <Box
                     sx={{
                       color: "#6C757D",
-                      fontFamily: "Roboto",
+                      fontFamily: "Montserrat",
                       fontWeight: "400",
                       fontSize: "12px",
                     }}
@@ -202,7 +270,12 @@ const Explore = () => {
               flexDirection: "column",
             }}
           >
-            <Typography variant="h5" align="left" gutterBottom>
+            <Typography
+              variant="h5"
+              align="left"
+              gutterBottom
+              sx={{ fontFamily: "Montserrat" }}
+            >
               My Transactions
             </Typography>
 

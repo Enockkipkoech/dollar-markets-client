@@ -13,7 +13,6 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 const PeopleAreEarning = () => {
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const router = useRouter();
 

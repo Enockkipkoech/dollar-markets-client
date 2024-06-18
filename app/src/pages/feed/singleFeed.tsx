@@ -11,7 +11,7 @@ import {
   SingleFeedContainer,
   SingleFeedDetails,
   SingleFeedTitle,
-  SingleWrapper
+  SingleWrapper,
 } from "@/styles/singleFeed-styles";
 import Image from "next/image";
 import { Box } from "@mui/material";
@@ -19,7 +19,6 @@ import CommonButton from "@/components/commonBtn";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import DisqusComments from "@/components/feeds/Disqus";
-
 
 const SingleFeed = () => {
   const router = useRouter();
@@ -32,9 +31,6 @@ const SingleFeed = () => {
     router.back();
   };
 
-
-  console.log("item", item)
-
   return (
     <SingleFeedContainer>
       <div onClick={handleGoBack}>
@@ -42,7 +38,9 @@ const SingleFeed = () => {
         <Chevron src="/LeftChevron.svg" alt="leftChevron" />
       </div>
       <BackgroundSection
-        backgroundImageUrl={Array.isArray(item.media) ? item.media[0] : "/grl.png"}
+        backgroundImageUrl={
+          Array.isArray(item.media) ? item.media[0] : "/grl.png"
+        }
       />
       <SingleWrapper>
         <SingleContent>
@@ -92,7 +90,7 @@ const SingleFeed = () => {
               sx={{
                 fontFamily: "Montserrat",
                 fontWeight: "500",
-                fontSize: "11px"
+                fontSize: "11px",
               }}
             >
               Written By: {item.author || "Google"}
@@ -102,7 +100,7 @@ const SingleFeed = () => {
                 display: "flex",
                 gap: "1rem",
                 justifyContent: "center",
-                alignItems: "center"
+                alignItems: "center",
               }}
             >
               <Box
@@ -111,7 +109,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px"
+                  fontSize: "12px",
                 }}
               >
                 <Image
@@ -128,7 +126,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px"
+                  fontSize: "12px",
                 }}
               >
                 <Image
@@ -145,7 +143,7 @@ const SingleFeed = () => {
                   gap: "3px",
                   justifyContent: "center",
                   alignItems: "center",
-                  fontSize: "12px"
+                  fontSize: "12px",
                 }}
               >
                 <Image
@@ -165,8 +163,7 @@ const SingleFeed = () => {
               </Link>
             )}
           </Box>
-        <DisqusComments post={item} />
-
+          <DisqusComments post={item} />
         </SingleContent>
       </SingleWrapper>
     </SingleFeedContainer>
