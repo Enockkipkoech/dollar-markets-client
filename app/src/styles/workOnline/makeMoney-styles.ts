@@ -13,7 +13,7 @@ export const MakeMoneyContainer = styled(Box)(() => ({
   width: '100%',
   height: 'auto',
   fontFamily: 'DM Sans',
-  background: '#18181C',
+  background: '#131316',
   padding: '5px 10px',
   '.heading': {
     width: '100%',
@@ -28,6 +28,7 @@ export const MoneyTabContainer = styled(Box)(() => ({
   display: 'flex',
   padding: '1rem 0',
   overflow: 'auto',
+  background:"#18181C",
   '::-webkit-scrollbar': {
     width: 0,
     height: 0,
@@ -57,7 +58,7 @@ export const MakeMoneyContent = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  background: '#26262C',
+  background: '#18181C',
   borderRadius: '10px',
   padding: '12px',
   '.contentxt': {
@@ -94,6 +95,7 @@ export const BootcampContainer = styled(Box)(() => ({
 
 export const BootcampWrapper = styled(Box)(() => ({
   display: 'flex',
+  background: '#18181C',
   width: '100%',
   height: '100%',
   fontFamily: 'Montserrat',
