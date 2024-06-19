@@ -16,7 +16,16 @@ import { Box } from "@mui/material";
 
 const newsData = [
   {
-    backgroundImage: "/TukoPic.png",
+    backgroundImage: "/money.png",
+    newsSubtitle: "Tuko.co.ke",
+    newsSubtitleTime: "3d",
+    mainNews: "20 trustworthy online money making sites in Kenya in 2022",
+    textColor: "#fff",
+    padding: { padding: "20px" },
+    subtitlePadding: { padding: "10px 0" },
+  },
+  {
+    backgroundImage: "/money.png",
     newsSubtitle: "Tuko.co.ke",
     newsSubtitleTime: "3d",
     mainNews: "20 trustworthy online money making sites in Kenya in 2022",

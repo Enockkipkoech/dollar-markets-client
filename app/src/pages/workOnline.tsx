@@ -4,15 +4,17 @@ import NewsCollection from "@/components/workOnline/newsCollection";
 import DefaultLayout from "@/components/layouts";
 import TrendingNews from "@/components/workOnline/trendingNews";
 import TrendingSingle from "@/components/workOnline/trendingSingle";
+import MakeMoney from "@/components/workOnline/MakeMoney";
 
 const WorkOnline = () => {
   return (
     <div>
       <DefaultLayout>
         <LiveNews />
+        <MakeMoney/>
         <NewsCollection />
-        <TrendingNews />
-        <TrendingSingle />
+        {/* <TrendingNews />
+        <TrendingSingle /> */}
       </DefaultLayout>
     </div>
   );
