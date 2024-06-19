@@ -177,6 +177,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
           aria-controls="category-menu"
           aria-haspopup="true"
           onClick={handleClick}
+          endIcon={<KeyboardArrowDownIcon />}
           sx={{
             borderRadius: "5px",
             display: "flex",
@@ -190,9 +191,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
           }}
         >
           {selectedCategory}
-          <Box>
-            <KeyboardArrowDownIcon />
-          </Box>
         </Button>
         <Menu
           id="category-menu"
