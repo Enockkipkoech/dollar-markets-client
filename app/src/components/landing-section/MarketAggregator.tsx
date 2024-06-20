@@ -175,6 +175,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
           aria-controls="category-menu"
           aria-haspopup="true"
           onClick={handleClick}
+          endIcon={<KeyboardArrowDownIcon />}
           sx={{
             borderRadius: "5px",
             display: "flex",
@@ -188,9 +189,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
           }}
         >
           {selectedCategory}
-          <Box>
-            <KeyboardArrowDownIcon />
-          </Box>
         </Button>
         <Menu
           id="category-menu"
@@ -293,7 +291,7 @@ interface TableContentProps {
 }
 
 export const commonCellStyle = {
-  color: "#0063F5",
+  color: "#647082",
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
@@ -385,7 +383,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
+                <Box sx={{ width: "70px", color:"#647082"}}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -502,7 +500,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src="/traders/graphs.svg"
                       alt="icon"
-                      style={{ color: "#0063F5" }}
+                      style={{ color: "#647082" }}
                       height={30}
                       width={70}
                     />
@@ -532,8 +530,8 @@ const TableContent: React.FC<TableContentProps> = ({
             alignItems: "flex-start",
             height: "120px",
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
-            borderRadius: "0px 0px 8px 8px",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #1018280D 99.37%)",
+            borderRadius: "0px 0px 8px 8px"
           }}
         >
           <Button
@@ -565,3 +563,4 @@ interface CategoryMenuProps {
 }
 
 export default MarketAggregator;
+
