@@ -19,6 +19,8 @@ export const SubscriptionWrapper = styled(Box)(() => ({
   boxShadow: "0px 2px 4px 0px #00000013",
   borderRadius: "8px",
   paddingTop: "20px",
+  background:"#131316",
+  // border:"1px solid #f8f9fa",
 
   ".heading": {
     fontSize: "18px",
