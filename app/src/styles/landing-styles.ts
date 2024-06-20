@@ -281,7 +281,7 @@ export const FlexRow = styled(Box)(() => ({
 export const MarketAggText = styled(Box)(() => ({
   fontSize: "14px",
   fontWeight: "500",
-  color: "#0063F5",
+  color: "#FFFFFF",
   textAlign: "start",
   fontFamily: "Inter",
 }));
@@ -338,7 +338,7 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   alignItems: "center",
   justifyContent: "center",
   borderRadius: "5px",
-  backgroundColor: "#EAEAEA",
+  backgroundColor: "#1E1E24",
   cursor: "pointer",
   fontSize: "12px",
   fontWeight: "400",
@@ -347,8 +347,8 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   fontFamily: "Inter",
   gap: "5px",
   "&.active": {
-    backgroundColor: "#0063F5",
-    color: "#fff",
+    backgroundColor: "#EAEAEA",
+    color: "#1E1E24",
   },
 }));
 

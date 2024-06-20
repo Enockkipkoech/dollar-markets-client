@@ -9,7 +9,8 @@ export const TrendingWrapper = styled(Box)(() => ({
   width: "100%",
   height: "100%",
   fontFamily: "Montserrat",
-  padding: "5px 10px",
+  padding: "5px 0px",
+  // background: "#18181C",
 }));
 
 export const TrendingCard = styled(Box)(() => ({
@@ -17,9 +18,9 @@ export const TrendingCard = styled(Box)(() => ({
   flexDirection: "column",
   width: "100%",
   borderRadius: "10px",
-  border: "1px solid #CCCCCC",
+  // border: "1px solid #CCCCCC",
   gap: "18px",
-  padding: "12px 14px 12px 17px"
+  padding: "12px 4px"
 }));
 
 export const TrendingBox = styled(Box)(() => ({
@@ -30,7 +31,7 @@ export const TrendingBox = styled(Box)(() => ({
 
 export const TrendingTitle = styled(Box)(() => ({
   display: "flex",
-  color: "#2B2B2B",
+  color: "#FFFFFF",
   fontWeight: 600,
   fontSize: "14px",
   gap: "3px",
@@ -52,5 +53,5 @@ export const CategoryTitle = styled(Box)(() => ({
 export const CategoryText = styled(Box)(() => ({
     fontSize: "14px",
     fontWeight: 600,
-    color: "#2B2B2B"
+    color: "#FFFFFF"
 }))
