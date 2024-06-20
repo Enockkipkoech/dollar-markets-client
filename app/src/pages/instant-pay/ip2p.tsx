@@ -189,7 +189,7 @@ const Ip2p = () => {
                     </p>
                   </Box>
                   {ad.duration <= 5 && (
-                    <Box className="instant-pay-tag">instant</Box>
+                    <Box className="instant-pay-tag">Instant Pay</Box>
                   )}
                 </FlexRowItems>
 

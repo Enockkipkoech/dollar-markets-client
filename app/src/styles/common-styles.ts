@@ -7,7 +7,7 @@ interface MainWrapperProps {
 export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
   height: props.height ? props.height : "calc(100vh - (57px + 49px))",
   width: "100%",
-  backgroundColor: "#F8F9FA",
+  backgroundColor: "#131316",//F8F9FA
   overflowY: "auto",
   overflowX: "hidden",
 
@@ -140,7 +140,7 @@ export const ItemsSelect = styled("select")(() => ({
   maxWidth: "132.5px",
   padding: "5px",
   borderRadius: "5px",
-  backgroundColor: "#FAFAFA",
+  backgroundColor: "#18181C",//"#FAFAFA",
   color: "#707070",
   border: "none",
   cursor: "pointer",
