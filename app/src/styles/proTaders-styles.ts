@@ -8,6 +8,7 @@ export const ProContainer = styled(Box)(() => ({
   alignItems: "center",
   padding: "1rem 0",
   fontFamily: "Montserrat",
+  background: "#131316",
 }));
 
 export const ProWrapper = styled(Box)(() => ({
@@ -19,16 +20,16 @@ export const ProWrapper = styled(Box)(() => ({
 
 export const ProTitle = styled(Box)(() => ({
   fontFamily: "Montserrat",
-  fontSize: "20px",
-  color: "#0063F5",
-  fontWeight: "600",
+  fontSize: "18px",
+  fontWeight: "400",
+  color: "#fff",
 }));
 
 export const ProBox = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   padding: "10px 1px",
-  boxShadow: "0 5px 9px rgba(0, 0, 0, 0.2)",
+  boxShadow: "0 5px 9px rgba(100, 250, 0, 0.2)",
   borderRadius: "10px",
 }));
 
@@ -49,7 +50,7 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
-  borderRadius: "50%",
+  borderRadius: "8px",
   overflow: "hidden",
   width: 50,
   height: 50,
@@ -63,10 +64,12 @@ export const CardSubSection = styled(Box)(() => ({
 
 export const ProSubTitle = styled(Box)(() => ({
   display: "flex",
-  color: "#393939",
   fontFamily: "Montserrat",
-  fontSize: "15px",
-  fontWeight: 600,
+  fontSize: "16px",
+  fontWeight: "600",
+  lineHeight: "20.83px",
+  letterSpacing: "-2%",
+  color: "#fff"
 }));
 
 export const CardValue = styled(Box)(() => ({
