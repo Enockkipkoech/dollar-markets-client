@@ -331,7 +331,7 @@ const TableContent: React.FC<TableContentProps> = ({
   const user = useAuth();
 
   function findActivePlan() {
-    let data = currentUserData?.currentUser.Subscription;
+    let data = currentUserData?.currentUser?.Subscription;
     const activePlan = data?.find((plan) => plan.isActive === true);
     return activePlan || null;
   }
@@ -341,7 +341,7 @@ const TableContent: React.FC<TableContentProps> = ({
       setIsSubscribed(findActivePlan()?.isActive === true);
     }, 1000);
     return () => clearInterval(interval);
-  }, [currentUserData?.currentUser.Subscription, findActivePlan()]);
+  }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
