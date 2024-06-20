@@ -6,6 +6,7 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 import Cookies from "js-cookie";
 import { WhiteButton } from "@/styles/Buttons";
+import { useRouter } from "next/router";
 
 function AuthCard({title}: {title: string}) {
   const [open, setOpen] = useState(false);
@@ -16,6 +17,16 @@ function AuthCard({title}: {title: string}) {
     setOpen(newOpen);
   };
   const is_authenticated = Cookies.get("token");
+  const router = useRouter();
+  const { query } = router;
+
+  useEffect(() => {
+    console.log(query); // Log query parameters to the console
+  if(query?.action == "login"){
+    toggleDrawer(true)();
+  }
+  }, [query]);
+
   return (
     <>
       <OtpModal

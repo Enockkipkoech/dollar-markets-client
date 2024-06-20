@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useRef, useState, useEffect } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   CarouselContainer,
@@ -13,6 +13,7 @@ import { Box } from "@mui/material";
 import PWAPage from "@/components/pwaHome";
 import RatesCardComponent from "@/components/rates-converter";
 import AuthCard from "@/components/AuthCard";
+import { useRouter } from "next/router";
 
 interface dataProps {
   imgSrc: string;
@@ -23,22 +24,22 @@ interface dataProps {
 }
 const data: dataProps[] = [
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Roy Mavitu",
     lastSeen: "25m ago",
   },
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Dennoh Wafula",
     lastSeen: "2m ago",
   },
   {
-    imgSrc: "/carouselCoverImg.png",
-    description: "University Student Makes $470 in 1 day Copy Trading",
+    imgSrc: "/Hbg.svg",
+    description: "Secure your Funds and watch them grow",
     userProfileicon: "/carouselCoverImg.png",
     userName: "Collins",
     lastSeen: "1m ago",
@@ -81,6 +82,8 @@ const PWAHome = () => {
       </CarouselCustomDotsContainer>
     );
   };
+
+ 
 
   return (
     <DefaultLayout>

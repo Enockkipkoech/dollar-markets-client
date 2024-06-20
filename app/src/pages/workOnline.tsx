@@ -3,6 +3,7 @@ import LiveNews from "@/components/workOnline/liveNews";
 import NewsCollection from "@/components/workOnline/newsCollection";
 import DefaultLayout from "@/components/layouts";
 import TrendingNews from "@/components/workOnline/trendingNews";
+import TrendingSingle from "@/components/workOnline/trendingSingle";
 
 const WorkOnline = () => {
   return (
@@ -11,6 +12,7 @@ const WorkOnline = () => {
         <LiveNews />
         <NewsCollection />
         <TrendingNews />
+        <TrendingSingle />
       </DefaultLayout>
     </div>
   );

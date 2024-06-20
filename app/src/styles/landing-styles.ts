@@ -352,29 +352,4 @@ export const CountryBtn = styled(Button)<ActiveProp>(({ active }) => ({
   },
 }));
 
-// export const DiscoverContainer = styled(Box)(() => ({
-//   display: "flex",
-//   flexDirection: "row",
-//   alignItems: "center",
-//   justifyContent: "start",
-//   width: "100%",
-//   height: "auto",
-//   fontFamily: "Inter",
-//   gap: "20px",
-//   padding: "4px",
-//   "content-text": {
-//     fontSize: "12px",
-//     fontWeight: "400",
-//     color: "#6C6C6C",
-//     textAlign: "start",
-//     lineHeight: "14.52px"
-//   },
-//   ".title": {
-//     fontSize: "12px",
-//     fontWeight: "600",
-//     fontFamily: "Inter",
-//     width: "200px",
-//     textAlign: "start",
-//     color: "#242424"
-//   }
-// }));
+
