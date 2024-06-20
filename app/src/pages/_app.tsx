@@ -14,10 +14,11 @@ import {
 import { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
 import { AuthProvider } from "@/context/AuthProvider";
+import { ThemeProvider } from "@/context/ThemeContext";
+import CssBaseline from "@mui/material/CssBaseline";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
-  // uri: "http://localhost:4000/graphql",
   uri: "https://api.dollarapp.me/graphql",
 });
 
@@ -59,14 +60,17 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
   return (
     <>
-      <ApolloProvider client={client}>
-        <AuthProvider>
-          <Box>
-            <Toaster />
-            <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
-          </Box>
-        </AuthProvider>
-      </ApolloProvider>
+      <ThemeProvider>
+        <CssBaseline />
+        <ApolloProvider client={client}>
+          <AuthProvider>
+            <Box>
+              <Toaster />
+              <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+            </Box>
+          </AuthProvider>
+        </ApolloProvider>
+      </ThemeProvider>
     </>
   );
 }
