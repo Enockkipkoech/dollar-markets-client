@@ -11,7 +11,7 @@ const WorkOnline = () => {
       <DefaultLayout>
         <LiveNews />
         <MakeMoney/>
-        <NewsCollection />
+        {/* <NewsCollection /> */}
         <TrendingNews />
         {/* <TrendingSingle /> */}
       </DefaultLayout>

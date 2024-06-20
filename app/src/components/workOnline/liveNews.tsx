@@ -122,7 +122,7 @@ const LiveNews = () => {
     <WorkOnlineContainer>
       <WorkOnlineWrapper>
         <WorkOnlineBox>
-          <WorkOnlineTitle>Make Money</WorkOnlineTitle>
+          {/* <WorkOnlineTitle>Make Money</WorkOnlineTitle> */}
           {/* <WorkOnlineSort>
             <SortByContainer onClick={handleClick}>
               <Image src="/Sort.svg" height={20} width={18} alt="sortIcon" />
@@ -210,7 +210,7 @@ const LiveNews = () => {
             activeIndex={activeIndex}
           />
         </CarouselContainer>
-        <WorkOnlineCards>
+        {/* <WorkOnlineCards>
           <WorkOnlineCard>
             <ImageWrapper>
               <Image
@@ -256,7 +256,7 @@ const LiveNews = () => {
               </NewsSocials>
             </CardData>
           </WorkOnlineCard>
-        </WorkOnlineCards>
+        </WorkOnlineCards> */}
       </WorkOnlineWrapper>
     </WorkOnlineContainer>
   );

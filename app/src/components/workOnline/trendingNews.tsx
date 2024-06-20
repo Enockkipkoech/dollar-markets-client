@@ -11,7 +11,7 @@ import {
 } from "@/styles/workOnline/trendingNews-styles";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import Image from "next/image";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import {
   WorkOnlineCards,
   WorkOnlineCard,
@@ -27,6 +27,8 @@ import {
 } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
 import NewsCollection from "./newsCollection";
+import { BootcampWrapper, BootcampCard, MentorshipCard, ImgContainer, MentorshipContent } from "@/styles/workOnline/makeMoney-styles";
+import { Container } from "../mmcCard/CommonCard";
 
 interface NewsItem {
   icon: string;
@@ -127,6 +129,35 @@ const TrendingNews: React.FC = () => {
             </CardData>
           </WorkOnlineCard>
           <NewsCollection />
+          <BootcampWrapper sx={{flexDirection:"column", gap:"10px"}}>
+            <Typography variant="h6" sx={{ color: "black", fontWeight: "bold" }}>
+              Mentorships
+            </Typography>
+        <BootcampCard sx={{ background: "black" }}>
+          <Container>
+            <MentorshipCard>
+              <ImgContainer bgImage="mentor.png/" />
+              <MentorshipContent>
+                <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  <Image src={"/ng.svg"} width={13} height={10} alt="" />
+                  <span className="ngenitext">By NGENI LABS</span>
+                </Box>
+                <span className="contenttext">AI For Humanity Mentorship</span>
+              </MentorshipContent>
+            </MentorshipCard>
+            <MentorshipCard>
+              <ImgContainer bgImage="mentor.png/" />
+              <MentorshipContent>
+                <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  <Image src={"/ng.svg"} width={13} height={10} alt="" />
+                  <span className="ngenitext">By NGENI LABS</span>
+                </Box>
+                <span className="contenttext">AI For Humanity Mentorship</span>
+              </MentorshipContent>
+            </MentorshipCard>
+          </Container>
+        </BootcampCard>
+      </BootcampWrapper>
         </TrendingCard>
       </TrendingWrapper>
     </TrendingContainer>
