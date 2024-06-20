@@ -49,7 +49,7 @@ const ReceiptTrade = () => {
     refetch: refetchWallet,
   } = useQuery(GET_FIAT_WALLET_QUERY);
 
-  // console.log("wallet", wallet);
+  console.log("wallet", wallet);
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
@@ -224,7 +224,7 @@ const ReceiptTrade = () => {
                     className="gray-tag-box"
                     style={{ fontSize: "9px", color: "#585858" }}
                   >
-                    Active Traders
+                    Active Trades
                   </span>
                 </FlexColumnItems>
 
@@ -304,7 +304,7 @@ const ReceiptTrade = () => {
           {openOptOutModal && (
             <OptOutModal
               onClose={() => setOpenOptOutModal(false)}
-              optOutMessage="You are initiating to cancel copy trading from John Doe."
+              optOutMessage="You are initiating to cancel copy trading"
             />
           )}
         </OurProTradersWrapper>

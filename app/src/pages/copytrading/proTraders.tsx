@@ -153,8 +153,8 @@ const ProTraders = () => {
                       <CardSubSection>
                         <ProSubTitle>{trader.name}</ProSubTitle>
                         <CardValue>
-                          <Box>{trader.followers}&#xa0;Followers</Box>{" "}
-                          <CardRate>
+                          <Box sx={{ color: "#575B66"}}>{trader.followers}&#xa0;Followers</Box>{" "}
+                          {/* <CardRate>
                             <Image
                               src={trader.arrowImage}
                               height={5}
@@ -162,7 +162,7 @@ const ProTraders = () => {
                               alt="arrow"
                             />
                             &#xa0; {trader.followersChangePercent}
-                          </CardRate>
+                          </CardRate> */}
                         </CardValue>
                       </CardSubSection>
                     </Box>
