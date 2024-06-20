@@ -114,8 +114,9 @@ export const AdContainer = styled(Box)(() => ({
   overflowY: "auto",
   marginTop: "10px",
   gap: "10px",
-  height: "calc(100vh - 300px)",
+  height: "calc(100vh - 380px)",
   padding: "10px 0",
+  // background:"blue",
   h2: {
     fontFamily: "Montserrat",
     fontSize: "10px",
@@ -322,8 +323,27 @@ export const ToChatBtn = styled(Button)(() => ({
   },
 }));
 
-export const GetListedBtn = styled(Button)(() => ({
+export const GetListedBox = styled(Box)(() => ({
   display: "flex",
   padding: "10px",
   background: "#18181C",
+  width: "100%",
+  borderRadius: "8px",
+}));
+
+export const GetListedBtn = styled(Button)(() => ({
+  textTransform: "none",
+  background: "#1C1C21",
+  color: "#575B66",
+  fontFamily: "DM Sans",
+  borderRadius: "2px",
+  width: "100%",
+  svg: {
+    color: "#575B66",
+    height: "15px",
+    weight: "15px",
+  },
+  ":hover": {
+    background: "#1C1C21",
+  },
 }));
