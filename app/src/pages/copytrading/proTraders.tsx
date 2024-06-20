@@ -27,6 +27,7 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@apollo/client";
 import CopyTraderModal from "@/components/modals/copyTraderModal";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 
 interface TraderData {
   name: string;
@@ -54,7 +55,7 @@ const traderData: TraderData[] = [
     aum: "76,634.00 USD",
     profileImage: "/Trader1.png",
     arrowImage: "/UpChevron.svg",
-    graphImage: "/TraderGraph.svg",
+    graphImage: "/Graph.png",
   },
   {
     name: "Hendrik",
@@ -67,7 +68,7 @@ const traderData: TraderData[] = [
     aum: "52,430.00 USD",
     profileImage: "/Trader2.png",
     arrowImage: "/UpChevron.svg",
-    graphImage: "/TraderGraph.svg",
+    graphImage: "/Graph.png",
   },
   {
     name: "Severin",
@@ -80,7 +81,7 @@ const traderData: TraderData[] = [
     aum: "63,200.00 USD",
     profileImage: "/Trader3.png",
     arrowImage: "/UpChevron.svg",
-    graphImage: "/TraderGraph.svg",
+    graphImage: "/Graph.png",
   },
   {
     name: "Daniel",
@@ -93,7 +94,7 @@ const traderData: TraderData[] = [
     aum: "70,150.00 USD",
     profileImage: "/Trader4.png",
     arrowImage: "/UpChevron.svg",
-    graphImage: "/TraderGraph.svg",
+    graphImage: "/Graph.png",
   },
 ];
 
@@ -102,6 +103,7 @@ const ProTraders = () => {
   const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
   const [copyTradingAmount, setCopyTradingAmount] = useState<string>(""); // Changed to string
   const [isTraderCopied, setIsTraderCopied] = useState(false);
+  const [selectLeverage, setLeverage] = useState("");
 
   const router = useRouter();
 
@@ -110,6 +112,10 @@ const ProTraders = () => {
     data: wallet,
     refetch: refetchWallet,
   } = useQuery(GET_FIAT_WALLET_QUERY);
+
+  const handleLeverageChange = (event) => {
+    setLeverage(event.target.value);
+  };
 
   useEffect(() => {
     if (wallet && wallet.fiatWallet) {
@@ -139,7 +145,11 @@ const ProTraders = () => {
                 <ProCard>
                   <TopCard>
                     <Box
-                      sx={{ display: "flex", gap: "5px", alignItems: "center" }}
+                      sx={{
+                        display: "flex",
+                        gap: "10px",
+                        alignItems: "center",
+                      }}
                     >
                       <CardProfile>
                         <Image
@@ -153,16 +163,9 @@ const ProTraders = () => {
                       <CardSubSection>
                         <ProSubTitle>{trader.name}</ProSubTitle>
                         <CardValue>
-                          <Box sx={{ color: "#575B66"}}>{trader.followers}&#xa0;Followers</Box>{" "}
-                          {/* <CardRate>
-                            <Image
-                              src={trader.arrowImage}
-                              height={5}
-                              width={5}
-                              alt="arrow"
-                            />
-                            &#xa0; {trader.followersChangePercent}
-                          </CardRate> */}
+                          <Box sx={{ color: "#575B66" }}>
+                            {trader.followers}&#xa0;Followers
+                          </Box>{" "}
                         </CardValue>
                       </CardSubSection>
                     </Box>
@@ -170,27 +173,51 @@ const ProTraders = () => {
                       Copy
                     </ProBtn>
                   </TopCard>
-                  <Box sx={{ width: "100%", margin: "10px 0" }}>
-                    <hr
-                      style={{
-                        margin: 0,
-                        border: "none",
-                        borderTop: "0.5px solid #DCD9CE",
-                      }}
-                    />
-                  </Box>
+
                   <RateCard>
                     <GraphData>
                       <GraphRate>
                         <GraphValues>
                           <GraphValue>ROI</GraphValue>
-                          <CardRate>7 days</CardRate>
+                          <FlexColumnItems>
+                            <select
+                              id="select-items"
+                              value={selectLeverage}
+                              onChange={handleLeverageChange}
+                              style={{
+                                fontSize: "12px",
+                                borderRadius: "4px",
+                                border: "none",
+                                padding: "1px 0",
+                                marginTop: "2px",
+                                color: "#575B66",
+                                lineHeight: "14px",
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "flex-start",
+                                background: "#232329",
+                              }}
+                            >
+                              <option value="" disabled id="options">
+                                90 days
+                              </option>
+                              <option value="1x" id="options">
+                                1x
+                              </option>
+                              <option value="3x" id="options">
+                                3x
+                              </option>
+                              <option value="5x" id="options">
+                                5x
+                              </option>
+                            </select>
+                          </FlexColumnItems>
                         </GraphValues>
                         <Box
                           sx={{
-                            color: "#16930C",
-                            fontWeight: 600,
-                            fontSize: "11px",
+                            color: "#28A470",
+                            fontWeight: 700,
+                            fontSize: "16px",
                             padding: "2px 3px",
                           }}
                         >
@@ -200,8 +227,8 @@ const ProTraders = () => {
                       <Box>
                         <Image
                           src={trader.graphImage}
-                          height={40}
-                          width={100}
+                          height={50}
+                          width={170}
                           alt="graph"
                         />
                       </Box>
@@ -209,31 +236,47 @@ const ProTraders = () => {
                     <TraderStats>
                       <GraphRate>
                         <GraphValues>
-                          <GraphValue>ROI</GraphValue>
-                          <CardRate>90 days</CardRate>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#16930C",
-                            fontWeight: 600,
-                            fontSize: "11px",
-                            padding: "2px 3px",
-                          }}
-                        >
-                          {trader.roi90days}
-                        </Box>
-                      </GraphRate>
-                      <GraphRate>
-                        <GraphValues>
                           <GraphValue>Max. Drawdown</GraphValue>
-                          <CardRate sx={{ color: "red" }}>30 days</CardRate>
+                          <FlexColumnItems>
+                            <select
+                              id="select-items"
+                              value={selectLeverage}
+                              onChange={handleLeverageChange}
+                              style={{
+                                fontSize: "12px",
+                                borderRadius: "4px",
+                                border: "none",
+                                padding: "1px 0",
+                                marginTop: "2px",
+                                color: "#575B66",
+                                lineHeight: "14px",
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "flex-start",
+                                background: "#232329",
+                              }}
+                            >
+                              <option value="" disabled id="options">
+                                30 days
+                              </option>
+                              <option value="1x" id="options">
+                                1x
+                              </option>
+                              <option value="3x" id="options">
+                                3x
+                              </option>
+                              <option value="5x" id="options">
+                                5x
+                              </option>
+                            </select>
+                          </FlexColumnItems>
                         </GraphValues>
                         <Box
                           sx={{
-                            fontWeight: 600,
-                            fontSize: "11px",
+                            fontWeight: 700,
+                            fontSize: "12px",
                             padding: "2px 3px",
-                            color: "red",
+                            color: "#E73F3F",
                           }}
                         >
                           {trader.maxDrawdown30days}
@@ -241,13 +284,13 @@ const ProTraders = () => {
                       </GraphRate>
                       <GraphRate>
                         <GraphValues>
-                          <GraphValue>AUM</GraphValue>
+                          <GraphValue>Assets Managed</GraphValue>
                         </GraphValues>
                         <Box
                           sx={{
-                            color: "#16930C",
-                            fontWeight: 600,
-                            fontSize: "11px",
+                            color: "#28A470",
+                            fontWeight: 700,
+                            fontSize: "12px",
                             padding: "2px 3px",
                           }}
                         >
