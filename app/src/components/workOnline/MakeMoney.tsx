@@ -195,33 +195,32 @@ const MakeMoney = () => {
       link: "https://www.meetup.com/masaka-wordpress-meetup/events/301397492/?recId=673a5c4b-9406-4fae-952d-dd476fd4f792&recSource=keyword_search&searchId=158039cf-8960-45f1-8f3c-40ded19467ab"
     }
   ];
-const marketingEvents=[
-  {
-    icon: "/date.png",
-    time: "Thursday, July 18",
-    text: "The Fundamentals Of An Effective Marketing Strategy",
-    link: "https://www.eventbrite.co.uk/e/the-fundamentals-of-an-effective-marketing-strategy-training-tech-combo-tickets-927696754967"
-  },
-  {
-    icon: "/date.png",
-    time: "Saturday, June 22",
-    text: "Free Online Trading Workshop (1hr)",
-    link: "https://www.eventbrite.com/e/free-online-trading-workshop-1hr-tickets-923442510407"
-  },
-  {
-    icon: "/date.png",
-    time: "Wednesday, July 10",
-    text: "Digital Marketing Masterclass",
-    link: "https://www.eventbrite.co.uk/e/digital-marketing-masterclass-tickets-913726258837"
-  },
-  {
-    icon: "/date.png",
-    time: "Monday, June 24, 2024 7:00 PM to 9:00 PM EAT",
-    text: "How to Take a Value Proposition to Finding Product Market Fit",
-    link: "https://www.meetup.com/nairobi-startup-founder-101/events/301509812/?recId=3f001018-e6df-4167-9383-bc22bc580c82&recSource=keyword_search&searchId=b902e9c1-90dc-447b-b8ea-4e99daa3ea44"
-  },
-
-]
+  const marketingEvents = [
+    {
+      icon: "/date.png",
+      time: "Thursday, July 18",
+      text: "The Fundamentals Of An Effective Marketing Strategy",
+      link: "https://www.eventbrite.co.uk/e/the-fundamentals-of-an-effective-marketing-strategy-training-tech-combo-tickets-927696754967"
+    },
+    {
+      icon: "/date.png",
+      time: "Saturday, June 22",
+      text: "Free Online Trading Workshop (1hr)",
+      link: "https://www.eventbrite.com/e/free-online-trading-workshop-1hr-tickets-923442510407"
+    },
+    {
+      icon: "/date.png",
+      time: "Wednesday, July 10",
+      text: "Digital Marketing Masterclass",
+      link: "https://www.eventbrite.co.uk/e/digital-marketing-masterclass-tickets-913726258837"
+    },
+    {
+      icon: "/date.png",
+      time: "Monday, June 24, 2024 7:00 PM to 9:00 PM EAT",
+      text: "How to Take a Value Proposition to Finding Product Market Fit",
+      link: "https://www.meetup.com/nairobi-startup-founder-101/events/301509812/?recId=3f001018-e6df-4167-9383-bc22bc580c82&recSource=keyword_search&searchId=b902e9c1-90dc-447b-b8ea-4e99daa3ea44"
+    }
+  ];
 
   const aIBootcamp = [
     {
@@ -320,7 +319,13 @@ const marketingEvents=[
               <Link href={item.link} key={index} passHref target="_blank">
                 <MakeMoneyContent>
                   <Box sx={{ display: "flex", gap: "15px" }}>
-                    <Image src={item.icon} alt="icon" width={50} height={50} style={{borderRadius:"5px"}} />
+                    <Image
+                      src={item.icon}
+                      alt="icon"
+                      width={50}
+                      height={50}
+                      style={{ borderRadius: "5px" }}
+                    />
                     <Box
                       sx={{
                         display: "flex",
@@ -740,8 +745,10 @@ const marketingEvents=[
                 mt: 3
               }}
               onClick={() => {
-                router.push(
-                  "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert"
+                window.open(
+                  "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                  "_blank",
+                  "noopener,noreferrer"
                 );
               }}
             >
