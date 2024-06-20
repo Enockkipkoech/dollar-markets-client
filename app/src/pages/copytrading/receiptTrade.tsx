@@ -6,6 +6,14 @@ import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { RedButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
+  CardProfile,
+  CardValue,
+  GraphRate,
+  GraphValue,
+  GraphValues,
+  ProSubTitle,
+} from "@/styles/proTaders-styles";
+import {
   Drawdown,
   DrawdropTitle,
   OurProTradersWrapper,
@@ -14,34 +22,33 @@ import {
 } from "@/styles/traders-styles";
 import { useQuery } from "@apollo/client";
 import { Box, Divider } from "@mui/material";
+import Image from "next/image";
 import { useRouter } from "next/router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const ReceiptTrade = () => {
   const [openOptOutModal, setOpenOptOutModal] = useState(false);
+  const [selectLeverage, setLeverage] = useState("");
+  const [showRedButton, setShowRedButton] = useState(false);
+  const [timeRemaining, setTimeRemaining] = useState(0);
+
   const { user } = useAuth();
 
   const router = useRouter();
-  const { trader, amount, selectedItem, selectLeverage, selectLock } =
-    router.query;
-  const traderData = trader ? JSON.parse(trader as string) : null;
+  const { trader, amount, selectedItem, selectLock } = router.query;
 
-  // console.log(
-  //   "traderData:",
-  //   traderData,
-  //   "amount:",
-  //   amount,
-  //   "selectedItem:",
-  //   selectedItem,
-  //   "selectLeverage:",
-  //   selectLeverage,
-  //   "selectLock:",
-  //   selectLock
-  // );
+  console.log("lock", selectLock);
+
+  const traderData = trader ? JSON.parse(trader as string) : null;
 
   const toggleOptOutModal = () => {
     setOpenOptOutModal((prev) => !prev);
   };
+
+  // Handle selectLock potentially being undefined
+  const lockPeriodInDays =
+    typeof selectLock === "string" ? parseInt(selectLock) : 0;
+  const lockPeriodInSeconds = lockPeriodInDays * 24 * 60 * 60; // Convert days to seconds
 
   const {
     loading: walletLoading,
@@ -49,7 +56,51 @@ const ReceiptTrade = () => {
     refetch: refetchWallet,
   } = useQuery(GET_FIAT_WALLET_QUERY);
 
-  console.log("wallet", wallet);
+  const handleLeverageChange = (event) => {
+    setLeverage(event.target.value);
+  };
+
+  // Start countdown timer if lock period is defined and greater than 0
+  useEffect(() => {
+    if (lockPeriodInSeconds > 0) {
+      setTimeRemaining(lockPeriodInSeconds);
+
+      const timer = setInterval(() => {
+        setTimeRemaining((prevTime) => {
+          if (prevTime <= 0) {
+            clearInterval(timer);
+            setShowRedButton(true);
+            return 0;
+          }
+          return prevTime - 1;
+        });
+      }, 1000);
+
+      return () => clearInterval(timer);
+    } else {
+      setShowRedButton(true);
+    }
+  }, [lockPeriodInSeconds]);
+
+  // Function to format the time remaining into days, hours, minutes, and seconds
+  const formatTime = (seconds) => {
+    if (seconds <= 0) {
+      return "Expired";
+    }
+
+    const days = Math.floor(seconds / (24 * 60 * 60));
+    const hours = Math.floor((seconds % (24 * 60 * 60)) / (60 * 60));
+    const minutes = Math.floor((seconds % (60 * 60)) / 60);
+    const remainingSeconds = seconds % 60;
+
+    if (days > 0) {
+      return `${days}d ${hours}h ${minutes}m ${remainingSeconds}s`;
+    } else if (hours > 0) {
+      return `${hours}h ${minutes}m ${remainingSeconds}s`;
+    } else {
+      return `${minutes}m ${remainingSeconds}s`;
+    }
+  };
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
@@ -66,240 +117,341 @@ const ReceiptTrade = () => {
               sx={{ minHeight: "32px", padding: "0 10px 8px 10px !important" }}
             >
               <FlexRowItems>
-                <img src={user?.photo || traderData.profileImage} alt="" />
+                <CardProfile>
+                  <Image
+                    src=""
+                    height={100}
+                    width={100}
+                    alt="profile"
+                    loading="lazy"
+                  />
+                </CardProfile>
                 <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
                   <FlexRowItems>
+                    <ProSubTitle>{traderData?.name}</ProSubTitle>
+                  </FlexRowItems>
+                  <CardValue>
                     <Box
-                      className="name"
                       sx={{
-                        fontWeight: "500",
-                        fontSize: "15px",
-                        fontFamily: "Montserrat",
-                        color: "#393939",
+                        color: "#575B66",
+                        fontWeight: 400,
+                        fontSize: "12px",
                       }}
                     >
-                      {user ? user?.username : "Anonymous User"}
-                    </Box>
-                  </FlexRowItems>
-                  <Box
-                    className="followers"
-                    sx={{
-                      fontWeight: "700",
-                      fontSize: "12px",
-                      fontFamily: "Montserrat",
-                      color: "#0063F5",
-                    }}
-                  >
-                    AMT: {traderData?.aum}
-                  </Box>
+                      {traderData?.followers}&#xa0;Followers
+                    </Box>{" "}
+                  </CardValue>
                 </FlexColumnItems>
               </FlexRowItems>
 
               <FlexRowItems
-                sx={{ alignItems: "center", gap: "10px", marginTop: "18px" }}
+                sx={{
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
               >
+                <ProSubTitle sx={{ justifyContent: "flex-end" }}>
+                  AUM
+                </ProSubTitle>
                 <Box
-                  className="followers"
                   sx={{
-                    color: "#6C6C6C",
-                    fontWeight: 400,
-                    fontSize: "9px",
-                    fontFamily: "Inter",
+                    color: "#575B66",
+                    fontWeight: 700,
+                    fontSize: "12px",
+                    fontFamily: "Montserrat",
                   }}
                 >
-                This Week's PNL
+                  77,634.00 USD
                 </Box>
-                <div
-                  className="gray-tag-box"
-                  style={{ fontSize: "9px", color: "#585858" }}
-                >
-                  <span className="green_text">$ 35</span>
-                </div>
               </FlexRowItems>
             </Box>
-            <FlexRowItems
+          </ProTraderCard>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
+            }}
+          >
+            <Box
               sx={{
-                padding: "0 10px",
-                justifyContent: "space-between",
-                mt: "15px",
+                display: "flex",
+                gap: "5px",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span
-                  style={{
-                    fontSize: "9px",
-                    color: "#6C6C6C",
-                    fontFamily: "Montserrat",
-                  }}
-                >
-                  Following
-                </span>
-                <span className="blue_text">{traderData?.followers}</span>
-              </FlexColumnItems>
+              <span
+                style={{
+                  fontWeight: "400",
+                  fontSize: "12px",
+                  color: "#575B66",
+                }}
+              >
+                Active Pools
+              </span>
+              <span
+                style={{
+                  background: "#232329",
+                  color: "#585858",
+                  fontSize: "9px",
+                  padding: "3px 1rem",
+                  borderRadius: "3px",
+                }}
+              >
+                1
+              </span>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                gap: "5px",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontWeight: "400",
+                  fontSize: "12px",
+                  color: "#575B66",
+                }}
+              >
+                Active Trades
+              </span>
+              <span
+                style={{
+                  background: "#232329",
+                  color: "#585858",
+                  fontSize: "9px",
+                  padding: "3px 1rem",
+                  borderRadius: "3px",
+                }}
+              >
+                1 UNI/USDT
+              </span>
+            </Box>
+          </Box>
 
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <span
-                  style={{
-                    fontSize: "9px",
-                    color: "#6C6C6C",
-                    fontFamily: "Montserrat",
-                  }}
-                >
-                  Trading Days
-                </span>
-                <span className="blue_text" style={{ textAlign: "center" }}>
-                  36
-                </span>
-              </FlexColumnItems>
-
-              <FlexColumnItems sx={{ gap: "5px" }}>
-                <Drawdown>
-                  <DrawdropTitle>
-                    Max Drawdown{" "}
-                    <span
+          <Box>
+            <FlexRowItems
+              sx={{
+                justifyContent: "space-between",
+                mt: "20px",
+                alignItems: "center",
+              }}
+            >
+              <GraphRate>
+                <GraphValues>
+                  <GraphValue>ROI</GraphValue>
+                  <FlexColumnItems>
+                    <select
+                      id="select-items"
+                      value={selectLeverage}
+                      onChange={handleLeverageChange}
                       style={{
-                        textAlign: "center",
-                        backgroundColor: "#F0F0F0",
+                        fontSize: "12px",
                         borderRadius: "4px",
-                        padding: "2px 4px 2px 4px",
-                        marginLeft: "3px",
-                        color: "#FC5656",
+                        border: "none",
+                        marginTop: "2px",
+                        color: "#575B66",
+                        lineHeight: "14px",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "flex-start",
+                        background: "#232329",
                       }}
                     >
-                      30 days
-                    </span>
-                  </DrawdropTitle>
+                      <option value="" disabled id="options">
+                        90 days
+                      </option>
+                      <option value="1x" id="options">
+                        1x
+                      </option>
+                      <option value="3x" id="options">
+                        3x
+                      </option>
+                      <option value="5x" id="options">
+                        5x
+                      </option>
+                    </select>
+                  </FlexColumnItems>
+                </GraphValues>
+                <Box
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: "16px",
+                    padding: "2px 3px",
+                    color: "#28A470",
+                  }}
+                >
+                  +1,200(46.5%)
+                </Box>
+              </GraphRate>
+
+              <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
+                <CardValue>
                   <Box
-                    sx={{
-                      display: "flex",
-                      textAlign: "flex-end",
-                      justifyContent: "flex-end",
-                      borderRadius: "4px",
-                      color: "#FC5656",
-                      fontSize: "9px",
-                    }}
+                    sx={{ color: "#575B66", fontWeight: 400, fontSize: "12px" }}
                   >
-                    {/* {traderData?.maxDrawdown30days} */}
-                    178 USD
-                  </Box>
-                </Drawdown>
+                    Unrealized PNL
+                  </Box>{" "}
+                </CardValue>
+                <span
+                  style={{
+                    fontWeight: "700",
+                    fontSize: "12px",
+                    color: "#28A470",
+                  }}
+                >
+                  37 USD
+                </span>
               </FlexColumnItems>
             </FlexRowItems>
-          </ProTraderCard>
+          </Box>
 
-          <TraderSinglePermance>
+          <TraderSinglePermance sx={{ pt: "1rem" }}>
             <Box className="Perfomance">
-              <h1>Perfomance</h1>
-              <Divider sx={{ background: "#DCD9CE", m: "10px 0" }} />
-
-              <FlexRowItems
-                sx={{ justifyContent: "space-between", mt: "20px" }}
+              <h1
+                style={{ fontSize: "18px", color: "#fff", fontWeight: "400" }}
               >
-                <FlexColumnItems sx={{ gap: "5px" }}>
-                  <Box
-                    sx={{ display: "flex", gap: "5px", alignItems: "center" }}
+                Perfomance
+              </h1>
+              <Box>
+                <FlexRowItems
+                  sx={{
+                    justifyContent: "space-between",
+                    mt: "20px",
+                    alignItems: "center",
+                  }}
+                >
+                  <FlexColumnItems
+                    sx={{ gap: "5px", alignItems: "flex-start" }}
                   >
+                    <CardValue>
+                      <Box
+                        sx={{
+                          color: "#575B66",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Available Balance
+                      </Box>{" "}
+                    </CardValue>
                     <span
-                      className="green_text"
                       style={{
-                        fontWeight: "500",
-                        fontSize: "9px",
+                        fontWeight: "700",
+                        fontSize: "12px",
+                        color: "#28A470",
                       }}
                     >
-                      1
+                      1000 USD
                     </span>
+                  </FlexColumnItems>
+
+                  <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
+                    <CardValue>
+                      <Box
+                        sx={{
+                          color: "#575B66",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Amount Utilized
+                      </Box>{" "}
+                    </CardValue>
                     <span
-                      className="green_text"
                       style={{
-                        background: "#D7F1E2",
-                        color: "#585858",
-                        padding: "2px",
-                        fontSize: "9px",
+                        fontWeight: "700",
+                        fontSize: "12px",
+                        color: "#28A470",
                       }}
                     >
-                      UNI/USDT
+                      2000 USD
                     </span>
-                  </Box>
-                  <span
-                    className="gray-tag-box"
-                    style={{ fontSize: "9px", color: "#585858" }}
-                  >
-                    Active Trades
-                  </span>
-                </FlexColumnItems>
+                  </FlexColumnItems>
+                </FlexRowItems>
+              </Box>
 
-                <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
-                  <span
-                    style={{
-                      fontWeight: "500",
-                      fontSize: "12px",
-                      color: "#16930C",
-                    }}
+              <Box>
+                <FlexRowItems
+                  sx={{
+                    justifyContent: "space-between",
+                    mt: "20px",
+                    alignItems: "center",
+                  }}
+                >
+                  <FlexColumnItems
+                    sx={{ gap: "5px", alignItems: "flex-start" }}
                   >
-                    37 USD
-                  </span>
-                  <span
-                    className="gray-tag-box"
-                    style={{ fontSize: "9px", color: "#585858" }}
-                  >
-                Unrealized PNL
-                  </span>
-                </FlexColumnItems>
-              </FlexRowItems>
+                    <CardValue>
+                      <Box
+                        sx={{
+                          color: "#575B66",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Ends In
+                      </Box>{" "}
+                    </CardValue>
+                    <span
+                      style={{
+                        fontWeight: "400",
+                        fontSize: "12px",
+                        color: "#575B66",
+                        background: "#232329",
+                        padding: "6px 4px 6px 4px",
+                        borderRadius: "3px",
+                      }}
+                    >
+                      {formatTime(timeRemaining)}
+                    </span>
+                  </FlexColumnItems>
 
-              <FlexRowItems
-                sx={{ justifyContent: "space-between", mt: "20px" }}
-              >
-                <FlexColumnItems sx={{ gap: "5px" }}>
-                  <span
-                    style={{
-                      fontWeight: "500",
-                      fontSize: "12px",
-                      color: "#252525",
-                    }}
-                  >
-                    {amount}
-                  </span>
-                  <span
-                    className="gray-tag-box"
-                    style={{ fontSize: "9px", color: "#585858" }}
-                  >
-                    Amount Utilized
-                  </span>
-                </FlexColumnItems>
-
-                <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
-                  <span
-                    style={{
-                      fontWeight: "500",
-                      fontSize: "12px",
-                      color: "#252525",
-                    }}
-                  >
-                    2000 USD
-                  </span>
-                  <span
-                    className="gray-tag-box"
-                    style={{ fontSize: "9px", color: "#585858" }}
-                  >
-                    Amount Available
-                  </span>
-                </FlexColumnItems>
-              </FlexRowItems>
+                  <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
+                    <CardValue>
+                      <Box
+                        sx={{
+                          color: "#575B66",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        Return (%)
+                      </Box>{" "}
+                    </CardValue>
+                    <span
+                      style={{
+                        fontWeight: "700",
+                        fontSize: "12px",
+                        color: "#28A470",
+                      }}
+                    >
+                      10
+                    </span>
+                  </FlexColumnItems>
+                </FlexRowItems>
+              </Box>
             </Box>
           </TraderSinglePermance>
-          <RedButton
-            sx={{
-              position: "fixed",
-              bottom: "calc(57px + 10px)",
-              width: "90%",
-              left: "50%",
-              transform: "translateX(-50%)",
-            }}
-            onClick={toggleOptOutModal}
-          >
-            Opt Out
-          </RedButton>
+          {showRedButton && (
+            <RedButton
+              sx={{
+                position: "fixed",
+                bottom: "calc(57px + 10px)",
+                width: "90%",
+                left: "50%",
+                transform: "translateX(-50%)",
+              }}
+              onClick={toggleOptOutModal}
+            >
+              Opt Out
+            </RedButton>
+          )}
 
           {openOptOutModal && (
             <OptOutModal
