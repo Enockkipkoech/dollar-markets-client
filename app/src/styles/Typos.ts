@@ -57,3 +57,21 @@ export const BoldTypo = styled(Typography)({
   fontFamily: "Roboto",
   lineHeight: "30.26px",
 });
+
+
+
+export const RateAmount = styled(Typography)(({theme}) => ({
+  color: theme.palette.primary.main
+}))
+export const RateTitle = styled(Typography)(({theme}) => ({
+  color: theme.palette.primary.main,
+  width:"100%"
+}))
+export const FormLabel = styled(Typography)(({theme}) => ({
+  color: theme.palette.primary.main,
+  width:"100%"
+}))
+export const PercentageText = styled(Typography)(({theme}) => ({
+  color: theme.palette.success.main,
+  width:"100%"
+}))
