@@ -272,6 +272,7 @@ const RatesCardComponent = () => {
             sx={{
               justifyContent: "space-between",
               mt: "15px",
+              p: "0 20px",
               width: "100%",
               alignItems:
                 Number(formattedCurrencyRateValue()).toFixed(2).length > 8
@@ -290,9 +291,7 @@ const RatesCardComponent = () => {
               },
             }}
           >
-            <Box className="graph">
-              <img src="/ratesGraph.svg" />
-            </Box>
+
             <h2
               style={{
                 fontSize:
@@ -317,7 +316,10 @@ const RatesCardComponent = () => {
                   })()
                 : "0.00"}
             </h2>
-            <Box
+            <Box className="graph">
+              <img src="/ratesGraph.svg" />
+            </Box>
+            {/* <Box
               className="arrowUPDown"
               id="switcher-icon"
               onClick={handleSwitchDollarRates}
@@ -325,7 +327,7 @@ const RatesCardComponent = () => {
               <IconButton sx={{ padding: "5px" }}>
                 <img src="/arrowUpDown.svg" />
               </IconButton>
-            </Box>
+            </Box> */}
           </FlexRowItems>
 
           <RatesInput>
@@ -410,7 +412,7 @@ const RatesCardComponent = () => {
                 )}
               </>
             </h2>
-            <Box
+            {/* <Box
               className="arrowUPDown"
               id="switcher-icon"
               onClick={handleSwitchCryptoRates}
@@ -418,7 +420,7 @@ const RatesCardComponent = () => {
               <IconButton sx={{ padding: "5px" }}>
                 <img src="/arrowUpDown.svg" />
               </IconButton>
-            </Box>
+            </Box> */}
           </FlexRowItems>
           <RatesInput>
             <label>Amount</label>

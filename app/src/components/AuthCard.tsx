@@ -42,29 +42,6 @@ function AuthCard({title}: {title: string}) {
       {is_authenticated ? (
         <>
           {" "}
-          <Box
-            sx={{
-              background: "#0063F5",
-              borderRadius: "12px",
-              p: "5%",
-              backgroundImage: `url("/gmc_frame.png")`,
-              backgroundSize: "cover",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              mb:2
-            }}
-          >
-            <CardWhiteTypo>Welcome Back,</CardWhiteTypo>
-            <Box
-              sx={{
-                // display: "flex",
-                justifyContent: "space-between",
-                mt: "4%",
-              }}
-            >
-              <Image src="/dollar.png" width={74} height={41} alt="" />
-            </Box>
-          </Box>
         </>
       ) : (
         <>
