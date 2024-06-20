@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo, useState, ReactNode, FC } from 'react';
-import { createTheme, ThemeProvider as MuiThemeProvider, Theme, PaletteOptions } from '@mui/material/styles';
+import { createTheme, ThemeProvider as MuiThemeProvider, Theme } from '@mui/material/styles';
 
 interface ThemeContextType {
   toggleTheme: () => void;
@@ -32,16 +32,28 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
       mode,
       ...(mode === 'light' ? {
         primary: {
-          main: '#1976d2',
+          main: '#fffefe',
         },
         secondary: {
-          main: '#dc004e',
+          main: '#D6FC3E',
+        },
+        success: {
+          main: '#41BF6B',
         },
         background: {
-          default: '#fff',
+          default: '#0E0E0E',
         },
-        cardBackground: {
-          default: '#212126',
+        cardBg: {
+          main: '#212126',
+        },
+        cardBorder: {
+          default: '#26292B',
+        },
+        inputBackground: {
+          default: '#131217',
+        },
+        textDisabled: {
+          default: '#575A67',
         },
       } : {
         primary: {
@@ -56,16 +68,16 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
         background: {
           default: '#0E0E0E',
         },
-        cardBackground: {
-          default: '#212126',
+        cardBg: {
+          main: '#212126',
         },
-        cardBorder:{
+        cardBorder: {
           default: '#26292B',
         },
-        inputBackground:{
+        inputBackground: {
           default: '#131217',
         },
-        textDisabled:{
+        textDisabled: {
           default: '#575A67',
         },
       }),
