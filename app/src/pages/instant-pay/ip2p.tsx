@@ -7,6 +7,8 @@ import {
   BuySellBtn,
   BuySellTab,
   BuySellTabsWrapper,
+  GetListedBox,
+  GetListedBtn,
   Ip2pContainer,
   ItemsSelectBox,
 } from "@/styles/instant-styles";
@@ -23,6 +25,7 @@ import HandleSelectItems from "@/components/handleSelectItems";
 import { useRouter } from "next/router";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import AddIcon from "@mui/icons-material/Add";
 
 const Ip2p = () => {
   const router = useRouter();
@@ -109,145 +112,155 @@ const Ip2p = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
-      <Ip2pContainer>
-        <h1>IP2P</h1>
-        <BuySellTabsWrapper>
-          {["Buy", "Sell"].map((item) => (
-            <BuySellTab
-              key={item}
-              onClick={() => setTab(item)}
-              className={tab === item ? "active" : ""}
-            >
-              {item}
-            </BuySellTab>
-          ))}
-        </BuySellTabsWrapper>
-        <ItemsSelectBox>
-          <HandleSelectItems
-            selectItem={token}
-            setSelectItem={setTokens}
-            selectDataItems={[
-              "All coins",
-              ...(Coins?.coins?.map(
-                (token: { symbol: string }) => token.symbol
-              ) || []),
-            ]}
-            placeholder="Coins"
-          />
-
-          <HandleSelectItems
-            selectItem={paymentMethod}
-            setSelectItem={setPaymentMethod}
-            //map through the payment methods
-            selectDataItems={[
-              "All payment methods",
-              ...(paymentData?.paymentMethods?.map(
-                (method: { name: string }) => method.name
-              ) || []),
-            ]}
-            placeholder="Payment"
-          />
-        </ItemsSelectBox>
-        <AdContainer>
-          {isLoading && (
-            <SkeletonLoader numberOfSkeletons={20} variant={"table"} />
-          )}
-          {!isLoading && filteredAds?.length === 0 && <h2>No ads available</h2>}
-          {!isLoading &&
-            filteredAds?.map((ad: any, index: number) => (
-              <AdCard key={index}>
-                <FlexRowItems sx={{ alignItems: "center" }}>
-                  <Box className="ad-user-icon">
-                    <img src={ad.advertiser.photo} alt="" />
-                  </Box>
-                  <header>
-                    {ad.advertiser.firstName} {ad.advertiser.lastName}
-                  </header>
-                  {ad.advertiser.phoneVerified && (
-                    <VerifiedIcon
-                      sx={{
-                        display: "flex",
-                        fontSize: "8px",
-                        color: "#175CE1",
-                        ml: "2px",
-                      }}
-                    />
-                  )}
-                </FlexRowItems>
-                <FlexRowItems
-                  sx={{
-                    alignItems: "center",
-                    marginTop: "5px",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Box className="desc">
-                    {/* <p>122 Trades</p>|<p>Completion 99%</p>| */}
-                    <p>
-                      <AccessTimeFilledIcon sx={{ fontSize: "8px" }} />
-                      {formatTimeToMinsHourDays(ad.duration)}
-                    </p>
-                  </Box>
-                  {ad.duration <= 5 && (
-                    <Box className="instant-pay-tag">Instant Pay</Box>
-                  )}
-                </FlexRowItems>
-
-                <FlexRowItems
-                  sx={{ justifyContent: "space-between", mt: "10px" }}
-                >
-                  <FlexColumnItems sx={{ gap: "2px" }}>
-                    <Box className="amount">
-                      {ad.fiat.symbol} {ad.price}
-                    </Box>
-                    <Box className="grayFade">
-                      Available:{" "}
-                      <span>
-                        {toNativeCurrency(
-                          ad.available,
-                          ad.price,
-                          ad.fiat.symbol
-                        )}
-                      </span>
-                    </Box>
-                    <Box className="grayFade">
-                      Limit:{" "}
-                      <span>
-                        {toNativeCurrency(ad.limit, ad.price, ad.fiat.symbol)}-
-                        {toNativeCurrency(
-                          ad.available,
-                          ad.price,
-                          ad.fiat.symbol
-                        )}
-                      </span>
-                    </Box>
-                  </FlexColumnItems>
-
-                  <FlexColumnItems sx={{ gap: "2px", alignItems: "flex-end" }}>
-                    <BuySellBtn
-                      sx={{
-                        background: isBuy ? "" : "#EF454A",
-                        "&:hover": {
-                          background: isBuy ? "#2EBD85" : "#EF454A",
-                        },
-                      }}
-                      onClick={() =>
-                        router.push(`/instant-pay/topup?adId=${ad.id}`)
-                      }
-                    >
-                      {isBuy ? "Buy" : "Sell"}
-                    </BuySellBtn>
-                    {ad.paymentMethods.map((method: any, index: number) => (
-                      <Box className="grayFade" key={index}>
-                        {method.name}
-                      </Box>
-                    ))}
-                  </FlexColumnItems>
-                </FlexRowItems>
-              </AdCard>
+        <Ip2pContainer>
+          <h1>IP2P</h1>
+          <BuySellTabsWrapper>
+            {["Buy", "Sell"].map((item) => (
+              <BuySellTab
+                key={item}
+                onClick={() => setTab(item)}
+                className={tab === item ? "active" : ""}
+              >
+                {item}
+              </BuySellTab>
             ))}
-        </AdContainer>
-      </Ip2pContainer>
+          </BuySellTabsWrapper>
+          <ItemsSelectBox>
+            <HandleSelectItems
+              selectItem={token}
+              setSelectItem={setTokens}
+              selectDataItems={[
+                "All coins",
+                ...(Coins?.coins?.map(
+                  (token: { symbol: string }) => token.symbol
+                ) || []),
+              ]}
+              placeholder="Coins"
+            />
+
+            <HandleSelectItems
+              selectItem={paymentMethod}
+              setSelectItem={setPaymentMethod}
+              //map through the payment methods
+              selectDataItems={[
+                "All payment methods",
+                ...(paymentData?.paymentMethods?.map(
+                  (method: { name: string }) => method.name
+                ) || []),
+              ]}
+              placeholder="Payment"
+            />
+          </ItemsSelectBox>
+          <AdContainer>
+            {isLoading && (
+              <SkeletonLoader numberOfSkeletons={20} variant={"table"} />
+            )}
+            {!isLoading && filteredAds?.length === 0 && (
+              <h2>No ads available</h2>
+            )}
+            {!isLoading &&
+              filteredAds?.map((ad: any, index: number) => (
+                <AdCard key={index}>
+                  <FlexRowItems sx={{ alignItems: "center" }}>
+                    <Box className="ad-user-icon">
+                      <img src={ad.advertiser.photo} alt="" />
+                    </Box>
+                    <header>
+                      {ad.advertiser.firstName} {ad.advertiser.lastName}
+                    </header>
+                    {ad.advertiser.phoneVerified && (
+                      <VerifiedIcon
+                        sx={{
+                          display: "flex",
+                          fontSize: "8px",
+                          color: "#175CE1",
+                          ml: "2px",
+                        }}
+                      />
+                    )}
+                  </FlexRowItems>
+                  <FlexRowItems
+                    sx={{
+                      alignItems: "center",
+                      marginTop: "5px",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Box className="desc">
+                      {/* <p>122 Trades</p>|<p>Completion 99%</p>| */}
+                      <p>
+                        <AccessTimeFilledIcon sx={{ fontSize: "8px" }} />
+                        {formatTimeToMinsHourDays(ad.duration)}
+                      </p>
+                    </Box>
+                    {ad.duration <= 5 && (
+                      <Box className="instant-pay-tag">Instant Pay</Box>
+                    )}
+                  </FlexRowItems>
+
+                  <FlexRowItems
+                    sx={{ justifyContent: "space-between", mt: "10px" }}
+                  >
+                    <FlexColumnItems sx={{ gap: "2px" }}>
+                      <Box className="amount">
+                        {ad.fiat.symbol} {ad.price}
+                      </Box>
+                      <Box className="grayFade">
+                        Available:{" "}
+                        <span>
+                          {toNativeCurrency(
+                            ad.available,
+                            ad.price,
+                            ad.fiat.symbol
+                          )}
+                        </span>
+                      </Box>
+                      <Box className="grayFade">
+                        Limit:{" "}
+                        <span>
+                          {toNativeCurrency(ad.limit, ad.price, ad.fiat.symbol)}
+                          -
+                          {toNativeCurrency(
+                            ad.available,
+                            ad.price,
+                            ad.fiat.symbol
+                          )}
+                        </span>
+                      </Box>
+                    </FlexColumnItems>
+
+                    <FlexColumnItems
+                      sx={{ gap: "2px", alignItems: "flex-end" }}
+                    >
+                      <BuySellBtn
+                        sx={{
+                          background: isBuy ? "" : "#EF454A",
+                          "&:hover": {
+                            background: isBuy ? "#2EBD85" : "#EF454A",
+                          },
+                        }}
+                        onClick={() =>
+                          router.push(`/instant-pay/topup?adId=${ad.id}`)
+                        }
+                      >
+                        {isBuy ? "Buy" : "Sell"}
+                      </BuySellBtn>
+                      {ad.paymentMethods.map((method: any, index: number) => (
+                        <Box className="grayFade" key={index}>
+                          {method.name}
+                        </Box>
+                      ))}
+                    </FlexColumnItems>
+                  </FlexRowItems>
+                </AdCard>
+              ))}
+          </AdContainer>
+          <GetListedBox>
+            <GetListedBtn>
+              Get Listed <AddIcon />
+            </GetListedBtn>
+          </GetListedBox>
+        </Ip2pContainer>
       </AuthRequireWrapper>
     </DefaultLayout>
   );
