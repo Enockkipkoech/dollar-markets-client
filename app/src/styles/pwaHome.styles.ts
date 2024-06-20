@@ -80,12 +80,12 @@ export const RatesInput = styled(Box)(() => ({
   },
 }));
 
-export const RatesCard = styled(Box)(() => ({
+export const RatesCard = styled(Box)(({theme}) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  background: "#fff",
+  background: theme.palette?.cardBg?.main,
   width: "100%",
   minWidth: "100%",
   minHeight: "192px",
