@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -34,7 +34,8 @@ import {
   MentorshipContent
 } from "@/styles/workOnline/makeMoney-styles";
 import { Container } from "../mmcCard/CommonCard";
-import { useRouter } from "next/router";
+import { useQuery } from "@apollo/client";
+import { GET_POSTS } from "@/queries/posts";
 
 interface NewsItem {
   icon: string;
@@ -65,7 +66,23 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
-  const router = useRouter();
+  const {
+    data: posts,
+    loading: loadingPosts,
+    error: errorPosts,
+    refetch:refetchPosts
+  } = useQuery(GET_POSTS);
+
+  const post = posts?.news || [];
+
+  // TODO:add useEffect to refecth data after a certain period of time
+  useEffect(() => {
+// refecth data after 5 minutes
+    const interval = setInterval(() => {
+      refetchPosts();
+    }, 300000);
+  }
+  , [posts]);
   return (
     <TrendingContainer>
       <TrendingWrapper>
@@ -99,7 +116,7 @@ const TrendingNews: React.FC = () => {
                 <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
               </Box>
             </TrendingBox>
-            {newsData.map((news, index) => (
+            {/* {newsData.map((news, index) => (
               <TrendingCategory key={index}>
                 <CategoryTitle>
                   <Image
@@ -120,9 +137,51 @@ const TrendingNews: React.FC = () => {
                 </CategoryTitle>
                 <CategoryText>{news.text}</CategoryText>
               </TrendingCategory>
-            ))}
+            ))} */}
           </Box>
-          <WorkOnlineCard sx={{ border: "none" }}>
+          {post?.map((news, index) => (
+            <WorkOnlineCard
+              key={index}
+              onClick={() => {
+                window.open(news.link, "_blank", "noopener,noreferrer");
+              }}
+            >
+              <ImageWrapper>
+                <Image
+                  src={news.imageUrl}
+                  layout="responsive"
+                  width={150}
+                  height={150}
+                  alt="profPic"
+                />
+              </ImageWrapper>
+              <CardData>
+                <Box>
+                  <NewsHeader>
+                    <NewsUpdate>
+                      <NewsSubtitle>
+                        {news.source}
+                        <span> {news.details}</span>
+                      </NewsSubtitle>
+                    </NewsUpdate>
+                    <FollowBtn>Follow +</FollowBtn>
+                  </NewsHeader>
+                  <MainNews>{news.title}</MainNews>
+                </Box>
+                <NewsSocials>
+                  <SocialMediaFeed
+                    initialLikeCount={news.likes}
+                    // initialMessageCount={12}
+                    initialShareCount={news.shares}
+                    iconSize={20}
+                    fontSize={12}
+                    fontFamily="Arial"
+                  />
+                </NewsSocials>
+              </CardData>
+            </WorkOnlineCard>
+          ))}
+          {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
                 src="/TukoPic.png"
@@ -166,7 +225,8 @@ const TrendingNews: React.FC = () => {
                 />
               </NewsSocials>
             </CardData>
-          </WorkOnlineCard>
+          </WorkOnlineCard> */}
+
           <NewsCollection />
           <BootcampWrapper sx={{ flexDirection: "column", gap: "10px" }}>
             <Typography
