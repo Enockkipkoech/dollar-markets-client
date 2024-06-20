@@ -26,6 +26,7 @@ import {
   RateAmount,
   RateTitle,
 } from "@/styles/Typos";
+import { useTheme } from "@mui/material/styles";
 
 // const currencies = [{ code: "USD", label: "USD", image: "/usd-flag.png" }];
 
@@ -86,6 +87,7 @@ const numberWithCommas = (x: string) => {
 };
 
 const RatesCardComponent = () => {
+  const theme = useTheme()
   const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
   const [cryptoInputAmount, setCryptoInputAmount] = useState("1");
   const [activeRateType, setActiveRateType] = useState("dollar");
@@ -341,7 +343,7 @@ const RatesCardComponent = () => {
           </FlexRowItems>
 
           <RatesInput>
-            <label>Amount</label>
+            <FormLabel>Amount</FormLabel>
             <input
               type="number"
               placeholder="1.00"
@@ -352,7 +354,8 @@ const RatesCardComponent = () => {
                   currencyInputAmount.trim() !== "" &&
                   Number(currencyInputAmount) <= 0
                     ? "1px solid red"
-                    : "",
+                    : `1px solid ${theme.palette.inputBackground.default}`,
+                background: theme.palette.inputBackground.default
               }}
             />
           </RatesInput>
@@ -361,6 +364,8 @@ const RatesCardComponent = () => {
             className="rates-token-switcher"
             sx={{
               //row-reverse
+              background: theme.palette.inputBackground.default,
+              border:`1px solid ${theme.palette.inputBackground.default}`,
               flexDirection:
                 activeRateType === "dollar" ? "row" : "row-reverse !important",
             }}

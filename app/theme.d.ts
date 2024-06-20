@@ -1,7 +1,7 @@
 // src/theme.d.ts
-import '@mui/material/styles';
+import "@mui/material/styles";
 
-declare module '@mui/material/styles' {
+declare module "@mui/material/styles" {
   interface Palette {
     cardBg: {
       main: string;
@@ -15,6 +15,15 @@ declare module '@mui/material/styles' {
     textDisabled: {
       default: string;
     };
+    growMoneyBg: {
+      default: string;
+    };
+    growMoneyBorder: {
+      default: string;
+    };
+    danger:{
+        main:string;
+    }
   }
   interface PaletteOptions {
     cardBg?: {
@@ -29,5 +38,14 @@ declare module '@mui/material/styles' {
     textDisabled?: {
       default: string;
     };
+    growMoneyBg: {
+      default: string;
+    };
+    growMoneyBorder: {
+      default: string;
+    };
+    danger:{
+        main:string;
+    }
   }
 }
