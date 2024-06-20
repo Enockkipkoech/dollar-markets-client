@@ -19,20 +19,23 @@ export const MakeMoneyContainer = styled(Box)(() => ({
   '.heading': {
     width: '100%',
     textAlign: 'start',
-    fontSize: '18px',
+    fontSize: '16px',
     fontWeight: '400',
     color: '#FFFFFF',
   },
 }))
 
 export const MoneyTabContainer = styled(Box)(() => ({
-  display: 'flex',
-  padding: '1rem 0',
-  overflow: 'auto',
-  background: '#18181C',
-  '::-webkit-scrollbar': {
-    width: 0,
-    height: 0,
+  width: "100%",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "start",
+  background:"#18181C", 
+  gap: "15px",
+  overflowX: "scroll",
+  padding: "1%",
+  "&::-webkit-scrollbar": {
+    display: "none",
   },
 }))
 
@@ -68,6 +71,9 @@ export const MakeMoneyContent = styled(Box)(() => ({
     color: '#575B66',
   },
   '.moretext': {
+    marginLeft:"6px",
+    display:"flex",
+    minWidth:"58px",
     fontSize: '12px',
     fontWeight: '400',
     color: '#5474FD',

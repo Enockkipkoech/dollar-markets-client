@@ -27,7 +27,13 @@ import {
 } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
 import NewsCollection from "./newsCollection";
-import { BootcampWrapper, BootcampCard, MentorshipCard, ImgContainer, MentorshipContent } from "@/styles/workOnline/makeMoney-styles";
+import {
+  BootcampWrapper,
+  BootcampCard,
+  MentorshipCard,
+  ImgContainer,
+  MentorshipContent
+} from "@/styles/workOnline/makeMoney-styles";
 import { Container } from "../mmcCard/CommonCard";
 
 interface NewsItem {
@@ -63,6 +69,13 @@ const TrendingNews: React.FC = () => {
     <TrendingContainer>
       <TrendingWrapper>
         <TrendingCard>
+          <Typography
+            variant="h6"
+            sx={{ color: "#FFFFFF", fontWeight: "bold", fontSize: "18px" }}
+          >
+            Around The Web
+          </Typography>
+
           <TrendingBox>
             <TrendingTitle>
               <Image src="/Fire.svg" height={15} width={15} alt="moreIcon" />
@@ -75,8 +88,14 @@ const TrendingNews: React.FC = () => {
           {newsData.map((news, index) => (
             <TrendingCategory key={index}>
               <CategoryTitle>
-                <Image src={news.icon} height={15} width={15} alt="moreIcon" />
-                <Box>
+                <Image src={news.icon} height={16} width={16} alt="moreIcon" />
+                <Box
+                  sx={{
+                    color: "#575B66",
+                    fontWeight: 400,
+                    fontSize: "12px"
+                  }}
+                >
                   {news.category}&#xa0;&#183;&#xa0;<span>{news.time}</span>{" "}
                 </Box>
               </CategoryTitle>
@@ -129,35 +148,54 @@ const TrendingNews: React.FC = () => {
             </CardData>
           </WorkOnlineCard>
           <NewsCollection />
-          <BootcampWrapper sx={{flexDirection:"column", gap:"10px"}}>
-            <Typography variant="h6" sx={{ color: "black", fontWeight: "bold" }}>
+          <BootcampWrapper sx={{ flexDirection: "column", gap: "10px" }}>
+            <Typography
+              variant="h6"
+              sx={{ color: "#FFFFFF", fontWeight: "400", fontSize: "18px" }}
+            >
               Mentorships
             </Typography>
-        <BootcampCard sx={{ background: "black" }}>
-          <Container>
-            <MentorshipCard>
-              <ImgContainer bgImage="mentor.png/" />
-              <MentorshipContent>
-                <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                  <Image src={"/ng.svg"} width={13} height={10} alt="" />
-                  <span className="ngenitext">By NGENI LABS</span>
-                </Box>
-                <span className="contenttext">AI For Humanity Mentorship</span>
-              </MentorshipContent>
-            </MentorshipCard>
-            <MentorshipCard>
-              <ImgContainer bgImage="mentor.png/" />
-              <MentorshipContent>
-                <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                  <Image src={"/ng.svg"} width={13} height={10} alt="" />
-                  <span className="ngenitext">By NGENI LABS</span>
-                </Box>
-                <span className="contenttext">AI For Humanity Mentorship</span>
-              </MentorshipContent>
-            </MentorshipCard>
-          </Container>
-        </BootcampCard>
-      </BootcampWrapper>
+            <BootcampCard sx={{ background: "black" }}>
+              <Container>
+                <MentorshipCard>
+                  <ImgContainer bgImage="mentor.png/" />
+                  <MentorshipContent>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: "10px",
+                        alignItems: "center"
+                      }}
+                    >
+                      <Image src={"/ng.svg"} width={13} height={10} alt="" />
+                      <span className="ngenitext">By NGENI LABS</span>
+                    </Box>
+                    <span className="contenttext">
+                      AI For Humanity Mentorship
+                    </span>
+                  </MentorshipContent>
+                </MentorshipCard>
+                <MentorshipCard>
+                  <ImgContainer bgImage="mentor.png/" />
+                  <MentorshipContent>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: "10px",
+                        alignItems: "center"
+                      }}
+                    >
+                      <Image src={"/ng.svg"} width={13} height={10} alt="" />
+                      <span className="ngenitext">By NGENI LABS</span>
+                    </Box>
+                    <span className="contenttext">
+                      AI For Humanity Mentorship
+                    </span>
+                  </MentorshipContent>
+                </MentorshipCard>
+              </Container>
+            </BootcampCard>
+          </BootcampWrapper>
         </TrendingCard>
       </TrendingWrapper>
     </TrendingContainer>
