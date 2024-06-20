@@ -19,23 +19,22 @@ export const SubscriptionWrapper = styled(Box)(() => ({
   boxShadow: "0px 2px 4px 0px #00000013",
   borderRadius: "8px",
   paddingTop: "20px",
-  backgroundColor: "#FFFFFF",
 
   ".heading": {
     fontSize: "18px",
     fontWeight: "400",
-    color: "#111111",
-
+    color: "#575B66"
   },
   ".dollar-cut": {
     fontSize: "27px",
     fontWeight: "500",
-    color: "#6B6B6B",
+    color: "#707070",
     textDecoration: "line-through"
   },
   ".dollar": {
     fontSize: "27px",
-    fontWeight: "500"
+    fontWeight: "500",
+    color: "#FFFFFF"
   },
   ".monthly": {
     color: "#707070",
@@ -67,7 +66,7 @@ export const TextContainer = styled(Box)(() => ({
   gap: "10px",
   height: "65px",
   ".text": {
-    color: "#707070",
+    color: "#575B66",
     fontSize: "13px",
     fontWeight: "400"
   }

@@ -20,6 +20,12 @@ import {
   CURRENCY_RATES_CONVERTER,
 } from "@/queries/rates";
 import { CountriesData } from "./countries";
+import {
+  FormLabel,
+  PercentageText,
+  RateAmount,
+  RateTitle,
+} from "@/styles/Typos";
 
 // const currencies = [{ code: "USD", label: "USD", image: "/usd-flag.png" }];
 
@@ -89,22 +95,22 @@ const RatesCardComponent = () => {
   const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
     useState("KES");
 
-    const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
-    const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
-    const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
-    const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
-  
-    //useEffect to update dollar section states onselect
-    useEffect(() => {
-      if (activeRateType === "dollar") {
-        setBaseCurrency(selectedDollar);
-        setCurrency(selectedTransformedCurrencyItem);
-      } else if (activeRateType === "africa") {
-        setBaseCurrency(selectedTransformedCurrencyItem);
-        setCurrency(selectedDollar);
-      }
-    }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
-  
+  const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
+  const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+  const [currency1, setCurrency1] = useState(selectedTransformedCurrencyItem);
+  const [cryptoBaseCurrency, setCryptoBaseCurrency] = useState(currency);
+
+  //useEffect to update dollar section states onselect
+  useEffect(() => {
+    if (activeRateType === "dollar") {
+      setBaseCurrency(selectedDollar);
+      setCurrency(selectedTransformedCurrencyItem);
+    } else if (activeRateType === "africa") {
+      setBaseCurrency(selectedTransformedCurrencyItem);
+      setCurrency(selectedDollar);
+    }
+  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
+
   //useEffect to update crypto section states onselect
   useEffect(() => {
     if (activeCryptoRateType === "crypto") {
@@ -267,57 +273,63 @@ const RatesCardComponent = () => {
         }}
       >
         <RatesCard>
-          <h1>Today’s Dollar Rates</h1>
+          <RateTitle>Today&apos;s Dollar Rates</RateTitle>
           <FlexRowItems
             sx={{
               justifyContent: "space-between",
               mt: "15px",
+              p: "0 20px",
               width: "100%",
               alignItems:
-                Number(formattedCurrencyRateValue()).toFixed(2).length > 8
+                Number(formattedCurrencyRateValue()).toFixed().length > 8
                   ? "center"
                   : "",
               transition: "all 0.5s ease-in-out",
               ".span": {
                 fontSize:
-                  Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                  Number(formattedCurrencyRateValue()).toFixed().toString()
                     .length > 15
                     ? ""
-                    : Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                    : Number(formattedCurrencyRateValue()).toFixed().toString()
                         .length > 8
                     ? "15px"
                     : "",
               },
             }}
           >
+            <Box>
+              <RateAmount
+                style={{
+                  width: "100%",
+                  fontSize:
+                    Number(formattedCurrencyRateValue()).toFixed(2).toString()
+                      .length > 15
+                      ? ""
+                      : Number(formattedCurrencyRateValue())
+                          .toFixed(2)
+                          .toString().length > 8
+                      ? "22px"
+                      : "",
+                }}
+              >
+                <span className="span">{currency}</span>
+                {currencyInputAmount.trim() !== ""
+                  ? (function () {
+                      const formattedValue = Number(
+                        formattedCurrencyRateValue()
+                      ).toFixed(5);
+                      return formattedValue.length > 15
+                        ? Number(formattedValue).toExponential(2)
+                        : formattedValue;
+                    })()
+                  : "0.00"}
+              </RateAmount>
+              <PercentageText>+3.43%</PercentageText>
+            </Box>
             <Box className="graph">
               <img src="/ratesGraph.svg" />
             </Box>
-            <h2
-              style={{
-                fontSize:
-                  Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                    .length > 15
-                    ? ""
-                    : Number(formattedCurrencyRateValue()).toFixed(2).toString()
-                        .length > 8
-                    ? "22px"
-                    : "",
-              }}
-            >
-              <span className="span">{currency}</span>
-              {currencyInputAmount.trim() !== ""
-                ? (function () {
-                    const formattedValue = Number(
-                      formattedCurrencyRateValue()
-                    ).toFixed(5);
-                    return formattedValue.length > 15
-                      ? Number(formattedValue).toExponential(2)
-                      : formattedValue;
-                  })()
-                : "0.00"}
-            </h2>
-            <Box
+            {/* <Box
               className="arrowUPDown"
               id="switcher-icon"
               onClick={handleSwitchDollarRates}
@@ -325,7 +337,7 @@ const RatesCardComponent = () => {
               <IconButton sx={{ padding: "5px" }}>
                 <img src="/arrowUpDown.svg" />
               </IconButton>
-            </Box>
+            </Box> */}
           </FlexRowItems>
 
           <RatesInput>
@@ -368,7 +380,7 @@ const RatesCardComponent = () => {
           </Box>
         </RatesCard>
         <RatesCard>
-          <h1>Today’s Crypto Rates</h1>
+          <RateTitle>Today&apos;s Crypto Rates</RateTitle>
           <FlexRowItems
             sx={{
               justifyContent: "space-between",
@@ -376,52 +388,46 @@ const RatesCardComponent = () => {
               width: "100%",
             }}
           >
+            <Box>
+              <RateAmount
+                sx={{
+                  fontSize:
+                    Number(getFormattedCryptoRateValue()).toFixed(2).toString()
+                      .length > 15
+                      ? ""
+                      : Number(getFormattedCryptoRateValue())
+                          .toFixed(2)
+                          .toString().length > 8
+                      ? "22px"
+                      : "",
+                }}
+              >
+                <span>{currency1}</span>
+                <>
+                  {cryptoInputAmount.trim() !== "" ? (
+                    <>
+                      {(function () {
+                        const formattedValue = getFormattedCryptoRateValue();
+                        return lengthBeforeDecimal(formattedValue) > 10
+                          ? Number(formattedValue).toExponential(2)
+                          : numberWithCommas(
+                              String(Number(formattedValue).toFixed())
+                            );
+                      })()}
+                    </>
+                  ) : (
+                    "0.00"
+                  )}
+                </>
+              </RateAmount>
+              <PercentageText>+3.43%</PercentageText>
+            </Box>
             <Box className="graph">
               <img src="/ratesGraph.svg" />
             </Box>
-            <h2
-              style={{
-                fontSize:
-                  Number(getFormattedCryptoRateValue()).toFixed(2).toString()
-                    .length > 15
-                    ? ""
-                    : Number(getFormattedCryptoRateValue())
-                        .toFixed(2)
-                        .toString().length > 8
-                    ? "22px"
-                    : "",
-              }}
-            >
-              <span>{currency1}</span>
-              <>
-                {cryptoInputAmount.trim() !== "" ? (
-                  <>
-                    {(function () {
-                      const formattedValue = getFormattedCryptoRateValue();
-                      return lengthBeforeDecimal(formattedValue) > 10
-                        ? Number(formattedValue).toExponential(2)
-                        : numberWithCommas(
-                            String(Number(formattedValue).toFixed(9))
-                          );
-                    })()}
-                  </>
-                ) : (
-                  "0.00"
-                )}
-              </>
-            </h2>
-            <Box
-              className="arrowUPDown"
-              id="switcher-icon"
-              onClick={handleSwitchCryptoRates}
-            >
-              <IconButton sx={{ padding: "5px" }}>
-                <img src="/arrowUpDown.svg" />
-              </IconButton>
-            </Box>
           </FlexRowItems>
           <RatesInput>
-            <label>Amount</label>
+            <FormLabel>Amount</FormLabel>
             <input
               type="number"
               placeholder="1.00"

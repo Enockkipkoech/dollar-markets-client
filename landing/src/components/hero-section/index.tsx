@@ -44,8 +44,8 @@ const HeroSection = () => {
           </h1>
         </Box>
         <Box className="buttons_box">
-          <SignUpButton onClick={() => router.push("https://dollarapp.me/?action=login")}>Sign Up</SignUpButton>
-          <LoginButton onClick={() => router.push("https://dollarapp.me/?action=login")}>Login</LoginButton>
+          <SignUpButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>Sign Up</SignUpButton>
+          <LoginButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>Login</LoginButton>
         </Box>
       </Box>
     </HeroSectionComponent>

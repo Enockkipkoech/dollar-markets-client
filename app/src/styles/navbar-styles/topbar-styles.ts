@@ -11,18 +11,14 @@ export const NavContainer = styled(Box)(() => ({
   zIndex: 100
 }));
 
-export const NavWrapper = styled(Box)(() => ({
+export const NavWrapper = styled(Box)(({theme}) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
   width: "100%",
   height: "100%",
   padding: "0 20px",
-  backgroundImage: `url("/nav/nav.svg")`,
-  backgroundPosition: "right",
-  backgroundSize: "cover",
-  backgroundRepeat: "no-repeat",
-
+  background: theme.palette.cardBg.main,
   ".logo": {
     cursor: "pointer"
   }

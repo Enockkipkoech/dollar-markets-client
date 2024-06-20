@@ -637,7 +637,7 @@ const marketingEvents=[
                 mt: 1
               }}
             >
-              <Link href={"https://twitter.com"} target="_blank">
+              <Link href={"https://x.com/dollarapp260"} target="_blank">
                 Join
               </Link>
             </Button>

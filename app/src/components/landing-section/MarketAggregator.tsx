@@ -293,7 +293,7 @@ interface TableContentProps {
 }
 
 export const commonCellStyle = {
-  color: "#0063F5",
+  color: "#647082",
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
@@ -329,7 +329,7 @@ const TableContent: React.FC<TableContentProps> = ({
   const user = useAuth();
 
   function findActivePlan() {
-    let data = currentUserData?.currentUser.Subscription;
+    let data = currentUserData?.currentUser?.Subscription;
     const activePlan = data?.find((plan) => plan.isActive === true);
     return activePlan || null;
   }
@@ -339,7 +339,7 @@ const TableContent: React.FC<TableContentProps> = ({
       setIsSubscribed(findActivePlan()?.isActive === true);
     }, 1000);
     return () => clearInterval(interval);
-  }, [currentUserData?.currentUser.Subscription, findActivePlan()]);
+  }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
@@ -385,7 +385,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
+                <Box sx={{ width: "70px", color:"#647082"}}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -502,7 +502,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src="/traders/graphs.svg"
                       alt="icon"
-                      style={{ color: "#0063F5" }}
+                      style={{ color: "#647082" }}
                       height={30}
                       width={70}
                     />
@@ -532,7 +532,7 @@ const TableContent: React.FC<TableContentProps> = ({
             alignItems: "flex-start",
             height: "120px",
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #1018280D 99.37%)",
             borderRadius: "0px 0px 8px 8px"
           }}
         >
@@ -542,8 +542,8 @@ const TableContent: React.FC<TableContentProps> = ({
             onClick={handleSubscribe}
             sx={{
               padding: "10px 20px",
-              backgroundColor: "#0063F5",
-              color: "#fff",
+              backgroundColor: "#D6FC3E",
+              color: "#131316",
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
@@ -565,3 +565,4 @@ interface CategoryMenuProps {
 }
 
 export default MarketAggregator;
+

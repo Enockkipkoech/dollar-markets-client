@@ -4,10 +4,10 @@ interface MainWrapperProps {
   height?: string;
 }
 
-export const MainWrapper = styled(Box)<MainWrapperProps>((props) => ({
-  height: props.height ? props.height : "calc(100vh - (57px + 49px))",
+export const MainWrapper = styled(Box)<MainWrapperProps>(({ theme, height }) => ({
+  height: height ? height : "calc(100vh - (57px + 49px))",
   width: "100%",
-  backgroundColor: "#F8F9FA",
+  backgroundColor: theme.palette.background.default,
   overflowY: "auto",
   overflowX: "hidden",
 
