@@ -1,5 +1,14 @@
-<svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg
+  width="14"
+  height="12"
+  viewBox="0 0 14 12"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
     <path
-        d="M3.66667 0.666626V11.3333M3.66667 11.3333L1 8.66663M3.66667 11.3333L6.33333 8.66663M10.3333 0.666626V11.3333M10.3333 0.666626L13 3.33329M10.3333 0.666626L7.66667 3.33329"
-        stroke="#0063F5" stroke-linecap="round" stroke-linejoin="round" />
+    d="M3.66667 0.666626V11.3333M3.66667 11.3333L1 8.66663M3.66667 11.3333L6.33333 8.66663M10.3333 0.666626V11.3333M10.3333 0.666626L13 3.33329M10.3333 0.666626L7.66667 3.33329"
+    stroke="#D6FC3E"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

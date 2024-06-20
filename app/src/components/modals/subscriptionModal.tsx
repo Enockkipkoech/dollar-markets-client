@@ -13,14 +13,14 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   position: "relative",
   width: "350px",
   height: "215px",
-  backgroundColor: "#FFFFFF",
+  backgroundColor: "#18181C",
   borderRadius: "16px",
   fontFamily: "Inter",
   padding: "35px 20px",
   header: {
     fontSize: "11px",
     fontWeight: "400",
-    color: "#9B9B9B"
+    color: "#575B66"
   },
   [theme.breakpoints.down("sm")]: {
     width: "90vw",
@@ -83,7 +83,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: "#1C1C21",
               mt: "15px",
               display: "flex",
               borderRadius: "5px",
@@ -110,7 +110,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: "#1C1C21",
               mt: "20px",
               display: "flex",
               borderRadius: "5px",
