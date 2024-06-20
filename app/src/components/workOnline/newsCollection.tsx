@@ -84,7 +84,7 @@ const NewsCollection = () => {
         >
           <AliceCarousel
             items={newsData.map((item, index) => (
-              <CarouselItem key={index}>
+              <CarouselItem key={index} sx={{width:"100%"}}>
                 <NewsCard
                   backgroundImage={item.backgroundImage}
                   newsSubtitle={item.newsSubtitle}

@@ -1,5 +1,6 @@
-import { Box, styled } from '@mui/material'
+import { Box, BoxProps, styled } from '@mui/material'
 import { ButtonHTMLAttributes } from 'react'
+import { text } from 'stream/consumers'
 
 interface TabButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
@@ -28,7 +29,7 @@ export const MoneyTabContainer = styled(Box)(() => ({
   display: 'flex',
   padding: '1rem 0',
   overflow: 'auto',
-  background:"#18181C",
+  background: '#18181C',
   '::-webkit-scrollbar': {
     width: 0,
     height: 0,
@@ -95,7 +96,7 @@ export const BootcampContainer = styled(Box)(() => ({
 
 export const BootcampWrapper = styled(Box)(() => ({
   display: 'flex',
-  background: '#18181C',
+  // background: '#18181C',
   width: '100%',
   height: '100%',
   fontFamily: 'Montserrat',
@@ -107,12 +108,18 @@ export const BootcampCard = styled(Box)(() => ({
   flexDirection: 'column',
   width: '100%',
   borderRadius: '10px',
- background: '#26262C',
+  background: '#18181C',
   gap: '18px',
   padding: '12px 14px 12px 17px',
+  '.seemore': {
+    fontSize: '12px',
+    fontWeight: '400',
+    color: '#5474FD',
+    cursor: 'pointer',
+    textAlign: 'end',
+    marginTop: '10px',
+  },
 }))
-
-
 
 export const BootcampTitle = styled(Box)(() => ({
   color: '#FFFFFF',
@@ -131,14 +138,57 @@ export const CampCategoryTitle = styled(Box)(() => ({
   fontSize: '12px',
   fontWeight: 400,
   gap: '10px',
- span:{
-  color: '#575B66',
- 
- }
+  span: {
+    color: '#575B66',
+  },
 }))
 
 export const CampCategoryText = styled(Box)(() => ({
   fontSize: '14px',
   fontWeight: 600,
   color: '#FFFFFF',
+}))
+
+export const MentorshipCard = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  flexDirection: 'column',
+  background: '#18181C',
+  minWidth: '200px',
+  height: '240px',
+  gap: '10px',
+  borderRadius: '5px',
+}))
+
+interface ImgContainerProps extends BoxProps {
+  bgImage?: string
+}
+export const ImgContainer = styled(Box)<ImgContainerProps>(({ bgImage }) => ({
+  display: 'flex',
+  gap: '20px',
+  backgroundImage: `url(${bgImage || '/default.png'})`, // Use the prop or a default value
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  width: '100%',
+  height: '126px',
+}))
+
+export const MentorshipContent = styled(Box)(() => ({
+  display: 'flex',
+  width: '100%',
+  flexDirection: 'column',
+  gap: '10px',
+  padding: '12px 16px 0px 16px',
+  fontFamily: 'DM Sans',
+  '.ngenitext': {
+       fontSize: '12px',
+    fontWeight: '400',
+    color: '#8E8E92',
+  },
+  '.contenttext': {
+    width:"168px",
+    fontSize: '16px',
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
 }))

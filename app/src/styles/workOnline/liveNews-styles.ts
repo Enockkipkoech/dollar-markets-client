@@ -11,7 +11,7 @@ export const WorkOnlineWrapper = styled(Box)(() => ({
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  padding: "5px 10px",
+  // padding: "5px 10px",
   fontFamily: "Montserrat",
   width: "100%",
   gap: "15px",
