@@ -13,6 +13,7 @@ export const BlueButton = styled(Button)(({theme}) => ({
   height: "50px",
   ":hover": {
     backgroundColor: theme.palette.secondary.main,
+    color: theme.palette.inputBackground.default,
   },
 }));
 
