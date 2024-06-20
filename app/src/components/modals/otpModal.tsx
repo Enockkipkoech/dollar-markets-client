@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import CircularProgress from "@mui/material/CircularProgress";
 import Cookies from "js-cookie";
 import { useRouter } from "next/router";
+import { useTheme } from "@mui/material/styles";
 
 interface OtpModalProps {
   isOtpModalOpen: boolean;
@@ -136,7 +137,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       toast.error("Failed to read clipboard content");
     }
   };
-
+  const theme = useTheme();
   const {query} = router;
   useEffect(() => {
   console.log(query);
@@ -164,9 +165,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
       >
         <InnerDrawer>
           <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header style={{ marginTop: "20px" }}>Get Started</header>
-          <p>Onboard to Earn</p>
-          <label style={{ marginTop: "30px" }}>Phone Number</label>
+          <header style={{ marginTop: "20px", color:theme.palette.primary.main }}>Get Started</header>
+          <p style={{color:theme.palette.primary.main}}>Onboard to Earn</p>
+          <label style={{ marginTop: "30px", color:theme.palette.primary.main }}>Phone Number</label>
           <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
             <CustomTextField
               placeholder="Enter phone number"
@@ -255,22 +256,24 @@ const OtpModal: React.FC<OtpModalProps> = ({
           <BlueButton
             sx={{
               margin: "30px 0 5px 0",
+              color:"#000",
+              background: theme.palette.secondary.main,
               ":hover": {
-                background: "#1D6FF2",
+                background: theme.palette.secondary.main,
               },
             }}
             onClick={handleAuthVerifyOTP}
             disabled={authVerifyOtpLoading}
           >
             {authVerifyOtpLoading ? (
-              <CircularProgress sx={{ color: "#fff" }} />
+              <CircularProgress sx={{ color: "#000" }} />
             ) : (
               <>Continue</>
             )}
           </BlueButton>
           <BlueButton
             sx={{
-              color: "rgb(0,0,0,0.7)",
+              color: theme.palette.danger.main,
               background: "transparent",
               fontWeight: "400",
             }}
