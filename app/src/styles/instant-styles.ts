@@ -65,9 +65,11 @@ export const BuySellTabsWrapper = styled(Box)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   gap: "10px",
-  border: "0.5px solid #000000",
-  width: "134px",
-  height: "42px",
+  // border: "0.5px solid #000000",
+  background: "#18181C",
+  // width: "191px",
+  width: "fit-content",
+  height: "44px",
   borderRadius: "4px",
   marginTop: "15px",
   padding: "0 5px",
@@ -76,17 +78,17 @@ export const BuySellTabsWrapper = styled(Box)(() => ({
 export const BuySellTab = styled(Button)(() => ({
   borderRadius: "5px",
   cursor: "pointer",
-  color: "#707070",
-  minWidth: "50px",
-  height: "30px",
+  color: "#FFFFFF", //"#707070",
+  minWidth: "88px",
+  height: "36px",
   textTransform: "none",
   fontFamily: "Montserrat",
   fontSize: "16px",
   fontWeight: "400",
 
   "&.active": {
-    background: "#D3D3D3",
-    color: "#707070",
+    background: "#26262C", //"#D3D3D3"
+    color: "#FFFFFF", //"#707070",
   },
 }));
 
@@ -97,7 +99,7 @@ export const ItemsSelectBox = styled(Box)(() => ({
   alignItems: "center",
   width: "100%",
   height: "59px",
-  background: "#FFFFFF",
+  background: "#18181C", //"#FFFFFF",
   marginTop: "15px",
   border: "1px solid #8282821A",
   boxShadow: "0px 2px 114px 0px #0000000D",
@@ -128,7 +130,7 @@ export const AdContainer = styled(Box)(() => ({
 export const AdCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  background: "#FFFFFF",
+  background: "#18181C", //"#FFFFFF",
   width: "100%",
   // minHeight: "124px",
   height: "auto",
@@ -150,7 +152,7 @@ export const AdCard = styled(Box)(() => ({
   },
   header: {
     fontFamily: "Roboto",
-    color: "#242424",
+    color: "#FFFFFF", //"#242424",
     fontSize: "14px",
   },
 
@@ -192,7 +194,7 @@ export const AdCard = styled(Box)(() => ({
     fontFamily: "Montserrat",
     fontSize: "14px",
     fontWeight: "600",
-    color: "#242424",
+    color: "#FFFFFF", //"#242424",
   },
   ".grayFade": {
     fontFamily: "Montserrat",
@@ -201,7 +203,7 @@ export const AdCard = styled(Box)(() => ({
     color: "#707070",
     marginRight: "5px",
     span: {
-      color: "#242424",
+      color: "#FFFFFF", //"#242424",
       fontWeight: "500",
     },
   },
@@ -318,4 +320,10 @@ export const ToChatBtn = styled(Button)(() => ({
   ":hover": {
     background: "#F2F7FB",
   },
+}));
+
+export const GetListedBtn = styled(Button)(() => ({
+  display: "flex",
+  padding: "10px",
+  background: "#18181C",
 }));
