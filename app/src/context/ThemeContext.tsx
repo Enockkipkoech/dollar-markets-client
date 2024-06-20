@@ -40,8 +40,11 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
         success: {
           main: '#41BF6B',
         },
+        danger:{
+            main:"#E25C5C"
+        },
         background: {
-          default: '#0E0E0E',
+          default: '#131316',
         },
         cardBg: {
           main: '#212126',
@@ -55,6 +58,12 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
         textDisabled: {
           default: '#575A67',
         },
+        growMoneyBg:{
+          default:"#18181C"
+        },
+        growMoneyBorder:{
+          default:"#27282B"
+        }
       } : {
         primary: {
           main: '#fffefe',
@@ -65,8 +74,11 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
         success: {
           main: '#41BF6B',
         },
+        danger:{
+          main:"#E25C5C"
+        },
         background: {
-          default: '#0E0E0E',
+          default: '#131316',
         },
         cardBg: {
           main: '#212126',
@@ -80,6 +92,12 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
         textDisabled: {
           default: '#575A67',
         },
+        growMoneyBg:{
+          default:"#18181C"
+        },
+        growMoneyBorder:{
+          default:"#27282B"
+        }
       }),
     },
   }), [mode]);

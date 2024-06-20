@@ -51,7 +51,7 @@ function AuthCard({title}: {title: string}) {
               background: "#0063F5",
               borderRadius: "12px",
               p: "5%",
-              backgroundImage: `url("/gmc_frame.png")`,
+              backgroundImage: `url("/jbg.png")`,
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "center",

@@ -1,29 +1,29 @@
 import { Button, styled } from "@mui/material";
 
-export const BlueButton = styled(Button)({
+export const BlueButton = styled(Button)(({theme}) => ({
   width: "97%",
   margin: "auto",
   marginTop: "20px",
-  backgroundColor: "#0063F5",
-  color: "white",
+  backgroundColor: theme.palette.secondary.main,
+  color: theme.palette.inputBackground.default,
   borderRadius: "10px",
   textTransform: "capitalize",
   fontSize: "14px",
   fontWeight: "600",
   height: "50px",
   ":hover": {
-    backgroundColor: "#0063F5",
+    backgroundColor: theme.palette.secondary.main,
   },
-});
+}));
 
-export const WhiteButton = styled(Button)({
-  background: "#fff",
-  color: "#0063F5",
+export const WhiteButton = styled(Button)(({theme}) => ({
+  background:theme.palette.secondary.main,
+  color: theme.palette.inputBackground.default,
   fontSize: "12px",
   fontWeight: 500,
   lineHeight: "14.06px",
   textTransform: "capitalize",
-});
+}));
 
 export const RedButton = styled(Button)(() => ({
   width: "100%",

@@ -147,7 +147,6 @@ export const RatesCard = styled(Box)(({theme}) => ({
     alignItems: "center",
     justifyContent: "space-between",
     height: "49px",
-    border: "1px solid #CFCFCF",
     width: "100%",
     borderRadius: "10px",
     marginTop: "15px",
