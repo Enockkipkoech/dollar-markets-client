@@ -16,7 +16,16 @@ import { Box } from "@mui/material";
 
 const newsData = [
   {
-    backgroundImage: "/TukoPic.png",
+    backgroundImage: "/money.png",
+    newsSubtitle: "Tuko.co.ke",
+    newsSubtitleTime: "3d",
+    mainNews: "20 trustworthy online money making sites in Kenya in 2022",
+    textColor: "#fff",
+    padding: { padding: "20px" },
+    subtitlePadding: { padding: "10px 0" },
+  },
+  {
+    backgroundImage: "/money.png",
     newsSubtitle: "Tuko.co.ke",
     newsSubtitleTime: "3d",
     mainNews: "20 trustworthy online money making sites in Kenya in 2022",
@@ -75,7 +84,7 @@ const NewsCollection = () => {
         >
           <AliceCarousel
             items={newsData.map((item, index) => (
-              <CarouselItem key={index}>
+              <CarouselItem key={index} sx={{width:"100%"}}>
                 <NewsCard
                   backgroundImage={item.backgroundImage}
                   newsSubtitle={item.newsSubtitle}

@@ -1,13 +1,11 @@
 import React, { useState } from "react";
 import { Box, ClickAwayListener } from "@mui/material";
-import { FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import ChatIcon from "@mui/icons-material/Chat";
 import ShareIcon from "@mui/icons-material/Share";
 
 interface WorkSocialsProps {
   initialLikeCount?: number;
-  initialMessageCount?: number;
   initialShareCount?: number;
   iconSize?: number;
   fontSize?: number;
@@ -16,7 +14,6 @@ interface WorkSocialsProps {
 
 const WorkSocials: React.FC<WorkSocialsProps> = ({
   initialLikeCount = 0,
-  initialMessageCount = 0,
   initialShareCount = 0,
   iconSize = 20,
   fontSize = 13,
@@ -24,7 +21,7 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
 }) => {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
-  const [showMessageInput, setShowMessageInput] = useState(false);
+  // const [showMessageInput, setShowMessageInput] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
 
   const handleLikeClick = () => {
@@ -32,9 +29,9 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
     setLikeCount(liked ? likeCount - 1 : likeCount + 1);
   };
 
-  const handleMessageClick = () => {
-    setShowMessageInput(!showMessageInput);
-  };
+  // const handleMessageClick = () => {
+  //   setShowMessageInput(!showMessageInput);
+  // };
 
   const handleShareClick = () => {
     setShowShareMenu(!showShareMenu);
@@ -77,7 +74,7 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
           {likeCount}
         </span>
       </Box>
-      <Box
+      {/* <Box
         onClick={handleMessageClick}
         style={{
           display: "flex",
@@ -98,7 +95,7 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
         >
           {initialMessageCount}
         </span>
-      </Box>
+      </Box> */}
 
       <ClickAwayListener onClickAway={handleClickAway}>
         <Box
@@ -129,13 +126,13 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
             <Box
               sx={{
                 position: "absolute",
-                top: "30px",
+                top: "10px",
                 left: "0",
                 background: "#fff",
                 boxShadow: "0 0 10px rgba(0,0,0,0.1)",
                 borderRadius: "5px",
                 padding: "10px",
-                zIndex: 1,
+                zIndex: 100,
                 display: "flex",
                 flexDirection: "column",
                 gap: "5px",
@@ -156,7 +153,7 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
                 <FaWhatsapp size={iconSize} />
                 <span style={{ fontSize: `${fontSize}px` }}>WhatsApp</span>
               </Box>
-              <Box
+              {/* <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
@@ -168,7 +165,7 @@ const WorkSocials: React.FC<WorkSocialsProps> = ({
               >
                 <FaInstagram size={iconSize} />
                 <span style={{ fontSize: `${fontSize}px` }}>Instagram</span>
-              </Box>
+              </Box> */}
             </Box>
           )}
         </Box>
