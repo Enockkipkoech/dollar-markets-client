@@ -8,7 +8,7 @@ import {
 } from "@/styles/instant-styles";
 import CircleIcon from "@mui/icons-material/Circle";
 import ArrowForwardIosSharpIcon from "@mui/icons-material/ArrowForwardIosSharp";
-import { Box, Button, styled } from "@mui/material";
+import { Box, Button, styled, useTheme } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import OrderCompletedModal from "@/components/modals/orderCompletedModal";
 import OrderCancelledModal from "@/components/modals/orderCancelledModal";
@@ -63,6 +63,8 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
   orderData,
   notifySender,
 }) => {
+  const theme = useTheme();
+
   let initialMinutes = 15;
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
   const [notifyTime, setNotifyTime] = useState(0);
@@ -145,7 +147,12 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
       <FlexRowItems sx={{ justifyContent: "space-between", mt: "20px" }}>
         {orderData?.paymentUrl && (
           <Link href={`${orderData.paymentUrl}`} target="_blank">
-            <ViewSellerBtn sx={{ background: "#0063F5", color: "#fff" }}>
+            <ViewSellerBtn
+              sx={{
+                background: theme.palette.secondary.main,
+                color: theme.palette.textDisabled.default,
+              }}
+            >
               Follow Link
               <ArrowForwardIosSharpIcon sx={{ fontSize: "10px" }} />
             </ViewSellerBtn>

@@ -223,7 +223,7 @@ export const BuySellBtn = styled(Button)(() => ({
   transition: "all 0.3s ease-in-out",
 }));
 
-export const OrderCreatedContainer = styled(Box)(() => ({
+export const OrderCreatedContainer = styled(Box)(({ theme }) => ({
   position: "relative",
   top: "0",
   display: "flex",
@@ -240,33 +240,37 @@ export const OrderCreatedContainer = styled(Box)(() => ({
       fontFamily: "Montserrat",
       fontSize: "14px",
       fontWeight: "400",
-      color: "#000E08",
+      color:
+        theme.palette.mode === "dark" ? theme.palette.primary.main : "#000E08",
     },
     h6: {
       fontFamily: "Montserrat",
       fontSize: "10px",
       fontWeight: "400",
-      color: "#797C7B",
+      color:
+        theme.palette.mode === "dark" ? theme.palette.primary.main : "#797C7B",
     },
   },
   ".orderTitle": {
     fontFamily: "Montserrat",
     fontSize: "14px",
     fontWeight: "600",
-    color: "#242424",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#242424",
   },
   ".payWithin": {
     fontFamily: "Roboto",
     fontSize: "12px",
     fontWeight: "500",
-    color: "#000E08",
     textAlign: "end",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#000E08",
   },
   ".timeLeft": {
     fontFamily: "Roboto",
     fontSize: "12px",
     fontWeight: "500",
-    color: "#5474FD",
+    color: theme.palette.secondary.main,
     textAlign: "end",
     marginTop: "5px",
   },
@@ -274,7 +278,8 @@ export const OrderCreatedContainer = styled(Box)(() => ({
     fontFamily: "Montserrat",
     fontSize: "12px",
     fontWeight: "600",
-    color: "#242424",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#242424",
   },
   ".desc": {
     fontFamily: "Montserrat",

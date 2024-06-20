@@ -11,7 +11,7 @@ const TopNavbar = () => {
     <NavContainer>
       <NavWrapper>
         <img
-          src="/Logo.svg"
+          src="/logo1.svg"
           alt="logo"
           className="logo"
           onClick={() => router.push("/")}

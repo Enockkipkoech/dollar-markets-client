@@ -4,18 +4,20 @@ interface MainWrapperProps {
   height?: string;
 }
 
-export const MainWrapper = styled(Box)<MainWrapperProps>(({ theme, height }) => ({
-  height: height ? height : "calc(100vh - (57px + 49px))",
-  width: "100%",
-  backgroundColor: theme.palette.background.default,
-  overflowY: "auto",
-  overflowX: "hidden",
+export const MainWrapper = styled(Box)<MainWrapperProps>(
+  ({ theme, height }) => ({
+    height: height ? height : "calc(100vh - (57px + 49px))",
+    width: "100%",
+    backgroundColor: theme.palette.background.default,
+    overflowY: "auto",
+    overflowX: "hidden",
 
-  //hide scrollbar
-  "&::-webkit-scrollbar": {
-    display: "none",
-  },
-}));
+    //hide scrollbar
+    "&::-webkit-scrollbar": {
+      display: "none",
+    },
+  })
+);
 
 export const SubPagesWrapper = styled(Box)(() => ({
   display: "flex",
@@ -26,15 +28,15 @@ export const SubPagesWrapper = styled(Box)(() => ({
   position: "relative",
 }));
 
-export const FieldBoxWithAButton = styled(Box)(() => ({
+export const FieldBoxWithAButton = styled(Box)(({ theme }) => () => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-between",
   alignItems: "center",
   height: "48px",
   width: "100%",
-  background: "#F8F9FA",
-  border: "0.5px dotted #DCD9CE",
+  // background: theme.palette.mode === "dark" ? "" : "#F8F9FA",
+  border: theme.palette.cardBorder.default,
   borderRadius: "4px",
   marginTop: "20px",
   padding: "8px 10px",
@@ -140,7 +142,7 @@ export const ItemsSelect = styled("select")(() => ({
   maxWidth: "132.5px",
   padding: "5px",
   borderRadius: "5px",
-  backgroundColor: "#18181C",//"#FAFAFA",
+  backgroundColor: "#18181C", //"#FAFAFA",
   color: "#707070",
   border: "none",
   cursor: "pointer",
