@@ -40,7 +40,7 @@ const CopySection = () => {
         </CopyWrapper>
       </CopySectionWrapper>
 
-      <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders">
+      <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders/?action=login">
         Start Copy Trading
       </CopyBtn>
     </CopySectionContainer>

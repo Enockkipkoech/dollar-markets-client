@@ -123,7 +123,7 @@ const LiveNews = () => {
       <WorkOnlineWrapper>
         <WorkOnlineBox>
           <WorkOnlineTitle>Make Money</WorkOnlineTitle>
-          <WorkOnlineSort>
+          {/* <WorkOnlineSort>
             <SortByContainer onClick={handleClick}>
               <Image src="/Sort.svg" height={20} width={18} alt="sortIcon" />
               <Typography ml={1}>&#xa0; Sort By: {selectedOption}</Typography>
@@ -147,7 +147,7 @@ const LiveNews = () => {
                 {option}
               </MenuItem>
             ))}
-          </Menu>
+          </Menu> */}
         </WorkOnlineBox>
 
         <CarouselContainer
@@ -167,6 +167,7 @@ const LiveNews = () => {
                 sx={{
                   width: "auto",
                   height: "190px",
+                  padding:"30px"
                 }}
               >
                 <JoinGrid>

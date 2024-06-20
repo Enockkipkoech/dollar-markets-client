@@ -13,7 +13,7 @@ const LaunchComponent = () => {
           <span>Earn & Grow Money</span>
         </Box>
       </NavbarLogo>
-      <OpenButton href="https://app.dollarapp.me/">Open</OpenButton>
+      <OpenButton href="https://app.dollarapp.me/?action=login">Open</OpenButton>
     </SharedNavWrapper>
   );
 };

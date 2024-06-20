@@ -2,8 +2,11 @@
 import React from "react";
 import { HeroSectionComponent, LoginButton, SignUpButton } from "./styles";
 import { Box } from "@mui/material";
+import { useRouter } from "next/router";
+
 
 const HeroSection = () => {
+  const router = useRouter();
   return (
     <HeroSectionComponent>
       <Box className="hero_section__title_box">
@@ -41,8 +44,8 @@ const HeroSection = () => {
           </h1>
         </Box>
         <Box className="buttons_box">
-          <SignUpButton>Sign Up</SignUpButton>
-          <LoginButton>Login</LoginButton>
+          <SignUpButton onClick={() => router.push("https://dollarapp.me/?action=login")}>Sign Up</SignUpButton>
+          <LoginButton onClick={() => router.push("https://dollarapp.me/?action=login")}>Login</LoginButton>
         </Box>
       </Box>
     </HeroSectionComponent>
