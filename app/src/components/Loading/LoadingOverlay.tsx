@@ -1,6 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import { keyframes } from "@emotion/react";
+import {useTheme} from "@mui/material/styles";
 const scaleAnimation = keyframes`
   0%, 100% {
     transform: scale(1);
@@ -11,6 +12,7 @@ const scaleAnimation = keyframes`
 `;
 
 const LoadingOverlay = () => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -19,7 +21,7 @@ const LoadingOverlay = () => {
         left: 0,
         width: "100%",
         height: "100%",
-        backgroundColor: "rgba(255, 255, 255, 0.9)", // Semi-transparent white background
+        backgroundColor: theme.palette.background.default , // Semi-transparent white background
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
