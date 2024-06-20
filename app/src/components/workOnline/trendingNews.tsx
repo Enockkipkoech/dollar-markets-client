@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -69,12 +69,20 @@ const TrendingNews: React.FC = () => {
   const {
     data: posts,
     loading: loadingPosts,
-    error: errorPosts
+    error: errorPosts,
+    refetch:refetchPosts
   } = useQuery(GET_POSTS);
 
   const post = posts?.news || [];
-  console.log("posts", post);
 
+  // TODO:add useEffect to refecth data after a certain period of time
+  useEffect(() => {
+// refecth data after 5 minutes
+    const interval = setInterval(() => {
+      refetchPosts();
+    }, 300000);
+  }
+  , [posts]);
   return (
     <TrendingContainer>
       <TrendingWrapper>
