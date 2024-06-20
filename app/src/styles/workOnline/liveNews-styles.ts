@@ -3,6 +3,7 @@ import { Box, styled } from "@mui/material";
 export const WorkOnlineContainer = styled(Box)(() => ({
   display: "flex",
   width: "100%",
+  marginBottom:"15px"
   
 }));
 

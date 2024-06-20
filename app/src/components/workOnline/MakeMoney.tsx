@@ -21,6 +21,7 @@ import { Container } from "../mmcCard/CommonCard";
 import Link from "next/link";
 import { TrendingBox, TrendingTitle } from "@/styles/workOnline/trendingNews-styles";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
+import TrendingNews from "./trendingNews";
 
 interface NewsItem {
   icon: string;
@@ -333,7 +334,7 @@ const MakeMoney = () => {
           </Box>
         </Container>
       </BootcampWrapper>
-      <BootcampWrapper>
+      {/* <BootcampWrapper>
         <BootcampCard sx={{ background: "black" }}>
           <Container>
             <MentorshipCard>
@@ -358,7 +359,7 @@ const MakeMoney = () => {
             </MentorshipCard>
           </Container>
         </BootcampCard>
-      </BootcampWrapper>
+      </BootcampWrapper> */}
     </MakeMoneyContainer>
   );
 };
