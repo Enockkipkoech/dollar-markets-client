@@ -23,17 +23,15 @@ export const FXDataIcon = ({ fillColor }: IconProps) => {
   return (
     <svg
       width="27"
-      height="20"
-      viewBox="0 0 27 20"
+      height="16"
+      viewBox="0 0 27 16"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M24.8 12V2M24.8 2H17.6125M24.8 2L17.6125 12C16.3432 13.766 15.7092 14.648 14.9316 14.746C14.8022 14.762 14.6728 14.762 14.5434 14.746C13.7657 14.646 13.1318 13.766 11.8625 12C10.5932 10.234 9.95924 9.352 9.18155 9.254C9.05244 9.23777 8.92254 9.23777 8.79342 9.254C8.01574 9.354 7.3818 10.234 6.11249 12L1.79999 18"
+        d="M1 15L9.5 5.4L15 12.2L25.5 1M18 1H26V7.4"
         stroke={fillColor ? fillColor : "#777777"}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeWidth="2"
       />
     </svg>
   );
