@@ -13,7 +13,6 @@ import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import {
-  WorkOnlineCards,
   WorkOnlineCard,
   ImageWrapper,
   CardData,
@@ -35,6 +34,7 @@ import {
   MentorshipContent
 } from "@/styles/workOnline/makeMoney-styles";
 import { Container } from "../mmcCard/CommonCard";
+import { useRouter } from "next/router";
 
 interface NewsItem {
   icon: string;
@@ -65,6 +65,7 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
+  const router = useRouter();
   return (
     <TrendingContainer>
       <TrendingWrapper>
@@ -85,7 +86,13 @@ const TrendingNews: React.FC = () => {
           >
             <TrendingBox>
               <TrendingTitle>
-                <Image src="/Fire.svg" height={15} width={15} alt="moreIcon" />
+                <Image
+                  src="/Fire.svg"
+                  height={15}
+                  width={15}
+                  alt="moreIcon"
+                  style={{ color: "red" }}
+                />
                 <Box>Trending</Box>
               </TrendingTitle>
               <Box>
@@ -170,7 +177,16 @@ const TrendingNews: React.FC = () => {
             </Typography>
             <BootcampCard sx={{ background: "inherit", padding: "0px" }}>
               <Container>
-                <MentorshipCard>
+                {/* links to push them to the calendlypage  */}
+                <MentorshipCard
+                  onClick={() => {
+                    window.open(
+                      "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                      "_blank",
+                      "noopener,noreferrer"
+                    );
+                  }}
+                >
                   <ImgContainer bgImage="mentor.png/" />
                   <MentorshipContent>
                     <Box
@@ -184,11 +200,19 @@ const TrendingNews: React.FC = () => {
                       <span className="ngenitext">By NGENI LABS</span>
                     </Box>
                     <span className="contenttext">
-                    Software Development  Mentorship
+                      Software Development Mentorship
                     </span>
                   </MentorshipContent>
                 </MentorshipCard>
-                <MentorshipCard>
+                <MentorshipCard
+                  onClick={() => {
+                    window.open(
+                      "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                      "_blank",
+                      "noopener,noreferrer"
+                    );
+                  }}
+                >
                   <ImgContainer bgImage="mentor.png/" />
                   <MentorshipContent>
                     <Box
