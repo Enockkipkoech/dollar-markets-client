@@ -76,32 +76,45 @@ const TrendingNews: React.FC = () => {
             Around The Web
           </Typography>
 
-          <TrendingBox>
-            <TrendingTitle>
-              <Image src="/Fire.svg" height={15} width={15} alt="moreIcon" />
-              <Box>Trending</Box>
-            </TrendingTitle>
-            <Box>
-              <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
-            </Box>
-          </TrendingBox>
-          {newsData.map((news, index) => (
-            <TrendingCategory key={index}>
-              <CategoryTitle>
-                <Image src={news.icon} height={16} width={16} alt="moreIcon" />
-                <Box
-                  sx={{
-                    color: "#575B66",
-                    fontWeight: 400,
-                    fontSize: "12px"
-                  }}
-                >
-                  {news.category}&#xa0;&#183;&#xa0;<span>{news.time}</span>{" "}
-                </Box>
-              </CategoryTitle>
-              <CategoryText>{news.text}</CategoryText>
-            </TrendingCategory>
-          ))}
+          <Box
+            sx={{
+              background: "#18181C",
+              padding: "5px 5px",
+              borderRadius: "5px"
+            }}
+          >
+            <TrendingBox>
+              <TrendingTitle>
+                <Image src="/Fire.svg" height={15} width={15} alt="moreIcon" />
+                <Box>Trending</Box>
+              </TrendingTitle>
+              <Box>
+                <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
+              </Box>
+            </TrendingBox>
+            {newsData.map((news, index) => (
+              <TrendingCategory key={index}>
+                <CategoryTitle>
+                  <Image
+                    src={news.icon}
+                    height={16}
+                    width={16}
+                    alt="moreIcon"
+                  />
+                  <Box
+                    sx={{
+                      color: "#575B66",
+                      fontWeight: 400,
+                      fontSize: "12px"
+                    }}
+                  >
+                    {news.category}&#xa0;&#183;&#xa0;<span>{news.time}</span>{" "}
+                  </Box>
+                </CategoryTitle>
+                <CategoryText>{news.text}</CategoryText>
+              </TrendingCategory>
+            ))}
+          </Box>
           <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
@@ -155,7 +168,7 @@ const TrendingNews: React.FC = () => {
             >
               Mentorships
             </Typography>
-            <BootcampCard sx={{ background: "black" }}>
+            <BootcampCard sx={{ background: "inherit", padding: "0px" }}>
               <Container>
                 <MentorshipCard>
                   <ImgContainer bgImage="mentor.png/" />
@@ -171,7 +184,7 @@ const TrendingNews: React.FC = () => {
                       <span className="ngenitext">By NGENI LABS</span>
                     </Box>
                     <span className="contenttext">
-                      AI For Humanity Mentorship
+                    Software Development  Mentorship
                     </span>
                   </MentorshipContent>
                 </MentorshipCard>
