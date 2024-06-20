@@ -45,6 +45,7 @@ const NewsCollection = () => {
     }
   }, []);
 
+
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
     return (
       <CarouselCustomDotsContainer
