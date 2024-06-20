@@ -54,6 +54,7 @@ export const WorkOnlineCard = styled(Box)(() => ({
   width: "100%",
   borderRadius: "10px",
   border: "1px solid #CCCCCC",
+  background:"#18181C",
   flex: "1",
 }));
 
@@ -86,7 +87,7 @@ export const NewsHeader = styled(Box)(() => ({
 
 export const NewsSubtitle = styled(Box)(() => ({
   fontSize: "12px",
-  color: "#242424",
+  color: "#575B66",
   fontFamily: "DM Sans",
   fontWeight: 400,
 }));
@@ -109,7 +110,7 @@ export const IconWrapper = styled(Box)`
 export const FollowBtn = styled(Box)(() => ({
   display: "flex",
   border: "1px solid #CCCCCC",
-  color: "#2B2B2B",
+  color: "#CCCCCC",
   borderRadius: "3px",
   fontSize: "10px",
   padding: "2px 10px",
@@ -126,7 +127,7 @@ export const MainNews = styled(Box)(() => ({
   fontSize: "20px",
   lineHeight: "26px",
   padding: "10px 0 15px 0",
-  color: "#242424",
+  color: "#FFFFFF",
   fontFamily: "DM Sans",
 }));
 

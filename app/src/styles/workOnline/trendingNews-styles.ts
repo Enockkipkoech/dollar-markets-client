@@ -10,7 +10,7 @@ export const TrendingWrapper = styled(Box)(() => ({
   height: "100%",
   fontFamily: "Montserrat",
   padding: "5px 0px",
-  background: "#18181C",
+  // background: "#18181C",
 }));
 
 export const TrendingCard = styled(Box)(() => ({
