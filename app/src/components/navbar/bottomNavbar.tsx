@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useTheme } from '@mui/material/styles';
+import { useTheme } from "@mui/material/styles";
 import {
   BottomNavbarWrapper,
   IconAndTextWrapper,
@@ -15,6 +15,7 @@ import { useRouter } from "next/router";
 
 const BottomNavbar = () => {
   const theme = useTheme();
+
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
@@ -60,7 +61,13 @@ const BottomNavbar = () => {
             router.push(item.link);
           }}
         >
-          <item.Icon fillColor={item.label === activeItem ? theme.palette.secondary.main : theme.palette.primary.main} />
+          <item.Icon
+            fillColor={
+              item.label === activeItem
+                ? theme.palette.secondary.main
+                : theme.palette.primary.main
+            }
+          />
           <span className={activeItem === item.label ? "active" : ""}>
             {item.label}
           </span>

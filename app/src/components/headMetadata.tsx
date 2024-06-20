@@ -7,7 +7,7 @@ type HeadMetaDataProps = {
 
 const DEFAULT_TITLE = "Dollar App Pro";
 const DESCRIPTION = "Dollar App Pro";
-const LOGO_URL = "https://www.dollarmarkets.africa/Logo.svg";
+const LOGO_URL = "/logo.svg";
 
 const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
   const router = useRouter();

@@ -27,8 +27,8 @@ export const IconAndTextWrapper = styled(Box)(({theme}) => ({
 
   span: {
     fontSize: "10px",
-    fontFamily: "Roboto",
-    fontWeight: "700",
+    fontFamily: "DM Sans",
+    fontWeight: "400",
     color: theme.palette.primary.main,
 
     "&.active": {
