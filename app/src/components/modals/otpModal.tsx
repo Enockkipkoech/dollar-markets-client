@@ -1,5 +1,5 @@
 import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
 import { MiniTypo } from "@/styles/Typos";
@@ -108,8 +108,10 @@ const OtpModal: React.FC<OtpModalProps> = ({
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
       setTimeout(() => {
         onClose();
+        const urlWithoutQuery = router.asPath.split("?")[0];
+        console.log(urlWithoutQuery);
+        router.push(urlWithoutQuery);
       }, 3000);
-      router.reload();
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
@@ -135,6 +137,10 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
 
+  const {query} = router;
+  useEffect(() => {
+  console.log(query);
+  }, [query]);
   return (
     <>
       <SwipeableDrawer

@@ -41,6 +41,9 @@ const NewsCard: React.FC<NewsCardProps> = ({
         borderRadius: "10px",
         color: textColor,
         ...padding,
+        height: "auto",
+        width:"auto",
+        
       }}
     >
       <NewsHeader>
