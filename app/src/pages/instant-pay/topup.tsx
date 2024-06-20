@@ -230,12 +230,12 @@ const Topup = () => {
   };
 
   const resetForm = () => {
-    if (selectedPaymentMethod.trim() === "") {
-      router.push("/instant-pay/ip2p");
-    }
+    // if (selectedPaymentMethod.trim() === "") {
+    router.push("/instant-pay/ip2p");
+    // }
     // setDepositAmount("");
-    setSelectedPaymentMethod("");
-    setIsSelectModalOpen(false);
+    // setSelectedPaymentMethod("");
+    // setIsSelectModalOpen(false);
   };
 
   const handleCopy = (text: string) => {
@@ -268,7 +268,7 @@ const Topup = () => {
 
   return (
     <DefaultLayout>
-      {orderCreated && (
+      {!orderCreated && (
         <SubPagesWrapper>
           <h2
             style={{
@@ -461,7 +461,7 @@ const Topup = () => {
           />
         </SubPagesWrapper>
       )}
-      {!orderCreated && (
+      {orderCreated && (
         <OrderCreatedModal
           onClose={() => setOrderCreated(false)}
           orderData={orderData}

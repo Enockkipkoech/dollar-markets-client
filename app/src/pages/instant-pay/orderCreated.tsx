@@ -257,13 +257,14 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
 
 export default OrderCreatedModal;
 
-const CancelButton = styled(Button)(() => ({
+const CancelButton = styled(Button)(({ theme }) => ({
   display: "flex",
   textTransform: "none",
   fontFamily: "Inter",
   fontSize: "14px",
   fontWeight: "400",
-  color: "#000000B2",
+  color:
+    theme.palette.mode === "dark" ? theme.palette.secondary.main : "#000000B2",
   marginTop: "20px",
   background: "transparent",
   position: "relative",
