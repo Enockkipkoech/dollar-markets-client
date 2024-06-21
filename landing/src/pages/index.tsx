@@ -10,6 +10,7 @@ import Footer from "@/components/footer";
 import IndustrySection from "@/components/industry-section";
 import CryptoSection from "@/components/crypto-section";
 import CollabSection from "@/components/collab-section";
+import TestimonySection from "@/components/testimony-section";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
         <IndustrySection />
         <CryptoSection />
         <CollabSection />
+        <TestimonySection />
         <Footer />
       </Wrapper>
     </>
