@@ -58,7 +58,7 @@ const traderData: TraderData[] = [
     roi90days: "+46.5%",
     maxDrawdown30days: "-3.11%",
     aum: "76,634.00 USD",
-    profileImage: "/Trader1.png",
+    profileImage: "/userProfile.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -71,7 +71,7 @@ const traderData: TraderData[] = [
     roi90days: "+75.8%",
     maxDrawdown30days: "-5.09%",
     aum: "52,430.00 USD",
-    profileImage: "/Trader2.png",
+    profileImage: "/userProfile.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -84,7 +84,7 @@ const traderData: TraderData[] = [
     roi90days: "+46.5%",
     maxDrawdown30days: "-3.87%",
     aum: "63,200.00 USD",
-    profileImage: "/Trader3.png",
+    profileImage: "/userProfile.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -97,7 +97,7 @@ const traderData: TraderData[] = [
     roi90days: "+54.5%",
     maxDrawdown30days: "-6.44%",
     aum: "70,150.00 USD",
-    profileImage: "/Trader4.png",
+    profileImage: "/userProfile.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -118,7 +118,7 @@ const ProTraders = () => {
   const { user } = useAuth();
   const user_id = Cookies.get("token");
 
-  console.log("user_id", user_id);
+  // console.log("user_id", user_id);
 
   const {
     loading: walletLoading,
@@ -188,8 +188,8 @@ const ProTraders = () => {
                     <CardProfile>
                       <Image
                         src={trader.profileImage}
-                        height={50}
-                        width={50}
+                        height={30}
+                        width={30}
                         alt="profile"
                         loading="lazy"
                       />

@@ -1,7 +1,7 @@
 import DefaultLayout from "@/components/layouts";
 import OptOutModal from "@/components/modals/optOutModal";
 import { useAuth } from "@/context/AuthProvider";
-import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { GET_FIAT_WALLET_QUERY, WALLET_BALANCE } from "@/queries/payment";
 import { RedButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -24,6 +24,8 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
+import TextLoop from "react-text-loop";
+import Cookies from "js-cookie";
 
 const ReceiptTrade = () => {
   const [openOptOutModal, setOpenOptOutModal] = useState(false);
@@ -31,10 +33,12 @@ const ReceiptTrade = () => {
   const [showRedButton, setShowRedButton] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
+  const items = ["First item", "Second item"];
+
   const { user } = useAuth();
 
   const router = useRouter();
-  const { trader, selectedItem, selectLock } = router.query;
+  const { trader, selectedItem, selectLock, amount } = router.query;
 
   const traderData = trader ? JSON.parse(trader as string) : null;
 
@@ -47,10 +51,10 @@ const ReceiptTrade = () => {
   const lockPeriodInSeconds = lockPeriodInDays * 24 * 60 * 60;
 
   const {
-    loading: walletLoading,
-    data: wallet,
-    refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY);
+    error: walletBalanceError,
+    data: walletBalance,
+    refetch: refetchWalletBalance,
+  } = useQuery(WALLET_BALANCE);
 
   const handleLeverageChange = (event) => {
     setLeverage(event.target.value);
@@ -104,6 +108,12 @@ const ReceiptTrade = () => {
     } else {
       return `${minutes}m ${remainingSeconds}s`;
     }
+  };
+
+  const calculateAvailableBalance = () => {
+    const aum = walletBalance?.fiatWallet?.balance || 0;
+    const utilizedAmount = typeof amount === 'string' ? parseFloat(amount) : 0;
+    return aum - utilizedAmount;
   };
 
   return (
@@ -162,7 +172,7 @@ const ReceiptTrade = () => {
                   fontFamily: "Montserrat",
                 }}
               >
-                634.00 USD
+                {walletBalance.fiatWallet.balance} USD
               </Box>
             </FlexRowItems>
           </Box>
@@ -343,7 +353,7 @@ const ReceiptTrade = () => {
                       color: "#28A470",
                     }}
                   >
-                    150 USD
+                 {calculateAvailableBalance()} USD
                   </span>
                 </FlexColumnItems>
 
@@ -366,7 +376,7 @@ const ReceiptTrade = () => {
                       color: "#28A470",
                     }}
                   >
-                    200 USD
+                    {amount} USD
                   </span>
                 </FlexColumnItems>
               </FlexRowItems>
@@ -432,6 +442,7 @@ const ReceiptTrade = () => {
             </Box>
           </Box>
         </TraderSinglePermance>
+
         {showRedButton && timeRemaining <= 0 && (
           <RedButton
             sx={{

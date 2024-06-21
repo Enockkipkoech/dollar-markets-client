@@ -8,7 +8,7 @@ import {
   ProTraderCard,
   TraderSinglePermance,
 } from "@/styles/traders-styles";
-import { Box } from "@mui/material";
+import { Badge, Box } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -29,12 +29,16 @@ const TraderSingle = () => {
 
   const [selectedItem, setSelectedItem] = useState("1 vs 1");
   const [selectLeverage, setLeverage] = useState("1x");
-  const [selectLock, setLock] = useState("7 Days");
+  const [selectLock, setLock] = useState("2 Days");
 
   const router = useRouter();
   const searchParams = useSearchParams();
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
+
+  const shapeStyles = { bgcolor: "primary.main", width: 40, height: 40 };
+  const shapeCircleStyles = { borderRadius: "50%" };
+  const rectangle = <Box component="span" sx={shapeStyles} />;
 
   const [inputValue, setInputValue] = useState("");
 
@@ -458,6 +462,10 @@ const TraderSingle = () => {
                     backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
+                  <option value="1 Day" className="coming-soon">
+                    1 Day
+                  </option>
+
                   <option value="2 Days" id="options">
                     2 Days
                   </option>
