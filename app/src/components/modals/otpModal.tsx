@@ -2,7 +2,7 @@ import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
-import { MiniTypo } from "@/styles/Typos";
+import { FormLabel, MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
@@ -224,9 +224,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
           </Box>
           {isOtpSent ? (
             <>
-              <label style={{ marginTop: "30px" }}>
+              <FormLabel style={{ marginTop: "30px" }}>
                 We&apos;ve sent a OTP to your number.
-              </label>
+              </FormLabel>
               <Container sx={{ width: "100%" }}>
                 {[...Array(6)].map((_, index) => (
                   <CharacterInput
