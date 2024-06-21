@@ -7,20 +7,23 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TableRow
+  TableRow,
+  useTheme,
 } from "@mui/material";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 const commonCellStyle = {
-  color: "#111111",
+  color: "#FFFFFF",
   fontSize: "14px",
   fontWeight: "600",
   fontFamily: "Montserrat",
-  gap: "2px"
+  gap: "2px",
 };
 const CryptoTable = () => {
+  const theme = useTheme();
+
   const rows = [
     {
       id: 1,
@@ -28,7 +31,7 @@ const CryptoTable = () => {
       name: "Binance",
       buy: "130.57",
       sell: "129.9",
-      link: "https://www.binance.com/en/qr/dplk24330b77bcc64dda815ff32e5d807084"
+      link: "https://www.binance.com/en/qr/dplk24330b77bcc64dda815ff32e5d807084",
     },
     {
       id: 2,
@@ -36,7 +39,7 @@ const CryptoTable = () => {
       name: "OKX",
       buy: "130.92",
       sell: "129.4",
-      link: "https://www.okx.com/otc/transfer?shareCode=u9uFnDvGwfXqb"
+      link: "https://www.okx.com/otc/transfer?shareCode=u9uFnDvGwfXqb",
     },
     {
       id: 3,
@@ -44,7 +47,7 @@ const CryptoTable = () => {
       name: "Noones",
       buy: "131.35",
       sell: "129.4",
-      link: "https://noones.com/offer/Ab68mhDbZb1?r=DollarMarkets"
+      link: "https://noones.com/offer/Ab68mhDbZb1?r=DollarMarkets",
     },
     {
       id: 4,
@@ -52,8 +55,8 @@ const CryptoTable = () => {
       name: "gate io",
       buy: "137.95",
       sell: "130.3",
-      link: "https://www.gate.io/c2c/user/fLU79VyCveWLMPVhgHUHrKAZ3R92WX?from=merchant&is_night=1&is_phone=1&appLang=en&device_type=1"
-    }
+      link: "https://www.gate.io/c2c/user/fLU79VyCveWLMPVhgHUHrKAZ3R92WX?from=merchant&is_night=1&is_phone=1&appLang=en&device_type=1",
+    },
   ];
   return (
     <TableContainer style={{ backgroundColor: "inherit" }}>
@@ -82,7 +85,7 @@ const CryptoTable = () => {
                   sx={{
                     display: "flex",
                     alignItems: "start",
-                    gap: "5px"
+                    gap: "5px",
                   }}
                 >
                   <Image
@@ -100,7 +103,7 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: parseFloat(row.buy) > 0 ? "#5ED5A8" : "#E25C5C"
+                  color: "#5ED5A8",
                 }}
               >
                 {row.buy}
@@ -109,8 +112,8 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: parseFloat(row.sell) > 0 ? "#5ED5A8" : "#E25C5C",
-                  width: "50px"
+                  color: "#E25C5C",
+                  width: "50px",
                 }}
               >
                 {row.sell}
@@ -120,8 +123,8 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: "#2752E7",
-                  fontSize: "10px"
+                  color: theme.palette.secondary.main,
+                  fontSize: "10px",
                   // width: "100px"
                 }}
               >

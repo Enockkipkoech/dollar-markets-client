@@ -52,7 +52,7 @@ const FeedCard = () => {
                 display: "flex",
                 flexDirection: "column",
                 gap: "5px",
-                maxWidth: "220px"
+                maxWidth: "220px",
               }}
             >
               <MoneyTitle>

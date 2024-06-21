@@ -1,22 +1,16 @@
 import React from "react";
-import DefaultLayout from "../layouts";
 import { Box, IconButton } from "@mui/material";
 import { Typography, styled } from "@mui/material";
-import {
-  FooterFlexColumn,
-  FooterFlexRow,
-  FooterText,
-  FooterText2,
-  LandingFooter,
-} from "@/styles/landing-styles";
+
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import HeadMetaData from "../headMetadata";
-import TopNavbar from "../navbar/topNavbar";
+import HeadMetaData from "../headMetaData";
+import Navbar from "../navbar";
 import Image from "next/image";
-import { LandingNav } from "../navbar";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
+import Footer from "../footer";
+
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -24,7 +18,7 @@ const AboutContainer = styled(Box)({
   width: "100%",
   position: "relative",
   flexDirection: "column",
-  padding: "30% 0 ",
+  padding: "15% 0 ",
   height: "100%",
 });
 
@@ -45,7 +39,7 @@ const Cookie = () => {
     <>
       <HeadMetaData pageTitle="Cookie Policies" />
   
-      <TopNavbar />
+      <Navbar />
 
       <AboutContainer>
         <AboutWrapper>
@@ -53,9 +47,9 @@ const Cookie = () => {
             onClick={handleBackClick}
             sx={{
               position: "absolute",
-              top: "50px",
+              top: "0",
               left: "10px",
-              color: "#0063F5",
+              color: "#F4F5F7",
               display: "flex",
               gap: "10px",
             }}
@@ -63,10 +57,10 @@ const Cookie = () => {
             <IoArrowBackCircleOutline />
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Back
@@ -75,10 +69,10 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Cookie Policy for Dollar App
@@ -86,10 +80,10 @@ const Cookie = () => {
             <br />
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               This Cookie Policy explains how Eqam Capital Limited (&apos;Dollar
@@ -103,20 +97,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               What are Cookies?
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -129,20 +123,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Why Do We Use Cookies?
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -158,20 +152,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Types of Cookies We Use
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -195,20 +189,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Control of Cookies
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -222,20 +216,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Web Beacons
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -248,20 +242,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Third-Party Cookies
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -273,20 +267,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Do Not Track
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -299,20 +293,20 @@ const Cookie = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Changes to the Cookie Policy
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -325,68 +319,7 @@ const Cookie = () => {
           </Box>
         </AboutWrapper>
       </AboutContainer>
-      <LandingFooter>
-        <FooterFlexRow>
-          <Image src="/Logo.svg" alt="logo" width={76} height={24.25} />
-          <FooterFlexColumn>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/about-us")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                About Us
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/policy")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Cookie Policy
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/privacy")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Privacy Policy
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-          </FooterFlexColumn>
-        </FooterFlexRow>
-        <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
-          <Link
-            href="https://chat.whatsapp.com/ErNgRq3TDDIAP1hu8g8ZLk"
-            target="_blank"
-          >
-            <Image
-              src="/socio-icons/whatsapp.svg"
-              alt="logo"
-              width={16}
-              height={16}
-            />
-          </Link>
-          <Link href="https://t.me/+9cETVWMPMHc5OGI0" target="_blank">
-            <Image
-              src="/socio-icons/telegram.svg"
-              alt="logo"
-              width={16}
-              height={16}
-            />
-          </Link>
-          <Link href="https://x.com/dollarapp260?s=21" target="_blank">
-            <Image src="/socio-icons/X.svg" alt="logo" width={16} height={16} />
-          </Link>
-        </FooterFlexRow>
-        <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
-        <FooterText2>
-          © {new Date().getFullYear()} Dollar Markets. All rights reserved
-        </FooterText2>
-      </LandingFooter>
+        <Footer />
     </>
   );
 };
