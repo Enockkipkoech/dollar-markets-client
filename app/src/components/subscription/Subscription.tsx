@@ -100,17 +100,17 @@ const Subscription = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "#175CE1",
+                background: "#D6FC3E",
                 borderRadius: "8px",
                 fontSize: "12px",
-                color: "#fff",
+                color: "#131316",
                 fontWeight: "500",
                 marginTop: "20px",
                 cursor: "pointer"
               }}
             >
               {isLoading ? (
-                <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+                <CircularProgress sx={{ color: "#131316", width: "20px" }} />
               ) : (
                 "Pay"
               )}

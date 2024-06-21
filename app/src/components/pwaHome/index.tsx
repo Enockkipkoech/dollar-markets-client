@@ -79,7 +79,7 @@ const PWAPage: React.FC = () => {
     <CurrencyContainer sx={{ mt: "1rem", mb: "1.5rem" }}>
       <CurrencyBox>
         <CurrencyTitle>Grow Money</CurrencyTitle>
-        <CurrencyCards>
+        <CurrencyCards> 
           {PWAData.map((data, index) => (
             <CurrencyCard
               key={index}
@@ -89,7 +89,6 @@ const PWAPage: React.FC = () => {
                 sx={{
                   display: "flex",
                   gap: "10px",
-                  // justifyContent: "center",
                   alignItems: "center",
                   pb: "5px",
                   img: {
@@ -115,7 +114,7 @@ const PWAPage: React.FC = () => {
         </CurrencyCards>
       </CurrencyBox>
       <CurrencyBox>
-        <CurrencyTitle>Make Money</CurrencyTitle>
+        <CurrencyTitle>Make Money </CurrencyTitle>
         <CurrencyCards sx={{ position: "relative" }}>
           <AliceCarousel
             items={CurrencyData.map((data, index) => (

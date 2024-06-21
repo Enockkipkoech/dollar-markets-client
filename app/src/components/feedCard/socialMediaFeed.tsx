@@ -16,7 +16,6 @@ interface SocialMediaFeedProps {
 
 const SocialMediaFeed: React.FC<SocialMediaFeedProps> = ({
   initialLikeCount = 0,
-  initialMessageCount = 0,
   initialShareCount = 0,
   iconSize = 20,
   fontSize = 13,
@@ -77,7 +76,7 @@ const SocialMediaFeed: React.FC<SocialMediaFeedProps> = ({
           {likeCount}
         </span>
       </Box>
-      <Box
+      {/* <Box
         onClick={handleMessageClick}
         style={{
           display: "flex",
@@ -98,7 +97,7 @@ const SocialMediaFeed: React.FC<SocialMediaFeedProps> = ({
         >
           {initialMessageCount}
         </span>
-      </Box>
+      </Box> */}
 
       <ClickAwayListener onClickAway={handleClickAway}>
         <Box
