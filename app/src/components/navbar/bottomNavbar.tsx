@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTheme } from '@mui/material/styles';
 import {
   BottomNavbarWrapper,
   IconAndTextWrapper,
@@ -13,27 +14,28 @@ import {
 import { useRouter } from "next/router";
 
 const BottomNavbar = () => {
+  const theme = useTheme();
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
     { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
     { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
-    { Icon: MmcIcon, label: "Make Money", link: "/feed" },
-    { Icon: ExploreIcon, label: "Explore", link: "/mmc" },
+    { Icon: MmcIcon, label: "Make Money", link: "/workOnline" },
+    { Icon: ExploreIcon, label: "Explore", link: "/news" },
   ];
 
   const handleItemClick = (label: string) => {
     setActiveItem(label);
   };
 
-  //useEffect to check the active route and set the activeItem
+  // useEffect to check the active route and set the activeItem
   useEffect(() => {
     const path = router.pathname;
     const active = navItems.find((item) => item.link === path);
     if (active) {
       setActiveItem(active.label);
-    } else if (path.startsWith("/ ")) {
+    } else if (path.startsWith("/")) {
       setActiveItem("home");
     } else if (path.startsWith("/landing")) {
       setActiveItem("FX Data");
@@ -46,7 +48,7 @@ const BottomNavbar = () => {
     } else {
       setActiveItem("");
     }
-  }, [activeItem, router]);
+  }, [router.pathname]);
 
   return (
     <BottomNavbarWrapper>
@@ -58,7 +60,7 @@ const BottomNavbar = () => {
             router.push(item.link);
           }}
         >
-          <item.Icon fillColor={item.label === activeItem ? "#0063F5" : ""} />
+          <item.Icon fillColor={item.label === activeItem ? theme.palette.secondary.main : theme.palette.primary.main} />
           <span className={activeItem === item.label ? "active" : ""}>
             {item.label}
           </span>

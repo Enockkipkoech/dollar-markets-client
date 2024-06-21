@@ -33,15 +33,19 @@ const NewsCard: React.FC<NewsCardProps> = ({
 }) => {
   return (
     <Box
-      sx={{
-        position: "relative",
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : "none",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        borderRadius: "10px",
-        color: textColor,
-        ...padding,
-      }}
+    sx={{
+      position: "relative",
+      background: backgroundImage 
+        ? `linear-gradient(180.46deg, rgba(9, 9, 12, 0.2) 26.77%, #0A0707 99.61%), url(${backgroundImage})` 
+        : "linear-gradient(180.46deg, rgba(9, 9, 12, 0.2) 26.77%, #0A0707 99.61%)",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      borderRadius: "10px",
+      color: textColor,
+      ...padding,
+      height: "auto",
+      width: "auto",
+    }}
     >
       <NewsHeader>
         <NewsUpdate>
@@ -68,7 +72,7 @@ const NewsCard: React.FC<NewsCardProps> = ({
       <NewsSocials>
         <WorkSocials
           initialLikeCount={12}
-          initialMessageCount={10}
+          // initialMessageCount={10}
           initialShareCount={5}
           iconSize={20}
           fontSize={12}

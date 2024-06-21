@@ -20,27 +20,21 @@ import {
   ProSubTitle,
 } from "@/styles/proTaders-styles";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const TraderSingle = () => {
-  const [currency, setCurrency] = useState("USDT");
   const [amount, setAmount] = useState("");
 
   const [isTraderCopied, setIsTraderCopied] = useState(false);
 
-  const [selectedItem, setSelectedItem] = useState("");
-  const [selectLeverage, setLeverage] = useState("");
-  const [selectLock, setLock] = useState("");
+  const [selectedItem, setSelectedItem] = useState("1 vs 1");
+  const [selectLeverage, setLeverage] = useState("1x");
+  const [selectLock, setLock] = useState("7 Days");
 
   const router = useRouter();
   const searchParams = useSearchParams();
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
-
-  const randomWinRate = Math.random() * (84 - 77) + 77;
-
-  const truncatedWinRate = Math.floor(randomWinRate * 100) / 100;
-
-  const winRatePercentage = `${truncatedWinRate.toFixed(2)}%`;
 
   const [inputValue, setInputValue] = useState("");
 
@@ -66,19 +60,19 @@ const TraderSingle = () => {
 
   const handleCopyButtonClick = () => {
     if (!selectedItem) {
-      window.alert("Please select an item to copy.");
+      toast.error("Please select an item to copy.");
       return;
     }
     if (!selectLeverage) {
-      window.alert("Please select desired leverage.");
+      toast.error("Please select desired leverage.");
       return;
     }
     if (!selectLock) {
-      window.alert("Please select lock period.");
+      toast.error("Please select lock period.");
       return;
     }
     if (!amount || parseFloat(amount) <= 0) {
-      window.alert("Please enter a valid amount.");
+      toast.error("Please enter a valid amount.");
       return;
     }
 
@@ -190,7 +184,8 @@ const TraderSingle = () => {
           >
             <GraphValues>
               <GraphValue>Max. Drawdown</GraphValue>
-              <FlexColumnItems>
+              {/* Suggested by Paul - don't delete */}
+              {/* <FlexColumnItems>
                 <select
                   id="select-items"
                   value={selectLeverage}
@@ -209,20 +204,17 @@ const TraderSingle = () => {
                     background: "#232329",
                   }}
                 >
-                  <option value="" disabled id="options">
+                  <option value="30 days" disabled id="options">
                     30 days
                   </option>
-                  <option value="1x" id="options">
-                    1x
+                  <option value="60 days" id="options">
+                    60 days
                   </option>
-                  <option value="3x" id="options">
-                    3x
-                  </option>
-                  <option value="5x" id="options">
-                    5x
+                  <option value="90 days" id="options">
+                    90 days
                   </option>
                 </select>
-              </FlexColumnItems>
+              </FlexColumnItems> */}
             </GraphValues>
             <Box
               sx={{
@@ -276,13 +268,22 @@ const TraderSingle = () => {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
+                    appearance: "none", // This removes the default dropdown arrow
+                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
+                    backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
-                  <option value="USDT Perpetuals" id="options">
-                    USDT Perpetuals
+                  <option value="1" id="options">
+                    1 vs 1
                   </option>
-                  <option value="Spot" id="options">
-                    Spot
+                  <option value="3" id="options">
+                    3 times
+                  </option>
+                  <option value="5" id="options">
+                    5 times
                   </option>
                 </select>
               </FlexColumnItems>
@@ -316,17 +317,14 @@ const TraderSingle = () => {
                         background: "#232329",
                       }}
                     >
-                      <option value="" disabled id="options">
+                      <option value="90 days" disabled id="options">
                         90 days
                       </option>
                       <option value="1x" id="options">
-                        1x
+                        60 days
                       </option>
                       <option value="3x" id="options">
-                        3x
-                      </option>
-                      <option value="5x" id="options">
-                        5x
+                        30 days
                       </option>
                     </select>
                   </FlexColumnItems>
@@ -394,15 +392,20 @@ const TraderSingle = () => {
                     fontSize: "12px",
                     borderRadius: "4px",
                     border: "none",
+                    background: "#1E1E24",
                     padding: "12px",
                     marginTop: "2px",
-                    background: "#1E1E24",
-                    color: "#585858",
+                    color: "#575B66",
                     lineHeight: "14px",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
-                    width: "100%",
+                    appearance: "none", // This removes the default dropdown arrow
+                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
+                    backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
                   <option value="1x" id="options">
@@ -439,28 +442,30 @@ const TraderSingle = () => {
                     fontSize: "12px",
                     borderRadius: "4px",
                     border: "none",
+                    background: "#1E1E24",
                     padding: "12px",
                     marginTop: "2px",
-                    color: "#585858",
+                    color: "#575B66",
                     lineHeight: "14px",
-                    background: "#1E1E24",
-                    width: "100%",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
+                    appearance: "none", // This removes the default dropdown arrow
+                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
+                    backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
-                  <option value="1 Days" id="options">
-                    1 Days
+                  <option value="2 Days" id="options">
+                    2 Days
                   </option>
-                  <option value="7 Days" id="options">
-                    7 Days
+                  <option value="5 Days" id="options">
+                    5 Days
                   </option>
-                  <option value="30 Days" id="options">
-                    30 Days
-                  </option>
-                  <option value="90 Days" id="options">
-                    90 Days
+                  <option value="10 Days" id="options">
+                    10 Days
                   </option>
                 </select>
               </FlexColumnItems>
@@ -511,11 +516,12 @@ const TraderSingle = () => {
                 transform: "translateX(-50%)",
                 background: "#D6FC3E",
                 color: "#000",
+                fontFamily: "Montserrat",
               }}
               onClick={handleCopyButtonClick}
               // disabled={!amount || parseFloat(amount) <= 0}
             >
-              {isTraderCopied ? "Continue" : "Copy Now"}
+              {isTraderCopied ? "Already Copied" : "Copy Now"}
             </BlueButton>
           </Box>
         </TraderSinglePermance>

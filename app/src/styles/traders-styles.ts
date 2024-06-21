@@ -4,7 +4,7 @@ export const OurProTradersWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   height: "calc(100% )",
-  padding: "20px",
+  padding: "10px",
   fontFamily: "Montserrat",
   background: "#131316",
 
