@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 
 @font-face {
   font-family: Arial;
@@ -28,51 +26,11 @@ body {
   scroll-snap-type: y mandatory;
   -webkit-overflow-scrolling: touch;
 }
-
+ 
 a {
   color: inherit;
   text-decoration: none;
 }
-
-#select-items {
-  padding: 5px;
-  font-size: 14px;
-  color: #585858;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-#select-items:focus {
-  border-color: #007bff;
-}
-
-.gray-tag-box {
-  margin-top: 10px;
-  padding: 3px 5px;
-  background-color: #f0f0f0;
-  border-radius: 3px;
-}
-
-#options {
-  font-family: Montserrat;
-  font-size: 12px;
-  color: #16930c;
-  background-color: #fff;
-  padding: 5px;
-}
-
-#options:hover,
-#options:checked {
-  color: #000;
-  background-color: #f0f0f0;
-}
-
-#options::after {
-  outline: none;
-  border-color: #16930c;
-  border: "none";
-}
-
 
 @media screen and (max-width: 599px) {
   html,
@@ -80,4 +38,5 @@ a {
     background: #000;
     color: #fff;
   }
+
 }

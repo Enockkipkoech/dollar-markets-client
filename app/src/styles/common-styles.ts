@@ -50,7 +50,7 @@ export const FieldBoxWithAButton = styled(Box)(({ theme }) => () => ({
   h1: {
     fontSize: "10px",
     fontWeight: "300",
-    color: theme.palette.primary.main,
+    color: "#6C6C6C",
   },
 
   input: {
@@ -61,9 +61,9 @@ export const FieldBoxWithAButton = styled(Box)(({ theme }) => () => ({
 
     fontSize: "12px",
     fontWeight: "400",
-    color: theme.palette.primary.main,
+    color: "#415156",
     "::placeholder": {
-      color: theme.palette.primary.main,
+      color: "#415156",
     },
   },
 

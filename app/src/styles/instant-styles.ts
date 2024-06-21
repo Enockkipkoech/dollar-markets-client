@@ -3,7 +3,7 @@ import { Box, Button, keyframes, styled } from "@mui/material";
 import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
-    background: "#18181C",
+  background: "#EDF1F7",
   borderRadius: "12px",
   padding: "5%",
   marginTop: "10px",
@@ -336,15 +336,15 @@ export const GetListedBox = styled(Box)(() => ({
   borderRadius: "8px",
 }));
 
-export const GetListedBtn = styled(Button)(({theme}) => ({
+export const GetListedBtn = styled(Button)(() => ({
   textTransform: "none",
   background: "#1C1C21",
-  color: theme.palette.primary.main,
+  color: "#575B66",
   fontFamily: "DM Sans",
   borderRadius: "2px",
   width: "100%",
   svg: {
-    color: theme.palette.primary.main,
+    color: "#575B66",
     height: "15px",
     weight: "15px",
   },

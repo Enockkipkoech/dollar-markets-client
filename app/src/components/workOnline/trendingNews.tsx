@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -11,7 +11,7 @@ import {
 } from "@/styles/workOnline/trendingNews-styles";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import Image from "next/image";
-import { Box, Typography, useTheme } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import {
   WorkOnlineCard,
   ImageWrapper,
@@ -22,7 +22,7 @@ import {
   NewsSubtitle,
   FollowBtn,
   MainNews,
-  NewsSocials,
+  NewsSocials
 } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
 import NewsCollection from "./newsCollection";
@@ -31,7 +31,7 @@ import {
   BootcampCard,
   MentorshipCard,
   ImgContainer,
-  MentorshipContent,
+  MentorshipContent
 } from "@/styles/workOnline/makeMoney-styles";
 import { Container } from "../mmcCard/CommonCard";
 import { useQuery } from "@apollo/client";
@@ -66,26 +66,23 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
-  const theme = useTheme();
-
   const {
     data: posts,
     loading: loadingPosts,
     error: errorPosts,
-    refetch: refetchPosts,
+    refetch:refetchPosts
   } = useQuery(GET_POSTS);
 
-  const [showAll, setShowAll] = useState(false);
-
   const post = posts?.news || [];
-  const visiblePosts = showAll ? post : post.slice(0, 3);
 
+  // TODO:add useEffect to refecth data after a certain period of time
   useEffect(() => {
-    // refecth data after 5 minutes
+// refecth data after 5 minutes
     const interval = setInterval(() => {
       refetchPosts();
     }, 300000);
-  }, [refetchPosts]);
+  }
+  , [posts]);
   return (
     <TrendingContainer>
       <TrendingWrapper>
@@ -101,7 +98,7 @@ const TrendingNews: React.FC = () => {
             sx={{
               background: "#18181C",
               padding: "5px 5px",
-              borderRadius: "5px",
+              borderRadius: "5px"
             }}
           >
             <TrendingBox>
@@ -142,17 +139,24 @@ const TrendingNews: React.FC = () => {
               </TrendingCategory>
             ))} */}
           </Box>
-          {visiblePosts?.map((news, index) => (
-            <WorkOnlineCard key={index}>
+          {post?.map((news, index) => (
+            <WorkOnlineCard
+              key={index}
+              onClick={() => {
+                window.open(news.link, "_blank", "noopener,noreferrer");
+              }}
+            >
               <ImageWrapper>
-                <Image src={news.imageUrl} layout="fill" alt="profPic" />
+                <Image
+                  src={news.imageUrl}
+                  layout="responsive"
+                  width={150}
+                  height={150}
+                  alt="profPic"
+                />
               </ImageWrapper>
               <CardData>
-                <Box
-                  onClick={() => {
-                    window.open(news.link, "_blank", "noopener,noreferrer");
-                  }}
-                >
+                <Box>
                   <NewsHeader>
                     <NewsUpdate>
                       <NewsSubtitle>
@@ -167,6 +171,7 @@ const TrendingNews: React.FC = () => {
                 <NewsSocials>
                   <SocialMediaFeed
                     initialLikeCount={news.likes}
+                    // initialMessageCount={12}
                     initialShareCount={news.shares}
                     iconSize={20}
                     fontSize={12}
@@ -176,20 +181,6 @@ const TrendingNews: React.FC = () => {
               </CardData>
             </WorkOnlineCard>
           ))}
-          {post.length > 3 && (
-            <Box
-              onClick={() => setShowAll(!showAll)}
-              sx={{
-                cursor: "pointer",
-                color: theme.palette.secondary.main,
-                textAlign: "right",
-                margin: "10px 0",
-                fontFamily: "Segoe UI",
-              }}
-            >
-              {showAll ? "See Less" : "See More"}
-            </Box>
-          )}
           {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
@@ -262,7 +253,7 @@ const TrendingNews: React.FC = () => {
                       sx={{
                         display: "flex",
                         gap: "10px",
-                        alignItems: "center",
+                        alignItems: "center"
                       }}
                     >
                       <Image src={"/ng.svg"} width={13} height={10} alt="" />
@@ -288,7 +279,7 @@ const TrendingNews: React.FC = () => {
                       sx={{
                         display: "flex",
                         gap: "10px",
-                        alignItems: "center",
+                        alignItems: "center"
                       }}
                     >
                       <Image src={"/ng.svg"} width={13} height={10} alt="" />
