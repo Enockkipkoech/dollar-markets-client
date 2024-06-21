@@ -733,9 +733,10 @@ export const SliderContainer = styled(Box)(() => ({
   },
 
   ".blue_text": {
-    fontSize: "10px",
+    fontSize: "12px",
     fontWeight: "500",
     color: "#0063F5",
+    fontFamily: "Montserrat"
   },
   ".gray-tag-box": {
     display: "flex",
