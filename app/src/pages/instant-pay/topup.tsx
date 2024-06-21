@@ -6,6 +6,7 @@ import {
   FormControl,
   Typography,
   styled,
+  useTheme,
 } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
@@ -14,7 +15,7 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/SuccessModal";
-import SelectPaymentMethodModalProps, {
+import SelectPaymentMethodModal, {
   PaymentMethodProps,
 } from "@/components/modals/selectPaymentMethodsModal";
 import toast from "react-hot-toast";
@@ -30,6 +31,7 @@ import { jwtDecode } from "jwt-decode";
 import OrderCreatedModal, { orderDataProps } from "./orderCreated";
 import { isAddress } from "ethers";
 import OtpModal from "@/components/modals/otpModal";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 const BtnStyles = {
   ":hover": { background: "#0063F5" },
@@ -44,6 +46,7 @@ export const numberWithCommas = (x: string) => {
 };
 
 const YouWillReceive = ({ usdt }: { usdt: number }) => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -57,7 +60,7 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
           fontSize: "12px",
           fontFamily: "Inter",
           fontWeight: "400",
-          color: "#000000",
+          color: theme.palette?.primary.main,
         },
       }}
     >
@@ -68,6 +71,8 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
 };
 
 const Topup = () => {
+  const theme = useTheme();
+  console.log(theme.palette);
   const router = useRouter();
   const { query } = router;
   const adId = query.adId;
@@ -140,7 +145,7 @@ const Topup = () => {
       },
     }
   );
-  
+
   const notifySender =
     transactionData?.transaction?.amount ===
     transactionData?.transaction?.amountReceived;
@@ -225,12 +230,12 @@ const Topup = () => {
   };
 
   const resetForm = () => {
-    if (selectedPaymentMethod.trim() === "") {
-      router.push("/instant-pay/ip2p");
-    }
+    // if (selectedPaymentMethod.trim() === "") {
+    router.push("/instant-pay/ip2p");
+    // }
     // setDepositAmount("");
-    setSelectedPaymentMethod("");
-    setIsSelectModalOpen(false);
+    // setSelectedPaymentMethod("");
+    // setIsSelectModalOpen(false);
   };
 
   const handleCopy = (text: string) => {
@@ -267,7 +272,7 @@ const Topup = () => {
         <SubPagesWrapper>
           <h2
             style={{
-              color: "#116DF5",
+              color: theme.palette.secondary.main,
               marginTop: "30px",
               fontFamily: "Inter",
               fontWeight: "500",
@@ -276,15 +281,11 @@ const Topup = () => {
           >
             Topup
           </h2>
-          <img
-            src="/right.svg"
-            alt="topup"
-            width="14px"
-            height="14px"
-            style={{
-              color: "transparent",
+          <ArrowBackIcon
+            sx={{
+              color: theme.palette.secondary.main,
               marginRight: "90%",
-              marginTop: "-4%",
+              marginTop: "-20px",
               cursor: "pointer",
             }}
             onClick={resetForm}
@@ -298,7 +299,7 @@ const Topup = () => {
               gap: "10px",
               height: "200px",
               "*": {
-                color: "#415156",
+                color: theme.palette.primary.main,
                 fontFamily: "Inter",
               },
               input: {
@@ -309,6 +310,10 @@ const Topup = () => {
                 outline: "none",
                 fontSize: "22px",
                 fontWeight: "700",
+                color: theme.palette.primary.main,
+                "::placeholder": {
+                  color: theme.palette.primary.main,
+                },
               },
               label: {
                 fontSize: "10px",
@@ -334,7 +339,7 @@ const Topup = () => {
               alignItems: "center",
               border: "1px solid #00000013",
               marginBottom: "0px",
-              boxShadow: "0px 2px 4px 0px #00000013",
+              boxShadow: `0px 2px 4px 0px ${theme.palette.cardBorder.default}`,
               borderRadius: "5px",
             }}
             onClick={toggleSelectModal}
@@ -345,7 +350,7 @@ const Topup = () => {
                   fontFamily: "Montserrat",
                   fontSize: "12px",
                   fontWeight: "600",
-                  color: "#415156",
+                  color: theme.palette.primary.main,
                 }}
               >
                 {selectedPaymentMethod === ""
@@ -361,7 +366,7 @@ const Topup = () => {
           </FormControl>
 
           {isSelectModalOpen && (
-            <SelectPaymentMethodModalProps
+            <SelectPaymentMethodModal
               onClose={() => setIsSelectModalOpen(false)}
               handlePaymentChange={handlePaymentChange}
               paymentMethods={paymentMethods}
@@ -415,12 +420,27 @@ const Topup = () => {
                 </ul>
                 {decoded?.id ? (
                   <BlueButton
-                    sx={BtnStyles}
+                    sx={{
+                      ...BtnStyles,
+                      background: theme.palette.secondary.main,
+                      color: `${theme.palette.textDisabled.default} !important`,
+                      ":disabled": {
+                        color: theme.palette.textDisabled.default,
+                      },
+                      ":hover": {
+                        background: theme.palette.secondary.main,
+                      },
+                    }}
                     onClick={() => handleCreateTx()}
                     disabled={Number(depositAmount) <= 0}
                   >
                     {isLoading ? (
-                      <CircularProgress sx={{ color: "#fff", width: "20px" }} />
+                      <CircularProgress
+                        sx={{
+                          color: theme.palette.textDisabled.default,
+                          width: "20px",
+                        }}
+                      />
                     ) : (
                       "BUY USDT"
                     )}
@@ -494,23 +514,23 @@ const CopyButton = styled(Button)(() => ({
   },
 }));
 
-const TermsHeader = styled(Typography)(() => ({
+const TermsHeader = styled(Typography)(({ theme }) => ({
   fontFamily: "Inter",
   fontWeight: "400",
   marginTop: "25px",
   marginBottom: "10px",
   fontSize: "12px",
-  color: "#000000",
+  color: theme.palette?.text.primary,
 }));
 
-const TermsContainer = styled(Box)(() => ({
+const TermsContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   ul: {
     fontFamily: "Inter",
     fontWeight: "300",
     fontSize: "12px",
-    color: "#000000",
+    color: theme.palette?.text.primary,
     lineHeight: "16px",
     letterSpacing: "0.5px",
     listStylePosition: "inside",

@@ -1,6 +1,6 @@
 import { BottomNavigation, Box, styled } from "@mui/material";
 
-export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
+export const BottomNavbarWrapper = styled(BottomNavigation)(({theme}) => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-between",
@@ -8,7 +8,7 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   height: "57px",
   width: "100vw",
   padding: "0 10px",
-  background: "#F8F9FA",
+  background: theme.palette.cardBg.main,
   boxShadow: "8px 0px 16px 0px #00000026",
   position: "fixed",
   bottom: 0,
@@ -16,7 +16,7 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(() => ({
   zIndex: 100
 }));
 
-export const IconAndTextWrapper = styled(Box)(() => ({
+export const IconAndTextWrapper = styled(Box)(({theme}) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
@@ -27,12 +27,12 @@ export const IconAndTextWrapper = styled(Box)(() => ({
 
   span: {
     fontSize: "10px",
-    fontFamily: "Roboto",
-    fontWeight: "700",
-    color: "#777777",
+    fontFamily: "DM Sans",
+    fontWeight: "400",
+    color: theme.palette.primary.main,
 
     "&.active": {
-      color: "#0063F5"
+      color: theme.palette.secondary.main
     }
   }
 }));

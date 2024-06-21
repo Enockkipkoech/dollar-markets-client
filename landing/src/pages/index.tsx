@@ -1,12 +1,33 @@
-import { LandingSection } from "@/components/Landing-Section";
 import React from "react";
+import { Wrapper } from "@/styles/common-styles";
+import IconSection from "@/components/icon-section";
+import CopySection from "@/components/copy-section";
+import Navbar from "@/components/navbar";
+import HeadMetaData from "@/components/headMetaData";
+import HeroSection from "@/components/hero-section";
+import CurrenciesVsDollar from "@/components/currencies-vs-dollar-table";
+import Footer from "@/components/footer";
+import IndustrySection from "@/components/industry-section";
+import CryptoSection from "@/components/crypto-section";
+import CollabSection from "@/components/collab-section";
+import TestimonySection from "@/components/testimony-section";
 
-const index = () => {
+export default function Home() {
   return (
-    <div>
-      <LandingSection />
-    </div>
+    <>
+      <HeadMetaData />
+      <Navbar />
+      <Wrapper>
+        <HeroSection />
+        <IconSection />
+        <CopySection />
+        <CurrenciesVsDollar />
+        <IndustrySection />
+        <CryptoSection />
+        <CollabSection />
+        <TestimonySection />
+        <Footer />
+      </Wrapper>
+    </>
   );
-};
-
-export default index;
+}

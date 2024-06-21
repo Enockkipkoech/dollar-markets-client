@@ -48,7 +48,7 @@ export const CarouselButtons = styled(Box)(() => ({
   },
 }));
 
-export const RatesInput = styled(Box)(() => ({
+export const RatesInput = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   marginTop: "20px",
@@ -63,7 +63,8 @@ export const RatesInput = styled(Box)(() => ({
   input: {
     width: "100%",
     height: "48px",
-    border: "1px solid #CFCFCF",
+    border: `1px solid ${theme.palette.inputBackground.default}`, //"1px solid #CFCFCF",
+    background: theme.palette.inputBackground.default,
     borderRadius: "4px",
     padding: "10px",
     fontFamily: "Montserrat",
@@ -80,12 +81,12 @@ export const RatesInput = styled(Box)(() => ({
   },
 }));
 
-export const RatesCard = styled(Box)(() => ({
+export const RatesCard = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  background: "#fff",
+  background: theme.palette?.cardBg?.main,
   width: "100%",
   minWidth: "100%",
   minHeight: "192px",
@@ -147,7 +148,6 @@ export const RatesCard = styled(Box)(() => ({
     alignItems: "center",
     justifyContent: "space-between",
     height: "49px",
-    border: "1px solid #CFCFCF",
     width: "100%",
     borderRadius: "10px",
     marginTop: "15px",

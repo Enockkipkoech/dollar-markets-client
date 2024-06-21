@@ -6,6 +6,7 @@ import {
   FormControl,
   styled,
   Typography,
+  useTheme,
 } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
@@ -23,12 +24,15 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
 const LoadWallet = () => {
+  const theme = useTheme();
+
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [phone, setPhone] = useState("");
@@ -163,7 +167,7 @@ const LoadWallet = () => {
         <SubPagesWrapper style={{ height: "75vh" }}>
           <h2
             style={{
-              color: "#116DF5",
+              color: theme.palette.secondary.main,
               marginTop: "30px",
               fontFamily: "Inter",
               fontWeight: "500",
@@ -172,19 +176,16 @@ const LoadWallet = () => {
           >
             Load Wallet
           </h2>
-          <img
-            src="/right.svg"
-            alt="topup"
-            width="14px"
-            height="14px"
-            style={{
-              color: "transparent",
+          <ArrowBackIcon
+            sx={{
+              color: theme.palette.secondary.main,
               marginRight: "90%",
-              marginTop: "-4%",
+              marginTop: "-20px",
               cursor: "pointer",
             }}
             onClick={() => router.push("/wallet")}
           />
+
           <Box
             sx={{
               display: "flex",
@@ -194,7 +195,7 @@ const LoadWallet = () => {
               gap: "10px",
               height: "calc(100vh - 470px)",
               "*": {
-                color: "#415156",
+                color: theme.palette.primary.main,
                 fontFamily: "Inter",
               },
               input: {
@@ -205,7 +206,12 @@ const LoadWallet = () => {
                 outline: "none",
                 fontSize: "22px",
                 fontWeight: "700",
+                color: theme.palette.primary.main,
+                "::placeholder": {
+                  color: theme.palette.primary.main,
+                },
               },
+
               label: {
                 fontSize: "10px",
                 fontWeight: "400",
@@ -230,7 +236,7 @@ const LoadWallet = () => {
               alignItems: "center",
               border: "1px solid #00000013",
               marginBottom: "0px",
-              boxShadow: "0px 2px 4px 0px #00000013",
+              boxShadow: `0px 2px 4px 0px ${theme.palette.cardBorder.default}`,
               borderRadius: "5px",
             }}
             onClick={toggleSelectModal}
@@ -242,7 +248,7 @@ const LoadWallet = () => {
                   fontFamily: "Montserrat",
                   fontSize: "16px",
                   fontWeight: "400",
-                  color: "#415156",
+                  color: theme.palette.primary.main,
                 }}
               >
                 {selectedPaymentMethod === ""
@@ -301,7 +307,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: theme.palette?.primary.main,
                     }}
                   >
                     You&apos;ll receive
@@ -318,14 +324,16 @@ const LoadWallet = () => {
                 </Box>
                 <BlueButton
                   sx={{
-                    color: "white",
+                    // color: "white",
                     fontWeight: "400",
                   }}
                   onClick={handleDeposit}
                   disabled={loadWithMpesaLoading}
                 >
                   {loadWithMpesaLoading ? (
-                    <CircularProgress sx={{ color: "#fff" }} />
+                    <CircularProgress
+                      sx={{ color: theme.palette.cardBorder.default }}
+                    />
                   ) : (
                     "Deposit"
                   )}
@@ -348,7 +356,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: theme.palette?.primary.main,
                     }}
                   >
                     You&apos;ll receive
@@ -399,7 +407,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: theme.palette?.primary.main,
                     }}
                   >
                     You&apos;ll receive

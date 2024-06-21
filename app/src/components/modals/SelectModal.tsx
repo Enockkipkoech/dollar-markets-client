@@ -1,5 +1,4 @@
-
-import { Box, ClickAwayListener, styled } from "@mui/material";
+import { Box, ClickAwayListener, styled, useTheme } from "@mui/material";
 import React from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
@@ -13,7 +12,10 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   position: "relative",
   width: "350px",
   height: "215px",
-  backgroundColor: "#FFFFFF",
+  backgroundColor:
+    theme.palette.mode === "dark"
+      ? theme.palette.background.default
+      : "#FFFFFF",
   borderRadius: "16px",
   fontFamily: "Inter",
   padding: "35px 20px",
@@ -42,6 +44,8 @@ const SelectModal: React.FC<SelectModalProps> = ({
   onClose,
   handlePaymentChange,
 }) => {
+  const theme = useTheme();
+
   return (
     <Box
       sx={{
@@ -79,13 +83,13 @@ const SelectModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: theme.palette.mode === "dark" ? "" : "#fff",
               mt: "15px",
               display: "flex",
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013",
+              border: `1px solid ${theme.palette.cardBorder.default}`,
             }}
             onClick={() => handlePaymentChange("mpesa")}
           >
@@ -106,13 +110,13 @@ const SelectModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: theme.palette.mode === "dark" ? "" : "#fff",
               mt: "20px",
               display: "flex",
               borderRadius: "5px",
               justifyContent: "space-between",
               width: "100%",
-              border: "1px solid #00000013",
+              border: `1px solid ${theme.palette.cardBorder.default}`,
             }}
             onClick={() => handlePaymentChange("card")}
           >

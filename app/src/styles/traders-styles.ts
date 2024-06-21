@@ -4,26 +4,27 @@ export const OurProTradersWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   height: "calc(100% )",
-  padding: "20px",
-  background: "#F8F9FA",
+  padding: "10px",
+  fontFamily: "Montserrat",
+  background: "#131316",
 
   h1: {
-    fontFamily: "Inter",
+    // fontFamily: "Inter",
     fontSize: "20px",
     fontWeight: "500",
-    color: "#0063F5"
+    color: "#0063F5",
   },
 
   ".green_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#16930C"
+    color: "#16930C",
   },
 
   ".blue_text": {
     fontSize: "10px",
     fontWeight: "500",
-    color: "#0063F5"
+    color: "#0063F5",
   },
   ".gray-tag-box": {
     display: "flex",
@@ -33,43 +34,42 @@ export const OurProTradersWrapper = styled(Box)(() => ({
     padding: "2px 6px",
     borderRadius: "4px",
     background: "#F0F0F0",
-    width: "fit-content"
-  }
+    width: "fit-content",
+  },
 }));
 
 export const ProTraderCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  borderRadius: "7px",
-  boxShadow: "0px 2px 4px 0px #00000013",
   padding: "20px 0",
-  background: "#FFFFFF",
   fontFamily: "Inter",
 
   ".trader": {
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    borderBottom: "0.5px solid #DCD9CE",
-    padding: "0 10px 20px 10px",
+    // borderBottom: "0.5px solid #DCD9CE",
+    // padding: "0 10px 20px 10px",
 
     img: {
       width: "33px",
       height: "32px",
-      borderRadius: "6px"
+      borderRadius: "6px",
     },
+
+    //Note: was updated in desing
     ".name": {
-      fontSize: "12px",
-      fontWeight: "500",
-      color: "#393939"
+      // fontSize: "12px",
+      // fontWeight: "500",
+      // color: "#393939",
     },
 
     ".followers": {
-      fontSize: "9px",
-      fontWeight: "400",
-      color: "#0063F5"
-    }
-  }
+      // fontSize: "9px",
+      // fontWeight: "700",
+      // color: "#0063F5",
+    },
+  },
 }));
 
 export const TraderSinglePermance = styled(Box)(() => ({
@@ -82,9 +82,9 @@ export const TraderSinglePermance = styled(Box)(() => ({
     h1: {
       fontSize: "14px",
       fontWeight: "500",
-      color: "#0063F5"
-    }
-  }
+      color: "#0063F5",
+    },
+  },
 }));
 
 export const InvestmentCard = styled(Box)(() => ({
@@ -99,13 +99,13 @@ export const InvestmentCard = styled(Box)(() => ({
     fontSize: "9px",
     fontWeight: "400",
     fontFamily: "Inter",
-    color: "#FFFFFF"
+    color: "#FFFFFF",
   },
   ".big_text": {
     fontSize: "12px",
     fontWeight: "500",
     fontFamily: "Inter",
-    color: "#FFFFFF"
+    color: "#FFFFFF",
   },
 
   ".tag": {
@@ -114,9 +114,9 @@ export const InvestmentCard = styled(Box)(() => ({
     color: "#FFFFFF",
     fontWeight: "400",
     img: {
-      marginRight: "4px"
-    }
-  }
+      marginRight: "4px",
+    },
+  },
 }));
 
 //my prp trader button with icon
@@ -132,7 +132,7 @@ export const RoundButton = styled(Button)(() => ({
   justifyContent: "center",
 
   ":hover": {
-    background: "#E0E0E0"
+    background: "#E0E0E0",
   },
 
   ".ArrowRightIcon": {
@@ -140,7 +140,21 @@ export const RoundButton = styled(Button)(() => ({
     img: {
       marginLeft: "4px",
       width: "16px",
-      height: "14px"
-    }
-  }
+      height: "14px",
+    },
+  },
+}));
+
+export const Drawdown = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  gap: "3px",
+}));
+
+export const DrawdropTitle = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+  color: "#6C6C6C",
+  fontSize: "9px",
+  alignItems: "center",
 }));
