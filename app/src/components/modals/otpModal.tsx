@@ -24,6 +24,7 @@ interface OtpModalProps {
   sendOtp?: () => void;
   verifyOtp?: () => void;
   ButtonTitle?: string;
+  onSubmit?: () => void;
 }
 
 const OtpModal: React.FC<OtpModalProps> = ({
@@ -37,6 +38,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
   sendOtp,
   verifyOtp,
   ButtonTitle,
+  onSubmit,
 }) => {
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
@@ -138,9 +140,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
   const theme = useTheme();
-  const {query} = router;
+  const { query } = router;
   useEffect(() => {
-  console.log(query);
+    console.log(query);
   }, [query]);
   return (
     <>
@@ -165,9 +167,17 @@ const OtpModal: React.FC<OtpModalProps> = ({
       >
         <InnerDrawer>
           <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header style={{ marginTop: "20px", color:theme.palette.primary.main }}>Get Started</header>
-          <p style={{color:theme.palette.primary.main}}>Onboard to Earn</p>
-          <label style={{ marginTop: "30px", color:theme.palette.primary.main }}>Phone Number</label>
+          <header
+            style={{ marginTop: "20px", color: theme.palette.primary.main }}
+          >
+            Get Started
+          </header>
+          <p style={{ color: theme.palette.primary.main }}>Onboard to Earn</p>
+          <label
+            style={{ marginTop: "30px", color: theme.palette.primary.main }}
+          >
+            Phone Number
+          </label>
           <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
             <CustomTextField
               placeholder="Enter phone number"
@@ -177,6 +187,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 ".MuiInputBase-root": {
                   borderTopRightRadius: "0px !important",
                   borderBottomRightRadius: "0px !important",
+                  color: "#415156",
                 },
               }}
             />
@@ -256,7 +267,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
           <BlueButton
             sx={{
               margin: "30px 0 5px 0",
-              color:"#000",
+              color: "#000",
               background: theme.palette.secondary.main,
               ":hover": {
                 background: theme.palette.secondary.main,

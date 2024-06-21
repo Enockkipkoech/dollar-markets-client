@@ -20,6 +20,11 @@ import {
 import { CarouselButtons } from "@/styles/pwaHome.styles";
 import AliceCarousel from "react-alice-carousel";
 import { useRouter } from "next/router";
+import TrendingNews from "../workOnline/trendingNews";
+import { TrendingBox, TrendingCard } from "@/styles/workOnline/trendingNews-styles";
+import NewsCard from "../workOnline/newsCard";
+import LiveNews from "../workOnline/liveNews";
+import TrendingSingle from "../workOnline/trendingSingle";
 
 interface PWADataType {
   image: StaticImageData;
@@ -118,46 +123,47 @@ const PWAPage: React.FC = () => {
         <CurrencyCards sx={{ position: "relative" }}>
           <AliceCarousel
             items={CurrencyData.map((data, index) => (
-              <MoneyCard
-                key={index}
-                sx={{ border: "1px solid #00000013" }}
-                onClick={() => router.push(`${data.path}`)}
-              >
-                <ProfileCard>
-                  <Box
-                    sx={{
-                      borderRadius: "10%",
-                      overflow: "hidden",
-                      width: 100,
-                      height: 100,
-                    }}
-                  >
-                    <Image
-                      src={data.image}
-                      height={100}
-                      width={100}
-                      alt="person"
-                    />
-                  </Box>
-                </ProfileCard>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "10px",
-                    width: "200px",
-                  }}
-                >
-                  <MoneyTitle>
-                    {data.title}{" "}
-                    <span className="currency-earn">{data.text}</span>:{" "}
-                    <span className="currency-subTitle">{data.subTitle}</span>
-                  </MoneyTitle>
-                  <MoneySubTitle>
-                    Recommend Dollar App to Your friends.
-                  </MoneySubTitle>
-                </Box>
-              </MoneyCard>
+              // <MoneyCard
+              //   key={index}
+              //   sx={{ border: "1px solid #00000013" }}
+              //   onClick={() => router.push(`${data.path}`)}
+              // >
+              //   <ProfileCard>
+              //     <Box
+              //       sx={{
+              //         borderRadius: "10%",
+              //         overflow: "hidden",
+              //         width: 100,
+              //         height: 100,
+              //       }}
+              //     >
+              //       <Image
+              //         src={data.image}
+              //         height={100}
+              //         width={100}
+              //         alt="person"
+              //       />
+              //     </Box>
+              //   </ProfileCard>
+              //   <Box
+              //     sx={{
+              //       display: "flex",
+              //       flexDirection: "column",
+              //       gap: "10px",
+              //       width: "200px",
+              //     }}
+              //   >
+              //     <MoneyTitle>
+              //       {data.title}{" "}
+              //       <span className="currency-earn">{data.text}</span>:{" "}
+              //       <span className="currency-subTitle">{data.subTitle}</span>
+              //     </MoneyTitle>
+              //     <MoneySubTitle>
+              //       Recommend Dollar App to Your friends.
+              //     </MoneySubTitle>
+              //   </Box>
+              // </MoneyCard>
+              <TrendingSingle />
             ))}
             responsive={responsive}
             disableDotsControls={true}
