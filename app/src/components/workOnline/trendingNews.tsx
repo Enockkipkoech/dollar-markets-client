@@ -7,7 +7,7 @@ import {
   TrendingCategory,
   TrendingContainer,
   TrendingTitle,
-  TrendingWrapper,
+  TrendingWrapper
 } from "@/styles/workOnline/trendingNews-styles";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import Image from "next/image";
@@ -49,20 +49,20 @@ const newsData: NewsItem[] = [
     icon: "/NG.svg",
     category: "Nairobi Gossip",
     time: "1min",
-    text: "Kenyan Prince flaunts Millions of Cash in his Mansion, Says Forex Trading is King",
+    text: "Kenyan Prince flaunts Millions of Cash in his Mansion, Says Forex Trading is King"
   },
   {
     icon: "/KQ.svg",
     category: "Kenyans.co.ke",
     time: "23min",
-    text: "Popular DJ reveals secrets to his success in the music industry",
+    text: "Popular DJ reveals secrets to his success in the music industry"
   },
   {
     icon: "/NN.svg",
     category: "Nairobi News",
     time: "30min",
-    text: "Local artist makes it big internationally, shares inspiring story",
-  },
+    text: "Local artist makes it big internationally, shares inspiring story"
+  }
 ];
 
 const TrendingNews: React.FC = () => {
