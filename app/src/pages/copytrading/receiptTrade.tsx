@@ -112,7 +112,7 @@ const ReceiptTrade = () => {
 
   const calculateAvailableBalance = () => {
     const aum = walletBalance?.fiatWallet?.balance || 0;
-    const utilizedAmount = typeof amount === 'string' ? parseFloat(amount) : 0;
+    const utilizedAmount = typeof amount === "string" ? parseFloat(amount) : 0;
     return aum - utilizedAmount;
   };
 
@@ -121,6 +121,8 @@ const ReceiptTrade = () => {
       <OurProTradersWrapper
         sx={{
           position: "relative",
+          height: "100%",
+          padding: "0 0 2rem 0",
         }}
       >
         <ProTraderCard>
@@ -172,7 +174,7 @@ const ReceiptTrade = () => {
                   fontFamily: "Montserrat",
                 }}
               >
-                {walletBalance.fiatWallet.balance} USD
+                {walletBalance?.fiatWallet?.balance} USD
               </Box>
             </FlexRowItems>
           </Box>
@@ -353,7 +355,7 @@ const ReceiptTrade = () => {
                       color: "#28A470",
                     }}
                   >
-                 {calculateAvailableBalance()} USD
+                    {calculateAvailableBalance()} USD
                   </span>
                 </FlexColumnItems>
 
