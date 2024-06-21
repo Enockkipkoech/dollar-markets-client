@@ -14,5 +14,6 @@ export const Wrapper = styled(Box)(() => ({
   },
   "@media (max-width: 599px)": {
     width: "100vw",
+    
   },
 }));
