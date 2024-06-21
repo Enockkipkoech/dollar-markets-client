@@ -25,10 +25,10 @@ const newsData = [
     subtitlePadding: { padding: "10px 0" },
   },
   {
-    backgroundImage: "/money.png",
+    backgroundImage: "/TukoPic.png",
     newsSubtitle: "Tuko.co.ke",
     newsSubtitleTime: "3d",
-    mainNews: "20 trustworthy online money making sites in Kenya in 2022",
+    mainNews: "Kenyan Prince flaunts Millions of Cash in his Mansion, Says Forex Trading is King",
     textColor: "#fff",
     padding: { padding: "20px" },
     subtitlePadding: { padding: "10px 0" },
