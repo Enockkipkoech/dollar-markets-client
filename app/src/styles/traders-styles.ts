@@ -4,7 +4,6 @@ export const OurProTradersWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   height: "calc(100% )",
-  padding: "10px",
   fontFamily: "Montserrat",
   background: "#131316",
 
@@ -41,7 +40,6 @@ export const OurProTradersWrapper = styled(Box)(() => ({
 export const ProTraderCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  padding: "20px 0",
   fontFamily: "Inter",
 
   ".trader": {
