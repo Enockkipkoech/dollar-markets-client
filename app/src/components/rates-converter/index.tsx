@@ -87,7 +87,7 @@ const numberWithCommas = (x: string) => {
 };
 
 const RatesCardComponent = () => {
-  const theme = useTheme()
+  const theme = useTheme();
   const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
   const [cryptoInputAmount, setCryptoInputAmount] = useState("1");
   const [activeRateType, setActiveRateType] = useState("dollar");
@@ -314,12 +314,12 @@ const RatesCardComponent = () => {
                       : "",
                 }}
               >
-                <span className="span">{currency}</span>
+                <span className="span">{currency} </span>
                 {currencyInputAmount.trim() !== ""
                   ? (function () {
                       const formattedValue = Number(
                         formattedCurrencyRateValue()
-                      ).toFixed(5);
+                      ).toFixed(3);
                       return formattedValue.length > 15
                         ? Number(formattedValue).toExponential(2)
                         : formattedValue;
@@ -355,7 +355,7 @@ const RatesCardComponent = () => {
                   Number(currencyInputAmount) <= 0
                     ? "1px solid red"
                     : `1px solid ${theme.palette.inputBackground.default}`,
-                background: theme.palette.inputBackground.default
+                background: theme.palette.inputBackground.default,
               }}
             />
           </RatesInput>
@@ -365,7 +365,7 @@ const RatesCardComponent = () => {
             sx={{
               //row-reverse
               background: theme.palette.inputBackground.default,
-              border:`1px solid ${theme.palette.inputBackground.default}`,
+              border: `1px solid ${theme.palette.inputBackground.default}`,
               flexDirection:
                 activeRateType === "dollar" ? "row" : "row-reverse !important",
             }}
@@ -403,11 +403,11 @@ const RatesCardComponent = () => {
                       : Number(getFormattedCryptoRateValue())
                           .toFixed(2)
                           .toString().length > 8
-                      ? "22px"
+                      ? ""
                       : "",
                 }}
               >
-                <span>{currency1}</span>
+                <span>{currency1} </span>
                 <>
                   {cryptoInputAmount.trim() !== "" ? (
                     <>
@@ -444,12 +444,15 @@ const RatesCardComponent = () => {
                   Number(cryptoInputAmount) <= 0
                     ? "1px solid red"
                     : "",
+                background: theme.palette.inputBackground.default,
               }}
             />
           </RatesInput>
           <Box
             className="rates-token-switcher"
             sx={{
+              background: theme.palette.inputBackground.default,
+              border: `1px solid ${theme.palette.inputBackground.default}`,
               flexDirection:
                 activeCryptoRateType === "crypto"
                   ? "row"

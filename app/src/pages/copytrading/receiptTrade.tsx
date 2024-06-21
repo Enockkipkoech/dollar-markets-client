@@ -57,7 +57,6 @@ const ReceiptTrade = () => {
   };
 
   useEffect(() => {
-    // Retrieve the remaining time from localStorage if available
     const storedTimeRemaining = localStorage.getItem("countdownTime");
 
     if (storedTimeRemaining) {
@@ -67,28 +66,26 @@ const ReceiptTrade = () => {
       localStorage.setItem("countdownTime", lockPeriodInSeconds.toString());
     }
 
-    // Start countdown timer if time remaining is greater than 0
     if (timeRemaining > 0) {
       const timer = setInterval(() => {
         setTimeRemaining((prevTime) => {
           if (prevTime <= 0) {
             clearInterval(timer);
-            setShowRedButton(true);
-            localStorage.removeItem("countdownTime"); // Clear localStorage when countdown expires
+            setShowRedButton(true); // Only show the button when countdown finishes
+            localStorage.removeItem("countdownTime");
             return 0;
           }
           const newTime = prevTime - 1;
-          localStorage.setItem("countdownTime", newTime.toString()); // Update localStorage with new countdown value
+          localStorage.setItem("countdownTime", newTime.toString());
           return newTime;
         });
       }, 1000);
 
-      return () => clearInterval(timer); // Cleanup function to clear interval on component unmount
+      return () => clearInterval(timer);
     } else {
-      setShowRedButton(true);
+      setShowRedButton(false); // Initially hide the button if there's no countdown
     }
   }, [lockPeriodInSeconds]);
-
   // Function to format the time remaining into days, hours, minutes, and seconds
   const formatTime = (seconds) => {
     if (seconds <= 0) {
@@ -435,7 +432,7 @@ const ReceiptTrade = () => {
             </Box>
           </Box>
         </TraderSinglePermance>
-        {showRedButton && (
+        {showRedButton && timeRemaining <= 0 && (
           <RedButton
             sx={{
               position: "fixed",

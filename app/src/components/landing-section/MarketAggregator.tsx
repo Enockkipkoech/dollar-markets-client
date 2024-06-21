@@ -530,7 +530,7 @@ const TableContent: React.FC<TableContentProps> = ({
             alignItems: "flex-start",
             height: "120px",
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #1018280D 99.37%)",
+              "background: linear-gradient(179.59deg, rgba(9, 9, 12, 0.8) 0.35%, #0A0707 99.65%)",
             borderRadius: "0px 0px 8px 8px"
           }}
         >
