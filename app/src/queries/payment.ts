@@ -25,6 +25,19 @@ export const GET_FIAT_WALLET_QUERY = gql`
   }
 `;
 
+export const WALLET_BALANCE = gql`
+  query FiatWallet {
+    fiatWallet {
+      id
+      userId
+      fiatId
+      balance
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
 export const FIAT_TRANSACTION_QUERY = gql`
   query FiatTransactions(
     $where: FiatTransactionWhereInput
