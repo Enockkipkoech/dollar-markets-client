@@ -216,7 +216,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
               onClick={() => handleAuthUser()}
             >
               {authUserLoading ? (
-                <CircularProgress sx={{ color: "#0063F5" }} />
+                <CircularProgress
+                  sx={{ color: theme.palette.inputBackground.default }}
+                />
               ) : (
                 <>send otp</>
               )}
@@ -224,9 +226,11 @@ const OtpModal: React.FC<OtpModalProps> = ({
           </Box>
           {isOtpSent ? (
             <>
-              <FormLabel style={{ marginTop: "30px" }}>
+              <label
+                style={{ marginTop: "30px", color: theme.palette.primary.main }}
+              >
                 We&apos;ve sent a OTP to your number.
-              </FormLabel>
+              </label>
               <Container sx={{ width: "100%" }}>
                 {[...Array(6)].map((_, index) => (
                   <CharacterInput

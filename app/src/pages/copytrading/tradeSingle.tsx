@@ -98,6 +98,7 @@ const TraderSingle = () => {
           padding: "10px 25x",
           position: "relative",
           width: "100%",
+          height: "100vh",
         }}
       >
         <Box
@@ -254,7 +255,7 @@ const TraderSingle = () => {
                     fontWeight: "400",
                   }}
                 >
-                  Select Items to Copy
+                  Items to Copy
                 </label>
                 <select
                   id="select-items"
@@ -280,14 +281,8 @@ const TraderSingle = () => {
                     backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
-                  <option value="1" id="options">
-                    1 vs 1
-                  </option>
-                  <option value="3" id="options">
-                    3 times
-                  </option>
-                  <option value="5" id="options">
-                    5 times
+                  <option value="crypto" id="options">
+                    Crypto Currencies
                   </option>
                 </select>
               </FlexColumnItems>
@@ -413,7 +408,7 @@ const TraderSingle = () => {
                   }}
                 >
                   <option value="1x" id="options">
-                    1x
+                    Trade 1 for 1
                   </option>
                   <option value="3x" id="options">
                     3x
