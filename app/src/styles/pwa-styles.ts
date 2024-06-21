@@ -73,6 +73,7 @@ export const MoneyCard = styled(Box)(({theme}) => ({
   // minWidth: "375px",
   width: "auto",
   height: "155px",
+
 }));
 
 export const ProfileCard = styled(Box)(() => ({
