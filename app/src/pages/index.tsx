@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useRef, useState, useEffect } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   CarouselContainer,
@@ -13,6 +13,7 @@ import { Box } from "@mui/material";
 import PWAPage from "@/components/pwaHome";
 import RatesCardComponent from "@/components/rates-converter";
 import AuthCard from "@/components/AuthCard";
+import { useRouter } from "next/router";
 
 interface dataProps {
   imgSrc: string;
@@ -81,6 +82,8 @@ const PWAHome = () => {
       </CarouselCustomDotsContainer>
     );
   };
+
+ 
 
   return (
     <DefaultLayout>

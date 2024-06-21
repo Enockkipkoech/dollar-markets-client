@@ -4,7 +4,7 @@ import {
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo
+  TimeTypo,
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -22,7 +22,7 @@ import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
   GET_RATE_PROVIDERS,
-  SUBSCRIPTION_PLAN
+  SUBSCRIPTION_PLAN,
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import Skeletone from "./skeletone";
@@ -31,7 +31,7 @@ import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthProvider";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-
+import { useTheme } from "@mui/material/styles";
 interface RateCategory {
   id: number;
   name: string;
@@ -60,38 +60,37 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
   >(null);
-
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
   const {
     data: rateCategories,
     loading: loadingCategories,
-    error: errorCategories
+    error: errorCategories,
   } = useQuery(GET_RATE_CATEGORIES);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates
+    error: errorRates,
   } = useQuery(GET_RATES_BY_CATEGORY, {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null
+    skip: activeRateCategoryId === null,
   });
 
   const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
     GET_RATE_PROVIDERS,
     {
       variables: { rateCategoryId: activeRateCategoryId },
-      skip: activeRateCategoryId === null
+      skip: activeRateCategoryId === null,
     }
   );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
   ];
 
   useEffect(() => {
@@ -152,7 +151,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const CategoryMenu: React.FC<CategoryMenuProps> = ({
     categories,
     selectedCategory,
-    handleCategoryChange
+    handleCategoryChange,
   }) => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -166,17 +165,17 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
 
     const handleMenuItemClick = (category: string) => {
       handleCategoryChange({
-        target: { value: category }
+        target: { value: category },
       } as ChangeEvent<HTMLSelectElement>);
       handleClose();
     };
-
     return (
       <div>
         <Button
           aria-controls="category-menu"
           aria-haspopup="true"
           onClick={handleClick}
+          endIcon={<KeyboardArrowDownIcon />}
           sx={{
             borderRadius: "5px",
             display: "flex",
@@ -186,13 +185,10 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             color: "#6C6C6C",
             fontSize: "10px",
             border: "1px solid gray",
-            padding: "2px"
+            padding: "2px",
           }}
         >
           {selectedCategory}
-          <Box>
-            <KeyboardArrowDownIcon />
-          </Box>
         </Button>
         <Menu
           id="category-menu"
@@ -209,7 +205,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                 fontWeight: "500",
                 color: "#6C6C6C",
                 minHeight: "20px",
-                lineHeight: "24px"
+                lineHeight: "24px",
               }}
               key={category.id}
               onClick={() => handleMenuItemClick(category.name)}
@@ -235,7 +231,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             {Data.map((item) => (
@@ -271,8 +267,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none"
-            }
+              display: "none",
+            },
           }}
         >
           {activeTab && (
@@ -295,26 +291,26 @@ interface TableContentProps {
 }
 
 export const commonCellStyle = {
-  color: "#0063F5",
+  color: "#647082",
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px"
+  gap: "2px",
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry
+  activeCountry,
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
-
+  const theme = useTheme();
   const router = useRouter();
 
   const {
     data: subsPlan,
     error: error,
-    refetch: refetchingPlan
+    refetch: refetchingPlan,
   } = useQuery(SUBSCRIPTION_PLAN);
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(parseInt(timestamp));
@@ -324,14 +320,14 @@ const TableContent: React.FC<TableContentProps> = ({
   const {
     loading: currentUserLoading,
     refetch: refetchCurrentUser,
-    data: currentUserData
+    data: currentUserData,
   } = useQuery(GET_CURRENT_USER_QUERY, {
-    variables: {}
+    variables: {},
   });
   const user = useAuth();
 
   function findActivePlan() {
-    let data = currentUserData?.currentUser.Subscription;
+    let data = currentUserData?.currentUser?.Subscription;
     const activePlan = data?.find((plan) => plan.isActive === true);
     return activePlan || null;
   }
@@ -341,13 +337,13 @@ const TableContent: React.FC<TableContentProps> = ({
       setIsSubscribed(findActivePlan()?.isActive === true);
     }, 1000);
     return () => clearInterval(interval);
-  }, [currentUserData?.currentUser.Subscription, findActivePlan()]);
+  }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF"
+      rwanda: "RWF",
     };
     return countryCodes[countryName] || null;
   };
@@ -387,7 +383,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
+                <Box sx={{ width: "70px", color:"#647082"}}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -464,7 +460,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px"
+                        width: "100px",
                       }}
                     >
                       {row.name}
@@ -475,7 +471,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -485,7 +481,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -495,7 +491,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && row.rates[0].monthlyChange}%
@@ -504,7 +500,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src="/traders/graphs.svg"
                       alt="icon"
-                      style={{ color: "#0063F5" }}
+                      style={{ color: "#647082" }}
                       height={30}
                       width={70}
                     />
@@ -514,7 +510,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px"
+                      width: "100px",
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
@@ -534,7 +530,7 @@ const TableContent: React.FC<TableContentProps> = ({
             alignItems: "flex-start",
             height: "120px",
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
+              "background: linear-gradient(179.59deg, rgba(9, 9, 12, 0.8) 0.35%, #0A0707 99.65%)",
             borderRadius: "0px 0px 8px 8px"
           }}
         >
@@ -544,12 +540,12 @@ const TableContent: React.FC<TableContentProps> = ({
             onClick={handleSubscribe}
             sx={{
               padding: "10px 20px",
-              backgroundColor: "#0063F5",
-              color: "#fff",
+              backgroundColor: theme.palette.secondary.main,
+              color: theme.palette.inputBackground.default,
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
-              textDecoration: "uppercase"
+              textDecoration: "uppercase",
             }}
           >
             Subscribe to see more
@@ -567,3 +563,4 @@ interface CategoryMenuProps {
 }
 
 export default MarketAggregator;
+

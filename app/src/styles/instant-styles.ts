@@ -65,9 +65,11 @@ export const BuySellTabsWrapper = styled(Box)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   gap: "10px",
-  border: "0.5px solid #000000",
-  width: "134px",
-  height: "42px",
+  // border: "0.5px solid #000000",
+  background: "#18181C",
+  // width: "191px",
+  width: "fit-content",
+  height: "44px",
   borderRadius: "4px",
   marginTop: "15px",
   padding: "0 5px",
@@ -76,17 +78,17 @@ export const BuySellTabsWrapper = styled(Box)(() => ({
 export const BuySellTab = styled(Button)(() => ({
   borderRadius: "5px",
   cursor: "pointer",
-  color: "#707070",
-  minWidth: "50px",
-  height: "30px",
+  color: "#FFFFFF", //"#707070",
+  minWidth: "88px",
+  height: "36px",
   textTransform: "none",
   fontFamily: "Montserrat",
   fontSize: "16px",
   fontWeight: "400",
 
   "&.active": {
-    background: "#D3D3D3",
-    color: "#707070",
+    background: "#26262C", //"#D3D3D3"
+    color: "#FFFFFF", //"#707070",
   },
 }));
 
@@ -97,7 +99,7 @@ export const ItemsSelectBox = styled(Box)(() => ({
   alignItems: "center",
   width: "100%",
   height: "59px",
-  background: "#FFFFFF",
+  background: "#18181C", //"#FFFFFF",
   marginTop: "15px",
   border: "1px solid #8282821A",
   boxShadow: "0px 2px 114px 0px #0000000D",
@@ -112,8 +114,9 @@ export const AdContainer = styled(Box)(() => ({
   overflowY: "auto",
   marginTop: "10px",
   gap: "10px",
-  height: "calc(100vh - 300px)",
+  height: "calc(100vh - 380px)",
   padding: "10px 0",
+  // background:"blue",
   h2: {
     fontFamily: "Montserrat",
     fontSize: "10px",
@@ -128,7 +131,7 @@ export const AdContainer = styled(Box)(() => ({
 export const AdCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  background: "#FFFFFF",
+  background: "#18181C", //"#FFFFFF",
   width: "100%",
   // minHeight: "124px",
   height: "auto",
@@ -150,7 +153,7 @@ export const AdCard = styled(Box)(() => ({
   },
   header: {
     fontFamily: "Roboto",
-    color: "#242424",
+    color: "#FFFFFF", //"#242424",
     fontSize: "14px",
   },
 
@@ -192,7 +195,7 @@ export const AdCard = styled(Box)(() => ({
     fontFamily: "Montserrat",
     fontSize: "14px",
     fontWeight: "600",
-    color: "#242424",
+    color: "#FFFFFF", //"#242424",
   },
   ".grayFade": {
     fontFamily: "Montserrat",
@@ -201,7 +204,7 @@ export const AdCard = styled(Box)(() => ({
     color: "#707070",
     marginRight: "5px",
     span: {
-      color: "#242424",
+      color: "#FFFFFF", //"#242424",
       fontWeight: "500",
     },
   },
@@ -220,7 +223,7 @@ export const BuySellBtn = styled(Button)(() => ({
   transition: "all 0.3s ease-in-out",
 }));
 
-export const OrderCreatedContainer = styled(Box)(() => ({
+export const OrderCreatedContainer = styled(Box)(({ theme }) => ({
   position: "relative",
   top: "0",
   display: "flex",
@@ -237,33 +240,37 @@ export const OrderCreatedContainer = styled(Box)(() => ({
       fontFamily: "Montserrat",
       fontSize: "14px",
       fontWeight: "400",
-      color: "#000E08",
+      color:
+        theme.palette.mode === "dark" ? theme.palette.primary.main : "#000E08",
     },
     h6: {
       fontFamily: "Montserrat",
       fontSize: "10px",
       fontWeight: "400",
-      color: "#797C7B",
+      color:
+        theme.palette.mode === "dark" ? theme.palette.primary.main : "#797C7B",
     },
   },
   ".orderTitle": {
     fontFamily: "Montserrat",
     fontSize: "14px",
     fontWeight: "600",
-    color: "#242424",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#242424",
   },
   ".payWithin": {
     fontFamily: "Roboto",
     fontSize: "12px",
     fontWeight: "500",
-    color: "#000E08",
     textAlign: "end",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#000E08",
   },
   ".timeLeft": {
     fontFamily: "Roboto",
     fontSize: "12px",
     fontWeight: "500",
-    color: "#5474FD",
+    color: theme.palette.secondary.main,
     textAlign: "end",
     marginTop: "5px",
   },
@@ -271,7 +278,8 @@ export const OrderCreatedContainer = styled(Box)(() => ({
     fontFamily: "Montserrat",
     fontSize: "12px",
     fontWeight: "600",
-    color: "#242424",
+    color:
+      theme.palette.mode === "dark" ? theme.palette.primary.main : "#242424",
   },
   ".desc": {
     fontFamily: "Montserrat",
@@ -317,5 +325,30 @@ export const ToChatBtn = styled(Button)(() => ({
 
   ":hover": {
     background: "#F2F7FB",
+  },
+}));
+
+export const GetListedBox = styled(Box)(() => ({
+  display: "flex",
+  padding: "10px",
+  background: "#18181C",
+  width: "100%",
+  borderRadius: "8px",
+}));
+
+export const GetListedBtn = styled(Button)(() => ({
+  textTransform: "none",
+  background: "#1C1C21",
+  color: "#575B66",
+  fontFamily: "DM Sans",
+  borderRadius: "2px",
+  width: "100%",
+  svg: {
+    color: "#575B66",
+    height: "15px",
+    weight: "15px",
+  },
+  ":hover": {
+    background: "#1C1C21",
   },
 }));
