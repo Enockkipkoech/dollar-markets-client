@@ -1,4 +1,4 @@
-import React, { ChangeEvent, use, useEffect, useState } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 import {
   CountryBtn,
   FlexRow,
@@ -14,7 +14,9 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, FormControl, NativeSelect } from "@mui/material";
+import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
 import Image from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
@@ -28,7 +30,8 @@ import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthProvider";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
-
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { useTheme } from "@mui/material/styles";
 interface RateCategory {
   id: number;
   name: string;
@@ -57,7 +60,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
   >(null);
-
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
@@ -146,6 +148,76 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     return `${hours}:${minutes}`;
   }
 
+  const CategoryMenu: React.FC<CategoryMenuProps> = ({
+    categories,
+    selectedCategory,
+    handleCategoryChange,
+  }) => {
+    const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+      setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+      setAnchorEl(null);
+    };
+
+    const handleMenuItemClick = (category: string) => {
+      handleCategoryChange({
+        target: { value: category },
+      } as ChangeEvent<HTMLSelectElement>);
+      handleClose();
+    };
+    return (
+      <div>
+        <Button
+          aria-controls="category-menu"
+          aria-haspopup="true"
+          onClick={handleClick}
+          endIcon={<KeyboardArrowDownIcon />}
+          sx={{
+            borderRadius: "5px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily: "Inter",
+            color: "#6C6C6C",
+            fontSize: "10px",
+            border: "1px solid gray",
+            padding: "2px",
+          }}
+        >
+          {selectedCategory}
+        </Button>
+        <Menu
+          id="category-menu"
+          anchorEl={anchorEl}
+          keepMounted
+          open={Boolean(anchorEl)}
+          onClose={handleClose}
+        >
+          {categories.map((category) => (
+            <MenuItem
+              sx={{
+                fontSize: "12px",
+                fontFamily: "Inter",
+                fontWeight: "500",
+                color: "#6C6C6C",
+                minHeight: "20px",
+                lineHeight: "24px",
+              }}
+              key={category.id}
+              onClick={() => handleMenuItemClick(category.name)}
+            >
+              {category.name}
+            </MenuItem>
+          ))}
+        </Menu>
+      </div>
+    );
+  };
+
   return (
     <>
       <FlexRow style={{ marginTop: "20px" }}>
@@ -182,42 +254,12 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               </CountryBtn>
             ))}
           </Box>
-          <Box sx={{ minWidth: 30, textAlign: "center" }}>
-            <FormControl fullWidth>
-              <NativeSelect
-                value={selectedCategory}
-                onChange={handleCategoryChange}
-                inputProps={{
-                  name: "category",
-                  id: "category-native",
-                }}
-                sx={{
-                  borderRadius: "5px",
-                  width: "120px",
-                  fontFamily: "Inter",
-                  paddingLeft: "3px",
-                  fontSize: "13px",
-                }}
-              >
-                {categories ? (
-                  categories.map((rateCategory: any) => {
-                    return (
-                      <option
-                        key={rateCategory.id}
-                        value={rateCategory.name}
-                        style={{
-                          borderRadius: "3px",
-                        }}
-                      >
-                        {rateCategory.name}
-                      </option>
-                    );
-                  })
-                ) : (
-                  <option value={1}>Category</option>
-                )}
-              </NativeSelect>
-            </FormControl>
+          <Box sx={{ minWidth: 50, textAlign: "center" }}>
+            <CategoryMenu
+              categories={categories}
+              selectedCategory={selectedCategory}
+              handleCategoryChange={handleCategoryChange}
+            />
           </Box>
         </FlexRow>
         <Box
@@ -249,7 +291,7 @@ interface TableContentProps {
 }
 
 export const commonCellStyle = {
-  color: "#0063F5",
+  color: "#647082",
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
@@ -262,7 +304,7 @@ const TableContent: React.FC<TableContentProps> = ({
   activeCountry,
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
-
+  const theme = useTheme();
   const router = useRouter();
 
   const {
@@ -283,28 +325,19 @@ const TableContent: React.FC<TableContentProps> = ({
     variables: {},
   });
   const user = useAuth();
-  // console.log("user3", currentUserData.currentUser.Subscription);
 
   function findActivePlan() {
-    let data = currentUserData?.currentUser.Subscription;
-    // Use find to locate the first element where isActive is true
+    let data = currentUserData?.currentUser?.Subscription;
     const activePlan = data?.find((plan) => plan.isActive === true);
-
-    // Check if an active plan was found, otherwise return null
     return activePlan || null;
   }
 
-  console.log("findActivePlan", findActivePlan());
-
-  //refecthing the subscription plan, afeter every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsSubscribed(
-        findActivePlan()?.isActive === true
-      );
+      setIsSubscribed(findActivePlan()?.isActive === true);
     }, 1000);
     return () => clearInterval(interval);
-  }, [ currentUserData?.currentUser.Subscription, findActivePlan()]);
+  }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
@@ -317,7 +350,6 @@ const TableContent: React.FC<TableContentProps> = ({
   const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
-    // Filter based on active country code
     return !isSubscribed
       ? hasCurrencyCode &&
           hasCurrencyCode === getCountryCode(activeCountry) &&
@@ -328,7 +360,6 @@ const TableContent: React.FC<TableContentProps> = ({
   });
 
   const handleSubscribe = () => {
-    // setIsSubscribed(true);
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
@@ -352,7 +383,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px" }}>
+                <Box sx={{ width: "70px", color:"#647082"}}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -469,7 +500,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     <Image
                       src="/traders/graphs.svg"
                       alt="icon"
-                      style={{ color: "#0063F5" }}
+                      style={{ color: "#647082" }}
                       height={30}
                       width={70}
                     />
@@ -499,8 +530,8 @@ const TableContent: React.FC<TableContentProps> = ({
             alignItems: "flex-start",
             height: "120px",
             background:
-              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #001F4D 99.37%)",
-            borderRadius: "0px 0px 8px 8px",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0) 10.07%, rgba(0, 31, 77, 0.35) 69.12%, #1018280D 99.37%)",
+            borderRadius: "0px 0px 8px 8px"
           }}
         >
           <Button
@@ -509,8 +540,8 @@ const TableContent: React.FC<TableContentProps> = ({
             onClick={handleSubscribe}
             sx={{
               padding: "10px 20px",
-              backgroundColor: "#0063F5",
-              color: "#fff",
+              backgroundColor: theme.palette.secondary.main,
+              color: theme.palette.inputBackground.default,
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
@@ -525,4 +556,11 @@ const TableContent: React.FC<TableContentProps> = ({
   );
 };
 
+interface CategoryMenuProps {
+  categories: RateCategory[];
+  selectedCategory: string;
+  handleCategoryChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+}
+
 export default MarketAggregator;
+

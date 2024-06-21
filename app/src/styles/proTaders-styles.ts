@@ -29,8 +29,8 @@ export const ProBox = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   padding: "10px 1px",
-  boxShadow: "0 5px 9px rgba(100, 250, 0, 0.2)",
   borderRadius: "10px",
+  background: "#18181C",
 }));
 
 export const ProCard = styled(Box)(() => ({
@@ -51,10 +51,13 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
   borderRadius: "8px",
   overflow: "hidden",
   width: 50,
   height: 50,
+  background: "rgba(255, 203, 102, 0.15)",
 }));
 
 export const CardSubSection = styled(Box)(() => ({
@@ -71,6 +74,7 @@ export const ProSubTitle = styled(Box)(() => ({
   lineHeight: "20.83px",
   letterSpacing: "-2%",
   color: "#fff",
+  width: "100%",
 }));
 
 export const CardValue = styled(Box)(() => ({
@@ -99,20 +103,20 @@ export const ProBtn = styled(Box)(() => ({
   padding: "10px 2.8rem",
   display: "flex",
   justifyContent: "center",
-  alignItems: "center"
+  alignItems: "center",
 }));
 
 export const RateCard = styled(Box)(() => ({
   padding: "2px 10px",
   display: "flex",
   flexDirection: "column",
-  gap: '1rem'
+  gap: "1rem",
 }));
 
 export const GraphRate = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "8px"
+  gap: "8px",
 }));
 
 export const GraphData = styled(Box)(() => ({
@@ -125,9 +129,9 @@ export const GraphValues = styled(Box)(() => ({
   fontSize: "11px",
   fontWeight: 400,
   gap: "5px",
-  padding: "2px 3px",
+  padding: "2px 0",
   justifyContent: "center",
-  alignItems: "center"
+  alignItems: "center",
 }));
 
 export const GraphValue = styled(Box)(() => ({

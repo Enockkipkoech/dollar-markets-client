@@ -38,7 +38,9 @@ const BtnStyles = {
 
 //input to display numbers with commas
 export const numberWithCommas = (x: string) => {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const parts = x.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".");
 };
 
 const YouWillReceive = ({ usdt }: { usdt: number }) => {

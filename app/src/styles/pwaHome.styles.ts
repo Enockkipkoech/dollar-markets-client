@@ -80,12 +80,12 @@ export const RatesInput = styled(Box)(() => ({
   },
 }));
 
-export const RatesCard = styled(Box)(() => ({
+export const RatesCard = styled(Box)(({theme}) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  background: "#fff",
+  background: theme.palette?.cardBg?.main,
   width: "100%",
   minWidth: "100%",
   minHeight: "192px",
@@ -113,7 +113,7 @@ export const RatesCard = styled(Box)(() => ({
 
   h2: {
     fontFamily: "Montserrat",
-    fontSize: "30px", //40px
+    fontSize: "25px",
     fontWeight: "500",
     color: "#2752E7",
     width: "200px",
@@ -125,8 +125,10 @@ export const RatesCard = styled(Box)(() => ({
     },
 
     span: {
-      fontSize: "18px", //24px
+      fontSize: "14px",
       fontWeight: "400",
+      marginTop: "5px",
+      marginRight: "5px",
     },
   },
 
@@ -145,7 +147,6 @@ export const RatesCard = styled(Box)(() => ({
     alignItems: "center",
     justifyContent: "space-between",
     height: "49px",
-    border: "1px solid #CFCFCF",
     width: "100%",
     borderRadius: "10px",
     marginTop: "15px",
@@ -168,7 +169,7 @@ export const CarouselContainer = styled(Box)(() => ({
 }));
 
 interface CarouselItemProps {
-  backgroundImage: string;
+  backgroundImage?: string;
 }
 
 export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({
