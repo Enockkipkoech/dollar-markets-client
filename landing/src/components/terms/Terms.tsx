@@ -261,7 +261,7 @@ const Terms = () => {
               }}
             >
               <br />
-              Our Service is provided 'as is' without any warranties. We do not
+              Our Service is provided &apos;as is&apos; without any warranties. We do not
               guarantee the accuracy or completeness of the information on our
               website
             </span>
