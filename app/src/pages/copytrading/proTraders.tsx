@@ -256,8 +256,8 @@ const ProTraders = () => {
                     <Box>
                       <Image
                         src={trader.graphImage}
-                        height={50}
-                        width={170}
+                        height={30}
+                        width={100}
                         alt="graph"
                       />
                     </Box>

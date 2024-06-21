@@ -6,7 +6,7 @@ export const ProContainer = styled(Box)(() => ({
   height: "100%",
   justifyContent: "center",
   alignItems: "center",
-  padding: "1rem 0",
+  padding: "10px 0 2rem 0",
   fontFamily: "Montserrat",
   background: "#131316",
 }));
