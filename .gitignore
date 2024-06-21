@@ -1,40 +1,136 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+
+
+landing/node_modules
+landing-old/node_modules
+app/node_modules
+
+
+
+### app/.gitignore
+
 # dependencies
-/node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
+app/node_modules
+app/.pnp
+app/.pnp.js
+app/.yarn/install-state.gz
 
 # testing
-/coverage
+app/coverage
 
 # next.js
-/.next/
-/out/
+app/.next/
+app/out/
 
 # production
-/build
+app/build
 
 # misc
-.DS_Store
-*.pem
+app/.DS_Store
+app/*.pem
 
 # debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-yarn.lock
+app/npm-debug.log*
+app/yarn-debug.log*
+app/yarn-error.log*
+app/yarn.lock
 
 # local env files
-.env*.local
-.env
+app/.env*.local
+app/.env
 # vercel
-.vercel
+app/.vercel
 
 # typescript
-*.tsbuildinfo
-next-env.d.ts
+app/*.tsbuildinfo
+app/next-env.d.ts
 
 # Local Netlify folder
-.netlify
+app/.netlify
+
+
+
+### landing/.gitignore
+# dependencies
+
+landing/node_modules
+landing/.pnp
+landing/.pnp.js
+landing/.yarn/install-state.gz
+
+# testing
+landing/coverage
+
+# next.js
+landing/.next/
+landing/out/
+
+# production
+landing/build
+
+# misc
+landing/.DS_Store
+landing/*.pem
+
+# debug
+landing/npm-debug.log*
+landing/yarn-debug.log*
+landing/yarn-error.log*
+landing/yarn.lock
+
+# local env files
+landing/.env*.local
+landing/.env
+# vercel
+landing/.vercel
+
+# typescript
+landing/*.tsbuildinfo
+landing/next-env.d.ts
+
+# Local Netlify folder
+landing/.netlify
+
+
+### landing-old/.gitignore
+
+# dependencies
+
+landing-old/node_modules
+landing-old/.pnp
+landing-old/.pnp.js
+landing-old/.yarn/install-state.gz
+
+# testing
+landing-old/coverage
+
+# next.js
+landing-old/.next/
+landing-old/out/
+
+# production
+landing-old/build
+
+# misc
+landing-old/.DS_Store
+landing-old/*.pem
+
+# debug
+landing-old/npm-debug.log*
+landing-old/yarn-debug.log*
+landing-old/yarn-error.log*
+landing-old/yarn.lock
+
+# local env files
+landing-old/.env*.local
+landing-old/.env
+# vercel
+landing-old/.vercel
+
+# typescript
+landing-old/*.tsbuildinfo
+landing-old/next-env.d.ts
+
+# Local Netlify folder
+landing-old/.netlify

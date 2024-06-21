@@ -299,7 +299,7 @@ const Topup = () => {
               gap: "10px",
               height: "200px",
               "*": {
-                color: "#415156",
+                color: theme.palette.primary.main,
                 fontFamily: "Inter",
               },
               input: {
@@ -310,6 +310,10 @@ const Topup = () => {
                 outline: "none",
                 fontSize: "22px",
                 fontWeight: "700",
+                color: theme.palette.primary.main,
+                "::placeholder": {
+                  color: theme.palette.primary.main,
+                },
               },
               label: {
                 fontSize: "10px",
@@ -335,7 +339,7 @@ const Topup = () => {
               alignItems: "center",
               border: "1px solid #00000013",
               marginBottom: "0px",
-              boxShadow: "0px 2px 4px 0px #00000013",
+              boxShadow: `0px 2px 4px 0px ${theme.palette.cardBorder.default}`,
               borderRadius: "5px",
             }}
             onClick={toggleSelectModal}
@@ -346,7 +350,7 @@ const Topup = () => {
                   fontFamily: "Montserrat",
                   fontSize: "12px",
                   fontWeight: "600",
-                  color: "#415156",
+                  color: theme.palette.primary.main,
                 }}
               >
                 {selectedPaymentMethod === ""
