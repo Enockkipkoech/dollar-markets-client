@@ -24,17 +24,17 @@ const Skeletone = () => {
               gap: "5px"
             }}
           >
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
           </Box>
-          <Box sx={{ width: "30%", height: 30, backgroundColor: "#f2f2f2" }}>
+          <Box sx={{ width: "30%", height: 30, backgroundColor: "#232329" }}>
             <Skeleton />
           </Box>
         </FlexRow>
@@ -48,17 +48,17 @@ const Skeletone = () => {
             }}
           >
             {/* Skeleton for Country Tabs */}
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
           </Box>
-          <Box sx={{ width: "30%", height: 30, backgroundColor: "#f2f2f2" }}>
+          <Box sx={{ width: "30%", height: 30, backgroundColor: "#232329" }}>
             <Skeleton />
           </Box>
         </FlexRow>
@@ -71,17 +71,17 @@ const Skeletone = () => {
               gap: "5px"
             }}
           >
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
           </Box>
-          <Box sx={{ width: "30%", height: 30, backgroundColor: "#f2f2f2" }}>
+          <Box sx={{ width: "30%", height: 30, backgroundColor: "#232329" }}>
             <Skeleton />
           </Box>
         </FlexRow>
@@ -94,17 +94,17 @@ const Skeletone = () => {
               gap: "5px"
             }}
           >
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
-            <Box sx={{ width: "100%", height: 30, backgroundColor: "#f2f2f2" }}>
+            <Box sx={{ width: "100%", height: 30, backgroundColor: "#232329" }}>
               <Skeleton />
             </Box>
           </Box>
-          <Box sx={{ width: "30%", height: 30, backgroundColor: "#f2f2f2" }}>
+          <Box sx={{ width: "30%", height: 30, backgroundColor: "#232329" }}>
             <Skeleton />
           </Box>
         </FlexRow>
