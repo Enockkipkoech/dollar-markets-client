@@ -230,17 +230,14 @@ const ProTraders = () => {
                               background: "#232329",
                             }}
                           >
-                            <option value="" disabled id="options">
+                            <option value="30" disabled id="options">
+                              30 days
+                            </option>
+                            <option value="60" id="options">
+                              60 days
+                            </option>
+                            <option value="90" id="options">
                               90 days
-                            </option>
-                            <option value="1x" id="options">
-                              1x
-                            </option>
-                            <option value="3x" id="options">
-                              3x
-                            </option>
-                            <option value="5x" id="options">
-                              5x
                             </option>
                           </select>
                         </FlexColumnItems>
@@ -353,7 +350,7 @@ const ProTraders = () => {
         OtpValue={OtpValue}
         setOtpValue={setOtpValue}
         ButtonTitle="Continue"
-        // onSubmit={handleOtpSubmit}
+        onSubmit={handleOtpSubmit}
       />
     </DefaultLayout>
   );
