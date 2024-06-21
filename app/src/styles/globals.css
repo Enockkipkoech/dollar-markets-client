@@ -55,3 +55,10 @@ a {
 .currency-subTitle {
   font-weight: 500;
 }
+
+.coming-soon {
+  color: #d6fc3e;
+  font-size: 10px; 
+  font-weight: bold; 
+  font-family: Montserrat;
+}
