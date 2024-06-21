@@ -36,7 +36,7 @@ export const FieldBoxWithAButton = styled(Box)(({ theme }) => () => ({
   height: "48px",
   width: "100%",
   // background: theme.palette.mode === "dark" ? "" : "#F8F9FA",
-  border: `1px solid ${theme.palette.cardBorder.default}`,
+  border: theme.palette.cardBorder.default,
   borderRadius: "4px",
   marginTop: "20px",
   padding: "8px 10px",
