@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -70,19 +70,20 @@ const TrendingNews: React.FC = () => {
     data: posts,
     loading: loadingPosts,
     error: errorPosts,
-    refetch:refetchPosts
+    refetch: refetchPosts
   } = useQuery(GET_POSTS);
 
-  const post = posts?.news || [];
+  const [showAll, setShowAll] = useState(false);
 
-  // TODO:add useEffect to refecth data after a certain period of time
+  const post = posts?.news || [];
+  const visiblePosts = showAll ? post : post.slice(0, 3);
+
   useEffect(() => {
-// refecth data after 5 minutes
+    // refecth data after 5 minutes
     const interval = setInterval(() => {
       refetchPosts();
     }, 300000);
-  }
-  , [posts]);
+  }, [refetchPosts]);
   return (
     <TrendingContainer>
       <TrendingWrapper>
@@ -139,24 +140,21 @@ const TrendingNews: React.FC = () => {
               </TrendingCategory>
             ))} */}
           </Box>
-          {post?.map((news, index) => (
-            <WorkOnlineCard
-              key={index}
-              onClick={() => {
-                window.open(news.link, "_blank", "noopener,noreferrer");
-              }}
-            >
+          {visiblePosts?.map((news, index) => (
+            <WorkOnlineCard key={index}>
               <ImageWrapper>
                 <Image
                   src={news.imageUrl}
-                  layout="responsive"
-                  width={150}
-                  height={150}
+                  layout="fill"
                   alt="profPic"
                 />
               </ImageWrapper>
               <CardData>
-                <Box>
+                <Box
+                  onClick={() => {
+                    window.open(news.link, "_blank", "noopener,noreferrer");
+                  }}
+                >
                   <NewsHeader>
                     <NewsUpdate>
                       <NewsSubtitle>
@@ -171,7 +169,6 @@ const TrendingNews: React.FC = () => {
                 <NewsSocials>
                   <SocialMediaFeed
                     initialLikeCount={news.likes}
-                    // initialMessageCount={12}
                     initialShareCount={news.shares}
                     iconSize={20}
                     fontSize={12}
@@ -181,6 +178,20 @@ const TrendingNews: React.FC = () => {
               </CardData>
             </WorkOnlineCard>
           ))}
+         {post.length > 3 && (
+            <Box
+              onClick={() => setShowAll(!showAll)}
+              sx={{
+                cursor: "pointer",
+                color: "#235CCF",
+                textAlign: "right",
+                margin: "10px 0",
+                fontFamily:"Segoe UI"
+              }}
+            >
+              {showAll ? "See Less" : "See More"}
+            </Box>
+          )}
           {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
