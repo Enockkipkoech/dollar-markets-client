@@ -462,8 +462,14 @@ const TraderSingle = () => {
                     backgroundColor: "#1E1E24", // Match background color to select background
                   }}
                 >
-                  <option value="1 Day" className="coming-soon">
-                    1 Day
+                  <option
+                    value="1 Day"
+                    className="coming-soon"
+                    style={{ position: "relative" }}
+                    disabled
+                  >
+                    1 Day &nbsp;
+                    <span className="coming-soon">Coming Soon</span>
                   </option>
 
                   <option value="2 Days" id="options">
@@ -474,6 +480,15 @@ const TraderSingle = () => {
                   </option>
                   <option value="10 Days" id="options">
                     10 Days
+                  </option>
+                  <option
+                    value="1 Month"
+                    className="coming-soon"
+                    style={{ position: "relative" }}
+                    disabled
+                  >
+                    1 Month &nbsp;
+                    <span className="coming-soon">Coming Soon</span>
                   </option>
                 </select>
               </FlexColumnItems>
