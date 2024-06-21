@@ -1,6 +1,6 @@
 {
-  "name": "Dollars App",
-  "short_name": "Dollars App",
+  "name": "DM App",
+  "short_name": "DM",
   "description": "Dollar App App, where you go to make money.",
   "lang": "en-US",
   "icons": [
@@ -27,6 +27,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#D6FC3E",
-  "background_color": "#000"
+  "theme_color": "#175ce1",
+  "background_color": "#175ce1"
 }
