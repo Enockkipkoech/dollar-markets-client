@@ -3,7 +3,7 @@ import { Box, Button, keyframes, styled } from "@mui/material";
 import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
-  background: "#EDF1F7",
+    background: "#18181C",
   borderRadius: "12px",
   padding: "5%",
   marginTop: "10px",
