@@ -8,6 +8,7 @@ import {
   TextField,
   InputLabel,
   CircularProgress,
+  useTheme,
 } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
@@ -37,6 +38,7 @@ interface ExploreProps {
 }
 
 const Explore = () => {
+  const theme = useTheme();
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
 
@@ -139,7 +141,7 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ background: "#F8F9FA", p: "2%" }}>
+        <Box sx={{ background: theme.palette.background.default, p: "2%" }}>
           {renderWalletContent()}
           {/* Load wallet */}
           <Box
@@ -174,7 +176,9 @@ const Explore = () => {
 
             <BlueButton onClick={() => sendFiatToUserWithPhoneNumber()}>
               {fiatWalletSendMoneyLoading ? (
-                <CircularProgress sx={{ color: "#fff" }} />
+                <CircularProgress
+                  sx={{ color: theme.palette.cardBorder.default }}
+                />
               ) : (
                 "Send"
               )}

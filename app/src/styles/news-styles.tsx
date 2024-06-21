@@ -28,12 +28,12 @@ export const NewsTitle = styled(Box)(() => ({
   fontSize: "22px",
   fontWeight: "600",
 }));
-export const NewsLabel = styled(Box)(() => ({
+export const NewsLabel = styled(Box)(({ theme }) => ({
   display: "flex",
   fontSize: "16px",
   fontWeight: "500",
   alignItems: "center",
-  color: "#2752E7",
+  color: theme.palette.secondary.main,
 }));
 export const NewsCard = styled(Box)(() => ({
   display: "flex",

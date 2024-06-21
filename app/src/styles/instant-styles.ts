@@ -336,15 +336,15 @@ export const GetListedBox = styled(Box)(() => ({
   borderRadius: "8px",
 }));
 
-export const GetListedBtn = styled(Button)(() => ({
+export const GetListedBtn = styled(Button)(({theme}) => ({
   textTransform: "none",
   background: "#1C1C21",
-  color: "#575B66",
+  color: theme.palette.primary.main,
   fontFamily: "DM Sans",
   borderRadius: "2px",
   width: "100%",
   svg: {
-    color: "#575B66",
+    color: theme.palette.primary.main,
     height: "15px",
     weight: "15px",
   },
