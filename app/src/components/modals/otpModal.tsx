@@ -2,7 +2,7 @@ import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
-import { MiniTypo } from "@/styles/Typos";
+import { FormLabel, MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";

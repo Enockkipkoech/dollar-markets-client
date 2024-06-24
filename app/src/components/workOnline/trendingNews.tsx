@@ -36,6 +36,7 @@ import {
 import { Container } from "../mmcCard/CommonCard";
 import { useQuery } from "@apollo/client";
 import { GET_POSTS } from "@/queries/posts";
+// import { GET_LATEST_NEWS } from "@/queries/news";
 
 interface NewsItem {
   icon: string;
@@ -66,23 +67,23 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
-  const {
-    data: posts,
-    loading: loadingPosts,
-    error: errorPosts,
-    refetch:refetchPosts
-  } = useQuery(GET_POSTS);
+//   const {
+//     data: posts,
+//     loading: loadingPosts,
+//     error: errorPosts,
+//     refetch: refetchPosts
+//   } = useQuery(GET_LATEST_NEWS);
 
-  const post = posts?.news || [];
+//   const post = posts?.news || [];
 
-  // TODO:add useEffect to refecth data after a certain period of time
-  useEffect(() => {
-// refecth data after 5 minutes
-    const interval = setInterval(() => {
-      refetchPosts();
-    }, 300000);
-  }
-  , [posts]);
+//   // TODO:add useEffect to refecth data after a certain period of time
+//   useEffect(() => {
+// // refecth data after 5 minutes
+//     const interval = setInterval(() => {
+//       refetchPosts();
+//     }, 300000);
+//   }
+//   , [posts]);
   return (
     <TrendingContainer>
       <TrendingWrapper>
@@ -139,7 +140,7 @@ const TrendingNews: React.FC = () => {
               </TrendingCategory>
             ))} */}
           </Box>
-          {post?.map((news, index) => (
+          {/* {posts?.map((news, index) => (
             <WorkOnlineCard
               key={index}
               onClick={() => {
@@ -160,8 +161,8 @@ const TrendingNews: React.FC = () => {
                   <NewsHeader>
                     <NewsUpdate>
                       <NewsSubtitle>
-                        {news.source}
-                        <span> {news.details}</span>
+                        
+                        <span> {news.date}</span>
                       </NewsSubtitle>
                     </NewsUpdate>
                     <FollowBtn>Follow +</FollowBtn>
@@ -180,7 +181,7 @@ const TrendingNews: React.FC = () => {
                 </NewsSocials>
               </CardData>
             </WorkOnlineCard>
-          ))}
+          ))} */}
           {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
