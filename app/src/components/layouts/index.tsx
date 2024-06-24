@@ -26,13 +26,13 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   return (
     <>
       <HeadMetaData pageTitle={pageTitle} />
-      {<TopNavbar />}
       <Container maxWidth="xs" sx={{ padding: "0" }}>
+      {<TopNavbar />}
         <MainWrapper>
           <PWAContainer>{children}</PWAContainer>
         </MainWrapper>
-      </Container>
       {showBottomNav && <BottomNavbar />}
+      </Container>
     </>
   );
 };
