@@ -36,7 +36,7 @@ import {
 import { Container } from "../mmcCard/CommonCard";
 import { useQuery } from "@apollo/client";
 import { GET_POSTS } from "@/queries/posts";
-// import { GET_LATEST_NEWS } from "@/queries/news";
+import { GET_LATEST_NEWS } from "@/queries/news";
 
 interface NewsItem {
   icon: string;
@@ -67,12 +67,12 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
-//   const {
-//     data: posts,
-//     loading: loadingPosts,
-//     error: errorPosts,
-//     refetch: refetchPosts
-//   } = useQuery(GET_LATEST_NEWS);
+  const {
+    data: posts,
+    loading: loadingPosts,
+    error: errorPosts,
+    refetch: refetchPosts
+  } = useQuery(GET_LATEST_NEWS);
 
 //   const post = posts?.news || [];
 
@@ -181,7 +181,21 @@ const TrendingNews: React.FC = () => {
                 </NewsSocials>
               </CardData>
             </WorkOnlineCard>
-          ))} */}
+          ))}
+         {post.length > 3 && (
+            <Box
+              onClick={() => setShowAll(!showAll)}
+              sx={{
+                cursor: "pointer",
+                color: "#D6FC3E",
+                textAlign: "right",
+                margin: "10px 0",
+                fontFamily:"Segoe UI"
+              }}
+            >
+              {showAll ? "See Less" : "See More"}
+            </Box>
+          )}
           {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
