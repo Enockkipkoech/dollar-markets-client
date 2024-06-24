@@ -1,6 +1,7 @@
 import {
   BootcampCard,
   BootcampCategory,
+  BootcampTitle,
   BootcampWrapper,
   CampCategoryText,
   CampCategoryTitle,
@@ -20,8 +21,10 @@ import { Container } from "../mmcCard/CommonCard";
 import Link from "next/link";
 import {
   TrendingBox,
+  TrendingTitle
 } from "@/styles/workOnline/trendingNews-styles";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
+import TrendingNews from "./trendingNews";
 
 interface NewsItem {
   icon: string;
@@ -374,7 +377,7 @@ const MakeMoney = () => {
                   </Link>
                 ))}
 
-                {/* <span className="seemore">Read More</span> */}
+                <span className="seemore">Read More</span>
               </BootcampCard>
             </BootcampWrapper>
           </>

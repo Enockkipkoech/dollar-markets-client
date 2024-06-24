@@ -57,7 +57,7 @@ export const MoneyTabButton = styled('button', {
   whiteSpace: 'nowrap',
 }))
 
-export const MakeMoneyContent = styled(Box)(({theme}) => ({
+export const MakeMoneyContent = styled(Box)(() => ({
   width: '100%',
   display: 'flex',
   alignItems: 'center',
@@ -76,7 +76,7 @@ export const MakeMoneyContent = styled(Box)(({theme}) => ({
     minWidth:"58px",
     fontSize: '12px',
     fontWeight: '400',
-    color: theme.palette.secondary.main,
+    color: '#5474FD',
     cursor: 'pointer',
   },
 }))

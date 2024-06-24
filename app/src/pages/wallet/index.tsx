@@ -11,7 +11,6 @@ import { useQuery } from "@apollo/client";
 import {
   GET_FIAT_WALLET_QUERY,
   FIAT_TRANSACTION_QUERY,
-  WALLET_BALANCE,
 } from "../../queries/payment";
 import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
@@ -99,13 +98,6 @@ const Explore = () => {
   });
 
   const {
-    error: walletBalanceError,
-    data: walletBalance,
-    refetch: refetchWalletBalance,
-  } = useQuery(WALLET_BALANCE);
-
-
-  const {
     loading: transactionsLoading,
     error: transactionsError,
     data: transactions,
@@ -132,6 +124,7 @@ const Explore = () => {
       },
     },
   });
+
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -194,7 +187,7 @@ const Explore = () => {
               >
                 {hideAmounts
                   ? "********"
-                  : formattedNumber(walletBalance?.fiatWallet?.balance)}
+                  : formattedNumber(wallet?.fiatWallet?.balance)}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -208,7 +201,7 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ p: "2%", fontFamily: "Montserrat" }}>
+        <Box sx={{ background: "#F8F9FA", p: "2%", fontFamily: "Montserrat" }}>
           {renderWalletContent()}
 
           <Grid
