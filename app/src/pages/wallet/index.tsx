@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Typography, useTheme } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
@@ -29,8 +29,6 @@ interface ExploreProps {
 }
 
 const Explore = () => {
-  const theme = useTheme();
-
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
 
@@ -105,6 +103,8 @@ const Explore = () => {
     data: walletBalance,
     refetch: refetchWalletBalance,
   } = useQuery(WALLET_BALANCE);
+
+  console.log(walletBalance.fiatWallet.balance, "walletBalance");
 
   const {
     loading: transactionsLoading,
@@ -229,7 +229,7 @@ const Explore = () => {
                 key={index}
                 sx={{
                   display: "flex",
-                  // justifyContent: "center",
+                  justifyContent: "center",
                 }}
                 onClick={() => router.push(item.link)}
               >
@@ -239,10 +239,10 @@ const Explore = () => {
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: theme.palette.background.default,
+                    background: "#FFFFFF",
                     height: "72px",
                     borderRadius: "5px",
-                    boxShadow: `0px 1px 5px ${theme.palette.secondary.main}`, // Adjust the box shadow
+                    boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
                     width: "95%",
                     margin: "auto",
                     gap: "5px",
