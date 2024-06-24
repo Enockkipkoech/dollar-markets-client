@@ -104,7 +104,6 @@ const Explore = () => {
     refetch: refetchWalletBalance,
   } = useQuery(WALLET_BALANCE);
 
-  console.log(walletBalance.fiatWallet.balance, "walletBalance");
 
   const {
     loading: transactionsLoading,
