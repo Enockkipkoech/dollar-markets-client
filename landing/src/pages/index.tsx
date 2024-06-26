@@ -20,11 +20,11 @@ export default function Home() {
       <Wrapper>
         <HeroSection />
         <IconSection />
-        <CopySection />
         <CurrenciesVsDollar />
         <IndustrySection />
-        <CryptoSection />
-        <CollabSection />
+        <CopySection />
+        {/* <CryptoSection /> */}
+        {/* <CollabSection /> */}
         <TestimonySection />
         <Footer />
       </Wrapper>
