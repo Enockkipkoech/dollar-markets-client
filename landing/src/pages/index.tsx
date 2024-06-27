@@ -8,9 +8,9 @@ import HeroSection from "@/components/hero-section";
 import CurrenciesVsDollar from "@/components/currencies-vs-dollar-table";
 import Footer from "@/components/footer";
 import IndustrySection from "@/components/industry-section";
-import CryptoSection from "@/components/crypto-section";
-import CollabSection from "@/components/collab-section";
 import TestimonySection from "@/components/testimony-section";
+import MakeSection from "@/components/make-section";
+import InstallSection from "@/components/install-section";
 
 export default function Home() {
   return (
@@ -21,11 +21,12 @@ export default function Home() {
         <HeroSection />
         <IconSection />
         <CurrenciesVsDollar />
+        <MakeSection />
         <IndustrySection />
         <CopySection />
-        {/* <CryptoSection /> */}
-        {/* <CollabSection /> */}
         <TestimonySection />
+        <InstallSection />
+        <br/>
         <Footer />
       </Wrapper>
     </>

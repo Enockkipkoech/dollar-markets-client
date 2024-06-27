@@ -35,8 +35,10 @@ export const MovingBackground = styled(Box)(() => ({
   backgroundSize: "cover",
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
-  opacity: 0.8,
+  opacity: 2,
   zIndex: -1,
+  background:
+  "linear-gradient(180deg, rgba(28, 31, 31, 0.2) 53.74%, #1C1F1F 100%)",
   animation: "moveBackground 20s linear infinite",
   '@keyframes moveBackground': {
     '0%': {
@@ -219,11 +221,24 @@ const translateWobble = keyframes`
   }
 `;
 
+const glowAnimation = keyframes`
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 252, 62, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(214, 252, 62, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 252, 62, 0);
+  }
+`;
+
 export const CopyBtn = styled(Button)(() => ({
   textTransform: "none",
   width: "90%",
   height: "48px",
   backgroundColor: "#D6FC3E",
+  background: "linear-gradient(to right, #D6FC3E, #D6FC3E)",
   color: "#000000",
   position: "absolute",
   bottom: "20px",
@@ -233,8 +248,6 @@ export const CopyBtn = styled(Button)(() => ({
   fontSize: "16px",
   cursor: "pointer",
   zIndex: 4,
-  ":hover": {
-    backgroundColor: "#D6FC3E",
-    color: "#000000",
-  },
+  animation: `${glowAnimation} 2s infinite`,
+  transition: "color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease",
 }));
