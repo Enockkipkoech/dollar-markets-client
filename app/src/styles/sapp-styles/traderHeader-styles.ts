@@ -133,4 +133,22 @@ export const BtnJoin = styled(Box)(() => ({
 
 export const TradeOffCard = styled(Box)(() => ({
   display: "flex",
+  flexDirection: "column",
+  background: "#212126",
+  borderRadius: "8px",
+}));
+
+export const StateCard = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  padding: "15px",
+  width: "100%",
+  gap: "1rem"
+}));
+
+export const StateCardHeader = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+  width: "100%",
+  alignItems: "center"
 }));

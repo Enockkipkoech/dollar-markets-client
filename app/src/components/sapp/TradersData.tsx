@@ -14,6 +14,7 @@ import Slider from "react-slick";
 import TraderTags from "./TraderTags";
 import Squads from "./Squads";
 import TradeOffs from "./TradeOffs";
+import TraderNews from "./TraderNews";
 // import "slick-carousel/slick/slick.css";
 // import "slick-carousel/slick/slick-theme.css";
 
@@ -153,6 +154,7 @@ const TradersData = () => {
         <TraderTags />
         <Squads />
         <TradeOffs />
+        <TraderNews />
       </TraderContainer>
     </DefaultLayout>
   );
