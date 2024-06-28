@@ -1,5 +1,6 @@
 import React from "react";
 import { BodyTitle, InstallBody, InstallBtn, InstallSectionContainer, InstallSectionWrapper } from "./styles";
+import Link from "next/link";
 
 const InstallSection = () => {
     return (
@@ -13,7 +14,9 @@ const InstallSection = () => {
 
                         </BodyTitle>
                         </InstallBody>
+                        <Link href="https://app.dollarapp.me/">
                         <InstallBtn>Install Now</InstallBtn>
+                        </Link>
                 </InstallSectionWrapper>
             </InstallSectionContainer>
         </>
