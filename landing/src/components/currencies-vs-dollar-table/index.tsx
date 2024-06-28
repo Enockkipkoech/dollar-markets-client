@@ -5,8 +5,19 @@ import { Box, IconButton } from "@mui/material";
 
 const CurrenciesVsDollar = () => {
   return (
+    <>
+      <span style={{
+        color: "#F4F5F7",
+        fontSize: "16px",
+        fontWeight: "400",
+        fontFamily: "DM Sans",
+        display: "flex",
+        width: "100%",
+        marginLeft: "21px",
+        marginTop: "20px",
+      }}>Stay Up to Date with Dollar Rates</span>
     <CurrencyBollarTable>
-      <h1>CURRENCIES v US DOLLAR</h1>
+      <h1>FX Data</h1>
       <TheTable>
         <table>
           <thead>
@@ -47,6 +58,7 @@ const CurrenciesVsDollar = () => {
         </Box>
       </IconButton>
     </CurrencyBollarTable>
+    </>
   );
 };
 

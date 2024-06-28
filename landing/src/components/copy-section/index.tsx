@@ -13,6 +13,7 @@ import {
   OverLayer,
   CopyTitle2,
   Copydot,
+  MovingBackground,
 } from "./styles";
 
 const CopySection = () => {
@@ -24,19 +25,21 @@ const CopySection = () => {
     const interval1 = setInterval(() => {
       setCount1((prevCount) => {
         if (prevCount >= 15) return 15;
-        if (prevCount < 200) return prevCount + 10; 
-        if (prevCount < 300) return prevCount + 5; 
-        return prevCount + 1; 
+        if (prevCount < 200) return prevCount + 10;
+        if (prevCount < 300) return prevCount + 5;
+        return prevCount + 1;
       });
-    }, 10); 
+    }, 10);
 
     const interval2 = setInterval(() => {
       setCount2((prevCount) => (prevCount >= 1300 ? 1300 : prevCount + 100));
-    }, 20); 
+    }, 20);
 
     const interval3 = setInterval(() => {
-      setCount3((prevCount) => (prevCount >= 263550 ? 263550 : prevCount + 500));
-    }, 5); 
+      setCount3((prevCount) =>
+        prevCount >= 263550 ? 263550 : prevCount + 500
+      );
+    }, 5);
 
     return () => {
       clearInterval(interval1);
@@ -44,20 +47,20 @@ const CopySection = () => {
       clearInterval(interval3);
     };
   }, []);
-  
 
   return (
     <CopySectionContainer>
+      <MovingBackground />
       <OverLayer />
       <CopyImage>
         <img src="/PBG.svg" alt="Copy Image" />
       </CopyImage>
       <CopySectionWrapper>
         <CopyTitle2>
-        <CopyTitle>
-          Trade With<h2>Experts</h2>
-        </CopyTitle>
-        <Copydot>Follow. Copy. Profit</Copydot>
+          <CopyTitle>
+            Trade With<h2>Experts</h2>
+          </CopyTitle>
+          <Copydot>Trade Smarter, Not Harder</Copydot>
         </CopyTitle2>
         <CopyWrapper>
           {[
