@@ -20,7 +20,7 @@ export const TrendingCard = styled(Box)(() => ({
   borderRadius: "10px",
   // border: "1px solid #CCCCCC",
   gap: "18px",
-  padding: "12px 4px"
+  padding: "12px 4px",
 }));
 
 export const TrendingBox = styled(Box)(() => ({
@@ -40,18 +40,19 @@ export const TrendingTitle = styled(Box)(() => ({
 export const TrendingCategory = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "10px"
+  gap: "10px",
 }));
 
 export const CategoryTitle = styled(Box)(() => ({
   display: "flex",
   fontSize: "12px",
   fontWeight: 400,
-  gap: "10px"
+  gap: "10px",
+  color: "#575B66",
 }));
 
 export const CategoryText = styled(Box)(() => ({
-    fontSize: "14px",
-    fontWeight: 600,
-    color: "#FFFFFF"
-}))
+  fontSize: "14px",
+  fontWeight: 600,
+  color: "#FFFFFF",
+}));
