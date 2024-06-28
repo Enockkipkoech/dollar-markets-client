@@ -9,7 +9,48 @@ export const CopySectionContainer = styled(Box)(() => ({
   alignItems: "center",
   position: "relative",
   padding: "20px",
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundImage: "url('/BG2.svg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+    opacity: 2,
+    zIndex: -1,
+  },
 }));
+
+export const MovingBackground = styled(Box)(() => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  backgroundImage: "url('/BG2.svg')",
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  opacity: 2,
+  zIndex: -1,
+  background:
+  "linear-gradient(180deg, rgba(28, 31, 31, 0.2) 53.74%, #1C1F1F 100%)",
+  animation: "moveBackground 20s linear infinite",
+  '@keyframes moveBackground': {
+    '0%': {
+      backgroundPosition: '0% 0%',
+    },
+    '100%': {
+      backgroundPosition: '100% 100%',
+    },
+  },
+}));
+
+
 export const OverLayer = styled(Box)(() => ({
   position: "absolute",
   top: "0",
@@ -18,8 +59,8 @@ export const OverLayer = styled(Box)(() => ({
   height: "100%",
   opacity: "0.7",
   zIndex: 2,
-  background:
-    " linear-gradient(180deg, rgba(28, 31, 31, 0.2) 53.74%, #1C1F1F 100%)",
+  // background:
+  //   "linear-gradient(180deg, rgba(28, 31, 31, 0.2) 53.74%, #1C1F1F 100%)",
 }));
 
 export const CopySectionWrapper = styled(Box)(() => ({
@@ -64,11 +105,12 @@ export const Copydot = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  fontSize: "12px",
-  color:" var(--www-bitget-com-nero, #FFF)",
-  fontFamily: "Arial",
+  fontSize: "18px",
+  color:"#FFF",
+  fontFamily: "DM Sans",
   fontWeight: "700",
   textAlign: "center",
+
   h2: {
     color: "#D6FC3E",
     fontFamily: "Arial",
@@ -179,57 +221,33 @@ const translateWobble = keyframes`
   }
 `;
 
-export const CopyBtn = styled(Button)(({ theme }) => ({
-  textTransform: 'none',
-  display: 'flex',
-  width: '90%',
-  height: '48px',
-  backgroundColor: '#D6FC3E',
-  color: '#000000',
-  position: 'absolute',
-  bottom: '20px',
-  borderRadius: '25px',
-  fontFamily: 'DM Sans',
-  fontWeight: '400',
-  fontSize: '16px',
-  cursor: 'pointer',
+const glowAnimation = keyframes`
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 252, 62, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(214, 252, 62, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 252, 62, 0);
+  }
+`;
+
+export const CopyBtn = styled(Button)(() => ({
+  textTransform: "none",
+  width: "90%",
+  height: "48px",
+  backgroundColor: "#D6FC3E",
+  background: "linear-gradient(to right, #D6FC3E, #D6FC3E)",
+  color: "#000000",
+  position: "absolute",
+  bottom: "20px",
+  borderRadius: "25px",
+  fontFamily: "DM Sans",
+  fontWeight: "400",
+  fontSize: "16px",
+  cursor: "pointer",
   zIndex: 4,
-  margin: '0.5em 0',
-  padding: '0.8em 2.2em',
-  perspective: '500px',
-  transformStyle: 'preserve-3d',
-  animation: `${rotateAngle} 6s linear infinite`,
-  ':hover': {
-    backgroundColor: '#D6FC3E',
-    transition: 'background 0.3s 0.1s',
-  },
-  '::before, ::after': {
-    '--z': 0,
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    display: 'block',
-    content: '""',
-    width: '100%',
-    height: '100%',
-    opacity: 0,
-    mixBlendMode: 'inherit',
-    borderRadius: 'inherit',
-    transformStyle: 'preserve-3d',
-    transform: 'translate3d(calc(var(--z) * 0px), calc(var(--z) * 0px), calc(var(--z) * 0px))',
-  },
-  '::before': {
-    backgroundColor: '#D6FC3E',
-  },
-  '::after': {
-    backgroundColor: '#D6FC3E',
-  },
-  ':hover::before': {
-    '--z': 0.04,
-    animation: `${translateWobble} 2.2s ease forwards`,
-  },
-  ':hover::after': {
-    '--z': -0.06,
-    animation: `${translateWobble} 2.2s ease forwards`,
-  },
+  animation: `${glowAnimation} 2s infinite`,
+  transition: "color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease",
 }));
