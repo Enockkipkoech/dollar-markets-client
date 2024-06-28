@@ -13,6 +13,65 @@ import { Container } from "../mmcCard/CommonCard";
 import { Box } from "@mui/material";
 
 const Learn = () => {
+  const masterclassData = [
+    {
+      icon: "https://cdn01.alison-static.net/public/html/site/img/header/alison-free-courses.svg",
+      author: "Daksh Mrkute",
+      time: "online",
+      text: "A Cryptocurrency Masterclass",
+      link: "https://alison.com/course/a-cryptocurrency-masterclass",
+      image:
+        "https://cdn01.alison-static.net/courses/3572/alison_courseware_intro_3572.jpg",
+    },
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Crafty E-learning",
+      time: "online",
+      text: "WordPress Masterclass",
+      link: "https://alison.com/course/wordpress-masterclass-create-your-website-for-free-with-no-coding-skills#l-main-pub",
+      image:
+        "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+    },
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Stone River",
+      time: "online",
+      text: "How to Make Money Online Reselling Free Items",
+      link: "https://alison.com/course/how-to-make-money-online-reselling-free-items",
+      image:
+        "https://cdn01.alison-static.net/courses/4981/alison_courseware_intro_4981.jpg",
+    },
+  ];
+
+  const guidesdata = [
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Stone River",
+      time: "Online",
+      text: "Successful Business Models to Make Money Online",
+      link: "https://alison.com/course/successful-business-models-to-make-money-online",
+      image:
+        "https://cdn01.alison-static.net/courses/5014/alison_courseware_intro_5014.jpg",
+    },
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Stone River",
+      time: "Online",
+      text: "How to Make Money Podcasting With Anchor",
+      link: "https://alison.com/course/how-to-make-money-podcasting-with-anchor",
+      image:
+        "https://cdn01.alison-static.net/courses/4982/alison_courseware_intro_4982.jpg",
+    },
+    {
+      icon: "https://cdn01.alison-static.net/public/html/site/img/header/alison-free-courses.svg",
+      author: "Proactive Idea",
+      time: "Online",
+      text: "Practical Lessons on Personal Finance",
+      link: "https://alison.com/course/practical-lessons-on-personal-finance",
+      image:
+        "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg",
+    },
+  ];
   return (
     <OnlineWorkContainer sx={{ marginTop: "15px" }}>
       <span className="heading">Join in, Learn from the Best</span>
@@ -28,7 +87,12 @@ const Learn = () => {
               gap: "8px",
             }}
           >
-            <TrendingBox>
+            <TrendingBox
+              sx={{
+                width: "100%",
+                display: "flex",
+              }}
+            >
               <Box
                 sx={{
                   fontFamily: "DM Sans",
@@ -41,22 +105,31 @@ const Learn = () => {
               </Box>
               <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
             </TrendingBox>
-            <BestWrapper>
-              <OnlineWorkColumn>
-                <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                  <Image
-                    src="/person.svg"
-                    width={11}
-                    height={11}
-                    alt="person"
-                  />
-                  <span className="writer">img</span>
-                  <span className="writer">D Oluga . SEO Expert</span>
-                </Box>
-                <span className="content">SEO for Creatives</span>
-              </OnlineWorkColumn>
-              <BestButton>Join</BestButton>
-            </BestWrapper>
+            {masterclassData.map((learn, index) => (
+              <BestWrapper key={index}>
+                <OnlineWorkColumn>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "4px" }}
+                  >
+                    <Image
+                      src={learn.icon}
+                      width={11}
+                      height={11}
+                      alt="person"
+                    />
+                    <span className="writer">{learn.author}</span>
+                  </Box>
+                  <span className="content">{learn.text}</span>
+                </OnlineWorkColumn>
+                <BestButton
+                  onClick={() => {
+                    window.open(learn.link, "_blank", "noopener,noreferrer");
+                  }}
+                >
+                  Join
+                </BestButton>
+              </BestWrapper>
+            ))}
           </Box>
           <Box
             sx={{
@@ -66,7 +139,7 @@ const Learn = () => {
               gap: "8px",
             }}
           >
-            <TrendingBox>
+            <TrendingBox sx={{ width: "100%" }}>
               <Box
                 sx={{
                   fontFamily: "DM Sans",
@@ -75,26 +148,35 @@ const Learn = () => {
                   color: "#FFFFFF",
                 }}
               >
-                Bootcamps
+                Guides
               </Box>
               <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
             </TrendingBox>
-            <BestWrapper>
-              <OnlineWorkColumn>
-                <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                  <Image
-                    src="/person.svg"
-                    width={11}
-                    height={11}
-                    alt="person"
-                  />
-                  <span className="writer">img</span>
-                  <span className="writer">D Oluga . SEO Expert</span>
-                </Box>
-                <span className="content">SEO for Creatives</span>
-              </OnlineWorkColumn>
-              <BestButton>Join</BestButton>
-            </BestWrapper>
+            {guidesdata.map((guide, index) => (
+              <BestWrapper>
+                <OnlineWorkColumn>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "4px" }}
+                  >
+                    <Image
+                      src={guide.icon}
+                      width={11}
+                      height={11}
+                      alt="person"
+                    />
+                    <span className="writer">{guide.author}</span>
+                  </Box>
+                  <span className="content">{guide.text}</span>
+                </OnlineWorkColumn>
+                <BestButton
+                  onClick={() => {
+                    window.open(guide.link, "_blank", "noopener,noreferrer");
+                  }}
+                >
+                  Join
+                </BestButton>
+              </BestWrapper>
+            ))}
           </Box>
         </Container>
         {/* <Box>Hekl</Box> */}
