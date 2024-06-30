@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -36,7 +36,7 @@ import {
 import { Container } from "../mmcCard/CommonCard";
 import { useQuery } from "@apollo/client";
 import { GET_POSTS } from "@/queries/posts";
-import { GET_LATEST_NEWS } from "@/queries/news";
+// import { GET_LATEST_NEWS } from "@/queries/news";
 
 interface NewsItem {
   icon: string;
@@ -67,12 +67,14 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
+
+  const [showAll,setShowAll] = useState(false)
   const {
     data: posts,
     loading: loadingPosts,
     error: errorPosts,
     refetch: refetchPosts
-  } = useQuery(GET_LATEST_NEWS);
+  } = useQuery(GET_POSTS);
 
 //   const post = posts?.news || [];
 
