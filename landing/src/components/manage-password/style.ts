@@ -4,7 +4,7 @@ import { Box, Button } from "@mui/material";
 export const ManagePassword = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  justifyContent: "center",
+ 
   width: "100%",
   height: "100%",
   padding: "20px",
@@ -62,4 +62,14 @@ export const ManagePassword = styled(Box)({
   },
 });
 
-export const ManagePasswordBtn = styled(Button)(({ theme }) => ({}));
+export const LockStyleTopWrapper = styled(Box)(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  margin: "0 auto",
+  p: {
+    textAlign: "center",
+    color: "#FFFFFF",
+  },
+}));

@@ -2,7 +2,7 @@ import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import NoSSR from "react-no-ssr";
 import { ReactElement, ReactNode, useEffect, useState } from "react";
-import { NextPage } from "next";
+import { NextComponentType, NextPage } from "next";
 import { Box, styled } from "@mui/material";
 import {
   ApolloProvider,
@@ -18,6 +18,10 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
 import LaunchComponent from "@/components/navbar/launch";
 import { useRouter } from "next/router";
+import PasswordWrapperProvider, {
+  usePasswordWrapper,
+} from "@/components/hooks/usePasswordWrapper";
+import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
@@ -61,7 +65,6 @@ type AppPropsWithLayout = AppProps & {
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const router = useRouter();
   const { query } = router;
-
   const getLayout = Component.getLayout ?? ((page) => page);
 
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -123,7 +126,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   // }, [query, handleInstallClick]);
 
   return (
-    <>
+    <PasswordWrapperProvider>
       <ThemeProvider>
         <CssBaseline />
         <ApolloProvider client={client}>
@@ -136,11 +139,32 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
                   onClose={() => setShowInstallPrompt(false)}
                 />
               )}
-              <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
+              <NoSSR>
+                {getLayout(
+                  <ProtectedComponent
+                    Component={Component}
+                    pageProps={pageProps}
+                  />
+                )}
+              </NoSSR>
             </Box>
           </AuthProvider>
         </ApolloProvider>
       </ThemeProvider>
-    </>
+    </PasswordWrapperProvider>
+  );
+}
+
+//password protection
+interface ProtectedComponentProps {
+  Component: NextComponentType;
+  pageProps: Record<string, any>;
+}
+
+function ProtectedComponent({ Component, pageProps }: ProtectedComponentProps) {
+  const { isAllowed } = usePasswordWrapper();
+
+  return (
+    <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
   );
 }
