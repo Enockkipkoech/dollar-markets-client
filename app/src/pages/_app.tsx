@@ -1,9 +1,9 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import NoSSR from "react-no-ssr";
-import { ReactElement, ReactNode } from "react";
+import { ReactElement, ReactNode, useEffect, useState } from "react";
 import { NextPage } from "next";
-import { Box } from "@mui/material";
+import { Box, styled } from "@mui/material";
 import {
   ApolloProvider,
   ApolloClient,
@@ -16,6 +16,8 @@ import Cookies from "js-cookie";
 import { AuthProvider } from "@/context/AuthProvider";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
+import LaunchComponent from "@/components/navbar/launch";
+import { useRouter } from "next/router";
 
 // Define your different HttpLinks
 const httpLink = new HttpLink({
@@ -57,7 +59,69 @@ type AppPropsWithLayout = AppProps & {
 };
 
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
+  const router = useRouter();
+  const { query } = router;
+
   const getLayout = Component.getLayout ?? ((page) => page);
+
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e) => {
+      console.log("beforeinstallprompt event fired");
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallPrompt(true);
+      console.log("Deferred prompt set, showInstallPrompt set to true");
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+
+    return () => {
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt
+      );
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log(`User choice outcome: ${outcome}`);
+      if (outcome === "accepted") {
+        console.log("User accepted the install prompt");
+      } else {
+        console.log("User dismissed the install prompt");
+      }
+      setDeferredPrompt(null);
+      setShowInstallPrompt(false);
+    }
+  };
+
+  const handleClose = () => {
+    setShowInstallPrompt(false);
+  };
+
+  // useEffect(() => {
+  //   const handleInstallFromQuery = async () => {
+  //     console.log(query); // Log query parameters to the console
+  //     if (query?.action === "install") {
+  //       await handleInstallClick();
+  //     }
+  //   };
+
+  //   const timeoutId = setTimeout(() => {
+  //     handleInstallFromQuery();
+  //   }, 5000); // 5000 milliseconds = 5 seconds
+
+  //   return () => {
+  //     clearTimeout(timeoutId); // Clean up the timeout if the component unmounts before 5 seconds
+  //   };
+  // }, [query, handleInstallClick]);
+
   return (
     <>
       <ThemeProvider>
@@ -66,6 +130,12 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
           <AuthProvider>
             <Box>
               <Toaster />
+              {showInstallPrompt && (
+                <LaunchComponent
+                  onInstallClick={handleInstallClick}
+                  onClose={() => setShowInstallPrompt(false)}
+                />
+              )}
               <NoSSR>{getLayout(<Component {...pageProps} />)}</NoSSR>
             </Box>
           </AuthProvider>

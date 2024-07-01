@@ -17,7 +17,7 @@ const LaunchComponent = () => {
 
   return (
     <SharedNavWrapper sx={{ paddingBottom: "1px", display: "flex", alignItems: "center" }}>
-      <IconButton
+      {/* <IconButton
         onClick={handleClose}
         sx={{
           color: "#D6FC3E",
@@ -25,7 +25,7 @@ const LaunchComponent = () => {
         }}
       >
         <CloseIcon />
-      </IconButton>
+      </IconButton> */}
       <NavbarLogo>
         <img src="/logo.svg" alt="logo" />
         <Box className="text-box">

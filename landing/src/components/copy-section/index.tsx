@@ -36,9 +36,7 @@ const CopySection = () => {
     }, 20);
 
     const interval3 = setInterval(() => {
-      setCount3((prevCount) =>
-        prevCount >= 263550 ? 263550 : prevCount + 500
-      );
+      setCount3((prevCount) => (prevCount >= 20000000 ? 20000000 : prevCount + 500000));
     }, 5);
 
     return () => {
@@ -66,7 +64,7 @@ const CopySection = () => {
           {[
             { number: `${count1}+`, label: "Experts" },
             { number: `${count2}+`, label: "Followers" },
-            { number: `$${count3}+`, label: "Realized PNL" },
+            { number: count3 >= 20000000 ? "$20M+" : `$${count3}+`, label: "Monthly trading volume" },
           ].map((item, index) => (
             <CopyContent key={index}>
               <CopyNumber>{item.number}</CopyNumber>
