@@ -1,19 +1,12 @@
 import React from "react";
-import DefaultLayout from "../layouts";
-import { Box } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import { styled } from "@mui/material";
-import {
-  FooterFlexColumn,
-  FooterFlexRow,
-  FooterText,
-  LandingFooter,
-} from "@/styles/landing-styles";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import Link from "next/link";
 import { useRouter } from "next/router";
-import HeadMetaData from "../headMetadata";
-import TopNavbar from "../navbar/topNavbar";
-import Image from "next/image";
+import HeadMetaData from "../headMetaData";
+
+import Navbar from "../navbar";
+import { IoArrowBackCircleOutline } from "react-icons/io5";
+import Footer from "../footer";
 
 const AboutContainer = styled(Box)({
   display: "flex",
@@ -21,7 +14,7 @@ const AboutContainer = styled(Box)({
   width: "100%",
   position: "relative",
   flexDirection: "column",
-  padding: "10% 0 ",
+  padding: "15% 0 ",
 });
 
 const AboutWrapper = styled(Box)({
@@ -30,24 +23,52 @@ const AboutWrapper = styled(Box)({
   textAlign: "start",
   width: "90%",
   gap: "20px",
+  
 });
 
 const Privacy = () => {
   const router = useRouter();
 
+  const handleBackClick = () => {
+    router.push("/");
+  };
+
   return (
     <>
       <HeadMetaData pageTitle="Privacy Policies" />
-      <TopNavbar />
+      <Navbar />
       <AboutContainer>
         <AboutWrapper>
+          <IconButton
+            onClick={handleBackClick}
+            sx={{
+              position: "absolute",
+              top: "0",
+              left: "10px",
+              color: "#F4F5F7",
+              display: "flex",
+              gap: "10px",
+            }}
+          >
+            <IoArrowBackCircleOutline />
+            <h1
+              style={{
+                fontFamily: "DM Sans",
+                fontSize: "16px",
+                fontWeight: "500",
+                color: "#F4F5F7",
+              }}
+            >
+              Back
+            </h1>
+          </IconButton>
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Privacy Policy for Dollar App
@@ -55,10 +76,10 @@ const Privacy = () => {
             <br />
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               This Privacy Policy outlines how Dollar App (&apos;we&apos;,
@@ -72,20 +93,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Information Collection
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -105,20 +126,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Use of Information
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -134,20 +155,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Data Sharing and Disclosure
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -163,20 +184,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Data Security
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -190,20 +211,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Your Data Protection Rights
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -218,20 +239,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               International Transfers
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -244,20 +265,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Cookies Policy
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -271,20 +292,20 @@ const Privacy = () => {
           <Box>
             <h1
               style={{
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "500",
-                color: "#0063F5",
+                color: "#F4F5F7",
               }}
             >
               Changes to This Privacy Policy
             </h1>
             <span
               style={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "14px",
                 fontWeight: "400",
-                color: "#555555",
+                color: "#8E8E92",
               }}
             >
               <br />
@@ -297,53 +318,7 @@ const Privacy = () => {
           </Box>
         </AboutWrapper>
       </AboutContainer>
-      <LandingFooter>
-        <FooterFlexRow>
-          <Image src="/Logo.svg" alt="logo" width={76} height={24.25} />
-          <FooterFlexColumn>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/about-us")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                About Us
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/policy")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Cookie Policy
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-            <FooterFlexRow
-              style={{ cursor: "pointer" }}
-              onClick={() => router.push("/privacy")}
-            >
-              <FooterText style={{ textAlign: "start", padding: "0 4px" }}>
-                Privacy Policy
-              </FooterText>
-              <ChevronRightIcon sx={{ width: "30px", color: "#393939" }} />
-            </FooterFlexRow>
-          </FooterFlexColumn>
-        </FooterFlexRow>
-        <FooterFlexRow style={{ justifyContent: "center", gap: "20px" }}>
-          {/* links */}
-          <Link href="https://facebook.com" target="_blank">
-            <Image src="/socio-icons/facebook.svg" alt="logo" width={16} height={16}/>
-          </Link>
-          <Image src="/socio-icons/insta.svg" alt="logo" width={16} height={16}/>
-          <Image src="/socio-icons/x.svg" alt="logo" width={16} height={16}/>
-          <Image src="/socio-icons/youtube.svg" alt="logo" width={16} height={16}/>
-        </FooterFlexRow>
-        <Box sx={{ width: "100%", border: "0.5px solid #DCD9CE" }}></Box>
-        <FooterText>
-          © {new Date().getFullYear()} Dollar Markets. All rights reserved
-        </FooterText>
-      </LandingFooter>
+      <Footer />
     </>
   );
 };

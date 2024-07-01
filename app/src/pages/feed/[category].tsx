@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
-import { SINGLE_FEED } from "@/queries/subscription";
+import { FEEDS_PLAN, SINGLE_FEED } from "@/queries/subscription";
 import { Box, styled } from "@mui/material";
 import Image from "next/image";
 import SearchIcon from "../../../public/searchIcon.svg";
@@ -40,6 +40,8 @@ const CategoryPage = () => {
     variables: { where: { id: categoryId } },
   });
 
+  console.log("datafirst", singleData);
+
   const calculateTimeDifference = (createdAt) => {
     const now = new Date();
     const postDate = new Date(createdAt);
@@ -77,7 +79,6 @@ const CategoryPage = () => {
     setActiveTab(topic);
   };
 
-
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value);
   };
@@ -95,8 +96,8 @@ const CategoryPage = () => {
     );
   };
 
+  console.log("filteredData", filteredData);
 
-  if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
   const uniqueTopics = getUniqueTopics(singleData?.category?.posts || []);
@@ -170,7 +171,7 @@ const CategoryPage = () => {
                 onClick={() =>
                   router.push({
                     pathname: "/feed/singleFeed",
-                    query: { ...item },
+                    query: { ...item, imageUrl: item.imageUrl || "/grl.png" },
                   })
                 }
               >
@@ -184,7 +185,12 @@ const CategoryPage = () => {
                       height: 120,
                     }}
                   >
-                    {/* <Image src={Crypto} height={120} width={100} alt="person" /> */}
+                    <Image
+                      src={item.media?.[0]?.url || "/grl.png"}
+                      height={120}
+                      width={100}
+                      alt="person"
+                    />
                   </Box>
                 </ProfileCard>
                 <Box
@@ -196,10 +202,17 @@ const CategoryPage = () => {
                   }}
                 >
                   <MoneyTitle>
-                    <span className="currency-earn">{item.title}</span>:
+                    <span className="currency-earn">
+                      {item.title.slice(0, 40) +
+                        (item.summary.length > 40 ? "..." : "")}
+                    </span>
                   </MoneyTitle>
-                  <MoneySubTitle>{item.content}</MoneySubTitle>
-                  <MoneySubTitle>{item.summary}</MoneySubTitle>
+                  <Box sx={{ height: "70px" }}>
+                    <MoneySubTitle>
+                      {item.summary.slice(0, 120) +
+                        (item.summary.length > 120 ? "..." : "")}
+                    </MoneySubTitle>
+                  </Box>
                   <Box
                     sx={{
                       display: "flex",

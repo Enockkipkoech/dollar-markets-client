@@ -1,13 +1,30 @@
 import React, { useState } from "react";
-import { Box } from "@mui/material";
-import { CiHeart } from "react-icons/ci";
-import { LuMessageCircle } from "react-icons/lu";
-import { CiShare2 } from "react-icons/ci";
+import { Box, ClickAwayListener } from "@mui/material";
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import ChatIcon from "@mui/icons-material/Chat";
+import ShareIcon from "@mui/icons-material/Share";
 
-const SocialMediaFeed = () => {
+interface SocialMediaFeedProps {
+  initialLikeCount?: number;
+  initialMessageCount?: number;
+  initialShareCount?: number;
+  iconSize?: number;
+  fontSize?: number;
+  fontFamily?: string;
+}
+
+const SocialMediaFeed: React.FC<SocialMediaFeedProps> = ({
+  initialLikeCount = 0,
+  initialShareCount = 0,
+  iconSize = 20,
+  fontSize = 13,
+  fontFamily = "Montserrat",
+}) => {
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(23);
+  const [likeCount, setLikeCount] = useState(initialLikeCount);
   const [showMessageInput, setShowMessageInput] = useState(false);
+  const [showShareMenu, setShowShareMenu] = useState(false);
 
   const handleLikeClick = () => {
     setLiked(!liked);
@@ -19,8 +36,11 @@ const SocialMediaFeed = () => {
   };
 
   const handleShareClick = () => {
-    // Placeholder for share functionality
-    alert("Share functionality to be implemented");
+    setShowShareMenu(!showShareMenu);
+  };
+
+  const handleClickAway = () => {
+    setShowShareMenu(false);
   };
 
   return (
@@ -30,8 +50,8 @@ const SocialMediaFeed = () => {
         justifyContent: "center",
         alignItems: "center",
         gap: "7px",
-        fontFamily: "Montserrat",
-        fontSize: "13px"
+        fontFamily: fontFamily,
+        fontSize: `${fontSize}px`,
       }}
     >
       <Box
@@ -41,55 +61,114 @@ const SocialMediaFeed = () => {
           justifyContent: "center",
           alignItems: "center",
           color: liked ? "red" : "#707070",
-          cursor: "pointer"
+          cursor: "pointer",
+          fontSize: `${iconSize}px`,
         }}
       >
-        <CiHeart />{" "}
+        <FavoriteIcon style={{ fontSize: iconSize }} />
         <span
-          style={{ color: "#707070", fontSize: "10px", paddingLeft: "2px" }}
+          style={{
+            color: "#707070",
+            fontSize: `${fontSize}px`,
+            paddingLeft: "2px",
+          }}
         >
           {likeCount}
         </span>
       </Box>
-      <Box
+      {/* <Box
         onClick={handleMessageClick}
         style={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           cursor: "pointer",
-          color: "#707070"
+          color: "#707070",
+          fontSize: `${iconSize}px`,
         }}
       >
-        <LuMessageCircle />{" "}
+        <ChatIcon style={{ fontSize: iconSize }} />
         <span
-          style={{ color: "#707070", fontSize: "10px", paddingLeft: "2px" }}
+          style={{
+            color: "#707070",
+            fontSize: `${fontSize}px`,
+            paddingLeft: "2px",
+          }}
         >
-          12
+          {initialMessageCount}
         </span>
-      </Box>
-      {/* {showMessageInput && (
-        <Box>
-          <textarea placeholder="Write a message..."></textarea>
+      </Box> */}
+
+      <ClickAwayListener onClickAway={handleClickAway}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            cursor: "pointer",
+            color: "#707070",
+            fontSize: `${iconSize}px`,
+            position: "relative",
+          }}
+        >
+          <ShareIcon style={{ fontSize: iconSize }} onClick={handleShareClick} />
+          <span
+            style={{
+              color: "#707070",
+              fontSize: `${fontSize}px`,
+              paddingLeft: "2px",
+            }}
+          >
+            {initialShareCount}
+          </span>
+          {showShareMenu && (
+            <Box
+              sx={{
+                position: "absolute",
+                top: "30px",
+                left: "0",
+                background: "#fff",
+                boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+                borderRadius: "5px",
+                padding: "10px",
+                zIndex: 1,
+                display: "flex",
+                flexDirection: "column",
+                gap: "5px",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  gap: "5px",
+                  color: "#25D366",
+                }}
+                onClick={() =>
+                  window.open("https://wa.me/?text=Check%20this%20out!")
+                }
+              >
+                <FaWhatsapp size={iconSize} />
+                <span style={{ fontSize: `${fontSize}px` }}>WhatsApp</span>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  gap: "5px",
+                  color: "#E1306C",
+                }}
+                onClick={() => window.open("https://www.instagram.com")}
+              >
+                <FaInstagram size={iconSize} />
+                <span style={{ fontSize: `${fontSize}px` }}>Instagram</span>
+              </Box>
+            </Box>
+          )}
         </Box>
-      )} */}
-      <Box
-        onClick={handleShareClick}
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          cursor: "pointer",
-          color: "#707070"
-        }}
-      >
-        <CiShare2 />{" "}
-        <span
-          style={{ color: "#707070", fontSize: "10px", paddingLeft: "2px" }}
-        >
-          32
-        </span>
-      </Box>
+      </ClickAwayListener>
     </Box>
   );
 };

@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   CircularProgress,
-  inputLabelClasses,
 } from "@mui/material";
 import {
   ProfileContainer,
@@ -31,6 +30,8 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const router = useRouter();
   const [user, setUser] = React.useState<User | null>(null);
 
+  console.log("Current User", currentUser);
+
   useEffect(() => {
     setUser(currentUser);
     console.log("User", user);
@@ -46,6 +47,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
             firstName: user?.firstName,
             lastName: user?.lastName,
             photo: user?.photo,
+            phoneNo: user?.phone,
           },
         },
       });
@@ -66,10 +68,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           sx={{ display: "flex", alignItems: "left", width: "100%" }}
           onClick={() => router.push("/")}
         >
-          <FaChevronLeft style={{ color: "gray" }} />
+          <FaChevronLeft style={{ color: "gray", fontSize: "5" }} />
         </Box>
         <UserAvator>
-          <FaRegUser style={{ fontSize: "70" }} />
+          <FaRegUser style={{ fontSize: "50" }} />
         </UserAvator>
         <Box>
           <CommonInput
@@ -79,6 +81,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
               { name: "firstName", value: user?.firstName! },
               { name: "lastName", value: user?.lastName! },
               { name: "username", value: user?.username! },
+              {name: "phone number", value: user?.phone!}
             ]}
           />
         </Box>

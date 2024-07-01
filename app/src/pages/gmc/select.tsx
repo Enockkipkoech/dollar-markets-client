@@ -14,21 +14,21 @@ function Select() {
       title: "ip2p",
       description:
         "Instant p2p, users can easily onramp and offramp digital assets by engagin in dollarapp's ip2p. Choose from multiple vendors for the best rates and deals.",
-      image: "https://source.unsplash.com/1000x1000/?binance",
+      image: "https://assets.staticimg.com/cms/media/8ElqEtecyYH5xDXmVClD5pTnD8pzDUTcWDEvVOPuA.png",
       lnk: "/instant-pay/ip2p",
     },
     {
       title: "Copy Trading",
       description:
         "Earn like the pros with Dollar App's Copy Trading. Mirror the trades of top investors and watch your portfolio grow. It's easy, automated, and profitable. Start today and trade smarter!",
-      image: "https://source.unsplash.com/1000x1000/?crypto",
-      lnk: "/copytrading/home",
+      image: "https://d2tpnh780x5es.cloudfront.net/rebrand-prod/psmgof5u/lp1_header_phone_2_trans.png",
+      lnk: "/copytrading/proTraders",
     },
     {
       title: "Save and Earn",
       description:
         "Secure your funds and watch them grow with competitive interest rates. Whether for a rainy day or a specific goal, every dollar saved earns you more. Start today and let your savings work for you!",
-      image: "https://source.unsplash.com/1000x1000/?save",
+      image: "https://static.news.bitcoin.com/wp-content/uploads/2021/02/IbS0x3CH-crypto-earning-vs--savings-accounts-how-you-can-get-up-to-17-annually-holding-digital-assets.jpg",
       lnk: "/wallet",
     },
   ];
@@ -50,7 +50,7 @@ function Select() {
                 <Image
                   src="/dollarmarketsmini.svg"
                   width={74}
-                  height={41}
+                  height={20}
                   alt=""
                 />
               </Box>
@@ -190,7 +190,7 @@ function Select() {
           {article_data.map((item, index) => {
             return (
               <>
-                <LandingCardContainer key={index}>
+                <LandingCardContainer key={index} onClick={() => router.push(item.lnk)}>
                   <Image
                     src={item.image}
                     alt="profile"
@@ -244,7 +244,7 @@ function Select() {
                         },
                       }}
                       onClick={() => {
-                        router.push("/instant-pay/ip2p");
+                        router.push(item.lnk);
                       }}
                     >
                       View More
