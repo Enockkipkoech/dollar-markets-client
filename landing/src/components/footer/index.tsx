@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React from "react";
-import {
+import React, { forwardRef } from "react";import {
   FooterContainer,
   FooterGrid,
   FooterGrid2,
@@ -10,9 +9,9 @@ import { Box, IconButton } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 
-const Footer = () => {
+const Footer = forwardRef((props, ref) => {
   return (
-    <FooterContainer>
+    <FooterContainer ref={ref}>
       <Box
         sx={{
           display: "flex",
@@ -86,6 +85,8 @@ const Footer = () => {
       </FooterGrid2>
     </FooterContainer>
   );
-};
+});
+
+Footer.displayName = 'Footer';
 
 export default Footer;
