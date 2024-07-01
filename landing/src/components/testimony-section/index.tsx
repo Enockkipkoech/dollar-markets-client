@@ -1,6 +1,7 @@
 import React, { useCallback, useRef, useState } from "react";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
+import Link from "next/link";
 import {
   TCard,
   TContainer,
@@ -24,6 +25,7 @@ const testimonyData = [
     subtitle:
       "I've seen a lot of copy trading apps but DA is one of the best. With its user friendly interface, stands out for traders of all levels.",
     rating: "5.0",
+    link: "https://x.com/dollarapp260",
   },
   {
     image: "/hair2.svg",
@@ -31,13 +33,15 @@ const testimonyData = [
     subtitle:
       "Various opportunities to make money to suit the Gen Z, with learn and earn, keeping you posted with the latest trends.",
     rating: "5.0",
+    link: "https://x.com/dollarapp260",
   },
   {
     image: "/hair3.svg",
     title: "Sipoi",
     subtitle:
-      "Used DA for a while now and it exceeds my expectations. The 24/7 customer support is responsive and helpful , ensuring any issues are resolved quickly. Overall it provides a secure and efficient platform for saving and trading.",
+      "Used DA for a while now and it exceeds my expectations. The 24/7 customer support is responsive and helpful, ensuring any issues are resolved quickly. Overall it provides a secure and efficient platform for saving and trading.",
     rating: "5.0",
+    link: "https://x.com/dollarapp260",
   },
 ];
 
@@ -80,34 +84,36 @@ const TestimonySection = () => {
       <AliceCarousel
         items={testimonyData.map((testimony, index) => (
           <CarouselItem key={index}>
-            <TCard>
-              <TWrapper>
-                <TImage>
-                  <Image
-                    src={testimony.image}
-                    alt="testimony"
-                    width={134}
-                    height={99.2}
-                  />
-                </TImage>
-                <Ttitle>{testimony.title}</Ttitle>
-                <Tsub>{testimony.subtitle}</Tsub>
-                <Tgrid>
-                  <Tnumber>
-                    <h1>{testimony.rating}</h1>
-                    <h2> /5.0 rating</h2>
-                  </Tnumber>
-                  <Tcontent>
-                    <Image
-                      src="/stars.svg"
-                      alt="testimony"
-                      width={69.68}
-                      height={13.94}
-                    />
-                  </Tcontent>
-                </Tgrid>
-              </TWrapper>
-            </TCard>
+            <Link href={testimony.link} target="_blank" rel="noopener noreferrer">
+                <TCard>
+                  <TWrapper>
+                    <TImage>
+                      <Image
+                        src={testimony.image}
+                        alt="testimony"
+                        width={134}
+                        height={99.2}
+                      />
+                    </TImage>
+                    <Ttitle>{testimony.title}</Ttitle>
+                    <Tsub>{testimony.subtitle}</Tsub>
+                    <Tgrid>
+                      <Tnumber>
+                        <h1>{testimony.rating}</h1>
+                        <h2> /5.0 rating</h2>
+                      </Tnumber>
+                      <Tcontent>
+                        <Image
+                          src="/stars.svg"
+                          alt="testimony"
+                          width={69.68}
+                          height={13.94}
+                        />
+                      </Tcontent>
+                    </Tgrid>
+                  </TWrapper>
+                </TCard>
+            </Link>
           </CarouselItem>
         ))}
         responsive={{
