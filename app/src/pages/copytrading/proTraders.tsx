@@ -210,7 +210,7 @@ const ProTraders = () => {
                   <GraphData>
                     <GraphRate>
                       <GraphValues>
-                        <GraphValue>ROI</GraphValue>
+                        <GraphValue>Returns</GraphValue>
                         <FlexColumnItems>
                           <select
                             id="select-items"
@@ -265,7 +265,7 @@ const ProTraders = () => {
                   <TraderStats>
                     <GraphRate>
                       <GraphValues>
-                        <GraphValue>Max. Drawdown</GraphValue>
+                        <GraphValue>Margin Profit/Loss</GraphValue>
                         <FlexColumnItems>
                           <select
                             id="select-items"
@@ -311,7 +311,7 @@ const ProTraders = () => {
                         {trader.maxDrawdown30days}
                       </Box>
                     </GraphRate>
-                    <GraphRate>
+                    {/* <GraphRate>
                       <GraphValues>
                         <GraphValue>Assets Managed</GraphValue>
                       </GraphValues>
@@ -325,7 +325,7 @@ const ProTraders = () => {
                       >
                         {trader.aum}
                       </Box>
-                    </GraphRate>
+                    </GraphRate> */}
                   </TraderStats>
                 </RateCard>
               </ProCard>

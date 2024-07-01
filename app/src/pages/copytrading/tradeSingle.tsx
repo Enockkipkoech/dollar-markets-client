@@ -188,7 +188,7 @@ const TraderSingle = () => {
             }}
           >
             <GraphValues>
-              <GraphValue>Max. Drawdown</GraphValue>
+              <GraphValue>Margin Profit/Loss</GraphValue>
               {/* Suggested by Paul - don't delete */}
               {/* <FlexColumnItems>
                 <select
@@ -297,7 +297,7 @@ const TraderSingle = () => {
             >
               <GraphRate>
                 <GraphValues>
-                  <GraphValue>ROI</GraphValue>
+                  <GraphValue>Returns</GraphValue>
                   <FlexColumnItems>
                     <select
                       id="select-items"

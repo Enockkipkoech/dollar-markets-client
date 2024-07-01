@@ -256,7 +256,7 @@ const ReceiptTrade = () => {
           >
             <GraphRate>
               <GraphValues>
-                <GraphValue>ROI</GraphValue>
+                <GraphValue>Returns</GraphValue>
                 <FlexColumnItems>
                   <select
                     id="select-items"

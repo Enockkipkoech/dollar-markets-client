@@ -6,6 +6,7 @@ import {
 } from "@/styles/sapp-styles/traderHeader-styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 type TradeOff = {
@@ -34,6 +35,8 @@ const tradeOffsData: TradeOff[] = [
 ];
 
 const TradeOffs = () => {
+  const router = useRouter();
+
   return (
     <SquadsContainer>
       <SquadTitle>
@@ -41,7 +44,10 @@ const TradeOffs = () => {
       </SquadTitle>
       <TraderCards sx={{ overflow: "auto", gap: "1rem" }}>
         {tradeOffsData.map((tradeOff, index) => (
-          <TradeOffCard key={index}>
+          <TradeOffCard
+            key={index}
+            onClick={() => router.push("/copytrading/hackathons")}
+          >
             <Image
               src={tradeOff.imgSrc}
               height={70}

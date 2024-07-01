@@ -8,6 +8,7 @@ import {
 } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
+import { useRouter } from "next/navigation";
 
 interface Squad {
   image: string;
@@ -36,6 +37,8 @@ const squads: Squad[] = [
 ];
 
 const Squads = () => {
+  const router = useRouter();
+
   return (
     <SquadsContainer>
       <SquadTitle>
@@ -43,7 +46,10 @@ const Squads = () => {
       </SquadTitle>
       <SquadCards>
         {squads.map((squad, index) => (
-          <SquadCard key={index}>
+          <SquadCard
+            key={index}
+            onClick={() => router.push("/copytrading/singleSquad")}
+          >
             <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
               <div
                 style={{

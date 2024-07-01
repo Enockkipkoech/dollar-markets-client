@@ -6,15 +6,18 @@ import {
   StateCardHeader,
   TraderCards,
 } from "@/styles/sapp-styles/traderHeader-styles";
-import { Box, Typography } from "@mui/material";
 import Image from "next/image";
+import { Box, Typography } from "@mui/material";
 import { CiHeart, CiShare2 } from "react-icons/ci";
 import { LuMessageCircle } from "react-icons/lu";
+import { useRouter } from "next/navigation";
 
 const TraderNews = () => {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(23);
   const [showMessageInput, setShowMessageInput] = useState(false);
+
+  const router = useRouter();
 
   const handleLikeClick = () => {
     setLiked(!liked);
@@ -35,7 +38,10 @@ const TraderNews = () => {
       <TraderCards>
         <StateCard>
           <StateCardHeader>
-            <Box sx={{ display: "flex", gap: "15px" }}>
+            <Box
+              sx={{ display: "flex", gap: "15px" }}
+              onClick={() => router.push("/copytrading/profile")}
+            >
               <div
                 style={{
                   borderRadius: "50%",
@@ -88,14 +94,36 @@ const TraderNews = () => {
                 padding: "5px 15px",
                 display: "flex",
                 alignItems: "center",
-                fontSize: "12px"
+                fontSize: "12px",
               }}
             >
               Follow +
             </Box>
           </StateCardHeader>
-          <Box sx={{ borderRadius: "10px", width: "100%" }}>
-            <Image src="/EthPic.jpg" height={100} width={350} alt="" />
+          <Box
+            sx={{
+              width: "100%",
+              maxWidth: "100vw",
+              position: "relative",
+              borderRadius: "10px",
+              overflow: "hidden",
+            }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+                width: "100%",
+                paddingBottom: "36.25%",
+              }}
+            >
+              <Image
+                src="/EthPic.jpg"
+                alt=""
+                layout="fill"
+                objectFit="cover"
+                style={{ borderRadius: "10px" }}
+              />
+            </Box>
           </Box>
           <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
             <Box sx={{ fontWeight: 400, fontSize: "12px" }}>

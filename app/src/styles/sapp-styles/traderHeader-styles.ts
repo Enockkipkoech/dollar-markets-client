@@ -30,7 +30,7 @@ export const TraderCards = styled(Box)(() => ({
   background: "#18181C",
   gap: "8px",
   borderRadius: "8px",
-  padding: "10px 8px",
+  padding: "10px 0",
 }));
 
 export const TraderCard = styled(Box)(() => ({
@@ -122,8 +122,8 @@ export const BtnJoin = styled(Box)(() => ({
   display: "flex",
   border: "1px solid #575B66",
   borderRadius: "3px",
-  height: "20px",
-  width: "51px",
+  height: "22px",
+  width: "62px",
   color: "#575B66",
   fontWeigt: 400,
   fontSize: "12px",
@@ -141,14 +141,14 @@ export const TradeOffCard = styled(Box)(() => ({
 export const StateCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  padding: "15px",
   width: "100%",
-  gap: "1rem"
+  gap: "1rem",
+  padding: "15px"
 }));
 
 export const StateCardHeader = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
   width: "100%",
-  alignItems: "center"
+  alignItems: "center",
 }));
