@@ -1,6 +1,5 @@
-import { Height } from '@mui/icons-material'
+import { Height, WidthFull } from '@mui/icons-material'
 import { Box, styled } from '@mui/material'
-import { text } from 'stream/consumers'
 
 export const GuideContainer = styled(Box)(() => ({
   width: '100%',
@@ -23,7 +22,7 @@ export const GuideWrapper = styled(Box)(() => ({
     color: '#FFFFFF',
     fontSize: '18px',
     fontWeight: '400',
-    textAlign: 'start',
+    textAlign: 'flex-start',
   },
 }))
 
@@ -66,14 +65,14 @@ export const GuideImageContainer = styled(Box)(() => ({
 // card
 
 export const GuideCardContainer = styled(Box)(() => ({
-  minWidth: '345px',
+  minWidth: '335px',
   minHeight: '147px',
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'space-between',
+  justifyContent: 'center',
   background: '#18181C',
   gap: '5px',
-  padding: '15px 19px 10px 0',
+  // padding: '15px 19px 10px 0',
   borderRadius: '8px',
   // border: '1px solid red',
 
@@ -97,6 +96,25 @@ export const GuideCardContainer = styled(Box)(() => ({
     fontSize: '12px',
     fontWeight: '400',
     color: '#575B66',
+  },
+}))
+
+export const GdCardImg = styled(Box)(() => ({
+  width: '100px',
+  Height: '100px',
+  img: {
+    width: '100%',
+    borderRadius: '8px',
+    img: {
+      Width: '100px',
+      Height: '110px',
+      // image properties making it cover
+      objectFit: 'cover',
+      objectPosition: 'center',
+      backgroundSize: 'contain',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+    },
   },
 }))
 
@@ -151,8 +169,14 @@ export const GuidesSingleCard = styled(Box)(() => ({
     fontWeight: 400,
     fontSize: '12px',
     color: '#FFFFFF',
-    lineHeight:"20px"
+    lineHeight: '20px',
   },
+  ".text":{
+    fontWeight: "400",
+    fontSize: '12px',
+    color: '#FFFFFF',
+    lineHeight: '20px',
+  }
 }))
 
 export const CardImg = styled(Box)(() => ({
@@ -166,5 +190,22 @@ export const CardImg = styled(Box)(() => ({
     backgroundSize: 'contain',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
+  },
+}))
+
+
+export const MentorsButton = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '10px',
+  minWidth: '108px',
+  padding: '6px 10px',
+  borderRadius: '4px',
+  cursor: 'pointer',
+  '.text': {
+    fontWeight: 400,
+    fontSize: '12px',
+    color: '#FFFFFF',
   },
 }))
