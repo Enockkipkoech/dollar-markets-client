@@ -25,7 +25,7 @@ export default function Home() {
     if (inView) {
       timeoutId = setTimeout(() => {
         setModalOpen(true);
-      }, 1000); 
+      }, 700); 
     }
     return () => {
       if (timeoutId) {
