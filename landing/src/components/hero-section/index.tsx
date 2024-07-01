@@ -40,7 +40,7 @@ const HeroSection = () => {
           </Box>
           <h1>
             Earn, Save and Copy Trade with &nbsp;
-            <span>Dollar App</span>
+            <span>Dollars App</span>
           </h1>
         </Box>
         {/* <Box className="buttons_box">
