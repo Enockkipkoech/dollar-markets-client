@@ -1,15 +1,13 @@
 import styled from "@emotion/styled";
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 
 export const ManagePassword = styled(Box)({
   display: "flex",
   flexDirection: "column",
- 
   width: "100%",
   height: "100%",
-  padding: "20px",
-  backgroundColor: "#212126",
-
+  padding: "25px",
+  backgroundColor: "#131316",
   h1: {
     fontFamily: "DM Sans",
     fontSize: "32px",
@@ -22,37 +20,23 @@ export const ManagePassword = styled(Box)({
   div: {
     display: "flex",
     flexDirection: "column",
-    gap: "2rem",
     color: "black !important",
     height: "40%",
     alignItems: "center",
     justifyContent: "center",
   },
 
-  input: {
-    padding: "10px",
-    borderRadius: "5px",
-    border: "1px solid #D6FC3E",
-    borderWidth: 0,
-    width: "100%",
-    ":hover": {
-      border: "1px solid #D6FC3E",
-    },
-    ":active": {
-      border: "1px solid #D6FC3E",
-    },
-  },
-
   button: {
     textTransform: "none",
     width: "90%",
-    height: "48px",
+    height: "50px",
     backgroundColor: "#D6FC3E",
+    border: "1px solid #D6FC3E",
     color: "#000000",
     bottom: "20px",
     borderRadius: "25px",
     fontFamily: "DM Sans, sans-serif",
-    fontWeight: 400,
+    fontWeight: 700,
     fontSize: "16px",
     cursor: "pointer",
     ":hover": {
@@ -68,8 +52,48 @@ export const LockStyleTopWrapper = styled(Box)(({ theme }) => ({
   alignItems: "center",
   justifyContent: "center",
   margin: "0 auto",
+  gap: "22px",
   p: {
     textAlign: "center",
     color: "#FFFFFF",
+    fontWeight: 700,
+    fontFamily: "Montserrat",
+    width: "90%",
   },
 }));
+
+
+export const PasswordInputWrapper = styled(Box)({
+  width: "90%",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "left",
+  gap: "12px",
+  label: {
+    fontFamily: "DM Sans, sans-serif",
+    fontSize: "14px",
+    fontWeight: 400,
+    letterSpacing: "-0.02em",
+    textAlign: "right",
+    color: "#575B66",
+    textAlignLast: "start",
+    width: "100%",
+  },
+  input: {
+    width: "100%",
+    height: "60px",
+    borderRadius: "70px",
+    padding: "15px",
+    outline: "none",
+    border: "1px solid #575B66",
+    color: "#a4acbf",
+    fontSize: "16px",
+    fontWeight: "bold",
+    justifyContent: "center",
+    fontFamily: "DM Sans, sans-serif",
+    background: "#1e1e24",
+    "&:focus": {
+      border: "2px solid #a4acbf",
+    },
+  },
+});
