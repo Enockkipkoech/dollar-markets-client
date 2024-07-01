@@ -8,6 +8,7 @@ export const TContainer = styled(Box)({
   width: "100%",
   position: "relative",
   padding: "30px",
+  marginTop: "20px",
 });
 
 export const TCard = styled(Box)({
