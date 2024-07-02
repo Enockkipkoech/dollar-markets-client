@@ -36,6 +36,9 @@ export const IconCover = styled(Box)(() => ({
     margin: "0",
     textAlign: "center",
     fontFamily: "DM Sans",
+    fontWeight: 400,
+    color: "#F4F5F7",
+    // height: "20px",
   },
 }));
 

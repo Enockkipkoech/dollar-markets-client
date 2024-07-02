@@ -103,7 +103,8 @@ const Learn = () => {
               >
                 Masterclasses
               </Box>
-              <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
+              <span className="seemore">see more</span>
+              {/* <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} /> */}
             </TrendingBox>
             {masterclassData.map((learn, index) => (
               <BestWrapper key={index}>
@@ -150,7 +151,8 @@ const Learn = () => {
               >
                 Guides
               </Box>
-              <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} />
+              <span className="seemore">see more</span>
+              {/* <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} /> */}
             </TrendingBox>
             {guidesdata.map((guide, index) => (
               <BestWrapper>

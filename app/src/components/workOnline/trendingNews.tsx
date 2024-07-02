@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CategoryText,
   CategoryTitle,
@@ -67,12 +67,14 @@ const newsData: NewsItem[] = [
 ];
 
 const TrendingNews: React.FC = () => {
-//   const {
-//     data: posts,
-//     loading: loadingPosts,
-//     error: errorPosts,
-//     refetch: refetchPosts
-//   } = useQuery(GET_LATEST_NEWS);
+
+  const [showAll,setShowAll] = useState(false)
+  const {
+    data: posts,
+    loading: loadingPosts,
+    error: errorPosts,
+    refetch: refetchPosts
+  } = useQuery(GET_POSTS);
 
 //   const post = posts?.news || [];
 
@@ -181,7 +183,21 @@ const TrendingNews: React.FC = () => {
                 </NewsSocials>
               </CardData>
             </WorkOnlineCard>
-          ))} */}
+          ))}
+         {post.length > 3 && (
+            <Box
+              onClick={() => setShowAll(!showAll)}
+              sx={{
+                cursor: "pointer",
+                color: "#D6FC3E",
+                textAlign: "right",
+                margin: "10px 0",
+                fontFamily:"Segoe UI"
+              }}
+            >
+              {showAll ? "See Less" : "See More"}
+            </Box>
+          )}
           {/* <WorkOnlineCard sx={{ border: "none" }}>
             <ImageWrapper>
               <Image
