@@ -42,7 +42,13 @@ const TradeOffs = () => {
       <SquadTitle>
         Trade-Offs <Image src="/Crystal.svg" height={17} width={15} alt="" />{" "}
       </SquadTitle>
-      <TraderCards sx={{ overflow: "auto", gap: "1rem" }}>
+      <TraderCards
+        sx={{
+          overflow: "auto",
+          gap: "1rem",
+          flexDirection: "row",
+        }}
+      >
         {tradeOffsData.map((tradeOff, index) => (
           <TradeOffCard
             key={index}

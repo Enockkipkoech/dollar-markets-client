@@ -243,3 +243,25 @@ export const CustomDialogActions = styled(DialogActions)(() => ({
   justifyContent: "center",
   padding: "10px",
 }));
+
+export const StatsCard = styled(Box)(() => ({
+  display: "flex",
+  gap: "14px",
+  justifyContent: "center",
+  alignItems: "center",
+}));
+
+export const SelectedEmoji = styled(Box)(() => ({
+  display: "flex",
+  background: "#212126",
+  gap: "8px",
+  justifyContent: "center",
+  alignItems: "center",
+  borderRadius: "20px",
+  padding: "5px 12px",
+}));
+
+export const TypeNum = styled(Typography)(() => ({
+  fontSize: "11px",
+  fontFamily: "Montserrat",
+}));

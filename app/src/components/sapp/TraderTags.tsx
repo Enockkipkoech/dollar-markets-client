@@ -20,11 +20,11 @@ const tagsList = [
 const TraderTags: React.FC = () => {
   return (
     <TraderTagsContainer>
-      <TopTags>
+      {/* <TopTags>
         {tags.map((tag, index) => (
           <TagName key={index}>{tag}</TagName>
         ))}
-      </TopTags>
+      </TopTags> */}
       <TrendingTagCard>
         <Box
           sx={{

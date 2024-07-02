@@ -27,8 +27,8 @@ export const TraderTitle = styled(Typography)(() => ({
 
 export const TraderCards = styled(Box)(() => ({
   display: "flex",
-  background: "#18181C",
-  gap: "8px",
+  flexDirection: "column",
+  gap: "14px",
   borderRadius: "8px",
   padding: "10px 0",
 }));
@@ -136,7 +136,7 @@ export const TradeOffCard = styled(Box)(() => ({
   flexDirection: "column",
   background: "#212126",
   borderRadius: "8px",
-  cursor: "pointer"
+  cursor: "pointer",
 }));
 
 export const StateCard = styled(Box)(() => ({
@@ -144,7 +144,9 @@ export const StateCard = styled(Box)(() => ({
   flexDirection: "column",
   width: "100%",
   gap: "1rem",
-  padding: "15px"
+  padding: "15px",
+  background: "#18181C",
+  borderRadius: "10px",
 }));
 
 export const StateCardHeader = styled(Box)(() => ({
