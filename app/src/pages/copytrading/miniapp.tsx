@@ -1,10 +1,13 @@
 import React from "react";
 import { TradersData } from "@/components/sapp";
+import DefaultLayout from "@/components/layouts";
 
 const Miniapp = () => {
   return (
     <div>
-      <TradersData />
+      <DefaultLayout>
+        <TradersData />
+      </DefaultLayout>
     </div>
   );
 };

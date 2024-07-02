@@ -7,7 +7,6 @@ import {
   TraderInfo,
   TraderTitle,
 } from "@/styles/sapp-styles/traderHeader-styles";
-import DefaultLayout from "../layouts";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import Slider from "react-slick";
@@ -28,7 +27,6 @@ const TradersData = () => {
   };
 
   return (
-    <DefaultLayout>
       <TraderContainer>
         <TraderHeader>
           <TraderTitle>Top 5 Traders this week</TraderTitle>
@@ -156,7 +154,6 @@ const TradersData = () => {
         <TradeOffs />
         <TraderNews />
       </TraderContainer>
-    </DefaultLayout>
   );
 };
 

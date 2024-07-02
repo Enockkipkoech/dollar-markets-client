@@ -1,8 +1,17 @@
-import { Box, Typography, styled } from "@mui/material";
+import {
+  Box,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MenuItem,
+  Typography,
+  styled,
+} from "@mui/material";
 import Image from "next/image";
 
 export const SquadContainer = styled(Box)(() => ({
-  heigh: "100%",
+  height: "100%",
   width: "100%",
 }));
 
@@ -37,9 +46,8 @@ export const SquadTopic = styled(Box)(() => ({
 
 export const SquadData = styled(Box)(() => ({
   display: "flex",
-  gap: "14px",
-  justifyContent: "center",
-  alignItems: "center",
+  justifyContent: "space-between",
+  width: "100%",
 }));
 
 export const SquadText = styled(Box)(() => ({
@@ -90,7 +98,7 @@ export const ProfileSocials = styled(Box)(() => ({
   alignItems: "flex-start",
   color: "#575B66",
   width: "100%",
-  gap: "1rem"
+  gap: "1rem",
 }));
 
 export const SocialContainer = styled(Box)(() => ({
@@ -104,4 +112,134 @@ export const ProfileSocialsText = styled(Typography)(() => ({
   fontWeight: 400,
   fontSize: "12px",
   fontFamily: "Montserrat",
+}));
+
+export const HackContainer = styled(Box)(() => ({
+  width: "100%",
+  padding: "2rem 15px",
+}));
+
+export const HackWrapper = styled(Box)(() => ({
+  background: "#18181C",
+  borderRadius: "8px",
+  padding: "2.5rem 14px",
+}));
+
+export const HackTitle = styled(Box)(() => ({
+  fontSize: "18px",
+  fontWeight: 700,
+  fontFamily: "Montserrat",
+  paddingBottom: "1.5rem",
+}));
+export const HackText = styled(Typography)(() => ({
+  fontWeight: 400,
+  fontSize: "12px",
+  fontFamily: "Montserrat",
+}));
+
+export const HackDetails = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  gap: "1rem",
+}));
+
+export const HackTimer = styled(Box)(() => ({
+  display: "flex",
+  gap: "1.5rem",
+  background: "#212126",
+  borderRadius: "8px",
+  padding: "2.5rem 16px",
+  width: "100%",
+  justifyContent: "center",
+  alignItems: "center",
+  fontFamily: "Montserrat",
+}));
+
+export const TimerNumber = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  fontWeight: 500,
+  fontSize: "36px",
+  lineHeight: "57.6px",
+}));
+
+export const TimerText = styled(Typography)(() => ({
+  fontWeight: 500,
+  fontSize: "12px",
+  lineHeight: "19.6px",
+  fontFamily: "Montserrat",
+}));
+
+export const HackBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  gap: "2px",
+  background: "#212126",
+  borderRadius: "8px",
+  padding: "12px 16px",
+  justifyContent: "center",
+  alignItems: "center",
+  width: "100%",
+}));
+
+export const HackBtn = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  border: "1px solid #575B66",
+  borderRadius: "3px",
+  height: "32px",
+  color: "#575B66",
+  fontWeight: 400,
+  fontSize: "12px",
+  fontFamily: "Montserrat",
+  cursor: "pointer",
+}));
+
+export const MenuLinks = styled(MenuItem)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  fontSize: "12px",
+  fontWeight: "400",
+  fontFamily: "Montserrat",
+  width: "150px",
+  cursor: "pointer",
+  "&.Mui-selected, &:hover": {
+    color: "#D6FC3E",
+  },
+}));
+
+export const CustomDialog = styled(Dialog)(() => ({
+  "& .MuiDialog-paper": {
+    backgroundColor: "#2c2c2c",
+    color: "#fff",
+    borderRadius: "12px",
+    padding: "10px 2rem",
+    width: "100%",
+  },
+}));
+
+export const CustomDialogTitle = styled(DialogTitle)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+  fontSize: "1.2rem",
+  fontWeight: "700",
+  paddingBottom: "1rem",
+  fontFamily: "Montserrat",
+}));
+
+export const CustomDialogContent = styled(DialogContent)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+  padding: "1rem 15px",
+}));
+
+export const CustomDialogActions = styled(DialogActions)(() => ({
+  justifyContent: "center",
+  padding: "10px",
 }));

@@ -136,6 +136,7 @@ export const TradeOffCard = styled(Box)(() => ({
   flexDirection: "column",
   background: "#212126",
   borderRadius: "8px",
+  cursor: "pointer"
 }));
 
 export const StateCard = styled(Box)(() => ({
