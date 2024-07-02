@@ -8,7 +8,8 @@ import {
   GuideWrapper,
   CardImg,
   GuidesSingleCard,
-  GdCardImg
+  GdCardImg,
+  MentorsButton
 } from "@/styles/guides/guides-styles";
 import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
@@ -31,20 +32,19 @@ const SingleGuide = () => {
                 height={100}
               />
             </GdCardImg>
-            
-            
+
             <GuidesColumn>
               <GuidesFlex>
-                <span className="mark">Mak M</span>
+                <span className="seo">Copywriter</span>
                 <BookmarkBorderIcon
                   sx={{ color: "#FFFFFF", cursor: "pointer" }}
                 />
               </GuidesFlex>
-              <span className="seo">SE0 Basics</span>
-              <GuidesFlex>
-                <span className="connie">Robertson Connie</span>
-                <span className="time">1.5 hours</span>
-              </GuidesFlex>
+              <span className="lesson">33 lessons</span>
+              <span className="contenttxt">
+                Become a certified copywriter and get gigs from ll over the
+                world
+              </span>
               <Box
                 sx={{
                   width: "100%",
@@ -76,20 +76,31 @@ const SingleGuide = () => {
               />
             </CardImg> */}
             <span className="title">Dennis Omomo</span>
-            <Box sx={{ display: "flex", alignItems: "center", gap: "5px",marginTop: "5px" }}>
-                <Rating
-                  name="simple-controlled"
-                  value={value}
-                  size="small"
-                  onChange={(event, newValue) => {
-                    setValue(newValue);
-                  }}
-                />
-                <Typography component="legend" color={"#52565C"}fontSize={"12px"} >
-                  (16)
-                </Typography>
-              </Box>
-            <span className="text" style={{marginTop: "20px"}}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+                marginTop: "5px"
+              }}
+            >
+              <Rating
+                name="simple-controlled"
+                value={value}
+                size="small"
+                onChange={(event, newValue) => {
+                  setValue(newValue);
+                }}
+              />
+              <Typography
+                component="legend"
+                color={"#52565C"}
+                fontSize={"12px"}
+              >
+                (16)
+              </Typography>
+            </Box>
+            <span className="text" style={{ marginTop: "20px" }}>
               Learn from experts how to undertake research and create compelling
               content online and get paid
               <br />
@@ -99,13 +110,28 @@ const SingleGuide = () => {
               Learn from experts how to undertake research and create compelling
               content online and get paid
             </span>
-           
-           <Box>
-           <GuidesButton sx={{ marginTop: "15px",  }}>
-              <span className="text">Talk to an Expert</span>
-            </GuidesButton>
-           </Box>
-           
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "15px",
+                  mt: "10px"
+                }}
+              >
+                <Image
+                  src="/guides/whatsapp.svg"
+                  alt="whatsapp icon"
+                  width={50}
+                  height={50}
+                  style={{ cursor: "pointer" }}
+                />
+                <MentorsButton sx={{ marginTop: "15px" }}>
+                  <span className="text">Book Now</span>
+                </MentorsButton>
+              </Box>
+            </Box>
           </GuidesSingleCard>
         </GuideWrapper>
       </GuideContainer>
