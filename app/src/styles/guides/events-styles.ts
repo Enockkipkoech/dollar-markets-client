@@ -65,3 +65,30 @@ export const EventText = styled(Box)(() => ({
   textAlign: 'center',
   color: '#575B66',
 }))
+
+export const InviteCard = styled(Box)(() => ({
+  minWidth: '345px',
+  height: '127px',
+  boxShadow: '0px 5px 50px 0px #ABC2EB08',
+  background: '#212126',
+  borderRadius: '12px',
+  backgroundImage: `url("/guides/hands.png")`,
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'right',
+  padding: '14px 0 0 15px',
+  display: 'flex',
+  alignItems: 'flex-start',
+  flexDirection: 'column',
+  gap: '5px',
+  '.friendstxt': {
+    fontSize: '18px',
+    fontWeight: 400,
+    color: '#FFFFFF',
+  },
+  '.gifttxt': {
+    fontSize: '13px',
+    fontWeight: 400,
+    color: '#484D70',
+  },
+}))
+
