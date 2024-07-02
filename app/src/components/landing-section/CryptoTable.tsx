@@ -120,7 +120,7 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: "#2752E7",
+                  color: "#D6FC3E",
                   fontSize: "10px"
                   // width: "100px"
                 }}

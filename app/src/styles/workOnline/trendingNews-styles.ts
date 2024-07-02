@@ -27,6 +27,12 @@ export const TrendingBox = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
+
+  ".seemore":{
+    fontSize: "12px",
+    fontWeight: 400,
+    color:"#575B66"
+  }
 }));
 
 export const TrendingTitle = styled(Box)(() => ({

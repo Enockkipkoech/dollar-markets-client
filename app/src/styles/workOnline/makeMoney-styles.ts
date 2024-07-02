@@ -71,13 +71,15 @@ export const MakeMoneyContent = styled(Box)(() => ({
     color: '#575B66',
   },
   '.moretext': {
-    marginLeft:"6px",
+    // width:"69px",
+    marginLeft:"3px",
     display:"flex",
-    minWidth:"58px",
-    fontSize: '12px',
+    minWidth:"65px",
+    fontSize: '11px',
     fontWeight: '400',
-    color: '#5474FD',
+    color: '#D6FC3E',
     cursor: 'pointer',
+    
   },
 }))
 
