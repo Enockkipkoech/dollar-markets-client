@@ -49,9 +49,21 @@ interface CardContent {
   imageUrl?: string;
   videoUrl?: string;
   text: string;
+  name: string;
+  username: string;
+  time: string;
 }
 
-const TraderNews = () => {
+// Define props for the component
+interface TraderNewsProps {
+  title?: string;
+  cards: CardContent[];
+}
+
+const TraderNews: React.FC<TraderNewsProps> = ({
+  title,
+  cards,
+}) => {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(23);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -107,21 +119,9 @@ const TraderNews = () => {
     setOpenShareDialog(false);
   };
 
-  // Sample data for multiple cards
-  const cards: CardContent[] = [
-    {
-      imageUrl: "/EthPic.jpg",
-      text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
-    },
-    {
-      videoUrl: "https://www.youtube.com/watch?v=wQHK8VF8WHI",
-      text: "Watch this interesting video about Bitcoin trends",
-    },
-  ];
-
   return (
     <SquadsContainer>
-      <SquadTitle>For You</SquadTitle>
+      {title && <SquadTitle>{title}</SquadTitle>}
       <TraderCards>
         {cards.map((card, index) => (
           <StateCard key={index}>
@@ -156,7 +156,7 @@ const TraderNews = () => {
                         fontFamily: "Montserrat",
                       }}
                     >
-                      Lil Madiba
+                      {card.name}
                     </Typography>
                     <Image src="/Verify.svg" height={15} width={15} alt="" />
                     <span
@@ -167,7 +167,7 @@ const TraderNews = () => {
                         fontSize: "12px",
                       }}
                     >
-                      &#xb7;&#xa0;23h
+                      &#xb7;&#xa0;{card.time}
                     </span>
                   </Box>
                   <Typography
@@ -178,7 +178,7 @@ const TraderNews = () => {
                       fontSize: "12px",
                     }}
                   >
-                    @antonio
+                    @{card.username}
                   </Typography>
                 </Box>
               </Box>

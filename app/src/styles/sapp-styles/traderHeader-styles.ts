@@ -19,10 +19,11 @@ export const TraderHeader = styled(Box)(() => ({
 
 export const TraderTitle = styled(Typography)(() => ({
   display: "flex",
-  alignItems: "flex-start",
-  fontWeight: 400,
+  alignItems: "center",
+  fontWeight: 600,
   fontSize: "20px",
   fontFamily: "Montserrat",
+  gap: "7px"
 }));
 
 export const TraderCards = styled(Box)(() => ({
@@ -31,6 +32,7 @@ export const TraderCards = styled(Box)(() => ({
   gap: "14px",
   borderRadius: "8px",
   padding: "10px 0",
+  background: "#18181C",
 }));
 
 export const TraderCard = styled(Box)(() => ({
