@@ -2,7 +2,7 @@ import {
   Blogscard,
   BlogsImgContainer,
   OnlineWorkContainer,
-  OnlineWorkWrapper,
+  OnlineWorkWrapper
 } from "@/styles/OnlineWork-styles";
 import React from "react";
 import { Container } from "../mmcCard/CommonCard";
@@ -11,6 +11,7 @@ import Image from "next/image";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
+import { useRouter } from "next/router";
 
 interface BlogsItem {
   icon: string;
@@ -29,7 +30,7 @@ const newsData: BlogsItem[] = [
     category: "The Muse",
     time: "5/31/2024",
     text: "How to Make a Budget in 7 Steps (Plus, a Spreadsheet For You)",
-    link: "https://www.themuse.com/advice/start-your-budget-now",
+    link: "https://www.themuse.com/advice/start-your-budget-now"
   },
   {
     bgImage:
@@ -38,7 +39,7 @@ const newsData: BlogsItem[] = [
     category: "Financial Samurai",
     time: "06/05/2024",
     text: "When Do You Finally Feel Rich? It’s Not Always About The Money",
-    link: "https://www.financialsamurai.com/when-do-you-finally-feel-rich/",
+    link: "https://www.financialsamurai.com/when-do-you-finally-feel-rich/"
   },
   {
     bgImage:
@@ -47,7 +48,7 @@ const newsData: BlogsItem[] = [
     category: "Shopify",
     time: "Jun 12, 2024",
     text: "How To Be Successful: Essential Tips for Success in Life",
-    link: "https://www.shopify.com/blog/how-to-become-successful",
+    link: "https://www.shopify.com/blog/how-to-become-successful"
   },
   {
     bgImage:
@@ -56,7 +57,7 @@ const newsData: BlogsItem[] = [
     category: "Shopify",
     time: "Jun 12, 2024",
     text: "$200/Day working Online. Is it Possible",
-    link: "https://www.shopify.com/blog/117806725-how-to-launch-an-online-store-with-no-cash-investment",
+    link: "https://www.shopify.com/blog/117806725-how-to-launch-an-online-store-with-no-cash-investment"
   },
   {
     bgImage:
@@ -65,14 +66,31 @@ const newsData: BlogsItem[] = [
     category: "Ramsey Solutions",
     time: "Jun 11, 2024",
     text: "$200/Day working Online. Is it Possible",
-    link: "https://www.ramseysolutions.com/career-advice/where-do-you-see-yourself-in-5-years",
-  },
+    link: "https://www.ramseysolutions.com/career-advice/where-do-you-see-yourself-in-5-years"
+  }
 ];
 
 const MoneyBlogs = () => {
+  const router = useRouter();
   return (
     <OnlineWorkContainer sx={{ marginTop: "15px" }}>
-      <span className="heading">Make Money Blogs</span>
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between"
+        }}
+      >
+        <span className="heading">Make Money Blogs</span>
+        <span
+          className="seemore"
+          style={{ minWidth: "60px", cursor: "pointer" }}
+          onClick={() => router.push("/workOnline/Blogs")}
+        >
+          See more
+        </span>
+      </Box>
       <OnlineWorkWrapper>
         <Container>
           {newsData.map((blogs, index) => (
@@ -88,7 +106,7 @@ const MoneyBlogs = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-start",
-                  padding: "12px 0 0 0",
+                  padding: "12px 0 0 0"
                 }}
               >
                 <CategoryTitle>
