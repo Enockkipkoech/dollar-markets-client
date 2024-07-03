@@ -105,23 +105,6 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     setShowInstallPrompt(false);
   };
 
-  // useEffect(() => {
-  //   const handleInstallFromQuery = async () => {
-  //     console.log(query); // Log query parameters to the console
-  //     if (query?.action === "install") {
-  //       await handleInstallClick();
-  //     }
-  //   };
-
-  //   const timeoutId = setTimeout(() => {
-  //     handleInstallFromQuery();
-  //   }, 5000); // 5000 milliseconds = 5 seconds
-
-  //   return () => {
-  //     clearTimeout(timeoutId); // Clean up the timeout if the component unmounts before 5 seconds
-  //   };
-  // }, [query, handleInstallClick]);
-
   return (
     <>
       <ThemeProvider>
