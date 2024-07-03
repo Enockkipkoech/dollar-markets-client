@@ -32,27 +32,25 @@ export const BodyTitle = styled(Box)({
   justifyContent: "center",
   alignItems: "center",
   gap: "12px",
-    h1: {
-        fontFamily: "DM Sans",
-        fontSize: "32px",
-        fontWeight: "700",
-        color: "#FFFFFF",
-    },
-    span: {
-        fontFamily: "DM Sans",
-        fontSize: "32px",
-        fontWeight: "700",
-        color: "#D6FC3E",
-
-    
-    },
-    p: {
-        fontFamily: "DM Sans",
-        fontSize: "16px",
-        fontWeight: "700",
-        color: "#FFFFFF",
-        textAlign: "center",
-    },
+  h1: {
+    fontFamily: "DM Sans",
+    fontSize: "32px",
+    fontWeight: "700",
+    color: "#FFFFFF",
+  },
+  span: {
+    fontFamily: "DM Sans",
+    fontSize: "32px",
+    fontWeight: "700",
+    color: "#D6FC3E",
+  },
+  p: {
+    fontFamily: "DM Sans",
+    fontSize: "16px",
+    fontWeight: "700",
+    color: "#FFFFFF",
+    textAlign: "center",
+  },
 });
 
 export const InstallBtn = styled(Button)(() => ({
