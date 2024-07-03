@@ -1,9 +1,20 @@
+// /pages/_app.js
+
 import "@/styles/globals.css";
-import type { AppProps } from "next/app";
-import NoSSR from "react-no-ssr";
-import { ReactElement, ReactNode, useEffect, useState } from "react";
-import { NextComponentType, NextPage } from "next";
-import { Box, styled } from "@mui/material";
+import { AppProps } from "next/app";
+import {
+  useEffect,
+  useState,
+  useContext,
+  ReactElement,
+  ReactNode,
+} from "react";
+import {
+  useInstallWrapper,
+  InstalledWrapperContext,
+} from "@/components/hooks/useInstallWrapper";
+import { ThemeProvider } from "@/context/ThemeContext";
+import CssBaseline from "@mui/material/CssBaseline";
 import {
   ApolloProvider,
   ApolloClient,
@@ -11,41 +22,30 @@ import {
   HttpLink,
   ApolloLink,
 } from "@apollo/client";
-import { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
-import { AuthProvider } from "@/context/AuthProvider";
-import { ThemeProvider } from "@/context/ThemeContext";
-import CssBaseline from "@mui/material/CssBaseline";
-import LaunchComponent from "@/components/navbar/launch";
-import { useRouter } from "next/router";
+import { Toaster } from "react-hot-toast";
+import NoSSR from "react-no-ssr";
+import { Box } from "@mui/material";
+import AllowInstallPwaWrapper from "@/components/Wrapper/AllowInstallPwaWrapper";
+import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
 import PasswordWrapperProvider, {
   usePasswordWrapper,
 } from "@/components/hooks/usePasswordWrapper";
-import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
+import { useRouter } from "next/router";
+import { AuthProvider } from "@/context/AuthProvider";
+import { NextPage } from "next";
+import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
 
-// Define your different HttpLinks
-const httpLink = new HttpLink({
-  uri: "https://api.dollarapp.me/graphql",
-});
+// Define Apollo Client setup
+const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
 
-// Auth link to add the token to headers
 const authLink = new ApolloLink((operation, forward) => {
-  const token: String | undefined = Cookies.get("token");
-
-  if (token) {
-    operation.setContext({
-      headers: {
-        authorization: `Bearer ${token}`,
-      },
-    });
-    // that checks if the token is valid
-    // query the current user to check if the token is valid
-  } else {
-    operation.setContext({
-      headers: {},
-    });
-  }
-
+  const token = Cookies.get("token");
+  operation.setContext({
+    headers: {
+      authorization: token ? `Bearer ${token}` : "",
+    },
+  });
   return forward(operation);
 });
 
@@ -54,6 +54,7 @@ const client = new ApolloClient({
   cache: new InMemoryCache(),
 });
 
+// Types for page and layout props
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
   getLayout?: (page: ReactElement) => ReactNode;
 };
@@ -62,25 +63,49 @@ type AppPropsWithLayout = AppProps & {
   Component: NextPageWithLayout;
 };
 
+// Component for PWA installation handling
+function InstallPwaComponent({ Component, pageProps, installPrompt }) {
+  const { isInstalled } = useInstallWrapper();
+
+  return (
+    <>
+      {isInstalled ? (
+        <ProtectedComponent Component={Component} pageProps={pageProps} />
+      ) : (
+        <AllowInstallPwaWrapper installPrompt={installPrompt} />
+      )}
+    </>
+  );
+}
+
+// Component for password protection handling
+function ProtectedComponent({ Component, pageProps }) {
+  const { isAllowed } = usePasswordWrapper();
+
+  return (
+    <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+  );
+}
+
+// Main App component
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
-  const router = useRouter();
-  const { query } = router;
   const getLayout = Component.getLayout ?? ((page) => page);
 
+  const context = useContext(InstalledWrapperContext);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstallPrompt, setShowInstallPrompt] = useState(false);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e) => {
-      console.log("beforeinstallprompt event fired");
       e.preventDefault();
       setDeferredPrompt(e);
       setShowInstallPrompt(true);
-      console.log("Deferred prompt set, showInstallPrompt set to true");
     };
-
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-
+    // Check if the app is running in standalone mode
+    if (checkStandaloneMode()) {
+      context?.setIsInstalled(true);
+    }
     return () => {
       window.removeEventListener(
         "beforeinstallprompt",
@@ -89,65 +114,55 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     };
   }, []);
 
+  // Function to check if the app is running in standalone mode
+  const checkStandaloneMode = () => {
+    const checks =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      // window.navigator.standalone
+      document.referrer.startsWith("android-app://");
+    return checks;
+  };
+
   const handleInstallClick = async () => {
+    console.log("User choice: ", deferredPrompt);
+
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-      console.log(`User choice outcome: ${outcome}`);
+
       if (outcome === "accepted") {
-        console.log("User accepted the install prompt");
-      } else {
-        console.log("User dismissed the install prompt");
+        context?.setIsInstalled(true);
       }
       setDeferredPrompt(null);
       setShowInstallPrompt(false);
     }
   };
 
-  const handleClose = () => {
-    setShowInstallPrompt(false);
-  };
-
   return (
-    <PasswordWrapperProvider>
-      <ThemeProvider>
-        <CssBaseline />
-        <ApolloProvider client={client}>
-          <AuthProvider>
-            <Box>
-              <Toaster />
-              {showInstallPrompt && (
-                <LaunchComponent
-                  onInstallClick={handleInstallClick}
-                  onClose={() => setShowInstallPrompt(false)}
-                />
-              )}
-              <NoSSR>
-                {getLayout(
-                  <ProtectedComponent
-                    Component={Component}
-                    pageProps={pageProps}
-                  />
-                )}
-              </NoSSR>
-            </Box>
-          </AuthProvider>
-        </ApolloProvider>
-      </ThemeProvider>
-    </PasswordWrapperProvider>
-  );
-}
-
-//password protection
-interface ProtectedComponentProps {
-  Component: NextComponentType;
-  pageProps: Record<string, any>;
-}
-
-function ProtectedComponent({ Component, pageProps }: ProtectedComponentProps) {
-  const { isAllowed } = usePasswordWrapper();
-
-  return (
-    <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+    <InstallPwaWrapperProvider>
+      <PasswordWrapperProvider>
+        <ThemeProvider>
+          <CssBaseline />
+          <ApolloProvider client={client}>
+            <AuthProvider>
+              <Box>
+                <Toaster />
+                <NoSSR>
+                  {getLayout(
+                    <InstallPwaComponent
+                      Component={Component}
+                      pageProps={pageProps}
+                      installPrompt={handleInstallClick}
+                    />
+                  )}
+                </NoSSR>
+              </Box>
+            </AuthProvider>
+          </ApolloProvider>
+        </ThemeProvider>
+      </PasswordWrapperProvider>
+    </InstallPwaWrapperProvider>
   );
 }
