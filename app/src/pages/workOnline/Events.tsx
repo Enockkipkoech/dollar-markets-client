@@ -20,7 +20,7 @@ import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import Image from "next/image";
 import { SearchBar, SearchBox, SearchIconLeft, SearchIconRight } from "@/styles/search-styles";
-import SearchIcon from "../../../public/searchIcon.svg";
+import SearchIcon from "../../../public//guides/search.svg";
 import SearchBarIcon from "../../../public/searchBarIcon.svg";
 const Events = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -34,12 +34,12 @@ const Events = () => {
             as={Image}
             src={SearchIcon}
             alt="Search Icon Left"
-            width={24}
-            height={24}
+            width={15}
+            height={16}
             sx={{color:"#9CA3AF"}}
           />
           <SearchBar
-            placeholder="Search here..."
+            placeholder="Search "
             value={searchQuery}
             // onChange={handleSearchChange}
           />

@@ -144,6 +144,8 @@ export const Blogscard = styled(Box)(() => ({
   flexDirection: "column",
   background: "#212126",
   borderRadius: "8px",
+  padding: "0 0 0 4px",
+  
 
   ".title": {
     // display: 'flex',

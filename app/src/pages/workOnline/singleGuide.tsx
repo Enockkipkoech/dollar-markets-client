@@ -3,10 +3,8 @@ import {
   GuideCardContainer,
   GuidesColumn,
   GuidesFlex,
-  GuidesButton,
   GuideContainer,
   GuideWrapper,
-  CardImg,
   GuidesSingleCard,
   GdCardImg,
   MentorsButton
@@ -84,6 +82,13 @@ const SingleGuide = () => {
                 marginTop: "5px"
               }}
             >
+              <Typography
+                component="legend"
+                color={"#52565C"}
+                fontSize={"12px"}
+              >
+                Copywriter
+              </Typography>
               <Rating
                 name="simple-controlled"
                 value={value}
@@ -99,11 +104,16 @@ const SingleGuide = () => {
               >
                 (16)
               </Typography>
+              &#8226;
+              <Typography
+                component="legend"
+                color={"#52565C"}
+                fontSize={"12px"}
+              >
+                ABC
+              </Typography>
             </Box>
             <span className="text" style={{ marginTop: "20px" }}>
-              Learn from experts how to undertake research and create compelling
-              content online and get paid
-              <br />
               Learn from experts how to undertake research and create compelling
               content online and get paid
               <br />
@@ -120,14 +130,27 @@ const SingleGuide = () => {
                   mt: "10px"
                 }}
               >
-                <Image
-                  src="/guides/whatsapp.svg"
-                  alt="whatsapp icon"
-                  width={50}
-                  height={50}
-                  style={{ cursor: "pointer" }}
-                />
-                <MentorsButton sx={{ marginTop: "15px" }}>
+                <Box
+                  sx={{
+                    width: "50px",
+                    height: "50px",
+                    background: "#60D669",
+                    borderRadius: "8px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    cursor: "pointer"
+                  }}
+                >
+                  <Image
+                    src="/guides/whatsapp.svg"
+                    alt="whatsapp icon"
+                    width={40}
+                    height={40}
+                  />
+                </Box>
+
+                <MentorsButton>
                   <span className="text">Book Now</span>
                 </MentorsButton>
               </Box>
