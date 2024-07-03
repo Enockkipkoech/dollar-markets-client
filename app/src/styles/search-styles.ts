@@ -28,7 +28,7 @@ export const SearchBox = styled(Box)(() => ({
   width: "100%",
   height: "3rem",
   display: "flex",
-  alignItems: "center"
+  alignItems: "center",
 }));
 
 export const SearchBar = styled("input")(() => ({
@@ -37,11 +37,11 @@ export const SearchBar = styled("input")(() => ({
   padding: "0.5rem 2.5rem 0.5rem 2.5rem",
   borderRadius: "10px",
   fontFamily: "Montserrat",
-  background: "#fff",
+  background: "#212126",
   border: "none",
   "::placeholder": {
     fontSize: "13px",
-    color: "#8C8C8C"
+    color: "#9CA3AF"
   }
 }));
 
@@ -51,7 +51,8 @@ export const SearchIconLeft = styled("img")(() => ({
   left: "0.75rem",
   transform: "translateY(-50%)",
   width: "1.5rem",
-  height: "1.5rem"
+  height: "1.5rem",
+  color:"#9CA3AF"
 }));
 
 export const SearchIconRight = styled("img")(() => ({
