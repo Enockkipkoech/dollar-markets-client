@@ -53,7 +53,7 @@ const MasterClasses = () => {
                 <TopicsCard>UX Design</TopicsCard>
                 <span className="topic">Master UI/UX Design</span>
                 <span className="amount">$99.00</span>
-                <span className="rate">4.7 (21)</span>
+                {/* <span className="rate">4.7 (21)</span> */}
               </MasterClassColumn>
             </Box>
             <GuidesFlex>
