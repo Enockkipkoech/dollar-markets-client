@@ -11,10 +11,10 @@ const CollabSection = () => {
                 <CollabSectionTitle>Collaboration with Industry Experts</CollabSectionTitle>
                 <CollabWrapper>
                 <CollabCard>
-                <Image src="/eqam.svg" alt="Collab Image" width={153} height={143}/>
+                <Image src="/eqam.svg" alt="Collab Image" width={113} height={117}/>
                 </CollabCard>
                 <CollabCard2>
-                <Image src="/ngeni.svg" alt="Collab Image" width={163} height={163}/>
+                <Image src="/ngeni.svg" alt="Collab Image" width={163} height={133}/>
                 </CollabCard2>
                 </CollabWrapper>
                 </CollabSectionWrapper>

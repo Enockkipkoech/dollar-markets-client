@@ -2,15 +2,18 @@
 import React from "react";
 import { HeroSectionComponent, LoginButton, SignUpButton } from "./styles";
 import { Box } from "@mui/material";
+import { useRouter } from "next/router";
 
 const HeroSection = () => {
+  const router = useRouter();
   return (
     <HeroSectionComponent>
       <Box className="hero_section__title_box">
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <h1>Earn & Grow your Money. Tried, Tested </h1>
           <span>
-            Join others in Making and Growing Wealth on Africa’s first Super App
+            Africa&apos;s first Super App for <br />
+            Growing & Making Money
           </span>
         </Box>
         <img src="/hero-coin.svg" alt="hero-section-image" />
@@ -36,14 +39,14 @@ const HeroSection = () => {
             <img src="/coin-gif.gif" alt="$" />
           </Box>
           <h1>
-            Join To Earn, Save and Copy Trade with&nbsp;
-            <span>Dollar App</span>
+            Earn, Save and Copy Trade with &nbsp;
+            <span>Dollars App</span>
           </h1>
         </Box>
-        <Box className="buttons_box">
-          <SignUpButton>Sign Up</SignUpButton>
-          <LoginButton>Login</LoginButton>
-        </Box>
+        {/* <Box className="buttons_box">
+          <SignUpButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>Sign Up</SignUpButton>
+          <LoginButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>Login</LoginButton>
+        </Box> */}
       </Box>
     </HeroSectionComponent>
   );

@@ -20,23 +20,22 @@ export const CurrencyCards = styled(Box)(({ theme }) => ({
   width: "100%",
   gap: "1rem",
   "&::-webkit-scrollbar": {
-    width: "2px",
-    height: "1px",
+    display:"none"
   },
   "&::-webkit-scrollbar-thumb": {
-    backgroundColor: theme.palette.grey[100],
-    borderRadius: "1px",
+    display:"none"
   },
   "&::-webkit-scrollbar-track": {
-    backgroundColor: theme.palette.grey[100],
+    display:"none"
   },
 }));
 
-export const CurrencyCard = styled(Box)(() => ({
+export const CurrencyCard = styled(Box)(({theme}) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
-  border: "1px solid #CFCFCF",
+  border: `1px solid ${theme.palette.growMoneyBorder.default}`,
+  background: theme.palette.growMoneyBg.default,
   borderRadius: "10px",
   minWidth: "200px",
   padding: "15px",
@@ -64,15 +63,17 @@ export const RateValue = styled(Typography)(() => ({
   paddingLeft: "5px",
 }));
 
-export const MoneyCard = styled(Box)(() => ({
+export const MoneyCard = styled(Box)(({theme}) => ({
   display: "flex",
   borderRadius: "10px",
   padding: "10px",
-  background: "#fff",
+  background: theme.palette.growMoneyBg.default,  
+  border: `1px solid ${theme.palette.growMoneyBorder.default}`,
   gap: "1rem",
   // minWidth: "375px",
   width: "auto",
   height: "155px",
+
 }));
 
 export const ProfileCard = styled(Box)(() => ({

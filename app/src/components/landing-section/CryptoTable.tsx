@@ -14,7 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const commonCellStyle = {
-  color: "#111111",
+  color: "#FFFFFF",
   fontSize: "14px",
   fontWeight: "600",
   fontFamily: "Montserrat",
@@ -120,7 +120,7 @@ const CryptoTable = () => {
                 align="left"
                 sx={{
                   ...commonCellStyle,
-                  color: "#2752E7",
+                  color: "#D6FC3E",
                   fontSize: "10px"
                   // width: "100px"
                 }}

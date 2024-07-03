@@ -1,4 +1,4 @@
-import { Box, ClickAwayListener, styled } from "@mui/material";
+import { Box, ClickAwayListener, styled, useTheme } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
@@ -23,7 +23,10 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   position: "relative",
   width: "350px",
   height: "215px",
-  backgroundColor: "#FFFFFF",
+  backgroundColor:
+    theme.palette.mode === "dark"
+      ? theme.palette.background.default
+      : "#FFFFFF",
   borderRadius: "16px",
   fontFamily: "Inter",
   padding: "35px 20px",
@@ -63,17 +66,18 @@ const PaymentOption = ({
   isRecommended: boolean;
   setPaymentMethodId: React.Dispatch<React.SetStateAction<string>>;
 }) => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
         p: "18px 10px 18px 10px",
-        background: "#fff",
+        background: theme.palette.mode === "dark" ? "" : "#fff",
         mt: isRecommended ? "15px" : "20px",
         display: "flex",
         borderRadius: "5px",
         justifyContent: "space-between",
         width: "100%",
-        border: "1px solid #00000013",
+        border: `1px solid ${theme.palette.cardBorder.default}`,
       }}
       onClick={() => {
         onClick(paymentMethod);
@@ -111,6 +115,8 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
   paymentMethods,
   setPaymentMethodId,
 }) => {
+  const theme = useTheme();
+
   //check if payment methods include mpesa
   const hasMpesa = paymentMethods?.some((method) =>
     method.name.toLowerCase().includes("m-pesa")
