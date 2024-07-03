@@ -5,13 +5,13 @@ import { AppProps } from "next/app";
 import {
   useEffect,
   useState,
-  useContext,
   ReactElement,
   ReactNode,
+  useContext,
 } from "react";
 import {
-  useInstallWrapper,
   InstalledWrapperContext,
+  useInstallWrapper,
 } from "@/components/hooks/useInstallWrapper";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -91,21 +91,17 @@ function ProtectedComponent({ Component, pageProps }) {
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
 
-  const context = useContext(InstalledWrapperContext);
+  const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      setShowInstallPrompt(true);
+      setIsInstalled(true);
     };
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    // Check if the app is running in standalone mode
-    if (checkStandaloneMode()) {
-      context?.setIsInstalled(true);
-    }
+
     return () => {
       window.removeEventListener(
         "beforeinstallprompt",
@@ -114,34 +110,26 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     };
   }, []);
 
-  // Function to check if the app is running in standalone mode
-  const checkStandaloneMode = () => {
-    const checks =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.matchMedia("(display-mode: fullscreen)").matches ||
-      window.matchMedia("(display-mode: minimal-ui)").matches ||
-      // window.navigator.standalone
-      document.referrer.startsWith("android-app://");
-    return checks;
-  };
-
   const handleInstallClick = async () => {
-    console.log("User choice: ", deferredPrompt);
-
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
 
       if (outcome === "accepted") {
-        context?.setIsInstalled(true);
+        setIsInstalled(true);
+        localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
       }
       setDeferredPrompt(null);
-      setShowInstallPrompt(false);
+      setIsInstalled(false);
+      localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     }
   };
 
   return (
-    <InstallPwaWrapperProvider>
+    <InstallPwaWrapperProvider
+      isInstalled={isInstalled}
+      setIsInstalled={setIsInstalled}
+    >
       <PasswordWrapperProvider>
         <ThemeProvider>
           <CssBaseline />

@@ -23,6 +23,7 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
   ".MuiInputBase-root": {
     backgroundColor: "#fff",
     borderRadius: "10px",
+    color:"#000"
   },
 }));
 
