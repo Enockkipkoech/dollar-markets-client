@@ -138,9 +138,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
   const theme = useTheme();
-  const {query} = router;
+  const { query } = router;
   useEffect(() => {
-  console.log(query);
+    console.log(query);
   }, [query]);
   return (
     <>
@@ -165,11 +165,20 @@ const OtpModal: React.FC<OtpModalProps> = ({
       >
         <InnerDrawer>
           <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header style={{ marginTop: "20px", color:theme.palette.primary.main }}>Get Started</header>
-          <p style={{color:theme.palette.primary.main}}>Onboard to Earn</p>
-          <label style={{ marginTop: "30px", color:theme.palette.primary.main }}>Phone Number</label>
+          <header
+            style={{ marginTop: "20px", color: theme.palette.primary.main }}
+          >
+            Get Started
+          </header>
+          <p style={{ color: theme.palette.primary.main }}>Onboard to Earn</p>
+          <label
+            style={{ marginTop: "30px", color: theme.palette.primary.main }}
+          >
+            Phone Number
+          </label>
           <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
             <CustomTextField
+              type="number"
               placeholder="Enter phone number"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
@@ -213,7 +222,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
           </Box>
           {isOtpSent ? (
             <>
-              <label style={{ marginTop: "30px" }}>
+              <label style={{ marginTop: "30px", color:"#fff" }}>
                 We&apos;ve sent a OTP to your number.
               </label>
               <Container sx={{ width: "100%" }}>
@@ -256,7 +265,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
           <BlueButton
             sx={{
               margin: "30px 0 5px 0",
-              color:"#000",
+              color: "#000",
               background: theme.palette.secondary.main,
               ":hover": {
                 background: theme.palette.secondary.main,
