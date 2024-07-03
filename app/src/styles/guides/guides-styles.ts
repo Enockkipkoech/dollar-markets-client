@@ -6,6 +6,8 @@ export const GuideContainer = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
+  flexDirection:"column",
+  gap:"15px"
 }))
 
 export const GuideWrapper = styled(Box)(() => ({
