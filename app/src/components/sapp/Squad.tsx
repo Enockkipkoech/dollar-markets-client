@@ -122,166 +122,181 @@ const Squad = () => {
   };
 
   return (
-    // <DefaultLayout>
-    <SquadContainer sx={{ display: "flex", flexDirection: "column" }}>
-      <SquadWrapper>
-        <SquadLabel />
-        <SquadDetails>
-          <SquadTopic>Satoshi Degens</SquadTopic>
-          <SquadData>
-            <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <OverlappingImages>
-                <Image
-                  src="/traderProfile.jpg"
-                  height={25}
-                  width={25}
-                  alt="Trader Profile"
-                />
-                <Image
-                  src="/traderProfile.jpg"
-                  height={25}
-                  width={25}
-                  alt="Trader Profile"
-                />
-                <Image
-                  src="/traderProfile.jpg"
-                  height={25}
-                  width={25}
-                  alt="Trader Profile"
-                />
-              </OverlappingImages>
-              <Typography
-                sx={{
-                  fontWeight: 400,
-                  fontSize: "12px",
-                  fontFamily: "Montserrat",
-                  color: "#575B66",
-                }}
-              >
-                230 Members
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                gap: "1rem",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <BtnJoin>Join</BtnJoin>
-              <Box>
-                <IconButton onClick={handleClick}>
-                  <MoreVertIcon
-                    sx={{ height: 20, width: 20, cursor: "pointer" }}
+    <DefaultLayout noPadding>
+      <SquadContainer sx={{ display: "flex", flexDirection: "column" }}>
+        <SquadWrapper>
+          <SquadLabel />
+          <SquadDetails>
+            <SquadTopic>Satoshi Degens</SquadTopic>
+            <SquadData>
+              <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <OverlappingImages>
+                  <Image
+                    src="/traderProfile.jpg"
+                    height={25}
+                    width={25}
+                    alt="Trader Profile"
                   />
-                </IconButton>
-                <Menu
-                  anchorEl={anchorEl}
-                  open={Boolean(anchorEl)}
-                  onClose={handleClose}
+                  <Image
+                    src="/traderProfile.jpg"
+                    height={25}
+                    width={25}
+                    alt="Trader Profile"
+                  />
+                  <Image
+                    src="/traderProfile.jpg"
+                    height={25}
+                    width={25}
+                    alt="Trader Profile"
+                  />
+                </OverlappingImages>
+                <Typography
                   sx={{
-                    "& .MuiPaper-root": {
-                      display: "flex",
-                      justifyContent: "space-between",
-                      backgroundColor: "#1E1E24",
-                      borderRadius: "8px",
-                      gap: "15px",
-                    },
+                    fontWeight: 400,
+                    fontSize: "12px",
+                    fontFamily: "Montserrat",
+                    color: "#575B66",
                   }}
                 >
-                  <MenuLinks
-                    selected={selectedIndex === 0}
-                    onClick={handleCopyLink}
-                  >
-                    Copy Link
-                    <Image src="/CopyIcon.svg" height={15} width={15} alt="" />
-                  </MenuLinks>
-                  <MenuLinks
-                    selected={selectedIndex === 1}
-                    onClick={handleShareClick}
-                  >
-                    Share
-                    <Image src="/ShareIcon.svg" height={15} width={15} alt="" />
-                  </MenuLinks>
-                  <MenuLinks
-                    selected={selectedIndex === 2}
-                    onClick={handleInviteMembers}
-                  >
-                    Invite Members
-                    <Image src="/AddMember.svg" height={15} width={15} alt="" />
-                  </MenuLinks>
-                </Menu>
-                <CustomDialog
-                  open={openShareDialog}
-                  onClose={handleShareDialogClose}
-                >
-                  <CustomDialogTitle>Share</CustomDialogTitle>
-                  <CustomDialogContent>
-                    <TwitterShareButton url={urlToShare}>
-                      <TwitterIcon size={32} round />
-                    </TwitterShareButton>
-                    <WhatsappShareButton url={urlToShare}>
-                      <WhatsappIcon size={32} round />
-                    </WhatsappShareButton>
-                    <InstapaperShareButton url={urlToShare}>
-                      <InstapaperIcon size={32} round />
-                    </InstapaperShareButton>
-                    <TelegramShareButton url={urlToShare}>
-                      <TelegramIcon size={32} round />
-                    </TelegramShareButton>
-                  </CustomDialogContent>
-                  <CustomDialogActions>
-                    <BtnJoin
-                      sx={{
-                        background: "#000",
-                        color: "#fff",
-                        padding: "1rem 3rem",
-                        fontSize: "14px",
-                        borderRadius: "10px",
-                      }}
-                      onClick={handleShareDialogClose}
-                    >
-                      Close
-                    </BtnJoin>
-                  </CustomDialogActions>
-                </CustomDialog>
+                  230 Members
+                </Typography>
               </Box>
-            </Box>
-          </SquadData>
-          <SquadText>
-            Welcome to the Satoshi Degens Community. Here, we share market
-            strategies, News, insights and participate in Trading Challenges and
-            bounties. Join Us!
-          </SquadText>
-        </SquadDetails>
-
-        <SquadTabs>
-          <SquadTab>
-            {tabs.map((tab, index) => (
-              <div
-                key={index}
-                className={`tab ${activeTab === tab.label ? "active" : ""}`}
-                onClick={() => handleTabClick(tab.label)}
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: "1rem",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
-                {tab.label}
-              </div>
-            ))}
-          </SquadTab>
-          <div
-            className="tab-content"
-            style={{ overflowY: "auto", height: "calc(100vh - 300px)" }}
-          >
-            {tabs.map((tab, index) => (
-              <React.Fragment key={index}>
-                {activeTab === tab.label && tab.component}
-              </React.Fragment>
-            ))}
-          </div>
-        </SquadTabs>
-      </SquadWrapper>
-    </SquadContainer>
-    // </DefaultLayout>
+                <BtnJoin>Join</BtnJoin>
+                <Box>
+                  <IconButton onClick={handleClick}>
+                    <MoreVertIcon
+                      sx={{ height: 20, width: 20, cursor: "pointer" }}
+                    />
+                  </IconButton>
+                  <Menu
+                    anchorEl={anchorEl}
+                    open={Boolean(anchorEl)}
+                    onClose={handleClose}
+                    sx={{
+                      "& .MuiPaper-root": {
+                        display: "flex",
+                        justifyContent: "space-between",
+                        backgroundColor: "#1E1E24",
+                        borderRadius: "8px",
+                        gap: "15px",
+                      },
+                    }}
+                  >
+                    <MenuLinks
+                      selected={selectedIndex === 0}
+                      onClick={handleCopyLink}
+                    >
+                      Copy Link
+                      <Image
+                        src="/CopyIcon.svg"
+                        height={15}
+                        width={15}
+                        alt=""
+                      />
+                    </MenuLinks>
+                    <MenuLinks
+                      selected={selectedIndex === 1}
+                      onClick={handleShareClick}
+                    >
+                      Share
+                      <Image
+                        src="/ShareIcon.svg"
+                        height={15}
+                        width={15}
+                        alt=""
+                      />
+                    </MenuLinks>
+                    <MenuLinks
+                      selected={selectedIndex === 2}
+                      onClick={handleInviteMembers}
+                    >
+                      Invite Members
+                      <Image
+                        src="/AddMember.svg"
+                        height={15}
+                        width={15}
+                        alt=""
+                      />
+                    </MenuLinks>
+                  </Menu>
+                  <CustomDialog
+                    open={openShareDialog}
+                    onClose={handleShareDialogClose}
+                  >
+                    <CustomDialogTitle>Share</CustomDialogTitle>
+                    <CustomDialogContent>
+                      <TwitterShareButton url={urlToShare}>
+                        <TwitterIcon size={32} round />
+                      </TwitterShareButton>
+                      <WhatsappShareButton url={urlToShare}>
+                        <WhatsappIcon size={32} round />
+                      </WhatsappShareButton>
+                      <InstapaperShareButton url={urlToShare}>
+                        <InstapaperIcon size={32} round />
+                      </InstapaperShareButton>
+                      <TelegramShareButton url={urlToShare}>
+                        <TelegramIcon size={32} round />
+                      </TelegramShareButton>
+                    </CustomDialogContent>
+                    <CustomDialogActions>
+                      <BtnJoin
+                        sx={{
+                          background: "#000",
+                          color: "#fff",
+                          padding: "1rem 3rem",
+                          fontSize: "14px",
+                          borderRadius: "10px",
+                        }}
+                        onClick={handleShareDialogClose}
+                      >
+                        Close
+                      </BtnJoin>
+                    </CustomDialogActions>
+                  </CustomDialog>
+                </Box>
+              </Box>
+            </SquadData>
+            <SquadText>
+              Welcome to the Satoshi Degens Community. Here, we share market
+              strategies, News, insights and participate in Trading Challenges
+              and bounties. Join Us!
+            </SquadText>
+          </SquadDetails>
+
+          <SquadTabs>
+            <SquadTab>
+              {tabs.map((tab, index) => (
+                <div
+                  key={index}
+                  className={`tab ${activeTab === tab.label ? "active" : ""}`}
+                  onClick={() => handleTabClick(tab.label)}
+                >
+                  {tab.label}
+                </div>
+              ))}
+            </SquadTab>
+            <div
+              className="tab-content"
+              style={{ overflowY: "auto", height: "calc(100vh - 300px)" }}
+            >
+              {tabs.map((tab, index) => (
+                <React.Fragment key={index}>
+                  {activeTab === tab.label && tab.component}
+                </React.Fragment>
+              ))}
+            </div>
+          </SquadTabs>
+        </SquadWrapper>
+      </SquadContainer>
+    </DefaultLayout>
   );
 };
 

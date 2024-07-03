@@ -24,12 +24,12 @@ const squads: Squad[] = [
     members: 230,
   },
   {
-    image: "/Degens.jpg",
+    image: "/Wagmi.png",
     name: "WAGMI!",
     members: 180,
   },
   {
-    image: "/Degens.jpg",
+    image: "/Kingz.png",
     name: "Dollar Kingz",
     members: 150,
     nameImage: "/Kingz.svg",
@@ -50,13 +50,18 @@ const Squads = () => {
             key={index}
             onClick={() => router.push("/copytrading/singleSquad")}
           >
-            <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: "10px",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
               <div
                 style={{
                   borderRadius: "8px",
                   overflow: "hidden",
-                  width: 70,
-                  height: 70,
                 }}
               >
                 <Image src={squad.image} height={70} width={70} alt="" />
@@ -104,7 +109,7 @@ const Squads = () => {
                 </Box>
               </Box>
             </Box>
-            <BtnJoin>Join</BtnJoin>
+            <BtnJoin sx={{ mr: "1rem"}}>Join</BtnJoin>
           </SquadCard>
         ))}
       </SquadCards>

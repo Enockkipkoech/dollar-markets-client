@@ -89,7 +89,7 @@ export const TrendingTagCard = styled(Box)(() => ({
 export const SquadsContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "5px",
+  gap: "1rem",
 }));
 
 export const SquadTitle = styled(Box)(() => ({
@@ -105,7 +105,7 @@ export const SquadCards = styled(Box)(() => ({
   flexDirection: "column",
   background: "#18181C",
   padding: "13px 15px",
-  gap: "8px",
+  gap: "14px",
   borderRadius: "8px",
 }));
 

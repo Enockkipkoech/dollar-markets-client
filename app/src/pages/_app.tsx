@@ -69,7 +69,7 @@ function InstallPwaComponent({ Component, pageProps, installPrompt }) {
 
   return (
     <>
-      {isInstalled ? (
+      {!isInstalled ? (
         <ProtectedComponent Component={Component} pageProps={pageProps} />
       ) : (
         <AllowInstallPwaWrapper installPrompt={installPrompt} />
