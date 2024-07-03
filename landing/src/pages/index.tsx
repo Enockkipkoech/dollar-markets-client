@@ -19,24 +19,34 @@ export default function Home() {
   });
 
   const [isModalOpen, setModalOpen] = useState(false);
+  const [hasShownModal, setHasShownModal] = useState(false);
 
   useEffect(() => {
+    const hasReloaded = sessionStorage.getItem('hasReloaded') === 'true';
+    
+    if (!hasReloaded) {
+      sessionStorage.setItem('hasReloaded', 'true');
+    }
+
     let timeoutId;
-    if (inView) {
+    if (inView && !hasShownModal && hasReloaded) {
       timeoutId = setTimeout(() => {
         setModalOpen(true);
-      }, 700); 
+        setHasShownModal(true);
+      }, 800);
     }
+
     return () => {
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
     };
-  }, [inView]);
+  }, [inView, hasShownModal]);
 
   const handleCloseModal = () => {
     setModalOpen(false);
   };
+
   return (
     <>
       <HeadMetaData />

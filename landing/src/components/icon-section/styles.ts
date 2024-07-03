@@ -31,6 +31,7 @@ export const IconCover = styled(Box)(() => ({
   gap: "10px",
   color: "#fff",
 
+
   h1: {
     fontSize: "12px",
     margin: "0",
@@ -38,7 +39,6 @@ export const IconCover = styled(Box)(() => ({
     fontFamily: "DM Sans",
     fontWeight: 400,
     color: "#F4F5F7",
-    // height: "20px",
   },
 }));
 

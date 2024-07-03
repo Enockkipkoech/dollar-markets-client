@@ -3,7 +3,7 @@ import {
   BestWrapper,
   OnlineWorkColumn,
   BestButton,
-  OnlineWorkContainer,
+  OnlineWorkContainer
 } from "@/styles/OnlineWork-styles";
 import { TrendingBox } from "@/styles/workOnline/trendingNews-styles";
 import Image from "next/image";
@@ -11,8 +11,11 @@ import React from "react";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import { Container } from "../mmcCard/CommonCard";
 import { Box } from "@mui/material";
+import { useRouter } from "next/router";
 
 const Learn = () => {
+  const router = useRouter();
+
   const masterclassData = [
     {
       icon: "https://cdn01.alison-static.net/public/html/site/img/header/alison-free-courses.svg",
@@ -21,7 +24,7 @@ const Learn = () => {
       text: "A Cryptocurrency Masterclass",
       link: "https://alison.com/course/a-cryptocurrency-masterclass",
       image:
-        "https://cdn01.alison-static.net/courses/3572/alison_courseware_intro_3572.jpg",
+        "https://cdn01.alison-static.net/courses/3572/alison_courseware_intro_3572.jpg"
     },
     {
       icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
@@ -30,7 +33,7 @@ const Learn = () => {
       text: "WordPress Masterclass",
       link: "https://alison.com/course/wordpress-masterclass-create-your-website-for-free-with-no-coding-skills#l-main-pub",
       image:
-        "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+        "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg"
     },
     {
       icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
@@ -39,8 +42,8 @@ const Learn = () => {
       text: "How to Make Money Online Reselling Free Items",
       link: "https://alison.com/course/how-to-make-money-online-reselling-free-items",
       image:
-        "https://cdn01.alison-static.net/courses/4981/alison_courseware_intro_4981.jpg",
-    },
+        "https://cdn01.alison-static.net/courses/4981/alison_courseware_intro_4981.jpg"
+    }
   ];
 
   const guidesdata = [
@@ -51,7 +54,7 @@ const Learn = () => {
       text: "Successful Business Models to Make Money Online",
       link: "https://alison.com/course/successful-business-models-to-make-money-online",
       image:
-        "https://cdn01.alison-static.net/courses/5014/alison_courseware_intro_5014.jpg",
+        "https://cdn01.alison-static.net/courses/5014/alison_courseware_intro_5014.jpg"
     },
     {
       icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
@@ -60,7 +63,7 @@ const Learn = () => {
       text: "How to Make Money Podcasting With Anchor",
       link: "https://alison.com/course/how-to-make-money-podcasting-with-anchor",
       image:
-        "https://cdn01.alison-static.net/courses/4982/alison_courseware_intro_4982.jpg",
+        "https://cdn01.alison-static.net/courses/4982/alison_courseware_intro_4982.jpg"
     },
     {
       icon: "https://cdn01.alison-static.net/public/html/site/img/header/alison-free-courses.svg",
@@ -69,8 +72,8 @@ const Learn = () => {
       text: "Practical Lessons on Personal Finance",
       link: "https://alison.com/course/practical-lessons-on-personal-finance",
       image:
-        "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg",
-    },
+        "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg"
+    }
   ];
   return (
     <OnlineWorkContainer sx={{ marginTop: "15px" }}>
@@ -84,13 +87,13 @@ const Learn = () => {
               flexDirection: "column",
               justifyContent: "flex-start",
               alignItems: "flex-start",
-              gap: "8px",
+              gap: "8px"
             }}
           >
             <TrendingBox
               sx={{
                 width: "100%",
-                display: "flex",
+                display: "flex"
               }}
             >
               <Box
@@ -98,12 +101,17 @@ const Learn = () => {
                   fontFamily: "DM Sans",
                   fontWeight: "700",
                   fontSize: "14px",
-                  color: "#FFFFFF",
+                  color: "#FFFFFF"
                 }}
               >
                 Masterclasses
               </Box>
-              <span className="seemore">see more</span>
+              <span
+                className="seemore"
+                onClick={() => router.push("/workOnline/masterclasses")}
+              >
+                see more
+              </span>
               {/* <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} /> */}
             </TrendingBox>
             {masterclassData.map((learn, index) => (
@@ -137,7 +145,7 @@ const Learn = () => {
               minWidth: "100%",
               display: "flex",
               flexDirection: "column",
-              gap: "8px",
+              gap: "8px"
             }}
           >
             <TrendingBox sx={{ width: "100%" }}>
@@ -146,12 +154,12 @@ const Learn = () => {
                   fontFamily: "DM Sans",
                   fontWeight: "700",
                   fontSize: "14px",
-                  color: "#FFFFFF",
+                  color: "#FFFFFF"
                 }}
               >
                 Guides
               </Box>
-              <span className="seemore">see more</span>
+              <span className="seemore" onClick={() => router.push("/workOnline/guides")}>see more</span>
               {/* <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} /> */}
             </TrendingBox>
             {guidesdata.map((guide, index) => (

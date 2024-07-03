@@ -6,6 +6,8 @@ export const GuideContainer = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
+  flexDirection:"column",
+  gap:"15px"
 }))
 
 export const GuideWrapper = styled(Box)(() => ({
@@ -87,6 +89,11 @@ export const GuideCardContainer = styled(Box)(() => ({
     fontWeight: '400',
     color: '#575B66',
   },
+  '.lesson': {
+    fontSize: '12px',
+    fontWeight: '400',
+    color: '#575B66',
+  },
   '.time': {
     fontSize: '10px',
     fontWeight: '400',
@@ -97,6 +104,12 @@ export const GuideCardContainer = styled(Box)(() => ({
     fontWeight: '400',
     color: '#575B66',
   },
+  ".contenttxt":{
+    width:"178px",
+    fontSize: '12px',
+    fontWeight: '400',
+    color: '#FFFFFF',
+  }
 }))
 
 export const GdCardImg = styled(Box)(() => ({
@@ -196,16 +209,19 @@ export const CardImg = styled(Box)(() => ({
 
 export const MentorsButton = styled(Box)(() => ({
   display: 'flex',
+  width:"255px",
+  height:"50px",
   alignItems: 'center',
   justifyContent: 'center',
-  gap: '10px',
+  gap: '8px',
   minWidth: '108px',
-  padding: '6px 10px',
-  borderRadius: '4px',
+  padding: '10px 18px',
+  borderRadius: '8px',
   cursor: 'pointer',
+  background:"#D6FC3E",
   '.text': {
-    fontWeight: 400,
-    fontSize: '12px',
-    color: '#FFFFFF',
+    fontWeight: 700,
+    fontSize: '14px',
+    color: '#131316',
   },
 }))
