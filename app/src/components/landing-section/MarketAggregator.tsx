@@ -32,6 +32,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTheme } from "@mui/material/styles";
+import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 interface RateCategory {
   id: number;
   name: string;
@@ -121,7 +122,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   }, [activeRateCategoryId, refetchRates, refetchRateProviders]);
 
   if (loadingCategories || loadingRates) {
-    return <Skeletone />;
+    return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
   }
 
   if (errorCategories || errorRates) {

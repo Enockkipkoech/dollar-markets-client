@@ -22,7 +22,6 @@ export const OnlineWorkContainer = styled(Box)(() => ({
     fontSize: "12px",
     fontWeight: "400",
     color: "#575B66",
-    border: "1px siolid red",
   },
 }));
 
