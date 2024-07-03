@@ -9,8 +9,6 @@ import {
 } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
-import { CiHeart, CiShare2 } from "react-icons/ci";
-import { LuMessageCircle } from "react-icons/lu";
 import { useRouter } from "next/navigation";
 import AddReactionIcon from "@mui/icons-material/AddReaction";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -72,13 +70,16 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
   const urlToShare = "https://dollarapp.me/"; // The URL you want to share
   const twitterInviteUrl = "https://twitter.com/messages/compose?recipient_id="; // Replace with the actual Twitter invite URL
   const [openShareDialog, setOpenShareDialog] = useState(false);
+  const [followed, setFollowed] = useState<boolean[]>(cards.map(() => false));
 
   const router = useRouter();
 
-  const [followed, setFollowed] = useState(false);
-
-  const toggleFollow = () => {
-    setFollowed((prev) => !prev);
+  const toggleFollow = (index: number) => {
+    setFollowed((prevFollowed) => {
+      const newFollowed = [...prevFollowed];
+      newFollowed[index] = !newFollowed[index];
+      return newFollowed;
+    });
   };
 
   const handleClose = () => {
@@ -195,19 +196,20 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
               </Box>
               <Box
                 sx={{
-                  border: followed ? "none" : "1px solid #fff",
+                  border: followed[index] ? "none" : "1px solid #fff",
                   borderRadius: "8px",
                   padding: "5px 15px",
                   display: "flex",
                   alignItems: "center",
                   fontSize: "12px",
                   cursor: "pointer",
-                  backgroundColor: followed ? "#FFFF00" : "transparent",
-                  color: followed ? "#000000" : "#fff",
+                  backgroundColor: followed[index] ? "#FFFF00" : "transparent",
+                  color: followed[index] ? "#000000" : "#fff",
+                  width: "88px",
                 }}
-                onClick={toggleFollow}
+                onClick={() => toggleFollow(index)}
               >
-                {followed ? (
+                {followed[index] ? (
                   <>Followed </>
                 ) : (
                   <>

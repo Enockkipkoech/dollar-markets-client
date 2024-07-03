@@ -15,18 +15,7 @@ import {
   SquadTopic,
   SquadWrapper,
 } from "@/styles/sapp-styles/miniApp-styles";
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Menu,
-  MenuItem,
-  Typography,
-} from "@mui/material";
+import { Box, IconButton, Menu, Typography } from "@mui/material";
 import { BtnJoin } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
 import { styled } from "@mui/system";
@@ -46,6 +35,7 @@ import {
   TelegramIcon,
   TelegramShareButton,
 } from "react-share";
+import { useRouter } from "next/router";
 
 export const OverlappingImages = styled(Box)(() => ({
   display: "flex",
@@ -72,6 +62,9 @@ const Squad = () => {
 
   const [activeTab, setActiveTab] = useState(tabs[0].label);
   const [openShareDialog, setOpenShareDialog] = useState(false);
+
+  const router = useRouter();
+  const { squad: squadName } = router.query;
 
   const handleTabClick = (tabLabel: string) => {
     setActiveTab(tabLabel);
@@ -127,7 +120,7 @@ const Squad = () => {
         <SquadWrapper>
           <SquadLabel />
           <SquadDetails>
-            <SquadTopic>Satoshi Degens</SquadTopic>
+            <SquadTopic>{squadName}</SquadTopic>
             <SquadData>
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <OverlappingImages>

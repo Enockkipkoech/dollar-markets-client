@@ -42,6 +42,7 @@ export const SquadTopic = styled(Box)(() => ({
   fontWeight: 700,
   fontSize: "18px",
   fontFamily: "Montserrat",
+  padding: "14px 0 5px 0"
 }));
 
 export const SquadData = styled(Box)(() => ({

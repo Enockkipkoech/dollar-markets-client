@@ -142,3 +142,4 @@ export const TraderStats = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
 }));
+
