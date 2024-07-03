@@ -73,7 +73,10 @@ const Blogs = () => {
         </Box>
 
         <BlogsCardContainer>
-          <span className="author">Decrypt · 23h · USDC</span>
+          <CategoryTitle>
+            <Image src="/ng.svg" height={15} width={15} alt="moreIcon" />
+            <span className="author">Decrypt · 23h · USDC</span>
+          </CategoryTitle>
           <CardImg>
             <Image
               src="/guides/smile.png"
