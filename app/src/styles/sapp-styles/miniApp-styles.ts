@@ -265,3 +265,68 @@ export const TypeNum = styled(Typography)(() => ({
   fontSize: "11px",
   fontFamily: "Montserrat",
 }));
+
+export const CompetitionContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  gap: "2rem",
+}));
+
+export const CompeCard = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "space-between",
+  background: "#212126",
+  borderRadius: "8px",
+  padding: "1rem",
+  marginTop: "10px",
+  width: "100%",
+}));
+
+export const CompTitle = styled(Typography)(() => ({
+  fontWeight: 400,
+  fontSize: "1rem",
+  fontFamily: "Montserrat",
+}));
+
+export const CompSub = styled(CompTitle)(() => ({
+  fontSize: "13px",
+  color: "#484D70",
+}));
+
+export const CompBtn = styled(Box)(() => ({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "#D6FC3E",
+  borderRadius: "6px",
+  color: "#000",
+  padding: "7px 14px",
+  fontFamily: "Montserrat",
+  width: "90px",
+  fontSize: "12px",
+  fontWeight: "500",
+  cursor: "pointer",
+}));
+
+export const ChallengeCard = styled(Box)(() => ({
+  display: "flex",
+  background: "#18181C",
+  flexDirection: "column",
+  borderRadius: "8px",
+}));
+
+export const ChallengeBtn = styled(Box)(() => ({
+  display: "flex",
+  border: "1px solid #fff",
+  borderRadius: "5px",
+  alignItems: "center",
+  padding: "1px 15px",
+  fontSize: "12px",
+  fontWeight: 400,
+  gap: "12px",
+  fontFamily: "Montserrat",
+  height: "32px",
+  cursor: "pointer",
+  marginTop: "10px",
+}));

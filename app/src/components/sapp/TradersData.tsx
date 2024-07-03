@@ -130,7 +130,7 @@ const TradersData: React.FC = () => {
           Top Traders this week
         </TraderTitle>
         {/* <Slider {...settings}> */}
-        <TraderCards>
+        <TraderCards sx={{ gap: "14px" }}>
           <Box
             sx={{ display: "flex", overflow: "hidden", position: "relative" }}
           >

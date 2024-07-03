@@ -93,8 +93,6 @@ a {
 }
 
 .tab-content {
-  padding: 1rem;
-  border: 1px solid #ddd;
   border-radius: 8px;
 }
 
@@ -112,13 +110,13 @@ a {
     opacity: 1;
   }
   25% {
-    opacity: 0.25,
+    opacity: 0.25;
   }
   50% {
     opacity: 0.5;
   }
   75% {
-    opacity: 0.75,
+    opacity: 0.75;
   }
   100% {
     opacity: 1;

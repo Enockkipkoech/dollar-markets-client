@@ -47,7 +47,7 @@ import {
   TelegramShareButton,
 } from "react-share";
 
-const OverlappingImages = styled(Box)(() => ({
+export const OverlappingImages = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
 
@@ -123,7 +123,7 @@ const Squad = () => {
 
   return (
     // <DefaultLayout>
-    <SquadContainer>
+    <SquadContainer sx={{ display: "flex", flexDirection: "column" }}>
       <SquadWrapper>
         <SquadLabel />
         <SquadDetails>
@@ -268,7 +268,10 @@ const Squad = () => {
               </div>
             ))}
           </SquadTab>
-          <div className="tab-content">
+          <div
+            className="tab-content"
+            style={{ overflowY: "auto", height: "calc(100vh - 300px)" }}
+          >
             {tabs.map((tab, index) => (
               <React.Fragment key={index}>
                 {activeTab === tab.label && tab.component}

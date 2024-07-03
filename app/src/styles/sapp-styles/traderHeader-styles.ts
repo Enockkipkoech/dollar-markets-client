@@ -29,7 +29,6 @@ export const TraderTitle = styled(Typography)(() => ({
 export const TraderCards = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "14px",
   borderRadius: "8px",
   padding: "10px 0",
   background: "#18181C",

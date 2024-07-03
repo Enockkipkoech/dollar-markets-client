@@ -48,10 +48,12 @@ interface Emoji {
 interface CardContent {
   imageUrl?: string;
   videoUrl?: string;
-  text: string;
+  text?: string;
   name: string;
   username: string;
   time: string;
+  unorderedItems?: string[];
+  verifyImageUrl?: string;
 }
 
 // Define props for the component
@@ -60,10 +62,7 @@ interface TraderNewsProps {
   cards: CardContent[];
 }
 
-const TraderNews: React.FC<TraderNewsProps> = ({
-  title,
-  cards,
-}) => {
+const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(23);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -122,9 +121,14 @@ const TraderNews: React.FC<TraderNewsProps> = ({
   return (
     <SquadsContainer>
       {title && <SquadTitle>{title}</SquadTitle>}
-      <TraderCards>
+      <TraderCards sx={{ gap: "1.5rem", background: "none" }}>
         {cards.map((card, index) => (
-          <StateCard key={index}>
+          <StateCard
+            key={index}
+            sx={{
+              background: "#18181C",
+            }}
+          >
             <StateCardHeader>
               <Box
                 sx={{ display: "flex", gap: "15px" }}
@@ -158,7 +162,14 @@ const TraderNews: React.FC<TraderNewsProps> = ({
                     >
                       {card.name}
                     </Typography>
-                    <Image src="/Verify.svg" height={15} width={15} alt="" />
+                    {card.verifyImageUrl && (
+                      <Image
+                        src={card.verifyImageUrl}
+                        height={15}
+                        width={15}
+                        alt="Verified"
+                      />
+                    )}
                     <span
                       style={{
                         color: "#575B66",
@@ -250,7 +261,39 @@ const TraderNews: React.FC<TraderNewsProps> = ({
               </Box>
             </Box>
             <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-              <Box sx={{ fontWeight: 400, fontSize: "12px" }}>{card.text}</Box>
+              {card.text ? (
+                <Box
+                  sx={{
+                    fontWeight: 400,
+                    fontSize: "12px",
+                    fontFamily: "Montserrat",
+                    color: "#fff",
+                    padding: "3px 0",
+                  }}
+                >
+                  {card.text}
+                </Box>
+              ) : (
+                card.unorderedItems && (
+                  <ul>
+                    {card.unorderedItems.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          fontWeight: 400,
+                          fontSize: "12px",
+                          fontFamily: "Montserrat",
+                          color: "#fff",
+                          padding: "3px 0",
+                        }}
+                      >
+                        {" "}
+                        {item}
+                      </Box>
+                    ))}
+                  </ul>
+                )
+              )}
               <Box
                 sx={{
                   display: "flex",
