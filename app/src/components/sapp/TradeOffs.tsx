@@ -75,12 +75,24 @@ const TradeOffs = () => {
   return (
     <SquadsContainer>
       <SquadTitle>
-        Trade-Offs <Image src="/Crystal.svg" height={17} width={15} alt="" />{" "}
+        Trade-Offs
+        <picture>
+          <source
+            srcSet="https://fonts.gstatic.com/s/e/notoemoji/latest/1f48e/512.webp"
+            type="image/webp"
+          />
+          <img
+            src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f48e/512.gif"
+            alt="💎"
+            width="16"
+            height="16"
+          />
+        </picture>{" "}
       </SquadTitle>
       <TraderCards
         sx={{
           gap: "1rem",
-          overflow: "hidden"
+          overflow: "hidden",
         }}
       >
         <Box
@@ -114,7 +126,7 @@ const TradeOffs = () => {
                     sx={{
                       fontWeight: 400,
                       fontSize: "16px",
-                      fontFamily: "Montserrat",
+                      fontFamily: "DM Sans",
                     }}
                   >
                     {tradeOff.name}
@@ -123,7 +135,7 @@ const TradeOffs = () => {
                     sx={{
                       fontWeight: 400,
                       fontSize: "12px",
-                      fontFamily: "Montserrat",
+                      fontFamily: "DM Sans",
                       color: "#575B66",
                     }}
                   >
@@ -141,7 +153,7 @@ const TradeOffs = () => {
                         display: "flex",
                         fontWeight: 400,
                         fontSize: "12px",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                       }}
                     >
                       {tradeOff.date}
@@ -152,7 +164,7 @@ const TradeOffs = () => {
                         display: "flex",
                         fontWeight: 400,
                         fontSize: "12px",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                       }}
                     >
                       {tradeOff.time}

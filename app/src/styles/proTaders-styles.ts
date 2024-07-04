@@ -7,7 +7,7 @@ export const ProContainer = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   padding: "10px 0 2rem 0",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   background: "#131316",
 }));
 
@@ -19,7 +19,7 @@ export const ProWrapper = styled(Box)(() => ({
 }));
 
 export const ProTitle = styled(Box)(() => ({
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontSize: "18px",
   fontWeight: "400",
   color: "#fff",
@@ -68,7 +68,7 @@ export const CardSubSection = styled(Box)(() => ({
 
 export const ProSubTitle = styled(Box)(() => ({
   display: "flex",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontSize: "16px",
   fontWeight: "600",
   lineHeight: "20.83px",
@@ -83,6 +83,7 @@ export const CardValue = styled(Box)(() => ({
   fontSize: "11px",
   fontWeight: "400",
   gap: "1rem",
+  fontFamily: "DM Sans",
 }));
 
 export const CardRate = styled(Box)(() => ({
@@ -142,4 +143,3 @@ export const TraderStats = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
 }));
-

@@ -8,7 +8,7 @@ import {
   TraderCards,
 } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
-import { Box, Typography } from "@mui/material";
+import { Box, Modal, Popover, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 import AddReactionIcon from "@mui/icons-material/AddReaction";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -38,7 +38,8 @@ import AddIcon from "@mui/icons-material/Add";
 
 // Define a type or interface for Emoji
 interface Emoji {
-  emoji: string;
+  src: any;
+  alt: string;
   count: number;
 }
 
@@ -60,13 +61,54 @@ interface TraderNewsProps {
   cards: CardContent[];
 }
 
+const emojiList = [
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.gif",
+    alt: "🔥",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44d/512.gif",
+    alt: "👍",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f604/512.gif",
+    alt: "😄",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif",
+    alt: "😍",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif",
+    alt: "🥳",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f4a5/512.gif",
+    alt: "💥",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif",
+    alt: "🚀",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1faa9/512.gif",
+    alt: "🪩",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f6a8/512.gif",
+    alt: "🚨",
+  },
+];
+
 const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(23);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  // State to manage selected emojis and their counts
-  const [selectedEmojis, setSelectedEmojis] = useState<Emoji[]>([]);
+  const [selectedEmojis, setSelectedEmojis] = useState<Emoji[][]>(
+    cards.map(() => [])
+  );
+  const [openEmojiPicker, setOpenEmojiPicker] = useState(false);
   const urlToShare = "https://dollarapp.me/"; // The URL you want to share
   const twitterInviteUrl = "https://twitter.com/messages/compose?recipient_id="; // Replace with the actual Twitter invite URL
   const [openShareDialog, setOpenShareDialog] = useState(false);
@@ -90,24 +132,40 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
     handleClose();
   };
 
-  // Function to handle adding a new emoji
-  const handleAddEmoji = (emoji: string) => {
-    const index = selectedEmojis.findIndex((item) => item.emoji === emoji);
+  const handleEmojiSelect = (emoji: Emoji) => {
+    if (selectedIndex === null) return;
 
-    if (index !== -1) {
-      // If emoji already exists, update the count
-      const updatedEmojis = [...selectedEmojis];
-      updatedEmojis[index].count++;
-      setSelectedEmojis(updatedEmojis);
-    } else {
-      // If emoji doesn't exist, add it with count 1
-      setSelectedEmojis([...selectedEmojis, { emoji: emoji, count: 1 }]);
-    }
+    setSelectedEmojis((prevSelectedEmojis) => {
+      const cardEmojis = prevSelectedEmojis[selectedIndex];
+      const existingEmojiIndex = cardEmojis.findIndex(
+        (item) => item.alt === emoji.alt
+      );
+
+      if (existingEmojiIndex !== -1) {
+        const updatedEmojis = [...cardEmojis];
+        updatedEmojis[existingEmojiIndex].count++;
+        return prevSelectedEmojis.map((emojis, index) =>
+          index === selectedIndex ? updatedEmojis : emojis
+        );
+      } else {
+        const updatedEmojis = [...cardEmojis, { ...emoji, count: 1 }];
+        return prevSelectedEmojis.map((emojis, index) =>
+          index === selectedIndex ? updatedEmojis : emojis
+        );
+      }
+    });
+
+    setAnchorEl(null);
   };
 
-  // Function to handle emoji selection from picker
-  const handleEmojiSelect = (emoji: string) => {
-    handleAddEmoji(emoji);
+  const handleRemoveEmoji = (cardIndex: number, emojiIndex: number) => {
+    setSelectedEmojis((prevSelectedEmojis) => {
+      const cardEmojis = [...prevSelectedEmojis[cardIndex]];
+      cardEmojis.splice(emojiIndex, 1);
+      return prevSelectedEmojis.map((emojis, index) =>
+        index === cardIndex ? cardEmojis : emojis
+      );
+    });
   };
 
   const handleShareClick = () => {
@@ -158,7 +216,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                       sx={{
                         fontWeight: 700,
                         fontSize: "15px",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                       }}
                     >
                       {card.name}
@@ -175,7 +233,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                       style={{
                         color: "#575B66",
                         fontWeight: 400,
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                         fontSize: "12px",
                       }}
                     >
@@ -186,7 +244,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                     sx={{
                       color: "#575B66",
                       fontWeight: 500,
-                      fontFamily: "Montserrat",
+                      fontFamily: "DM Sans",
                       fontSize: "12px",
                     }}
                   >
@@ -268,7 +326,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                   sx={{
                     fontWeight: 400,
                     fontSize: "12px",
-                    fontFamily: "Montserrat",
+                    fontFamily: "DM Sans",
                     color: "#fff",
                     padding: "3px 0",
                   }}
@@ -284,7 +342,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                         sx={{
                           fontWeight: 400,
                           fontSize: "12px",
-                          fontFamily: "Montserrat",
+                          fontFamily: "DM Sans",
                           color: "#fff",
                           padding: "3px 0",
                         }}
@@ -312,31 +370,39 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                   >
                     <AddReactionIcon
                       sx={{ height: 19, width: 20, cursor: "pointer" }}
+                      onClick={(
+                        event: React.MouseEvent<SVGSVGElement, MouseEvent>
+                      ) => {
+                        const target: HTMLElement =
+                          event.currentTarget as unknown as HTMLElement;
+                        setSelectedIndex(index);
+                        setAnchorEl(target);
+                      }}
                     />
                   </Box>
                   <SelectedEmoji>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: "2px",
-                      }}
-                    >
-                      <Image src="/Fire.svg" height={16} width={16} alt="" />{" "}
-                      <TypeNum>7</TypeNum>
-                    </Box>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: "2px",
-                      }}
-                    >
-                      <Image src="/Toast.svg" height={16} width={16} alt="" />{" "}
-                      <TypeNum>23</TypeNum>
-                    </Box>
+                    {selectedEmojis[index].map((emoji, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "4px",
+                          cursor: "pointer",
+                          padding: "2px",
+                        }}
+                        onClick={() => handleRemoveEmoji(index, idx)}
+                      >
+                        <img
+                          src={emoji.src}
+                          height={16}
+                          width={16}
+                          alt={emoji.alt}
+                          style={{ borderRadius: "50%" }}
+                        />
+                        <TypeNum>{emoji.count}</TypeNum>
+                      </Box>
+                    ))}
                   </SelectedEmoji>
                   <Box
                     sx={{
@@ -412,6 +478,38 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
           </StateCard>
         ))}
       </TraderCards>
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={() => setAnchorEl(null)}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        transformOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            borderRadius: "14px",
+            gap: "7px",
+            padding: "5px",
+          }}
+        >
+          {emojiList.map((emoji: any, index: any) => (
+            <Box
+              key={index}
+              onClick={() => handleEmojiSelect(emoji)}
+              sx={{ cursor: "pointer" }}
+            >
+              <img src={emoji.src} alt={emoji.alt} width={24} height={24} />
+            </Box>
+          ))}
+        </Box>
+      </Popover>
     </SquadsContainer>
   );
 };

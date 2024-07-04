@@ -39,10 +39,21 @@ const TraderTags: React.FC = () => {
               display: "flex",
               width: "100%",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
-            <Image src="/Fire.svg" height={18} width={18} alt="trending" />{" "}
+            <picture>
+              <source
+                srcSet="https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.webp"
+                type="image/webp"
+              />
+              <img
+                src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.gif"
+                alt="🔥"
+                width="28"
+                height="28"
+              />
+            </picture>
             <span style={{ fontWeight: 700, fontSize: "20px" }}>Hot</span>
           </Box>
           <Image src="/indicator.svg" height={10} width={20} alt="" />
@@ -60,7 +71,7 @@ const TraderTags: React.FC = () => {
             <Typography
               key={index}
               sx={{
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
                 fontSize: "16px",
                 fontWeight: "700",
               }}

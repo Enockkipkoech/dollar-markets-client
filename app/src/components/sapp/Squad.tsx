@@ -52,6 +52,16 @@ export const OverlappingImages = styled(Box)(() => ({
   },
 }));
 
+const CustomTabContent = styled(Box)({
+  overflowY: "auto",
+  height: "calc(100vh - 300px)",
+  scrollbarWidth: "none",
+  msOverflowStyle: "none",
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+});
+
 const Squad = () => {
   const tabs = [
     { label: "Posts", component: <Posts /> },
@@ -64,7 +74,9 @@ const Squad = () => {
   const [openShareDialog, setOpenShareDialog] = useState(false);
 
   const router = useRouter();
-  const { squad: squadName } = router.query;
+  const { squad: squadName, status } = router.query;
+
+  console.log("status", status);
 
   const handleTabClick = (tabLabel: string) => {
     setActiveTab(tabLabel);
@@ -112,6 +124,12 @@ const Squad = () => {
   const handleInviteMembers = () => {
     window.open(twitterInviteUrl, "_blank");
     handleMenuItemClick(2);
+  };
+
+  const [joined, setJoined] = useState<boolean>(false);
+
+  const handleJoinClick = () => {
+    setJoined(!joined);
   };
 
   return (
@@ -162,7 +180,9 @@ const Squad = () => {
                   justifyContent: "center",
                 }}
               >
-                <BtnJoin>Join</BtnJoin>
+                <BtnJoin onClick={handleJoinClick}>
+                  {status ? "Joined" : "Join"}
+                </BtnJoin>
                 <Box>
                   <IconButton onClick={handleClick}>
                     <MoreVertIcon
@@ -278,11 +298,13 @@ const Squad = () => {
             </SquadTab>
             <div
               className="tab-content"
-              style={{ overflowY: "auto", height: "calc(100vh - 300px)" }}
+              style={{ overflowY: "hidden", height: "calc(100vh - 300px)" }}
             >
               {tabs.map((tab, index) => (
                 <React.Fragment key={index}>
-                  {activeTab === tab.label && tab.component}
+                  {activeTab === tab.label && (
+                    <CustomTabContent>{tab.component}</CustomTabContent>
+                  )}
                 </React.Fragment>
               ))}
             </div>

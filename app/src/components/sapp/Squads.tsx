@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   BtnJoin,
   SquadCard,
@@ -37,26 +37,61 @@ const squads: Squad[] = [
 ];
 
 const Squads = () => {
+  const [joinedSquads, setJoinedSquads] = useState<Record<string, boolean>>({});
   const router = useRouter();
+
+  useEffect(() => {
+    const savedStatuses = localStorage.getItem("joinedSquads");
+    if (savedStatuses) {
+      setJoinedSquads(JSON.parse(savedStatuses));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("joinedSquads", JSON.stringify(joinedSquads));
+  }, [joinedSquads]);
 
   const handleSquadClick = (squadName: string) => {
     router.push({
       pathname: "/copytrading/singleSquad",
-      query: { squad: squadName },
+      query: {
+        squad: squadName,
+        status: joinedSquads[squadName] ? "Joined" : "Join",
+      },
+    });
+  };
+
+  const handleJoinClick = (e: React.MouseEvent, squadName: string) => {
+    e.stopPropagation();
+    setJoinedSquads((prev) => {
+      const newStatus = !prev[squadName];
+      return {
+        ...prev,
+        [squadName]: newStatus,
+      };
     });
   };
 
   return (
     <SquadsContainer>
       <SquadTitle>
-        Squads <Image src="/Squad.svg" alt="" height={15} width={13} />{" "}
+        Squads
+        <picture>
+          <source
+            srcSet="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4aa/512.webp"
+            type="image/webp"
+          />
+          <img
+            src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4aa/512.gif"
+            alt="💪"
+            width="16"
+            height="16"
+          />
+        </picture>
       </SquadTitle>
       <SquadCards>
         {squads.map((squad, index) => (
-          <SquadCard
-            key={index}
-            onClick={() => handleSquadClick(squad.name)} 
-          >
+          <SquadCard key={index}>
             <Box
               sx={{
                 display: "flex",
@@ -64,6 +99,7 @@ const Squads = () => {
                 alignItems: "center",
                 justifyContent: "center",
               }}
+              onClick={() => handleSquadClick(squad.name)}
             >
               <div
                 style={{
@@ -80,7 +116,7 @@ const Squads = () => {
                   sx={{
                     fontSize: "16px",
                     fontWeight: 400,
-                    fontFamily: "Montserrat",
+                     fontFamily: "DM Sans",
                     display: "flex",
                     alignItems: "center",
                     gap: "5px",
@@ -108,7 +144,7 @@ const Squads = () => {
                     sx={{
                       color: "#575B66",
                       fontSize: "12px",
-                      fontFamily: "Montserrat",
+                       fontFamily: "DM Sans",
                     }}
                   >
                     {squad.members} Members
@@ -116,7 +152,12 @@ const Squads = () => {
                 </Box>
               </Box>
             </Box>
-            <BtnJoin sx={{ mr: "1rem"}}>Join</BtnJoin>
+            <BtnJoin
+              sx={{ mr: "1rem" }}
+              onClick={(e) => handleJoinClick(e, squad.name)}
+            >
+              {joinedSquads[squad.name] ? "Joined" : "Join"}
+            </BtnJoin>
           </SquadCard>
         ))}
       </SquadCards>
