@@ -16,7 +16,7 @@ export const ModalOverlay = styled(Box)({
   left: 0,
   right: 0,
   bottom: 0,
-  backgroundColor: "#18181C",
+  backgroundColor: "rgba(0, 0, 0, 0.9)",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
@@ -57,6 +57,9 @@ export const InstallBtn = styled(Button)(() => ({
   fontWeight: "400",
   fontSize: "16px",
   cursor: "pointer",
+  ":hover": {
+    backgroundColor: "#D6FC3E",
+  },
 }));
 
 export const CloseButton = styled(Button)({
