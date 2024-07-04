@@ -128,6 +128,18 @@ const TradersData: React.FC = () => {
         <TraderTitle>
           <span className="blinking-circle"></span>
           Top Traders this week
+          <picture>
+            <source
+              srcSet="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4b8/512.webp"
+              type="image/webp"
+            />
+            <img
+              src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4b8/512.gif"
+              alt="💸"
+              width="32"
+              height="32"
+            />
+          </picture>
         </TraderTitle>
         {/* <Slider {...settings}> */}
         <TraderCards sx={{ gap: "14px" }}>
@@ -175,7 +187,7 @@ const TradersData: React.FC = () => {
                           lineHeight: "20.83px",
                           letterSpacing: "-2%",
                           fontSize: "16px",
-                          fontFamily: "Montserrat",
+                          fontFamily: "DM Sans",
                         }}
                       >
                         {trader.rank}
@@ -184,7 +196,7 @@ const TradersData: React.FC = () => {
                         sx={{
                           fontWeight: 400,
                           fontSize: "16px",
-                          fontFamily: "Montserrat",
+                          fontFamily: "DM Sans",
                           lineHeight: "20.83px",
                           letterSpacing: "-2%",
                         }}
@@ -197,7 +209,7 @@ const TradersData: React.FC = () => {
                           fontWeight: 400,
                           fontSize: "12px",
                           lineHeight: "16px",
-                          fontFamily: "Montserrat",
+                          fontFamily: "DM Sans",
                         }}
                       >
                         {trader.category}
@@ -225,7 +237,7 @@ const TradersData: React.FC = () => {
                         lineHeight: "20.83px",
                         letterSpacing: "-2%",
                         fontSize: "16px",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                       }}
                     >
                       {trader.pnl}
@@ -236,7 +248,8 @@ const TradersData: React.FC = () => {
                         lineHeight: "20.83px",
                         letterSpacing: "-2%",
                         fontSize: "10px",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
+
                         color: "#575B66",
                       }}
                     >
@@ -247,7 +260,7 @@ const TradersData: React.FC = () => {
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "center",
-                        fontFamily: "Montserrat",
+                        fontFamily: "DM Sans",
                         color: trader.changeColor,
                         fontWeight: 400,
                         fontSize: "12px",

@@ -4,7 +4,7 @@ export const TraderContainer = styled(Box)(() => ({
   display: "flex",
   height: "100%",
   width: "100%",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   flexDirection: "column",
   gap: "1rem",
   paddingBottom: "15px",
@@ -22,8 +22,8 @@ export const TraderTitle = styled(Typography)(() => ({
   alignItems: "center",
   fontWeight: 600,
   fontSize: "20px",
-  fontFamily: "Montserrat",
-  gap: "7px"
+  fontFamily: "DM Sans",
+  gap: "7px",
 }));
 
 export const TraderCards = styled(Box)(() => ({
@@ -89,15 +89,15 @@ export const TrendingTagCard = styled(Box)(() => ({
 export const SquadsContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "1rem",
+  gap: "10px",
 }));
 
 export const SquadTitle = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
-  gap: "5px",
   fontWeight: 400,
   fontSize: "18px",
+    fontFamily: "DM Sans",
 }));
 
 export const SquadCards = styled(Box)(() => ({
@@ -123,13 +123,13 @@ export const BtnJoin = styled(Box)(() => ({
   display: "flex",
   border: "1px solid #575B66",
   borderRadius: "3px",
-  height: "22px",
-  width: "62px",
   color: "#575B66",
   fontWeigt: 400,
   fontSize: "12px",
   alignItems: "center",
   justifyContent: "center",
+  padding: "4px 20px",
+  fontFamily: "DM Sans",
 }));
 
 export const TradeOffCard = styled(Box)(() => ({

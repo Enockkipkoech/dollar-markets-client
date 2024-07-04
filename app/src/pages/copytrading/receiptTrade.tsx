@@ -13,8 +13,6 @@ import {
   ProSubTitle,
 } from "@/styles/proTaders-styles";
 import {
-  Drawdown,
-  DrawdropTitle,
   OurProTradersWrapper,
   ProTraderCard,
   TraderSinglePermance,
@@ -25,7 +23,6 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 // import TextLoop from "react-text-loop";
-import Cookies from "js-cookie";
 
 const ReceiptTrade = () => {
   const [openOptOutModal, setOpenOptOutModal] = useState(false);
@@ -163,6 +160,7 @@ const ReceiptTrade = () => {
                 flexDirection: "column",
                 alignItems: "center",
                 gap: "5px",
+                fontFamily: "DM Sans",
               }}
             >
               <ProSubTitle sx={{ justifyContent: "flex-end" }}>AUM</ProSubTitle>
@@ -171,7 +169,7 @@ const ReceiptTrade = () => {
                   color: "#575B66",
                   fontWeight: 700,
                   fontSize: "12px",
-                  fontFamily: "Montserrat",
+                  fontFamily: "DM Sans",
                 }}
               >
                 {walletBalance?.fiatWallet?.balance} USD
@@ -199,6 +197,7 @@ const ReceiptTrade = () => {
                 fontWeight: "400",
                 fontSize: "12px",
                 color: "#575B66",
+                fontFamily: "DM Sans",
               }}
             >
               Active Pools
@@ -228,6 +227,7 @@ const ReceiptTrade = () => {
                 fontWeight: "400",
                 fontSize: "12px",
                 color: "#575B66",
+                fontFamily: "DM Sans",
               }}
             >
               Active Trades
@@ -239,6 +239,7 @@ const ReceiptTrade = () => {
                 fontSize: "9px",
                 padding: "3px 1rem",
                 borderRadius: "3px",
+                fontFamily: "DM Sans",
               }}
             >
               1 UNI/USDT
@@ -296,6 +297,7 @@ const ReceiptTrade = () => {
                   fontSize: "16px",
                   padding: "2px 3px",
                   color: "#28A470",
+                  fontFamily: "DM Sans",
                 }}
               >
                 +100(0.3%)
@@ -325,7 +327,14 @@ const ReceiptTrade = () => {
 
         <TraderSinglePermance sx={{ pt: "1rem" }}>
           <Box className="Perfomance">
-            <h1 style={{ fontSize: "18px", color: "#fff", fontWeight: "400" }}>
+            <h1
+              style={{
+                fontSize: "18px",
+                color: "#fff",
+                fontWeight: "400",
+                fontFamily: "DM Sans",
+              }}
+            >
               Account
             </h1>
             <Box>
