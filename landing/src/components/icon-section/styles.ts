@@ -39,6 +39,7 @@ export const IconCover = styled(Box)(() => ({
     fontFamily: "DM Sans",
     fontWeight: 400,
     color: "#F4F5F7",
+    height: "34px",
   },
 }));
 
