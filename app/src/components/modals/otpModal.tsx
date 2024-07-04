@@ -1,4 +1,10 @@
-import { Box, Button, SwipeableDrawer, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  ClickAwayListener,
+  SwipeableDrawer,
+  Typography,
+} from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
@@ -144,154 +150,165 @@ const OtpModal: React.FC<OtpModalProps> = ({
   }, [query]);
   return (
     <>
-      <SwipeableDrawer
-        anchor="bottom"
-        open={isOtpModalOpen}
-        onClose={onClose}
-        onOpen={onOpen}
-        disableSwipeToOpen={true}
-        sx={{
-          maxWidth: "400px",
-          borderTopLeftRadius: "28px",
-          borderTopRightRadius: "28px",
-          ".MuiDrawer-paper": {
-            borderTopLeftRadius: "30px",
-            borderTopRightRadius: "30px",
-          },
-        }}
-        ModalProps={{
-          keepMounted: true,
-        }}
-      >
-        <InnerDrawer>
-          <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header
-            style={{ marginTop: "20px", color: theme.palette.primary.main }}
-          >
-            Get Started
-          </header>
-          <p style={{ color: theme.palette.primary.main }}>Onboard to Earn</p>
-          <label
-            style={{ marginTop: "30px", color: theme.palette.primary.main }}
-          >
-            Phone Number
-          </label>
-          <Box sx={{ display: "flex", flexDirection: "row", height: "55px" }}>
-            <CustomTextField
-              type="number"
-              placeholder="Enter phone number"
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              sx={{
-                ".MuiInputBase-root": {
-                  borderTopRightRadius: "0px !important",
-                  borderBottomRightRadius: "0px !important",
-                },
-              }}
-            />
-            <Button
-              sx={{
-                background: "#F0F0F0",
-                height: "calc(100% + 1px) !important",
-                fontWeight: "400",
-                width: "35%",
-                borderRadius: "10px",
-                borderTopLeftRadius: "0",
-                borderBottomLeftRadius: "0",
-                borderTop: "1px solid #DCD9CE",
-                borderRight: "1px solid #DCD9CE",
-                borderBottom: "1px solid #DCD9CE",
-                borderLeft: "none",
-                textTransform: "capitalize",
-                color: "#415156",
-                fontSize: "12px",
+      {isOtpModalOpen && (
+        <ClickAwayListener onClickAway={onClose}>
+          <Box
+            sx={{
+              background: "#000",
+              borderTopLeftRadius: "28px",
+              borderTopRightRadius: "28px",
+              position: "fixed !important",
+              bottom: "0",
+              zIndex: 1000,
+              left: "50%",
+              transform: "translateX(-50%)",
 
-                ":hover": {
-                  background: "#F0F0F0",
-                  color: "#415156",
-                },
-              }}
-              onClick={() => handleAuthUser()}
-            >
-              {authUserLoading ? (
-                <CircularProgress sx={{ color: "#0063F5" }} />
-              ) : (
-                <>send otp</>
-              )}
-            </Button>
-          </Box>
-          {isOtpSent ? (
-            <>
-              <label style={{ marginTop: "30px", color:"#fff" }}>
-                We&apos;ve sent a OTP to your number.
-              </label>
-              <Container sx={{ width: "100%" }}>
-                {[...Array(6)].map((_, index) => (
-                  <CharacterInput
-                    key={index}
-                    type="text"
-                    value={OtpValue[index] || ""}
-                    onChange={(e) => {
-                      handleChange(index, e.target.value);
-                    }}
-                    ref={(el) => {
-                      inputRefs.current[index] = el;
-                    }}
-                    maxLength={1} // Ensure each input field can only take one character
-                  />
-                ))}
-              </Container>
-              <Button onClick={handlePasteOtp} sx={{ mt: 2, mb: 2 }}>
-                Paste OTP
-              </Button>
-            </>
-          ) : (
-            <>
-              <Container
-                sx={{ width: "100%", minHeight: "2.0rem" }}
-              ></Container>
-            </>
-          )}
-          <MiniTypo
-            sx={{
-              fontSize: "10px",
-              color: "#706F6F",
-              textAlign: "left",
-              maxWidth: "100%",
-            }}
-          >
-            {/* Didn&apos;t receive code? Resend. */}
-          </MiniTypo>
-          <BlueButton
-            sx={{
-              margin: "30px 0 5px 0",
-              color: "#000",
-              background: theme.palette.secondary.main,
-              ":hover": {
-                background: theme.palette.secondary.main,
+              "@media (min-width: 600px)": {
+                width: "396px",
+                left: "50%",
+                transform: "translateX(-50%)",
+              },
+              "@media (max-width: 599px)": {
+                width: "100vw",
+                left: "0",
+                transform: "none",
               },
             }}
-            onClick={handleAuthVerifyOTP}
-            disabled={authVerifyOtpLoading}
           >
-            {authVerifyOtpLoading ? (
-              <CircularProgress sx={{ color: "#000" }} />
-            ) : (
-              <>Continue</>
-            )}
-          </BlueButton>
-          <BlueButton
-            sx={{
-              color: theme.palette.danger.main,
-              background: "transparent",
-              fontWeight: "400",
-            }}
-            onClick={onClose}
-          >
-            cancel
-          </BlueButton>
-        </InnerDrawer>
-      </SwipeableDrawer>
+            <InnerDrawer>
+              <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+              <header
+                style={{ marginTop: "20px", color: theme.palette.primary.main }}
+              >
+                Get Started
+              </header>
+              <p style={{ color: theme.palette.primary.main }}>
+                Onboard to Earn
+              </p>
+              <label
+                style={{ marginTop: "30px", color: theme.palette.primary.main }}
+              >
+                Phone Number
+              </label>
+              <Box
+                sx={{ display: "flex", flexDirection: "row", height: "55px" }}
+              >
+                <CustomTextField
+                  placeholder="Enter phone number"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  sx={{
+                    ".MuiInputBase-root": {
+                      borderTopRightRadius: "0px !important",
+                      borderBottomRightRadius: "0px !important",
+                    },
+                  }}
+                />
+                <Button
+                  sx={{
+                    background: "#F0F0F0",
+                    height: "calc(100% + 1px) !important",
+                    fontWeight: "400",
+                    width: "35%",
+                    borderRadius: "10px",
+                    borderTopLeftRadius: "0",
+                    borderBottomLeftRadius: "0",
+                    borderTop: "1px solid #DCD9CE",
+                    borderRight: "1px solid #DCD9CE",
+                    borderBottom: "1px solid #DCD9CE",
+                    borderLeft: "none",
+                    textTransform: "capitalize",
+                    color: "#415156",
+                    fontSize: "12px",
+
+                    ":hover": {
+                      background: "#F0F0F0",
+                      color: "#415156",
+                    },
+                  }}
+                  onClick={() => handleAuthUser()}
+                >
+                  {authUserLoading ? (
+                    <CircularProgress sx={{ color: "#0063F5" }} />
+                  ) : (
+                    <>send otp</>
+                  )}
+                </Button>
+              </Box>
+              {isOtpSent ? (
+                <>
+                  <label style={{ marginTop: "30px" }}>
+                    We&apos;ve sent a OTP to your number.
+                  </label>
+                  <Container sx={{ width: "100%" }}>
+                    {[...Array(6)].map((_, index) => (
+                      <CharacterInput
+                        key={index}
+                        type="text"
+                        value={OtpValue[index] || ""}
+                        onChange={(e) => {
+                          handleChange(index, e.target.value);
+                        }}
+                        ref={(el) => {
+                          inputRefs.current[index] = el;
+                        }}
+                        maxLength={1} // Ensure each input field can only take one character
+                      />
+                    ))}
+                  </Container>
+                  <Button onClick={handlePasteOtp} sx={{ mt: 2, mb: 2 }}>
+                    Paste OTP
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Container
+                    sx={{ width: "100%", minHeight: "2.0rem" }}
+                  ></Container>
+                </>
+              )}
+              <MiniTypo
+                sx={{
+                  fontSize: "10px",
+                  color: "#706F6F",
+                  textAlign: "left",
+                  maxWidth: "100%",
+                }}
+              >
+                {/* Didn&apos;t receive code? Resend. */}
+              </MiniTypo>
+              <BlueButton
+                sx={{
+                  margin: "30px 0 5px 0",
+                  color: "#000",
+                  background: theme.palette.secondary.main,
+                  ":hover": {
+                    background: theme.palette.secondary.main,
+                  },
+                }}
+                onClick={handleAuthVerifyOTP}
+                disabled={authVerifyOtpLoading}
+              >
+                {authVerifyOtpLoading ? (
+                  <CircularProgress sx={{ color: "#000" }} />
+                ) : (
+                  <>Continue</>
+                )}
+              </BlueButton>
+              <BlueButton
+                sx={{
+                  color: theme.palette.danger.main,
+                  background: "transparent",
+                  fontWeight: "400",
+                }}
+                onClick={onClose}
+              >
+                cancel
+              </BlueButton>
+            </InnerDrawer>
+          </Box>
+        </ClickAwayListener>
+      )}
     </>
   );
 };

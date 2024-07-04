@@ -34,5 +34,5 @@ export const Container = styled("div")({
   display: "flex",
   width: "92%",
   margin: "auto",
-  justifyContent: "space-between"
+  justifyContent: "space-between",
 });

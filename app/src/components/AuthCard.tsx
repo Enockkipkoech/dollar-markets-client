@@ -69,7 +69,7 @@ function AuthCard({title}: {title: string}) {
             >
               <WhiteButton
                 onClick={toggleDrawer(true)}
-                sx={{ width: "auto" }}
+                sx={{ width: "auto", ":hover": {background: "#D6FC3E",}}}
               >
                 Log In / Sign Up
               </WhiteButton>

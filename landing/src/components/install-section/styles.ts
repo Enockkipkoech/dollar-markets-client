@@ -68,6 +68,5 @@ export const InstallBtn = styled(Button)(() => ({
   cursor: "pointer",
   ":hover": {
     backgroundColor: "#D6FC3E",
-    color: "#000000",
   },
 }));
