@@ -22,7 +22,7 @@ interface BlogsItem {
   link: string;
 }
 
-const newsData: BlogsItem[] = [
+export const newsData: BlogsItem[] = [
   {
     bgImage:
       "https://pilbox.themuse.com/image.png?filter=antialias&h=350&opt=1&pos=top-left&prog=1&q=keep&url=https%3A%2F%2Fcms-assets.themuse.com%2Fmedia%2Flead%2Fhow-to-make-a-budget.png&w=700",
@@ -118,11 +118,18 @@ const MoneyBlogs = () => {
                   />
                   <Box>
                     <span className="title">
-                      {blogs.category} · {blogs.time}
+                      {blogs.category.slice(0, 10) +
+                        (blogs.category.length > 10 ? "..." : "")}
+                      &#8226;
+                      {blogs.time} · {blogs.time}
                     </span>
                   </Box>
                 </CategoryTitle>
-                <span className="text">{blogs.text}</span>
+                <span className="text">
+                  {" "}
+                  {blogs.text.slice(0, 30) +
+                    (blogs.text.length > 30 ? "..." : "")}
+                </span>
                 <NewsSocials sx={{ marginTop: "5px" }}>
                   <SocialMediaFeed
                     initialLikeCount={1}

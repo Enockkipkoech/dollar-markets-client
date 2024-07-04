@@ -16,19 +16,79 @@ import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
 import React from "react";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
+import { useRouter } from "next/router";
 // TODO:creating interface for the data belo
 interface GuideData {
   title: string;
   icon: string;
+  link: string;
 }
+
+interface guideData {
+  icon: string;
+  author: string;
+  time: string;
+  text: string;
+  image: string;
+  link: string;
+}
+
 const Guides = () => {
   const [value, setValue] = React.useState<number | null>(2);
+  const router = useRouter();
   const guidesData = [
-    { icon: "/guides/flash.png", title: "Transcription" },
-    { icon: "/guides/profile.svg", title: "Translation" },
-    { icon: "/guides/video.svg", title: "Podcast" },
-    { icon: "/guides/wallet.svg", title: "Online Writing" }
+    {
+      icon: "/guides/flash.png",
+      link: "https://docs.google.com/document/d/1nPU1hgTmEWaDFIeUa_ajlCNMzOXiDA8GlsbYH68xtHk/edit?usp=sharing",
+      title: "Transcription"
+    },
+    {
+      icon: "/guides/profile.svg",
+      link: "https://docs.google.com/document/d/1JkLlhkpDX31xNCbh45m21JlMRSfHxibE0apzSe4radU/edit?usp=sharing",
+      title: "Translation"
+    },
+    {
+      icon: "/guides/video.svg",
+      link: "https://docs.google.com/document/d/1ZVR_5SdYj55axSqt5mWQ_AXLaDE2-8ZGHtMV-AntzvI/edit?usp=sharing",
+      title: "Podcast"
+    },
+    {
+      icon: "/guides/wallet.svg",
+      link: "https://docs.google.com/document/d/1t6aZ4pHl0tI70LF5T6dGAi9lGLfokdPC3GIlU2Biv8g/edit?usp=sharing",
+      title: "Online Writing"
+    }
   ];
+
+  const dataGuides: guideData[] = [
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Stone River",
+      time: "Online",
+      text: "Successful Business Models to Make Money Online",
+      link: "https://alison.com/course/successful-business-models-to-make-money-online",
+      image:
+        "https://cdn01.alison-static.net/courses/5014/alison_courseware_intro_5014.jpg"
+    },
+    {
+      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
+      author: "Stone River",
+      time: "Online",
+      text: "How to Make Money Podcasting With Anchor",
+      link: "https://alison.com/course/how-to-make-money-podcasting-with-anchor",
+      image:
+        "https://cdn01.alison-static.net/courses/4982/alison_courseware_intro_4982.jpg"
+    },
+    {
+      icon: "https://cdn01.alison-static.net/public/html/site/img/header/alison-free-courses.svg",
+      author: "Proactive Idea",
+      time: "Online",
+      text: "Practical Lessons on Personal Finance",
+      link: "https://alison.com/course/practical-lessons-on-personal-finance",
+      image:
+        "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg"
+    }
+  ];
+
   return (
     <DefaultLayout>
       <GuideContainer>
@@ -37,7 +97,12 @@ const Guides = () => {
           <GuidesContentContainer>
             {/* mapping guides data */}
             {guidesData.map((guide: GuideData, index: number) => (
-              <GuidesCard key={index}>
+              <GuidesCard
+                key={index}
+                onClick={() => {
+                  window.open(guide.link, "_blank", "noopener,noreferrer");
+                }}
+              >
                 <GuideImageContainer>
                   <img src={guide.icon} alt={guide.title} />
                 </GuideImageContainer>
@@ -74,7 +139,14 @@ const Guides = () => {
                 }}
               >
                 <GuidesButton>
-                  <Box className="text">View Profile</Box>
+                  <Box
+                    className="text"
+                    onClick={() => {
+                      router.push("/workOnline/singleGuide");
+                    }}
+                  >
+                    View Profile
+                  </Box>
                   <Image
                     src="/guides/Arrowupright.svg"
                     alt="buttton txt"
@@ -85,8 +157,51 @@ const Guides = () => {
               </Box>
             </GuidesColumn>
           </GuideCardContainer>
+          {dataGuides.map((data, index) => (
+            <GuidesSingleCard key={index}>
+              <CardImg>
+                <Image
+                  src={data.image}
+                  alt="Transcription"
+                  width={330}
+                  height={130}
+                />
+              </CardImg>
+              <span className="title">Online Writing</span>
+              <span className="content">{data.text}</span>
+              <GuidesFlex sx={{ marginTop: "15px" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <Rating
+                    name="simple-controlled"
+                    value={value}
+                    size="small"
+                    onChange={(event, newValue) => {
+                      setValue(newValue);
+                    }}
+                  />
+                  <Typography
+                    component="legend"
+                    color={"#52565C"}
+                    sx={{ fontSize: "10px" }}
+                  >
+                    (16)
+                  </Typography>
+                </Box>
 
-          <GuidesSingleCard>
+                <GuidesButton>
+                  <Box className="text">View Guide</Box>
+                  <Image
+                    src="/guides/Arrowupright.svg"
+                    alt="buttton txt"
+                    width={14}
+                    height={14}
+                  />
+                </GuidesButton>
+              </GuidesFlex>
+            </GuidesSingleCard>
+          ))}
+
+          {/* <GuidesSingleCard>
             <CardImg>
               <Image
                 src="/guides/imgcard.png"
@@ -109,7 +224,9 @@ const Guides = () => {
                     setValue(newValue);
                   }}
                 />
-                <Typography component="legend" color={"#52565C"}>(16)</Typography>
+                <Typography component="legend" color={"#52565C"}>
+                  (16)
+                </Typography>
               </Box>
 
               <GuidesButton>
@@ -122,7 +239,7 @@ const Guides = () => {
                 />
               </GuidesButton>
             </GuidesFlex>
-          </GuidesSingleCard>
+          </GuidesSingleCard> */}
         </GuideWrapper>
       </GuideContainer>
     </DefaultLayout>

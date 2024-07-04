@@ -76,25 +76,6 @@ const LaunchComponent: React.FC<InstallModalProps> = ({
     <SharedNavWrapper
       sx={{ paddingBottom: "1px", display: "flex", alignItems: "center" }}
     >
-      <IconButton
-        onClick={onClose}
-        sx={{
-          color: "#D6FC3E",
-          right: "20px",
-          top: "2px",
-          position: "absolute",
-        }}
-      >
-        <CloseIcon />
-      </IconButton>
-
-      <NavbarLogo>
-        <img src="/logo.svg" alt="logo" />
-        <Box className="text-box">
-          <h1>Dollars App</h1>
-          <span>Earn & Grow Money</span>
-        </Box>
-      </NavbarLogo>
       <OpenButton onClick={onInstallClick}>Install</OpenButton>
     </SharedNavWrapper>
   );
