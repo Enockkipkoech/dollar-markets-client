@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   ALLOWED_PASSWORD,
   PasswordWrapperContext,
@@ -13,18 +13,34 @@ import {
   Wrapper,
 } from "@/styles/manage-password/style";
 import HeadMetaData from "../headMetadata";
+import Cookies from "js-cookie";
 
 export default function AllowPasswordWrapper() {
   const [password, setPassword] = useState("");
   const context = useContext(PasswordWrapperContext);
+  const [loading, setLoading] = useState(true);
 
   function submitPassword() {
     if (password === ALLOWED_PASSWORD) {
       context?.setIsAllowed(true);
+      //allow user for one hour only
+      Cookies.set("is_user_allowed", "true", { expires: 1 / 24 });
     } else {
       alert("Invalid Password");
     }
   }
+
+  useEffect(() => {
+    if (Cookies.get("is_user_allowed")) {
+      context?.setIsAllowed(true);
+    }
+    setLoading(false);
+  }, [context]);
+
+  if (loading) {
+    return <></>;
+  }
+
   return (
     <>
       <HeadMetaData />
