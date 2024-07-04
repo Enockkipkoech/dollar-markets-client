@@ -5,13 +5,13 @@ import { AppProps } from "next/app";
 import {
   useEffect,
   useState,
-  useContext,
   ReactElement,
   ReactNode,
+  useContext,
 } from "react";
 import {
-  useInstallWrapper,
   InstalledWrapperContext,
+  useInstallWrapper,
 } from "@/components/hooks/useInstallWrapper";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -64,12 +64,17 @@ type AppPropsWithLayout = AppProps & {
 };
 
 // Component for PWA installation handling
-function InstallPwaComponent({ Component, pageProps, installPrompt }) {
+function InstallPwaComponent({
+  Component,
+  pageProps,
+  installPrompt,
+  pwaInstance,
+}) {
   const { isInstalled } = useInstallWrapper();
 
   return (
     <>
-      {isInstalled ? (
+      {pwaInstance ? (
         <ProtectedComponent Component={Component} pageProps={pageProps} />
       ) : (
         <AllowInstallPwaWrapper installPrompt={installPrompt} />
@@ -87,25 +92,69 @@ function ProtectedComponent({ Component, pageProps }) {
   );
 }
 
-// Main App component
+// Main App component .
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
 
-  const context = useContext(InstalledWrapperContext);
+  let pwaInstance = null;
+
+  if (typeof window !== "undefined") {
+    // Check if localStorage is available in the browser environment
+    const storedInstance = localStorage.getItem("PWA_INSTANCE");
+    if (storedInstance) {
+      try {
+        pwaInstance = JSON.parse(storedInstance);
+      } catch (error) {
+        console.error("Error parsing localStorage item:", error);
+      }
+    }
+  }
+
+  console.log("pwaInstance", pwaInstance);
+
+  const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
+
+  useEffect(() => {
+    // Function to check if service worker is controlling the page
+    const checkServiceWorker = () => {
+      if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+        setIsInstalled(true);
+        localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
+      } else {
+        setIsInstalled(false);
+        localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
+      }
+    };
+
+    // Check service worker on component mount
+    checkServiceWorker();
+
+    // Event listener for when service worker becomes active
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      checkServiceWorker
+    );
+
+    return () => {
+      // Clean up event listener
+      navigator.serviceWorker.removeEventListener(
+        "controllerchange",
+        checkServiceWorker
+      );
+    };
+  }, []);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e) => {
+      console.log("event", e);
       e.preventDefault();
       setDeferredPrompt(e);
-      setShowInstallPrompt(true);
+      setIsInstalled(false);
+      localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     };
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    // Check if the app is running in standalone mode
-    if (checkStandaloneMode()) {
-      context?.setIsInstalled(true);
-    }
+
     return () => {
       window.removeEventListener(
         "beforeinstallprompt",
@@ -114,34 +163,45 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     };
   }, []);
 
-  // Function to check if the app is running in standalone mode
-  const checkStandaloneMode = () => {
-    const checks =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.matchMedia("(display-mode: fullscreen)").matches ||
-      window.matchMedia("(display-mode: minimal-ui)").matches ||
-      // window.navigator.standalone
-      document.referrer.startsWith("android-app://");
-    return checks;
-  };
+  useEffect(() => {
+    const handleAppInstalled = (e) => {
+      console.log("App installed!", e);
+      e.preventDefault();
+      // Perform any actions you want when the app is installed
+      // For example, send analytics data, update UI, etc.
+
+      localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
+      setIsInstalled(true); // Update installation state
+    };
+
+    window.addEventListener("appinstalled", handleAppInstalled);
+
+    // Clean up the event listener on component unmount
+    return () => {
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
 
   const handleInstallClick = async () => {
-    console.log("User choice: ", deferredPrompt);
-
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
 
       if (outcome === "accepted") {
-        context?.setIsInstalled(true);
+        setIsInstalled(true);
+        // localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
       }
       setDeferredPrompt(null);
-      setShowInstallPrompt(false);
+      setIsInstalled(false);
+      // localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     }
   };
 
   return (
-    <InstallPwaWrapperProvider>
+    <InstallPwaWrapperProvider
+      isInstalled={isInstalled}
+      setIsInstalled={setIsInstalled}
+    >
       <PasswordWrapperProvider>
         <ThemeProvider>
           <CssBaseline />
@@ -155,6 +215,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
                       Component={Component}
                       pageProps={pageProps}
                       installPrompt={handleInstallClick}
+                      pwaInstance={pwaInstance}
                     />
                   )}
                 </NoSSR>

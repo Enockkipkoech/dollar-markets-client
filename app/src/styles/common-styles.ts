@@ -80,6 +80,8 @@ export const InnerDrawer = styled(Box)(() => ({
   padding: "30px !important",
   fontFamily: "Inter",
 
+  // border:"1px solid red",
+
   img: {
     position: "absolute",
     right: "30px",

@@ -44,7 +44,7 @@ export const IndustryTitle = styled(Box)(() => ({
 }));
 
 export const IndustryCard = styled(Box)(() => ({
-    width: "330px",
+    width: "320px",
     height: "189px",
     borderRadius: "8px",
     alignItems: "center",
@@ -60,7 +60,7 @@ export const IndustryCard = styled(Box)(() => ({
 export const CardContent = styled(Box)(() => ({
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
+    alignItems: "start",
     justifyContent: "center",
 }));
 

@@ -10,6 +10,7 @@ import {
   MakeSectionWrapper,
 } from "./styles";
 import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
+import Link from "next/link";
 
 const MakeSection = () => {
   return (
@@ -23,10 +24,11 @@ const MakeSection = () => {
             </MakeSectionTitle>
           </MakeBody>
           <MakeGrid>
+            <Link href="https://app.dollarapp.me/workOnline">
             <MakeCard>
               <MakeCardText>
                 <h2>
-                  Make Card <br />
+                  Make Money <br />
                   <span>Guides</span>
                 </h2>
               </MakeCardText>
@@ -34,6 +36,8 @@ const MakeSection = () => {
                 <ArrowRightAltIcon />
               </MakeArrow>
             </MakeCard>
+            </Link>
+            <Link href="https://app.dollarapp.me/workOnline">
             <MakeCard>
               <MakeCardText>
                 <h2>
@@ -45,6 +49,7 @@ const MakeSection = () => {
                 <ArrowRightAltIcon />
               </MakeArrow>
             </MakeCard>
+            </Link>
           </MakeGrid>
         </MakeSectionWrapper>
       </MakeSectionContainer>

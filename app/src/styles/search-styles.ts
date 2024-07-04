@@ -29,16 +29,19 @@ export const SearchBox = styled(Box)(() => ({
   height: "3rem",
   display: "flex",
   alignItems: "center",
+  gap:"2rem",
 }));
 
 export const SearchBar = styled("input")(() => ({
   width: "100%",
   height: "100%",
-  padding: "0.5rem 2.5rem 0.5rem 2.5rem",
+  padding: "0.5rem 2.5rem 0.5rem 3rem",
   borderRadius: "10px",
   fontFamily: "Montserrat",
   background: "#212126",
   border: "none",
+  outline:"none",
+  color:"#9CA3AF",
   "::placeholder": {
     fontSize: "13px",
     color: "#9CA3AF"

@@ -75,6 +75,35 @@ const Learn = () => {
         "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg"
     }
   ];
+
+  const eventData = [
+    {
+      link: "https://www.appacademy.io/course/app-academy-open",
+      icon: "https://cdn.prod.website-files.com/5dcc7f8c449e597ed83356b8/6269b3a19f67fd137a262d0a_A%20Logo%20Main%20-%20Red.svg",
+      author: "APPACADEMY",
+      time: "",
+      text: "Learn to code online for free",
+      image: "https://cdn.prod.website-files.com/5dcc7f8c449e597ed83356b8/5f4ed5bcc556c5514a4eaa37_Artboardopen-p-1080.webp"
+    },
+    {
+      link: "https://www.outreachy.org/apply/",
+      icon: "https://www.outreachy.org/static/css/img/logo-no-background.86e64a85437c.svg",
+      author: "OUTREACHY",
+      time: "",
+      text: "Outreachy is a paid, remote internship program",
+      image: "https://www.outreachy.org/static/img/183-cc-by-2_0-WOCinTech-Chat.f61f78756140.jpg"
+    },
+    {
+      link: "https://www.freecodecamp.org/",
+      icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/FreeCodeCamp_logo.png/800px-FreeCodeCamp_logo.png?20191220141126",
+      author: "Freecode Camp",
+      time: "",
+      text: "Learn to code — for free. Build projects.",
+      image: "https://www.freecodecamp.org/static/wide-image-3cb329e8b3cae865be76746fbd069cd2.png"
+    },
+    
+  
+  ]
   return (
     <OnlineWorkContainer sx={{ marginTop: "15px" }}>
       <span className="heading">Join in, Learn from the Best</span>
@@ -157,12 +186,12 @@ const Learn = () => {
                   color: "#FFFFFF"
                 }}
               >
-                Guides
+                Events
               </Box>
-              <span className="seemore" onClick={() => router.push("/workOnline/guides")}>see more</span>
+              <span className="seemore" onClick={() => router.push("/workOnline/Events")}>see more</span>
               {/* <MoreHorizIcon style={{ color: "gray", fontSize: "15px" }} /> */}
             </TrendingBox>
-            {guidesdata.map((guide, index) => (
+            {eventData.map((guide, index) => (
               <BestWrapper>
                 <OnlineWorkColumn>
                   <Box

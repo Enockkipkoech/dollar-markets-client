@@ -4,21 +4,22 @@ import React from "react";
 export const CategoryTitle = styled(Typography)({
   fontSize: "23px",
   fontWeight: "500",
-  color: "#0063F5",
+  color: "#D6FC3E",
   marginBottom: "20px",
   lineHeight: "30px",
+ 
 });
 export const ArticleCategoryDescription = styled(Typography)({
   fontSize: "12px",
   fontWeight: "400",
   color: "#393939",
-  lineHeight: "20px",
+  lineHeight: "20px"
 });
 export const SubTitle = styled(Typography)({
   fontSize: "14px",
   fontWeight: "500",
   color: "#415156",
-  lineHeight: "20px",
+  lineHeight: "20px"
 });
 function Read() {
   return (

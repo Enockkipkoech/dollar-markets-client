@@ -1,6 +1,7 @@
 import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
 import DefaultLayout from "@/components/layouts";
 import { Container } from "@/components/mmcCard/CommonCard";
+import { newsData } from "@/components/workOnline/MoneyBlogs";
 import { BlogsCardContainer } from "@/styles/guides/blogs-styles";
 import { CardImg, GuideContainer } from "@/styles/guides/guides-styles";
 import {
@@ -71,8 +72,40 @@ const Blogs = () => {
         >
           Make Money Blogs
         </Box>
-
-        <BlogsCardContainer>
+        {/* TODO: slicing the first object of the arry */}
+        {newsData.slice(0, 1).map((blogs, index) => (
+          <BlogsCardContainer
+            key={index}
+            onClick={() => {
+              window.open(blogs.link, "_blank", "noopener,noreferrer");
+            }}
+          >
+            <CategoryTitle
+              
+            >
+              <Image
+                src={blogs.icon}
+                height={15}
+                width={15}
+                alt="moreIcon"
+                style={{ borderRadius: "50%" }}
+              />
+              <span className="author">
+                {blogs.category} {blogs.time}
+              </span>
+            </CategoryTitle>
+            <CardImg>
+              <Image
+                src={blogs.bgImage}
+                alt="blogs img"
+                width={337}
+                height={100}
+              />
+            </CardImg>
+            <span className="desc">{blogs.text}</span>
+          </BlogsCardContainer>
+        ))}
+        {/* <BlogsCardContainer>
           <CategoryTitle>
             <Image src="/ng.svg" height={15} width={15} alt="moreIcon" />
             <span className="author">Decrypt · 23h · USDC</span>
@@ -89,7 +122,7 @@ const Blogs = () => {
             Miami Crypto Aspirations <br /> Boosted by Borderless Capital’s $25
             Milion Fund
           </span>
-        </BlogsCardContainer>
+        </BlogsCardContainer> */}
 
         <Box
           sx={{
@@ -105,7 +138,7 @@ const Blogs = () => {
 
         <OnlineWorkWrapper>
           <Container>
-            {blogsData.map((blogs, index) => (
+            {newsData.slice(1, 3).map((blogs, index) => (
               <Blogscard
                 key={index}
                 onClick={() => {
@@ -127,10 +160,14 @@ const Blogs = () => {
                       height={15}
                       width={15}
                       alt="moreIcon"
+                      style={{ borderRadius: "50%" }}
                     />
                     <Box>
                       <span className="title">
-                        {blogs.category} · {blogs.time}
+                        {blogs.category.slice(0, 10) +
+                          (blogs.category.length > 10 ? "..." : "")}
+                        &#8226;
+                        {blogs.time}
                       </span>
                     </Box>
                   </CategoryTitle>
@@ -152,6 +189,37 @@ const Blogs = () => {
             ))}
           </Container>
         </OnlineWorkWrapper>
+
+        {newsData.slice(3).map((blogs, index) => (
+          <BlogsCardContainer
+            key={index}
+            onClick={() => {
+              window.open(blogs.link, "_blank", "noopener,noreferrer");
+            }}
+          >
+            <CategoryTitle>
+              <Image
+                src={blogs.icon}
+                height={15}
+                width={15}
+                alt="moreIcon"
+                style={{ borderRadius: "50%" }}
+              />
+              <span className="author">
+                {blogs.category} {blogs.time}
+              </span>
+            </CategoryTitle>
+            <CardImg>
+              <Image
+                src={blogs.bgImage}
+                alt="blogs img"
+                width={337}
+                height={100}
+              />
+            </CardImg>
+            <span className="desc">{blogs.text}</span>
+          </BlogsCardContainer>
+        ))}
       </GuideContainer>
     </DefaultLayout>
   );
