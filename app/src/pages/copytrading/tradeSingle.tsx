@@ -534,7 +534,7 @@ const TraderSingle = () => {
                 transform: "translateX(-50%)",
                 background: "#D6FC3E",
                 color: "#000",
-                fontFamily: "Montserrat",
+                fontFamily: "DM Sans",
               }}
               onClick={handleCopyButtonClick}
               // disabled={!amount || parseFloat(amount) <= 0}
