@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
   CardProfile,
-  CardRate,
   CardSubSection,
   CardValue,
   GraphData,
@@ -19,20 +18,18 @@ import {
   TopCard,
   TraderStats,
 } from "@/styles/proTaders-styles";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import Image from "next/image";
 import DefaultLayout from "@/components/layouts";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@apollo/client";
 import CopyTraderModal from "@/components/modals/copyTraderModal";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import { FlexColumnItems } from "@/styles/account-styles";
 import toast from "react-hot-toast";
 import { useAuth } from "@/context/AuthProvider";
 import Cookies from "js-cookie";
 import OtpModal from "@/components/modals/otpModal";
-import { BlueButton } from "@/styles/Buttons";
 
 interface TraderData {
   name: string;
