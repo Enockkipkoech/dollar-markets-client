@@ -52,7 +52,7 @@ const Subscription = () => {
         setTimeout(() => {
           setIsLoading(false);
           router.push("/landing/singleProduct");
-        }, 5000); // Adjust the delay as necessary
+        }, 15000); // Adjust the delay as necessary
       } else if (response.data.subscribeToPlan.status !== "success") {
         toast.error(response.data.subscribeToPlan.msg);
         setIsLoading(false);

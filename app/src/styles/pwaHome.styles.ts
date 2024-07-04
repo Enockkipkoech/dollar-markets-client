@@ -1,11 +1,14 @@
 import { styled } from "@mui/material";
 import { Box } from "@mui/material";
 
-export const PWAContainer = styled(Box)(() => ({
+interface PWAContainerProps {
+  noPadding?: boolean;
+}
+
+export const PWAContainer = styled(Box)<PWAContainerProps>(({ noPadding }) => ({
   display: "flex",
   flexDirection: "column",
-  // height: "100%",
-  padding: "20px 15px 0 15px",
+  padding: noPadding ? "0" : "20px 15px 0 15px",
   position: "relative",
 }));
 

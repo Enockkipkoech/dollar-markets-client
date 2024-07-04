@@ -10,11 +10,13 @@ import { PWAContainer } from "@/styles/pwaHome.styles";
 interface DefaultLayoutProps {
   children: React.ReactNode;
   pageTitle?: string;
+  noPadding?: boolean;
 }
 
 const DefaultLayout: React.FC<DefaultLayoutProps> = ({
   children,
   pageTitle,
+  noPadding = false,
 }) => {
   const { pathname } = useRouter();
   const isIndex = pathname === "/";
@@ -29,7 +31,7 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
       <Container maxWidth="xs" sx={{ padding: "0" }}>
       {<TopNavbar />}
         <MainWrapper>
-          <PWAContainer>{children}</PWAContainer>
+          <PWAContainer noPadding={noPadding}>{children}</PWAContainer>
         </MainWrapper>
       {showBottomNav && <BottomNavbar />}
       </Container>
