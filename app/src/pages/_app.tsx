@@ -31,7 +31,6 @@ import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
 import PasswordWrapperProvider, {
   usePasswordWrapper,
 } from "@/components/hooks/usePasswordWrapper";
-import { useRouter } from "next/router";
 import { AuthProvider } from "@/context/AuthProvider";
 import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
