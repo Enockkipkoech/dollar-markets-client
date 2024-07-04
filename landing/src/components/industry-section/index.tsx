@@ -7,11 +7,11 @@ import "react-alice-carousel/lib/alice-carousel.css";
 
 const industryData = [
   {
-    title: "Data 1",
+    title: "",
     link: "https://dollarapp.me/?action=login",
   },
   {
-    title: "Data 2",
+    title: "",
     link: "https://dollarapp.me/?action=login",
   },
 ];
@@ -60,9 +60,9 @@ const IndustrySection = () => {
                       items={industryData.map((data, index) => (
                         <IndustryCard key={index}>
                           <CardContent>
-                            <CardTitle>You&apos;re One Step Away from Making <br />your Money With {data.title}</CardTitle>
-                            <br />
-                            <CardBtn onClick={() => router.push(data.link)} >Start Now</CardBtn>
+                            <CardTitle>You&apos;re One Step Away from Making <br />your Money With Copy Trading{data.title}</CardTitle>
+                            {/* <br /> */}
+                            {/* <CardBtn onClick={() => router.push(data.link)} >Start Now</CardBtn> */}
                           </CardContent>
                        </IndustryCard>
                       ))}
