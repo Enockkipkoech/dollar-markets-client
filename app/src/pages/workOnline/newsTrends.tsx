@@ -6,7 +6,11 @@ import React from "react";
 import Image from "next/image";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
-import { OnlineWorkWrapper, Blogscard, BlogsImgContainer } from "@/styles/OnlineWork-styles";
+import {
+  OnlineWorkWrapper,
+  Blogscard,
+  BlogsImgContainer
+} from "@/styles/OnlineWork-styles";
 import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
 import { Container } from "@/components/mmcCard/CommonCard";
 interface NewsItem {
@@ -284,7 +288,7 @@ const NewsTrends = () => {
           </Container>
         </OnlineWorkWrapper>
 
-        {newsData.slice(5,6).map((blogs, index) => (
+        {newsData.slice(5, 6).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
             onClick={() => {
@@ -314,7 +318,7 @@ const NewsTrends = () => {
             <span className="desc">{blogs.text}</span>
           </BlogsCardContainer>
         ))}
-          {newsData.slice(6).map((blogs, index) => (
+        {newsData.slice(6).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
             onClick={() => {

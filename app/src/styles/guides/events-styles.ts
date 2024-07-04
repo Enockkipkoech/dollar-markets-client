@@ -44,10 +44,11 @@ export const DayImage = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '50px',
+  width: '45px',
   height: '45px',
   borderRadius: '8px',
   background: '#212126',
+  padding:"2px",
 
   '.date': {
     fontSize: '14px',
