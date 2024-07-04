@@ -110,7 +110,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     }
   }
 
-  console.log("pwaInstance", pwaInstance);
+  // console.log("pwaInstance", pwaInstance);
 
   const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);

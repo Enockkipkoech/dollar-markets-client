@@ -28,7 +28,7 @@ export default function AllowPasswordWrapper() {
           <LockStyleTopWrapper>
             <Image width={150} height={50} src="/logo1.svg" alt="lock" />
             <Typography variant="body1">
-              Africa&apos;s Super App for Making and Making Money
+              Africa&apos;s Super App for Growing and Making Money
             </Typography>
           </LockStyleTopWrapper>
           <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
