@@ -1,4 +1,5 @@
 import DefaultLayout from "@/components/layouts";
+import { mentorsData } from "@/components/workOnline/Mentors";
 import { GuideWrapper } from "@/styles/guides";
 import {
   CardImg,
@@ -9,41 +10,23 @@ import {
 } from "@/styles/guides/guides-styles";
 import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
+import { useRouter } from "next/router";
 import React from "react";
 
 interface MentorsProps {
-  image: string;
   name: string;
+  designation: string;
   rating: number;
-  count: number;
-  title: string;
-  company: string;
+  reviews: number;
+  image: string;
 }
 const Mentors = () => {
-  const [value, setValue] = React.useState<number | null>(2);
-
-  const mentorsdata = [
-    {
-      image: "/guides/girl.png",
-      name: "Mumbu Avery",
-      rating: 4,
-      count: 16,
-      title: "Fashion Designer",
-      company: "Mumbu Inc"
-    },
-    {
-      image: "/guides/boy.png",
-      name: "Dennis Omomo",
-      rating: 4,
-      count: 34,
-      title: "Copywriter",
-      company: "ABC"
-    }
-  ];
+  const [value, setValue] = React.useState<number | null>(4);
+  const router = useRouter();
   return (
     <DefaultLayout>
       <GuideContainer>
-        <GuideWrapper sx={{gap:"10px"}}>
+        <GuideWrapper sx={{ gap: "10px" }}>
           <Box
             sx={{
               width: "100%",
@@ -56,14 +39,14 @@ const Mentors = () => {
             Mentors
           </Box>
           {/* mapping the mentorsdata */}
-          {mentorsdata.map((mentor: MentorsProps, index: number) => (
+          {mentorsData.map((mentor: MentorsProps, index: number) => (
             <GuidesSingleCard key={index}>
               <CardImg>
                 <Image
                   src={mentor.image}
-                  alt="Transcription"
+                  alt={mentor.name}
                   width={330}
-                  height={200}
+                  height={150}
                 />
               </CardImg>
               <GuidesFlex sx={{ marginTop: "15px" }}>
@@ -71,7 +54,15 @@ const Mentors = () => {
                   {mentor.name}
                 </Typography>
 
-                <GuidesButton>
+                <GuidesButton
+                  onClick={() => {
+                    window.open(
+                      "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                      "_blank",
+                      "noopener,noreferrer"
+                    );
+                  }}
+                >
                   <Box className="text">Book</Box>
                   <Image
                     src="/guides/Arrowupright.svg"
@@ -89,29 +80,33 @@ const Mentors = () => {
                   fontWeight: 400
                 }}
               >
-                {mentor.title} &#8226; {mentor.company}
-              </Typography>
+                {mentor.designation}
 
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "5px",
-                  marginTop: "10px"
-                }}
-              >
-                <Rating
-                  name="simple-controlled"
-                  size="small"
-                  value={mentor.rating}
-                  onChange={(event, newValue) => {
-                    setValue(newValue);
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                    marginTop: "10px"
                   }}
-                />
-                <Typography component="legend" color={"#52565C"} fontSize={"10px"}>
-                  ({mentor.count})
-                </Typography>
-              </Box>
+                >
+                  <Rating
+                    name="simple-controlled"
+                    size="small"
+                    value={mentor.rating}
+                    onChange={(event, newValue) => {
+                      setValue(newValue);
+                    }}
+                  />
+                  <Typography
+                    component="legend"
+                    color={"#52565C"}
+                    fontSize={"10px"}
+                  >
+                    ({mentor.reviews})
+                  </Typography>
+                </Box>
+              </Typography>
             </GuidesSingleCard>
           ))}
         </GuideWrapper>
