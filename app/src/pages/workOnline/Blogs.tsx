@@ -80,7 +80,9 @@ const Blogs = () => {
               window.open(blogs.link, "_blank", "noopener,noreferrer");
             }}
           >
-            <CategoryTitle>
+            <CategoryTitle
+              
+            >
               <Image
                 src={blogs.icon}
                 height={15}

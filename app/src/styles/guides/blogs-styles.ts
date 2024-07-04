@@ -3,7 +3,7 @@ import { Box, styled } from '@mui/material'
 export const BlogsCardContainer = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'column',
-  width: '355px',
+  width: '345px',
 //   height: '191px',
   borderRadius: '8px',
   gap: '10px',
