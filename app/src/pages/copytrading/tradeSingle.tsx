@@ -188,7 +188,7 @@ const TraderSingle = () => {
             }}
           >
             <GraphValues>
-              <GraphValue>Margin Profit/Loss</GraphValue>
+              <GraphValue>Volumes Traded</GraphValue>
               {/* Suggested by Paul - don't delete */}
               {/* <FlexColumnItems>
                 <select
@@ -226,7 +226,9 @@ const TraderSingle = () => {
                 fontWeight: 700,
                 fontSize: "12px",
                 padding: "2px 3px",
-                color: "#E73F3F",
+                color: "#28A470",
+                fontFamily: "DM Sans",
+
               }}
             >
               -3.11%
