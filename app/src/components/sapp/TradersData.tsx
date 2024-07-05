@@ -103,15 +103,18 @@ const TradersData: React.FC = () => {
       imageUrl: "/EthPic.jpg",
       text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
       name: "Lil Madiba",
-      username: "antonio",
-      time: "23h",
+      username: "noreen",
+      time: "2h",
+      chart: "/TraderC.avif"
     },
     {
       videoUrl: "https://www.youtube.com/watch?v=wQHK8VF8WHI",
       text: "Watch this interesting video about Bitcoin trends",
       name: "Crypto Guru",
-      username: "cryptoguru",
-      time: "2d",
+      username: "cryptoguruZ",
+      time: "2 mints",
+      chart: "/TraderE.avif"
+
     },
   ];
 

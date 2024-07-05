@@ -143,7 +143,7 @@ const Squad = () => {
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <OverlappingImages>
                   <Image
-                    src="/traderProfile.jpg"
+                    src="/Trader.png"
                     height={25}
                     width={25}
                     alt="Trader Profile"
@@ -155,7 +155,7 @@ const Squad = () => {
                     alt="Trader Profile"
                   />
                   <Image
-                    src="/traderProfile.jpg"
+                    src="/TraderI.avif"
                     height={25}
                     width={25}
                     alt="Trader Profile"
@@ -169,7 +169,7 @@ const Squad = () => {
                     color: "#575B66",
                   }}
                 >
-                  230 Members
+                  +230 Members
                 </Typography>
               </Box>
               <Box

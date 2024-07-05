@@ -26,9 +26,9 @@ interface Challenge {
 
 const challenges: Challenge[] = [
   {
-    title: "Delano Trade-Offs",
+    title: "C3C Trade-Ofs",
     subtitle: "Trading Challenge",
-    image: "/EthPic.jpg",
+    image: "/Hack2.jpg",
     participants: 23,
     date: "Jul 21",
     time: "8:30 PM EAT",
@@ -122,7 +122,7 @@ const Competitions = () => {
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <OverlappingImages>
                   <Image
-                    src="/traderProfile.jpg"
+                    src="/TraderM.avif"
                     height={25}
                     width={25}
                     alt="Trader Profile"
@@ -134,7 +134,7 @@ const Competitions = () => {
                     alt="Trader Profile"
                   />
                   <Image
-                    src="/traderProfile.jpg"
+                    src="/TraderH.avif"
                     height={25}
                     width={25}
                     alt="Trader Profile"

@@ -3,9 +3,9 @@ import TraderNews from "./TraderNews";
 
 const cards = [
   {
-    imageUrl: "/Signals.png",
+    imageUrl: "/TraderH.avif",
     name: "MaryAnn",
-    username: "antonio",
+    username: "anna",
     time: "23h",
     verifyImageUrl: "/Verify.svg",
     unorderedItems: [
@@ -16,14 +16,16 @@ const cards = [
       "Targets: 8.25 - 8.40-8.60-8.80-9.00",
       "Stop-loss: 7.68",
     ],
+    chart: "/TraderI.avif"
   },
   {
     videoUrl: "https://www.youtube.com/watch?v=wQHK8VF8WHI",
     text: "Watch this interesting video about Bitcoin trends",
     name: "Mustafa",
-    username: "cryptoguru",
+    username: "$$guru$$",
     time: "2d",
     verifyImageUrl: "/Verify.svg",
+    chart: "/TraderM.avif"
   },
 ];
 

@@ -5,17 +5,19 @@ const cards = [
   {
     imageUrl: "/EthPic.jpg",
     text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
-    name: "Lil Madiba",
-    username: "antonio",
-    time: "23h",
+    name: "Edith Ma",
+    username: "edith",
+    time: "23 min",
     verifyImageUrl: "/Verify.svg",
+    chart: "/TraderG.avif",
   },
   {
     videoUrl: "https://www.youtube.com/watch?v=wQHK8VF8WHI",
     text: "Watch this interesting video about Bitcoin trends",
-    name: "Crypto Guru",
-    username: "cryptoguru",
-    time: "2d",
+    name: "Zuena",
+    username: "...crypto#",
+    time: "2 sec",
+    chart: "/TraderH.avif",
   },
 ];
 
