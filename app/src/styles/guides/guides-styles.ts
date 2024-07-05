@@ -120,9 +120,9 @@ export const GdCardImg = styled(Box)(() => ({
     borderRadius: '8px',
     img: {
       Width: '100px',
-      Height: '110px',
+      Height: '100px',
       // image properties making it cover
-      objectFit: 'cover',
+      objectFit: 'contain',
       objectPosition: 'center',
       backgroundSize: 'contain',
       backgroundPosition: 'center',

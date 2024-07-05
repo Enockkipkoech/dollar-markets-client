@@ -19,6 +19,7 @@ interface MentorsProps {
   rating: number;
   reviews: number;
   image: string;
+  bio?: string;
 }
 const Mentors = () => {
   const [value, setValue] = React.useState<number | null>(4);
@@ -56,14 +57,13 @@ const Mentors = () => {
 
                 <GuidesButton
                   onClick={() => {
-                    window.open(
-                      "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
-                      "_blank",
-                      "noopener,noreferrer"
-                    );
+                    router.push({
+                      pathname: `/workOnline/${encodeURIComponent(mentor.name)}`,
+                      query: { name: mentor.name }
+                    });
                   }}
                 >
-                  <Box className="text">Book</Box>
+                  <Box className="text">View Profile</Box>
                   <Image
                     src="/guides/Arrowupright.svg"
                     alt="buttton txt"

@@ -19,15 +19,16 @@ interface mentorsdata {
   rating: number;
   reviews: number;
   image: string;
+  bio?: string;
 }
 export const mentorsData = [
-
   {
     name: "David Monte",
     designation: "Software Engineer",
     rating: 4,
     reviews: 16,
-    image: "/guides.png"
+    image: "/guides.png",
+    bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
   },
 
   {
@@ -36,15 +37,17 @@ export const mentorsData = [
     designation: "Business Development",
     rating: 4.5,
     reviews: 16,
-    image: "/guides.png"
+    image: "/guides.png",
+    bio: "I'm a Business Development mentor. I have 20 years of experience helping businesses grow through strategic partnerships, lead generation and revenue generation strategies. I'm passionate about empowering entrepreneurs and business professionals to achieve their goals."
   },
   {
     name: "Augastine Ndeti",
     designation: "Data scientist",
     rating: 4.5,
     reviews: 16,
-    image: "/guides.png"
-  },
+    image: "/guides.png",
+    bio: "I'm an experienced Data Scientist with expertise in Python, machine learning, and business analytics, passionate about guiding anyone to turn raw data into impactful insights."
+  }
 ];
 const Mentors = () => {
   const [value, setValue] = React.useState<number | null>(2);
@@ -118,8 +121,21 @@ const Mentors = () => {
                   <Box
                     className="text"
                     onClick={() => {
-                      router.push("/workOnline/singleGuide");
-                    }}
+                        window.open(
+                          "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                          "_blank",
+                          "noopener,noreferrer"
+                        );
+                      }}
+                    // onClick={() => {
+                    //     router.push({
+                    //       pathname: '/mentors/[name]',
+                    //       query: { name: mentors.name }
+                    //     });
+                    //   }}
+                    // onClick={() => {
+                    //   router.push("/workOnline/singleGuide");
+                    // }}
                   >
                     Book
                   </Box>
