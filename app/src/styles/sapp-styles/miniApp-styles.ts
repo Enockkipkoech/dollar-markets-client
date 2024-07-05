@@ -41,7 +41,8 @@ export const SquadTopic = styled(Box)(() => ({
   display: "flex",
   fontWeight: 700,
   fontSize: "18px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
+  padding: "14px 0 5px 0",
 }));
 
 export const SquadData = styled(Box)(() => ({
@@ -54,7 +55,8 @@ export const SquadText = styled(Box)(() => ({
   fontWeight: 400,
   fontSize: "14px",
   color: "#fff",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
+
   lineHeight: "18px",
 }));
 
@@ -64,7 +66,7 @@ export const SquadTabs = styled(Box)(() => ({
   width: "100%",
   gap: "16px",
   marginBottom: "3rem",
-  padding: "1px 15px",
+  padding: "10px 15px",
 }));
 
 export const SquadTab = styled(Box)(() => ({
@@ -111,7 +113,7 @@ export const SocialContainer = styled(Box)(() => ({
 export const ProfileSocialsText = styled(Typography)(() => ({
   fontWeight: 400,
   fontSize: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const HackContainer = styled(Box)(() => ({
@@ -128,13 +130,14 @@ export const HackWrapper = styled(Box)(() => ({
 export const HackTitle = styled(Box)(() => ({
   fontSize: "18px",
   fontWeight: 700,
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
+
   paddingBottom: "1.5rem",
 }));
 export const HackText = styled(Typography)(() => ({
   fontWeight: 400,
   fontSize: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const HackDetails = styled(Box)(() => ({
@@ -152,7 +155,7 @@ export const HackTimer = styled(Box)(() => ({
   width: "100%",
   justifyContent: "center",
   alignItems: "center",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const TimerNumber = styled(Box)(() => ({
@@ -169,7 +172,7 @@ export const TimerText = styled(Typography)(() => ({
   fontWeight: 500,
   fontSize: "12px",
   lineHeight: "19.6px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const HackBox = styled(Box)(() => ({
@@ -194,7 +197,8 @@ export const HackBtn = styled(Box)(() => ({
   color: "#575B66",
   fontWeight: 400,
   fontSize: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
+
   cursor: "pointer",
 }));
 
@@ -204,7 +208,8 @@ export const MenuLinks = styled(MenuItem)(() => ({
   alignItems: "center",
   fontSize: "12px",
   fontWeight: "400",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
+
   width: "150px",
   cursor: "pointer",
   "&.Mui-selected, &:hover": {
@@ -230,7 +235,7 @@ export const CustomDialogTitle = styled(DialogTitle)(() => ({
   fontSize: "1.2rem",
   fontWeight: "700",
   paddingBottom: "1rem",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const CustomDialogContent = styled(DialogContent)(() => ({
@@ -258,12 +263,11 @@ export const SelectedEmoji = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   borderRadius: "20px",
-  padding: "5px 12px",
 }));
 
 export const TypeNum = styled(Typography)(() => ({
   fontSize: "11px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const CompetitionContainer = styled(Box)(() => ({
@@ -286,7 +290,7 @@ export const CompeCard = styled(Box)(() => ({
 export const CompTitle = styled(Typography)(() => ({
   fontWeight: 400,
   fontSize: "1rem",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
 }));
 
 export const CompSub = styled(CompTitle)(() => ({
@@ -302,7 +306,7 @@ export const CompBtn = styled(Box)(() => ({
   borderRadius: "6px",
   color: "#000",
   padding: "7px 14px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   width: "90px",
   fontSize: "12px",
   fontWeight: "500",
@@ -325,7 +329,7 @@ export const ChallengeBtn = styled(Box)(() => ({
   fontSize: "12px",
   fontWeight: 400,
   gap: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   height: "32px",
   cursor: "pointer",
   marginTop: "10px",

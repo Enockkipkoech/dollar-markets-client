@@ -15,18 +15,7 @@ import {
   SquadTopic,
   SquadWrapper,
 } from "@/styles/sapp-styles/miniApp-styles";
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Menu,
-  MenuItem,
-  Typography,
-} from "@mui/material";
+import { Box, IconButton, Menu, Typography } from "@mui/material";
 import { BtnJoin } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
 import { styled } from "@mui/system";
@@ -46,6 +35,7 @@ import {
   TelegramIcon,
   TelegramShareButton,
 } from "react-share";
+import { useRouter } from "next/router";
 
 export const OverlappingImages = styled(Box)(() => ({
   display: "flex",
@@ -62,6 +52,16 @@ export const OverlappingImages = styled(Box)(() => ({
   },
 }));
 
+const CustomTabContent = styled(Box)({
+  overflowY: "auto",
+  height: "calc(100vh - 300px)",
+  scrollbarWidth: "none",
+  msOverflowStyle: "none",
+  "&::-webkit-scrollbar": {
+    display: "none",
+  },
+});
+
 const Squad = () => {
   const tabs = [
     { label: "Posts", component: <Posts /> },
@@ -72,6 +72,11 @@ const Squad = () => {
 
   const [activeTab, setActiveTab] = useState(tabs[0].label);
   const [openShareDialog, setOpenShareDialog] = useState(false);
+
+  const router = useRouter();
+  const { squad: squadName, status } = router.query;
+
+  console.log("status", status);
 
   const handleTabClick = (tabLabel: string) => {
     setActiveTab(tabLabel);
@@ -121,13 +126,19 @@ const Squad = () => {
     handleMenuItemClick(2);
   };
 
+  const [joined, setJoined] = useState<boolean>(false);
+
+  const handleJoinClick = () => {
+    setJoined(!joined);
+  };
+
   return (
     <DefaultLayout noPadding>
       <SquadContainer sx={{ display: "flex", flexDirection: "column" }}>
         <SquadWrapper>
           <SquadLabel />
           <SquadDetails>
-            <SquadTopic>Satoshi Degens</SquadTopic>
+            <SquadTopic>{squadName}</SquadTopic>
             <SquadData>
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <OverlappingImages>
@@ -169,7 +180,9 @@ const Squad = () => {
                   justifyContent: "center",
                 }}
               >
-                <BtnJoin>Join</BtnJoin>
+                <BtnJoin onClick={handleJoinClick}>
+                  {status ? "Joined" : "Join"}
+                </BtnJoin>
                 <Box>
                   <IconButton onClick={handleClick}>
                     <MoreVertIcon
@@ -285,11 +298,13 @@ const Squad = () => {
             </SquadTab>
             <div
               className="tab-content"
-              style={{ overflowY: "auto", height: "calc(100vh - 300px)" }}
+              style={{ overflowY: "hidden", height: "calc(100vh - 300px)" }}
             >
               {tabs.map((tab, index) => (
                 <React.Fragment key={index}>
-                  {activeTab === tab.label && tab.component}
+                  {activeTab === tab.label && (
+                    <CustomTabContent>{tab.component}</CustomTabContent>
+                  )}
                 </React.Fragment>
               ))}
             </div>
