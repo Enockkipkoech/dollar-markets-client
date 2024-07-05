@@ -73,6 +73,7 @@ export const GuideCardContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   background: '#18181C',
+  padding:"4px",
   gap: '5px',
   // padding: '15px 19px 10px 0',
   borderRadius: '8px',
