@@ -128,18 +128,7 @@ const TradersData: React.FC = () => {
         <TraderTitle>
           <span className="blinking-circle"></span>
           Top Traders this week
-          <picture>
-            <source
-              srcSet="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4b8/512.webp"
-              type="image/webp"
-            />
-            <img
-              src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4b8/512.gif"
-              alt="💸"
-              width="32"
-              height="32"
-            />
-          </picture>
+         
         </TraderTitle>
         {/* <Slider {...settings}> */}
         <TraderCards sx={{ gap: "14px" }}>
