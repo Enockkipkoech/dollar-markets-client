@@ -187,7 +187,7 @@ const ProTraders = () => {
                   >
                     <CardProfile>
                       <Image
-                        src={trader.profileImage}
+                        src={trader.profileImage || "/TraderF.avif"}
                         height={70}
                         width={70}
                         alt="profile"
@@ -257,7 +257,7 @@ const ProTraders = () => {
                     </GraphRate>
                     <Box>
                       <Image
-                        src={trader.graphImage}
+                        src={trader.graphImage || "/Graph.png"}
                         height={30}
                         width={100}
                         alt="graph"
