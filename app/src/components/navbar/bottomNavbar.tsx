@@ -21,7 +21,7 @@ const BottomNavbar = () => {
   const navItems = [
     { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
-    { Icon: GmcIcon, label: "Grow Money", link: "/gmc/select" },
+    { Icon: GmcIcon, label: "Grow Money", link: "/grow-money" },
     { Icon: MmcIcon, label: "Make Money", link: "/workOnline" },
     { Icon: ExploreIcon, label: "Explore", link: "/news" },
   ];

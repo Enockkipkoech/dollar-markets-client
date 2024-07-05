@@ -22,7 +22,7 @@ export const IconAndTextWrapper = styled(Box)(({theme}) => ({
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  width: "60px",
+  width: "70px",
   gap: "5px",
   cursor: "pointer",
 

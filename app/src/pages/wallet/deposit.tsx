@@ -23,6 +23,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/router";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
+import { useTheme } from "@emotion/react";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -34,6 +35,7 @@ const LoadWallet = () => {
   const [phone, setPhone] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
+  const theme = useTheme();
 
   const router = useRouter();
   const { user } = useAuth();
@@ -109,7 +111,12 @@ const LoadWallet = () => {
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value.replace(/,/g, ""); // Remove commas
+    let input = e.target.value.replace(/[^\d.]/g, "");
+    const parts = input.split(".");
+    if (parts.length > 2) {
+      input = parts[0] + "." + parts[1];
+    }
+
     setDepositAmount(numberWithCommas(input));
   };
 
@@ -163,7 +170,7 @@ const LoadWallet = () => {
         <SubPagesWrapper style={{ height: "75vh" }}>
           <h2
             style={{
-              color: "#116DF5",
+              color: "#fff",
               marginTop: "30px",
               fontFamily: "Inter",
               fontWeight: "500",
@@ -205,6 +212,17 @@ const LoadWallet = () => {
                 outline: "none",
                 fontSize: "22px",
                 fontWeight: "700",
+                color: "#fff",
+                "::placeholder": {
+                  color: "#d3d3d3",
+                  opacity: 1,
+                },
+                ":-ms-input-placeholder": {
+                  color: "#d3d3d3",
+                },
+                "::-ms-input-placeholder": {
+                  color: "#d3d3d3",
+                },
               },
               label: {
                 fontSize: "10px",
@@ -228,7 +246,7 @@ const LoadWallet = () => {
               justifyContent: "space-between",
               display: "flex",
               alignItems: "center",
-              border: "1px solid #00000013",
+              border: "1px solid #d3d3d3b5",
               marginBottom: "0px",
               boxShadow: "0px 2px 4px 0px #00000013",
               borderRadius: "5px",
@@ -242,7 +260,7 @@ const LoadWallet = () => {
                   fontFamily: "Montserrat",
                   fontSize: "16px",
                   fontWeight: "400",
-                  color: "#415156",
+                  color: "#fff",
                 }}
               >
                 {selectedPaymentMethod === ""
@@ -301,7 +319,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: "#fff",
                     }}
                   >
                     You&apos;ll receive
@@ -318,8 +336,8 @@ const LoadWallet = () => {
                 </Box>
                 <BlueButton
                   sx={{
-                    color: "white",
-                    fontWeight: "400",
+                    color: "#3e3838",
+                    fontWeight: "600",
                   }}
                   onClick={handleDeposit}
                   disabled={loadWithMpesaLoading}
@@ -348,7 +366,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: "#ffff",
                     }}
                   >
                     You&apos;ll receive
@@ -366,8 +384,8 @@ const LoadWallet = () => {
 
                 <BlueButton
                   sx={{
-                    color: "white",
-                    fontWeight: "400",
+                    color: "#3e3838",
+                    fontWeight: "600",
                   }}
                   onClick={handleDeposit}
                   disabled={loadingWithCardLoading}
@@ -399,7 +417,7 @@ const LoadWallet = () => {
                       fontSize: "12px",
                       fontFamily: "Inter",
                       fontWeight: "400",
-                      color: "#000000",
+                      color: "#fff",
                     }}
                   >
                     You&apos;ll receive
