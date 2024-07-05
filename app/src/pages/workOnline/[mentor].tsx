@@ -61,8 +61,8 @@ const Mentor = () => {
               </GuidesFlex>
               <span className="lesson">33+ lessons</span>
               <span className="contenttxt">
-                Become a certified Mentor and get gigs from all over the
-                world
+            
+                {mentor.desc}
               </span>
               <Box
                 sx={{
