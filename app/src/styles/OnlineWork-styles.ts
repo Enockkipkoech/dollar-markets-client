@@ -37,8 +37,8 @@ export const OnlineWorkWrapper = styled(Box)(() => ({
 }));
 
 export const WorkGuidesCard = styled(Box)(() => ({
-  minWidth: "127px",
-  height: "136px",
+  minWidth: "150px",
+  minHeight: "167px",
   display: "flex",
   alignItems: "center",
   flexDirection: "column",

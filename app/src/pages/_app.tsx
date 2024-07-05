@@ -24,7 +24,7 @@ import {
 } from "@apollo/client";
 import Cookies from "js-cookie";
 import { Toaster } from "react-hot-toast";
-import NoSSR from "react-no-ssr";
+// import NoSSR from "react-no-ssr";
 import { Box } from "@mui/material";
 import AllowInstallPwaWrapper from "@/components/Wrapper/AllowInstallPwaWrapper";
 import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
@@ -208,16 +208,16 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
             <AuthProvider>
               <Box>
                 <Toaster />
-                <NoSSR>
-                  {getLayout(
-                    <InstallPwaComponent
-                      Component={Component}
-                      pageProps={pageProps}
-                      installPrompt={handleInstallClick}
-                      pwaInstance={pwaInstance}
-                    />
-                  )}
-                </NoSSR>
+                {/* <NoSSR> */}
+                {getLayout(
+                  <InstallPwaComponent
+                    Component={Component}
+                    pageProps={pageProps}
+                    installPrompt={handleInstallClick}
+                    pwaInstance={pwaInstance}
+                  />
+                )}
+                {/* </NoSSR> */}
               </Box>
             </AuthProvider>
           </ApolloProvider>
