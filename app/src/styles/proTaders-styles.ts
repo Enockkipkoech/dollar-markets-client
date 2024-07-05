@@ -51,13 +51,13 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
+  // justifyContent: "center",
+  // alignItems: "center",
   borderRadius: "8px",
   overflow: "hidden",
-  width: 50,
-  height: 50,
-  background: "rgba(255, 203, 102, 0.15)",
+  // width: 50,
+  // height: 50,
+  // background: "rgba(255, 203, 102, 0.15)",
 }));
 
 export const CardSubSection = styled(Box)(() => ({
@@ -105,6 +105,7 @@ export const ProBtn = styled(Box)(() => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
+  fontFamily: "DM Sans"
 }));
 
 export const RateCard = styled(Box)(() => ({
@@ -137,6 +138,7 @@ export const GraphValues = styled(Box)(() => ({
 
 export const GraphValue = styled(Box)(() => ({
   color: "#6C6C6C",
+  fontFamily: "DM Sans"
 }));
 
 export const TraderStats = styled(Box)(() => ({

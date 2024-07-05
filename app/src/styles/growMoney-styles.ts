@@ -12,26 +12,23 @@ export const MoneyTopic = styled(Box)(() => ({
   fontSize: "18px",
   display: "flex",
   alignItems: "center",
-  gap: "10px"
+  gap: "10px",
 }));
 
 export const MoneyBoxCards = styled(Box)(() => ({
-  display: "flex",
-  flexWrap: "wrap",
+  display: "grid",
   gap: "1rem",
-  //   justifyContent: "center",
-  width: "100%",
+  gridTemplateColumns: "1fr 1fr",
 }));
 
-export const MoneyBox = styled(Box)(() => ({
+export const MoneyBox = styled(Box)((theme) => ({
   display: "flex",
-  jusifyContent: "center",
+  justifyContent: "center",
   alignItems: "center",
   background: "#18181C",
   borderRadius: "8px",
   flexDirection: "column",
   padding: "2.5rem",
-  width: "180px",
   gap: "10px",
   cursor: "pointer",
 }));
@@ -48,5 +45,5 @@ export const TextWrapper = styled(Typography)(() => ({
   color: "#F9FAFB",
   fontWeight: 700,
   fontFamily: "DM Sans",
-  fontSize: "12px",
+  fontSize: "calc(0.625rem + ((1vw - 7.68px) * 0.1736))",
 }));
