@@ -2,6 +2,7 @@ import DefaultLayout from "@/components/layouts";
 import AroundWeb from "@/components/workOnline/AroundWeb";
 import Learn from "@/components/workOnline/Learn";
 import LiveNews from "@/components/workOnline/liveNews";
+import Mentors from "@/components/workOnline/Mentors";
 import MoneyBlogs from "@/components/workOnline/MoneyBlogs";
 import OnlineWork from "@/components/workOnline/OnlineWork";
 import TrendingSingle from "@/components/workOnline/trendingSingle";
@@ -13,6 +14,7 @@ const WorkOnline = () => {
         <LiveNews />
         <MoneyBlogs />
         <OnlineWork />
+        <Mentors/>
         <Learn />
         <TrendingSingle />
         <AroundWeb />

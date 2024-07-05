@@ -120,9 +120,9 @@ export const GdCardImg = styled(Box)(() => ({
     borderRadius: '8px',
     img: {
       Width: '100px',
-      Height: '110px',
+      Height: '100px',
       // image properties making it cover
-      objectFit: 'cover',
+      objectFit: 'contain',
       objectPosition: 'center',
       backgroundSize: 'contain',
       backgroundPosition: 'center',
@@ -152,7 +152,7 @@ export const GuidesButton = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   gap: '10px',
-  minWidth: '108px',
+  // minWidth: '108px',
   padding: '6px 10px',
   borderRadius: '4px',
   border: '1px solid  #FFFFFF',
@@ -197,7 +197,7 @@ export const CardImg = styled(Box)(() => ({
   Height: '100px',
   img: {
     width: '100%',
-    borderRadius: '8px',
+    borderRadius: '8px 8px 0 0',
     objectFit: 'cover',
     objectPosition: 'center',
     backgroundSize: 'contain',

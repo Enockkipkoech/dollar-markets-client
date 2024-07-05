@@ -13,9 +13,30 @@ import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
 import React from "react";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
+import { useRouter } from "next/router";
+import { mentorsData } from "@/components/workOnline/Mentors";
 
-const SingleGuide = () => {
+const Mentor = () => {
   const [value, setValue] = React.useState<number | null>(2);
+  const router = useRouter();
+  const {name} = router.query;
+
+  const decodedName = decodeURIComponent(name as string);
+  console.log("Decoded Name:", decodedName); // Logging for debugging
+
+  const mentor = mentorsData.find((mentor) => mentor.name === name);
+
+  if (!mentor) {
+    return  <DefaultLayout>
+    <GuideContainer>
+      <GuideWrapper>
+        <GuideCardContainer>
+          Mentor Not Found
+        </GuideCardContainer>
+        </GuideWrapper>
+      </GuideContainer>
+    </DefaultLayout>
+  }
 
   return (
     <DefaultLayout>
@@ -24,8 +45,8 @@ const SingleGuide = () => {
           <GuideCardContainer>
             <GdCardImg>
               <Image
-                src="/guides/suti.png"
-                alt="Transcription"
+                src={mentor.image}
+                alt={mentor.name}
                 width={100}
                 height={100}
               />
@@ -33,14 +54,14 @@ const SingleGuide = () => {
 
             <GuidesColumn>
               <GuidesFlex>
-                <span className="seo">Copywriter</span>
+                <span className="seo">{mentor.designation}</span>
                 <BookmarkBorderIcon
                   sx={{ color: "#FFFFFF", cursor: "pointer" }}
                 />
               </GuidesFlex>
-              <span className="lesson">33 lessons</span>
+              <span className="lesson">33+ lessons</span>
               <span className="contenttxt">
-                Become a certified copywriter and get gigs from ll over the
+                Become a certified Mentor and get gigs from all over the
                 world
               </span>
               <Box
@@ -73,7 +94,7 @@ const SingleGuide = () => {
                 height={130}
               />
             </CardImg> */}
-            <span className="title">Dennis Omomo</span>
+            <span className="title">{mentor.name}</span>
             <Box
               sx={{
                 display: "flex",
@@ -87,7 +108,7 @@ const SingleGuide = () => {
                 color={"#52565C"}
                 fontSize={"12px"}
               >
-                Copywriter
+                {mentor.designation}
               </Typography>
               <Rating
                 name="simple-controlled"
@@ -102,23 +123,24 @@ const SingleGuide = () => {
                 color={"#52565C"}
                 fontSize={"12px"}
               >
-                (16)
+                ({mentor.reviews})
               </Typography>
-              &#8226;
-              <Typography
+              {/* &#8226; */}
+              {/* <Typography
                 component="legend"
                 color={"#52565C"}
                 fontSize={"12px"}
               >
                 ABC
-              </Typography>
+              </Typography> */}
             </Box>
             <span className="text" style={{ marginTop: "20px" }}>
-              Learn from experts how to undertake research and create compelling
+              {/* Learn from experts how to undertake research and create compelling
               content online and get paid
               <br />
               Learn from experts how to undertake research and create compelling
-              content online and get paid
+              content online and get paid */}
+              {mentor.bio}
             </span>
 
             <Box>
@@ -151,7 +173,18 @@ const SingleGuide = () => {
                 </Box>
 
                 <MentorsButton>
-                  <span className="text">Book Now</span>
+                  <span
+                    className="text"
+                    onClick={() => {
+                      window.open(
+                        "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                        "_blank",
+                        "noopener,noreferrer"
+                      );
+                    }}
+                  >
+                    Book Now
+                  </span>
                 </MentorsButton>
               </Box>
             </Box>
@@ -162,4 +195,4 @@ const SingleGuide = () => {
   );
 };
 
-export default SingleGuide;
+export default Mentor;
