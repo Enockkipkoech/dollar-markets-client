@@ -12,14 +12,13 @@ export const MoneyTopic = styled(Box)(() => ({
   fontSize: "18px",
   display: "flex",
   alignItems: "center",
-  gap: "10px"
+  gap: "10px",
 }));
 
 export const MoneyBoxCards = styled(Box)(() => ({
   display: "flex",
   flexWrap: "wrap",
   gap: "1rem",
-  //   justifyContent: "center",
   width: "100%",
 }));
 
@@ -31,7 +30,9 @@ export const MoneyBox = styled(Box)(() => ({
   borderRadius: "8px",
   flexDirection: "column",
   padding: "2.5rem",
-  width: "180px",
+  //   width: "180px",
+  flex: "1 1 calc(50% - 1rem)", // Adjust the width of each card to take 50% minus the gap
+  minWidth: "calc(50% - 1rem)",
   gap: "10px",
   cursor: "pointer",
 }));
