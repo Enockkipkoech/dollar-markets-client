@@ -24,14 +24,13 @@ import {
 } from "@apollo/client";
 import Cookies from "js-cookie";
 import { Toaster } from "react-hot-toast";
-import NoSSR from "react-no-ssr";
+// import NoSSR from "react-no-ssr";
 import { Box } from "@mui/material";
 import AllowInstallPwaWrapper from "@/components/Wrapper/AllowInstallPwaWrapper";
 import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
 import PasswordWrapperProvider, {
   usePasswordWrapper,
 } from "@/components/hooks/usePasswordWrapper";
-import { useRouter } from "next/router";
 import { AuthProvider } from "@/context/AuthProvider";
 import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
@@ -110,7 +109,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     }
   }
 
-  console.log("pwaInstance", pwaInstance);
+  // console.log("pwaInstance", pwaInstance);
 
   const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -209,16 +208,16 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
             <AuthProvider>
               <Box>
                 <Toaster />
-                <NoSSR>
-                  {getLayout(
-                    <InstallPwaComponent
-                      Component={Component}
-                      pageProps={pageProps}
-                      installPrompt={handleInstallClick}
-                      pwaInstance={pwaInstance}
-                    />
-                  )}
-                </NoSSR>
+                {/* <NoSSR> */}
+                {getLayout(
+                  <InstallPwaComponent
+                    Component={Component}
+                    pageProps={pageProps}
+                    installPrompt={handleInstallClick}
+                    pwaInstance={pwaInstance}
+                  />
+                )}
+                {/* </NoSSR> */}
               </Box>
             </AuthProvider>
           </ApolloProvider>
