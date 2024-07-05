@@ -8,6 +8,7 @@ import {
   TextField,
   InputLabel,
   CircularProgress,
+  useTheme,
 } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
@@ -39,6 +40,7 @@ interface ExploreProps {
 const Explore = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
+  const theme = useTheme();
 
   const [phone, setPhone] = useState("");
   const [amount, setAmount] = useState("");
@@ -81,6 +83,24 @@ const Explore = () => {
     }
   };
 
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let input = e.target.value.replace(/[^\d.]/g, "");
+
+    if (input.startsWith(".")) {
+      input = "0" + input;
+    }
+    const parts = input.split(".");
+    if (parts.length > 2) {
+      input = parts[0] + "." + parts[1];
+    }
+    setAmount(input);
+  };
+
+  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let input = e.target.value.replace(/[^\d.]/g, "");
+    setPhone(input);
+  };
+
   useEffect(() => {
     const interval = setInterval(() => {
       refetchWallet();
@@ -94,11 +114,25 @@ const Explore = () => {
     }
 
     return (
-      <CardContainer>
+      <CardContainer
+        sx={{
+          background: theme.palette.background.default,
+        }}
+      >
         <ItemsRow>
-          <ItemsColumn>
+          <ItemsColumn sx={{ gap: "0px" }}>
             <ItemsRow sx={{ gap: "10px" }}>
-              <span className="title">Total Balance</span>
+              <span
+                className="title"
+                style={{
+                  fontFamily: "Montserrat",
+                  fontSize: "14px",
+                  color: "#575B66",
+                  fontWeight: "400",
+                }}
+              >
+                Balance
+              </span>
               {hideAmounts ? (
                 <RemoveRedEyeOutlinedIcon
                   fontSize="small"
@@ -114,14 +148,27 @@ const Explore = () => {
               )}
             </ItemsRow>
             <ItemsRow
-              style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
+              style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
-              <span className="balance">
+              <span
+                className="balance"
+                style={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontSize: "1rem",
+                  alignItems: "bottom",
+                  fontWeight: "400",
+                }}
+              >
                 {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
               </span>
               <span
                 className="currency"
-                style={{ fontWeight: "bold", fontSize: "18px" }}
+                style={{
+                  fontWeight: "400",
+                  fontSize: "30px",
+                  fontFamily: "DM Sans, Montserrat",
+                  marginBottom: "7px",
+                }}
               >
                 {hideAmounts
                   ? "********"
@@ -139,7 +186,7 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ background: "#F8F9FA", p: "2%" }}>
+        <Box sx={{ background: theme.palette.background.default, p: "2%" }}>
           {renderWalletContent()}
           {/* Load wallet */}
           <Box
@@ -158,7 +205,7 @@ const Explore = () => {
                 placeholder="Receiver Phone Number"
                 sx={{ width: "100%" }}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={handlePhoneNumberChange}
               />
             </Box>
 
@@ -168,7 +215,7 @@ const Explore = () => {
                 placeholder="Amount to Send"
                 sx={{ width: "100%" }}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={handleAmountChange}
               />
             </Box>
 
