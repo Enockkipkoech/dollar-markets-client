@@ -195,15 +195,15 @@ export const GuidesSingleCard = styled(Box)(() => ({
 
 export const CardImg = styled(Box)(() => ({
   width: '100%',
-  Height: '100px',
+  // height: '70px',
   img: {
     width: '100%',
     borderRadius: '8px 8px 0 0',
     objectFit: 'cover',
-    objectPosition: 'center',
-    backgroundSize: 'contain',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
+    // objectPosition: 'center',
+    // backgroundSize: 'cover',
+    // backgroundPosition: 'center',
+    // backgroundRepeat: 'no-repeat',
   },
 }))
 
