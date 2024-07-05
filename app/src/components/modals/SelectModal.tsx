@@ -1,5 +1,4 @@
-
-import { Box, ClickAwayListener, styled } from "@mui/material";
+import { Box, ClickAwayListener, styled, useTheme } from "@mui/material";
 import React from "react";
 import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
@@ -42,6 +41,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
   onClose,
   handlePaymentChange,
 }) => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -59,7 +59,11 @@ const SelectModal: React.FC<SelectModalProps> = ({
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
-        <InnerBoxWrapper>
+        <InnerBoxWrapper
+          sx={{
+            background: theme.palette.background.paper,
+          }}
+        >
           <Box
             sx={{
               display: "flex",
@@ -79,7 +83,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: theme.palette.cardBg.main,
               mt: "15px",
               display: "flex",
               borderRadius: "5px",
@@ -106,7 +110,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
           <Box
             sx={{
               p: "18px 10px 18px 10px",
-              background: "#fff",
+              background: theme.palette.cardBg.main,
               mt: "20px",
               display: "flex",
               borderRadius: "5px",
