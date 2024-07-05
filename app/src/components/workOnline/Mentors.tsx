@@ -20,6 +20,7 @@ interface mentorsdata {
   reviews: number;
   image: string;
   bio?: string;
+  desc?:string
 }
 export const mentorsData = [
   {
@@ -27,7 +28,8 @@ export const mentorsData = [
     designation: "Software Engineer",
     rating: 4,
     reviews: 16,
-    image: "/guides.png",
+    image: "/guides/monte.jpg",
+    desc:"Polish your Coding Skill with software Expert and get gigs from all over the world.",
     bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
   },
 
@@ -37,7 +39,8 @@ export const mentorsData = [
     designation: "Business Development",
     rating: 4.5,
     reviews: 16,
-    image: "/guides.png",
+    image: "/guides/omambia.JPG",
+    desc:"Skyrocket Lead Generation with a Business Development Expert Today.",
     bio: "I'm a Business Development mentor. I have 20 years of experience helping businesses grow through strategic partnerships, lead generation and revenue generation strategies. I'm passionate about empowering entrepreneurs and business professionals to achieve their goals."
   },
   {
@@ -45,7 +48,8 @@ export const mentorsData = [
     designation: "Data scientist",
     rating: 4.5,
     reviews: 16,
-    image: "/guides.png",
+    image: "/guides/Augastine.JPG",
+    desc:"Become a Data Scientist and get gigs from all over the world.",
     bio: "I'm an experienced Data Scientist with expertise in Python, machine learning, and business analytics, passionate about guiding anyone to turn raw data into impactful insights."
   }
 ];

@@ -20,6 +20,7 @@ interface MentorsProps {
   reviews: number;
   image: string;
   bio?: string;
+  desc?:string;
 }
 const Mentors = () => {
   const [value, setValue] = React.useState<number | null>(4);
