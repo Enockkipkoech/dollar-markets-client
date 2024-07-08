@@ -23,7 +23,16 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
   ".MuiInputBase-root": {
     backgroundColor: "#fff",
     borderRadius: "10px",
-    color:"#000"
+    color: "#000",
+  },
+  // remove the spinner buttons
+  '& input[type="number"]::-webkit-outer-spin-button, & input[type="number"]::-webkit-inner-spin-button':
+    {
+      "-webkit-appearance": "none",
+      margin: 0,
+    },
+  '& input[type="number"]': {
+    "-moz-appearance": "textfield",
   },
 }));
 

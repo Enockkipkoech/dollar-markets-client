@@ -197,6 +197,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                   placeholder="Enter phone number"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
+                  type="number"
                   sx={{
                     ".MuiInputBase-root": {
                       borderTopRightRadius: "0px !important",
@@ -244,7 +245,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                     {[...Array(6)].map((_, index) => (
                       <CharacterInput
                         key={index}
-                        type="text"
+                        type="number"
                         value={OtpValue[index] || ""}
                         onChange={(e) => {
                           handleChange(index, e.target.value);
