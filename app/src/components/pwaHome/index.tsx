@@ -1,8 +1,10 @@
 import React, { useCallback, useRef, useState } from "react";
 import { Box, IconButton } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
-import KNC from "../../../public/KNCLogo.svg";
-import ATOM from "../../../public/ATOMLogo.svg";
+import KNC from "../../../public/Copy.svg";
+import ATOM from "../../../public/P2P.svg";
+import APP from "../../../public/Wallet.svg";
+
 import Profile from "../../../public/profil.png";
 import {
   CurrencyBox,
@@ -10,7 +12,6 @@ import {
   CurrencyCards,
   CurrencyContainer,
   CurrencyTitle,
-  MoneyCard,
   MoneySubTitle,
   MoneyTitle,
   ProfileCard,
@@ -50,9 +51,15 @@ const PWAData: PWADataType[] = [
   },
   {
     image: ATOM,
-    title: "IP2P",
-    content: "Invest Like a Pro: Copy expert trades to maximize your returns",
+    title: "iP2P",
+    content: "P2P payments you can trust, Make money transfers fun and easy",
     path: "/instant-pay/ip2p",
+  },
+  {
+    image: APP,
+    title: "Social App",
+    content: "Follow the pros : Learn, connect and Trade with others",
+    path: "/copytrading/miniapp",
   },
 ];
 
@@ -98,17 +105,17 @@ const PWAPage: React.FC = () => {
                   pb: "5px",
                   img: {
                     borderRadius: "50%",
-                    width: "40px",
-                    height: "40px",
+                    width: "29px",
+                    height: "30px",
                   },
                 }}
               >
                 <Box>
                   <Image
                     src={data.image}
-                    height={40}
-                    width={40}
-                    alt="KNCLogo"
+                    height={12}
+                    width={10}
+                    alt="logo"
                   />
                 </Box>
                 <RateTitle>{data.title} </RateTitle>
