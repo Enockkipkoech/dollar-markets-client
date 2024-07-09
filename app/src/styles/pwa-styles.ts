@@ -20,60 +20,59 @@ export const CurrencyCards = styled(Box)(({ theme }) => ({
   width: "100%",
   gap: "1rem",
   "&::-webkit-scrollbar": {
-    display:"none"
+    display: "none",
   },
   "&::-webkit-scrollbar-thumb": {
-    display:"none"
+    display: "none",
   },
   "&::-webkit-scrollbar-track": {
-    display:"none"
+    display: "none",
   },
 }));
 
-export const CurrencyCard = styled(Box)(({theme}) => ({
+export const CurrencyCard = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
   border: `1px solid ${theme.palette.growMoneyBorder.default}`,
   background: theme.palette.growMoneyBg.default,
-  borderRadius: "10px",
-  minWidth: "200px",
-  padding: "15px",
+  borderRadius: "12px",
+  minWidth: "250px",
+  padding: "1.4rem 15px",
 }));
 
 export const CurrencyTitle = styled(Box)(() => ({
   display: "flex",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   paddingBottom: "10px",
   fontSize: "18px",
   fontWeight: "600",
 }));
 
 export const RateTitle = styled(Typography)(() => ({
-  fontFamily: "Montserrat",
-  fontWeight: "600",
-  fontSize: "16px",
+  fontFamily: "DM Sans",
+  fontWeight: "700",
+  fontSize: "14px",
 }));
 
 export const RateValue = styled(Typography)(() => ({
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontWeight: "500",
   fontSize: "11px",
   color: "#707070",
   paddingLeft: "5px",
 }));
 
-export const MoneyCard = styled(Box)(({theme}) => ({
+export const MoneyCard = styled(Box)(({ theme }) => ({
   display: "flex",
   borderRadius: "10px",
   padding: "10px",
-  background: theme.palette.growMoneyBg.default,  
+  background: theme.palette.growMoneyBg.default,
   border: `1px solid ${theme.palette.growMoneyBorder.default}`,
   gap: "1rem",
   // minWidth: "375px",
   width: "auto",
   height: "155px",
-
 }));
 
 export const ProfileCard = styled(Box)(() => ({
@@ -81,13 +80,13 @@ export const ProfileCard = styled(Box)(() => ({
 }));
 
 export const MoneyTitle = styled(Typography)(() => ({
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontWeight: "700",
   fontSize: "14px",
 }));
 
 export const MoneySubTitle = styled(Typography)(() => ({
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontWeight: "400",
   fontSize: "11px",
 }));

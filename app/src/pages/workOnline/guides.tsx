@@ -17,12 +17,18 @@ import Image from "next/image";
 import React from "react";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { useRouter } from "next/router";
+import { Container } from "@/components/mmcCard/CommonCard";
+import { Blogscard, BlogsImgContainer, OnlineWorkWrapper } from "@/styles/OnlineWork-styles";
+import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
+import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
+import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
 // TODO:creating interface for the data belo
 interface GuideData {
   title: string;
   icon: string;
   link: string;
 }
+
 
 interface guideData {
   icon: string;
@@ -110,8 +116,73 @@ const Guides = () => {
               </GuidesCard>
             ))}
           </GuidesContentContainer>
+          <Box
+          sx={{
+            width: "100%",
+            color: "#FFFFFF",
+            fontSize: "18px",
+            fontWeight: "400",
+            textAlign: "flex-start"
+          }}
+        >
+          Most Viewed
+        </Box>
 
-          <GuideCardContainer>
+        <OnlineWorkWrapper>
+          <Container>
+            {dataGuides.slice(0,2).map((guides, index) => (
+              <Blogscard
+                key={index}
+                onClick={() => {
+                  window.open(guides.link, "_blank", "noopener,noreferrer");
+                }}
+              >
+                <BlogsImgContainer bgImage={guides.image} />
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                    padding: "12px 0 0 0"
+                  }}
+                >
+                  <CategoryTitle>
+                    <Image
+                      src={guides.icon}
+                      height={15}
+                      width={15}
+                      alt="moreIcon"
+                      style={{ borderRadius: "50%" }}
+                    />
+                    <Box>
+                      <span className="title">
+                        {guides.text.slice(0, 10) +
+                          (guides.text.length > 10 ? "..." : "")}
+                        &#8226;
+                        {guides.time}
+                      </span>
+                    </Box>
+                  </CategoryTitle>
+                  <span className="text">
+                    {guides.text.slice(0, 40) +
+                      (guides.text.length > 40 ? "..." : "")}
+                  </span>
+                  <NewsSocials sx={{ marginTop: "5px" }}>
+                    <SocialMediaFeed
+                      initialLikeCount={1}
+                      initialShareCount={2}
+                      iconSize={12}
+                      fontSize={10}
+                      fontFamily="Arial"
+                    />
+                  </NewsSocials>
+                </Box>
+              </Blogscard>
+            ))}
+          </Container>
+        </OnlineWorkWrapper>
+
+          {/* <GuideCardContainer>
             <Image
               src="/guides/person.png"
               alt="Transcription"
@@ -156,7 +227,7 @@ const Guides = () => {
                 </GuidesButton>
               </Box>
             </GuidesColumn>
-          </GuideCardContainer>
+          </GuideCardContainer> */}
           {dataGuides.map((data, index) => (
             <GuidesSingleCard key={index}>
               <CardImg>

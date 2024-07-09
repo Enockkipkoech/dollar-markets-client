@@ -3,7 +3,7 @@ import {
   SubRow,
   SubscriptionContainer,
   SubscriptionWrapper,
-  TextContainer,
+  TextContainer
 } from "@/styles/subscriptionStyles";
 import { Box, CircularProgress } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
@@ -15,10 +15,12 @@ import Cookies from "js-cookie";
 import { useRouter } from "next/router";
 import toast from "react-hot-toast";
 import AuthRequireWrapper from "../layouts/AuthRequireWrapper";
+import SuccessCardPayment from "../modals/successCardPayment";
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const token = Cookies.get("token");
   const decoded: any = token ? jwtDecode(token) : null;
@@ -38,8 +40,8 @@ const Subscription = () => {
     try {
       const response = await paymentData({
         variables: {
-          data: { payment_method: paymentMethod, phone: String(phone) },
-        },
+          data: { payment_method: paymentMethod, phone: String(phone) }
+        }
       });
 
       console.log("response", response);
@@ -51,8 +53,12 @@ const Subscription = () => {
         // Simulating a delay to represent pending status, if needed
         setTimeout(() => {
           setIsLoading(false);
-          router.push("/landing/singleProduct");
-        }, 15000); // Adjust the delay as necessary
+          setShowSuccessMessage(true); // Show success message
+          // Router push is delayed to allow the user to see the success message
+          setTimeout(() => {
+            router.push("/landing/singleProduct");
+          }, 3000);
+        }, 15000);
       } else if (response.data.subscribeToPlan.status !== "success") {
         toast.error(response.data.subscribeToPlan.msg);
         setIsLoading(false);
@@ -66,6 +72,9 @@ const Subscription = () => {
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
+  };
+  const handleCloseSuccessMessage = () => {
+    setShowSuccessMessage(false);
   };
 
   return (
@@ -120,6 +129,13 @@ const Subscription = () => {
               <SubscriptionModal
                 onClose={handleCloseModal}
                 handlePaymentChange={handlePayment}
+              />
+            )}
+
+            {showSuccessMessage && (
+              <SuccessCardPayment
+                onClose={handleCloseSuccessMessage}
+                successMessage="Your subscription was successful! You will be redirected shortly."
               />
             )}
           </SubscriptionWrapper>

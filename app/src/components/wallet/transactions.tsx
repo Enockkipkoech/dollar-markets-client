@@ -8,6 +8,7 @@ import {
   TableContainer,
   Paper,
   Typography,
+  useTheme,
 } from "@mui/material";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
@@ -26,6 +27,7 @@ const TransactionsTable = ({
   isError,
   transactions,
 }: TransactionsTableProps) => {
+  const theme = useTheme();
   const getStatusColor = (status) => {
     switch (status) {
       case "Pending":
@@ -43,14 +45,26 @@ const TransactionsTable = ({
 
   // TODO: handle pagination
   return (
-    <TableContainer component={Paper} style={{ overflowX: "auto" }}>
+    <TableContainer
+      sx={{
+        background: theme.palette.cardBg.main,
+      }}
+      component={Paper}
+      style={{ overflowX: "auto" }}
+    >
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ fontFamily: "Montserrat" }}>ID</TableCell>
-            <TableCell sx={{ fontFamily: "Montserrat" }}>Type</TableCell>
-            <TableCell sx={{ fontFamily: "Montserrat" }}>Amount</TableCell>
-            <TableCell sx={{ fontFamily: "Montserrat" }}>Status</TableCell>
+            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>ID</TableCell>
+            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
+              Type
+            </TableCell>
+            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
+              Amount
+            </TableCell>
+            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
+              Status
+            </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -86,7 +100,7 @@ const TransactionsTable = ({
                       borderRadius: "5px",
                       textAlign: "center",
                       fontFamily: "Montserrat",
-                      fontSize: "12px"
+                      fontSize: "12px",
                     }}
                   >
                     <span>{transaction.status}</span>

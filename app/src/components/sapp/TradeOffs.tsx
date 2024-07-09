@@ -21,28 +21,28 @@ type TradeOff = {
 
 const tradeOffsData: TradeOff[] = [
   {
+    imgSrc: "/Hack3.webp",
+    name: "EthSafari in Trading",
+    description: "Trading Challenge",
+    date: "Jun 21, 2024",
+    time: "7 Days",
+  },
+  {
+    imgSrc: "/iHub.webp",
+    name: "iHub Hosts Traders",
+    description: "Trading Challenge",
+    date: "Jun 21",
+    time: "8-6 PM",
+  },
+  {
     imgSrc: "/Winner.jpg",
-    name: "Delano",
+    name: "Delano Sharks",
     description: "Trading Challenge",
     date: "Jun 21",
     time: "8:30 PM EAT",
   },
   {
-    imgSrc: "/Winner.jpg",
-    name: "Delano",
-    description: "Trading Challenge",
-    date: "Jun 21",
-    time: "8:30 PM EAT",
-  },
-  {
-    imgSrc: "/Winner.jpg",
-    name: "Delano",
-    description: "Trading Challenge",
-    date: "Jun 21",
-    time: "8:30 PM EAT",
-  },
-  {
-    imgSrc: "/Winner.jpg",
+    imgSrc: "/Hack2.jpg",
     name: "Delano",
     description: "Trading Challenge",
     date: "Jun 21",

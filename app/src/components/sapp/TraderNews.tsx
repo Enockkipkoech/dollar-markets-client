@@ -53,6 +53,7 @@ interface CardContent {
   time: string;
   unorderedItems?: string[];
   verifyImageUrl?: string;
+  chart: string;
 }
 
 // Define props for the component
@@ -202,7 +203,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                   }}
                 >
                   <Image
-                    src="/traderProfile.jpg"
+                    src={card.chart}
                     height={50}
                     width={50}
                     alt=""
