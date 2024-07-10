@@ -89,19 +89,19 @@ export const InnerDrawer = styled(Box)(() => ({
     cursor: "pointer",
   },
   header: {
-    fontSize: "28px",
+    fontSize: "16px",
     fontWeight: "600",
     color: "#000000",
   },
   p: {
-    marginTop: "10px",
-    ontSize: "14px",
+    marginTop: "8px",
+    fontSize: "12px",
     fontWeight: "400",
     color: "#415156",
   },
   label: {
     display: "flex",
-    fontSize: "10px",
+    fontSize: "12px",
     fontWeight: "400",
     fontFamily: "Roboto",
     marginTop: "40px",

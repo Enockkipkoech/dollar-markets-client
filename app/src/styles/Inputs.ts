@@ -20,14 +20,18 @@ export const PhoneInput = styled(TextField)({
 });
 
 export const CharacterInput = styled("input")({
-  border: "1px solid #DCD9CE",
+  border: "1px solid #232329",
   padding: "5px",
   textAlign: "center",
   outline: "none",
   width: "15%",
   height: "48px",
   borderRadius: "10px",
-  color: "#000",
+  color: "#969ba6",
+  background: "#232329",
+  "&:focus": {
+    borderColor: "#575B66",
+  },
   //styles to remove the spinner buttons
   "&::-webkit-outer-spin-button, &::-webkit-inner-spin-button": {
     "-webkit-appearance": "none",

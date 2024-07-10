@@ -154,7 +154,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
         <ClickAwayListener onClickAway={onClose}>
           <Box
             sx={{
-              background: "#000",
+              background: theme.palette.growMoneyBg.default,
               borderTopLeftRadius: "28px",
               borderTopRightRadius: "28px",
               position: "fixed !important",
@@ -182,11 +182,14 @@ const OtpModal: React.FC<OtpModalProps> = ({
               >
                 Get Started
               </header>
-              <p style={{ color: theme.palette.primary.main }}>
+              <p style={{ color: theme.palette.subTextColor.default }}>
                 Onboard to Earn
               </p>
               <label
-                style={{ marginTop: "30px", color: theme.palette.primary.main }}
+                style={{
+                  marginTop: "30px",
+                  color: theme.palette.subTextColor.default,
+                }}
               >
                 Phone Number
               </label>
@@ -194,29 +197,32 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 sx={{ display: "flex", flexDirection: "row", height: "55px" }}
               >
                 <CustomTextField
-                  placeholder="Enter phone number"
+                  placeholder="e.g +254 725 123 456"
                   value={phoneNumber}
+                  InputProps={{ inputProps: { min: 0 } }}
                   onChange={(e) => setPhoneNumber(e.target.value)}
+                  onWheel={(e: any) => e.target.blur()}
                   type="number"
                   sx={{
                     ".MuiInputBase-root": {
                       borderTopRightRadius: "0px !important",
                       borderBottomRightRadius: "0px !important",
+                      height: "calc(100% + 1px) !important",
                     },
                   }}
                 />
                 <Button
                   sx={{
-                    background: "#F0F0F0",
+                    background: phoneNumber.length >= 9 ? "#F0F0F0" : "#232329",
                     height: "calc(100% + 1px) !important",
                     fontWeight: "400",
                     width: "35%",
                     borderRadius: "10px",
                     borderTopLeftRadius: "0",
                     borderBottomLeftRadius: "0",
-                    borderTop: "1px solid #DCD9CE",
-                    borderRight: "1px solid #DCD9CE",
-                    borderBottom: "1px solid #DCD9CE",
+                    borderTop: "1px solid #232329",
+                    borderRight: "1px solid #232329",
+                    borderBottom: "1px solid #232329",
                     borderLeft: "none",
                     textTransform: "capitalize",
                     color: "#415156",
@@ -224,7 +230,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
                     ":hover": {
                       background: "#F0F0F0",
-                      color: "#415156",
+                      color: "#575B66",
                     },
                   }}
                   onClick={() => handleAuthUser()}
@@ -238,16 +244,23 @@ const OtpModal: React.FC<OtpModalProps> = ({
               </Box>
               {isOtpSent ? (
                 <>
-                  <label style={{ marginTop: "30px" }}>
+                  <label
+                    style={{
+                      marginTop: "30px",
+                      color: theme.palette.subTextColor.default,
+                    }}
+                  >
                     We&apos;ve sent a OTP to your number.
                   </label>
                   <Container sx={{ width: "100%" }}>
                     {[...Array(6)].map((_, index) => (
                       <CharacterInput
+                        onWheel={(e: any) => e.target.blur()}
+                        placeholder="_"
                         key={index}
                         type="number"
                         value={OtpValue[index] || ""}
-                        onChange={(e) => {
+                        onChange={(e: any) => {
                           handleChange(index, e.target.value);
                         }}
                         ref={(el) => {
@@ -298,9 +311,9 @@ const OtpModal: React.FC<OtpModalProps> = ({
               </BlueButton>
               <BlueButton
                 sx={{
-                  color: theme.palette.danger.main,
                   background: "transparent",
                   fontWeight: "400",
+                  color: "#575B66",
                 }}
                 onClick={onClose}
               >

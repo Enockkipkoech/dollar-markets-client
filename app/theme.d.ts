@@ -21,9 +21,15 @@ declare module "@mui/material/styles" {
     growMoneyBorder: {
       default: string;
     };
-    danger:{
-        main:string;
-    }
+    danger: {
+      main: string;
+    };
+    subTextColor: {
+      default: string;
+    };
+    inputFieldBackground: {
+      default: string;
+    };
   }
   interface PaletteOptions {
     cardBg?: {
@@ -44,8 +50,14 @@ declare module "@mui/material/styles" {
     growMoneyBorder: {
       default: string;
     };
-    danger:{
-        main:string;
-    }
+    danger: {
+      main: string;
+    };
+    subTextColor: {
+      default: string;
+    };
+    inputFieldBackground: {
+      default: string;
+    };
   }
 }
