@@ -53,9 +53,9 @@ const traderData: TraderData[] = [
     followersChangePercent: "18%",
     roi7days: "+97.5%",
     roi90days: "+46.5%",
-    maxDrawdown30days: "-3.11%",
+    maxDrawdown30days: "$ 42,134",
     aum: "76,634.00 USD",
-    profileImage: "/userProfile.png",
+    profileImage: "/TraderF.avif",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -66,9 +66,9 @@ const traderData: TraderData[] = [
     followersChangePercent: "13%",
     roi7days: "+200.2%",
     roi90days: "+75.8%",
-    maxDrawdown30days: "-5.09%",
+    maxDrawdown30days: "$ 30,967",
     aum: "52,430.00 USD",
-    profileImage: "/userProfile.png",
+    profileImage: "/TraderD.avif",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -79,9 +79,9 @@ const traderData: TraderData[] = [
     followersChangePercent: "23%",
     roi7days: "+98.2%",
     roi90days: "+46.5%",
-    maxDrawdown30days: "-3.87%",
+    maxDrawdown30days: "$ 12,998",
     aum: "63,200.00 USD",
-    profileImage: "/userProfile.png",
+    profileImage: "/TraderA.avif",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -92,9 +92,9 @@ const traderData: TraderData[] = [
     followersChangePercent: "9%",
     roi7days: "+179.5%",
     roi90days: "+54.5%",
-    maxDrawdown30days: "-6.44%",
+    maxDrawdown30days: "$ 62,134",
     aum: "70,150.00 USD",
-    profileImage: "/userProfile.png",
+    profileImage: "/Trader3.png",
     arrowImage: "/UpChevron.svg",
     graphImage: "/Graph.png",
   },
@@ -112,7 +112,7 @@ const ProTraders = () => {
   const [traderToCopy, setTraderToCopy] = useState(null);
 
   const router = useRouter();
-  const { user } = useAuth();
+
   const user_id = Cookies.get("token");
 
   // console.log("user_id", user_id);
@@ -149,7 +149,10 @@ const ProTraders = () => {
     } else {
       router.push({
         pathname: "/copytrading/tradeSingle",
-        query: { trader: JSON.stringify(trader) },
+        query: {
+          trader: JSON.stringify(trader),
+          maxDrawdown30days: trader.maxDrawdown30days,
+        },
       } as any); // Ensure TypeScript understands this is a valid argument
     }
   };
@@ -184,9 +187,9 @@ const ProTraders = () => {
                   >
                     <CardProfile>
                       <Image
-                        src={trader.profileImage}
-                        height={30}
-                        width={30}
+                        src={trader.profileImage || "/TraderF.avif"}
+                        height={70}
+                        width={70}
                         alt="profile"
                         loading="lazy"
                       />
@@ -194,7 +197,7 @@ const ProTraders = () => {
                     <CardSubSection>
                       <ProSubTitle>{trader.name}</ProSubTitle>
                       <CardValue>
-                        <Box sx={{ color: "#575B66" }}>
+                        <Box sx={{ color: "#575B66", fontFamily: "DM Sans" }}>
                           {trader.followers}&#xa0;Followers
                         </Box>{" "}
                       </CardValue>
@@ -225,6 +228,7 @@ const ProTraders = () => {
                               justifyContent: "center",
                               alignItems: "flex-start",
                               background: "#232329",
+                              fontFamily: "DM Sans",
                             }}
                           >
                             <option value="30" disabled id="options">
@@ -245,6 +249,7 @@ const ProTraders = () => {
                           fontWeight: 700,
                           fontSize: "16px",
                           padding: "2px 3px",
+                          fontFamily: "DM Sans",
                         }}
                       >
                         {trader.roi7days}
@@ -252,7 +257,7 @@ const ProTraders = () => {
                     </GraphRate>
                     <Box>
                       <Image
-                        src={trader.graphImage}
+                        src={trader.graphImage || "/Graph.png"}
                         height={30}
                         width={100}
                         alt="graph"
@@ -262,8 +267,8 @@ const ProTraders = () => {
                   <TraderStats>
                     <GraphRate>
                       <GraphValues>
-                        <GraphValue>Margin Profit/Loss</GraphValue>
-                        <FlexColumnItems>
+                        <GraphValue>Volumes Traded in 30 days</GraphValue>
+                        {/* <FlexColumnItems>
                           <select
                             id="select-items"
                             value={selectLeverage}
@@ -295,14 +300,15 @@ const ProTraders = () => {
                               5x
                             </option>
                           </select>
-                        </FlexColumnItems>
+                        </FlexColumnItems> */}
                       </GraphValues>
                       <Box
                         sx={{
                           fontWeight: 700,
-                          fontSize: "12px",
+                          fontSize: "16px",
                           padding: "2px 3px",
-                          color: "#E73F3F",
+                          color: "#28A470",
+                          fontFamily: "DM Sans",
                         }}
                       >
                         {trader.maxDrawdown30days}

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
+import WithDraw from "../../../public/explorer/withdraw.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
@@ -30,6 +31,7 @@ interface ExploreProps {
 const Explore = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
+  const theme = useTheme();
 
   const { user } = useAuth();
   const handleToggleAmountVisibility = () => {
@@ -62,6 +64,11 @@ const Explore = () => {
       title: "Deposit",
       icon: Deposit,
       link: "/wallet/deposit",
+    },
+    {
+      title: "Withdraw",
+      icon: WithDraw,
+      link: "/wallet/transfer",
     },
     {
       title: "Transfer",
@@ -125,7 +132,6 @@ const Explore = () => {
     },
   });
 
-
   useEffect(() => {
     const interval = setInterval(() => {
       refetchWallet();
@@ -140,17 +146,24 @@ const Explore = () => {
     }
 
     return (
-      <CardContainer>
+      <CardContainer
+        sx={{
+          background: theme.palette.background.default,
+        }}
+      >
         <ItemsRow>
-          <ItemsColumn>
+          <ItemsColumn sx={{ gap: "0px" }}>
             <ItemsRow sx={{ gap: "10px" }}>
               <span
                 className="title"
                 style={{
                   fontFamily: "Montserrat",
+                  fontSize: "14px",
+                  color: "#575B66",
+                  fontWeight: "400",
                 }}
               >
-                Total Balance
+                Balance
               </span>
               {hideAmounts ? (
                 <RemoveRedEyeOutlinedIcon
@@ -167,12 +180,15 @@ const Explore = () => {
               )}
             </ItemsRow>
             <ItemsRow
-              style={{ gap: "18px", paddingTop: "1rem", paddingBottom: "1rem" }}
+              style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
               <span
                 className="balance"
                 style={{
-                  fontFamily: "Montserrat",
+                  fontFamily: "DM Sans, Montserrat",
+                  fontSize: "1rem",
+                  alignItems: "bottom",
+                  fontWeight: "400",
                 }}
               >
                 {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
@@ -180,9 +196,10 @@ const Explore = () => {
               <span
                 className="currency"
                 style={{
-                  fontWeight: "bold",
-                  fontSize: "18px",
-                  fontFamily: "Montserrat",
+                  fontWeight: "400",
+                  fontSize: "30px",
+                  fontFamily: "DM Sans, Montserrat",
+                  marginBottom: "7px",
                 }}
               >
                 {hideAmounts
@@ -201,7 +218,13 @@ const Explore = () => {
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ background: "#F8F9FA", p: "2%", fontFamily: "Montserrat" }}>
+        <Box
+          sx={{
+            background: theme.palette.background.default,
+            p: "2%",
+            fontFamily: "Montserrat",
+          }}
+        >
           {renderWalletContent()}
 
           <Grid
@@ -211,7 +234,6 @@ const Explore = () => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              marginTop: "20px",
             }}
           >
             {Menu.map((item, index) => (
@@ -231,11 +253,11 @@ const Explore = () => {
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    background: "#FFFFFF",
-                    height: "72px",
+                    background: theme.palette.cardBg.main,
+                    height: "75px",
                     borderRadius: "5px",
                     boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
-                    width: "95%",
+                    width: "100%",
                     margin: "auto",
                     gap: "5px",
                     cursor: "pointer",
@@ -250,7 +272,7 @@ const Explore = () => {
                   <Box
                     sx={{
                       color: "#6C757D",
-                      fontFamily: "Montserrat",
+                      fontFamily: "DM Sans, Montserrat",
                       fontWeight: "400",
                       fontSize: "12px",
                     }}
@@ -274,7 +296,11 @@ const Explore = () => {
               variant="h5"
               align="left"
               gutterBottom
-              sx={{ fontFamily: "Montserrat" }}
+              sx={{
+                fontFamily: "DM Sans, Montserrat",
+                fontWeight: 600,
+                fontSize: "18px",
+              }}
             >
               My Transactions
             </Typography>

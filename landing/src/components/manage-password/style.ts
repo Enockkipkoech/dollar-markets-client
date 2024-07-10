@@ -57,7 +57,7 @@ export const LockStyleTopWrapper = styled(Box)(({ theme }) => ({
     textAlign: "center",
     color: "#FFFFFF",
     fontWeight: 700,
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans, sans-serif",
     width: "90%",
   },
 }));

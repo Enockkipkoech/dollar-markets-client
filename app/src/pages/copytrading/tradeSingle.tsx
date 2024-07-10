@@ -177,7 +177,7 @@ const TraderSingle = () => {
             </FlexRowItems>
           </Box>
         </ProTraderCard>
-
+{/* 
         <Box sx={{ display: "flex", justifyContent: "flex-start" }}>
           <GraphRate
             sx={{
@@ -188,51 +188,21 @@ const TraderSingle = () => {
             }}
           >
             <GraphValues>
-              <GraphValue>Margin Profit/Loss</GraphValue>
-              {/* Suggested by Paul - don't delete */}
-              {/* <FlexColumnItems>
-                <select
-                  id="select-items"
-                  value={selectLeverage}
-                  onChange={handleLeverageChange}
-                  style={{
-                    fontSize: "12px",
-                    borderRadius: "4px",
-                    border: "none",
-                    padding: "1px 0",
-                    marginTop: "2px",
-                    color: "#575B66",
-                    lineHeight: "14px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                    background: "#232329",
-                  }}
-                >
-                  <option value="30 days" disabled id="options">
-                    30 days
-                  </option>
-                  <option value="60 days" id="options">
-                    60 days
-                  </option>
-                  <option value="90 days" id="options">
-                    90 days
-                  </option>
-                </select>
-              </FlexColumnItems> */}
+              <GraphValue>Volumes Traded</GraphValue>
             </GraphValues>
             <Box
               sx={{
                 fontWeight: 700,
                 fontSize: "12px",
                 padding: "2px 3px",
-                color: "#E73F3F",
+                color: "#28A470",
+                fontFamily: "DM Sans",
               }}
             >
               -3.11%
             </Box>
           </GraphRate>
-        </Box>
+        </Box> */}
 
         <TraderSinglePermance>
           <Box className="Perfomance">
