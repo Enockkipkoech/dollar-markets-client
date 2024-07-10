@@ -19,7 +19,7 @@ export const MakeSectionWrapper = styled(Box)({
   alignItems: "start",
   width: "100%",
   height: "100%",
-  backgroundImage: "url('/circle.svg')",
+  backgroundImage: "url('/newP.svg')",
   backgroundSize: "cover",
   backgroundRepeat: "no-repeat",
   backgroundPosition: "center",
