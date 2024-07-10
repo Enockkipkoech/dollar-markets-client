@@ -1,41 +1,38 @@
-import { Box, BoxProps, styled } from "@mui/material";
-import React from "react";
+import React from 'react';
+import { Avatar, AvatarGroup, Tooltip } from '@mui/material';
+import { styled } from '@mui/material/styles';
 
-const AvatarGroupContainer = styled(Box)(() => ({
-  display: "flex",
-  alignItems: "center",
-  "& > *:not(:first-child)": {
-    marginLeft: "-100px" // Adjust this value to control the overlap
-  }
-}));
-interface SizeProps extends BoxProps {
-  size?: number;
-}
-const Avatar = styled(Box)<SizeProps>(({ size }) => ({
-  width: `${size}px`, // Adjust the size as needed
-  height: `${size}px`,
-  borderRadius: "50%",
-  overflow: "hidden", // Ensure the image is clipped to the circle
-  border: "2px solid white", // Border for separation
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center"
+const StyledAvatarGroup = styled(AvatarGroup)(({ theme }) => ({
+  '& .MuiAvatar-root': {
+    width: 20,
+    height: 20,
+    fontSize: 16,
+    border: `1px solid ${theme.palette.background.paper}`,
+  },
 }));
 
-const AvatarImage = styled("img")(() => ({
-  width: "100%",
-  height: "100%",
-  objectFit: "cover" // Ensure the image covers the entire avatar area
-}));
-
-const AvatarGroup = ({ avatars, size }) => {
+const LinkedAvatars = ({ users }) => {
   return (
-    <AvatarGroupContainer>    
-        <Avatar size={size}>
-          <AvatarImage src={avatars} alt="Avatar" />
-        </Avatar>
-    </AvatarGroupContainer>
+    <StyledAvatarGroup max={4} spacing="medium">
+      {users.map((user) => (
+        <Tooltip key={user.id} title={user.name} arrow>
+          <Avatar 
+            alt={user.name} 
+            src={user.imageUrl}
+            sx={{
+              '&:hover': {
+                cursor: 'pointer',
+                transform: 'scale(1.1)',
+                transition: 'transform 0.3s ease-in-out',
+              },
+            }}
+          >
+            {user.name.charAt(0)}
+          </Avatar>
+        </Tooltip>
+      ))}
+    </StyledAvatarGroup>
   );
 };
 
-export default AvatarGroup;
+export default LinkedAvatars;

@@ -9,6 +9,7 @@ import {
   GuidesColumn,
   GuidesContentContainer,
   GuidesFlex,
+  GuidesSButton,
   GuidesSingleCard,
   GuideWrapper
 } from "@/styles/guides/guides-styles";
@@ -242,25 +243,16 @@ const Guides = () => {
               <span className="content">{data.text}</span>
               <GuidesFlex sx={{ marginTop: "15px" }}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                  <Rating
-                    name="simple-controlled"
-                    value={value}
-                    size="small"
-                    onChange={(event, newValue) => {
-                      setValue(newValue);
-                    }}
-                  />
-                  <Typography
-                    component="legend"
-                    color={"#52565C"}
-                    sx={{ fontSize: "10px" }}
-                  >
-                    (16)
-                  </Typography>
+              <Box sx={{display:"flex", alignItems:"center",gap:"6px"}}>
+                <GuidesSButton>Marketing</GuidesSButton>
+                <GuidesSButton>Dev</GuidesSButton>
+                <GuidesSButton>Design</GuidesSButton>
+                <GuidesSButton>Sales</GuidesSButton>
+              </Box>
                 </Box>
 
                 <GuidesButton>
-                  <Box className="text">View Guide</Box>
+                  <Box className="text">Get Started</Box>
                   <Image
                     src="/guides/Arrowupright.svg"
                     alt="buttton txt"

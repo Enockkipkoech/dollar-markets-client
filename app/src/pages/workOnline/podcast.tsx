@@ -1,5 +1,6 @@
 import DefaultLayout from "@/components/layouts";
 import { Container } from "@/components/mmcCard/CommonCard";
+import LinkedAvatars from "@/components/workOnline/AvatarGroup";
 // import AvatarGroup from "@/components/workOnline/AvatarGroup";
 import { mentorsData } from "@/components/workOnline/Mentors";
 import { GuideWrapper } from "@/styles/guides";
@@ -33,6 +34,14 @@ const Podcast = () => {
       desc: "Polish your Coding Skill with software Expert and get gigs from all over the world.",
       bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
     }
+  ];
+
+  const users = [
+    { id: 1, name: "John Doe", imageUrl: "/guides/avator.svg" },
+    { id: 2, name: "Jane Smith", imageUrl: "/guides/avator.svg" },
+    { id: 3, name: "Bob Johnson", imageUrl: "/guides/avator.svg" },
+    { id: 4, name: "Alice Brown", imageUrl: "/guides/avator.svg" },
+    { id: 5, name: "Charlie Wilson", imageUrl: "/guides/avator.svg" }
   ];
   return (
     <DefaultLayout>
@@ -93,22 +102,18 @@ const Podcast = () => {
                     width: "100%"
                   }}
                 >
-                  {/* <Box sx={{ display: "flex" }}>
-                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
-                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
-                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
-                    <AvatarGroup avatars="/guides/pg.svg" size={20} /> */}
-                  {/* +20 going */}
-                  {/* </Box> */}
                   <EventText>
-                    <AvatarGroup max={2}>
+                    {/* <AvatarGroup max={2}>
                       <Avatar alt="Remy Sharp" src="/guides/avator.svg" />
                       <Avatar alt="avatot" src="/guides/oval.svg" />
                       <Avatar alt="Cindy Baker" src="/guides/avator.svg" />
-                    </AvatarGroup>
-                    +20 going
+                    </AvatarGroup> */}
+                    <LinkedAvatars users={users} />
+                    +20 joined
                   </EventText>
-                  <Box>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "5px" }}
+                  >
                     <Image
                       src="/guides/star.svg"
                       alt="star"
