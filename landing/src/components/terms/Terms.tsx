@@ -1,13 +1,9 @@
 import React from "react";
 import { Box, IconButton } from "@mui/material";
 import { Typography, styled } from "@mui/material";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import HeadMetaData from "../headMetaData";
-// import TopNavbar from "../navbar/topNavbar";
 import Navbar from "../navbar";
-import Image from "next/image";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
 import Footer from "../footer";
 
