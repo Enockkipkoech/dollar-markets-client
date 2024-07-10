@@ -7,7 +7,6 @@ import {
   BuySellBtn,
   BuySellTab,
   BuySellTabsWrapper,
-  GetListedBox,
   GetListedBtn,
   Ip2pContainer,
   ItemsSelectBox,
@@ -114,17 +113,31 @@ const Ip2p = () => {
       <AuthRequireWrapper>
         <Ip2pContainer>
           <h1>IP2P</h1>
-          <BuySellTabsWrapper>
-            {["Buy", "Sell"].map((item) => (
-              <BuySellTab
-                key={item}
-                onClick={() => setTab(item)}
-                className={tab === item ? "active" : ""}
-              >
-                {item}
-              </BuySellTab>
-            ))}
-          </BuySellTabsWrapper>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              height: "auto",
+              // background: "red",
+              marginTop: "15px",
+            }}
+          >
+            <BuySellTabsWrapper>
+              {["Buy", "Sell"].map((item) => (
+                <BuySellTab
+                  key={item}
+                  onClick={() => setTab(item)}
+                  className={tab === item ? "active" : ""}
+                >
+                  {item}
+                </BuySellTab>
+              ))}
+            </BuySellTabsWrapper>
+            <GetListedBtn onClick={() => router.push("/instant-pay/post-ad")}>
+              Post AD
+            </GetListedBtn>
+          </Box>
           <ItemsSelectBox>
             <HandleSelectItems
               selectItem={token}
@@ -255,11 +268,6 @@ const Ip2p = () => {
                 </AdCard>
               ))}
           </AdContainer>
-          <GetListedBox>
-            <GetListedBtn>
-              Get Listed <AddIcon />
-            </GetListedBtn>
-          </GetListedBox>
         </Ip2pContainer>
       </AuthRequireWrapper>
     </DefaultLayout>
