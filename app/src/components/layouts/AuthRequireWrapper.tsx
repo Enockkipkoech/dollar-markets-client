@@ -4,7 +4,7 @@ import OtpModal from "../modals/otpModal";
 import { Box, Typography } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import Cookies from "js-cookie";
-import {useTheme} from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 
 interface DefaultLayoutProps {
   children: React.ReactNode;
@@ -14,7 +14,7 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const [open, setOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
-  const theme  = useTheme();
+  const theme = useTheme();
 
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
@@ -52,10 +52,22 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
               justifyContent: "center",
               backgroundColor: theme.palette.background.default,
               pt: 20,
+              "@media (min-width: 600px)": {
+                width: "396px",
+                left: "50%",
+                transform: "translateX(-50%)",
+              },
+              "@media (max-width: 599px)": {
+                width: "100vw",
+                left: "0",
+                transform: "none",
+              },
             }}
           >
-            <Typography sx={{color:theme.palette.primary.main}}>You need to be logged in to access</Typography>
-            <BlueButton onClick={toggleDrawer(true)} >Login</BlueButton>
+            <Typography sx={{ color: theme.palette.primary.main }}>
+              You need to be logged in to access
+            </Typography>
+            <BlueButton onClick={toggleDrawer(true)}>Login</BlueButton>
           </Box>
         </>
       )}
