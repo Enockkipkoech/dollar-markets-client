@@ -1,5 +1,4 @@
-import { Margin } from "@mui/icons-material";
-import { Box, Button, keyframes, styled } from "@mui/material";
+import { Box, Button, Checkbox, keyframes, styled } from "@mui/material";
 import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
@@ -71,7 +70,6 @@ export const BuySellTabsWrapper = styled(Box)(() => ({
   width: "fit-content",
   height: "44px",
   borderRadius: "4px",
-  marginTop: "15px",
   padding: "0 5px",
 }));
 
@@ -114,7 +112,7 @@ export const AdContainer = styled(Box)(() => ({
   overflowY: "auto",
   marginTop: "10px",
   gap: "10px",
-  height: "calc(100vh - 380px)",
+  height: "calc(100vh - 320px)",
   padding: "10px 0",
   // background:"blue",
   h2: {
@@ -328,13 +326,13 @@ export const ToChatBtn = styled(Button)(() => ({
   },
 }));
 
-export const GetListedBox = styled(Box)(() => ({
-  display: "flex",
-  padding: "10px",
-  background: "#18181C",
-  width: "100%",
-  borderRadius: "8px",
-}));
+// export const GetListedBox = styled(Box)(() => ({
+//   display: "flex",
+//   padding: "10px",
+//   background: "#18181C",
+//   width: "100%",
+//   borderRadius: "8px",
+// }));
 
 export const GetListedBtn = styled(Button)(() => ({
   textTransform: "none",
@@ -342,7 +340,8 @@ export const GetListedBtn = styled(Button)(() => ({
   color: "#575B66",
   fontFamily: "DM Sans",
   borderRadius: "2px",
-  width: "100%",
+  width: "95px",
+  height: "36px",
   svg: {
     color: "#575B66",
     height: "15px",
@@ -350,5 +349,74 @@ export const GetListedBtn = styled(Button)(() => ({
   },
   ":hover": {
     background: "#1C1C21",
+  },
+}));
+
+//Post AD styles
+export const PriceTypeContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  padding: "20px",
+  background: "#18181C",
+  marginTop: "20px",
+  borderRadius: "8px",
+
+  label: {
+    fontFamily: "DM Sans",
+    fontSize: "12px",
+    fontWeight: "400px",
+    marginBottom: "10px",
+    color: "#575B66",
+    span: {
+      fontWeight: "700",
+    },
+  },
+}));
+
+export const ValueAddMinusBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  width: "100%",
+  background: "#1E1E24",
+  height: "48px",
+  borderRadius: "3px",
+  marginBottom: "5px",
+  padding: "10px",
+  color: "#575B66",
+  fontFamily: "DM Sans",
+
+  svg: {
+    color: "#575B66",
+    width: "15px",
+  },
+}));
+
+export const CheckBoxesContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  height: "48px",
+  background: "#1C1C21",
+  padding: "10px",
+  borderRadius: "3px",
+  color: "#575B66",
+  fontFamily: "DM Sans",
+  fontSize: "12px",
+  fontWeight: "400",
+  cursor: "pointer",
+  img: {
+    maxHeight: "20px",
+  },
+}));
+
+export const StyledCheckBox = styled(Checkbox)(() => ({
+  color: "#575B66",
+  padding: "0 !important",
+
+  "&.Mui-checked": {
+    color: "#D6FC3E",
   },
 }));

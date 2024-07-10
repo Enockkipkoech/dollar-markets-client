@@ -36,7 +36,7 @@ const NavbarLogo = styled(Box)(() => ({
     flexDirection: "column",
     fontFamily: "DM Sans",
 
-    h1: {
+    h1: 
       fontSize: "14px",
       fontWeight: "700",
     },
