@@ -146,6 +146,12 @@ export const GuidesFlex = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'space-between',
   width: '100%',
+
+  ".jobstxt":{
+    color:"#575B66",
+    fontWeight: 400,
+    fontSize: '12px',
+  }
 }))
 
 export const GuidesButton = styled(Box)(() => ({
