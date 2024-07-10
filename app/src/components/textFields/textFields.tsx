@@ -4,26 +4,40 @@ import TextField, { TextFieldProps } from "@mui/material/TextField";
 
 const StyledTextField = styled(TextField)(({ theme }) => ({
   "& label.Mui-focused": {
-    color: "#A0AAB4",
+    color: "#b4a0a0",
   },
   "& .MuiInput-underline:after": {
     borderBottomColor: "#B2BAC2",
   },
   "& .MuiOutlinedInput-root": {
     "& fieldset": {
-      borderColor: "#E0E3E7",
+      borderColor: theme.palette.inputFieldBackground.default,
     },
     "&:hover fieldset": {
-      borderColor: "#DCD9CE",
+      borderColor: "#575B66",
     },
     "&.Mui-focused fieldset": {
-      borderColor: "#DCD9CE",
+      borderColor: "#575B66",
     },
   },
   ".MuiInputBase-root": {
-    backgroundColor: "#fff",
+    backgroundColor: theme.palette.inputFieldBackground.default,
     borderRadius: "10px",
-    color:"#000"
+    color: "#969ba6",
+    fontSize: "14px",
+  },
+  ".MuiInputBase-input::placeholder": {
+    color: "#575B66",
+    opacity: 1,
+  },
+  // remove the spinner buttons
+  '& input[type="number"]::-webkit-outer-spin-button, & input[type="number"]::-webkit-inner-spin-button':
+    {
+      "-webkit-appearance": "none",
+      margin: 0,
+    },
+  '& input[type="number"]': {
+    "-moz-appearance": "textfield",
   },
 }));
 
