@@ -1,5 +1,6 @@
 import DefaultLayout from "@/components/layouts";
 import { Container } from "@/components/mmcCard/CommonCard";
+// import AvatarGroup from "@/components/workOnline/AvatarGroup";
 import { mentorsData } from "@/components/workOnline/Mentors";
 import { GuideWrapper } from "@/styles/guides";
 import { EventText } from "@/styles/guides/events-styles";
@@ -15,7 +16,16 @@ import React from "react";
 const Podcast = () => {
   const podcastData = [
     {
-      name: "David Monte",
+      name: "Rev Transcribers",
+      designation: "Software Engineer",
+      rating: 4,
+      reviews: 16,
+      image: "/guides/monte.jpg",
+      desc: "Polish your Coding Skill with software Expert and get gigs from all over the world.",
+      bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
+    },
+    {
+      name: "Rev Transcribers",
       designation: "Software Engineer",
       rating: 4,
       reviews: 16,
@@ -26,7 +36,7 @@ const Podcast = () => {
   ];
   return (
     <DefaultLayout>
-      <GuideContainer sx={{gap:"10px"}}>
+      <GuideContainer sx={{ gap: "10px" }}>
         {/* <GuideWrapper sx={{ gap: "10px" }}> */}
         <Box
           sx={{
@@ -51,35 +61,67 @@ const Podcast = () => {
           Video section
         </Box>
         <Container>
-          {mentorsData.map((mentors, index) => (
-            <WorkGuidesCard key={index} sx={{ minWidth: "220px" }}>
+          {podcastData.map((mentors, index) => (
+            <WorkGuidesCard
+              key={index}
+              sx={{
+                minWidth: "220px",
+                display: "flex",
+                justifyContent: "flex-start"
+              }}
+            >
               <BlogsImgContainer bgImage="/guides/podcast.png" />
               <Box
                 sx={{
                   display: "flex",
                   flexDirection: "column",
-                  alignItems: "start",
-                  padding: "12px 5px 7px 10px"
+                  alignItems: "flex-start",
+                  gap: "7px",
+                  justifyContent: "flex-start",
+                  padding: "6px 5px 7px 10px",
+                  width: "100%"
                 }}
               >
                 <span className="title">{mentors.name}</span>
 
-                <Box sx={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                <EventText>
-                <AvatarGroup max={4}>
-                  <Avatar alt="Remy Sharp" src="/guides/pg.svg" />
-                  <Avatar alt="avatot" src="/guides/pg.svg" />
-                  <Avatar alt="Cindy Baker" src="/guides/avator.svg" />
-                </AvatarGroup>
-                {/* +20 going */}
-              </EventText>
-              <Image src="/guides/star.svg" alt="star" width={12} height={12}/>
-                  {/* <Rating
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "7px",
+                    justifyContent: "space-between",
+                    width: "100%"
+                  }}
+                >
+                  {/* <Box sx={{ display: "flex" }}>
+                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
+                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
+                    <AvatarGroup avatars="/guides/pg.svg" size={20} />
+                    <AvatarGroup avatars="/guides/pg.svg" size={20} /> */}
+                  {/* +20 going */}
+                  {/* </Box> */}
+                  <EventText>
+                    <AvatarGroup max={2}>
+                      <Avatar alt="Remy Sharp" src="/guides/avator.svg" />
+                      <Avatar alt="avatot" src="/guides/oval.svg" />
+                      <Avatar alt="Cindy Baker" src="/guides/avator.svg" />
+                    </AvatarGroup>
+                    +20 going
+                  </EventText>
+                  <Box>
+                    <Image
+                      src="/guides/star.svg"
+                      alt="star"
+                      width={12}
+                      height={12}
+                    />
+                    {/* <Rating
                     name="size-small"
                     value={mentors.rating}
                     size="small"
                   /> */}
-                  <span className="text">4.8({mentors.reviews})</span>
+                    <span className="text">4.8({mentors.reviews})</span>
+                  </Box>
                 </Box>
 
                 <GuidesButton sx={{ marginTop: "7px" }}>
