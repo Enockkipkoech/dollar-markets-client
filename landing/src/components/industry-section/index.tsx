@@ -7,11 +7,23 @@ import "react-alice-carousel/lib/alice-carousel.css";
 
 const industryData = [
   {
-    title: "",
+    title: "Effortless trading with expert guides.",
     link: "https://dollarapp.me/?action=login",
   },
   {
-    title: "",
+    title: "Direct deals,Better rates,Instant peer to peer trading made easy.",
+    link: "https://dollarapp.me/?action=login",
+  },
+  {
+    title: "Unlock your potential with expert led courses.",
+    link: "https://dollarapp.me/?action=login",
+  },
+  {
+    title: "Earn on your own terms:Remote jobs and masterclasses.",
+    link: "https://dollarapp.me/?action=login",
+  },
+  {
+    title: "Real time FX Data:Trade with confidence",
     link: "https://dollarapp.me/?action=login",
   },
 ];
@@ -60,7 +72,7 @@ const IndustrySection = () => {
                       items={industryData.map((data, index) => (
                         <IndustryCard key={index}>
                           <CardContent>
-                            <CardTitle>You&apos;re One Step Away from Making <br />your Money With Copy Trading{data.title}</CardTitle>
+                            <CardTitle>{data.title}</CardTitle>
                             {/* <br /> */}
                             {/* <CardBtn onClick={() => router.push(data.link)} >Start Now</CardBtn> */}
                           </CardContent>
