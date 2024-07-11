@@ -15,13 +15,16 @@ import {
   TableTitle,
 } from "@/styles/CopyTrading/Shillers-styles";
 import {
+  Badge,
   Box,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  Tabs,
 } from "@mui/material";
 import Image from "next/image";
 
@@ -31,6 +34,7 @@ interface TableData {
   fat: string;
   carbs: string;
   protein: string;
+  status: "pending" | "ongoing" | "completed";
 }
 
 interface ShillerInfo {
@@ -54,6 +58,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "99,202",
         carbs: "3x",
         protein: "21 Days",
+        status: "pending",
       },
       {
         name: "Michelle",
@@ -61,6 +66,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "120,898",
         carbs: "2x",
         protein: "21 Days",
+        status: "pending",
       },
       {
         name: "Kimuzi",
@@ -68,6 +74,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "99,202",
         carbs: "3x",
         protein: "21 Days",
+        status: "ongoing",
       },
       {
         name: "Allan",
@@ -75,6 +82,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "120,898",
         carbs: "2x",
         protein: "21 Days",
+        status: "ongoing",
       },
       {
         name: "Oscar",
@@ -82,6 +90,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "99,202",
         carbs: "3x",
         protein: "21 Days",
+        status: "completed",
       },
       {
         name: "GrandP'",
@@ -89,6 +98,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "120,898",
         carbs: "2x",
         protein: "21 Days",
+        status: "completed",
       },
       {
         name: "Gamer",
@@ -96,27 +106,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "99,202",
         carbs: "3x",
         protein: "21 Days",
-      },
-      {
-        name: "Bit-Guy",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-      {
-        name: "Carol",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Tryda",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
+        status: "completed",
       },
     ],
   },
@@ -132,6 +122,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "134,653",
         carbs: "1x",
         protein: "21 Days",
+        status: "ongoing",
       },
       {
         name: "Trade 2",
@@ -139,6 +130,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "164,990",
         carbs: "2x",
         protein: "21 Days",
+        status: "ongoing",
       },
     ],
   },
@@ -154,6 +146,7 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "124,670",
         carbs: "3x",
         protein: "21 Days",
+        status: "completed",
       },
       {
         name: "Trade 2",
@@ -161,26 +154,10 @@ const shillerInfoArray: ShillerInfo[] = [
         fat: "100, 767",
         carbs: "2x",
         protein: "21 Days",
+        status: "pending",
       },
     ],
   },
-];
-function createData(
-  name: string,
-  calories: number,
-  fat: number,
-  carbs: number,
-  protein: number
-) {
-  return { name, calories, fat, carbs, protein };
-}
-
-const rows = [
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-  createData("Eclair", 262, 16.0, 24, 6.0),
-  createData("Cupcake", 305, 3.7, 67, 4.3),
-  createData("Gingerbread", 356, 16.0, 49, 3.9),
 ];
 
 const formatAddress = (address: String) => {
@@ -193,6 +170,61 @@ const Shillers = () => {
   const [selectedShiller, setSelectedShiller] = useState<ShillerInfo | null>(
     shillerInfoArray[0]
   );
+
+  const [selectedTab, setSelectedTab] = useState<number>(0);
+
+  const handleTabChange = (index: number) => {
+    setSelectedTab(index);
+  };
+
+  const getFilteredTableData = () => {
+    if (!selectedShiller) return [];
+    switch (selectedTab) {
+      case 0:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "pending"
+        );
+      case 1:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "ongoing"
+        );
+      case 2:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "completed"
+        );
+      default:
+        return selectedShiller.tableData;
+    }
+  };
+
+  const countTradesByStatus = (status: string) => {
+    return selectedShiller
+      ? selectedShiller.tableData.filter((trade) => trade.status === status)
+          .length
+      : 0;
+  };
+
+  const CustomBadge = ({ count }: { count: number }) => (
+    count > 0 ? (
+      <Box
+        sx={{
+          backgroundColor: "#212126",
+          color: "#6C7293",
+          borderRadius: "50%",
+          padding: "2px",
+          fontSize: "12px",
+          fontWeight: "bold",
+          display: "inline-block",
+          minWidth: "20px",
+          textAlign: "center",
+          marginBottom: "10px",
+        }}
+      >
+        {count}
+      </Box>
+    ) : null
+  );
+
 
   return (
     <ShillerContainer>
@@ -229,18 +261,76 @@ const Shillers = () => {
         </ShillerContent>
         <ShillerTable>
           <ShillerTableContent>
-            <TableTitle>Traders</TableTitle>
+            <TableTitle>Copy Trades</TableTitle>
             <TableBtn>Invest</TableBtn>
           </ShillerTableContent>
+          <Box sx={{ display: "flex" }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: "10px",
+              }}
+            >
+              <Box
+                onClick={() => handleTabChange(0)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 0 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Pending
+                <CustomBadge count={countTradesByStatus("pending")} />
+              </Box>
+              <Box
+                onClick={() => handleTabChange(1)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 1 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Ongoing
+                <CustomBadge count={countTradesByStatus("ongoing")} />
+              </Box>
+              <Box
+                onClick={() => handleTabChange(2)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 2 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Completed
+                <CustomBadge count={countTradesByStatus("completed")} />
+              </Box>
+            </Box>
+          </Box>
+
           <Box
             sx={{
               width: "100%",
               overflowY: "auto",
-              maxHeight: "43vh",
+              height: "auto",
               display: "flex",
               flexDirection: "column",
               flex: 1,
-            //   scrollbarWidth: "thin",
+              //   scrollbarWidth: "thin",
               scrollbarColor: "#232329",
               "&::-webkit-scrollbar": {
                 width: "0",
@@ -337,7 +427,7 @@ const Shillers = () => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {selectedShiller.tableData.map((row) => (
+                      {getFilteredTableData().map((row) => (
                         <TableRow
                           key={row.name}
                           sx={{
