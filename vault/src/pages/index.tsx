@@ -1,5 +1,6 @@
 import Head from "next/head";
 import DefaultLayout from "@/components/layouts/DefaultLayout";
+import TradingCards from "@/components/copyTrading/TradingCards";
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <DefaultLayout>
-        Hello
+        <TradingCards />
       </DefaultLayout>
     </>
   );

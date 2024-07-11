@@ -23,13 +23,23 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { name: "Dashboard", icon: "/svg/Dashboard.svg" },
   { name: "Strategies", icon: "/svg/Strategies.svg" },
-  { name: "Vault", icon: "/svg/Vault.svg" },
-  { name: "Notification", icon: "/svg/Notify.svg" },
+  { name: "Copy Trading", icon: "/svg/Vault.svg" },
+  { name: "Notifications", icon: "/svg/Notify.svg" },
+  { name: "iP2P", icon: "/svg/Notify.svg" },
   { name: "Settings", icon: "/svg/Setting.svg" },
 ];
 
-const SideBar = () => {
-  const [activeItem, setActiveItem] = useState<string>("Vault");
+interface SideBarProps {
+  onMenuItemClick: (menuItem: string) => void;
+}
+
+const SideBar: React.FC<SideBarProps> = ({ onMenuItemClick }) => {
+  const [activeItem, setActiveItem] = React.useState<string>("Vault");
+
+  const handleMenuItemClick = (menuItem: string) => {
+    setActiveItem(menuItem);
+    onMenuItemClick(menuItem);
+  };
 
   return (
     <SideBarContainer>
@@ -58,7 +68,7 @@ const SideBar = () => {
             <AdminMenuItem
               key={item.name}
               isActive={item.name === activeItem}
-              onClick={() => setActiveItem(item.name)}
+              onClick={() => handleMenuItemClick(item.name)}
             >
               <AdminIcon>
                 <Image src={item.icon} height={16} width={16} alt="" />

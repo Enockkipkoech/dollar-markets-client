@@ -11,5 +11,8 @@ export const BottomNavbarContainer = styled(Box)(() => ({
 export const BottomText = styled(Typography)(() => ({
   fontFamily: "DM Sans",
   color: "#6C7293",
-  fontSize: "13.2px"
+  fontSize: "13.2px",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
 }));
