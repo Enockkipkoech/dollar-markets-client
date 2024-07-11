@@ -5,6 +5,7 @@ import TopNavBar from "./TopNavBar";
 import BottomNavBar from "./BottomNavBar";
 import TradingCards from "../copyTrading/TradingCards";
 import Shillers from "../copyTrading/Shillers";
+import IP2P from "../ip2p/IP2P";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -27,7 +28,7 @@ const MainContent = styled(Box)(() => ({
 const ContentArea = styled(Box)(() => ({
   flexGrow: 1,
   overflowY: "hidden",
-  padding: "4rem",
+  padding: "3rem",
   width: "100%",
   flexBasis: "0",
   flexShrink: "0",
@@ -60,7 +61,19 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
       case "Notifications":
         return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
       case "iP2P":
-        return <Box sx={{ color: "#fff" }}>iP2P Content</Box>;
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <TradingCards />
+            <IP2P />
+          </Box>
+        );
       case "Settings":
         return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
       default:
