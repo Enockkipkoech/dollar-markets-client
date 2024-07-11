@@ -16,6 +16,6 @@ export default function App({ Component, pageProps }: AppProps) {
           <Component {...pageProps} />
         </RainbowKitProvider>
       </QueryClientProvider>
-    </WagmiProvider >
-  )
+    </WagmiProvider>
+  );
 }
