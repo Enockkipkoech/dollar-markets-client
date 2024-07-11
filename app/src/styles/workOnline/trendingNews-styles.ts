@@ -55,6 +55,12 @@ export const CategoryTitle = styled(Box)(() => ({
   fontWeight: 400,
   gap: "10px",
   color: "#575B66",
+".rtitle":{
+  fontSize: "16px",
+  fontWeight: 400,
+  color: "#FFFFFF",
+}
+
 }));
 
 export const CategoryText = styled(Box)(() => ({
