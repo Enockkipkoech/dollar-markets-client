@@ -4,13 +4,17 @@ import {
   WorkGuidesCard,
   WorkImgContainer
 } from "@/styles/OnlineWork-styles";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "../mmcCard/CommonCard";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 const OnlineWork = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   const router = useRouter()
   const guidesdata = [
     {
@@ -41,21 +45,25 @@ const OnlineWork = () => {
         "https://cdn01.alison-static.net/courses/4171/alison_courseware_intro_4171.jpg"
     }
   ];
-  const guides = [
-    {
-      img: "/guides.png",
-      title: "ECL Mentors",
-      text: "Making it in Tech",
-      date: "Jun 21 · 8:30 PM EAT"
-    },
-    {
-      img: "/guides.png",
-      title: "ECL Mentors",
-      text: "Making it in Tech",
-      date: "Jun 21 · 8:30 PM EAT"
-    }
-    // Add more slides as needed
-  ];
+  const nextSlide = () => {
+    setCurrentSlide((prevSlide) =>
+      prevSlide === guidesdata.length - 1 ? 0 : prevSlide + 1
+    );
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prevSlide) =>
+      prevSlide === 0 ? guidesdata.length - 1 : prevSlide - 1
+    );
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 4500);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <OnlineWorkContainer>
       <Box
@@ -130,6 +138,71 @@ const OnlineWork = () => {
             </Box>
           </WorkGuidesCard> */}
         </Container>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "0 10px 15px 10px",
+            width: "100%"
+          }}
+        >
+          <Box sx={{ display: "flex", gap: "10px" }}>
+            <Box
+              sx={{
+                borderRadius: "50%",
+                padding: "1px 4px",
+                background: "grey",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                cursor: "pointer",
+                width: 32,
+                height: 32
+              }}
+              onClick={prevSlide}
+            >
+              <ChevronLeftIcon sx={{ height: "20px", width: "20px" }} />
+            </Box>
+            <Box
+              sx={{
+                borderRadius: "50%",
+                padding: "1px 4px",
+                background: "grey",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                cursor: "pointer",
+                width: 32,
+                height: 32
+              }}
+              onClick={nextSlide}
+            >
+              <ChevronRightIcon sx={{ height: "20px", width: "20px" }} />
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "5px"
+            }}
+          >
+            {guidesdata.map((_, index) => (
+              <Box
+                key={index}
+                sx={{
+                  borderRadius: index === currentSlide ? "15px" : "50%",
+                  background: "grey",
+                  height: "7px",
+                  width: index === currentSlide ? "30px" : "7px",
+                  transition: "width 0.6s"
+                }}
+              ></Box>
+            ))}
+          </Box>
+        </Box>
         {/* <Box>slider</Box> */}
       </OnlineWorkWrapper>
     </OnlineWorkContainer>
