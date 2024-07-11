@@ -10,6 +10,7 @@ export const ShillerWrapper = styled(Box)(() => ({
   justifyContent: "space-between",
   width: "100%",
   gap: "4rem",
+  height: "auto"
 }));
 
 export const ShillerContent = styled(Box)(() => ({
