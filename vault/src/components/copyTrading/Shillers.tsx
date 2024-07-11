@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ShillerCard,
   ShillerContainer,
@@ -8,7 +8,6 @@ import {
   ShillerTable,
   ShillerTableContent,
   ShillerTitle,
-  ShillerTrader,
   ShillerType,
   ShillerWrapper,
   TableBtn,
@@ -24,181 +23,111 @@ import {
   TableRow,
 } from "@mui/material";
 import Image from "next/image";
-
-interface TableData {
-  name: string;
-  calories: string;
-  fat: string;
-  carbs: string;
-  protein: string;
-}
+import { useQuery } from "@apollo/client";
+import { COPY_TRADES_QUERY, ICopyTrade } from "@/queries/copytrades";
 
 interface ShillerInfo {
   name: string;
-  type: string;
-  traders: string;
   profileImage: string;
-  tableData: TableData[];
+  traders: number;
+  tableData: {
+    name: string;
+    calories: string;
+    fat: number;
+    carbs: number;
+    protein: string;
+  }[];
 }
 
-const shillerInfoArray: ShillerInfo[] = [
-  {
-    name: "GVR",
-    type: "Crypto Trader",
-    traders: "4 Traders",
-    profileImage: "/Profile1.png",
-    tableData: [
-      {
-        name: "Jav Kirui",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Michelle",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-      {
-        name: "Kimuzi",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Allan",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-      {
-        name: "Oscar",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "GrandP'",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-      {
-        name: "Gamer",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Bit-Guy",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-      {
-        name: "Carol",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "99,202",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Tryda",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "120,898",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-    ],
-  },
-  {
-    name: "Alice",
-    type: "Stock Trader",
-    traders: "5 Traders",
-    profileImage: "/Profile2.png",
-    tableData: [
-      {
-        name: "Trade 1",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "134,653",
-        carbs: "1x",
-        protein: "21 Days",
-      },
-      {
-        name: "Trade 2",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "164,990",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-    ],
-  },
-  {
-    name: "Bob",
-    type: "Forex Trader",
-    traders: "3 Traders",
-    profileImage: "/Profile3.png",
-    tableData: [
-      {
-        name: "Trade 1",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "124,670",
-        carbs: "3x",
-        protein: "21 Days",
-      },
-      {
-        name: "Trade 2",
-        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
-        fat: "100, 767",
-        carbs: "2x",
-        protein: "21 Days",
-      },
-    ],
-  },
-];
-function createData(
-  name: string,
-  calories: number,
-  fat: number,
-  carbs: number,
-  protein: number
-) {
-  return { name, calories, fat, carbs, protein };
-}
-
-const rows = [
-  createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-  createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-  createData("Eclair", 262, 16.0, 24, 6.0),
-  createData("Cupcake", 305, 3.7, 67, 4.3),
-  createData("Gingerbread", 356, 16.0, 49, 3.9),
-];
-
-const formatAddress = (address: String) => {
+const formatAddress = (address: string) => {
   return address.length > 10
     ? `${address.substring(0, 4)}...${address.substring(address.length - 4)}`
     : address;
 };
 
+// TODO: Replace with real data when available
+const defaultAddress = "0x32be343b94f860124dc4fee278fdcbd38c102d88";
+const defaultPhoto = "/profilephoto.jpg";
+
 const Shillers = () => {
   const [selectedShiller, setSelectedShiller] = useState<ShillerInfo | null>(
-    shillerInfoArray[0]
+    null
   );
+
+  const {
+    loading: tradesLoading,
+    error: tradesError,
+    data: tradesData,
+    refetch: refetchTrades,
+  } = useQuery<{ copyTrades: ICopyTrade[] }>(COPY_TRADES_QUERY, {
+    variables: {},
+  });
+
+  // Log for debug purposes
+  useEffect(() => {
+    if (tradesLoading) {
+      console.log("Loading trades...");
+    } else if (tradesError) {
+      console.error("Error fetching trades:", tradesError);
+    } else if (tradesData) {
+      console.log("Fetched trades data:", tradesData.copyTrades);
+    }
+  }, [tradesLoading, tradesError, tradesData]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      console.log("Refetching trades...");
+      refetchTrades();
+      console.log("Refetched trades.", tradesData);
+    }, 100000 * 60); //100 minutes
+    return () => clearInterval(interval);
+  }, [refetchTrades]);
+
+  // Aggregate unique trader names and their related data
+  const shillerInfoArray: ShillerInfo[] = tradesData?.copyTrades?.reduce(
+    (uniqueTraders: ShillerInfo[], trade: ICopyTrade) => {
+      const existingTrader = uniqueTraders.find(
+        (trader) => trader.name === trade.trader.name
+      );
+
+      if (!existingTrader) {
+        uniqueTraders.push({
+          name: trade.trader.name,
+          profileImage: defaultPhoto,
+          traders: trade.trader.followers,
+          tableData: [
+            {
+              name: `${trade.user.firstName} ${trade.user.lastName}`,
+              calories: defaultAddress,
+              fat: trade.amount,
+              carbs: trade.leverage,
+              protein: trade.period,
+            },
+          ],
+        });
+      } else {
+        existingTrader.tableData.push({
+          name: `${trade.user.firstName} ${trade.user.lastName}`,
+          calories: defaultAddress,
+          fat: trade.amount,
+          carbs: trade.leverage,
+          protein: trade.period,
+        });
+      }
+
+      return uniqueTraders;
+    },
+    []
+  ) || [];
 
   return (
     <ShillerContainer>
       <ShillerWrapper>
         <ShillerContent>
           <ShillerTitle>Top Shillers</ShillerTitle>
+          {shillerInfoArray.length === 0 && (
+            <p>No shillers found. Maybe try adding some!</p>
+          )}
           {shillerInfoArray.map((shiller, index) => (
             <ShillerCard
               key={index}
@@ -220,16 +149,15 @@ const Shillers = () => {
                 />
                 <Box>
                   <ShillerName>{shiller.name}</ShillerName>
-                  <ShillerType>{shiller.type}</ShillerType>
+                  <ShillerType>{shiller.traders} traders</ShillerType>
                 </Box>
               </ShillerData>
-              <ShillerTrader>{shiller.traders}</ShillerTrader>
             </ShillerCard>
           ))}
         </ShillerContent>
         <ShillerTable>
           <ShillerTableContent>
-            <TableTitle>Traders</TableTitle>
+            <TableTitle>Trades</TableTitle>
             <TableBtn>Invest</TableBtn>
           </ShillerTableContent>
           <Box
@@ -240,7 +168,6 @@ const Shillers = () => {
               display: "flex",
               flexDirection: "column",
               flex: 1,
-            //   scrollbarWidth: "thin",
               scrollbarColor: "#232329",
               "&::-webkit-scrollbar": {
                 width: "0",
@@ -337,9 +264,9 @@ const Shillers = () => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {selectedShiller.tableData.map((row) => (
+                      {selectedShiller.tableData.map((row, index) => (
                         <TableRow
-                          key={row.name}
+                          key={index}
                           sx={{
                             "&:last-child td, &:last-child th": {
                               borderBottom: "none",
@@ -361,7 +288,7 @@ const Shillers = () => {
                             }}
                           >
                             <Image
-                              src="/Profile2.png"
+                              src={defaultPhoto}
                               height={30}
                               width={30}
                               alt=""
