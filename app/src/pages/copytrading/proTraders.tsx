@@ -26,8 +26,6 @@ import { useRouter } from "next/navigation";
 import { useQuery } from "@apollo/client";
 import CopyTraderModal from "@/components/modals/copyTraderModal";
 import { FlexColumnItems } from "@/styles/account-styles";
-import toast from "react-hot-toast";
-import { useAuth } from "@/context/AuthProvider";
 import Cookies from "js-cookie";
 import OtpModal from "@/components/modals/otpModal";
 
@@ -140,7 +138,7 @@ const ProTraders = () => {
   const handleCopyClick = (trader) => {
     if (!user_id) {
       setTraderToCopy(trader);
-      setOpen(true); // Open the OTP modal
+      setOpen(true);
       return;
     }
 
