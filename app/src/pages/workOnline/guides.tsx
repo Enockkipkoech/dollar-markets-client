@@ -27,6 +27,7 @@ import {
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
+import AroundWeb from "@/components/workOnline/AroundWeb";
 // TODO:creating interface for the data belo
 interface GuideData {
   title: string;
@@ -284,6 +285,7 @@ const Guides = () => {
               </GuidesCard>
             ))}
           </GuidesContentContainer>
+
           <Box
             sx={{
               width: "100%",
@@ -349,6 +351,7 @@ const Guides = () => {
               ))}
             </Container>
           </OnlineWorkWrapper>
+          <AroundWeb />
 
           {/* <GuideCardContainer>
             <Image
