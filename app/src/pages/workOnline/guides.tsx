@@ -261,6 +261,65 @@ const Guides = () => {
       ],
       photo:
         "https://images.unsplash.com/photo-1520375300877-3500f50d069e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTM4fHxyZW1vdGUlMjBqb2JzfGVufDB8fDB8fHww"
+    },
+    {
+      link: "https://remotive.com/",
+      name: "Remotive",
+      description: "Fully vetted remote job opportunities",
+      categoriesIncluded: [
+        // "Software Development",
+        // "Design",
+        // "Project Management",
+        "DevOps",
+        "Writing",
+        "Finance",
+        "Marketing"
+      ],
+      photo:
+        "https://plus.unsplash.com/premium_photo-1681494058921-3801569d7a92?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQxfHxyZW1vdGUlMjBqb2JzfGVufDB8fDB8fHww"
+    },
+    {
+      link: "https://remotewoman.com/",
+      name: "Remote woman",
+      description: "The best female friendly remote jobs",
+      categoriesIncluded: [
+        // "Marketing",
+        // "Developer",
+        // "Design",
+        "Product",
+        "Sales",
+        "Support"
+      ],
+      photo:
+        "https://plus.unsplash.com/premium_photo-1682145733761-3377894191d6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTg1fHxyZW1vdGUlMjBqb2JzfGVufDB8fDB8fHww"
+    },
+    {
+      link: "https://remoteok.com/",
+      name: "Remote Ok",
+      description: "The no 1 remote job board",
+      categoriesIncluded: [
+        "Engineer",
+        "Developer",
+        "Operations",
+        // "Writing",
+        // "Finance"
+      ],
+      photo:
+        "https://plus.unsplash.com/premium_photo-1663039980809-1eed880ca36e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjAxfHxyZW1vdGUlMjBqb2JzfGVufDB8fDB8fHww"
+    },
+    {
+      link: "https://www.toptal.com/",
+      name: "Toptal",
+      description: "Community of Experts",
+      categoriesIncluded: [
+        "Developers",
+        "Designers",
+        "Finance",
+        // "Project Management",
+        // "Marketing"
+      ],
+      photo:
+        "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8b25saW5lJTIwd29ya2luZ3xlbnwwfHwwfHx8MA%3D%3D"
     }
   ];
 
