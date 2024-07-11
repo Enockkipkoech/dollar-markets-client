@@ -140,11 +140,11 @@ export const Blogscard = styled(Box)(() => ({
   minWidth: "167px",
   height: "183px",
   display: "flex",
-  alignItems: "center",
+  alignItems: "flex-start",
   flexDirection: "column",
   background: "#212126",
   borderRadius: "8px",
-  padding: "0 0 0 4px",
+  padding: "0 0 0 10px",
   
 
   ".title": {
@@ -167,4 +167,9 @@ export const Blogscard = styled(Box)(() => ({
     fontWeight: "400",
     color: "#575B66",
   },
+  ".desc":{
+    fontSize: "12px",
+    fontWeight: "400",
+    color: "#FFFFFF",
+  }
 }));
