@@ -263,6 +263,7 @@ export const SelectedEmoji = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   borderRadius: "20px",
+  border: "1px solid red"
 }));
 
 export const TypeNum = styled(Typography)(() => ({

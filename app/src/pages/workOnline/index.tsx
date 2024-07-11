@@ -4,6 +4,7 @@ import Learn from "@/components/workOnline/Learn";
 import LiveNews from "@/components/workOnline/liveNews";
 import Mentors from "@/components/workOnline/Mentors";
 import MoneyBlogs from "@/components/workOnline/MoneyBlogs";
+import NewsCollection from "@/components/workOnline/newsCollection";
 import OnlineWork from "@/components/workOnline/OnlineWork";
 import TrendingSingle from "@/components/workOnline/trendingSingle";
 import React from "react";
@@ -14,10 +15,12 @@ const WorkOnline = () => {
         <LiveNews />
         <MoneyBlogs />
         <OnlineWork />
-        <Mentors/>
+        <Mentors />
         <Learn />
         <TrendingSingle />
         <AroundWeb />
+        <NewsCollection />
+
         {/* <TrendingNews /> */}
         {/* <MakeMoney /> */}
         {/* <NewsCollection /> */}

@@ -6,8 +6,8 @@ export const GuideContainer = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  flexDirection:"column",
-  gap:"15px"
+  flexDirection: 'column',
+  gap: '15px',
 }))
 
 export const GuideWrapper = styled(Box)(() => ({
@@ -73,7 +73,7 @@ export const GuideCardContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   background: '#18181C',
-  padding:"4px",
+  padding: '4px',
   gap: '5px',
   // padding: '15px 19px 10px 0',
   borderRadius: '8px',
@@ -105,12 +105,12 @@ export const GuideCardContainer = styled(Box)(() => ({
     fontWeight: '400',
     color: '#575B66',
   },
-  ".contenttxt":{
-    width:"178px",
+  '.contenttxt': {
+    width: '178px',
     fontSize: '12px',
     fontWeight: '400',
     color: '#FFFFFF',
-  }
+  },
 }))
 
 export const GdCardImg = styled(Box)(() => ({
@@ -146,6 +146,12 @@ export const GuidesFlex = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'space-between',
   width: '100%',
+
+  ".jobstxt":{
+    color:"#575B66",
+    fontWeight: 400,
+    fontSize: '12px',
+  }
 }))
 
 export const GuidesButton = styled(Box)(() => ({
@@ -164,7 +170,16 @@ export const GuidesButton = styled(Box)(() => ({
     color: '#FFFFFF',
   },
 }))
-
+export const GuidesSButton = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  padding: '4px 6px',
+  fontWeight: '400',
+  fontSize: '12px',
+  color: '#575B66',
+  background: '#232329',
+  borderRadius:"3px"
+}))
 export const GuidesSingleCard = styled(Box)(() => ({
   minWidth: '345px',
   minHeight: '260px',
@@ -185,12 +200,12 @@ export const GuidesSingleCard = styled(Box)(() => ({
     color: '#FFFFFF',
     lineHeight: '20px',
   },
-  ".text":{
-    fontWeight: "400",
+  '.text': {
+    fontWeight: '400',
     fontSize: '12px',
     color: '#FFFFFF',
     lineHeight: '20px',
-  }
+  },
 }))
 
 export const CardImg = styled(Box)(() => ({
@@ -207,11 +222,10 @@ export const CardImg = styled(Box)(() => ({
   },
 }))
 
-
 export const MentorsButton = styled(Box)(() => ({
   display: 'flex',
-  width:"255px",
-  height:"50px",
+  width: '255px',
+  height: '50px',
   alignItems: 'center',
   justifyContent: 'center',
   gap: '8px',
@@ -219,7 +233,7 @@ export const MentorsButton = styled(Box)(() => ({
   padding: '10px 18px',
   borderRadius: '8px',
   cursor: 'pointer',
-  background:"#D6FC3E",
+  background: '#D6FC3E',
   '.text': {
     fontWeight: 700,
     fontSize: '14px',
