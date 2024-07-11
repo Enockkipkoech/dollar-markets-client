@@ -1,7 +1,8 @@
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import OptOutModal from "@/components/modals/optOutModal";
 import { useAuth } from "@/context/AuthProvider";
-import { GET_FIAT_WALLET_QUERY, WALLET_BALANCE } from "@/queries/payment";
+import { WALLET_BALANCE } from "@/queries/payment";
 import { RedButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -21,7 +22,6 @@ import { useQuery } from "@apollo/client";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
 // import TextLoop from "react-text-loop";
 
 const ReceiptTrade = () => {
@@ -72,7 +72,7 @@ const ReceiptTrade = () => {
         setTimeRemaining((prevTime) => {
           if (prevTime <= 0) {
             clearInterval(timer);
-            setShowRedButton(true); // Only show the button when countdown finishes
+            setShowRedButton(true);
             localStorage.removeItem("countdownTime");
             return 0;
           }
@@ -87,7 +87,6 @@ const ReceiptTrade = () => {
       setShowRedButton(false); // Initially hide the button if there's no countdown
     }
   }, [lockPeriodInSeconds]);
-  // Function to format the time remaining into days, hours, minutes, and seconds
   const formatTime = (seconds) => {
     if (seconds <= 0) {
       return "Expired";
@@ -119,7 +118,7 @@ const ReceiptTrade = () => {
         sx={{
           position: "relative",
           height: "100%",
-          padding: "0 0 2rem 0",
+          padding: "1.2rem 0 2rem 0",
         }}
       >
         <ProTraderCard>
@@ -141,17 +140,6 @@ const ReceiptTrade = () => {
                 <FlexRowItems>
                   <ProSubTitle>{user?.username || "Max"}</ProSubTitle>
                 </FlexRowItems>
-                <CardValue>
-                  <Box
-                    sx={{
-                      color: "#575B66",
-                      fontWeight: 400,
-                      fontSize: "12px",
-                    }}
-                  >
-                    9&#xa0;Followers
-                  </Box>{" "}
-                </CardValue>
               </FlexColumnItems>
             </FlexRowItems>
 
@@ -163,7 +151,9 @@ const ReceiptTrade = () => {
                 fontFamily: "DM Sans",
               }}
             >
-              <ProSubTitle sx={{ justifyContent: "flex-end" }}>AUM</ProSubTitle>
+              <ProSubTitle sx={{ justifyContent: "flex-end" }}>
+                My Assets
+              </ProSubTitle>
               <Box
                 sx={{
                   color: "#575B66",
@@ -172,7 +162,7 @@ const ReceiptTrade = () => {
                   fontFamily: "DM Sans",
                 }}
               >
-                {walletBalance?.fiatWallet?.balance} USD
+                {walletBalance?.fiatWallet?.balance || 0.0} USD
               </Box>
             </FlexRowItems>
           </Box>
@@ -182,6 +172,8 @@ const ReceiptTrade = () => {
             display: "flex",
             justifyContent: "space-between",
             width: "100%",
+            mt: "1.8rem",
+            mb: "1rem"
           }}
         >
           <Box
@@ -255,9 +247,20 @@ const ReceiptTrade = () => {
               alignItems: "center",
             }}
           >
-            <GraphRate>
+            <GraphRate
+              sx={{
+                display: "flex",
+                fontWeight: 700,
+                fontSize: "16px",
+                padding: "2px 3px",
+                color: "#28A470",
+                fontFamily: "DM Sans",
+                alignItems: "flex-start",
+                justifyContent: "flex-start",
+              }}
+            >
               <GraphValues>
-                <GraphValue>Returns</GraphValue>
+                <GraphValue>Gain/Loss</GraphValue>
                 <FlexColumnItems>
                   <select
                     id="select-items"
@@ -274,25 +277,24 @@ const ReceiptTrade = () => {
                       justifyContent: "center",
                       alignItems: "flex-start",
                       background: "#232329",
+                      fontFamily: "DM Sans",
                     }}
                   >
-                    <option value="" disabled id="options">
+                    <option value="90 days" disabled id="options">
                       90 days
                     </option>
-                    <option value="1x" id="options">
-                      1x
+                    <option value="60 days" id="options">
+                      60 days
                     </option>
-                    <option value="3x" id="options">
-                      3x
-                    </option>
-                    <option value="5x" id="options">
-                      5x
+                    <option value="30 days" id="options">
+                      30 days
                     </option>
                   </select>
                 </FlexColumnItems>
               </GraphValues>
               <Box
                 sx={{
+                  display: "flex",
                   fontWeight: 700,
                   fontSize: "16px",
                   padding: "2px 3px",
@@ -309,7 +311,7 @@ const ReceiptTrade = () => {
                 <Box
                   sx={{ color: "#575B66", fontWeight: 400, fontSize: "12px" }}
                 >
-                  Unrealized PNL
+                  Unrealized Profit/Loss
                 </Box>{" "}
               </CardValue>
               <span
@@ -396,12 +398,20 @@ const ReceiptTrade = () => {
             <Box>
               <FlexRowItems
                 sx={{
-                  justifyContent: "space-between",
-                  mt: "20px",
+                  justifyContent: "center",
+                  mt: "3rem",
                   alignItems: "center",
                 }}
               >
-                <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-start" }}>
+                <FlexColumnItems
+                  sx={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                  }}
+                >
                   <CardValue>
                     <Box
                       sx={{
@@ -419,34 +429,11 @@ const ReceiptTrade = () => {
                       fontSize: "12px",
                       color: "#575B66",
                       background: "#232329",
-                      padding: "6px 4px 6px 4px",
+                      padding: "6px",
                       borderRadius: "3px",
                     }}
                   >
                     {formatTime(timeRemaining)}
-                  </span>
-                </FlexColumnItems>
-
-                <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
-                  <CardValue>
-                    <Box
-                      sx={{
-                        color: "#575B66",
-                        fontWeight: 400,
-                        fontSize: "12px",
-                      }}
-                    >
-                      Return (%)
-                    </Box>{" "}
-                  </CardValue>
-                  <span
-                    style={{
-                      fontWeight: "700",
-                      fontSize: "12px",
-                      color: "#28A470",
-                    }}
-                  >
-                    10
                   </span>
                 </FlexColumnItems>
               </FlexRowItems>
