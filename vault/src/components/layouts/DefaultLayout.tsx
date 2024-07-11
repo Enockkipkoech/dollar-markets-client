@@ -6,6 +6,7 @@ import BottomNavBar from "./BottomNavBar";
 import TradingCards from "../copyTrading/TradingCards";
 import Shillers from "../copyTrading/Shillers";
 import IP2P from "../ip2p/IP2P";
+import ComingSoon from "../comingSoon/ComingSoon";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -36,14 +37,19 @@ const ContentArea = styled(Box)(() => ({
 }));
 
 const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
-  const [selectedMenuItem, setSelectedMenuItem] = useState<string>("Dashboard");
+  const [selectedMenuItem, setSelectedMenuItem] =
+    useState<string>("Copy Trading");
 
   const renderContent = () => {
     switch (selectedMenuItem) {
-      case "Dashboard":
-        return <Box sx={{ color: "#fff" }}>Dashboard Content</Box>;
-      case "Strategies":
-        return <Box sx={{ color: "#fff" }}>Strategies Content</Box>;
+      // case "Dashboard":
+      //   return (
+      //     <Box sx={{ color: "#fff" }}>
+      //       <ComingSoon />
+      //     </Box>
+      //   );
+      // case "Strategies":
+      //   return <Box sx={{ color: "#fff" }}>Strategies Content</Box>;
       case "Copy Trading":
         return (
           <Box
@@ -52,14 +58,30 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
               display: "flex",
               flexDirection: "column",
               gap: "3rem",
+              height: "100%",
+              overflow: "auto",
+              scrollbarWidth: "thin",
+              scrollbarColor: "#232329",
+              "&::-webkit-scrollbar": {
+                width: "0",
+                backgroundColor: "#2C2E33",
+                borderRadius: "4px",
+              },
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: "#232329",
+                borderRadius: "3px",
+                "&:hover": {
+                  backgroundColor: "#81C784",
+                },
+              },
             }}
           >
             <TradingCards />
             <Shillers />
           </Box>
         );
-      case "Notifications":
-        return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
+      // case "Notifications":
+      //   return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
       case "iP2P":
         return (
           <Box
@@ -74,10 +96,10 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             <IP2P />
           </Box>
         );
-      case "Settings":
-        return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
-      default:
-        return <Box sx={{ color: "#fff" }}>Default Content</Box>;
+      // case "Settings":
+      //   return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
+      // default:
+      //   return <Box sx={{ color: "#fff" }}>Default Content</Box>;
     }
   };
 
