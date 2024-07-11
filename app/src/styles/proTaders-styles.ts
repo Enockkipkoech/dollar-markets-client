@@ -51,13 +51,8 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
-  // justifyContent: "center",
-  // alignItems: "center",
   borderRadius: "8px",
   overflow: "hidden",
-  // width: 50,
-  // height: 50,
-  // background: "rgba(255, 203, 102, 0.15)",
 }));
 
 export const CardSubSection = styled(Box)(() => ({
@@ -70,7 +65,7 @@ export const ProSubTitle = styled(Box)(() => ({
   display: "flex",
   fontFamily: "DM Sans",
   fontSize: "16px",
-  fontWeight: "600",
+  fontWeight: "400",
   lineHeight: "20.83px",
   letterSpacing: "-2%",
   color: "#fff",
@@ -119,6 +114,7 @@ export const GraphRate = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   gap: "8px",
+  alignItems: "flex-end"
 }));
 
 export const GraphData = styled(Box)(() => ({
