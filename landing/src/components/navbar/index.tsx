@@ -15,7 +15,6 @@ import MenuIcon from "@mui/icons-material/Menu";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import HomeIcon from "@mui/icons-material/Home";
 import LaunchComponent from "./launch";
-import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import CallIcon from "@mui/icons-material/Call";
 import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import InfoIcon from "@mui/icons-material/Info";
@@ -46,6 +45,7 @@ const Navbar = () => {
           </IconButton>
         </Box>
       </SharedNavWrapper>
+      
       <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
       <Toolbar sx={{ justifyContent: "flex-end", backgroundColor: "#212126", }}>
           <IconButton onClick={toggleDrawer}>
