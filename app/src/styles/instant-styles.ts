@@ -356,7 +356,7 @@ export const GetListedBtn = styled(Button)(() => ({
 export const PriceTypeContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  padding: "20px",
+  padding: "20px 20px 30px 20px",
   background: "#18181C",
   marginTop: "20px",
   borderRadius: "8px",

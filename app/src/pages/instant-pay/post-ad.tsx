@@ -15,6 +15,7 @@ import React, { useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { BlueButton } from "@/styles/Buttons";
+import Ip2pPostAdModal from "@/components/modals/ip2p-postAd-modal";
 
 const PostAd = () => {
   const [tab, setTab] = useState("Buy");
@@ -23,6 +24,12 @@ const PostAd = () => {
   const [mpesaChecked, setMpesaChecked] = useState(false);
   const [cardChecked, setCardChecked] = useState(false);
   const [bothChecked, setBothChecked] = useState(false);
+  const [IsConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
+  //Ip2pPostAdModal
+
+  const toggleConfirmationModal = () => {
+    setConfirmationModalOpen((prev) => !prev);
+  };
 
   // Function to handle increment
   const handleIncrement = () => {
@@ -186,8 +193,12 @@ const PostAd = () => {
             <span>Both</span>
             <StyledCheckBox checked={bothChecked} />
           </CheckBoxesContainer>
+          <BlueButton onClick={toggleConfirmationModal}>Continue</BlueButton>
         </PriceTypeContainer>
-        <BlueButton>Continue</BlueButton>
+
+        {IsConfirmationModalOpen && (
+          <Ip2pPostAdModal onClose={toggleConfirmationModal} />
+        )}
       </AuthRequireWrapper>
     </DefaultLayout>
   );
