@@ -103,7 +103,6 @@ const emojiList = [
 
 const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(23);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedEmojis, setSelectedEmojis] = useState<Emoji[][]>(
