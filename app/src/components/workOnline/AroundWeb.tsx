@@ -86,7 +86,6 @@ const AroundWeb = () => {
           {isPlaying ? <PauseIcon /> : <PlayArrowIcon />}
         </IconButton>
       </Box>
-      <NewsCollection />
     </Box>
   );
 };

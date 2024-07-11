@@ -4,7 +4,7 @@ import {
   OnlineWorkContainer,
   OnlineWorkWrapper
 } from "@/styles/OnlineWork-styles";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Container } from "../mmcCard/CommonCard";
 import { Box } from "@mui/material";
 import Image from "next/image";
@@ -12,6 +12,8 @@ import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
 import SocialMediaFeed from "../feedCard/socialMediaFeed";
 import { useRouter } from "next/router";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 interface BlogsItem {
   icon: string;
@@ -71,6 +73,27 @@ export const newsData: BlogsItem[] = [
 ];
 
 const MoneyBlogs = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const nextSlide = () => {
+    setCurrentSlide((prevSlide) =>
+      prevSlide === newsData.length - 1 ? 0 : prevSlide + 1
+    );
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prevSlide) =>
+      prevSlide === 0 ? newsData.length - 1 : prevSlide - 1
+    );
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 4500);
+    return () => clearInterval(interval);
+  }, []);
+
   const router = useRouter();
   return (
     <OnlineWorkContainer sx={{ marginTop: "15px" }}>
@@ -143,6 +166,71 @@ const MoneyBlogs = () => {
             </Blogscard>
           ))}
         </Container>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: "0 10px 15px 10px",
+            width: "100%"
+          }}
+        >
+          <Box sx={{ display: "flex", gap: "10px" }}>
+            <Box
+              sx={{
+                borderRadius: "50%",
+                padding: "1px 4px",
+                background: "grey",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                cursor: "pointer",
+                width: 32,
+                height: 32
+              }}
+              onClick={prevSlide}
+            >
+              <ChevronLeftIcon sx={{ height: "20px", width: "20px" }} />
+            </Box>
+            <Box
+              sx={{
+                borderRadius: "50%",
+                padding: "1px 4px",
+                background: "grey",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                cursor: "pointer",
+                width: 32,
+                height: 32
+              }}
+              onClick={nextSlide}
+            >
+              <ChevronRightIcon sx={{ height: "20px", width: "20px" }} />
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "5px"
+            }}
+          >
+            {newsData.map((_, index) => (
+              <Box
+                key={index}
+                sx={{
+                  borderRadius: index === currentSlide ? "15px" : "50%",
+                  background: "grey",
+                  height: "7px",
+                  width: index === currentSlide ? "30px" : "7px",
+                  transition: "width 0.6s"
+                }}
+              ></Box>
+            ))}
+          </Box>
+        </Box>
       </OnlineWorkWrapper>
     </OnlineWorkContainer>
   );

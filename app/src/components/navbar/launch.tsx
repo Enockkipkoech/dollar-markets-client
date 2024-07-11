@@ -25,7 +25,7 @@ const SharedNavWrapper = styled(Box)(() => ({
   },
 }));
 
-const NavbarLogo = styled(Box)(() => ({
+export const NavbarLogo = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   gap: "10px",
