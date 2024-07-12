@@ -22,7 +22,7 @@ export const CardWhiteTypo = styled(Typography)({
   fontSize: "12px",
   fontWeight: 500,
   color: "#fff",
-  fontFamily: "Roboto",
+  fontFamily: "DM Sans",
   lineHeight: "14.06px",
 });
 
@@ -30,7 +30,7 @@ export const BigWhiteTypo = styled(Typography)({
   fontSize: "18px",
   fontWeight: 600,
   color: "#fff",
-  fontFamily: "Roboto",
+  fontFamily: "DM Sans",
   lineHeight: "21.09px",
 });
 
@@ -65,13 +65,16 @@ export const RateAmount = styled(Typography)(({theme}) => ({
 }))
 export const RateTitle = styled(Typography)(({theme}) => ({
   color: theme.palette.primary.main,
-  width:"100%"
+  width:"100%",
+  fontFamily: "DM Sans"
 }))
 export const FormLabel = styled(Typography)(({theme}) => ({
   color: theme.palette.primary.main,
-  width:"100%"
+  width:"100%",
+  fontFamily: "DM Sans"
 }))
 export const PercentageText = styled(Typography)(({theme}) => ({
   color: theme.palette.success.main,
-  width:"100%"
+  width:"100%",
+  fontFamily: "DM Sans"
 }))
