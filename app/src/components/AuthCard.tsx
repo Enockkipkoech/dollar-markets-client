@@ -55,7 +55,7 @@ function AuthCard({title}: {title: string}) {
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "center",
-              mb:2
+              mb:2,
             }}
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
