@@ -149,9 +149,14 @@ const ProTraders = () => {
 
   const {
     loading: walletLoading,
+    error,
     data: wallet,
     refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY);
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    variables: {},
+  });
+
+  console.log("Balance tRADER", wallet?.fiatWallet?.balance);
 
   useEffect(() => {
     if (wallet && wallet.fiatWallet) {

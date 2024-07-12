@@ -24,6 +24,7 @@ export const WhiteButton = styled(Button)(({theme}) => ({
   fontWeight: 500,
   lineHeight: "14.06px",
   textTransform: "capitalize",
+  fontFamily: "DM Sans"
 }));
 
 export const RedButton = styled(Button)(() => ({
