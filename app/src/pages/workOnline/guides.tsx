@@ -51,6 +51,14 @@ interface dataprops {
   photo: string;
 }
 
+interface ResourceProps {
+  url: string;
+  title: string;
+  description: string;
+  photo: string;
+}
+
+
 const Guides = () => {
   const [value, setValue] = React.useState<number | null>(2);
   const router = useRouter();
@@ -77,26 +85,88 @@ const Guides = () => {
     }
   ];
 
-  const dataGuides: guideData[] = [
+
+const resourcesData: ResourceProps[] = [
     {
-      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
-      author: "Remote Intern Jobs",
-      time: "Online",
-      text: "Get access to remote jobs instantly",
-      link: "https://remoteinternjobs.com/",
-      image:
-        "https://images.pexels.com/photos/3961066/pexels-photo-3961066.jpeg?auto=compress&cs=tinysrgb&w=600"
+        url: "https://www.semantix.com/resources/blog/full-guide-how-to-transcribe",
+        title: "Transcription",
+        description: "How to transcribe audio to text",
+        photo: "https://s3.eu-north-1.amazonaws.com/semantix-com/content-images/Blog-content/_articleHeroBelow/Transcription-1920x860.jpg"
     },
     {
-      icon: "https://cdn01.alison-static.net/courses/5327/alison_courseware_intro_5327.jpg",
-      author: "AI jobs",
-      time: "Online",
-      text: "Jobs tailored to your skillset",
-      link: "https://alison.com/course/how-to-make-money-podcasting-with-anchor",
-      image:
-        "https://cdn01.alison-static.net/courses/4982/alison_courseware_intro_4982.jpg"
+        url: "https://www.transcriptioncertificationinstitute.org/blog/get-started-as-a-transcriptionist-guide-part-1",
+        title: "Transcription",
+        description: "How To Get Started As A Transcriptionist",
+        photo: "https://www.transcriptioncertificationinstitute.org/blog/Uploads/FeaturedImage/How-to-Become-a-Transcriptionist-from-Home_840.png"
+    },
+    {
+        url: "https://gotranscript.com/blog/how-to-write-a-transcript",
+        title: "Transcription",
+        description: "How to Write a Transcript",
+        photo: "https://media.istockphoto.com/id/1155670293/photo/transcription-text-on-sticky-notes-with-office-desk-concept.jpg?b=1&s=612x612&w=0&k=20&c=tPtpHe7ub3m9puisxVrUyDrgDErC9LMoOe0Y-GeFz6g="
+    },
+    {
+        url: "https://riverside.fm/blog/how-to-start-a-podcast",
+        title: "Podcast",
+        description: "Learn how to Start a Podcast",
+        photo: "https://s3.eu-north-1.amazonaws.com/semantix-com/content-images/Blog-content/_articleHeroBelow/Transcription-1920x860.jpg"
+    },
+    {
+        url: "https://www.bluehost.com/blog/how-to-start-a-podcast/?utm_campaign=dsa_blog_PPC&utm_source=googleads&utm_medium=genericsearch&utm_affiliate=bluehost_PPC&irpid=101&clickid=P61C101S570N0B5578A2D4499E0000V104&channelid=P61C101S570N0B5578A2D4499E0000V104&gad_source=1&gclid=Cj0KCQjwhb60BhClARIsABGGtw-_alohM6JkgJj_M7TsztXoPk94cBDBR8KIuQ63pBR4KTHYRx0_4dYaAigaEALw_wcB&gclsrc=aw.ds",
+        title: "Podcast",
+        description: "Steps To Starting A Podcast in 2024",
+        photo: "https://www.bluehost.com/blog/wp-content/smush-webp/2023/06/How-To-Start-a-Podcast-A-Complete-Guide-1024x576.png.webp"
+    },
+    {
+        url: "https://www.buzzsprout.com/blog/how-to-start-a-podcast?gad_source=1&gclid=Cj0KCQjwhb60BhClARIsABGGtw_9AQ1KHwE7RgaHcrj7qCGWv_glsrva9On3iEgoo_Y8LDmgMV1i3pgaAvxuEALw_wcB",
+        title: "Podcast",
+        description: "Launching a podcast",
+        photo: "https://images.prismic.io/buzzsprout%2F289c3fc3-68eb-4cf8-bf0d-25d5fa195415_podcast-sponsors.png?auto=compress,format"
+    },
+    {
+        url: "https://www.wix.com/blog/how-to-start-a-podcast?utm_source=google&utm_medium=cpc&utm_campaign=21355409421%5E161138661817%5Esearch%20-%20dsa&experiment_id=%5E%5E701645202202%5E&gad_source=1&gclid=Cj0KCQjwhb60BhClARIsABGGtw9ycuUfb0PZKx-HW92yhOyCnqhQ0wIj3PMnK4izdHpQcPMiJYI9UdQaAhKfEALw_wcB",
+        title: "Podcast",
+        description: "Everything you need to know to succeed",
+        photo: "https://static.wixstatic.com/media/c7e19c_15ac0c1bc5784ddc8249ca31bb301eff~mv2.jpg/v1/fill/w_740,h_423,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/c7e19c_15ac0c1bc5784ddc8249ca31bb301eff~mv2.jpg"
+    },
+    {
+        url: "https://elnacain.com/blog/make-a-living-writing/",
+        title: "Online Writing",
+        description: "How to Make a Living As an Online Writer",
+        photo: "https://elnacain.com/wp-content/uploads/2018/06/living-as-online-writer-1024x683.jpg"
+    },
+    {
+        url: "https://www.linkedin.com/pulse/online-article-writing-101-glassroot-beginners-guide-tali-victory/",
+        title: "Online Writing",
+        description: "Online Article Writing 101",
+        photo: "https://images.prismic.io/buzzsprout%2F289c3fc3-68eb-4cf8-bf0d-25d5fa195415_podcast-sponsors.png?auto=compress,format"
+    },
+    {
+        url: "https://intasend.com/online-businesses/proven-strategies-for-making-money-with-online-writing-jobs/",
+        title: "Online Writing",
+        description: "10 Proven Strategies for Making Money with Online Writing Jobs",
+        photo: "https://website-assets.intasend.com/images/online-writi.2e16d0ba.fill-700x500.format-webp-lossless.webp"
+    },
+    {
+        url: "https://www.indeed.com/career-advice/career-development/how-to-become-a-translator",
+        title: "Translation",
+        description: "How To Become a Translator(Steps, Duties and Salary)",
+        photo: "https://images.ctfassets.net/pdf29us7flmy/15oQ2JIYhydw5FFX89zhis/70dfc967bfe63b4ff37691963149d7fa/5.svg?w=720&q=100&fm=avif"
+    },
+    {
+        url: "https://bookmachine.org/2017/01/05/10-translating-tips-for-beginners/",
+        title: "Translation",
+        description: "10 translating tips for beginners",
+        photo: "https://images.pexels.com/photos/7014337/pexels-photo-7014337.jpeg?auto=compress&cs=tinysrgb&w=600"
+    },
+    {
+        url: "https://www.africanstorybook.org/documents/home/Translation.pdf",
+        title: "Translation",
+        description: "Translation Guide",
+        photo: "https://images.pexels.com/photos/4134791/pexels-photo-4134791.jpeg?auto=compress&cs=tinysrgb&w=600"
     }
-  ];
+];
+
 
   const data: dataprops[] = [
     {
@@ -359,14 +429,14 @@ const Guides = () => {
 
           <OnlineWorkWrapper>
             <Container>
-              {dataGuides.slice(0, 2).map((guides, index) => (
+              {resourcesData.map((guides, index) => (
                 <Blogscard
                   key={index}
                   onClick={() => {
-                    window.open(guides.link, "_blank", "noopener,noreferrer");
+                    window.open(guides.url, "_blank", "noopener,noreferrer");
                   }}
                 >
-                  <BlogsImgContainer bgImage={guides.image} />
+                  <BlogsImgContainer bgImage={guides.photo} />
                   <Box
                     sx={{
                       display: "flex",
@@ -376,27 +446,19 @@ const Guides = () => {
                     }}
                   >
                     <CategoryTitle>
-                      <Image
-                        src={guides.icon}
-                        height={15}
-                        width={15}
-                        alt="moreIcon"
-                        style={{ borderRadius: "50%" }}
-                      />
+                    
                       <Box>
-                        <span className="title">
-                          {guides.author.slice(0, 10) +
-                            (guides.author.length > 10 ? "..." : "")}
-                          &#8226;
-                          {guides.time}
+                        <span className="rtitle">
+                          {guides.title}
+                       
                         </span>
                       </Box>
                     </CategoryTitle>
-                    <span className="text">
-                      {guides.text.slice(0, 40) +
-                        (guides.text.length > 40 ? "..." : "")}
+                    <span className="desc">
+                      {guides.description.slice(0, 40) +
+                        (guides.description.length > 40 ? "..." : "")}
                     </span>
-                    <NewsSocials sx={{ marginTop: "5px" }}>
+                    {/* <NewsSocials sx={{ marginTop: "5px" }}>
                       <SocialMediaFeed
                         initialLikeCount={1}
                         initialShareCount={2}
@@ -404,7 +466,7 @@ const Guides = () => {
                         fontSize={10}
                         fontFamily="Arial"
                       />
-                    </NewsSocials>
+                    </NewsSocials> */}
                   </Box>
                 </Blogscard>
               ))}

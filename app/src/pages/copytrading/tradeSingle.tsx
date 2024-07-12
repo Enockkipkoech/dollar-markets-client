@@ -36,6 +36,8 @@ const TraderSingle = () => {
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
 
+  console.log("traderData", traderData);
+
   const shapeStyles = { bgcolor: "primary.main", width: 40, height: 40 };
   const shapeCircleStyles = { borderRadius: "50%" };
   const rectangle = <Box component="span" sx={shapeStyles} />;
@@ -105,12 +107,12 @@ const TraderSingle = () => {
           sx={{
             display: "flex",
             width: "100%",
-            justifyContent: "center",
-            alignItems: "center",
+            alignItems: "flex-start",
             fontSize: "18px",
-            fontWeight: "400",
-            paddingBottom: "1rem",
+            fontWeight: 400,
+            paddingBottom: "2rem",
             color: "#fff",
+            fontFamily: "DM Sans",
           }}
         >
           Copy Settings
@@ -130,7 +132,7 @@ const TraderSingle = () => {
                   loading="lazy"
                 />
               </CardProfile>
-              <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
+              <FlexColumnItems sx={{ gap: "3px", ml: "10px" }}>
                 <FlexRowItems>
                   <ProSubTitle>{traderData?.name}</ProSubTitle>
                   {isTraderCopied && (
@@ -158,18 +160,19 @@ const TraderSingle = () => {
 
             <FlexRowItems
               sx={{
+                display: "flex",
                 flexDirection: "column",
-                alignItems: "center",
-                gap: "5px",
+                alignItems: "flex-end",
+                gap: "3px",
               }}
             >
-              <ProSubTitle sx={{ justifyContent: "flex-end" }}>AUM</ProSubTitle>
+              <ProSubTitle sx={{}}>Total Vol. Traded</ProSubTitle>
               <Box
                 sx={{
                   color: "#575B66",
-                  fontWeight: 700,
+                  fontWeight: 400,
                   fontSize: "12px",
-                  fontFamily: "Montserrat",
+                  fontFamily: "DM Sans",
                 }}
               >
                 77,634.00 USD
@@ -177,36 +180,8 @@ const TraderSingle = () => {
             </FlexRowItems>
           </Box>
         </ProTraderCard>
-{/* 
-        <Box sx={{ display: "flex", justifyContent: "flex-start" }}>
-          <GraphRate
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <GraphValues>
-              <GraphValue>Volumes Traded</GraphValue>
-            </GraphValues>
-            <Box
-              sx={{
-                fontWeight: 700,
-                fontSize: "12px",
-                padding: "2px 3px",
-                color: "#28A470",
-                fontFamily: "DM Sans",
-              }}
-            >
-              -3.11%
-            </Box>
-          </GraphRate>
-        </Box> */}
-
         <TraderSinglePermance>
           <Box className="Perfomance">
-            {/* <h1>Perfomance</h1> */}
             <FlexRowItems
               sx={{
                 justifyContent: "space-between",
@@ -223,9 +198,10 @@ const TraderSingle = () => {
                     display: "flex",
                     lineHeight: "21px",
                     fontWeight: "400",
+                    fontFamily: "DM Sans",
                   }}
                 >
-                  Items to Copy
+                  Select Item to Copy
                 </label>
                 <select
                   id="select-items"
@@ -243,31 +219,34 @@ const TraderSingle = () => {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
-                    appearance: "none", // This removes the default dropdown arrow
-                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    appearance: "none",
+                    paddingRight: "30px",
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
                     backgroundRepeat: "no-repeat",
-                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
-                    backgroundColor: "#1E1E24", // Match background color to select background
+                    backgroundPosition: "right 8px top 50%",
+                    backgroundColor: "#1E1E24",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   <option value="crypto" id="options">
                     Crypto Currencies
                   </option>
+                  <option value="forex" id="options">
+                    Forex
+                  </option>
                 </select>
               </FlexColumnItems>
             </FlexRowItems>
-
             <FlexRowItems
               sx={{
                 justifyContent: "space-between",
-                mt: "20px",
+                mt: "2rem",
                 alignItems: "center",
               }}
             >
               <GraphRate>
                 <GraphValues>
-                  <GraphValue>Returns</GraphValue>
+                  <GraphValue>Gain/Loss</GraphValue>
                   <FlexColumnItems>
                     <select
                       id="select-items"
@@ -284,15 +263,16 @@ const TraderSingle = () => {
                         justifyContent: "center",
                         alignItems: "flex-start",
                         background: "#232329",
+                        fontFamily: "DM Sans",
                       }}
                     >
                       <option value="90 days" disabled id="options">
                         90 days
                       </option>
-                      <option value="1x" id="options">
+                      <option value="60 days" id="options">
                         60 days
                       </option>
-                      <option value="3x" id="options">
+                      <option value="30 days" id="options">
                         30 days
                       </option>
                     </select>
@@ -304,6 +284,7 @@ const TraderSingle = () => {
                     fontSize: "16px",
                     padding: "2px 3px",
                     color: "#28A470",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   +1,200(46.5%)
@@ -313,16 +294,22 @@ const TraderSingle = () => {
               <FlexColumnItems sx={{ gap: "5px", alignItems: "flex-end" }}>
                 <CardValue>
                   <Box
-                    sx={{ color: "#575B66", fontWeight: 400, fontSize: "12px" }}
+                    sx={{
+                      color: "#575B66",
+                      fontWeight: 400,
+                      fontSize: "12px",
+                      fontFamily: "DM Sans",
+                    }}
                   >
                     Win Rate
                   </Box>{" "}
                 </CardValue>
                 <span
                   style={{
-                    fontWeight: "700",
+                    fontWeight: 700,
                     fontSize: "12px",
                     color: "#28A470",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   87%
@@ -333,10 +320,10 @@ const TraderSingle = () => {
             <FlexRowItems
               sx={{
                 justifyContent: "center",
-                mt: "10px",
+                mt: "2rem",
                 width: "100%",
                 flexDirection: "column",
-                gap: "1rem",
+                gap: "1.6rem",
               }}
             >
               <FlexColumnItems>
@@ -349,6 +336,7 @@ const TraderSingle = () => {
                     display: "flex",
                     lineHeight: "21px",
                     fontWeight: "400",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   Select Desired Leverage
@@ -369,12 +357,13 @@ const TraderSingle = () => {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
-                    appearance: "none", // This removes the default dropdown arrow
-                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    appearance: "none",
+                    paddingRight: "30px",
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
                     backgroundRepeat: "no-repeat",
-                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
-                    backgroundColor: "#1E1E24", // Match background color to select background
+                    backgroundPosition: "right 8px top 50%",
+                    backgroundColor: "#1E1E24",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   <option value="1x" id="options">
@@ -399,6 +388,7 @@ const TraderSingle = () => {
                     display: "flex",
                     lineHeight: "21px",
                     fontWeight: "400",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   Select Lock Period
@@ -419,12 +409,13 @@ const TraderSingle = () => {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
-                    appearance: "none", // This removes the default dropdown arrow
-                    paddingRight: "30px", // Adjust padding to create space for custom arrow
+                    appearance: "none",
+                    paddingRight: "30px",
                     backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
                     backgroundRepeat: "no-repeat",
-                    backgroundPosition: "right 8px top 50%", // Adjust position of the arrow
-                    backgroundColor: "#1E1E24", // Match background color to select background
+                    backgroundPosition: "right 8px top 50%",
+                    backgroundColor: "#1E1E24",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   <option
@@ -467,6 +458,7 @@ const TraderSingle = () => {
                     display: "flex",
                     lineHeight: "21px",
                     fontWeight: "400",
+                    fontFamily: "DM Sans",
                   }}
                 >
                   Max. 300,000 USDT
@@ -490,6 +482,7 @@ const TraderSingle = () => {
                     justifyContent: "center",
                     alignItems: "flex-start",
                     width: "100%",
+                    fontFamily: "DM Sans",
                   }}
                 />
               </FlexColumnItems>
