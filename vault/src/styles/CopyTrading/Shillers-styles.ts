@@ -10,7 +10,6 @@ export const ShillerWrapper = styled(Box)(() => ({
   justifyContent: "space-between",
   width: "100%",
   gap: "4rem",
-  height: "auto"
 }));
 
 export const ShillerContent = styled(Box)(() => ({
@@ -69,11 +68,13 @@ export const ShillerTable = styled(Box)(() => ({
   flex: 2,
   gap: "2rem",
   borderRadius: "8px",
+  height: "50vh"
 }));
 
 export const ShillerTableContent = styled(Box)(() => ({
   display: "flex",
   justifyContent: "space-between",
+  alignItems: "center"
 }));
 
 export const TableTitle = styled(Typography)(() => ({
@@ -87,7 +88,7 @@ export const TableBtn = styled(Box)(() => ({
   borderRadius: "4px",
   padding: "10px 18px",
   fontFamily: "DM Sans",
-  fontSize: "15px",
+  fontSize: "18px",
   fontWeight: 400,
   cursor: "pointer",
 }));
