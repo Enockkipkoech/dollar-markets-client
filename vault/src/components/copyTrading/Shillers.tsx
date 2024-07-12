@@ -330,7 +330,6 @@ const Shillers = () => {
               display: "flex",
               flexDirection: "column",
               flex: 1,
-              //   scrollbarWidth: "thin",
               scrollbarColor: "#232329",
               "&::-webkit-scrollbar": {
                 width: "0",
@@ -462,7 +461,7 @@ const Shillers = () => {
                           <TableCell
                             align="center"
                             style={{
-                              color: "#6C7293",
+                              color: "#fff",
                               borderBottomColor: "#2C2E33",
                               fontFamily: "DM Sans",
                               fontWeight: "400",
