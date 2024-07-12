@@ -68,7 +68,7 @@ const Explore = () => {
     {
       title: "Withdraw",
       icon: WithDraw,
-      link: "/wallet/transfer",
+      link: "/wallet/withdraw",
     },
     {
       title: "Transfer",

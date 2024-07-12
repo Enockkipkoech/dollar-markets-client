@@ -1,7 +1,8 @@
 import { Button, styled } from "@mui/material";
 
-export const BlueButton = styled(Button)(({theme}) => ({
-  width: "97%",
+export const BlueButton = styled(Button)(({ theme }) => ({
+  maxWidth: "370px",
+  width: "100%",
   margin: "auto",
   marginTop: "20px",
   backgroundColor: theme.palette.secondary.main,
@@ -15,16 +16,19 @@ export const BlueButton = styled(Button)(({theme}) => ({
     backgroundColor: theme.palette.secondary.main,
     color: theme.palette.inputBackground.default,
   },
+  [theme.breakpoints.down("sm")]: {
+    width: "100%",
+  },
 }));
 
-export const WhiteButton = styled(Button)(({theme}) => ({
-  background:theme.palette.secondary.main,
+export const WhiteButton = styled(Button)(({ theme }) => ({
+  background: theme.palette.secondary.main,
   color: theme.palette.inputBackground.default,
   fontSize: "12px",
   fontWeight: 500,
   lineHeight: "14.06px",
   textTransform: "capitalize",
-  fontFamily: "DM Sans"
+  fontFamily: "DM Sans",
 }));
 
 export const RedButton = styled(Button)(() => ({

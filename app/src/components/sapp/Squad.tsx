@@ -76,8 +76,6 @@ const Squad = () => {
   const router = useRouter();
   const { squad: squadName, status } = router.query;
 
-  console.log("status", status);
-
   const handleTabClick = (tabLabel: string) => {
     setActiveTab(tabLabel);
   };
