@@ -109,7 +109,7 @@ const resourcesData: ResourceProps[] = [
         url: "https://riverside.fm/blog/how-to-start-a-podcast",
         title: "Podcast",
         description: "Learn how to Start a Podcast",
-        photo: "https://cdn.prod.website-files.com/5fac161927bf86485ba43fd0/6470607db5ddc9c102ef4a14_How-to-Start-a-Podcast-(1)-p-500.jpeg"
+        photo: "https://s3.eu-north-1.amazonaws.com/semantix-com/content-images/Blog-content/_articleHeroBelow/Transcription-1920x860.jpg"
     },
     {
         url: "https://www.bluehost.com/blog/how-to-start-a-podcast/?utm_campaign=dsa_blog_PPC&utm_source=googleads&utm_medium=genericsearch&utm_affiliate=bluehost_PPC&irpid=101&clickid=P61C101S570N0B5578A2D4499E0000V104&channelid=P61C101S570N0B5578A2D4499E0000V104&gad_source=1&gclid=Cj0KCQjwhb60BhClARIsABGGtw-_alohM6JkgJj_M7TsztXoPk94cBDBR8KIuQ63pBR4KTHYRx0_4dYaAigaEALw_wcB&gclsrc=aw.ds",
@@ -139,7 +139,7 @@ const resourcesData: ResourceProps[] = [
         url: "https://www.linkedin.com/pulse/online-article-writing-101-glassroot-beginners-guide-tali-victory/",
         title: "Online Writing",
         description: "Online Article Writing 101",
-        photo: "https://media.licdn.com/dms/image/C4D12AQHvuRFtIdKlDg/article-cover_image-shrink_720_1280/0/1594726273732?e=1726099200&v=beta&t=KF3verErwqgzulLKHGtguNpr4AHGaJ2CeOjOvkD2stU"
+        photo: "https://images.prismic.io/buzzsprout%2F289c3fc3-68eb-4cf8-bf0d-25d5fa195415_podcast-sponsors.png?auto=compress,format"
     },
     {
         url: "https://intasend.com/online-businesses/proven-strategies-for-making-money-with-online-writing-jobs/",
