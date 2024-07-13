@@ -391,6 +391,28 @@ export const ValueAddMinusBox = styled(Box)(() => ({
     color: "#575B66",
     width: "15px",
   },
+
+  input: {
+    background: "transparent",
+    textAlign: "center",
+    color: "#575B66",
+    fontFamily: "DM Sans",
+    fontSize: "16px",
+    border: "2px solid transparent",
+    "&:focus": {
+      border: "none",
+      outline: "none",
+    },
+  },
+
+  '& input[type="number"]::-webkit-outer-spin-button, & input[type="number"]::-webkit-inner-spin-button':
+    {
+      "-webkit-appearance": "none",
+      margin: 0,
+    },
+  '& input[type="number"]': {
+    "-moz-appearance": "textfield",
+  },
 }));
 
 export const CheckBoxesContainer = styled(Box)(() => ({
