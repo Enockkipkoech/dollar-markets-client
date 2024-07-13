@@ -4,29 +4,30 @@ import { InnerDrawer } from "@/styles/common-styles";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 
-interface OtpModalProps {
-  isOtpModalOpen: boolean;
+interface WithdrawModalProps {
+  isOpen: boolean;
   onClose: () => void;
-  Address: string;
+  onSubmit?: () => void; // Adjust this type according to your actual submission logic
+  modalTitle?: string; // Dynamically pass modal title
+  Address?: string;
   setAddress: React.Dispatch<React.SetStateAction<string>>;
-  Amount: string;
+  Amount?: string;
   setAmount: React.Dispatch<React.SetStateAction<string>>;
   ButtonTitle?: string;
-  ModalText?: string;
   AddressLabel?: string;
-  sendOtpText?: string;
   cancelText?: string;
 }
 
-const WithdrawModal: React.FC<OtpModalProps> = ({
-  isOtpModalOpen,
+const WithdrawModal: React.FC<WithdrawModalProps> = ({
+  isOpen,
   onClose,
+  onSubmit,
+  modalTitle,
   Address,
   setAddress,
   Amount,
   setAmount,
   ButtonTitle = "Continue",
-  ModalText,
   AddressLabel = "Address",
   cancelText = "Cancel",
 }) => {
@@ -34,7 +35,7 @@ const WithdrawModal: React.FC<OtpModalProps> = ({
 
   return (
     <>
-      {isOtpModalOpen && (
+      {isOpen && (
         <ClickAwayListener onClickAway={onClose}>
           <Box
             sx={{
@@ -69,10 +70,15 @@ const WithdrawModal: React.FC<OtpModalProps> = ({
                   fontSize: "1.2rem",
                 }}
               >
-                Withdraw
+                {modalTitle} {/* Render dynamic modal title */}
               </header>
               <Box
-                sx={{ display: "flex", flexDirection: "column", gap: "1rem", padding: "1rem 0" }}
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                  padding: "1rem 0",
+                }}
               >
                 <Box>
                   <label
@@ -83,7 +89,7 @@ const WithdrawModal: React.FC<OtpModalProps> = ({
                       paddingLeft: "3px",
                     }}
                   >
-                    {ModalText}
+                    {modalTitle}
                   </label>
                   <Box
                     sx={{
@@ -161,6 +167,7 @@ const WithdrawModal: React.FC<OtpModalProps> = ({
               </Box>
 
               <BlueButton
+                onClick={onSubmit} // Call onSubmit function on button click
                 sx={{
                   margin: "30px 0 5px 0",
                   color: "#000",
@@ -174,13 +181,13 @@ const WithdrawModal: React.FC<OtpModalProps> = ({
                 {ButtonTitle}
               </BlueButton>
               <BlueButton
+                onClick={onClose} // Close modal on cancel button click
                 sx={{
                   background: "transparent",
                   fontWeight: "400",
                   color: "#575B66",
                   fontFamily: "DM Sans",
                 }}
-                onClick={onClose}
               >
                 {cancelText}
               </BlueButton>

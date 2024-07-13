@@ -145,7 +145,7 @@ const Withdraw = () => {
         </Box>
 
         <WithdrawModal
-          isOtpModalOpen={isOtpModalOpen}
+          isOpen={isOtpModalOpen}
           onClose={handleCloseModal}
           Address={Address}
           setAddress={setAddress}
@@ -154,7 +154,7 @@ const Withdraw = () => {
           ButtonTitle="Continue"
           AddressLabel="0xr...wuy5"
           cancelText="Cancel"
-          ModalText="Wallet"
+          modalTitle="Wallet"
         />
       </DefaultLayout>
     </>
