@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   ShillerCard,
   ShillerContainer,
@@ -8,126 +8,229 @@ import {
   ShillerTable,
   ShillerTableContent,
   ShillerTitle,
+  ShillerTrader,
   ShillerType,
   ShillerWrapper,
   TableBtn,
   TableTitle,
 } from "@/styles/CopyTrading/Shillers-styles";
 import {
+  Badge,
   Box,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  Tabs,
 } from "@mui/material";
 import Image from "next/image";
-import { useQuery } from "@apollo/client";
-import { COPY_TRADES_QUERY, ICopyTrade } from "@/queries/copytrades";
+
+interface TableData {
+  name: string;
+  calories: string;
+  fat: string;
+  carbs: string;
+  protein: string;
+  status: "pending" | "ongoing" | "completed";
+}
 
 interface ShillerInfo {
   name: string;
+  type: string;
+  traders: string;
   profileImage: string;
-  traders: number;
-  tableData: {
-    name: string;
-    calories: string;
-    fat: number;
-    carbs: number;
-    protein: string;
-  }[];
+  tableData: TableData[];
 }
 
-const formatAddress = (address: string) => {
+const shillerInfoArray: ShillerInfo[] = [
+  {
+    name: "GVR",
+    type: "Crypto Trader",
+    traders: "4 Traders",
+    profileImage: "/Profile1.png",
+    tableData: [
+      {
+        name: "Jav Kirui",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "99,202",
+        carbs: "3x",
+        protein: "21 Days",
+        status: "pending",
+      },
+      {
+        name: "Michelle",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "120,898",
+        carbs: "2x",
+        protein: "21 Days",
+        status: "pending",
+      },
+      {
+        name: "Kimuzi",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "99,202",
+        carbs: "3x",
+        protein: "21 Days",
+        status: "ongoing",
+      },
+      {
+        name: "Allan",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "120,898",
+        carbs: "2x",
+        protein: "21 Days",
+        status: "ongoing",
+      },
+      {
+        name: "Oscar",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "99,202",
+        carbs: "3x",
+        protein: "21 Days",
+        status: "completed",
+      },
+      {
+        name: "GrandP'",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "120,898",
+        carbs: "2x",
+        protein: "21 Days",
+        status: "completed",
+      },
+      {
+        name: "Gamer",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "99,202",
+        carbs: "3x",
+        protein: "21 Days",
+        status: "completed",
+      },
+    ],
+  },
+  {
+    name: "Alice",
+    type: "Stock Trader",
+    traders: "5 Traders",
+    profileImage: "/Profile2.png",
+    tableData: [
+      {
+        name: "Trade 1",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "134,653",
+        carbs: "1x",
+        protein: "21 Days",
+        status: "ongoing",
+      },
+      {
+        name: "Trade 2",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "164,990",
+        carbs: "2x",
+        protein: "21 Days",
+        status: "ongoing",
+      },
+    ],
+  },
+  {
+    name: "Bob",
+    type: "Forex Trader",
+    traders: "3 Traders",
+    profileImage: "/Profile3.png",
+    tableData: [
+      {
+        name: "Trade 1",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "124,670",
+        carbs: "3x",
+        protein: "21 Days",
+        status: "completed",
+      },
+      {
+        name: "Trade 2",
+        calories: "0x32be343b94f860124dc4fee278fdcbd38c102d88",
+        fat: "100, 767",
+        carbs: "2x",
+        protein: "21 Days",
+        status: "pending",
+      },
+    ],
+  },
+];
+
+const formatAddress = (address: String) => {
   return address.length > 10
     ? `${address.substring(0, 4)}...${address.substring(address.length - 4)}`
     : address;
 };
 
-// TODO: Replace with real data when available
-const defaultAddress = "0x32be343b94f860124dc4fee278fdcbd38c102d88";
-const defaultPhoto = "/profilephoto.jpg";
-
 const Shillers = () => {
   const [selectedShiller, setSelectedShiller] = useState<ShillerInfo | null>(
-    null
+    shillerInfoArray[0]
   );
 
-  const {
-    loading: tradesLoading,
-    error: tradesError,
-    data: tradesData,
-    refetch: refetchTrades,
-  } = useQuery<{ copyTrades: ICopyTrade[] }>(COPY_TRADES_QUERY, {
-    variables: {},
-  });
+  const [selectedTab, setSelectedTab] = useState<number>(0);
 
-  // Log for debug purposes
-  useEffect(() => {
-    if (tradesLoading) {
-      console.log("Loading trades...");
-    } else if (tradesError) {
-      console.error("Error fetching trades:", tradesError);
-    } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData.copyTrades);
+  const handleTabChange = (index: number) => {
+    setSelectedTab(index);
+  };
+
+  const getFilteredTableData = () => {
+    if (!selectedShiller) return [];
+    switch (selectedTab) {
+      case 0:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "pending"
+        );
+      case 1:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "ongoing"
+        );
+      case 2:
+        return selectedShiller.tableData.filter(
+          (trade) => trade.status === "completed"
+        );
+      default:
+        return selectedShiller.tableData;
     }
-  }, [tradesLoading, tradesError, tradesData]);
+  };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      console.log("Refetching trades...");
-      refetchTrades();
-      console.log("Refetched trades.", tradesData);
-    }, 100000 * 60); //100 minutes
-    return () => clearInterval(interval);
-  }, [refetchTrades]);
+  const countTradesByStatus = (status: string) => {
+    return selectedShiller
+      ? selectedShiller.tableData.filter((trade) => trade.status === status)
+        .length
+      : 0;
+  };
 
-  // Aggregate unique trader names and their related data
-  const shillerInfoArray: ShillerInfo[] = tradesData?.copyTrades?.reduce(
-    (uniqueTraders: ShillerInfo[], trade: ICopyTrade) => {
-      const existingTrader = uniqueTraders.find(
-        (trader) => trader.name === trade.trader.name
-      );
+  const CustomBadge = ({ count }: { count: number }) => (
+    count > 0 ? (
+      <Box
+        sx={{
+          backgroundColor: "#212126",
+          color: "#6C7293",
+          borderRadius: "50%",
+          padding: "2px",
+          fontSize: "12px",
+          fontWeight: "bold",
+          display: "inline-block",
+          minWidth: "20px",
+          textAlign: "center",
+          marginBottom: "10px",
+        }}
+      >
+        {count}
+      </Box>
+    ) : null
+  );
 
-      if (!existingTrader) {
-        uniqueTraders.push({
-          name: trade.trader.name,
-          profileImage: defaultPhoto,
-          traders: trade.trader.followers,
-          tableData: [
-            {
-              name: `${trade.user.firstName} ${trade.user.lastName}`,
-              calories: defaultAddress,
-              fat: trade.amount,
-              carbs: trade.leverage,
-              protein: trade.period,
-            },
-          ],
-        });
-      } else {
-        existingTrader.tableData.push({
-          name: `${trade.user.firstName} ${trade.user.lastName}`,
-          calories: defaultAddress,
-          fat: trade.amount,
-          carbs: trade.leverage,
-          protein: trade.period,
-        });
-      }
-
-      return uniqueTraders;
-    },
-    []
-  ) || [];
 
   return (
     <ShillerContainer>
       <ShillerWrapper>
         <ShillerContent>
           <ShillerTitle>Top Shillers</ShillerTitle>
-          {shillerInfoArray.length === 0 && (
-            <p>No shillers found. Maybe try adding some!</p>
-          )}
           {shillerInfoArray.map((shiller, index) => (
             <ShillerCard
               key={index}
@@ -149,25 +252,85 @@ const Shillers = () => {
                 />
                 <Box>
                   <ShillerName>{shiller.name}</ShillerName>
-                  <ShillerType>{shiller.traders} traders</ShillerType>
+                  <ShillerType>{shiller.type}</ShillerType>
                 </Box>
               </ShillerData>
+              <ShillerTrader>{shiller.traders}</ShillerTrader>
             </ShillerCard>
           ))}
         </ShillerContent>
         <ShillerTable>
           <ShillerTableContent>
-            <TableTitle>Trades</TableTitle>
+            <TableTitle>Copy Trades</TableTitle>
             <TableBtn>Invest</TableBtn>
           </ShillerTableContent>
+          <Box sx={{ display: "flex" }}>
+            <Box
+              sx={{
+                display: "flex",
+                gap: "10px",
+              }}
+            >
+              <Box
+                onClick={() => handleTabChange(0)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 0 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Pending
+                <CustomBadge count={countTradesByStatus("pending")} />
+              </Box>
+              <Box
+                onClick={() => handleTabChange(1)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 1 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Ongoing
+                <CustomBadge count={countTradesByStatus("ongoing")} />
+              </Box>
+              <Box
+                onClick={() => handleTabChange(2)}
+                sx={{
+                  color: "#6C7293",
+                  borderBottom:
+                    selectedTab === 2 ? "2px solid #898EA9" : "none",
+                  fontFamily: "DM Sans",
+                  padding: "10px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Completed
+                <CustomBadge count={countTradesByStatus("completed")} />
+              </Box>
+            </Box>
+          </Box>
+
           <Box
             sx={{
               width: "100%",
               overflowY: "auto",
-              maxHeight: "43vh",
+              height: "auto",
               display: "flex",
               flexDirection: "column",
               flex: 1,
+              //   scrollbarWidth: "thin",
               scrollbarColor: "#232329",
               "&::-webkit-scrollbar": {
                 width: "0",
@@ -264,9 +427,9 @@ const Shillers = () => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {selectedShiller.tableData.map((row, index) => (
+                      {getFilteredTableData().map((row) => (
                         <TableRow
-                          key={index}
+                          key={row.name}
                           sx={{
                             "&:last-child td, &:last-child th": {
                               borderBottom: "none",
@@ -288,7 +451,7 @@ const Shillers = () => {
                             }}
                           >
                             <Image
-                              src={defaultPhoto}
+                              src="/Profile2.png"
                               height={30}
                               width={30}
                               alt=""

@@ -432,7 +432,7 @@ const IP2P = () => {
                             align="center"
                             scope="row"
                             style={{
-                              color: "#6C7293",
+                              color: "#fff",
                               borderBottomColor: "#2C2E33",
                               fontFamily: "DM Sans",
                               fontWeight: "400",
@@ -461,7 +461,7 @@ const IP2P = () => {
                           <TableCell
                             align="center"
                             style={{
-                              color: "#6C7293",
+                              color: "#fff",
                               borderBottomColor: "#2C2E33",
                               fontFamily: "DM Sans",
                               fontWeight: "400",

@@ -171,9 +171,10 @@ const ReceiptTrade = () => {
           sx={{
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "start",
             width: "100%",
             mt: "1.8rem",
-            mb: "1rem"
+            mb: "1rem",
           }}
         >
           <Box
@@ -206,37 +207,6 @@ const ReceiptTrade = () => {
               1
             </span>
           </Box>
-          <Box
-            sx={{
-              display: "flex",
-              gap: "5px",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span
-              style={{
-                fontWeight: "400",
-                fontSize: "12px",
-                color: "#575B66",
-                fontFamily: "DM Sans",
-              }}
-            >
-              Active Trades
-            </span>
-            <span
-              style={{
-                background: "#232329",
-                color: "#585858",
-                fontSize: "9px",
-                padding: "3px 1rem",
-                borderRadius: "3px",
-                fontFamily: "DM Sans",
-              }}
-            >
-              1 UNI/USDT
-            </span>
-          </Box>
         </Box>
 
         <Box>
@@ -244,7 +214,7 @@ const ReceiptTrade = () => {
             sx={{
               justifyContent: "space-between",
               mt: "20px",
-              alignItems: "center",
+              alignItems: "start",
             }}
           >
             <GraphRate
@@ -296,7 +266,7 @@ const ReceiptTrade = () => {
                 sx={{
                   display: "flex",
                   fontWeight: 700,
-                  fontSize: "16px",
+                  fontSize: "12px",
                   padding: "2px 3px",
                   color: "#28A470",
                   fontFamily: "DM Sans",
