@@ -258,12 +258,13 @@ export const StatsCard = styled(Box)(() => ({
 
 export const SelectedEmoji = styled(Box)(() => ({
   display: "flex",
+  flexWrap: "wrap",
   background: "#212126",
-  gap: "8px",
+  gap: "5px",
+  maxWidth: "200px",
   justifyContent: "center",
   alignItems: "center",
   borderRadius: "20px",
-  border: "1px solid red"
 }));
 
 export const TypeNum = styled(Typography)(() => ({

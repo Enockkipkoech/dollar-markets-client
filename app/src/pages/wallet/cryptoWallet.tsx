@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Typography, useTheme } from "@mui/material";
+import { Box, Grid, Modal, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import Buy from "../../../public/buy.svg";
 import Send from "../../../public/send.svg";
@@ -14,21 +14,31 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import WithdrawModal from "./withdrawModal";
 
 interface ExploreProps {
   title: string;
   icon: StaticImageData;
   link: string;
+  onClick: () => void;
 }
 
 const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+  const [Address, setAddress] = useState("");
+  const [Amount, setAmount] = useState("");
+  const [modalType, setModalType] = useState("");
+
   const router = useRouter();
   const theme = useTheme();
 
   const { user } = useAuth();
+
   const handleToggleAmountVisibility = () => {
     setHideAmounts(!hideAmounts);
   };
@@ -58,17 +68,20 @@ const CryptoWallet = () => {
     {
       title: "Send",
       icon: Send,
-      link: "#",
+      link: "",
+      onClick: () => handleOpenModal("send", "Send"),
     },
     {
       title: "Receive",
       icon: Receive,
-      link: "#",
+      link: "",
+      onClick: () => handleOpenModal("receive", "Receive"), 
     },
     {
       title: "Buy",
       icon: Buy,
       link: "#",
+      onClick: () => handleOpenModal("buy", "Buy"),
     },
   ];
 
@@ -200,6 +213,24 @@ const CryptoWallet = () => {
     );
   };
 
+  const handleOpenModal = (type: string, title: string) => {
+    setModalType(type); // Set modal type (Send or Receive)
+    setModalTitle(title); // Set modal title
+    setIsModalOpen(true); // Open modal
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false); // Close modal
+  };
+
+  const handleSend = () => {
+    handleCloseModal();
+  };
+
+  const handleReceive = () => {
+    handleCloseModal();
+  };
+
   return (
     <>
       <Box
@@ -230,7 +261,7 @@ const CryptoWallet = () => {
                 display: "flex",
                 justifyContent: "center",
               }}
-              onClick={() => router.push(item.link)}
+              onClick={item.onClick}
             >
               <Box
                 sx={{
@@ -368,6 +399,20 @@ const CryptoWallet = () => {
           })}
         </Box>
       </Box>
+
+      <WithdrawModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={modalType === "send" ? handleSend : handleReceive}
+        modalTitle={modalTitle}
+        Address={Address}
+        setAddress={setAddress}
+        Amount={Amount}
+        setAmount={setAmount}
+        ButtonTitle="Continue"
+        AddressLabel="0xr...wuy5"
+        cancelText="Cancel"
+      />
     </>
   );
 };

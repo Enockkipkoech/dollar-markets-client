@@ -492,7 +492,6 @@ const TraderSingle = () => {
               sx={{
                 position: "fixed",
                 bottom: "calc(57px + 10px)",
-                width: "90%",
                 left: "50%",
                 transform: "translateX(-50%)",
                 background: "#D6FC3E",
