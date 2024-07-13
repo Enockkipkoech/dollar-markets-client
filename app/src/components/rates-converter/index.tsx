@@ -266,8 +266,8 @@ const RatesCardComponent = () => {
           flexDirection: "row !important",
           overflowY: "hidden",
           overflowX: "auto",
-          scrollSnapType: "x mandatory", //
-          WebkitOverflowScrolling: "touch", //
+          scrollSnapType: "x mandatory", 
+          WebkitOverflowScrolling: "touch", 
           "&::-webkit-scrollbar": {
             display: "none",
           },
@@ -280,7 +280,7 @@ const RatesCardComponent = () => {
             sx={{
               justifyContent: "space-between",
               mt: "15px",
-              p: "0 20px",
+              p: "0 3px",
               width: "100%",
               alignItems:
                 Number(formattedCurrencyRateValue()).toFixed().length > 8
@@ -312,6 +312,7 @@ const RatesCardComponent = () => {
                           .toString().length > 8
                       ? "22px"
                       : "",
+                  fontFamily: "DM Sans",
                 }}
               >
                 <span className="span">{currency} </span>
@@ -356,6 +357,7 @@ const RatesCardComponent = () => {
                     ? "1px solid red"
                     : `1px solid ${theme.palette.inputBackground.default}`,
                 background: theme.palette.inputBackground.default,
+                fontFamily: "DM Sans",
               }}
             />
           </RatesInput>
@@ -391,6 +393,7 @@ const RatesCardComponent = () => {
               justifyContent: "space-between",
               mt: "15px",
               width: "100%",
+
             }}
           >
             <Box>

@@ -21,13 +21,16 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { name: "Dashboard", icon: "/svg/Dashboard.svg" },
-  { name: "Strategies", icon: "/svg/Strategies.svg" },
+  // { name: "Dashboard", icon: "/svg/Dashboard.svg" },
+  // { name: "Strategies", icon: "/svg/Strategies.svg" },
   { name: "Copy Trading", icon: "/svg/Vault.svg" },
   { name: "Notifications", icon: "/svg/Notify.svg" },
   { name: "iP2P", icon: "/svg/Notify.svg" },
   { name: "Withdraw", icon: "/svg/Setting.svg" },
   { name: "Settings", icon: "/svg/Setting.svg" },
+  // { name: "Notifications", icon: "/svg/Notify.svg" },
+  { name: "iP2P", icon: "/svg/iP2P.svg" },
+  // { name: "Settings", icon: "/svg/Setting.svg" },
 ];
 
 interface SideBarProps {
@@ -35,7 +38,7 @@ interface SideBarProps {
 }
 
 const SideBar: React.FC<SideBarProps> = ({ onMenuItemClick }) => {
-  const [activeItem, setActiveItem] = React.useState<string>("Vault");
+  const [activeItem, setActiveItem] = React.useState<string>("Copy Trading");
 
   const handleMenuItemClick = (menuItem: string) => {
     setActiveItem(menuItem);

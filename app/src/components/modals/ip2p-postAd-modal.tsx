@@ -40,11 +40,23 @@ const Ip2pPostAdModal: React.FC<Ip2pPostAdModalProps> = ({ onClose }) => {
         zIndex: 102,
         alignItems: "center",
         justifyContent: "center",
+
+        "@media (min-width: 600px)": {
+          width: "396px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        },
+        "@media (max-width: 599px)": {
+          width: "100vw",
+          left: "0",
+          transform: "none",
+        },
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
         <Box
           sx={{
+            position: "absolute",
             background: "#18181C",
             width: "90%",
             height: "auto",
