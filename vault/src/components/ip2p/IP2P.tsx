@@ -20,7 +20,9 @@ import {
   TableRow,
 } from "@mui/material";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useQuery } from "@apollo/client";
+import { ADVERTSIMENTS__QUERY } from "@/queries/ip2p";
 
 interface TableData {
   name: string;
@@ -119,6 +121,22 @@ const IP2P = () => {
 
     return { color, borderColor };
   };
+
+  const {
+    data: Ads,
+    refetch: refetchAds,
+    loading: isLoading,
+  } = useQuery(ADVERTSIMENTS__QUERY);
+
+  console.log(Ads);
+
+  //refetch after every 1 minute
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchAds();
+    }, 1000 * 60);
+    return () => clearInterval(interval);
+  }, [refetchAds]);
 
   return (
     <IP2PContainer>
@@ -259,9 +277,9 @@ const IP2P = () => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {tableData.map((row) => (
+                      {Ads?.ads.map((row: any, index: number) => (
                         <TableRow
-                          key={row.name}
+                          key={index}
                           sx={{
                             "&:last-child td, &:last-child th": {
                               borderBottom: "none",

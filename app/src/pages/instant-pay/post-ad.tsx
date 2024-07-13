@@ -11,17 +11,25 @@ import {
   ValueAddMinusBox,
 } from "@/styles/instant-styles";
 import { Box, IconButton } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { BlueButton } from "@/styles/Buttons";
 import Ip2pPostAdModal from "@/components/modals/ip2p-postAd-modal";
-import { useQuery } from "@apollo/client";
-import { GET_COINS } from "@/queries/ip2p";
+import { useMutation, useQuery } from "@apollo/client";
+import {
+  CREATE_AD_MUTATION,
+  GET_COINS,
+  PAYMENT_METHODS_QUERY,
+} from "@/queries/ip2p";
+import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
 
 const PostAd = () => {
   const [tab, setTab] = useState("Buy");
-  const [token, setTokens] = useState("");
+  const [asset, setAsset] = useState("");
+  const [fiat, setFiat] = useState("");
   const [mpesaChecked, setMpesaChecked] = useState(false);
   const [cardChecked, setCardChecked] = useState(false);
   const [bothChecked, setBothChecked] = useState(false);
@@ -31,18 +39,35 @@ const PostAd = () => {
   const [available, setAvailable] = useState<number>(0);
   const [rate, setRate] = useState<number>(0);
 
-  //Ip2pPostAdModal
+  // Example payment method IDs
+  const [MPESA_ID, setMPESA_ID] = useState("");
+  const [CARD_ID, setCARD_ID] = useState("");
 
+  //get cookies
+  const cookieToken = Cookies.get("token");
+  const decoded: any = cookieToken ? jwtDecode(cookieToken) : null;
+  const advertiserId = decoded ? decoded.id : null;
+
+  const { data: Coins, refetch: refetchCoins } = useQuery(GET_COINS);
+  const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
+    PAYMENT_METHODS_QUERY
+  );
+
+  //Ip2pPostAdModal
   const toggleConfirmationModal = () => {
     setConfirmationModalOpen((prev) => !prev);
   };
-
 
   // Function to handle MPESA checkbox click
   const handleMpesaClick = () => {
     const newMpesaChecked = !mpesaChecked;
     setMpesaChecked(newMpesaChecked);
     setBothChecked(newMpesaChecked && cardChecked);
+    //get mpesa_id payment method by M-PESA
+    const Mpesa = paymentData?.paymentMethods.find(
+      (item: { name: string }) => item.name === "M-PESA"
+    );
+    setMPESA_ID(Mpesa.id);
   };
 
   // Function to handle Card checkbox click
@@ -50,6 +75,12 @@ const PostAd = () => {
     const newCardChecked = !cardChecked;
     setCardChecked(newCardChecked);
     setBothChecked(newCardChecked && mpesaChecked);
+    //get card_id payment method by Card
+    const Card = paymentData?.paymentMethods.find(
+      (item: { name: string }) => item.name === "Card"
+    );
+    setCARD_ID(Card.id);
+    console.log(Card.id);
   };
 
   // Function to handle Both checkbox click
@@ -60,8 +91,84 @@ const PostAd = () => {
     setCardChecked(newBothChecked);
   };
 
-  const { data: availableCoins, loading: isCoinLoading } = useQuery(GET_COINS);
-  
+  //get single ad
+  const [createAd, {}] = useMutation(CREATE_AD_MUTATION);
+
+  // Define the type for payment method
+  type PaymentMethod = {
+    id: string;
+  };
+
+  const handleCreateAd = async () => {
+    try {
+      // Check if Asset and Fiat are selected
+      if (!asset && !fiat) {
+        toast.error("Please select Asset and Fiat Currency");
+        return;
+      } else if (!asset) {
+        toast.error("Please select Asset");
+        return;
+      } else if (!fiat) {
+        toast.error("Please select Fiat Currency");
+        return;
+      }
+
+      // Check if all fields are filled
+      if (!rate || !limit || !available) {
+        toast.error("Please fill all fields");
+        return;
+      }
+
+      // Check if at least one payment method is selected
+      if (!mpesaChecked && !cardChecked) {
+        toast.error("Please select a payment method");
+        return;
+      }
+
+      // Prepare payment methods
+      const paymentMethods: PaymentMethod[] = [];
+      if (mpesaChecked) {
+        paymentMethods.push({ id: MPESA_ID });
+      }
+      if (cardChecked) {
+        paymentMethods.push({ id: CARD_ID });
+      }
+
+      // Prepare data for the API call
+      const data = {
+        advertiserId,
+        available,
+        coinId: asset,
+        duration: 15,
+        fiatId: fiat,
+        limit,
+        paymentMethods: {
+          connect: paymentMethods,
+        },
+        price: rate,
+        side: tab,
+      };
+
+      // Make the API call
+      const res = await createAd({
+        variables: {
+          data,
+        },
+      });
+      console.log(res);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  //refetch after every 1 minute
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchPaymentMethods();
+      refetchCoins();
+    }, 1000 * 60);
+    return () => clearInterval(interval);
+  }, [refetchPaymentMethods, refetchCoins]);
 
   return (
     <DefaultLayout>
@@ -93,8 +200,8 @@ const PostAd = () => {
             >
               <label>Asset</label>
               <HandleSelectItems
-                selectItem={token}
-                setSelectItem={setTokens}
+                selectItem={asset}
+                setSelectItem={setAsset}
                 placeholder="Select Asset"
                 styles={{
                   background: "#1E1E24",
@@ -117,8 +224,8 @@ const PostAd = () => {
             >
               <label>Fiat</label>
               <HandleSelectItems
-                selectItem={token}
-                setSelectItem={setTokens}
+                selectItem={fiat}
+                setSelectItem={setFiat}
                 placeholder="Fiat Currency"
                 styles={{
                   background: "#1E1E24",
@@ -218,9 +325,9 @@ const PostAd = () => {
           </ValueAddMinusBox>
 
           {/* <label>Price: KES 500 - 2000</label> */}
-          <label style={{ margin: "10px 0 0 0" }}>
+          {/* <label style={{ margin: "10px 0 0 0" }}>
             Your Price: <span>KES 132.34</span>
-          </label>
+          </label> */}
           {/* <label>
             Highest Price: <span>KES 132.34</span>
           </label> */}
@@ -246,7 +353,14 @@ const PostAd = () => {
             <span>Both</span>
             <StyledCheckBox checked={bothChecked} />
           </CheckBoxesContainer>
-          <BlueButton onClick={toggleConfirmationModal}>Continue</BlueButton>
+          <BlueButton
+            onClick={() => {
+              toggleConfirmationModal();
+              handleCreateAd();
+            }}
+          >
+            Continue
+          </BlueButton>
         </PriceTypeContainer>
 
         {IsConfirmationModalOpen && (

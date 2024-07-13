@@ -87,6 +87,7 @@ export const ADVERTSIMENTS__QUERY = gql`
         createdAt
         updatedAt
       }
+      isApproved
     }
   }
 `;
@@ -294,6 +295,41 @@ export const NOTIFY_TRANSACTION = gql`
       note
       createdAt
       updatedAt
+    }
+  }
+`;
+
+export const CREATE_AD_MUTATION = gql`
+  mutation CreateAd($data: AdCreateInput!) {
+    createAd(data: $data) {
+      id
+      advertiser {
+        id
+        firstName
+        lastName
+      }
+      advertiserId
+      price
+      fiat {
+        id
+      }
+      fiatId
+      coin {
+        id
+      }
+      coinId
+      limit
+      available
+      side
+      paymentMethods {
+        id
+      }
+      duration
+      terms
+      isActive
+      createdAt
+      updatedAt
+      isApproved
     }
   }
 `;
