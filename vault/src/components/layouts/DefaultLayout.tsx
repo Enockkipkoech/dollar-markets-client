@@ -43,7 +43,7 @@ const ContentArea = styled(Box)<{ isBlurred: boolean }>(({ isBlurred }) => ({
   flexShrink: "0",
   height: "100%",
   transition: "filter 0.3s ease",
-  filter: isBlurred ? "blur(5px)" : "none",
+  // filter: isBlurred ? "blur(5px)" : "none",
 }));
 
 const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
@@ -74,7 +74,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: "1rem"
+        gap: "1rem",
       }}
     >
       <Typography
