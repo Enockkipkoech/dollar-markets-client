@@ -34,3 +34,15 @@ export const EXPLORE_TOKENS_QUERY = gql`
     }
   }
 `;
+
+export const CRYPTO_WALLET = gql`
+  query CryptoWallet {
+    myCryptoWallet {
+      address
+      symbol
+      decimals
+      balance
+      amountInUsd
+    }
+  }
+`;

@@ -130,14 +130,14 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     checkServiceWorker();
 
     // Event listener for when service worker becomes active
-    navigator.serviceWorker.addEventListener(
+    navigator.serviceWorker?.addEventListener(
       "controllerchange",
       checkServiceWorker
     );
 
     return () => {
       // Clean up event listener
-      navigator.serviceWorker.removeEventListener(
+      navigator.serviceWorker?.removeEventListener(
         "controllerchange",
         checkServiceWorker
       );
