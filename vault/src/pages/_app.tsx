@@ -29,7 +29,6 @@ export default function App({ Component, pageProps }: AppProps) {
           </ApolloProvider>
         </RainbowKitProvider>
       </QueryClientProvider>
-    </WagmiProvider>
-  );
+    </WagmiProvider >
+  )
 }
-
