@@ -40,10 +40,6 @@ const TopNavBar = () => {
           </SearchBoxContainer>
         </SearchBox>
         <ConnectBox>
-          {/* <ConnectBtn>
-            Connect Wallet
-            <Image src="/svg/Wallet.svg" height={15} width={15} alt="wallet" />
-          </ConnectBtn> */}
           <ConnectButton
             label="Connect Wallet"
             accountStatus={{
@@ -51,8 +47,9 @@ const TopNavBar = () => {
               largeScreen: "full",
             }}
             chainStatus="name"
-            showBalance={false}
+            showBalance={true}
           />
+
           <Box>
             <NotificationBadge overlap="circular" variant="dot">
               <NotificationsIcon style={{ color: "#FFFFFF" }} />
