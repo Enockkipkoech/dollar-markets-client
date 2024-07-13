@@ -26,6 +26,7 @@ const menuItems: MenuItem[] = [
   { name: "Copy Trading", icon: "/svg/Vault.svg" },
   { name: "Notifications", icon: "/svg/Notify.svg" },
   { name: "iP2P", icon: "/svg/Notify.svg" },
+  { name: "Withdraw", icon: "/svg/Setting.svg" },
   { name: "Settings", icon: "/svg/Setting.svg" },
 ];
 

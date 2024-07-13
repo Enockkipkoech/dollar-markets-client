@@ -5,6 +5,7 @@ import TopNavBar from "./TopNavBar";
 import BottomNavBar from "./BottomNavBar";
 import TradingCards from "../copyTrading/TradingCards";
 import Shillers from "../copyTrading/Shillers";
+import { Withdraw } from "../withdraw/withdraw";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -40,7 +41,20 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const renderContent = () => {
     switch (selectedMenuItem) {
       case "Dashboard":
-        return <Box sx={{ color: "#fff" }}>Dashboard Content</Box>;
+        return (
+          <Box sx={{ color: "#fff" }}>
+            <Box
+              sx={{
+                color: "#fff",
+                display: "flex",
+                flexDirection: "column",
+                gap: "3rem",
+              }}
+            >
+              Dashboard Content
+            </Box>
+          </Box>
+        );
       case "Strategies":
         return <Box sx={{ color: "#fff" }}>Strategies Content</Box>;
       case "Copy Trading":
@@ -61,6 +75,22 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
         return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
       case "iP2P":
         return <Box sx={{ color: "#fff" }}>iP2P Content</Box>;
+
+      case "Withdraw":
+        return (
+          <Box sx={{ color: "#fff" }}>
+            <Box
+              sx={{
+                color: "#fff",
+                display: "flex",
+                flexDirection: "column",
+                gap: "3rem",
+              }}
+            >
+              <Withdraw />
+            </Box>
+          </Box>
+        );
       case "Settings":
         return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
       default:
