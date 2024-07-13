@@ -26,7 +26,7 @@ const HandleSelectItems = ({
       className={className}
     >
       {placeholder && ( // Render placeholder option if placeholder prop is provided
-        <option value="" disabled hidden>
+        <option value="" disabled>
           {placeholder}
         </option>
       )}

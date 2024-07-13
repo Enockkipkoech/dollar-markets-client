@@ -16,15 +16,21 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { BlueButton } from "@/styles/Buttons";
 import Ip2pPostAdModal from "@/components/modals/ip2p-postAd-modal";
+import { useQuery } from "@apollo/client";
+import { GET_COINS } from "@/queries/ip2p";
 
 const PostAd = () => {
   const [tab, setTab] = useState("Buy");
   const [token, setTokens] = useState("");
-  const [fixedAmount, setFixedAmount] = useState(12.72);
   const [mpesaChecked, setMpesaChecked] = useState(false);
   const [cardChecked, setCardChecked] = useState(false);
   const [bothChecked, setBothChecked] = useState(false);
   const [IsConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
+
+  const [limit, setLimit] = useState(0);
+  const [available, setAvailable] = useState(0);
+  const [fixedAmount, setFixedAmount] = useState(0);
+
   //Ip2pPostAdModal
 
   const toggleConfirmationModal = () => {
@@ -63,6 +69,8 @@ const PostAd = () => {
     setCardChecked(newBothChecked);
   };
 
+  const { data: availableCoins, loading: isCoinLoading } = useQuery(GET_COINS);
+
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
@@ -82,7 +90,7 @@ const PostAd = () => {
           <HandleSelectItems
             selectItem={token}
             setSelectItem={setTokens}
-            placeholder="Fixed"
+            placeholder="Price Type"
             styles={{
               background: "#1E1E24",
               width: "100%",
@@ -94,7 +102,7 @@ const PostAd = () => {
               fontWeight: "400px",
               color: "#575B66",
             }}
-            selectDataItems={["Fixed", ""]}
+            selectDataItems={["Fixed"]}
           />
 
           <Box
@@ -114,7 +122,7 @@ const PostAd = () => {
               <HandleSelectItems
                 selectItem={token}
                 setSelectItem={setTokens}
-                placeholder="USDT"
+                placeholder="Select Asset"
                 styles={{
                   background: "#1E1E24",
                   width: "100%",
@@ -126,7 +134,7 @@ const PostAd = () => {
                   fontWeight: "400px",
                   color: "#575B66",
                 }}
-                selectDataItems={["USDT", ""]}
+                selectDataItems={["USDT"]}
               />
             </FlexColumnItems>
             <FlexColumnItems
@@ -138,7 +146,7 @@ const PostAd = () => {
               <HandleSelectItems
                 selectItem={token}
                 setSelectItem={setTokens}
-                placeholder="KES"
+                placeholder="Fiat Currency"
                 styles={{
                   background: "#1E1E24",
                   width: "100%",
@@ -150,7 +158,7 @@ const PostAd = () => {
                   fontWeight: "400px",
                   color: "#575B66",
                 }}
-                selectDataItems={["KES", ""]}
+                selectDataItems={["KES"]}
               />
             </FlexColumnItems>
           </Box>
@@ -159,18 +167,55 @@ const PostAd = () => {
             <IconButton onClick={handleDecrement}>
               <RemoveIcon />
             </IconButton>
-            {fixedAmount}
+            <input
+              onWheel={(e: any) => e.target.blur()}
+              type="number"
+              placeholder="0.0"
+              value={fixedAmount}
+            />
             <IconButton onClick={handleIncrement}>
               <AddIcon />
             </IconButton>
           </ValueAddMinusBox>
-          <label>Price: KES 500 - 2000</label>
+          <label style={{ marginTop: "20px" }}>Limit</label>
+          <ValueAddMinusBox>
+            <IconButton onClick={handleDecrement}>
+              <RemoveIcon />
+            </IconButton>
+            <input
+              onWheel={(e: any) => e.target.blur()}
+              type="number"
+              placeholder="0.0"
+              value={available}
+            />
+            <IconButton onClick={handleIncrement}>
+              <AddIcon />
+            </IconButton>
+          </ValueAddMinusBox>
+          <label placeholder="0.0" style={{ marginTop: "20px" }}>
+            Available
+          </label>
+          <ValueAddMinusBox>
+            <IconButton onClick={handleDecrement}>
+              <RemoveIcon />
+            </IconButton>
+            <input
+              onWheel={(e: any) => e.target.blur()}
+              type="number"
+              value={available}
+            />
+            <IconButton onClick={handleIncrement}>
+              <AddIcon />
+            </IconButton>
+          </ValueAddMinusBox>
+
+          {/* <label>Price: KES 500 - 2000</label> */}
           <label style={{ margin: "10px 0 0 0" }}>
             Your Price: <span>KES 132.34</span>
           </label>
-          <label>
+          {/* <label>
             Highest Price: <span>KES 132.34</span>
-          </label>
+          </label> */}
         </PriceTypeContainer>
 
         <PriceTypeContainer sx={{ gap: "10px" }}>
