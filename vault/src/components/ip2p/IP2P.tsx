@@ -10,6 +10,8 @@ import {
 } from "@/styles/ip2p/ip2p-styles";
 import {
   Box,
+  Button,
+  styled,
   Table,
   TableBody,
   TableCell,
@@ -22,100 +24,59 @@ import React, { useState } from "react";
 
 interface TableData {
   name: string;
-  orderNo: string;
-  fat: string;
-  carbs: string;
-  protein: string;
-  date: string;
+  side: string;
+  asset: string;
+  fiat: string;
+  rate: string;
+  limit: string;
+  available: string;
+  paymentMethod: string;
   status: string;
+  date: string;
 }
 
-interface ShillerInfo {
-  tableData: TableData[];
-}
-
-const shillerInfoArray: ShillerInfo[] = [
+const tableData = [
   {
-    tableData: [
-      {
-        name: "Jav Kirui",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Pending",
-      },
-      {
-        name: "Michelle",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Approved",
-      },
-      {
-        name: "Kimuzi",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Rejected",
-      },
-      {
-        name: "Allan",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Pending",
-      },
-      {
-        name: "Oscar",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Approved",
-      },
-      {
-        name: "GrandP'",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Approved",
-      },
-      {
-        name: "Oscar",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Approved",
-      },
-      {
-        name: "GrandP'",
-        orderNo: "#7365",
-        fat: "Fixed",
-        carbs: "USDT",
-        protein: "KES",
-        date: "7 July 2024",
-        status: "Approved",
-      },
-    ],
+    name: "John Doe",
+    side: "Buy",
+    asset: "USDT",
+    fiat: "KES",
+    rate: "1.5",
+    limit: "1000",
+    available: "500",
+    paymentMethod: "Paypal",
+    status: "Pending",
+    date: "12/12/2021",
+  },
+  {
+    name: "John Doe",
+    side: "Buy",
+    asset: "USDT",
+    fiat: "KES",
+    rate: "1.5",
+    limit: "1000",
+    available: "500",
+    paymentMethod: "Paypal",
+    status: "Approved",
+    date: "12/12/2021",
+  },
+  {
+    name: "John Doe",
+    side: "Sell",
+    asset: "USDC",
+    fiat: "USD",
+    rate: "1.5",
+    limit: "1000",
+    available: "500",
+    paymentMethod: "Paypal",
+    status: "Rejected",
+    date: "12/12/2021",
   },
 ];
 
 const IP2P = () => {
-  const [selectedShiller, setSelectedShiller] = useState<ShillerInfo | null>(
-    shillerInfoArray[0]
+  const [selectedShiller, setSelectedShiller] = useState<TableData | null>(
+    tableData[0]
   );
 
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
@@ -129,7 +90,7 @@ const IP2P = () => {
   };
 
   const toggleAllRowsSelection = () => {
-    const allNames = selectedShiller?.tableData.map((row) => row.name) || [];
+    const allNames = tableData.map((row) => row.name) || [];
     if (selectedRows.length === allNames.length) {
       setSelectedRows([]);
     } else {
@@ -205,7 +166,25 @@ const IP2P = () => {
                 }}
               >
                 <TableContainer>
-                  <Table sx={{}} aria-label="simple table">
+                  <Table
+                    aria-label="simple table"
+                    sx={{
+                      td: {
+                        color: "#6C7293",
+                        fontFamily: "DM Sans",
+                        fontWeight: "500",
+                        fontSize: "14px",
+                        borderBottomColor: "#2C2E33",
+                      },
+                      th: {
+                        color: "#6C7293",
+                        fontFamily: "DM Sans",
+                        fontWeight: "500",
+                        fontSize: "14px",
+                        borderBottomColor: "#2C2E33",
+                      },
+                    }}
+                  >
                     <TableHead
                       sx={{
                         position: "sticky",
@@ -216,11 +195,6 @@ const IP2P = () => {
                       <TableRow>
                         <TableCell
                           style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
                             width: "10px",
                             cursor: "pointer",
                           }}
@@ -239,10 +213,7 @@ const IP2P = () => {
                           >
                             <input
                               type="checkbox"
-                              checked={
-                                selectedRows.length ===
-                                selectedShiller?.tableData.length
-                              }
+                              checked={selectedRows.length === tableData.length}
                               onChange={toggleAllRowsSelection}
                               style={{
                                 appearance: "none",
@@ -257,8 +228,7 @@ const IP2P = () => {
                                 cursor: "pointer",
                               }}
                             />
-                            {selectedRows.length ===
-                              selectedShiller?.tableData.length && (
+                            {selectedRows.length === tableData.length && (
                               <span
                                 style={{
                                   position: "absolute",
@@ -275,95 +245,21 @@ const IP2P = () => {
                             )}
                           </label>
                         </TableCell>
-
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Client Name
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Order No
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Price Type&nbsp;
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Asset&nbsp;
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Fiat&nbsp;
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Date&nbsp;
-                        </TableCell>
-                        <TableCell
-                          align="center"
-                          style={{
-                            color: "#6C7293",
-                            fontFamily: "DM Sans",
-                            fontWeight: "500",
-                            fontSize: "14px",
-                            borderBottomColor: "#2C2E33",
-                          }}
-                        >
-                          Status&nbsp;
-                        </TableCell>
+                        <TableCell align="center">Client Name</TableCell>
+                        <TableCell align="center">Side</TableCell>
+                        <TableCell align="center">Asset</TableCell>
+                        <TableCell align="center">Fiat</TableCell>
+                        <TableCell align="center">Rate</TableCell>
+                        <TableCell align="center">Limit</TableCell>
+                        <TableCell align="center">Available</TableCell>
+                        <TableCell align="center">Date</TableCell>
+                        <TableCell align="center">Payment Method</TableCell>
+                        <TableCell align="center">Status</TableCell>
+                        <TableCell align="center">Action</TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {selectedShiller.tableData.map((row) => (
+                      {tableData.map((row) => (
                         <TableRow
                           key={row.name}
                           sx={{
@@ -428,18 +324,7 @@ const IP2P = () => {
                               )}
                             </label>
                           </TableCell>
-                          <TableCell
-                            align="center"
-                            scope="row"
-                            style={{
-                              color: "#fff",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                              gap: "7px",
-                            }}
-                          >
+                          <TableCell align="center" scope="row">
                             <Box
                               sx={{
                                 display: "flex",
@@ -461,74 +346,26 @@ const IP2P = () => {
                           <TableCell
                             align="center"
                             style={{
-                              color: "#fff",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
+                              color:
+                                row.side.toLowerCase() === "buy"
+                                  ? "#00D25B"
+                                  : "#FC424A",
                             }}
                           >
-                            {row.orderNo}
+                            {row.side}
                           </TableCell>
 
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "white",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                            }}
-                          >
-                            {row.fat}
+                          <TableCell align="center">{row.asset}</TableCell>
+                          <TableCell align="center">{row.fiat}</TableCell>
+                          <TableCell align="center">{row.rate}</TableCell>
+                          <TableCell align="center">{row.limit}</TableCell>
+                          <TableCell align="center">{row.available}</TableCell>
+                          <TableCell align="center">{row.date}</TableCell>
+                          <TableCell align="center">
+                            {row.paymentMethod}
                           </TableCell>
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "white",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                            }}
-                          >
-                            {row.carbs}
-                          </TableCell>
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "white",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                            }}
-                          >
-                            {row.protein}
-                          </TableCell>
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "white",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                            }}
-                          >
-                            {row.date}
-                          </TableCell>
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "white",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                            }}
-                          >
+
+                          <TableCell align="center">
                             <StatusBtn
                               style={{
                                 ...getStatusStyles(row.status),
@@ -537,6 +374,20 @@ const IP2P = () => {
                             >
                               {row.status}
                             </StatusBtn>
+                          </TableCell>
+                          <TableCell align="center" style={{}}>
+                            <ActionBox>
+                              {row.status === "Pending" ? (
+                                <>
+                                  <ActionBtn>Approve</ActionBtn>
+                                  <ActionBtn>Reject</ActionBtn>
+                                </>
+                              ) : row.status === "Approved" ? (
+                                <ActionBtn>Cancel</ActionBtn>
+                              ) : (
+                                <ActionBtn>Approve</ActionBtn>
+                              )}
+                            </ActionBox>
                           </TableCell>
                         </TableRow>
                       ))}
@@ -553,3 +404,23 @@ const IP2P = () => {
 };
 
 export default IP2P;
+
+const ActionBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+}));
+
+const ActionBtn = styled(Button)(() => ({
+  background: "transparent",
+  color: "#fff",
+  border: "1px solid #6C7293",
+  borderRadius: "4px",
+  padding: "5px 10px",
+  marginBottom: "5px",
+  fontSize: "14px",
+  fontFamily: "DM Sans",
+  fontWeight: 400,
+  "&:hover": {
+    background: "#2C2E33",
+  },
+}));
