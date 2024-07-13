@@ -1,10 +1,10 @@
 import { getDefaultConfig } from "@rainbow-me/rainbowkit";
-import { mainnet, polygon, optimism, arbitrum, base } from "wagmi/chains";
+import { mainnet, bsc, bscTestnet } from "wagmi/chains";
 
 const config = getDefaultConfig({
-  appName: "CryptoChama",
+  appName: "Dollars App",
   projectId: process.env.NEXT_PUBLIC_PROJECT_ID!,
-  chains: [mainnet, polygon, optimism, arbitrum, base],
+  chains: [bsc, bscTestnet],
   ssr: true,
 });
 
