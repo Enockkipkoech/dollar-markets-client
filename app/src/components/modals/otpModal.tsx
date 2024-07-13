@@ -1,14 +1,8 @@
-import {
-  Box,
-  Button,
-  ClickAwayListener,
-  SwipeableDrawer,
-  Typography,
-} from "@mui/material";
+import { Box, Button, ClickAwayListener } from "@mui/material";
 import React, { useState, useRef, useEffect } from "react";
 import { CustomTextField } from "../textFields/textFields";
 import { CharacterInput, Container } from "@/styles/Inputs";
-import { FormLabel, MiniTypo } from "@/styles/Typos";
+import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
@@ -30,19 +24,30 @@ interface OtpModalProps {
   sendOtp?: () => void;
   verifyOtp?: () => void;
   ButtonTitle?: string;
+  ModalText?: string;
+  onboardText?: string;
+  continueText?: string;
+  phoneNumberLabel?: string;
+  otpSentMessage?: string;
+  sendOtpText?: string;
+  cancelText?: string;
 }
 
 const OtpModal: React.FC<OtpModalProps> = ({
   isOtpModalOpen,
   onClose,
-  onOpen,
   phoneNumber,
   setPhoneNumber,
   OtpValue,
   setOtpValue,
-  sendOtp,
-  verifyOtp,
-  ButtonTitle,
+  ButtonTitle = "Continue",
+  ModalText = "Get Started",
+  onboardText = "Onboard to Earn",
+  continueText = "Continue",
+  phoneNumberLabel = "Phone Number",
+  otpSentMessage = "We've sent an OTP to your number.",
+  sendOtpText = "Send OTP",
+  cancelText = "Cancel",
 }) => {
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [open, setOpen] = useState(false);
@@ -144,6 +149,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
   const theme = useTheme();
+  
   const { query } = router;
   useEffect(() => {
     console.log(query);
@@ -178,20 +184,31 @@ const OtpModal: React.FC<OtpModalProps> = ({
             <InnerDrawer>
               <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
               <header
-                style={{ marginTop: "20px", color: theme.palette.primary.main }}
+                style={{
+                  marginTop: "20px",
+                  color: theme.palette.primary.main,
+                  fontFamily: "DM Sans",
+                  fontSize: "1.2rem",
+                }}
               >
-                Get Started
+                {ModalText}
               </header>
-              <p style={{ color: theme.palette.subTextColor.default }}>
-                Onboard to Earn
+              <p
+                style={{
+                  color: theme.palette.subTextColor.default,
+                  fontFamily: "DM Sans",
+                }}
+              >
+                {onboardText}
               </p>
               <label
                 style={{
                   marginTop: "30px",
                   color: theme.palette.subTextColor.default,
+                  fontFamily: "DM Sans",
                 }}
               >
-                Phone Number
+                {phoneNumberLabel}
               </label>
               <Box
                 sx={{ display: "flex", flexDirection: "row", height: "55px" }}
@@ -209,6 +226,13 @@ const OtpModal: React.FC<OtpModalProps> = ({
                       borderBottomRightRadius: "0px !important",
                       height: "calc(100% + 1px) !important",
                     },
+                    "& input::placeholder": {
+                      fontFamily: "DM Sans",
+                    },
+                    "& input": {
+                      fontFamily: "DM Sans", // Input text font family
+                    },
+                    fontFamily: "DM Sans",
                   }}
                 />
                 <Button
@@ -227,6 +251,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                     textTransform: "capitalize",
                     color: "#415156",
                     fontSize: "12px",
+                    fontFamily: "DM Sans",
 
                     ":hover": {
                       background: "#F0F0F0",
@@ -238,7 +263,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                   {authUserLoading ? (
                     <CircularProgress sx={{ color: "#0063F5" }} />
                   ) : (
-                    <>send otp</>
+                    <>{sendOtpText}</>
                   )}
                 </Button>
               </Box>
@@ -248,9 +273,11 @@ const OtpModal: React.FC<OtpModalProps> = ({
                     style={{
                       marginTop: "30px",
                       color: theme.palette.subTextColor.default,
+                      fontFamily: "DM Sans",
                     }}
                   >
-                    We&apos;ve sent a OTP to your number.
+                    {sendOtpText}
+                    {/* We&apos;ve sent a OTP to your number. */}
                   </label>
                   <Container sx={{ width: "100%" }}>
                     {[...Array(6)].map((_, index) => (
@@ -270,7 +297,10 @@ const OtpModal: React.FC<OtpModalProps> = ({
                       />
                     ))}
                   </Container>
-                  <Button onClick={handlePasteOtp} sx={{ mt: 2, mb: 2 }}>
+                  <Button
+                    onClick={handlePasteOtp}
+                    sx={{ mt: 2, mb: 2, fontFamily: "DM Sans" }}
+                  >
                     Paste OTP
                   </Button>
                 </>
@@ -299,6 +329,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                   ":hover": {
                     background: theme.palette.secondary.main,
                   },
+                  fontFamily: "DM Sans",
                 }}
                 onClick={handleAuthVerifyOTP}
                 disabled={authVerifyOtpLoading}
@@ -306,7 +337,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
                 {authVerifyOtpLoading ? (
                   <CircularProgress sx={{ color: "#000" }} />
                 ) : (
-                  <>Continue</>
+                  <>{continueText}</>
                 )}
               </BlueButton>
               <BlueButton
@@ -314,10 +345,11 @@ const OtpModal: React.FC<OtpModalProps> = ({
                   background: "transparent",
                   fontWeight: "400",
                   color: "#575B66",
+                  fontFamily: "DM Sans",
                 }}
                 onClick={onClose}
               >
-                cancel
+                {cancelText}
               </BlueButton>
             </InnerDrawer>
           </Box>
