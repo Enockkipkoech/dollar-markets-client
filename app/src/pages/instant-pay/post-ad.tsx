@@ -27,9 +27,9 @@ const PostAd = () => {
   const [bothChecked, setBothChecked] = useState(false);
   const [IsConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
 
-  const [limit, setLimit] = useState(0);
-  const [available, setAvailable] = useState(0);
-  const [fixedAmount, setFixedAmount] = useState(0);
+  const [limit, setLimit] = useState<number>(0);
+  const [available, setAvailable] = useState<number>(0);
+  const [rate, setRate] = useState<number>(0);
 
   //Ip2pPostAdModal
 
@@ -37,15 +37,6 @@ const PostAd = () => {
     setConfirmationModalOpen((prev) => !prev);
   };
 
-  // Function to handle increment
-  const handleIncrement = () => {
-    setFixedAmount(fixedAmount + 1);
-  };
-
-  // Function to handle decrement
-  const handleDecrement = () => {
-    setFixedAmount(fixedAmount - 1);
-  };
 
   // Function to handle MPESA checkbox click
   const handleMpesaClick = () => {
@@ -70,6 +61,7 @@ const PostAd = () => {
   };
 
   const { data: availableCoins, loading: isCoinLoading } = useQuery(GET_COINS);
+  
 
   return (
     <DefaultLayout>
@@ -86,25 +78,6 @@ const PostAd = () => {
           ))}
         </BuySellTabsWrapper>
         <PriceTypeContainer>
-          <label>Price Type</label>
-          <HandleSelectItems
-            selectItem={token}
-            setSelectItem={setTokens}
-            placeholder="Price Type"
-            styles={{
-              background: "#1E1E24",
-              width: "100%",
-              maxWidth: "100% !important",
-              height: "48px",
-              borderRadius: "3px",
-              fontFamily: "DM Sans",
-              fontSize: "15px",
-              fontWeight: "400px",
-              color: "#575B66",
-            }}
-            selectDataItems={["Fixed"]}
-          />
-
           <Box
             sx={{
               display: "flex",
@@ -162,49 +135,84 @@ const PostAd = () => {
               />
             </FlexColumnItems>
           </Box>
-          <label style={{ marginTop: "20px" }}>Fixed</label>
+          <label style={{ marginTop: "20px" }}>Rate</label>
           <ValueAddMinusBox>
-            <IconButton onClick={handleDecrement}>
+            <IconButton
+              onClick={() => {
+                if (rate > 0) {
+                  setRate(rate - 1);
+                }
+              }}
+            >
               <RemoveIcon />
             </IconButton>
             <input
               onWheel={(e: any) => e.target.blur()}
               type="number"
               placeholder="0.0"
-              value={fixedAmount}
+              value={rate}
+              onChange={(e: any) => setRate(Number(e.target.value))}
+              min={0}
             />
-            <IconButton onClick={handleIncrement}>
+            <IconButton
+              onClick={() => {
+                setRate(rate + 1);
+              }}
+            >
               <AddIcon />
             </IconButton>
           </ValueAddMinusBox>
           <label style={{ marginTop: "20px" }}>Limit</label>
           <ValueAddMinusBox>
-            <IconButton onClick={handleDecrement}>
+            <IconButton
+              onClick={() => {
+                if (limit > 0) {
+                  setLimit(limit - 1);
+                }
+              }}
+            >
               <RemoveIcon />
             </IconButton>
             <input
               onWheel={(e: any) => e.target.blur()}
               type="number"
               placeholder="0.0"
-              value={available}
+              value={limit}
+              onChange={(e: any) => setLimit(Number(e.target.value))}
+              min={0}
             />
-            <IconButton onClick={handleIncrement}>
+            <IconButton
+              onClick={() => {
+                setLimit(limit + 1);
+              }}
+            >
               <AddIcon />
             </IconButton>
           </ValueAddMinusBox>
-          <label placeholder="0.0" style={{ marginTop: "20px" }}>
-            Available
-          </label>
+          <label style={{ marginTop: "20px" }}>Available</label>
           <ValueAddMinusBox>
-            <IconButton onClick={handleDecrement}>
+            <IconButton
+              onClick={() => {
+                if (available > 0) {
+                  setAvailable(available - 1);
+                }
+              }}
+            >
               <RemoveIcon />
             </IconButton>
             <input
+              placeholder="0.0"
               onWheel={(e: any) => e.target.blur()}
               type="number"
               value={available}
+              onChange={(e: any) => setAvailable(Number(e.target.value))}
+              min={0}
             />
-            <IconButton onClick={handleIncrement}>
+            <IconButton
+              onClick={() => {
+                setAvailable(available + 1);
+              }}
+            >
               <AddIcon />
             </IconButton>
           </ValueAddMinusBox>
