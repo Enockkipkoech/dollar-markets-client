@@ -4,49 +4,74 @@ export interface IUser {
   firstName: string;
   lastName: string;
   photo: string;
+  email: string;
+  phone: string;
+  pkAddress: string;
+  username: string;
 }
 
 export interface ITrader {
-  name: string;
-  followers: number;
+  bio: string;
   averageReturn: number;
+  createdAt: string;
+  followers: number;
+  id: string;
+  name: string;
   platform: string;
+  riskLevel: string;
   successRate: number;
   tradesCopied: number;
-  bio: string;
+  tradingStyle: string;
+  yearOfExperience: number;
+  photo: string;
+  type: string;
 }
 
 export interface ICopyTrade {
-  id: string;
   amount: number;
+  createdAt: string;
+  id: string;
   leverage: number;
   period: string;
   status: string;
+  tradeGroupId: string;
   trader: ITrader;
   user: IUser;
 }
 
 export const COPY_TRADES_QUERY = gql`
-  query CopyTrades($where: CopyTradeWhereInput) {
-    copyTrades(where: $where) {
+  query TradeGroup {
+    copyTrades {
       amount
+      createdAt
       id
       leverage
       period
       status
+      tradeGroupId
       trader {
-        name
-        followers
+        bio
         averageReturn
+        createdAt
+        followers
+        id
+        name
         platform
+        riskLevel
         successRate
         tradesCopied
-        bio
+        tradingStyle
+        yearOfExperience
+        photo
       }
       user {
         firstName
+        email
         lastName
+        phone
         photo
+        pkAddress
+        username
       }
     }
   }

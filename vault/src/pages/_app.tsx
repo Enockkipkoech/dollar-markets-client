@@ -10,7 +10,7 @@ import { WagmiProvider } from "wagmi";
 const prod = "https://api.dollarapp.me/graphql";
 const local = "http://localhost:4000/graphql";
 
-const httpLink = new HttpLink({ uri: prod });
+const httpLink = new HttpLink({ uri: local });
 const client = new ApolloClient({
   link: httpLink,
   cache: new InMemoryCache(),
