@@ -16,8 +16,8 @@ import Image from "next/image";
 import { Box } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsIcon from "@mui/icons-material/Notifications";
-import { ConnectButton } from '@rainbow-me/rainbowkit';
-import '@rainbow-me/rainbowkit/styles.css';
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import "@rainbow-me/rainbowkit/styles.css";
 
 const TopNavBar = () => {
   return (
@@ -39,26 +39,26 @@ const TopNavBar = () => {
             </SearchIconWrapper>
           </SearchBoxContainer>
         </SearchBox>
-        {/* <ConnectBox>
-          <ConnectBtn>
+        <ConnectBox>
+          {/* <ConnectBtn>
             Connect Wallet
             <Image src="/svg/Wallet.svg" height={15} width={15} alt="wallet" />
-          </ConnectBtn>
+          </ConnectBtn> */}
+          <ConnectButton
+            label="Connect Wallet"
+            accountStatus={{
+              smallScreen: "avatar",
+              largeScreen: "full",
+            }}
+            chainStatus="name"
+            showBalance={false}
+          />
           <Box>
             <NotificationBadge overlap="circular" variant="dot">
               <NotificationsIcon style={{ color: "#FFFFFF" }} />
             </NotificationBadge>
           </Box>
-        </ConnectBox> */}
-        <ConnectButton
-          label='Connect Wallet'
-          accountStatus={{
-            smallScreen: 'avatar',
-            largeScreen: 'full',
-          }}
-          chainStatus='name'
-          showBalance={false}
-        />
+        </ConnectBox>
       </TopNavbarWrapper>
     </TopNavbarContainer>
   );

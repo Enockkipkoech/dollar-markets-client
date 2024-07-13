@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Box, ClickAwayListener, useTheme } from "@mui/material";
 import { InnerDrawer } from "@/styles/common-styles";
 import { CustomTextField } from "@/components/textFields/textFields";
