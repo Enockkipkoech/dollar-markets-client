@@ -27,6 +27,8 @@ import {
   Tabs,
 } from "@mui/material";
 import Image from "next/image";
+import { useQuery } from "@apollo/client";
+import { COPY_TRADES_QUERY, ICopyTrade } from "@/queries/copytrades";
 
 interface TableData {
   name: string;
