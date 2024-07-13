@@ -82,7 +82,6 @@ const Shillers = () => {
   };
 
   const getFilteredTableData = () => {
-
     switch (selectedTab) {
       case 0:
         return selectedShillerTrades.filter((trade) => trade.status === "Pending");
@@ -121,9 +120,6 @@ const Shillers = () => {
 
   const handleShillerCardClick = (shillerId: string | null) => {
     setSelectedShiller(shillerId);
-
-    console.log("Selected: ", getFilteredTableData())
-    console.log("Selected shiller:", shillerId);
   };
 
   if (tradesLoading) return <p>Loading trades...</p>;
@@ -224,124 +220,190 @@ const Shillers = () => {
               </Box>
             </Box>
           </Box>
-          {selectedShillerTrades && selectedShillerTrades.length > 0 ? (
-            <TableContainer>
-              <Table>
-                <TableHead>
-                  <TableRow>
+          <TableContainer
+            sx={{
+              maxHeight: "400px",
+              overflowY: "auto",
+              "&::-webkit-scrollbar": {
+                display: "none",
+              },
+              msOverflowStyle: "none", // IE and Edge
+              scrollbarWidth: "none", // Firefox
+            }}
+          >
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell
+                    style={{
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    }}
+                  >
+                    Trader Name
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    style={{
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    }}
+                  >
+                    Address
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    style={{
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    }}
+                  >
+                    Amount&nbsp;
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    style={{
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    }}
+                  >
+                    Leverage&nbsp;
+                  </TableCell>
+                  <TableCell
+                    align="center"
+                    style={{
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    }}
+                  >
+                    Duration&nbsp;
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {getFilteredTableData().map((trade, index) => (
+                  <TableRow
+                    key={trade.user.firstName}
+                    sx={{
+                      "&:last-child td, &:last-child th": {
+                        borderBottom: "none",
+                      },
+                      backgroundColor: index % 2 === 0 ? "#131316" : "transparent",
+                    }}
+                  >
                     <TableCell
+                      component="th"
+                      scope="row"
                       style={{
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
+                        display: "flex",
+                        alignItems: "center",
+                        color: "white",
                         borderBottomColor: "#2C2E33",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        fontSize: "14px",
+                        gap: "9px",
                       }}
                     >
-                      Trader Name
+                      <Image
+                        src="/Profile2.png"
+                        height={30}
+                        width={30}
+                        alt=""
+                        style={{ borderRadius: "50%" }}
+                      />
+                      {trade.user.lastName}
                     </TableCell>
                     <TableCell
                       align="center"
                       style={{
                         color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
                         borderBottomColor: "#2C2E33",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        fontSize: "14px",
+                        cursor: "pointer",
                       }}
+                      onClick={() => navigator.clipboard.writeText(trade.user.pkAddress)}
                     >
-                      Address
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          textAlign: "center",
+                          overflow: "hidden",
+                          whiteSpace: "nowrap",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        <div
+                          style={{
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            maxWidth: "100%",
+                          }}
+                        >
+                          {formatAddress(trade.user.pkAddress)}
+                        </div>
+                      </Box>
                     </TableCell>
                     <TableCell
                       align="center"
                       style={{
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
+                        color: "white",
                         borderBottomColor: "#2C2E33",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        fontSize: "14px",
                       }}
                     >
-                      Amount&nbsp;
+                      $ {trade.amount}
                     </TableCell>
                     <TableCell
                       align="center"
                       style={{
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
+                        color: "white",
                         borderBottomColor: "#2C2E33",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        fontSize: "14px",
                       }}
                     >
-                      Leverage&nbsp;
+                      {trade.leverage}x
                     </TableCell>
                     <TableCell
                       align="center"
                       style={{
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
+                        color: "white",
                         borderBottomColor: "#2C2E33",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        fontSize: "14px",
                       }}
                     >
-                      Duration&nbsp;
+                      {trade.period} days
                     </TableCell>
                   </TableRow>
-                </TableHead>
-                <TableBody>
-                  {getFilteredTableData().map((trade, index) => (
-
-
-                    <TableRow
-                      key={index}
-                      style={{
-                        backgroundColor:
-                          index % 2 === 0 ? "#131316" : "transparent",
-                      }}
-                    >
-                      <TableCell
-                        component="th"
-                        scope="row"
-                        style={{ color: "#fff", fontFamily: "DM Sans" }}
-                      >
-                        {trade.user.firstName}
-                      </TableCell>
-                      <TableCell
-                        align="center"
-                        style={{ color: "#6C7293", fontFamily: "DM Sans" }}
-                      >
-                        {formatAddress(trade.user.pkAddress)}
-                      </TableCell>
-                      <TableCell
-                        align="center"
-                        style={{ color: "#fff", fontFamily: "DM Sans" }}
-                      >
-                        {trade.amount}
-                      </TableCell>
-                      <TableCell
-                        align="center"
-                        style={{ color: "#6C7293", fontFamily: "DM Sans" }}
-                      >
-                        {trade.leverage}x
-                      </TableCell>
-                      <TableCell
-                        align="center"
-                        style={{ color: "#6C7293", fontFamily: "DM Sans" }}
-                      >
-                        {trade.period} days
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-          ) : (
-            <Box sx={{ textAlign: "center", padding: "20px", color: "#6C7293" }}>
-              No trades available for the selected shiller.
-            </Box>
-          )}
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
         </ShillerTable>
       </ShillerWrapper>
     </ShillerContainer>
