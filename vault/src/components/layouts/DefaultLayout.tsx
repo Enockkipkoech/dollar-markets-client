@@ -74,7 +74,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: "1rem",
+        gap: "1rem"
       }}
     >
       <Typography
@@ -105,7 +105,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
       >
         Join Africa’s first Super App for Making & Growing Money
       </Typography>
-      <ConnectBtn>
+      <ConnectBtn onClick={onConnect}>
         Connect Wallet
         <Image src="/svg/Wallet.svg" height={15} width={15} alt="wallet" />
       </ConnectBtn>
@@ -122,6 +122,12 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const handleConnectWallet = () => {
     setIsWalletConnected(true);
     setIsModalOpen(false);
+  };
+
+  const handleModalClose = () => {
+    if (!isWalletConnected) {
+      setIsModalOpen(false); // Close modal only if wallet is not connected
+    }
   };
 
   const renderContent = () => {
