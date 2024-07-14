@@ -36,8 +36,8 @@ import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
 
 // Define Apollo Client setup
-const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
-// const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
+// const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
+const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
 
 const authLink = new ApolloLink((operation, forward) => {
   const token = Cookies.get("token");
