@@ -74,7 +74,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: "1rem",
+        gap: "1rem"
       }}
     >
       <Typography
@@ -126,7 +126,7 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
 
   const handleModalClose = () => {
     if (!isWalletConnected) {
-      setIsModalOpen(false); 
+      setIsModalOpen(false); // Close modal only if wallet is not connected
     }
   };
 
