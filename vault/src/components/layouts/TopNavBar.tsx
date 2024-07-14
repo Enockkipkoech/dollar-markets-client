@@ -1,7 +1,6 @@
 import React from "react";
 import {
   ConnectBox,
-  ConnectBtn,
   MenuBox,
   NotificationBadge,
   SearchBox,
@@ -20,6 +19,7 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
 
 const TopNavBar = () => {
+
   return (
     <TopNavbarContainer>
       <TopNavbarWrapper>
@@ -46,7 +46,7 @@ const TopNavBar = () => {
               smallScreen: "avatar",
               largeScreen: "full",
             }}
-            chainStatus="name"
+            chainStatus="icon"
             showBalance={true}
           />
 

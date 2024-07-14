@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, ClickAwayListener, useTheme } from "@mui/material";
 import { InnerDrawer } from "@/styles/common-styles";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
+import { GraphValue, GraphValues } from "@/styles/proTaders-styles";
+import { FlexColumnItems } from "@/styles/account-styles";
 
 interface WithdrawModalProps {
   isOpen: boolean;
@@ -32,6 +34,11 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   cancelText = "Cancel",
 }) => {
   const theme = useTheme();
+  const [selectAsset, setAsset] = useState("1x");
+
+  const handleAssetChange = (event) => {
+    setAsset(event.target.value);
+  };
 
   return (
     <>
@@ -64,14 +71,15 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
               <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
               <header
                 style={{
-                  marginTop: "20px",
+                  paddingTop: "3rem",
                   color: theme.palette.primary.main,
                   fontFamily: "DM Sans",
                   fontSize: "1.2rem",
                 }}
               >
-                {modalTitle} {/* Render dynamic modal title */}
+                {modalTitle}
               </header>
+
               <Box
                 sx={{
                   display: "flex",
@@ -81,9 +89,45 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                 }}
               >
                 <Box>
+                  <GraphValues
+                    sx={{ display: "flex", justifyContent: "flex-start", mb: 3, mt: 3, gap: "1rem" }}
+                  >
+                    <GraphValue>Select Asset</GraphValue>
+                    <FlexColumnItems>
+                      <select
+                        id="select-items"
+                        value={selectAsset}
+                        onChange={handleAssetChange}
+                        style={{
+                          fontSize: "12px",
+                          borderRadius: "4px",
+                          border: "none",
+                          marginTop: "2px",
+                          color: "#575B66",
+                          lineHeight: "14px",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "flex-start",
+                          background: "#232329",
+                          fontFamily: "DM Sans",
+                        }}
+                      >
+                        <option value="USDT" disabled id="options">
+                          USDT
+                        </option>
+                        <option value="USDC" id="options">
+                          USDC
+                        </option>
+                        <option value="BNB" id="options">
+                          BNB
+                        </option>
+                      </select>
+                    </FlexColumnItems>
+                  </GraphValues>
+
                   <label
                     style={{
-                      marginTop: "1rem",
+                      marginTop: "3rem",
                       color: theme.palette.subTextColor.default,
                       fontFamily: "DM Sans",
                       paddingLeft: "3px",
@@ -91,6 +135,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   >
                     {modalTitle}
                   </label>
+
                   <Box
                     sx={{
                       display: "flex",
@@ -125,7 +170,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                 <Box>
                   <label
                     style={{
-                      marginTop: "1rem",
+                      margin: "2rem 0",
                       color: theme.palette.subTextColor.default,
                       fontFamily: "DM Sans",
                       paddingLeft: "3px",

@@ -3,9 +3,13 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { Box, Button, Typography, useTheme } from "@mui/material";
 import Image from "next/image";
 import React from "react";
+import QRCodeComponent from "./QRCodeComponent";
 
 const PaymentQR = () => {
   const theme = useTheme();
+
+  const qrCodeValue = "https://dollarapp.me";
+
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
@@ -23,7 +27,7 @@ const PaymentQR = () => {
               flexDirection: "column",
               alignItems: "center",
               width: "100%",
-              gap: "15px",
+              gap: "1.5rem",
               margin: "auto",
             }}
           >
@@ -37,8 +41,8 @@ const PaymentQR = () => {
               }}
             >
               <Image
-                width={30}
-                height={30}
+                width={18}
+                height={18}
                 src="/currency/usdt_circle.png"
                 alt="QR Code"
               />
@@ -46,8 +50,8 @@ const PaymentQR = () => {
               <Typography
                 sx={{
                   fontSize: "18px",
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: "600",
+                  fontFamily: "DM Sans",
+                  fontWeight: "400",
                 }}
               >
                 USDT
@@ -55,19 +59,28 @@ const PaymentQR = () => {
               <Typography
                 sx={{
                   fontSize: "9.8px",
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: "normal",
+                  fontFamily: "DM Sans",
                   padding: "5px 10px",
-                  background: theme.palette.cardBg.main,
-                  borderRadius: "9px",
+                  background: "#212126",
+                  borderRadius: "4px",
                   color: "#6C7293",
+                  fontWeight: 400,
                 }}
               >
                 Polygon
               </Typography>
             </Box>
-            <Image width={300} height={300} src="/qr_code.png" alt="QR Code" />
-            <Box sx={{ display: "flex", flexDirection: "row", gap: "15px" }}>
+            <QRCodeComponent value={qrCodeValue} />
+            {/* <Image width={300} height={300} src="/qr_code.png" alt="QR Code" /> */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "space-between",
+                width: "100%",
+                gap: "15px",
+              }}
+            >
               <Button
                 sx={{
                   display: "flex",
@@ -76,12 +89,21 @@ const PaymentQR = () => {
                   gap: "10px",
                   padding: "4px",
                   background: theme.palette.cardBg.main,
-                  width: "150px",
-                  borderRadius: "15px",
+                  width: "100%",
+                  borderRadius: "8px",
                 }}
               >
-                <Image width={50} height={50} src="/copy.svg" alt="Copy" />
-                <Typography>Copy</Typography>
+                <Image width={33} height={33} src="/copy.svg" alt="Copy" />
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontSize: "10px",
+                    fontWeight: 400,
+                    color: "#575B66",
+                  }}
+                >
+                  Copy
+                </Typography>
               </Button>
               <Button
                 sx={{
@@ -90,13 +112,22 @@ const PaymentQR = () => {
                   alignItems: "center",
                   gap: "10px",
                   padding: "10px",
-                  borderRadius: "15px",
+                  borderRadius: "8px",
                   background: theme.palette.cardBg.main,
-                  width: "150px",
+                  width: "100%",
                 }}
               >
-                <Image width={50} height={50} src="/share.svg" alt="Share" />
-                <Typography>Share</Typography>
+                <Image width={33} height={33} src="/share.svg" alt="Share" />
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontSize: "10px",
+                    fontWeight: 400,
+                    color: "#575B66",
+                  }}
+                >
+                  Share
+                </Typography>
               </Button>
             </Box>
           </Box>

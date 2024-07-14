@@ -149,7 +149,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
     }
   };
   const theme = useTheme();
-  
+
   const { query } = router;
   useEffect(() => {
     console.log(query);
