@@ -25,7 +25,6 @@ export const GET_FIAT_WALLET_QUERY = gql`
   }
 `;
 
-
 export const WALLET_BALANCE = gql`
   query FiatWallet {
     fiatWallet {
