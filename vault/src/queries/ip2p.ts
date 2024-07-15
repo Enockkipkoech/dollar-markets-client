@@ -74,6 +74,7 @@ export const ADVERTSIMENTS__QUERY = gql`
         createdAt
         updatedAt
       }
+      isApproved
     }
   }
 `;

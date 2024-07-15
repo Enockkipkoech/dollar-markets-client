@@ -333,3 +333,23 @@ export const CREATE_AD_MUTATION = gql`
     }
   }
 `;
+
+export const GET_FIAT_DATA = gql`
+  query Fiats {
+    fiats {
+      id
+      name
+      symbol
+      country {
+        id
+      }
+      countryId
+      isActive
+      createdAt
+      updatedAt
+      ads {
+        id
+      }
+    }
+  }
+`;

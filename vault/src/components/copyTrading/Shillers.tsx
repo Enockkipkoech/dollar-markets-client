@@ -52,11 +52,9 @@ const Shillers = () => {
 
   useEffect(() => {
     if (tradesLoading) {
-      console.log("Loading trades...");
     } else if (tradesError) {
       console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData);
     }
   }, [tradesLoading, tradesError, tradesData]);
 
@@ -76,7 +74,6 @@ const Shillers = () => {
   }, [selectedShiller, tradesData]);
 
   useEffect(() => {
-    console.log("Selected shiller trades:", selectedShillerTrades);
   }, [selectedShillerTrades]);
 
   const handleTabChange = (index: number) => {
@@ -105,7 +102,7 @@ const Shillers = () => {
       <Box
         sx={{
           backgroundColor: "#212126",
-          color: "#6C7293",
+          color: "#fff",
           borderRadius: "50%",
           padding: "2px",
           fontSize: "12px",
@@ -148,10 +145,11 @@ const Shillers = () => {
                     height={50}
                     width={50}
                     alt="profile"
+                    style={{ borderRadius: '8px' }}
                   />
                   <Box>
                     <ShillerName>{shiller?.name}</ShillerName>
-                    <ShillerType>{shiller?.type}</ShillerType>
+                    <ShillerType>{shiller?.type || "CryptoTrader"}</ShillerType>
                   </Box>
                 </ShillerData>
                 <ShillerTrader>{shiller?.followers} Traders</ShillerTrader>
@@ -320,13 +318,13 @@ const Shillers = () => {
                     <TableRow key={index}>
                       <TableCell
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.user.firstName}
+                        {`${trade.user.firstName} ${trade.user.lastName}`}
                       </TableCell>
                       <TableCell
                         align="center"
@@ -342,7 +340,7 @@ const Shillers = () => {
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
@@ -353,24 +351,24 @@ const Shillers = () => {
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.leverage}
+                        {trade.leverage}x
                       </TableCell>
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.period}
+                        {trade.period} Day(s)
                       </TableCell>
                     </TableRow>
                   ))}
@@ -391,7 +389,7 @@ const Shillers = () => {
                 boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
               }}
             >
-              No trades found for the selected status.
+              No trades found. Try selecting another Shiller or Status.
             </p>
           )}
         </ShillerTable>
