@@ -13,6 +13,7 @@ export default function Home() {
       </Head>
       <DefaultLayout>
         <TradingCards />
+        APP
       </DefaultLayout>
     </>
   );

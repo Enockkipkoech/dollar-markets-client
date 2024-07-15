@@ -36,6 +36,7 @@ import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
 
 // Define Apollo Client setup
+// const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
 const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
 
 const authLink = new ApolloLink((operation, forward) => {
@@ -184,11 +185,11 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
       if (outcome === "accepted") {
         setIsInstalled(true);
-        // localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
+        localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
       }
       setDeferredPrompt(null);
       setIsInstalled(false);
-      // localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
+      localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     }
   };
 

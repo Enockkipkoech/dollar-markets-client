@@ -46,7 +46,7 @@ const TopNavBar = () => {
               smallScreen: "avatar",
               largeScreen: "full",
             }}
-            chainStatus="name"
+            chainStatus="icon"
             showBalance={true}
           />
 

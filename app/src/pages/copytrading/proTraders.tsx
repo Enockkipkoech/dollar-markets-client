@@ -38,6 +38,9 @@ import OtpModal from "@/components/modals/otpModal";
 import { IconButtonProps } from "@mui/material/IconButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import toast from "react-hot-toast";
+import { SHILLER_QUERY } from "@/queries/payment";
+import { RandomAvatar } from "react-random-avatars";
+import { IShiller } from "@/queries/copy-trade";
 
 interface TraderData {
   name: string;
@@ -134,6 +137,25 @@ const ProTraders = () => {
   const [OtpValue, setOtpValue] = useState("");
   const [traderToCopy, setTraderToCopy] = useState(null);
 
+  const {
+    loading: tradesLoading,
+    error: tradesError,
+    data: tradesData,
+    refetch: refetchTrades,
+  } = useQuery<{ shillers: IShiller[] }>(SHILLER_QUERY, {
+    variables: {},
+  });
+
+  useEffect(() => {
+    if (tradesLoading) {
+      console.log("Loading trades...");
+    } else if (tradesError) {
+      console.error("Error fetching trades:", tradesError);
+    } else if (tradesData) {
+      console.log("Fetched trades data:", tradesData);
+    }
+  }, [tradesLoading, tradesError, tradesData]);
+
   const router = useRouter();
 
   const user_id = Cookies.get("token");
@@ -176,18 +198,25 @@ const ProTraders = () => {
       return;
     }
 
-    if (walletBalance !== null && walletBalance <= 0) {
-      toast.error("Insufficient Balance. Please Top up");
-      router.push("/wallet");
-    } else {
-      router.push({
-        pathname: "/copytrading/tradeSingle",
-        query: {
-          trader: JSON.stringify(trader),
-          maxDrawdown30days: trader.maxDrawdown30days,
-        },
-      } as any);
-    }
+    router.push({
+      pathname: "/copytrading/tradeSingle",
+      query: {
+        trader: JSON.stringify(trader),
+        maxDrawdown30days: trader.maxDrawdown30days,
+      },
+    } as any);
+    // if (walletBalance !== null && walletBalance <= 0) {
+    //   toast.error("Insufficient Balance. Please Top up");
+    //   router.push("/wallet");
+    // } else {
+    //   router.push({
+    //     pathname: "/copytrading/tradeSingle",
+    //     query: {
+    //       trader: JSON.stringify(trader),
+    //       maxDrawdown30days: trader.maxDrawdown30days,
+    //     },
+    //   } as any);
+    // }
   };
 
   const handleOtpSubmit = () => {
@@ -207,7 +236,7 @@ const ProTraders = () => {
       <ProContainer>
         <ProWrapper>
           <ProTitle>Our Pro Traders</ProTitle>
-          {traderData.map((trader, index) => (
+          {tradesData?.shillers?.map((trader, index) => (
             <ProBox key={index}>
               <ProCard>
                 <TopCard>
@@ -219,19 +248,20 @@ const ProTraders = () => {
                     }}
                   >
                     <CardProfile>
-                      <Image
-                        src={trader.profileImage || "/TraderF.avif"}
+                      <RandomAvatar size={60} name={trader.name!} />
+                      {/* <Image
+                        src={"/DMlogo.svg"}
                         height={70}
                         width={70}
                         alt="profile"
                         loading="lazy"
-                      />
+                      /> */}
                     </CardProfile>
                     <CardSubSection>
                       <ProSubTitle>{trader.name}</ProSubTitle>
                       <CardValue>
                         <Box sx={{ color: "#575B66", fontFamily: "DM Sans" }}>
-                          {trader.followers}&#xa0;Followers
+                          {trader.tradeCount!}&#xa0;Followers
                         </Box>{" "}
                       </CardValue>
                     </CardSubSection>
@@ -264,7 +294,7 @@ const ProTraders = () => {
                           fontFamily: "DM Sans",
                         }}
                       >
-                        {trader.roi7days}
+                        {trader.winRate!}
                       </Box>
                     </GraphRate>
                     <Box>
@@ -284,7 +314,7 @@ const ProTraders = () => {
                             alignItems: "flex-end",
                           }}
                         >
-                          {trader.maxDrawdown30days}
+                          {trader.avgVolume!}
                         </Box>
                       </GraphRate>
                     </Box>
@@ -305,7 +335,7 @@ const ProTraders = () => {
                     padding: "2px 4px 0 14px",
                     backgroundColor: expanded[index] ? "#2C2D33" : "#23242A",
                     transition: "background-color 0.6s ease-in-out",
-                    borderRadius: "10px"
+                    borderRadius: "10px",
                   }}
                 >
                   <Typography
