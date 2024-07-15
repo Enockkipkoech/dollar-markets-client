@@ -108,6 +108,7 @@ export const GET_CURRENT_USER_QUERY = gql`
       createdAt
       photo
       updatedAt
+      pkAddress
       isActive
       Subscription {
         id
