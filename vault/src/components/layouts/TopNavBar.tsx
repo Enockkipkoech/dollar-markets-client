@@ -23,7 +23,7 @@ const TopNavBar = () => {
   return (
     <TopNavbarContainer>
       <TopNavbarWrapper>
-        <SearchBox>
+        {/* <SearchBox> */}
           <MenuBox>
             <Image src="/svg/MenuIcon.svg" height={25} width={25} alt="menu" />
           </MenuBox>
@@ -38,7 +38,7 @@ const TopNavBar = () => {
               <SearchIcon sx={{ color: "#6C7293", cursor: "pointer" }} />
             </SearchIconWrapper>
           </SearchBoxContainer>
-        </SearchBox>
+        {/* </SearchBox> */}
         <ConnectBox>
           <ConnectButton
             label="Connect Wallet"
