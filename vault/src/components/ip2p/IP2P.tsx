@@ -11,6 +11,7 @@ import {
 import {
   Box,
   Button,
+  Checkbox,
   styled,
   Table,
   TableBody,
@@ -20,82 +21,27 @@ import {
   TableRow,
 } from "@mui/material";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
-import { useQuery } from "@apollo/client";
-import { ADVERTSIMENTS__QUERY } from "@/queries/ip2p";
+import React, { Fragment, useEffect, useState } from "react";
+import { useMutation, useQuery } from "@apollo/client";
+import {
+  ADVERTSIMENTS__QUERY,
+  CREATE_AD_MUTATION,
+  UPDATE_AD_MUTATION,
+} from "@/queries/ip2p";
+import { format } from "date-fns";
 
-interface TableData {
-  name: string;
-  side: string;
-  asset: string;
-  fiat: string;
-  rate: string;
-  limit: string;
-  available: string;
-  paymentMethod: string;
-  status: string;
-  date: string;
-}
-
-const tableData = [
-  {
-    name: "John Doe",
-    side: "Buy",
-    asset: "USDT",
-    fiat: "KES",
-    rate: "1.5",
-    limit: "1000",
-    available: "500",
-    paymentMethod: "Paypal",
-    status: "Pending",
-    date: "12/12/2021",
-  },
-  {
-    name: "John Doe",
-    side: "Buy",
-    asset: "USDT",
-    fiat: "KES",
-    rate: "1.5",
-    limit: "1000",
-    available: "500",
-    paymentMethod: "Paypal",
-    status: "Approved",
-    date: "12/12/2021",
-  },
-  {
-    name: "John Doe",
-    side: "Sell",
-    asset: "USDC",
-    fiat: "USD",
-    rate: "1.5",
-    limit: "1000",
-    available: "500",
-    paymentMethod: "Paypal",
-    status: "Rejected",
-    date: "12/12/2021",
-  },
-];
+const formatDate = (dateString) => {
+  const date = new Date(dateString);
+  return format(date, "MMMM d, yyyy, h:mm a");
+};
 
 const IP2P = () => {
-  const [selectedShiller, setSelectedShiller] = useState([]);
-
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
-  const toggleRowSelection = (name: string) => {
-    if (selectedRows.includes(name)) {
-      setSelectedRows(selectedRows.filter((row) => row !== name));
-    } else {
-      setSelectedRows([...selectedRows, name]);
-    }
-  };
-
-  const toggleAllRowsSelection = () => {
-    const allNames = tableData.map((row) => row.name) || [];
-    if (selectedRows.length === allNames.length) {
-      setSelectedRows([]);
-    } else {
-      setSelectedRows(allNames);
-    }
+  const handleSelectRow = (id: string) => {
+    setSelectedRows((prev) =>
+      prev.includes(id) ? prev.filter((rowId) => rowId !== id) : [...prev, id]
+    );
   };
 
   const getStatusStyles = (status: string) => {
@@ -126,7 +72,42 @@ const IP2P = () => {
     loading: isLoading,
   } = useQuery(ADVERTSIMENTS__QUERY);
 
-  console.log(Ads?.ads);
+  const [updateAd, {}] = useMutation(UPDATE_AD_MUTATION);
+
+  const handleUpdateAd = async (index: number) => {
+    try {
+      const singleAd = Ads.ads[index];
+
+      const dynamicData = {
+        where: {
+          id: singleAd.id,
+        },
+        data: {
+          paymentMethods: {
+            connect: singleAd.paymentMethods?.map((paymentMethod: any) => ({
+              id: paymentMethod.id,
+            })),
+          },
+          isApproved: !singleAd.isApproved,
+        },
+      };
+
+      // Converting the dynamic data to a string
+      const dataString = JSON.stringify(dynamicData);
+
+      // Parse it back to ensure it's correctly formatted
+      const parsedData = JSON.parse(dataString);
+
+      //API call with the parsed data
+      const res = await updateAd({
+        variables: parsedData,
+      });
+
+      console.log("res", res);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   //refetch after every 1 minute
   useEffect(() => {
@@ -166,7 +147,6 @@ const IP2P = () => {
               },
             }}
           >
-            {/* {selectedShiller && ( */}
             <Box
               sx={{
                 color: "#fff",
@@ -199,68 +179,16 @@ const IP2P = () => {
                       fontSize: "14px",
                       borderBottomColor: "#2C2E33",
                     },
-                  }}
-                >
-                  <TableHead
-                    sx={{
+                    thead: {
                       position: "sticky",
                       top: 0,
                       zIndex: 1,
-                    }}
-                  >
+                    },
+                  }}
+                >
+                  <TableHead>
                     <TableRow>
-                      <TableCell
-                        style={{
-                          width: "10px",
-                          cursor: "pointer",
-                        }}
-                        onClick={toggleAllRowsSelection}
-                      >
-                        <label
-                          style={{
-                            position: "relative",
-                            display: "inline-block",
-                            width: "20px",
-                            height: "20px",
-                            borderRadius: "4px",
-                            backgroundColor: "#2C2E33",
-                            marginRight: "10px",
-                          }}
-                        >
-                          {/* <input
-                            type="checkbox"
-                            checked={selectedRows.length === tableData.length}
-                            onChange={toggleAllRowsSelection}
-                            style={{
-                              appearance: "none",
-                              width: "100%",
-                              height: "100%",
-                              borderRadius: "4px",
-                              position: "absolute",
-                              top: "0",
-                              left: "0",
-                              zIndex: 1,
-                              opacity: 0,
-                              cursor: "pointer",
-                            }}
-                          /> */}
-                          {/* {selectedRows.length === tableData.length && (
-                            <span
-                              style={{
-                                position: "absolute",
-                                top: "4px",
-                                left: "6px",
-                                width: "5px",
-                                height: "10px",
-                                border: "solid white",
-                                borderWidth: "0 2px 2px 0",
-                                transform: "rotate(45deg)",
-                                zIndex: 2,
-                              }}
-                            />
-                          )} */}
-                        </label>
-                      </TableCell>
+                      <TableCell>{/* <StyledCheckBox /> */}</TableCell>
                       <TableCell align="center">Client Name</TableCell>
                       <TableCell align="center">Side</TableCell>
                       <TableCell align="center">Asset</TableCell>
@@ -295,50 +223,10 @@ const IP2P = () => {
                             cursor: "pointer",
                           }}
                         >
-                          <label
-                            style={{
-                              position: "relative",
-                              display: "inline-block",
-                              width: "20px",
-                              height: "20px",
-                              borderRadius: "4px",
-                              backgroundColor: "#2C2E33",
-                              marginRight: "10px",
-                            }}
-                          >
-                            {/* <input
-                                type="checkbox"
-                                checked={selectedRows.includes(row.name)}
-                                onChange={() => toggleRowSelection(row.name)}
-                                style={{
-                                  appearance: "none",
-                                  width: "100%",
-                                  height: "100%",
-                                  borderRadius: "4px",
-                                  position: "absolute",
-                                  top: "0",
-                                  left: "0",
-                                  zIndex: 1,
-                                  opacity: 0,
-                                  cursor: "pointer",
-                                }}
-                              /> */}
-                            {/* {selectedRows.includes(row.name) && (
-                                <span
-                                  style={{
-                                    position: "absolute",
-                                    top: "4px",
-                                    left: "6px",
-                                    width: "5px",
-                                    height: "10px",
-                                    border: "solid white",
-                                    borderWidth: "0 2px 2px 0",
-                                    transform: "rotate(45deg)",
-                                    zIndex: 2,
-                                  }}
-                                />
-                              )} */}
-                          </label>
+                          <StyledCheckBox
+                            checked={selectedRows.includes(row.id)}
+                            onChange={() => handleSelectRow(row.id)}
+                          />
                         </TableCell>
                         <TableCell align="center" scope="row">
                           <Box
@@ -350,7 +238,7 @@ const IP2P = () => {
                             }}
                           >
                             <Image
-                              src="/Profile2.png"
+                              src="/Profile4.png"
                               height={30}
                               width={30}
                               alt=""
@@ -376,12 +264,15 @@ const IP2P = () => {
                         <TableCell align="center">{row.price}</TableCell>
                         <TableCell align="center">{row.limit}</TableCell>
                         <TableCell align="center">{row.available}</TableCell>
-                        <TableCell align="center">{row.updatedAt}</TableCell>
+                        <TableCell align="center">
+                          {formatDate(row.createdAt)}
+                        </TableCell>
                         <TableCell align="center">
                           {row.paymentMethods.map(
                             (paymentMethod: any, index: number) => (
                               <>
                                 <Box
+                                  key={index}
                                   sx={{
                                     dispaly: "flex",
                                     flexDirection: "column",
@@ -406,19 +297,70 @@ const IP2P = () => {
                             {row.isApproved ? "Approved" : "Pending"}
                           </StatusBtn>
                         </TableCell>
-                        <TableCell align="center" style={{}}>
+                        <TableCell align="center">
                           <ActionBox>
                             {row.isApproved === true ? (
-                              <ActionBtn
-                                sx={{
-                                  color: "#FC424A",
-                                  border: "1px solid #FC424A",
+                              <div
+                                title={
+                                  !selectedRows.includes(row.id)
+                                    ? "click on checkbox to cancel"
+                                    : ""
+                                }
+                                style={{
+                                  cursor: !selectedRows.includes(row.id)
+                                    ? "not-allowed"
+                                    : "pointer",
                                 }}
                               >
-                                cancel !
-                              </ActionBtn>
+                                <ActionBtn
+                                  sx={{
+                                    color: "#FC424A",
+                                    border: "1px solid #FC424A",
+                                    cursor: !selectedRows.includes(row.id)
+                                      ? "not-allowed"
+                                      : "pointer",
+                                    ":disabled": {
+                                      color: "rgba(252, 66, 74, 0.5)",
+                                      border:
+                                        "1px solid rgba(252, 66, 74, 0.5)",
+                                    },
+                                  }}
+                                  onClick={() => handleUpdateAd(index)}
+                                  disabled={!selectedRows.includes(row.id)}
+                                >
+                                  cancel !
+                                </ActionBtn>
+                              </div>
                             ) : (
-                              <ActionBtn>Approve</ActionBtn>
+                              <div
+                                title={
+                                  !selectedRows.includes(row.id)
+                                    ? "click on checkbox to Approve"
+                                    : ""
+                                }
+                                style={{
+                                  cursor: !selectedRows.includes(row.id)
+                                    ? "not-allowed"
+                                    : "pointer",
+                                }}
+                              >
+                                <ActionBtn
+                                  sx={{
+                                    cursor: !selectedRows.includes(row.id)
+                                      ? "not-allowed"
+                                      : "pointer",
+                                    ":disabled": {
+                                      color: "#6C7293",
+                                      border: "1px solid #6C7293",
+                                      cursor: "not-allowed  !important",
+                                    },
+                                  }}
+                                  onClick={() => handleUpdateAd(index)}
+                                  disabled={!selectedRows.includes(row.id)}
+                                >
+                                  Approve
+                                </ActionBtn>
+                              </div>
                             )}
                           </ActionBox>
                         </TableCell>
@@ -428,7 +370,6 @@ const IP2P = () => {
                 </Table>
               </TableContainer>
             </Box>
-            {/* )} */}
           </Box>
         </ShillerTable>
       </IP2PWrapper>
@@ -455,5 +396,14 @@ const ActionBtn = styled(Button)(() => ({
   fontWeight: 400,
   "&:hover": {
     background: "#2C2E33",
+  },
+}));
+
+export const StyledCheckBox = styled(Checkbox)(() => ({
+  color: "#575B66",
+  padding: "0 !important",
+
+  "&.Mui-checked": {
+    color: "#D6FC3E",
   },
 }));
