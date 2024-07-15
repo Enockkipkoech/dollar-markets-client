@@ -116,6 +116,14 @@ const Ip2p = () => {
     return () => clearInterval(interval);
   }, [refetchAds, refetchPaymentMethods, refetchCoins]);
 
+  //refetch after every 1 minute
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchAds();
+    }, 1000 * 5);
+    return () => clearInterval(interval);
+  }, [refetchAds]);
+
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
