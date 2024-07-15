@@ -110,8 +110,6 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     }
   }
 
-  // console.log("pwaInstance", pwaInstance);
-
   const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
 
@@ -147,7 +145,6 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e) => {
-      console.log("event", e);
       e.preventDefault();
       setDeferredPrompt(e);
       setIsInstalled(false);
@@ -165,7 +162,6 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
   useEffect(() => {
     const handleAppInstalled = (e) => {
-      console.log("App installed!", e);
       e.preventDefault();
       // Perform any actions you want when the app is installed
       // For example, send analytics data, update UI, etc.

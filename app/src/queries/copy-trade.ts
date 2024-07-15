@@ -97,6 +97,25 @@ export interface ICopyTrade {
   user: IUser;
 }
 
+export interface IShiller {
+  id?: string;
+  name?: string;
+  tradeCount?: string;
+  pnlLoss?: string;
+  pnlWin?: string;
+  avgProfit?: string;
+  maxProfit?: string;
+  gross?: string;
+  winCount?: string;
+  lossCount?: string;
+  winRate?: string;
+  winPercentage?: string;
+  avgVolume?: string;
+  date?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export const COPY_TRADE_GROUP_QUERY = gql`
   query (
     $where: TradeGroupWhereInput
