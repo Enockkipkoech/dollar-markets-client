@@ -75,13 +75,13 @@ const CryptoWallet = () => {
       title: "Receive",
       icon: Receive,
       link: "",
-      onClick: () => handleOpenModal("receive", "Receive"), 
+      onClick: () => router.push("/wallet/paymentQR"), 
     },
     {
       title: "Buy",
       icon: Buy,
-      link: "#",
-      onClick: () => handleOpenModal("buy", "Buy"),
+      link: "",
+      onClick: () => router.push("/instant-pay/ip2p"), 
     },
   ];
 
