@@ -38,7 +38,9 @@ import OtpModal from "@/components/modals/otpModal";
 import { IconButtonProps } from "@mui/material/IconButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import toast from "react-hot-toast";
-import { TOP_TRADERS_QUERY, ITrader } from "@/queries/copy-trade";
+import { SHILLER_QUERY } from "@/queries/payment";
+import { RandomAvatar } from "react-random-avatars";
+import { IShiller } from "@/queries/copy-trade";
 
 interface TraderData {
   name: string;
@@ -140,7 +142,7 @@ const ProTraders = () => {
     error: tradesError,
     data: tradesData,
     refetch: refetchTrades,
-  } = useQuery<{ traders: ITrader[] }>(TOP_TRADERS_QUERY, {
+  } = useQuery<{ shillers: IShiller[] }>(SHILLER_QUERY, {
     variables: {},
   });
 
@@ -234,7 +236,7 @@ const ProTraders = () => {
       <ProContainer>
         <ProWrapper>
           <ProTitle>Our Pro Traders</ProTitle>
-          {tradesData?.traders?.map((trader, index) => (
+          {tradesData?.shillers?.map((trader, index) => (
             <ProBox key={index}>
               <ProCard>
                 <TopCard>
@@ -246,19 +248,20 @@ const ProTraders = () => {
                     }}
                   >
                     <CardProfile>
-                      <Image
-                        src={trader.photo}
+                      <RandomAvatar size={60} name={trader.name!} />
+                      {/* <Image
+                        src={"/DMlogo.svg"}
                         height={70}
                         width={70}
                         alt="profile"
                         loading="lazy"
-                      />
+                      /> */}
                     </CardProfile>
                     <CardSubSection>
                       <ProSubTitle>{trader.name}</ProSubTitle>
                       <CardValue>
                         <Box sx={{ color: "#575B66", fontFamily: "DM Sans" }}>
-                          {trader.followers}&#xa0;Followers
+                          {trader.tradeCount!}&#xa0;Followers
                         </Box>{" "}
                       </CardValue>
                     </CardSubSection>
@@ -291,7 +294,7 @@ const ProTraders = () => {
                           fontFamily: "DM Sans",
                         }}
                       >
-                        {trader.averageReturn}
+                        {trader.winRate!}
                       </Box>
                     </GraphRate>
                     <Box>
@@ -311,7 +314,7 @@ const ProTraders = () => {
                             alignItems: "flex-end",
                           }}
                         >
-                          {trader.riskLevel}
+                          {trader.avgVolume!}
                         </Box>
                       </GraphRate>
                     </Box>

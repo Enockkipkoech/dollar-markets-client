@@ -77,9 +77,7 @@ const tableData = [
 ];
 
 const IP2P = () => {
-  const [selectedShiller, setSelectedShiller] = useState<TableData | null>(
-    tableData[0]
-  );
+  const [selectedShiller, setSelectedShiller] = useState([]);
 
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
@@ -128,7 +126,7 @@ const IP2P = () => {
     loading: isLoading,
   } = useQuery(ADVERTSIMENTS__QUERY);
 
-  console.log(Ads);
+  console.log(Ads?.ads);
 
   //refetch after every 1 minute
   useEffect(() => {
@@ -168,55 +166,134 @@ const IP2P = () => {
               },
             }}
           >
-            {selectedShiller && (
-              <Box
-                sx={{
+            {/* {selectedShiller && ( */}
+            <Box
+              sx={{
+                color: "#fff",
+                width: "100%",
+                "& th": {
+                  color: "#6C7293",
+                  borderBottomColor: "#fff",
+                },
+                "& td": {
                   color: "#fff",
-                  width: "100%",
-                  "& th": {
-                    color: "#6C7293",
-                    borderBottomColor: "#fff",
-                  },
-                  "& td": {
-                    color: "#fff",
-                    borderBottomColor: "#fff",
-                  },
-                }}
-              >
-                <TableContainer>
-                  <Table
-                    aria-label="simple table"
+                  borderBottomColor: "#fff",
+                },
+              }}
+            >
+              <TableContainer>
+                <Table
+                  aria-label="simple table"
+                  sx={{
+                    td: {
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    },
+                    th: {
+                      color: "#6C7293",
+                      fontFamily: "DM Sans",
+                      fontWeight: "500",
+                      fontSize: "14px",
+                      borderBottomColor: "#2C2E33",
+                    },
+                  }}
+                >
+                  <TableHead
                     sx={{
-                      td: {
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
-                        borderBottomColor: "#2C2E33",
-                      },
-                      th: {
-                        color: "#6C7293",
-                        fontFamily: "DM Sans",
-                        fontWeight: "500",
-                        fontSize: "14px",
-                        borderBottomColor: "#2C2E33",
-                      },
+                      position: "sticky",
+                      top: 0,
+                      zIndex: 1,
                     }}
                   >
-                    <TableHead
-                      sx={{
-                        position: "sticky",
-                        top: 0,
-                        zIndex: 1,
-                      }}
-                    >
-                      <TableRow>
-                        <TableCell
+                    <TableRow>
+                      <TableCell
+                        style={{
+                          width: "10px",
+                          cursor: "pointer",
+                        }}
+                        onClick={toggleAllRowsSelection}
+                      >
+                        <label
                           style={{
-                            width: "10px",
+                            position: "relative",
+                            display: "inline-block",
+                            width: "20px",
+                            height: "20px",
+                            borderRadius: "4px",
+                            backgroundColor: "#2C2E33",
+                            marginRight: "10px",
+                          }}
+                        >
+                          {/* <input
+                            type="checkbox"
+                            checked={selectedRows.length === tableData.length}
+                            onChange={toggleAllRowsSelection}
+                            style={{
+                              appearance: "none",
+                              width: "100%",
+                              height: "100%",
+                              borderRadius: "4px",
+                              position: "absolute",
+                              top: "0",
+                              left: "0",
+                              zIndex: 1,
+                              opacity: 0,
+                              cursor: "pointer",
+                            }}
+                          /> */}
+                          {/* {selectedRows.length === tableData.length && (
+                            <span
+                              style={{
+                                position: "absolute",
+                                top: "4px",
+                                left: "6px",
+                                width: "5px",
+                                height: "10px",
+                                border: "solid white",
+                                borderWidth: "0 2px 2px 0",
+                                transform: "rotate(45deg)",
+                                zIndex: 2,
+                              }}
+                            />
+                          )} */}
+                        </label>
+                      </TableCell>
+                      <TableCell align="center">Client Name</TableCell>
+                      <TableCell align="center">Side</TableCell>
+                      <TableCell align="center">Asset</TableCell>
+                      <TableCell align="center">Fiat</TableCell>
+                      <TableCell align="center">Rate</TableCell>
+                      <TableCell align="center">Limit</TableCell>
+                      <TableCell align="center">Available</TableCell>
+                      <TableCell align="center">Date</TableCell>
+                      <TableCell align="center">Payment Method</TableCell>
+                      <TableCell align="center">Status</TableCell>
+                      <TableCell align="center">Action</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {Ads?.ads.map((row: any, index: number) => (
+                      <TableRow
+                        key={index}
+                        sx={{
+                          "&:last-child td, &:last-child th": {
+                            borderBottom: "none",
+                          },
+                        }}
+                      >
+                        <TableCell
+                          align="center"
+                          style={{
+                            color: "#6C7293",
+                            borderBottomColor: "#2C2E33",
+                            fontFamily: "DM Sans",
+                            fontWeight: "400",
+                            fontSize: "14px",
                             cursor: "pointer",
                           }}
-                          onClick={toggleAllRowsSelection}
                         >
                           <label
                             style={{
@@ -229,86 +306,7 @@ const IP2P = () => {
                               marginRight: "10px",
                             }}
                           >
-                            <input
-                              type="checkbox"
-                              checked={selectedRows.length === tableData.length}
-                              onChange={toggleAllRowsSelection}
-                              style={{
-                                appearance: "none",
-                                width: "100%",
-                                height: "100%",
-                                borderRadius: "4px",
-                                position: "absolute",
-                                top: "0",
-                                left: "0",
-                                zIndex: 1,
-                                opacity: 0,
-                                cursor: "pointer",
-                              }}
-                            />
-                            {selectedRows.length === tableData.length && (
-                              <span
-                                style={{
-                                  position: "absolute",
-                                  top: "4px",
-                                  left: "6px",
-                                  width: "5px",
-                                  height: "10px",
-                                  border: "solid white",
-                                  borderWidth: "0 2px 2px 0",
-                                  transform: "rotate(45deg)",
-                                  zIndex: 2,
-                                }}
-                              />
-                            )}
-                          </label>
-                        </TableCell>
-                        <TableCell align="center">Client Name</TableCell>
-                        <TableCell align="center">Side</TableCell>
-                        <TableCell align="center">Asset</TableCell>
-                        <TableCell align="center">Fiat</TableCell>
-                        <TableCell align="center">Rate</TableCell>
-                        <TableCell align="center">Limit</TableCell>
-                        <TableCell align="center">Available</TableCell>
-                        <TableCell align="center">Date</TableCell>
-                        <TableCell align="center">Payment Method</TableCell>
-                        <TableCell align="center">Status</TableCell>
-                        <TableCell align="center">Action</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {Ads?.ads.map((row: any, index: number) => (
-                        <TableRow
-                          key={index}
-                          sx={{
-                            "&:last-child td, &:last-child th": {
-                              borderBottom: "none",
-                            },
-                          }}
-                        >
-                          <TableCell
-                            align="center"
-                            style={{
-                              color: "#6C7293",
-                              borderBottomColor: "#2C2E33",
-                              fontFamily: "DM Sans",
-                              fontWeight: "400",
-                              fontSize: "14px",
-                              cursor: "pointer",
-                            }}
-                          >
-                            <label
-                              style={{
-                                position: "relative",
-                                display: "inline-block",
-                                width: "20px",
-                                height: "20px",
-                                borderRadius: "4px",
-                                backgroundColor: "#2C2E33",
-                                marginRight: "10px",
-                              }}
-                            >
-                              <input
+                            {/* <input
                                 type="checkbox"
                                 checked={selectedRows.includes(row.name)}
                                 onChange={() => toggleRowSelection(row.name)}
@@ -324,8 +322,8 @@ const IP2P = () => {
                                   opacity: 0,
                                   cursor: "pointer",
                                 }}
-                              />
-                              {selectedRows.includes(row.name) && (
+                              /> */}
+                            {/* {selectedRows.includes(row.name) && (
                                 <span
                                   style={{
                                     position: "absolute",
@@ -339,81 +337,98 @@ const IP2P = () => {
                                     zIndex: 2,
                                   }}
                                 />
-                              )}
-                            </label>
-                          </TableCell>
-                          <TableCell align="center" scope="row">
-                            <Box
-                              sx={{
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                gap: "10px",
-                              }}
-                            >
-                              <Image
-                                src="/Profile2.png"
-                                height={30}
-                                width={30}
-                                alt=""
-                                style={{ borderRadius: "50%" }}
-                              />
-                              {row.name}
-                            </Box>
-                          </TableCell>
-                          <TableCell
-                            align="center"
-                            style={{
-                              color:
-                                row.side.toLowerCase() === "buy"
-                                  ? "#00D25B"
-                                  : "#FC424A",
+                              )} */}
+                          </label>
+                        </TableCell>
+                        <TableCell align="center" scope="row">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              justifyContent: "center",
+                              alignItems: "center",
+                              gap: "10px",
                             }}
                           >
-                            {row.side}
-                          </TableCell>
+                            <Image
+                              src="/Profile2.png"
+                              height={30}
+                              width={30}
+                              alt=""
+                              style={{ borderRadius: "50%" }}
+                            />
+                            {row.advertiser.firstName}
+                          </Box>
+                        </TableCell>
+                        <TableCell
+                          align="center"
+                          style={{
+                            color:
+                              row.side.toLowerCase() === "buy"
+                                ? "#00D25B"
+                                : "#FC424A",
+                          }}
+                        >
+                          {row.side}
+                        </TableCell>
 
-                          <TableCell align="center">{row.asset}</TableCell>
-                          <TableCell align="center">{row.fiat}</TableCell>
-                          <TableCell align="center">{row.rate}</TableCell>
-                          <TableCell align="center">{row.limit}</TableCell>
-                          <TableCell align="center">{row.available}</TableCell>
-                          <TableCell align="center">{row.date}</TableCell>
-                          <TableCell align="center">
-                            {row.paymentMethod}
-                          </TableCell>
+                        <TableCell align="center">{row.coin.symbol}</TableCell>
+                        <TableCell align="center">{row.fiat.symbol}</TableCell>
+                        <TableCell align="center">{row.price}</TableCell>
+                        <TableCell align="center">{row.limit}</TableCell>
+                        <TableCell align="center">{row.available}</TableCell>
+                        <TableCell align="center">{row.updatedAt}</TableCell>
+                        <TableCell align="center">
+                          {row.paymentMethods.map(
+                            (paymentMethod: any, index: number) => (
+                              <>
+                                <Box
+                                  sx={{
+                                    dispaly: "flex",
+                                    flexDirection: "column",
+                                  }}
+                                >
+                                  <span>{paymentMethod.name}</span>
+                                </Box>
+                              </>
+                            )
+                          )}
+                        </TableCell>
 
-                          <TableCell align="center">
-                            <StatusBtn
-                              style={{
-                                ...getStatusStyles(row.status),
-                                background: "transparent",
-                              }}
-                            >
-                              {row.status}
-                            </StatusBtn>
-                          </TableCell>
-                          <TableCell align="center" style={{}}>
-                            <ActionBox>
-                              {row.status === "Pending" ? (
-                                <>
-                                  <ActionBtn>Approve</ActionBtn>
-                                  <ActionBtn>Reject</ActionBtn>
-                                </>
-                              ) : row.status === "Approved" ? (
-                                <ActionBtn>Cancel</ActionBtn>
-                              ) : (
-                                <ActionBtn>Approve</ActionBtn>
-                              )}
-                            </ActionBox>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-              </Box>
-            )}
+                        <TableCell align="center">
+                          <StatusBtn
+                            style={{
+                              ...getStatusStyles(
+                                row.isApproved ? "Approved" : "Pending"
+                              ),
+                              background: "transparent",
+                            }}
+                          >
+                            {row.isApproved ? "Approved" : "Pending"}
+                          </StatusBtn>
+                        </TableCell>
+                        <TableCell align="center" style={{}}>
+                          <ActionBox>
+                            {row.isApproved === true ? (
+                              <ActionBtn
+                                sx={{
+                                  color: "#FC424A",
+                                  border: "1px solid #FC424A",
+                                }}
+                              >
+                                cancel !
+                              </ActionBtn>
+                            ) : (
+                              <ActionBtn>Approve</ActionBtn>
+                            )}
+                          </ActionBox>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </Box>
+            {/* )} */}
           </Box>
         </ShillerTable>
       </IP2PWrapper>
