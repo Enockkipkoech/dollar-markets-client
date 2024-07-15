@@ -159,3 +159,26 @@ export const COPY_THE_TRADER_MUTATION = gql`
     }
   }
 `;
+
+export const SHILLER_QUERY = gql`
+  query ShillerQuery($take: Int, $skip: Int, $where: ShillWhereOrderByInput) {
+    shillers(take: $take, skip: $skip, where: $where) {
+      id
+      name
+      tradeCount
+      pnlLoss
+      pnlWin
+      avgProfit
+      maxProfit
+      gross
+      winCount
+      lossCount
+      winRate
+      winPercentage
+      avgVolume
+      date
+      createdAt
+      updatedAt
+    }
+  }
+`;
