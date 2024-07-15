@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, ClickAwayListener, Typography, styled } from "@mui/material";
+import Image from "next/image";
 
 interface SuccessCardPaymentProps {
   onClose: () => void;
@@ -8,7 +9,7 @@ interface SuccessCardPaymentProps {
 
 const SuccessCardPayment: React.FC<SuccessCardPaymentProps> = ({
   onClose,
-  successMessage,
+  successMessage
 }) => {
   return (
     <Box
@@ -23,19 +24,34 @@ const SuccessCardPayment: React.FC<SuccessCardPaymentProps> = ({
         height: "100%",
         zIndex: 102,
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "center"
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
         <InnerBoxWrapper>
-          <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+          <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} className="img" />
 
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Image
+              src="/guides/success.svg"
+              width={46}
+              height={46}
+              alt="success icon"
+            />
+          </Box>
           <Typography
             sx={{
-              color: "#111111",
-              fontFamily: "Montserrat",
+              color: "#575B66",
+              fontFamily: "DM Sans",
               fontSize: "18px",
-              fontWeight: "600",
+              fontWeight: "700"
             }}
           >
             Success
@@ -57,24 +73,23 @@ const InnerBoxWrapper = styled(Box)(() => ({
   position: "relative",
   width: "80%",
   height: "215px",
-  backgroundColor: "#FFFFFF",
+  backgroundColor: "#131316",
   borderRadius: "16px",
   fontFamily: "Inter",
   padding: "0 5px",
-  img: {
+  ".img": {
     position: "absolute",
     right: "20px",
     top: "20px",
-    cursor: "pointer",
+    cursor: "pointer"
   },
   span: {
     fontSize: "13px",
-    fontWeight: "400",
-    color: "#707070",
+    fontWeight: "700",
+    color: "#575B66",
     marginTop: "10px",
     textAlign: "center",
-    letterSpacing: "1px",
-   
+    letterSpacing: "1px"
   },
   ".transaction-id": {
     fontSize: "12px",
@@ -84,7 +99,7 @@ const InnerBoxWrapper = styled(Box)(() => ({
     alignItems: "center",
     svg: {
       marginLeft: "5px",
-      cursor: "pointer",
-    },
-  },
+      cursor: "pointer"
+    }
+  }
 }));
