@@ -105,7 +105,7 @@ const Shillers = () => {
       <Box
         sx={{
           backgroundColor: "#212126",
-          color: "#6C7293",
+          color: "#fff",
           borderRadius: "50%",
           padding: "2px",
           fontSize: "12px",
@@ -148,10 +148,11 @@ const Shillers = () => {
                     height={50}
                     width={50}
                     alt="profile"
+                    style={{ borderRadius: '8px' }}
                   />
                   <Box>
                     <ShillerName>{shiller?.name}</ShillerName>
-                    <ShillerType>{shiller?.type}</ShillerType>
+                    <ShillerType>{shiller?.type || "CryptoTrader"}</ShillerType>
                   </Box>
                 </ShillerData>
                 <ShillerTrader>{shiller?.followers} Traders</ShillerTrader>
@@ -320,13 +321,13 @@ const Shillers = () => {
                     <TableRow key={index}>
                       <TableCell
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.user.firstName}
+                        {`${trade.user.firstName} ${trade.user.lastName}`}
                       </TableCell>
                       <TableCell
                         align="center"
@@ -342,7 +343,7 @@ const Shillers = () => {
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
@@ -353,7 +354,7 @@ const Shillers = () => {
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
@@ -364,7 +365,7 @@ const Shillers = () => {
                       <TableCell
                         align="center"
                         style={{
-                          color: "#6C7293",
+                          color: "#fff",
                           fontFamily: "DM Sans",
                           fontSize: "14px",
                           borderBottomColor: "#2C2E33",
