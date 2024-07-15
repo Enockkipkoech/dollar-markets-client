@@ -18,5 +18,5 @@ export const StatusBtn = styled(Box)(() => ({
   fontSize: "12px",
   padding: "9px 12px",
   background: "transparent",
-  cursor: "pointer",
+  // cursor: "pointer",
 }));
