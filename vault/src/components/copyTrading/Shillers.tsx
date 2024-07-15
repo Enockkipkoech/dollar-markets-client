@@ -52,11 +52,9 @@ const Shillers = () => {
 
   useEffect(() => {
     if (tradesLoading) {
-      console.log("Loading trades...");
     } else if (tradesError) {
       console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData);
     }
   }, [tradesLoading, tradesError, tradesData]);
 
@@ -76,7 +74,6 @@ const Shillers = () => {
   }, [selectedShiller, tradesData]);
 
   useEffect(() => {
-    console.log("Selected shiller trades:", selectedShillerTrades);
   }, [selectedShillerTrades]);
 
   const handleTabChange = (index: number) => {
