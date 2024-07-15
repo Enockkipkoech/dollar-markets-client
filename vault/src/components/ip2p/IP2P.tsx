@@ -30,7 +30,7 @@ import {
 } from "@/queries/ip2p";
 import { format } from "date-fns";
 
-const formatDate = (dateString) => {
+const formatDate = (dateString: string) => {
   const date = new Date(dateString);
   return format(date, "MMMM d, yyyy, h:mm a");
 };
