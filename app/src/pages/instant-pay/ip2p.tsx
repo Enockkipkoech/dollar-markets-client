@@ -79,6 +79,7 @@ const Ip2p = () => {
     fiatSymbol: string
   ) => {
     //amount is the amount in dollars
+    //
     //price is current market price in eg.Ksh
     return `${fiatSymbol} ` + (amount * price).toFixed(2);
   };
