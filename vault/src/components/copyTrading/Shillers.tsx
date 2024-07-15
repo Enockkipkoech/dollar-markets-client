@@ -357,7 +357,7 @@ const Shillers = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.leverage}
+                        {trade.leverage}x
                       </TableCell>
                       <TableCell
                         align="center"
@@ -368,7 +368,7 @@ const Shillers = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.period}
+                        {trade.period} Day(s)
                       </TableCell>
                     </TableRow>
                   ))}
