@@ -72,7 +72,6 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
 
 const Topup = () => {
   const theme = useTheme();
-  console.log(theme.palette);
   const router = useRouter();
   const { query } = router;
   const adId = query.adId;

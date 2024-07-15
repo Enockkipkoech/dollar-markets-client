@@ -37,6 +37,7 @@ import Cookies from "js-cookie";
 import OtpModal from "@/components/modals/otpModal";
 import { IconButtonProps } from "@mui/material/IconButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import toast from "react-hot-toast";
 
 interface TraderData {
   name: string;
@@ -176,6 +177,7 @@ const ProTraders = () => {
     }
 
     if (walletBalance !== null && walletBalance <= 0) {
+      toast.error("Insufficient Balance. Please Top up");
       router.push("/wallet");
     } else {
       router.push({

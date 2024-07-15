@@ -389,7 +389,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                           alignItems: "center",
                           gap: "4px",
                           cursor: "pointer",
-                          padding: "2px",
+                          padding: "3px",
                         }}
                         onClick={() => handleRemoveEmoji(index, idx)}
                       >

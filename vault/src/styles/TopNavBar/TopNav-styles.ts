@@ -76,7 +76,35 @@ export const ConnectBox = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   gap: "4rem",
-  marginRight: "2rem",
+
+  div: {
+    button: {
+      background: "#D6FC3E !important",
+      borderRadius: "4px !important",
+      padding: "4px 4px !important",
+      fontFamily: "DM Sans !important",
+      width: "162px !important",
+      height: "36px !important",
+      color: "#000 !important",
+      fontSize: "15px !important",
+      fontWeight: "600 !important",
+      display: "flex !important",
+      justifyContent: "center !important",
+      alignItems: "center !important",
+      gap: "5px !important",
+      cursor: "pointer !important",
+
+      "& > div:last-child": {
+        padding: "0px  !important",
+        background: "#D6FC3E !important",
+        border: "1px solid #D6FC3E !important",
+        borderRadius: "4px !important",
+        "& > div": {
+          color: "#000 !important",
+        },
+      },
+    },
+  },
 }));
 
 export const ConnectBtn = styled(Box)(() => ({
@@ -88,7 +116,7 @@ export const ConnectBtn = styled(Box)(() => ({
   height: "36px",
   color: "#000",
   fontSize: "15px",
-  fontWeight: 400,
+  fontWeight: 600,
   display: "flex",
   justifyContent: "center",
   alignItems: "center",

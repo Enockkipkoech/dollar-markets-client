@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Box, styled } from "@mui/material";
+import { Box, Button, Modal, styled, Typography } from "@mui/material";
 import SideBar from "./SideBar";
 import TopNavBar from "./TopNavBar";
 import BottomNavBar from "./BottomNavBar";
@@ -7,10 +7,18 @@ import TradingCards from "../copyTrading/TradingCards";
 import Shillers from "../copyTrading/Shillers";
 import IP2P from "../ip2p/IP2P";
 import ComingSoon from "../comingSoon/ComingSoon";
+import { ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
+import Image from "next/image";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
   pageTitle?: string;
+}
+
+interface WalletConnectModalProps {
+  open: boolean;
+  onClose: () => void;
+  onConnect: () => void;
 }
 
 const LayoutContainer = styled(Box)(() => ({
@@ -26,7 +34,7 @@ const MainContent = styled(Box)(() => ({
   overflow: "hidden",
 }));
 
-const ContentArea = styled(Box)(() => ({
+const ContentArea = styled(Box)<{ isBlurred: boolean }>(({ isBlurred }) => ({
   flexGrow: 1,
   overflowY: "hidden",
   padding: "3rem",
@@ -34,11 +42,93 @@ const ContentArea = styled(Box)(() => ({
   flexBasis: "0",
   flexShrink: "0",
   height: "100%",
+  transition: "filter 0.3s ease",
+  // filter: isBlurred ? "blur(5px)" : "none",
 }));
+
+const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
+  open,
+  onClose,
+  onConnect,
+}) => (
+  <Modal
+    open={open}
+    onClose={onClose}
+    aria-labelledby="wallet-connect-modal-title"
+    aria-describedby="wallet-connect-modal-description"
+  >
+    <Box
+      sx={{
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        maxWidth: 450,
+        width: "100%",
+        height: "231px",
+        bgcolor: "#1C1C21",
+        borderRadius: "12px",
+        boxShadow: 24,
+        p: 4,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "1rem"
+      }}
+    >
+      <Typography
+        id="wallet-connect-modal-title"
+        variant="h6"
+        component="h2"
+        sx={{
+          color: "#fff",
+          fontFamily: "DM Sans",
+          fontWeight: 400,
+          fontSize: "1rem",
+        }}
+      >
+        Connect Wallet
+      </Typography>
+      <Typography
+        id="wallet-connect-modal-description"
+        sx={{
+          // mt: 2,
+          color: "#575B66",
+          fontFamily: "DM Sans",
+          fontWeight: 400,
+          fontSize: "12px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        Join Africa’s first Super App for Making & Growing Money
+      </Typography>
+      <ConnectBtn onClick={onConnect}>
+        Connect Wallet
+        <Image src="/svg/Wallet.svg" height={15} width={15} alt="wallet" />
+      </ConnectBtn>
+    </Box>
+  </Modal>
+);
 
 const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const [selectedMenuItem, setSelectedMenuItem] =
     useState<string>("Copy Trading");
+  const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
+
+  const handleConnectWallet = () => {
+    setIsWalletConnected(true);
+    setIsModalOpen(false);
+  };
+
+  const handleModalClose = () => {
+    if (!isWalletConnected) {
+      setIsModalOpen(false); // Close modal only if wallet is not connected
+    }
+  };
 
   const renderContent = () => {
     switch (selectedMenuItem) {
@@ -108,9 +198,16 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
       <SideBar onMenuItemClick={setSelectedMenuItem} />
       <MainContent>
         <TopNavBar />
-        <ContentArea>{renderContent()}</ContentArea>
+        <ContentArea isBlurred={!isWalletConnected}>
+          {renderContent()}
+        </ContentArea>
         <BottomNavBar />
       </MainContent>
+      <WalletConnectModal
+        open={isModalOpen && !isWalletConnected}
+        onClose={() => setIsModalOpen(false)}
+        onConnect={handleConnectWallet}
+      />
     </LayoutContainer>
   );
 };

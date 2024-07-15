@@ -12,8 +12,8 @@ const SvgIcon = () => {
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M0.5 32C0.5 23.5131 3.87142 15.3737 9.87258 9.37258C15.8737 3.37142 24.0131 0 32.5 0C40.9869 0 49.1263 3.37142 55.1274 9.37258C61.1286 15.3737 64.5 23.5131 64.5 32C64.5 40.4869 61.1286 48.6263 55.1274 54.6274C49.1263 60.6286 40.9869 64 32.5 64C24.0131 64 15.8737 60.6286 9.87258 54.6274C3.87142 48.6263 0.5 40.4869 0.5 32ZM30.6739 45.696L49.0973 22.6645L45.7693 20.0021L30.0595 39.6331L18.932 30.3616L16.2013 33.6384L30.6739 45.696Z"
         fill="#26C99B"
       />
@@ -40,6 +40,17 @@ const Ip2pPostAdModal: React.FC<Ip2pPostAdModalProps> = ({ onClose }) => {
         zIndex: 102,
         alignItems: "center",
         justifyContent: "center",
+
+        "@media (min-width: 600px)": {
+          width: "396px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        },
+        "@media (max-width: 599px)": {
+          width: "100vw",
+          left: "0",
+          transform: "none",
+        },
       }}
     >
       <ClickAwayListener onClickAway={onClose}>
@@ -68,17 +79,6 @@ const Ip2pPostAdModal: React.FC<Ip2pPostAdModalProps> = ({ onClose }) => {
               fontWeight: "400",
               fontSize: "10px",
               color: "#575B66",
-            },
-
-            "@media (min-width: 600px)": {
-              width: "350px",
-              left: "50%",
-              transform: "translateX(-50%)",
-            },
-            "@media (max-width: 599px)": {
-              width: "90%",
-              left: "0",
-              transform: "none",
             },
           }}
         >
