@@ -25,7 +25,6 @@ export const GET_FIAT_WALLET_QUERY = gql`
   }
 `;
 
-
 export const WALLET_BALANCE = gql`
   query FiatWallet {
     fiatWallet {
@@ -119,6 +118,44 @@ export const FIAT_WALLET_SEND_MONEY = gql`
     fiatWalletSendMoney(data: $data) {
       msg
       status
+    }
+  }
+`;
+
+export const COPY_THE_TRADER_MUTATION = gql`
+  mutation ($data: CopyTradeWhereInput!) {
+    copyTheTrader(data: $data) {
+      message
+      copyTrade {
+        id
+        amount
+        leverage
+        period
+        status
+        traderId
+        TradeGroup {
+          id
+          unrealizedProfit
+          realizedProfit
+          totalInvestment
+          createdAt
+          updatedAt
+        }
+        userId
+        createdAt
+        updatedAt
+        tradeGroupId
+        user {
+          id
+          phone
+          phoneVerified
+          email
+          emailVerified
+          firstName
+          lastName
+          pkAddress
+        }
+      }
     }
   }
 `;

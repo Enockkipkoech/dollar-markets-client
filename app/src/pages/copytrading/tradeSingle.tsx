@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -22,19 +22,28 @@ import {
 import Image from "next/image";
 import toast from "react-hot-toast";
 
+import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useMutation, useQuery } from "@apollo/client";
+
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
-
+  const [traderId, setTraderId] = useState("");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
-
-  const [selectedItem, setSelectedItem] = useState("1 vs 1");
+  const [selectedItem, setSelectedItem] = useState("1");
+  const [token, setToken] = useState("");
   const [selectLeverage, setLeverage] = useState("1x");
-  const [selectLock, setLock] = useState("2 Days");
+  const [selectLock, setLock] = useState("21");
 
   const router = useRouter();
   const searchParams = useSearchParams();
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
+
+  const [
+    copyTheTrader,
+    { loading: copyTheTraderLoading, error: copyTheTraderError },
+  ] = useMutation(COPY_THE_TRADER_MUTATION);
 
   console.log("traderData", traderData);
 
@@ -44,11 +53,25 @@ const TraderSingle = () => {
 
   const [inputValue, setInputValue] = useState("");
 
+  useEffect(() => {
+    if (!traderData) {
+      setTraderId(traderData.id);
+    }
+  }, [traderData]);
+
+  const {
+    loading: walletLoading,
+    error,
+    data: tokens,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
   };
 
   const handleSelectChange = (event) => {
+    console.log("Choose the asset to trade with: ", event.target.value);
     setSelectedItem(event.target.value);
   };
 
@@ -64,7 +87,7 @@ const TraderSingle = () => {
     setAmount(event.target.value);
   };
 
-  const handleCopyButtonClick = () => {
+  const handleCopyButtonClick = async () => {
     if (!selectedItem) {
       toast.error("Please select an item to copy.");
       return;
@@ -82,15 +105,42 @@ const TraderSingle = () => {
       return;
     }
 
-    setIsTraderCopied(true);
-    const queryString = `?trader=${encodeURIComponent(
-      JSON.stringify(traderData)
-    )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
-      selectedItem
-    )}&selectLeverage=${encodeURIComponent(
-      selectLeverage
-    )}&selectLock=${encodeURIComponent(selectLock)}`;
-    router.push(`/copytrading/receiptTrade${queryString}`);
+    //  submit the form to backend  and then redirect the user with the trader
+
+    console.log("Trader: ", token, selectLeverage, selectLock, amount);
+    try {
+      const response = await copyTheTrader({
+        variables: {
+          data: {
+            traderId: traderData.id,
+            leverage: selectLeverage,
+            token: token,
+            period: selectLock,
+            amount: amount,
+            copyType: "Crypto",
+          },
+        },
+      });
+      response.data;
+      const notify = () =>
+        toast.success(response.data.authVerify.msg || "Successfully copied");
+      notify();
+
+      setIsTraderCopied(true);
+      const queryString = `?trader=${encodeURIComponent(
+        JSON.stringify(traderData)
+      )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
+        selectedItem
+      )}&selectLeverage=${encodeURIComponent(
+        selectLeverage
+      )}&selectLock=${encodeURIComponent(selectLock)}`;
+      router.push(`/copytrading/receiptTrade${queryString}`);
+    } catch (error) {
+      toast.error(
+        copyTheTraderError?.message! ||
+          "Error copy trading. Please try again later"
+      );
+    }
   };
 
   return (
@@ -125,7 +175,7 @@ const TraderSingle = () => {
             <FlexRowItems>
               <CardProfile>
                 <Image
-                  src={traderData?.profileImage}
+                  src={traderData?.photo}
                   height={100}
                   width={100}
                   alt="profile"
@@ -201,12 +251,15 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  Select Item to Copy
+                  Deposit Asset
                 </label>
                 <select
-                  id="select-items"
-                  value={selectedItem}
-                  onChange={handleSelectChange}
+                  id="token-select"
+                  value={token}
+                  onChange={(e) => {
+                    console.log("Token: ", e.target.value);
+                    setToken(e.target.value);
+                  }}
                   style={{
                     fontSize: "12px",
                     borderRadius: "4px",
@@ -228,12 +281,14 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option value="crypto" id="options">
-                    Crypto Currencies
-                  </option>
-                  <option value="forex" id="options">
-                    Forex
-                  </option>
+                  <option>Choose Asset To Trade With</option>
+                  {tokens?.myCryptoWallet?.map((token, cIndex) => (
+                    <option key={cIndex} value={token.address}>
+                      {`${token.symbol}  $${Number(token.amountInUsd).toFixed(
+                        5
+                      )}`}
+                    </option>
+                  ))}
                 </select>
               </FlexColumnItems>
             </FlexRowItems>
@@ -418,33 +473,21 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option
-                    value="1 Day"
-                    className="coming-soon"
-                    style={{ position: "relative" }}
-                    disabled
-                  >
-                    1 Day &nbsp;
-                    <span className="coming-soon">Coming Soon</span>
-                  </option>
-
-                  <option value="2 Days" id="options">
-                    2 Days
-                  </option>
-                  <option value="5 Days" id="options">
-                    5 Days
-                  </option>
-                  <option value="10 Days" id="options">
+                  <option value="10" id="options">
                     10 Days
                   </option>
+                  <option value="21" id="options">
+                    21 Days
+                  </option>
+                  <option value="40" id="options">
+                    40 Days
+                  </option>
                   <option
-                    value="1 Month"
+                    value="60"
                     className="coming-soon"
                     style={{ position: "relative" }}
-                    disabled
                   >
-                    1 Month &nbsp;
-                    <span className="coming-soon">Coming Soon</span>
+                    2 Month &nbsp;
                   </option>
                 </select>
               </FlexColumnItems>

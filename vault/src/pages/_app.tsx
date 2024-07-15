@@ -3,7 +3,12 @@ import "@/styles/globals.css";
 import { darkTheme, Locale, RainbowKitProvider } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AppProps } from "next/app";
-import { ApolloClient, InMemoryCache, HttpLink, ApolloProvider } from "@apollo/client";
+import {
+  ApolloClient,
+  InMemoryCache,
+  HttpLink,
+  ApolloProvider,
+} from "@apollo/client";
 import { useRouter } from "next/router";
 import { WagmiProvider } from "wagmi";
 
