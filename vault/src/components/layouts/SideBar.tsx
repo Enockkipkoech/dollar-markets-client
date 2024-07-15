@@ -29,7 +29,6 @@ const menuItems: MenuItem[] = [
   { name: "Withdraw", icon: "/svg/Setting.svg" },
   { name: "Settings", icon: "/svg/Setting.svg" },
   // { name: "Notifications", icon: "/svg/Notify.svg" },
-  { name: "iP2P", icon: "/svg/iP2P.svg" },
   // { name: "Settings", icon: "/svg/Setting.svg" },
 ];
 
