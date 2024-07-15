@@ -189,11 +189,11 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
       if (outcome === "accepted") {
         setIsInstalled(true);
-        // localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
+        localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
       }
       setDeferredPrompt(null);
       setIsInstalled(false);
-      // localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
+      localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     }
   };
 
