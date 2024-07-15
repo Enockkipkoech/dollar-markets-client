@@ -75,7 +75,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: "1rem"
+        gap: "1rem",
       }}
     >
       <Typography
@@ -133,31 +133,6 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
 
   const renderContent = () => {
     switch (selectedMenuItem) {
-      case "Dashboard":
-        return (
-          <Box sx={{ color: "#fff" }}>
-            <Box
-              sx={{
-                color: "#fff",
-                display: "flex",
-                flexDirection: "column",
-                gap: "3rem",
-              }}
-            >
-              Dashboard Content
-            </Box>
-          </Box>
-        );
-      case "Strategies":
-        return <Box sx={{ color: "#fff" }}>Strategies Content</Box>;
-      // case "Dashboard":
-      //   return (
-      //     <Box sx={{ color: "#fff" }}>
-      //       <ComingSoon />
-      //     </Box>
-      //   );
-      // case "Strategies":
-      //   return <Box sx={{ color: "#fff" }}>Strategies Content</Box>;
       case "Copy Trading":
         return (
           <Box
@@ -188,8 +163,6 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             <Shillers />
           </Box>
         );
-      // case "Notifications":
-      //   return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
       case "iP2P":
         return (
           <Box
@@ -204,34 +177,6 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             <IP2P />
           </Box>
         );
-      case "Notifications":
-        return <Box sx={{ color: "#fff" }}>Notifications Content</Box>;
-      case "iP2P":
-        return <Box sx={{ color: "#fff" }}>iP2P Content</Box>;
-
-      case "Withdraw":
-        return (
-          <Box sx={{ color: "#fff" }}>
-            <Box
-              sx={{
-                color: "#fff",
-                display: "flex",
-                flexDirection: "column",
-                gap: "3rem",
-              }}
-            >
-              <Withdraw />
-            </Box>
-          </Box>
-        );
-      case "Settings":
-        return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
-      default:
-        return <Box sx={{ color: "#fff" }}>Default Content</Box>;
-      // case "Settings":
-      //   return <Box sx={{ color: "#fff" }}>Settings Content</Box>;
-      // default:
-      //   return <Box sx={{ color: "#fff" }}>Default Content</Box>;
     }
   };
 
