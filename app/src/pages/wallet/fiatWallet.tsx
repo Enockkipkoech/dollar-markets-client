@@ -71,9 +71,9 @@ const FiatWallet = () => {
       link: "/wallet/withdraw",
     },
     {
-      title: "Transfer",
+      title: "To Crypto",
       icon: Transfer,
-      link: "/wallet/transfer",
+      link: "/instant-pay/ip2p",
     },
     {
       title: "History",

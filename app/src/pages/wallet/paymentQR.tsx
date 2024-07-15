@@ -1,14 +1,34 @@
 import DefaultLayout from "@/components/layouts";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { Box, Button, Typography, useTheme } from "@mui/material";
+import { Box, Button, Modal, Typography, useTheme } from "@mui/material";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import QRCodeComponent from "./QRCodeComponent";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import { useQuery } from "@apollo/client";
+import { ShareSocial } from 'react-share-social';
 
 const PaymentQR = () => {
   const theme = useTheme();
+  const [open, setOpen] = useState(false);
 
-  const qrCodeValue = "https://dollarapp.me";
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
+  });
+
+  const pkAddress = currentUserData?.currentUser?.pkAddress || "";
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(pkAddress);
+    alert("Address copied to clipboard!");
+  };
 
   return (
     <DefaultLayout>
@@ -70,8 +90,7 @@ const PaymentQR = () => {
                 Polygon
               </Typography>
             </Box>
-            <QRCodeComponent value={qrCodeValue} />
-            {/* <Image width={300} height={300} src="/qr_code.png" alt="QR Code" /> */}
+            <QRCodeComponent value={pkAddress} />
             <Box
               sx={{
                 display: "flex",
@@ -82,6 +101,7 @@ const PaymentQR = () => {
               }}
             >
               <Button
+                onClick={handleCopy}
                 sx={{
                   display: "flex",
                   flexDirection: "column",
@@ -106,6 +126,7 @@ const PaymentQR = () => {
                 </Typography>
               </Button>
               <Button
+                onClick={handleOpen}
                 sx={{
                   display: "flex",
                   flexDirection: "column",
@@ -132,6 +153,35 @@ const PaymentQR = () => {
             </Box>
           </Box>
         </Box>
+        <Modal
+          open={open}
+          onClose={handleClose}
+          aria-labelledby="share-social-modal"
+          aria-describedby="share-social-modal-description"
+        >
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: "100%",
+              bgcolor: '#1E1E24',
+              boxShadow: 24,
+              p: 4,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              borderRadius: "10px"
+            }}
+          >
+            <ShareSocial
+              url={pkAddress}
+              socialTypes={['facebook', 'twitter', 'whatsapp', "telegram"]}
+              onSocialButtonClicked={data => console.log(data)}
+            />
+          </Box>
+        </Modal>
       </AuthRequireWrapper>
     </DefaultLayout>
   );

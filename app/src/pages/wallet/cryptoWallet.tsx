@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Modal, Typography, useTheme } from "@mui/material";
+import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import Buy from "../../../public/buy.svg";
 import Send from "../../../public/send.svg";
@@ -28,7 +28,6 @@ const CryptoWallet = () => {
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
@@ -37,14 +36,11 @@ const CryptoWallet = () => {
   const router = useRouter();
   const theme = useTheme();
 
-  const { user } = useAuth();
-
   const handleToggleAmountVisibility = () => {
     setHideAmounts(!hideAmounts);
   };
 
   const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
-  const [cryptoInputAmount, setCryptoInputAmount] = useState("1");
   const [activeRateType, setActiveRateType] = useState("dollar");
   const [selectedDollar, setSelectedDollar] = useState("USD");
   const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
@@ -75,13 +71,13 @@ const CryptoWallet = () => {
       title: "Receive",
       icon: Receive,
       link: "",
-      onClick: () => router.push("/wallet/paymentQR"), 
+      onClick: () => router.push("/wallet/paymentQR"),
     },
     {
       title: "Buy",
       icon: Buy,
       link: "",
-      onClick: () => router.push("/instant-pay/ip2p"), 
+      onClick: () => router.push("/instant-pay/ip2p"),
     },
   ];
 
@@ -410,7 +406,7 @@ const CryptoWallet = () => {
         Amount={Amount}
         setAmount={setAmount}
         ButtonTitle="Continue"
-        AddressLabel="0xr...wuy5"
+        AddressLabel={Address}
         cancelText="Cancel"
       />
     </>
