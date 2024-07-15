@@ -389,7 +389,7 @@ const Shillers = () => {
                 boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
               }}
             >
-              No trades found. Try selecting another shiller or status.
+              No trades found. Try selecting another Shiller or Status.
             </p>
           )}
         </ShillerTable>
