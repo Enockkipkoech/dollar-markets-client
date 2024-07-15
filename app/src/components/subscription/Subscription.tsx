@@ -44,7 +44,7 @@ const Subscription = () => {
         }
       });
 
-      console.log("response", response);
+      console.log("response", response.data.subscribeToPlan.status);
       if (response.data.subscribeToPlan.status === "success") {
         toast.success("Wait for Mpesa pop up then enter your pin", {
           duration: 5000
