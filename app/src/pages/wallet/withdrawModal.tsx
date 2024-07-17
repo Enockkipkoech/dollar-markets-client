@@ -12,7 +12,7 @@ interface WithdrawModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit?: () => void; // Adjust this type according to your actual submission logic
-  modalTitle?: string; // Dynamically pass modal title
+  modalTitle?: string;
   Address?: string;
   setAddress: React.Dispatch<React.SetStateAction<string>>;
   Amount?: string;
@@ -20,6 +20,8 @@ interface WithdrawModalProps {
   ButtonTitle?: string;
   AddressLabel?: string;
   cancelText?: string;
+  selectAssetTitle?: string;
+  assetOptions?: { value: string; label: string }[];
 }
 
 const WithdrawModal: React.FC<WithdrawModalProps> = ({
@@ -34,11 +36,15 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   ButtonTitle = "Continue",
   AddressLabel = "Address",
   cancelText = "Cancel",
+  selectAssetTitle,
+  assetOptions = [],
 }) => {
   const theme = useTheme();
-  const [selectAsset, setAsset] = useState("1x");
+  const [selectAsset, setAsset] = useState(
+    assetOptions.length > 0 ? assetOptions[0].value : ""
+  ); // Default value or you can set it dynamically based on props or state
 
-  const handleAssetChange = (event) => {
+  const handleAssetChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setAsset(event.target.value);
   };
 
@@ -114,41 +120,39 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                     sx={{
                       display: "flex",
                       justifyContent: "flex-start",
-                      mb: 3,
+                      mb: 2,
                       mt: 3,
-                      gap: "1rem",
+                      gap: "10px",
                     }}
                   >
-                    <GraphValue>Select Asset</GraphValue>
+                    <GraphValue>{selectAssetTitle}</GraphValue>
                     <FlexColumnItems>
-                      <select
-                        id="select-items"
-                        value={selectAsset}
-                        onChange={handleAssetChange}
-                        style={{
-                          fontSize: "12px",
-                          borderRadius: "4px",
-                          border: "none",
-                          marginTop: "2px",
-                          color: "#575B66",
-                          lineHeight: "14px",
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "flex-start",
-                          background: "#232329",
-                          fontFamily: "DM Sans",
-                        }}
-                      >
-                        <option value="USDT" disabled id="options">
-                          USDT
-                        </option>
-                        <option value="USDC" id="options">
-                          USDC
-                        </option>
-                        <option value="BNB" id="options">
-                          BNB
-                        </option>
-                      </select>
+                      {assetOptions.length > 0 && ( // Check if there are options
+                        <select
+                          id="select-items"
+                          value={selectAsset}
+                          onChange={handleAssetChange}
+                          style={{
+                            fontSize: "12px",
+                            borderRadius: "4px",
+                            border: "none",
+                            marginTop: "2px",
+                            color: "#575B66",
+                            lineHeight: "14px",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "flex-start",
+                            background: "#232329",
+                            fontFamily: "DM Sans",
+                          }}
+                        >
+                          {assetOptions.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </FlexColumnItems>
                   </GraphValues>
 
@@ -239,7 +243,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
               </Box>
 
               <BlueButton
-                onClick={onSubmit} // Call onSubmit function on button click
+                onClick={onSubmit}
                 sx={{
                   margin: "30px 0 5px 0",
                   color: "#000",
@@ -253,7 +257,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                 {ButtonTitle}
               </BlueButton>
               <BlueButton
-                onClick={onClose} // Close modal on cancel button click
+                onClick={onClose}
                 sx={{
                   background: "transparent",
                   fontWeight: "400",
