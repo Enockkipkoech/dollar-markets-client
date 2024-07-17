@@ -10,6 +10,7 @@ import IP2P from "../ip2p/IP2P";
 import ComingSoon from "../comingSoon/ComingSoon";
 import { ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
 import Image from "next/image";
+import { useAccount } from "wagmi";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -47,7 +48,7 @@ const ContentArea = styled(Box)<{ isBlurred: boolean }>(({ isBlurred }) => ({
   // filter: isBlurred ? "blur(5px)" : "none",
 }));
 
-const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
+export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
   open,
   onClose,
   onConnect,
@@ -75,7 +76,7 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: "1rem"
+        gap: "1rem",
       }}
     >
       <Typography
@@ -130,6 +131,16 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
       setIsModalOpen(false); // Close modal only if wallet is not connected
     }
   };
+
+  const {
+    address,
+    isConnected,
+    isConnecting,
+    addresses,
+    chain,
+    chainId,
+    status,
+  } = useAccount();
 
   const renderContent = () => {
     switch (selectedMenuItem) {
@@ -240,13 +251,11 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
       <SideBar onMenuItemClick={setSelectedMenuItem} />
       <MainContent>
         <TopNavBar />
-        <ContentArea isBlurred={!isWalletConnected}>
-          {renderContent()}
-        </ContentArea>
+        <ContentArea isBlurred={!isConnected}>{renderContent()}</ContentArea>
         <BottomNavBar />
       </MainContent>
       <WalletConnectModal
-        open={isModalOpen && !isWalletConnected}
+        open={isModalOpen && !isConnected}
         onClose={() => setIsModalOpen(false)}
         onConnect={handleConnectWallet}
       />
