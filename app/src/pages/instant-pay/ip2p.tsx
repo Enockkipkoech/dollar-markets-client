@@ -49,9 +49,15 @@ const Ip2p = () => {
   //filter Ad by side(Buy, Sell) or payment method or token
   const filteredAds = useMemo(() => {
     return Ads?.ads?.filter(
-      (ad: { coin: any; side: string; paymentMethods: { name: string }[] }) => {
+      (ad: {
+        coin: any;
+        side: string;
+        isApproved: boolean;
+        paymentMethods: { name: string }[];
+      }) => {
         // Check if the ad side matches the selected tab (Buy or Sell)
         const sideMatch = ad.side === tab;
+        const isApproved = ad.isApproved === true;
 
         // Check if the ad's payment methods include the selected payment method
         const paymentMethodMatch = ad.paymentMethods.some(
@@ -64,6 +70,7 @@ const Ip2p = () => {
         // Return true if both conditions are met
         return (
           sideMatch &&
+          isApproved && //show only approved ads
           (token === "" || token === "All coins" || tokenMatch) &&
           (paymentMethod === "" ||
             paymentMethod === "All payment methods" ||
@@ -108,6 +115,14 @@ const Ip2p = () => {
     }, 1000 * 60);
     return () => clearInterval(interval);
   }, [refetchAds, refetchPaymentMethods, refetchCoins]);
+
+  //refetch after every 1 minute
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchAds();
+    }, 1000 * 5);
+    return () => clearInterval(interval);
+  }, [refetchAds]);
 
   return (
     <DefaultLayout>
@@ -173,6 +188,7 @@ const Ip2p = () => {
               <h2>No ads available</h2>
             )}
             {!isLoading &&
+              filteredAds &&
               filteredAds?.map((ad: any, index: number) => (
                 <AdCard key={index}>
                   <FlexRowItems sx={{ alignItems: "center" }}>

@@ -74,6 +74,7 @@ export const ADVERTSIMENTS__QUERY = gql`
         createdAt
         updatedAt
       }
+      isApproved
     }
   }
 `;
@@ -86,6 +87,39 @@ export const CREATE_AD_MUTATION = gql`
         id
         firstName
         lastName
+      }
+      advertiserId
+      price
+      fiat {
+        id
+      }
+      fiatId
+      coin {
+        id
+      }
+      coinId
+      limit
+      available
+      side
+      paymentMethods {
+        id
+      }
+      duration
+      terms
+      isActive
+      createdAt
+      updatedAt
+      isApproved
+    }
+  }
+`;
+
+export const UPDATE_AD_MUTATION = gql`
+  mutation UpdateAd($where: AdWhereUniqueInput!, $data: AdUpdateInput) {
+    updateAd(where: $where, data: $data) {
+      id
+      advertiser {
+        id
       }
       advertiserId
       price

@@ -20,6 +20,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_AD_MUTATION,
   GET_COINS,
+  GET_FIAT_DATA,
   PAYMENT_METHODS_QUERY,
 } from "@/queries/ip2p";
 import Cookies from "js-cookie";
@@ -35,6 +36,9 @@ const PostAd = () => {
   const [bothChecked, setBothChecked] = useState(false);
   const [IsConfirmationModalOpen, setConfirmationModalOpen] = useState(false);
 
+  const [coinId, setCoinId] = useState("");
+  const [fiatId, setFiatId] = useState("");
+
   const [limit, setLimit] = useState<number>(0);
   const [available, setAvailable] = useState<number>(0);
   const [rate, setRate] = useState<number>(0);
@@ -48,10 +52,28 @@ const PostAd = () => {
   const decoded: any = cookieToken ? jwtDecode(cookieToken) : null;
   const advertiserId = decoded ? decoded.id : null;
 
+  //GET_FIAT_DATA
+  const { data: fiatData, refetch: refetchFiatData } = useQuery(GET_FIAT_DATA);
   const { data: Coins, refetch: refetchCoins } = useQuery(GET_COINS);
   const { data: paymentData, refetch: refetchPaymentMethods } = useQuery(
     PAYMENT_METHODS_QUERY
   );
+
+  const getFiatIdAndCoinId = () => {
+    const fiatById = fiatData?.fiats.find(
+      (item: { symbol: string }) => item.symbol === fiat
+    );
+    const coinbyId = Coins?.coins.find(
+      (item: { symbol: string }) => item.symbol === asset
+    );
+
+    // setFiatId(fiatById?.id);
+    // setCoinId(coinbyId?.id);
+    return { fiatId: fiatById?.id, coinId: coinbyId?.id };
+  };
+  getFiatIdAndCoinId()
+
+  // console.log(getFiatIdAndCoinId().fiatId, Coins);
 
   //Ip2pPostAdModal
   const toggleConfirmationModal = () => {
@@ -138,9 +160,9 @@ const PostAd = () => {
       const data = {
         advertiserId,
         available,
-        coinId: asset,
+        coinId: getFiatIdAndCoinId().coinId,
         duration: 15,
-        fiatId: fiat,
+        fiatId: getFiatIdAndCoinId().fiatId,
         limit,
         paymentMethods: {
           connect: paymentMethods,
@@ -166,9 +188,10 @@ const PostAd = () => {
     const interval = setInterval(() => {
       refetchPaymentMethods();
       refetchCoins();
+      refetchFiatData();
     }, 1000 * 60);
     return () => clearInterval(interval);
-  }, [refetchPaymentMethods, refetchCoins]);
+  }, [refetchPaymentMethods, refetchCoins, refetchFiatData]);
 
   return (
     <DefaultLayout>

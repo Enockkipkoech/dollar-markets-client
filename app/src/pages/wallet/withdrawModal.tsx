@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, ClickAwayListener, useTheme } from "@mui/material";
 import { InnerDrawer } from "@/styles/common-styles";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 import { GraphValue, GraphValues } from "@/styles/proTaders-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
+import { useQuery } from "@apollo/client";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 
 interface WithdrawModalProps {
   isOpen: boolean;
@@ -39,6 +41,25 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   const handleAssetChange = (event) => {
     setAsset(event.target.value);
   };
+
+  // Fetch current user data including pkAddress
+  const { loading: currentUserLoading, data: currentUserData } = useQuery(
+    GET_CURRENT_USER_QUERY,
+    {
+      variables: {},
+    }
+  );
+
+  useEffect(() => {
+    if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
+      const fullAddress = currentUserData.currentUser.pkAddress;
+      const truncatedAddress =
+        fullAddress.substring(0, 5) +
+        "..." +
+        fullAddress.substring(fullAddress.length - 5);
+      setAddress(truncatedAddress);
+    }
+  }, [currentUserLoading, currentUserData, setAddress]);
 
   return (
     <>
@@ -90,7 +111,13 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
               >
                 <Box>
                   <GraphValues
-                    sx={{ display: "flex", justifyContent: "flex-start", mb: 3, mt: 3, gap: "1rem" }}
+                    sx={{
+                      display: "flex",
+                      justifyContent: "flex-start",
+                      mb: 3,
+                      mt: 3,
+                      gap: "1rem",
+                    }}
                   >
                     <GraphValue>Select Asset</GraphValue>
                     <FlexColumnItems>
