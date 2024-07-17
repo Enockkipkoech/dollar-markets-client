@@ -8,8 +8,7 @@ import Shillers from "../copyTrading/Shillers";
 import { Withdraw } from "../withdraw/withdraw";
 import IP2P from "../ip2p/IP2P";
 import ComingSoon from "../comingSoon/ComingSoon";
-import { ConnectBox, ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
-import Image from "next/image";
+import { ConnectBox } from "@/styles/TopNavBar/TopNav-styles";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 
@@ -123,15 +122,7 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const [selectedMenuItem, setSelectedMenuItem] =
     useState<string>("Copy Trading");
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
-  const {
-    address,
-    isConnected,
-    isConnecting,
-    addresses,
-    chain,
-    chainId,
-    status,
-  } = useAccount();
+  const { isConnected } = useAccount();
 
   const renderContent = () => {
     switch (selectedMenuItem) {
