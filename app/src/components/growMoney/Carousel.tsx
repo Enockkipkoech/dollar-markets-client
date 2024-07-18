@@ -3,10 +3,8 @@ import {
   CarouselCustomDotsContainer,
   CarouselItem
 } from "@/styles/pwaHome.styles";
-import {
-  WorkOnlineContainer,
-  WorkOnlineWrapper
-} from "@/styles/workOnline/liveNews-styles";
+import "react-alice-carousel/lib/alice-carousel.css";
+
 import { Box } from "@mui/material";
 import React, { useCallback, useRef, useState } from "react";
 import AliceCarousel from "react-alice-carousel";
@@ -22,14 +20,17 @@ const data = [
   }
 ];
 const Carousel = () => {
+  const [infinite, setInfinite] = useState(false);
+  const [responsive] = useState({
+    0: { items: 1 },
+    599: { items: 1 },
+  });
+  const carouselRef: any = useRef();
   const [activeIndex, setActiveIndex] = useState(0);
-  const carouselRef = useRef<AliceCarousel>(null);
-
   const onDotClick = useCallback((index: number) => {
-    if (carouselRef.current) {
-      carouselRef.current.slideTo(index);
-    }
+    carouselRef.current.slideTo(index); // Function to change slide
   }, []);
+
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
     return (
       <CarouselCustomDotsContainer
@@ -55,48 +56,45 @@ const Carousel = () => {
   };
 
   return (
-    <WorkOnlineContainer>
-      <WorkOnlineWrapper>
-        <CarouselContainer sx={{ mt: "20px" }}>
-          <AliceCarousel
-            items={data.map((item, index) => (
-              <CarouselItem
-                key={index}
-                sx={{
-                  width: "auto",
-                  height: "190px",
-                  padding: "30px"
-                }}
-              >
-                <h1>{item.description}</h1>
-              </CarouselItem>
-            ))}
-            responsive={{
-              0: { items: 1 },
-              300: { items: 1 },
-              375: { items: 1 },
-              400: { items: 1 }
-            }}
-            disableDotsControls
-            infinite
-            autoPlay
-            autoPlayInterval={3000}
-            disableButtonsControls
-            mouseTracking
-            onSlideChanged={(event) => {
-              const correctIndex = event.item % data.length;
-              setActiveIndex(correctIndex);
-            }}
-            ref={carouselRef}
-          />
-          <CarouselCustomDots
-            itemsCount={data.length}
-            onDotClick={onDotClick}
-            activeIndex={activeIndex}
-          />
-        </CarouselContainer>
-      </WorkOnlineWrapper>
-    </WorkOnlineContainer>
+    <CarouselContainer sx={{ mt: "20px" }}>
+    <AliceCarousel
+      items={data.map((item, index) => (
+        <CarouselItem
+          key={index}
+          sx={{
+            background: "#1E2027",
+            width: "100%",
+          }}
+        >
+          {/* <Box className="carouselContent"> */}
+          <h1>{item.description}</h1>
+          {/* </Box> */}
+        </CarouselItem>
+      ))}
+      responsive={responsive}
+      disableDotsControls={true}
+      infinite={true}
+      autoPlay={true}
+      autoPlayInterval={3000}
+      disableButtonsControls={true}
+      autoPlayControls={false}
+      swipeDelta={50}
+      touchTracking={true}
+      mouseTracking={true}
+      autoPlayStrategy={"default"}
+      ref={carouselRef}
+      onSlideChanged={(event) => {
+        const correctIndex = event.item % data.length;
+        setActiveIndex(correctIndex);
+      }}
+      onResized={() => setInfinite(false)}
+    />
+    <CarouselCustomDots
+      itemsCount={data.length}
+      onDotClick={onDotClick}
+      activeIndex={activeIndex}
+    />
+  </CarouselContainer>
   );
 };
 
