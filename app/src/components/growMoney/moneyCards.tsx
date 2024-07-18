@@ -10,6 +10,21 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/router";
 import DefaultLayout from "../layouts";
+import GiftCard from "./giftCardComponent";
+import { Box } from "@mui/material";
+import TraderNews from "../sapp/TraderNews";
+
+const cards = [
+  {
+    imageUrl: "/EthPic.jpg",
+    text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
+    name: "Lil Madiba",
+    username: "noreen",
+    time: "2h",
+    verifyImageUrl: "/Verify.svg",
+    chart: "/TraderC.avif",
+  },
+];
 
 const MoneyCards = () => {
   const router = useRouter();
@@ -58,6 +73,16 @@ const MoneyCards = () => {
             <TextWrapper>Social Finance</TextWrapper>
           </MoneyBox>
         </MoneyBoxCards>
+        <Box>
+          <GiftCard
+            title="Invite Your Friends"
+            subtitle="Get $20 gift box"
+            buttonText="Invite"
+            imageUrl="/Prize.png"
+            imageAlt="Prize Image"
+          />
+        </Box>
+        <TraderNews cards={cards} />
       </MoneyContainer>
     </DefaultLayout>
   );

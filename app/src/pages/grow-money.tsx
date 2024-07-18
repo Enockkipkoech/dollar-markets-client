@@ -1,13 +1,12 @@
 import React from "react";
 import MoneyCards from "@/components/growMoney/moneyCards";
-import MoneyTasks from "@/components/growMoney/moneyTasks";
+import { Box } from "@mui/material";
 
 const GM = () => {
   return (
-    <div>
+    <Box>
       <MoneyCards />
-      {/* <MoneyTasks /> */}
-    </div>
+    </Box>
   );
 };
 

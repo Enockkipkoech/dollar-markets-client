@@ -131,7 +131,6 @@ const TradersData: React.FC = () => {
         <TraderTitle>
           <span className="blinking-circle"></span>
           Top Traders this week
-         
         </TraderTitle>
         {/* <Slider {...settings}> */}
         <TraderCards sx={{ gap: "14px" }}>
