@@ -16,13 +16,13 @@ import TraderNews from "../sapp/TraderNews";
 
 const cards = [
   {
-    imageUrl: "/EthPic.jpg",
-    text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
-    name: "Lil Madiba",
-    username: "noreen",
-    time: "2h",
+    imageUrl: "/SolanaLong.png",
+    text: "I just opened a trade! Solana is likely to pump after ETF announcement. Wanna copy me? #SolanaETF #LongSol",
+    name: "Sikolia",
+    username: "sikolia",
+    time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/TraderC.avif",
+    chart: "/profilePic.png",
   },
 ];
 

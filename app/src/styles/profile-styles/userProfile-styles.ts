@@ -5,7 +5,6 @@ export const ProfileContainer = styled(Box)(() => ({
   flexDirection: "column",
   gap: "20px",
   padding: "5%",
-  marginTop: "2rem",
   justifyContent: "center",
   alignItems: "center",
 }));
