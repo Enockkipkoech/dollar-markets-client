@@ -63,7 +63,7 @@ const SideBar: React.FC<SideBarProps> = ({ onMenuItemClick }) => {
           {menuItems.map((item) => (
             <AdminMenuItem
               key={item.name}
-              isActive={item.name === activeItem}
+              isactive={item.name === activeItem}
               onClick={() => handleMenuItemClick(item.name)}
             >
               <AdminIcon>

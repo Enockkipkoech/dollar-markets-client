@@ -11,6 +11,7 @@ import {
 } from "@apollo/client";
 import { useRouter } from "next/router";
 import { WagmiProvider } from "wagmi";
+import { ComponentType } from "react";
 
 const prod = "https://api.dollarapp.me/graphql";
 const local = "http://localhost:4000/graphql";
@@ -21,6 +22,13 @@ const client = new ApolloClient({
   cache: new InMemoryCache(),
 });
 
+interface AppWrapperProops {
+  Component: ComponentType<any>;
+  pageProps: any;
+}
+const AppWrapper: React.FC<AppWrapperProops> = ({ Component, pageProps }) => {
+  return <Component {...pageProps} />;
+};
 export default function App({ Component, pageProps }: AppProps) {
   const { locale } = useRouter() as { locale: Locale };
   const queryClient = new QueryClient();
@@ -30,10 +38,10 @@ export default function App({ Component, pageProps }: AppProps) {
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider locale={locale} theme={darkTheme()}>
           <ApolloProvider client={client}>
-            <Component {...pageProps} />
+            <AppWrapper Component={Component} pageProps={pageProps} />
           </ApolloProvider>
         </RainbowKitProvider>
       </QueryClientProvider>
-    </WagmiProvider >
-  )
+    </WagmiProvider>
+  );
 }
