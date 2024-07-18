@@ -1,11 +1,13 @@
 import React from "react";
 import {
   CoinsCard,
+  CopyCard,
   IconWrapper,
   MoneyBox,
   MoneyBoxCards,
   MoneyContainer,
   MoneyTopic,
+  ReturnsCard,
   TextWrapper
 } from "@/styles/growMoney-styles";
 import Image from "next/image";
@@ -32,21 +34,21 @@ const cards = [
 
 const coinsCard = [
   {
-    imageUrl: "/BTC.png",
+    imageUrl: "/BTC1.png",
     title: "BTC",
     coin: "Bitcoin",
     dollar: "$64,209",
     change: "+0.5%"
   },
   {
-    imageUrl: "/BTC.png",
+    imageUrl: "/ETH.png",
     title: "ETH",
-    coin: "ethereum",
+    coin: "Ethereum",
     dollar: "$34,209",
     change: "+0.5%"
   },
   {
-    imageUrl: "/BTC.png",
+    imageUrl: "/BTC1.png",
     title: "REV",
     coin: "Revian",
     dollar: "$129",
@@ -142,7 +144,10 @@ const MoneyCards = () => {
                   <span
                     className="change"
                     style={{
-                      color: parseFloat(coin.change) > 0 ? "#40BF6A" : "#E25C5C",display:"flex",alignItems:"center"
+                      color:
+                        parseFloat(coin.change) > 0 ? "#40BF6A" : "#E25C5C",
+                      display: "flex",
+                      alignItems: "center"
                     }}
                   >
                     {parseFloat(coin.change) > 0 ? (
@@ -163,7 +168,54 @@ const MoneyCards = () => {
           </Container>
         </Box>
 
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            borderRadius: "8px",
+            width: "100%",
+            height: "81px",
+            background: "#D6FC3E",
+            gap: "24px",
+            padding: "7px"
+          }}
+        >
+          <Image src="/tab.png" alt="tab" width={67} height={67} />
+          <Typography
+            sx={{
+              fontSize: "16px",
+              fontWeight: 500,
+              color: "#131316",
+              fontFamily: "DM Sans",
+              width: "205px"
+            }}
+          >
+            Think Social media, but for making money! Join now
+          </Typography>
+        </Box>
         <TraderNews cards={cards} />
+        <ReturnsCard>
+          <span className="saving">Saving made Easy</span>
+          <span className="earn">Earn in Dollars. Save in Dollars.</span>
+          <span className="return">Weekly High Returns</span>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <span className="dollar">$1,328.87</span>
+            <span className="change">
+              <ArrowDropUpIcon /> +1.36%
+            </span>
+          </Box>
+        </ReturnsCard>
+        <CopyCard>
+          <span className="title">Copy Trading 
+          MasterclassSale</span>
+          <span className="nairobi">Nairobi Street Kitchen</span>
+        </CopyCard>
       </MoneyContainer>
     </DefaultLayout>
   );

@@ -1,3 +1,4 @@
+import { Padding } from '@mui/icons-material'
 import { Box, styled, Typography } from '@mui/material'
 
 export const MoneyContainer = styled(Box)(() => ({
@@ -58,7 +59,6 @@ export const CoinsCard = styled(Box)(() => ({
   borderRadius: '8px',
   background: '#18181C',
   cursor: 'pointer',
-  border: '1px solid #18181C',
   '.title': {
     fontFamily: 'Inter',
     fontWeight: 600,
@@ -82,5 +82,85 @@ export const CoinsCard = styled(Box)(() => ({
     fontWeight: 400,
     fontSize: '12px',
     color: '#40BF6A',
+  },
+}))
+
+export const ReturnsCard = styled(Box)(() => ({
+  width: '100%',
+  height: '170px',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  padding: '16px 0px 10px 16px',
+  borderRadius: '12px',
+  background: '#18181C',
+  cursor: 'pointer',
+  // borderBottom: 'linear-gradient(93.03deg, #D6FC3E -13.97%, #D6FC3E 111.2%)',
+
+  '.saving': {
+    marginTop: '10px',
+    fontFamily: 'DM Sans',
+    fontWeight: 500,
+    fontSize: '12px',
+    color: '#D6D7D8',
+  },
+  '.earn': {
+    width: '100%',
+    fontFamily: 'Inter',
+    fontWeight: 600,
+    fontSize: '20px',
+    color: '#FFFFFF',
+  },
+  '.return': {
+    fontFamily: 'Inter',
+    fontWeight: 500,
+    fontSize: '14px',
+    color: '#D6D7D8',
+  },
+  '.dollar': {
+    fontFamily: 'Inter',
+    fontWeight: 600,
+    fontSize: '24px',
+    color: '#FFFFFF',
+  },
+  '.change': {
+    width: '90px',
+    // heigth:"39px",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    Padding: '8px',
+    borderRadius: '8px',
+    background: '#212126',
+    fontFamily: 'DM Sans',
+    fontWeight: 400,
+    fontSize: '12px',
+    color: '#40BF6A',
+    marginRight: '16px',
+  },
+}))
+
+export const CopyCard = styled(Box)(() => ({
+  width: '100%',
+  height: '230px',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '44px 34px 70px 23px',
+  marginBottom: '20px',
+  background: 'url(/copy.png)',
+  backgroundSize: 'cover',
+  borderRadius: '12px',
+  gap: '16px',
+  ".title":{
+    fontFamily: 'DM Sans',
+    fontWeight: 700,
+    fontSize: '24px',
+    color: '#FFFFFF',
+  },
+  ".nairobi":{
+    fontFamily: 'DM Sans',
+    fontWeight: 400,
+    fontSize: '12px',
+    color: '#FFFFFF',
   },
 }))
