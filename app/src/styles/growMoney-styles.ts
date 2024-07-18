@@ -173,11 +173,45 @@ export const CryptoCard = styled(Box)(() => ({
   background: 'url(/crypto.png)',
   backgroundSize: 'cover',
   borderRadius: '8px',
-  gap:"10px",
+  gap: '10px',
   '.title': {
     fontFamily: 'DM Sans',
     fontWeight: 700,
     fontSize: '24px',
     color: '#FFFFFF',
+  },
+}))
+
+export const Revcard = styled(Box)(() => ({
+  width: '160px',
+  height: '188px',
+  display: 'flex',
+  flexDirection: 'column',
+  background: '#212126',
+  borderRadius: '10px',
+  gap: '6px',
+  '.title': {
+    fontFamily: 'DM Sans',
+    fontWeight: 700,
+    fontSize: 'px',
+    color: '#FFFFFF',
+  },
+  '.join': {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '2px',
+    fontFamily: 'DM Sans',
+    fontWeight: 400,
+    fontSize: '10px',
+    color: '#575B66',
+  },
+  '.rate': {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '2px',
+    fontFamily: 'DM Sans',
+    fontWeight: 400,
+    fontSize: '10px',
+    color: '#6B7280',
   },
 }))

@@ -9,6 +9,7 @@ import {
   MoneyContainer,
   MoneyTopic,
   ReturnsCard,
+  Revcard,
   TextWrapper
 } from "@/styles/growMoney-styles";
 import Image from "next/image";
@@ -17,11 +18,20 @@ import DefaultLayout from "../layouts";
 import GiftCard from "./giftCardComponent";
 import { Box, Typography } from "@mui/material";
 import TraderNews from "../sapp/TraderNews";
-import { Container } from "../mmcCard/CommonCard";
+import { Container, FlexRow } from "../mmcCard/CommonCard";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import CountdownTimer from "@/pages/gmc/CountdownTimer";
+import { BlogsImgContainer } from "@/styles/OnlineWork-styles";
+import { GuidesButton } from "@/styles/guides/guides-styles";
 
+interface revCardDataProps {
+  imageUrl: string;
+  title: string;
+  joined: number;
+  rate: number;
+  rateCount: number;
+}
 const cards = [
   {
     imageUrl: "/EthPic.jpg",
@@ -62,6 +72,37 @@ const coinsCard = [
     coin: "Bitcoin",
     dollar: "$64,209",
     change: "-0.5%"
+  }
+];
+
+const revCardData: revCardDataProps[] = [
+  {
+    imageUrl: "/bk.png",
+    title: "Rev Transcribers",
+    joined: 34,
+    rate: 4.8,
+    rateCount: 33
+  },
+  {
+    imageUrl: "/bk.png",
+    title: "Rev Transcribers",
+    joined: 34,
+    rate: 4.8,
+    rateCount: 33
+  },
+  {
+    imageUrl: "/bk.png",
+    title: "Rev Transcribers",
+    joined: 34,
+    rate: 4.8,
+    rateCount: 33
+  },
+  {
+    imageUrl: "/bk.png",
+    title: "Rev Transcribers",
+    joined: 34,
+    rate: 4.8,
+    rateCount: 33
   }
 ];
 const MoneyCards = () => {
@@ -223,6 +264,67 @@ const MoneyCards = () => {
           <span className="title">Copy Trading MasterclassSale</span>
           <span className="nairobi">Nairobi Street Kitchen</span>
         </CopyCard>
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+            marginBottom: "10px"
+          }}
+        >
+          {revCardData.map((card, index) => (
+            <Revcard key={index}>
+              <BlogsImgContainer bgImage={card.imageUrl} />
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  flexDirection: "column",
+                  gap: "6px",
+                  padding: "2px 9px 10px 8px"
+                }}
+              >
+                <span className="title">{card.title}</span>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%"
+                  }}
+                >
+                  <Box className="join">
+                    <Image
+                      src="/group.png"
+                      alt="group"
+                      width={33}
+                      height={14}
+                    />
+                    {card.joined} joined
+                  </Box>
+                  <Box className="rate">
+                    <Image
+                      src="/guides/star.svg"
+                      alt="star"
+                      width={12}
+                      height={12}
+                    />
+                    {card.rate} ({card.rateCount})
+                  </Box>
+                </Box>
+                <GuidesButton sx={{ marginTop: "7px" }}>
+                  <Box className="text">View</Box>
+                  <Image
+                    src="/guides/Arrowupright.svg"
+                    alt="buttton txt"
+                    width={14}
+                    height={14}
+                  />
+                </GuidesButton>
+              </Box>
+            </Revcard>
+          ))}
+        </Box>
       </MoneyContainer>
     </DefaultLayout>
   );
