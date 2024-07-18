@@ -24,6 +24,7 @@ import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
 import CountdownTimer from "@/pages/gmc/CountdownTimer";
 import { BlogsImgContainer } from "@/styles/OnlineWork-styles";
 import { GuidesButton } from "@/styles/guides/guides-styles";
+import Carousel from "./Carousel";
 
 interface revCardDataProps {
   imageUrl: string;
@@ -40,8 +41,8 @@ const cards = [
     username: "sikolia",
     time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/profilePic.png",
-  },
+    chart: "/profilePic.png"
+  }
 ];
 
 const coinsCard = [
@@ -111,6 +112,7 @@ const MoneyCards = () => {
   return (
     <DefaultLayout>
       <MoneyContainer>
+        <Carousel />
         <MoneyTopic>
           Grow Your Money
           <picture>
