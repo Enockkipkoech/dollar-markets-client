@@ -209,7 +209,6 @@ export const MenuLinks = styled(MenuItem)(() => ({
   fontSize: "12px",
   fontWeight: "400",
   fontFamily: "DM Sans",
-
   width: "150px",
   cursor: "pointer",
   "&.Mui-selected, &:hover": {
@@ -219,11 +218,12 @@ export const MenuLinks = styled(MenuItem)(() => ({
 
 export const CustomDialog = styled(Dialog)(() => ({
   "& .MuiDialog-paper": {
-    backgroundColor: "#2c2c2c",
+    backgroundColor: "#212126",
     color: "#fff",
     borderRadius: "12px",
-    padding: "10px 2rem",
-    width: "100%",
+    padding: "10px 3.5rem",
+    width: "auto",
+    // border: "1px solid #D6FC3E"
   },
 }));
 
@@ -233,15 +233,16 @@ export const CustomDialogTitle = styled(DialogTitle)(() => ({
   justifyContent: "center",
   textAlign: "center",
   fontSize: "1.2rem",
-  fontWeight: "700",
-  paddingBottom: "1rem",
+  fontWeight: "500",
   fontFamily: "DM Sans",
 }));
 
 export const CustomDialogContent = styled(DialogContent)(() => ({
   display: "flex",
-  justifyContent: "space-between",
-  padding: "1rem 15px",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "2rem",
+  // padding: "2rem 15px",
 }));
 
 export const CustomDialogActions = styled(DialogActions)(() => ({

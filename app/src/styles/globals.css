@@ -122,3 +122,13 @@ a {
     opacity: 1;
   }
 }
+
+/* For social media icons */
+.icon-hover {
+  display: inline-block;
+  transition: transform 0.6s ease;
+}
+
+.icon-hover:hover {
+  transform: scale(1.2);
+}
