@@ -17,11 +17,10 @@ import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import WithdrawModal from "./withdrawModal";
+import SendModal from "./sendModal";
 
 interface ExploreProps {
   title: string;
@@ -49,7 +48,7 @@ const FiatWallet = () => {
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
-  const [Address, setAddress] = useState("");
+  const [number, setNumber] = useState("");
   const [Amount, setAmount] = useState("");
 
   const handleOpenModal = (title: string) => {
@@ -334,19 +333,18 @@ const FiatWallet = () => {
         </Box>
       </Box>
 
-      {/* <WithdrawModal
+      <SendModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
         onSubmit={handleSend}
         modalTitle={modalTitle}
-        Address={Address}
-        setAddress={setAddress}
+        number={number}
+        setNumber={setNumber}
         Amount={Amount}
         setAmount={setAmount}
         ButtonTitle="Send"
-        AddressLabel={Address}
         cancelText="Cancel"
-      /> */}
+      />
     </>
   );
 };
