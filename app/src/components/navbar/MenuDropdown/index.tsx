@@ -9,56 +9,50 @@ const DropDown = () => {
   const LogoutFx = () => {
     Cookies.remove("token");
     router.push("/");
-  }
+  };
 
   const is_authenticated = Cookies.get("token");
 
-
-
   return (
     <>
-    {is_authenticated ? (<>
-    <Box
-      sx={{
-        fontFamily: "Inter",
-        paddingX: 2,
-        boxShadow: 1,
-        p: 2,
-        borderRadius: 1,
-      }}
-    >
-      <Box
-        sx={{ pb: 1, cursor: "pointer" }}
-        onClick={() => router.push("/profile")}
-      >
-        Profile
-      </Box>
-      <hr />
-      <Box sx={{ pt: 1, cursor: "pointer" }}  onClick={() => LogoutFx()}>Sign Out</Box>
-    </Box>
-    </>): (<>
-    <Button sx={{p:0}} onClick={() => router.push("/")}>Sign In</Button>
-    </>)}
+      {is_authenticated ? (
+        <>
+          <Box
+            sx={{
+              fontFamily: "Inter",
+              paddingX: 2,
+              boxShadow: 1,
+              p: 2,
+              borderRadius: 1,
+              width: "auto",
+            }}
+          >
+            <Box
+              sx={{ pb: 1, cursor: "pointer" }}
+              onClick={() => router.push("/profile")}
+            >
+              Profile
+            </Box>
+            <hr />
+            <Box sx={{ pt: 1, cursor: "pointer" }} onClick={() => LogoutFx()}>
+              Sign Out
+            </Box>
+          </Box>
+        </>
+      ) : (
+        <>
+          <Button sx={{ p: 0 }} onClick={() => router.push("/")}>
+            Sign In
+          </Button>
+        </>
+      )}
     </>
   );
 };
 
-const ModalWithDropdown = () => {
-  const [open, setOpen] = useState(false);
-
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
-
+const ModalWithDropdown = ({ open, handleClose }) => {
   return (
-    <div>
-      <Image
-        src="/nav/menu.svg"
-        alt="menu icon"
-        width={20}
-        height={20}
-        onClick={handleOpen}
-        style={{ cursor: "pointer" }}
-      />
+    <Box sx={{ position: "relative" }}>
       <Modal
         open={open}
         onClose={handleClose}
@@ -72,20 +66,21 @@ const ModalWithDropdown = () => {
           <Box
             sx={{
               position: "absolute",
-              top: 35,
-              right: 25,
-              bgcolor: "background.paper",
+              top: "35px",
+              right: "25px",
+              bgcolor: "#212126",
               boxShadow: 24,
               p: 2,
               borderRadius: 2,
               outline: 0,
+              width: "auto",
             }}
           >
             <DropDown />
           </Box>
         </Fade>
       </Modal>
-    </div>
+    </Box>
   );
 };
 

@@ -127,7 +127,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   >
                     <GraphValue>{selectAssetTitle}</GraphValue>
                     <FlexColumnItems>
-                      {assetOptions.length > 0 && ( // Check if there are options
+                      {assetOptions.length > 0 && (
                         <select
                           id="select-items"
                           value={selectAsset}
@@ -221,7 +221,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                       placeholder="87000.00"
                       value={Amount}
                       onChange={(e) => setAmount(e.target.value)}
-                      type="text"
+                      type="number"
                       sx={{
                         ".MuiInputBase-root": {
                           borderTopRightRadius: "0px !important",

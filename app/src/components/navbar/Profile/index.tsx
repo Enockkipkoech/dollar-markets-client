@@ -30,8 +30,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const router = useRouter();
   const [user, setUser] = React.useState<User | null>(null);
 
-  console.log("Current User", currentUser);
-
   useEffect(() => {
     setUser(currentUser);
     console.log("User", user);
@@ -68,7 +66,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           sx={{ display: "flex", alignItems: "left", width: "100%" }}
           onClick={() => router.push("/")}
         >
-          <FaChevronLeft style={{ color: "gray", fontSize: "5" }} />
+          <FaChevronLeft style={{ color: "gray", fontSize: "15" }} />
         </Box>
         <UserAvator>
           <FaRegUser style={{ fontSize: "50" }} />
