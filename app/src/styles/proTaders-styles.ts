@@ -134,7 +134,8 @@ export const GraphValues = styled(Box)(() => ({
 
 export const GraphValue = styled(Box)(() => ({
   color: "#6C6C6C",
-  fontFamily: "DM Sans"
+  fontFamily: "DM Sans",
+  fontSize: "13px"
 }));
 
 export const TraderStats = styled(Box)(() => ({

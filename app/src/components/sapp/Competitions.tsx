@@ -14,6 +14,7 @@ import Image from "next/image";
 import { OverlappingImages } from "./Squad";
 import FmdGoodIcon from "@mui/icons-material/FmdGood";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import GiftCard from "../growMoney/giftCardComponent";
 
 interface Challenge {
   title: string;
@@ -46,22 +47,13 @@ const challenges: Challenge[] = [
 const Competitions = () => {
   return (
     <CompetitionContainer>
-      <CompeCard>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-evenly",
-            flexDirection: "column",
-          }}
-        >
-          <CompTitle>Invite Your Friends</CompTitle>
-          <CompSub>Get $20 gift box</CompSub>
-          <CompBtn>Invite</CompBtn>
-        </Box>
-        <Box sx={{ paddingRight: "1rem" }}>
-          <Image src="/Prize.png" height={120} width={130} alt="" />
-        </Box>
-      </CompeCard>
+      <GiftCard
+        title="Invite Your Friends"
+        subtitle="Get $20 gift box"
+        buttonText="Invite"
+        imageUrl="/Prize.png"
+        imageAlt="Prize Image"
+      />
       {challenges.map((challenge, index) => (
         <ChallengeCard key={index}>
           <Box>
