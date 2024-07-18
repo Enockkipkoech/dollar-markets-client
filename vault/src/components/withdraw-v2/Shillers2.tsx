@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  Badge,
   Box,
   Table,
   TableBody,
@@ -8,7 +7,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  CircularProgress,
+  TextField,
 } from "@mui/material";
 import Image from "next/image";
 import { useQuery } from "@apollo/client";
@@ -28,7 +27,7 @@ import {
   ShillerWrapper,
   TableBtn,
   TableTitle,
-} from "@/styles/CopyTrading/Shillers-styles";
+} from "@/styles/Withdraw-v2/Shillers2-styles";
 import LoadingSpinner from "../Loading";
 
 const formatAddress = (address: string) => {
@@ -38,6 +37,21 @@ const formatAddress = (address: string) => {
 };
 
 const Shillers2 = () => {
+  const [inputFields, setInputFields] = useState({
+    token: "",
+    address: "",
+    email: "",
+    leverage: "",
+  });
+
+  const handleInputChange = (event: any) => {
+    const { name, value } = event.target;
+    setInputFields((prevFields) => ({
+      ...prevFields,
+      [name]: value,
+    }));
+  };
+
   const [selectedShiller, setSelectedShiller] = useState<string | null>(null);
   const [selectedTab, setSelectedTab] = useState<number>(0);
 
@@ -59,22 +73,24 @@ const Shillers2 = () => {
   }, [tradesLoading, tradesError, tradesData]);
 
   // Filter unique shillers based on their IDs
-  const uniqueShillers = tradesData?.copyTrades.reduce((acc: ITrader[], trade) => {
-    if (!acc.some(trader => trader.id === trade.trader.id)) {
-      acc.push(trade.trader);
-    }
-    return acc;
-  }, []) || [];
+  const uniqueShillers =
+    tradesData?.copyTrades.reduce((acc: ITrader[], trade) => {
+      if (!acc.some((trader) => trader.id === trade.trader.id)) {
+        acc.push(trade.trader);
+      }
+      return acc;
+    }, []) || [];
 
   // Filter trades based on selected shiller and tab index
   const selectedShillerTrades = useMemo(() => {
-    return tradesData?.copyTrades.filter(
-      (trade) => selectedShiller === trade.trader.id
-    ) || [];
+    return (
+      tradesData?.copyTrades.filter(
+        (trade) => selectedShiller === trade.trader.id
+      ) || []
+    );
   }, [selectedShiller, tradesData]);
 
-  useEffect(() => {
-  }, [selectedShillerTrades]);
+  useEffect(() => {}, [selectedShillerTrades]);
 
   const handleTabChange = (index: number) => {
     setSelectedTab(index);
@@ -83,18 +99,25 @@ const Shillers2 = () => {
   const getFilteredTableData = () => {
     switch (selectedTab) {
       case 0:
-        return selectedShillerTrades.filter((trade) => trade.status === "Pending");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Pending"
+        );
       case 1:
-        return selectedShillerTrades.filter((trade) => trade.status === "Ongoing");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Ongoing"
+        );
       case 2:
-        return selectedShillerTrades.filter((trade) => trade.status === "Completed");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Completed"
+        );
       default:
         return selectedShillerTrades;
     }
   };
 
   const countTradesByStatus = (status: string) => {
-    return selectedShillerTrades.filter((trade) => trade.status === status).length;
+    return selectedShillerTrades.filter((trade) => trade.status === status)
+      .length;
   };
 
   const CustomBadge = ({ count }: { count: number }) =>
@@ -126,7 +149,93 @@ const Shillers2 = () => {
       <ShillerWrapper>
         <ShillerContent>
           <ShillerTitle>Top Shillers</ShillerTitle>
-          {uniqueShillers.length > 0 ? (
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 3 }}>
+            <TextField
+              name="token"
+              label="Token"
+              variant="outlined"
+              value={inputFields.token}
+              onChange={handleInputChange}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+            <TextField
+              name="address"
+              label="Address"
+              variant="outlined"
+              value={inputFields.address}
+              onChange={handleInputChange}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+            <TextField
+              name="email"
+              label="Email"
+              variant="outlined"
+              value={inputFields.email}
+              onChange={handleInputChange}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+            <TextField
+              name="leverage"
+              label="Leverage"
+              variant="outlined"
+              value={inputFields.leverage}
+              onChange={handleInputChange}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+          </Box>
+          {/* {uniqueShillers.length > 0 ? (
             uniqueShillers.map((shiller, index) => (
               <ShillerCard
                 key={index}
@@ -171,7 +280,7 @@ const Shillers2 = () => {
             >
               No shillers found. Maybe they all went on vacation!
             </p>
-          )}
+          )} */}
         </ShillerContent>
         <ShillerTable>
           <ShillerTableContent>

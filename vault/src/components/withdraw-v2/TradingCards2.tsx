@@ -10,7 +10,7 @@ import {
   IconCard,
   TradingCardsContainer,
   TradingCardsWrapper,
-} from "@/styles/CopyTrading/TradingCards-styles";
+} from "@/styles/Withdraw-v2/TradingCards2-styles";
 import Image from "next/image";
 import { Box } from "@mui/material";
 

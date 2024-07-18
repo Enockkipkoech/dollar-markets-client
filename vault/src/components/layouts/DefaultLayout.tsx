@@ -11,6 +11,8 @@ import ComingSoon from "../comingSoon/ComingSoon";
 import { ConnectBox } from "@/styles/TopNavBar/TopNav-styles";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import TradingCards2 from "../withdraw-v2/TradingCards2";
+import Shillers2 from "../withdraw-v2/Shillers2";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -168,6 +170,34 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
           >
             <TradingCards />
             <IP2P />
+          </Box>
+        );
+      case "Withdraw":
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <TradingCards2 />
+            <Shillers2 />
+          </Box>
+        );
+      case "Settings":
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <TradingCards2 />
+            <Shillers2 />
           </Box>
         );
     }
