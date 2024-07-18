@@ -151,16 +151,33 @@ export const CopyCard = styled(Box)(() => ({
   backgroundSize: 'cover',
   borderRadius: '12px',
   gap: '16px',
-  ".title":{
+  '.title': {
     fontFamily: 'DM Sans',
     fontWeight: 700,
     fontSize: '24px',
     color: '#FFFFFF',
   },
-  ".nairobi":{
+  '.nairobi': {
     fontFamily: 'DM Sans',
     fontWeight: 400,
     fontSize: '12px',
+    color: '#FFFFFF',
+  },
+}))
+export const CryptoCard = styled(Box)(() => ({
+  width: '100%',
+  height: '236px',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '47px 50px 40px 28px',
+  background: 'url(/crypto.png)',
+  backgroundSize: 'cover',
+  borderRadius: '8px',
+  gap:"10px",
+  '.title': {
+    fontFamily: 'DM Sans',
+    fontWeight: 700,
+    fontSize: '24px',
     color: '#FFFFFF',
   },
 }))

@@ -2,6 +2,7 @@ import React from "react";
 import {
   CoinsCard,
   CopyCard,
+  CryptoCard,
   IconWrapper,
   MoneyBox,
   MoneyBoxCards,
@@ -19,6 +20,7 @@ import TraderNews from "../sapp/TraderNews";
 import { Container } from "../mmcCard/CommonCard";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import ArrowDropUpIcon from "@mui/icons-material/ArrowDropUp";
+import CountdownTimer from "@/pages/gmc/CountdownTimer";
 
 const cards = [
   {
@@ -194,6 +196,12 @@ const MoneyCards = () => {
           </Typography>
         </Box>
         <TraderNews cards={cards} />
+        <CryptoCard>
+          <span className="title">
+            Crypto Signals Super Flash Sale! 50% Off
+          </span>
+          <CountdownTimer initialTime={36000} />
+        </CryptoCard>
         <ReturnsCard>
           <span className="saving">Saving made Easy</span>
           <span className="earn">Earn in Dollars. Save in Dollars.</span>
@@ -202,7 +210,7 @@ const MoneyCards = () => {
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
+              justifyContent: "space-between"
             }}
           >
             <span className="dollar">$1,328.87</span>
@@ -212,8 +220,7 @@ const MoneyCards = () => {
           </Box>
         </ReturnsCard>
         <CopyCard>
-          <span className="title">Copy Trading 
-          MasterclassSale</span>
+          <span className="title">Copy Trading MasterclassSale</span>
           <span className="nairobi">Nairobi Street Kitchen</span>
         </CopyCard>
       </MoneyContainer>
