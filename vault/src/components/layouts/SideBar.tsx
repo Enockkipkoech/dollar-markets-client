@@ -23,6 +23,10 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { name: "Copy Trading", icon: "/svg/Vault.svg" },
   { name: "iP2P", icon: "/svg/iP2P.svg" },
+  { name: "Withdraw", icon: "/svg/iP2P.svg" },
+  { name: "Settings", icon: "/svg/iP2P.svg" },
+
+
 ];
 
 interface SideBarProps {
