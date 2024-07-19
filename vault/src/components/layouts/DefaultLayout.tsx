@@ -11,8 +11,8 @@ import ComingSoon from "../comingSoon/ComingSoon";
 import { ConnectBox } from "@/styles/TopNavBar/TopNav-styles";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import TradingCards2 from "../withdraw-v2/TradingCards2";
-import Shillers2 from "../withdraw-v2/Shillers2";
+import WithdrawTransaction from "../withdraw-v2/Transactions";
+import WithdrawIndex from "../withdraw-v2/Index";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -182,8 +182,8 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
               gap: "3rem",
             }}
           >
-            <TradingCards2 />
-            <Shillers2 />
+            <TradingCards />
+            <WithdrawIndex />
           </Box>
         );
       case "Settings":
@@ -196,8 +196,8 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
               gap: "3rem",
             }}
           >
-            <TradingCards2 />
-            <Shillers2 />
+            <TradingCards />
+            <WithdrawIndex />
           </Box>
         );
     }

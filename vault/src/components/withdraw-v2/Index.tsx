@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
+  Button,
   Table,
   TableBody,
   TableCell,
@@ -28,20 +29,31 @@ import {
   TableBtn,
   TableTitle,
 } from "@/styles/Withdraw-v2/Shillers2-styles";
-import LoadingSpinner from "../Loading";
 
-const formatAddress = (address: string) => {
-  return address.length > 10
-    ? `${address.substring(0, 4)}...${address.substring(address.length - 4)}`
-    : address;
+import { ConnectBox, ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
+import LoadingSpinner from "../Loading";
+import {
+  useReadContract,
+  useWaitForTransactionReceipt,
+  useWriteContract,
+} from "wagmi";
+import Spinner from "../Spinner";
+import { contracts } from "@/contracts/config";
+
+const formattoAddress = (toAddress: string) => {
+  return toAddress.length > 10
+    ? `${toAddress.substring(0, 4)}...${toAddress.substring(
+        toAddress.length - 4
+      )}`
+    : toAddress;
 };
 
-const Shillers2 = () => {
+const Index = () => {
   const [inputFields, setInputFields] = useState({
-    token: "",
-    address: "",
-    email: "",
-    leverage: "",
+    token: "0x6ce8dA28E2f864420840cF74474eFf5fD80E65B8",
+    toAddress: "0xA78517A90c38750958Fe866AB1D840fE795Ce32b",
+    amount: "100",
+    leverage: "1x",
   });
 
   const handleInputChange = (event: any) => {
@@ -140,19 +152,41 @@ const Shillers2 = () => {
       </Box>
     ) : null;
 
-  const handleShillerCardClick = (shillerId: string | null) => {
-    setSelectedShiller(shillerId);
+  const { data: hash, writeContract } = useWriteContract();
+  const performWithdraw = async () => {
+    console.log("Started ....");
+    writeContract({
+      address: contracts.vault.address!,
+      abi: contracts.vault.abi,
+      functionName: "withdraw",
+      args: [
+        inputFields.token,
+        inputFields.toAddress,
+        inputFields.amount,
+        inputFields.leverage,
+      ],
+    });
   };
+
+  const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
+
+  const { data: getCopyTrades } = useReadContract({
+    address: contracts.vault.address!,
+    abi: contracts.vault.abi,
+    functionName: "getCopyTrades",
+    args: [],
+  });
 
   return (
     <ShillerContainer>
       <ShillerWrapper>
         <ShillerContent>
-          <ShillerTitle>Top Shillers</ShillerTitle>
+          <ShillerTitle>Withdraw</ShillerTitle>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 3 }}>
             <TextField
               name="token"
               label="Token"
+              placeholder="0xc29...B654"
               variant="outlined"
               value={inputFields.token}
               onChange={handleInputChange}
@@ -172,10 +206,11 @@ const Shillers2 = () => {
               }}
             />
             <TextField
-              name="address"
-              label="Address"
+              name="toAddress"
+              label="To"
               variant="outlined"
-              value={inputFields.address}
+              value={inputFields.toAddress}
+              placeholder="0xc29...B654"
               onChange={handleInputChange}
               fullWidth
               sx={{
@@ -193,10 +228,10 @@ const Shillers2 = () => {
               }}
             />
             <TextField
-              name="email"
-              label="Email"
+              name="amount"
+              label="Amount"
               variant="outlined"
-              value={inputFields.email}
+              value={inputFields.amount}
               onChange={handleInputChange}
               fullWidth
               sx={{
@@ -234,53 +269,17 @@ const Shillers2 = () => {
                 },
               }}
             />
-          </Box>
-          {/* {uniqueShillers.length > 0 ? (
-            uniqueShillers.map((shiller, index) => (
-              <ShillerCard
-                key={index}
-                onClick={() => handleShillerCardClick(shiller?.id ?? null)}
-                style={{
-                  cursor: "pointer",
-                  backgroundColor:
-                    selectedShiller === shiller?.id ? "#131316" : "",
-                  padding: "10px",
-                  borderRadius: "8px",
-                }}
-              >
-                <ShillerData>
-                  <Image
-                    src={shiller?.photo ?? "/Profile2.png"}
-                    height={50}
-                    width={50}
-                    alt="profile"
-                    style={{ borderRadius: '8px' }}
-                  />
-                  <Box>
-                    <ShillerName>{shiller?.name}</ShillerName>
-                    <ShillerType>{shiller?.type || "CryptoTrader"}</ShillerType>
-                  </Box>
-                </ShillerData>
-                <ShillerTrader>{shiller?.followers} Traders</ShillerTrader>
-              </ShillerCard>
-            ))
-          ) : (
-            <p
-              style={{
-                color: "#6c7293",
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "16px",
-                textAlign: "center",
-                margin: "20px 0",
-                backgroundColor: "#131316",
-                padding: "10px",
-                borderRadius: "8px",
-                boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-              }}
+
+            <div
+              style={{ display: "flex", justifyContent: "center", top: "2rem" }}
             >
-              No shillers found. Maybe they all went on vacation!
-            </p>
-          )} */}
+              <ConnectBox>
+                <ConnectBtn onClick={() => performWithdraw()}>
+                  {isLoading ? <Spinner /> : "Withdraw"}
+                </ConnectBtn>
+              </ConnectBox>
+            </div>
+          </Box>
         </ShillerContent>
         <ShillerTable>
           <ShillerTableContent>
@@ -382,7 +381,7 @@ const Shillers2 = () => {
                         borderBottomColor: "#2C2E33",
                       }}
                     >
-                      Address
+                      toAddress
                     </TableCell>
                     <TableCell
                       align="center"
@@ -444,7 +443,9 @@ const Shillers2 = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {formatAddress(trade.user.pkAddress)}
+                        {formattoAddress(
+                          "0xc29e87A71126147AF6bE73c0aCE30e98637dB654"
+                        )}
                       </TableCell>
                       <TableCell
                         align="center"
@@ -507,4 +508,4 @@ const Shillers2 = () => {
   );
 };
 
-export default Shillers2;
+export default Index;

@@ -69,44 +69,81 @@ const TradingCards = () => {
               overflowX: "auto",
             }}
           >
-            {cardInfoArray.map((card, index) => (
-              <Cardsection key={index}>
-                <CardTitle>{card.title}</CardTitle>
-                <CardContents>
-                  <CardData>
-                    <CardValue>
-                      {card.value}
-                      <span
-                        style={{
-                          color: card.valueColor,
-                          fontFamily: "DM Sans",
-                          fontWeight: 500,
-                          fontSize: "14px",
-                        }}
-                      >
-                        {card.percentage}
-                      </span>
-                    </CardValue>
-                    <CardPercentage>
-                      {card.percentage} {card.showIn && <>in</>}
-                      <span
-                        style={{
-                          color: "#6C7293",
-                          fontFamily: "DM Sans",
-                          fontWeight: 500,
-                          fontSize: "14px",
-                        }}
-                      >
-                        &#xa0;{card.timeFrame}
-                      </span>
-                    </CardPercentage>
-                  </CardData>
-                  <IconCard sx={{ backgroundColor: card.backgroundColor }}>
-                    <Image src={card.icon} height={20} width={20} alt="" />
-                  </IconCard>
-                </CardContents>
-              </Cardsection>
-            ))}
+            <Cardsection>
+              <CardTitle>Vault Balance</CardTitle>
+              <CardContents>
+                <CardData>
+                  <CardValue>
+                    {"$ 23,565.00"}
+                    <span
+                      style={{
+                        color: "#00D25B",
+                        fontFamily: "DM Sans",
+                        fontWeight: 500,
+                        fontSize: "14px",
+                      }}
+                    >
+                      {/* {card.percentage} */}
+                    </span>
+                  </CardValue>
+                </CardData>
+                <IconCard sx={{ backgroundColor: "#FFCB6626" }}>
+                  <Image
+                    src="/svg/Transfers.svg"
+                    height={20}
+                    width={20}
+                    alt=""
+                  />
+                </IconCard>
+              </CardContents>
+            </Cardsection>
+            <Cardsection>
+              <CardTitle>Completed Trades</CardTitle>
+              <CardContents>
+                <CardData>
+                  <CardValue>
+                    {"1,230.05"}
+                    <span
+                      style={{
+                        color: "#00D25B",
+                        fontFamily: "DM Sans",
+                        fontWeight: 500,
+                        fontSize: "14px",
+                      }}
+                    >
+                      {/* {card.percentage} */}
+                    </span>
+                  </CardValue>
+                </CardData>
+                <IconCard sx={{ backgroundColor: "#FFCB6626" }}>
+                  <Image src="/svg/Earned.svg" height={20} width={20} alt="" />
+                </IconCard>
+              </CardContents>
+            </Cardsection>
+
+            <Cardsection>
+              <CardTitle>Active Trades</CardTitle>
+              <CardContents>
+                <CardData>
+                  <CardValue>
+                    {"2,000"}
+                    <span
+                      style={{
+                        color: "#00D25B",
+                        fontFamily: "DM Sans",
+                        fontWeight: 500,
+                        fontSize: "14px",
+                      }}
+                    >
+                      {/* {card.percentage} */}
+                    </span>
+                  </CardValue>
+                </CardData>
+                <IconCard sx={{ backgroundColor: "#FFCB6626" }}>
+                  <Image src="/svg/Earned.svg" height={20} width={20} alt="" />
+                </IconCard>
+              </CardContents>
+            </Cardsection>
           </Box>
         </CardsSection>
       </TradingCardsWrapper>
