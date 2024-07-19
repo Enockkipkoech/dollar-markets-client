@@ -8,11 +8,11 @@ export const contracts: {
   };
 } = {
   vault: {
-    address: "0x7B846526821F4caB2898540c8800E7dCd8aEa1D6",
+    address: "0x30DBb32b3B653BA1B550a6546692BFf285e0786C",
     abi: VAULT_ABI,
   },
   strategy: {
-    address: "0xA97Ad7a036E390Bf6e996dc12059819A3Fe7800c",
+    address: "0xFe6eD896339455243F690Cc58a611e3Dde4E2c61",
     abi: STRATEGY_ABI,
   },
   erc20: {
