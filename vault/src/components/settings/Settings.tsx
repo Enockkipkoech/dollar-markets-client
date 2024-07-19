@@ -163,6 +163,18 @@ const Index = () => {
     setInputFields({ token: "" });
   };
 
+  const ownerSetManager = async () => {
+    console.log("Started setting manager  ....");
+    writeContract({
+      address: contracts.vault.address!,
+      abi: contracts.vault.abi,
+      functionName: "setManager",
+      args: [manager],
+    });
+
+    setInputFields({ token: "" });
+  };
+
   const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
 
   const { data: getCopyTrades } = useReadContract({
@@ -244,7 +256,7 @@ const Index = () => {
               style={{ display: "flex", justifyContent: "center", top: "2rem" }}
             >
               <ConnectBox>
-                <ConnectBtn onClick={() => performWithdraw()}>
+                <ConnectBtn onClick={() => ownerSetManager()}>
                   {isLoading ? <Spinner /> : "Set Manager"}
                 </ConnectBtn>
               </ConnectBox>
