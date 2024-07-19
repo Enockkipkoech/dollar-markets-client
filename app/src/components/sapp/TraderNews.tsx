@@ -8,7 +8,7 @@ import {
   TraderCards,
 } from "@/styles/sapp-styles/traderHeader-styles";
 import Image from "next/image";
-import { Box, Modal, Popover, Typography } from "@mui/material";
+import { Box, Popover, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 import AddReactionIcon from "@mui/icons-material/AddReaction";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -22,12 +22,10 @@ import {
   TypeNum,
 } from "@/styles/sapp-styles/miniApp-styles";
 import {
-  InstapaperIcon,
-  InstapaperShareButton,
+  TwitterShareButton,
   TelegramIcon,
   TelegramShareButton,
   TwitterIcon,
-  TwitterShareButton,
   WhatsappIcon,
   WhatsappShareButton,
 } from "react-share";
@@ -35,15 +33,14 @@ import ReactPlayer from "react-player";
 import AddIcon from "@mui/icons-material/Add";
 // import { Emoji, EmojiStyle } from 'emoji-picker-react';
 // import "react-emoji-picker/dist/index.css";
+import XIcon from "@mui/icons-material/X";
 
-// Define a type or interface for Emoji
 interface Emoji {
   src: any;
   alt: string;
   count: number;
 }
 
-// Define a type for the content of each card
 interface CardContent {
   imageUrl?: string;
   videoUrl?: string;
@@ -56,7 +53,6 @@ interface CardContent {
   chart: string;
 }
 
-// Define props for the component
 interface TraderNewsProps {
   title?: string;
   cards: CardContent[];
@@ -201,12 +197,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                     height: 50,
                   }}
                 >
-                  <Image
-                    src={card.chart}
-                    height={50}
-                    width={50}
-                    alt=""
-                  />
+                  <Image src={card.chart} height={50} width={50} alt="" />
                 </div>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Box
@@ -437,26 +428,37 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                     <CustomDialogTitle>Share</CustomDialogTitle>
                     <CustomDialogContent>
                       <TwitterShareButton url={urlToShare}>
-                        <TwitterIcon size={32} round />
+                        <XIcon
+                          sx={{
+                            borderRadius: "50%",
+                            transition: "transform 0.3s ease",
+                            "&:hover": {
+                              transform: "scale(1.2)",
+                            },
+                          }}
+                        />
                       </TwitterShareButton>
                       <WhatsappShareButton url={urlToShare}>
-                        <WhatsappIcon size={32} round />
+                        <div className="icon-hover">
+                          <WhatsappIcon size={32} round />
+                        </div>
                       </WhatsappShareButton>
-                      <InstapaperShareButton url={urlToShare}>
-                        <InstapaperIcon size={32} round />
-                      </InstapaperShareButton>
                       <TelegramShareButton url={urlToShare}>
-                        <TelegramIcon size={32} round />
+                        <div className="icon-hover">
+                          <TelegramIcon size={32} round />
+                        </div>
                       </TelegramShareButton>
                     </CustomDialogContent>
                     <CustomDialogActions>
                       <BtnJoin
                         sx={{
-                          background: "#000",
-                          color: "#fff",
-                          padding: "1rem 3rem",
+                          background: "#D6FC3E",
+                          color: "#131316",
+                          padding: "10px 3rem",
                           fontSize: "14px",
                           borderRadius: "10px",
+                          border: "none",
+                          fontFamily: "DM Sans",
                         }}
                         onClick={handleShareDialogClose}
                       >

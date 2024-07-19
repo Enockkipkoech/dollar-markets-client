@@ -129,7 +129,7 @@ const ReceiptTrade = () => {
             <FlexRowItems>
               <CardProfile>
                 <Image
-                  src="/userProfile.png"
+                  src="/profilePic.png"
                   height={100}
                   width={100}
                   alt="profile"

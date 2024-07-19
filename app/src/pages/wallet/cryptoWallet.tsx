@@ -10,7 +10,6 @@ import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
-import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
@@ -100,6 +99,7 @@ const CryptoWallet = () => {
     data: wallet,
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
+  
 
   useEffect(() => {
     let balance = 0;
@@ -238,7 +238,7 @@ const CryptoWallet = () => {
       >
         {renderWalletContent()}
 
-        <Grid
+         <Grid
           container
           spacing={2}
           sx={{
@@ -257,7 +257,7 @@ const CryptoWallet = () => {
                 display: "flex",
                 justifyContent: "center",
               }}
-              onClick={item.onClick}
+              component="div"
             >
               <Box
                 sx={{
@@ -274,6 +274,7 @@ const CryptoWallet = () => {
                   gap: "5px",
                   cursor: "pointer",
                 }}
+                onClick={item.onClick}
               >
                 <Image
                   src={item.icon}
@@ -284,8 +285,7 @@ const CryptoWallet = () => {
                 <Box
                   sx={{
                     color: "#6C757D",
-                    fontFamily: "DM Sans, Montserrat",
-                    fontWeight: "400",
+                    fontFamily: "DM Sans",
                     fontSize: "12px",
                   }}
                 >
@@ -399,15 +399,21 @@ const CryptoWallet = () => {
       <WithdrawModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        onSubmit={modalType === "send" ? handleSend : handleReceive}
+        onSubmit={handleSend}
         modalTitle={modalTitle}
         Address={Address}
         setAddress={setAddress}
         Amount={Amount}
         setAmount={setAmount}
-        ButtonTitle="Continue"
-        AddressLabel={Address}
+        selectAssetTitle="Select Asset"
+        ButtonTitle="Send"
+        AddressLabel="Recipient Address"
         cancelText="Cancel"
+        assetOptions={[
+          { value: "USDT", label: "USDT" },
+          { value: "USDC", label: "USDC" },
+          { value: "BNB", label: "BNB" }
+        ]}
       />
     </>
   );

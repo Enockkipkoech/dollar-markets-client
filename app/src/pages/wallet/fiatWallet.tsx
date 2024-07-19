@@ -17,10 +17,10 @@ import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import SendModal from "./sendModal";
 
 interface ExploreProps {
   title: string;
@@ -39,7 +39,6 @@ const FiatWallet = () => {
   };
 
   const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
-  const [cryptoInputAmount, setCryptoInputAmount] = useState("1");
   const [activeRateType, setActiveRateType] = useState("dollar");
   const [selectedDollar, setSelectedDollar] = useState("USD");
   const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
@@ -47,6 +46,24 @@ const FiatWallet = () => {
 
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+  const [number, setNumber] = useState("");
+  const [Amount, setAmount] = useState("");
+
+  const handleOpenModal = (title: string) => {
+    setModalTitle(title);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleSend = () => {
+    console.log("Sending...");
+    setIsModalOpen(false);
+  };
 
   //useEffect to update dollar section states onselect
   useEffect(() => {
@@ -61,6 +78,11 @@ const FiatWallet = () => {
 
   const Menu: ExploreProps[] = [
     {
+      title: "Send",
+      icon: Transfer,
+      link: "",
+    },
+    {
       title: "Deposit",
       icon: Deposit,
       link: "/wallet/deposit",
@@ -69,11 +91,6 @@ const FiatWallet = () => {
       title: "Withdraw",
       icon: WithDraw,
       link: "/wallet/withdraw",
-    },
-    {
-      title: "To Crypto",
-      icon: Transfer,
-      link: "/instant-pay/ip2p",
     },
     {
       title: "History",
@@ -244,7 +261,11 @@ const FiatWallet = () => {
                 display: "flex",
                 justifyContent: "center",
               }}
-              onClick={() => router.push(item.link)}
+              onClick={() =>
+                item.title === "Send"
+                  ? handleOpenModal(item.title)
+                  : router.push(item.link)
+              }
             >
               <Box
                 sx={{
@@ -311,6 +332,19 @@ const FiatWallet = () => {
           />
         </Box>
       </Box>
+
+      <SendModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleSend}
+        modalTitle={modalTitle}
+        number={number}
+        setNumber={setNumber}
+        Amount={Amount}
+        setAmount={setAmount}
+        ButtonTitle="Send"
+        cancelText="Cancel"
+      />
     </>
   );
 };
