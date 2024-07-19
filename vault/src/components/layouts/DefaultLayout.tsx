@@ -8,8 +8,11 @@ import Shillers from "../copyTrading/Shillers";
 import { Withdraw } from "../withdraw/withdraw";
 import IP2P from "../ip2p/IP2P";
 import ComingSoon from "../comingSoon/ComingSoon";
-import { ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
-import Image from "next/image";
+import { ConnectBox } from "@/styles/TopNavBar/TopNav-styles";
+import { useAccount } from "wagmi";
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+import SettingsIndex from "../settings/Settings";
+import WithdrawIndex from "../withdraw-v2/Index";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -18,8 +21,6 @@ interface VaultLayoutProps {
 
 interface WalletConnectModalProps {
   open: boolean;
-  onClose: () => void;
-  onConnect: () => void;
 }
 
 const LayoutContainer = styled(Box)(() => ({
@@ -35,7 +36,7 @@ const MainContent = styled(Box)(() => ({
   overflow: "hidden",
 }));
 
-const ContentArea = styled(Box)<{ isBlurred: boolean }>(({ isBlurred }) => ({
+const ContentArea = styled(Box)<{ isblurred: boolean }>(({ isblurred }) => ({
   flexGrow: 1,
   overflowY: "hidden",
   padding: "3rem",
@@ -44,17 +45,14 @@ const ContentArea = styled(Box)<{ isBlurred: boolean }>(({ isBlurred }) => ({
   flexShrink: "0",
   height: "100%",
   transition: "filter 0.3s ease",
-  // filter: isBlurred ? "blur(5px)" : "none",
+  // filter: isblurred ? "blur(5px)" : "none",
 }));
 
-const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
+export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
   open,
-  onClose,
-  onConnect,
 }) => (
   <Modal
     open={open}
-    onClose={onClose}
     aria-labelledby="wallet-connect-modal-title"
     aria-describedby="wallet-connect-modal-description"
   >
@@ -106,10 +104,18 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
       >
         Join Africa’s first Super App for Making & Growing Money
       </Typography>
-      <ConnectBtn onClick={onConnect}>
-        Connect Wallet
-        <Image src="/svg/Wallet.svg" height={15} width={15} alt="wallet" />
-      </ConnectBtn>
+
+      <ConnectBox>
+        <ConnectButton
+          label="Connect Wallet"
+          accountStatus={{
+            smallScreen: "avatar",
+            largeScreen: "full",
+          }}
+          chainStatus="icon"
+          showBalance={true}
+        />
+      </ConnectBox>
     </Box>
   </Modal>
 );
@@ -117,19 +123,8 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
 const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const [selectedMenuItem, setSelectedMenuItem] =
     useState<string>("Copy Trading");
-  const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(true);
-
-  const handleConnectWallet = () => {
-    setIsWalletConnected(true);
-    setIsModalOpen(false);
-  };
-
-  const handleModalClose = () => {
-    if (!isWalletConnected) {
-      setIsModalOpen(false); // Close modal only if wallet is not connected
-    }
-  };
+  const { isConnected } = useAccount();
 
   const renderContent = () => {
     switch (selectedMenuItem) {
@@ -177,6 +172,34 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             <IP2P />
           </Box>
         );
+      case "Withdraw":
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <TradingCards />
+            <WithdrawIndex />
+          </Box>
+        );
+      case "Settings":
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <TradingCards />
+            <SettingsIndex />
+          </Box>
+        );
     }
   };
 
@@ -185,16 +208,10 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
       <SideBar onMenuItemClick={setSelectedMenuItem} />
       <MainContent>
         <TopNavBar />
-        <ContentArea isBlurred={!isWalletConnected}>
-          {renderContent()}
-        </ContentArea>
+        <ContentArea isblurred={!isConnected}>{renderContent()}</ContentArea>
         <BottomNavBar />
       </MainContent>
-      <WalletConnectModal
-        open={isModalOpen && !isWalletConnected}
-        onClose={() => setIsModalOpen(false)}
-        onConnect={handleConnectWallet}
-      />
+      <WalletConnectModal open={isModalOpen && !isConnected} />
     </LayoutContainer>
   );
 };
