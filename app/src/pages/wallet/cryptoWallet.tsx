@@ -99,7 +99,6 @@ const CryptoWallet = () => {
     data: wallet,
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
-  
 
   useEffect(() => {
     let balance = 0;
@@ -107,7 +106,7 @@ const CryptoWallet = () => {
       setTokens(wallet.myCryptoWallet);
       wallet.myCryptoWallet.map((item: any) => {
         {
-          balance += item.amountInUsd;
+          balance += Number(item.balance);
         }
       });
       setBalance(balance);
@@ -172,7 +171,7 @@ const CryptoWallet = () => {
             <ItemsRow
               style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
-              <span
+              {/* <span
                 className="balance"
                 style={{
                   fontFamily: "DM Sans, Montserrat",
@@ -184,7 +183,7 @@ const CryptoWallet = () => {
                 {hideAmounts
                   ? "***"
                   : balance * currencyRates.currencyRate.data.value || "KES"}
-              </span>
+              </span> */}
               <span
                 className="currency"
                 style={{
@@ -197,8 +196,9 @@ const CryptoWallet = () => {
                 {hideAmounts
                   ? "********"
                   : formattedNumber(
-                      balance * currencyRates.currencyRate.data.value
-                    )}
+                      Number(balance) * currencyRates.currencyRate.data.value
+                    )}{" "}
+                KES
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -238,7 +238,7 @@ const CryptoWallet = () => {
       >
         {renderWalletContent()}
 
-         <Grid
+        <Grid
           container
           spacing={2}
           sx={{
@@ -345,7 +345,7 @@ const CryptoWallet = () => {
                       >
                         {item.symbol}
                       </Typography>
-                      <Typography
+                      {/* <Typography
                         sx={{
                           fontFamily: "DM Sans, Montserrat",
                           fontSize: "12px",
@@ -354,7 +354,7 @@ const CryptoWallet = () => {
                         }}
                       >
                         +1.6%
-                      </Typography>
+                      </Typography> */}
                     </Box>
                   </Box>
                 </Box>
@@ -387,7 +387,7 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    ${formattedNumber(item.amountInUsd)}
+                    ${formattedNumber(item.balance)}
                   </Typography>
                 </Box>
               </Box>
@@ -412,7 +412,7 @@ const CryptoWallet = () => {
         assetOptions={[
           { value: "USDT", label: "USDT" },
           { value: "USDC", label: "USDC" },
-          { value: "BNB", label: "BNB" }
+          { value: "BNB", label: "BNB" },
         ]}
       />
     </>
