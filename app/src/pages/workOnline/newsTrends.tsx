@@ -160,7 +160,7 @@ const NewsTrends = () => {
             textAlign: "flex-start"
           }}
         >
-          Niews
+          News
         </Box>
         {newsData.slice(0, 1).map((blogs, index) => (
           <BlogsCardContainer
