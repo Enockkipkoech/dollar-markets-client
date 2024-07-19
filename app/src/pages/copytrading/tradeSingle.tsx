@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
-  Drawdown,
-  DrawdropTitle,
   OurProTradersWrapper,
   ProTraderCard,
   TraderSinglePermance,
@@ -25,14 +23,15 @@ import toast from "react-hot-toast";
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
+import { RandomAvatar } from "react-random-avatars";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
   const [traderId, setTraderId] = useState("");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [selectedItem, setSelectedItem] = useState("1");
-  const [token, setToken] = useState("");
-  const [selectLeverage, setLeverage] = useState("1x");
+  const [type, setType] = useState("crypto");
+  const [selectLeverage, setLeverage] = useState("1X");
   const [selectLock, setLock] = useState("21");
 
   const router = useRouter();
@@ -107,17 +106,17 @@ const TraderSingle = () => {
 
     //  submit the form to backend  and then redirect the user with the trader
 
-    console.log("Trader: ", token, selectLeverage, selectLock, amount);
+    console.log("Trader: ", selectLeverage, selectLock, amount);
     try {
       const response = await copyTheTrader({
         variables: {
           data: {
             traderId: traderData.id,
             leverage: selectLeverage,
-            token: token,
+            token: `0x55d398326f99059fF775485246999027B3197955`, // BUSDT
             period: selectLock,
             amount: amount,
-            copyType: "Crypto",
+            copyType: type ? type : "crypto",
           },
         },
       });
@@ -137,8 +136,9 @@ const TraderSingle = () => {
       router.push(`/copytrading/receiptTrade${queryString}`);
     } catch (error) {
       toast.error(
-        copyTheTraderError?.message! ||
-          "Error copy trading. Please try again later"
+        copyTheTraderError?.message
+          ? copyTheTraderError?.message
+          : "nsufficient balance. Please try again later"
       );
     }
   };
@@ -174,13 +174,14 @@ const TraderSingle = () => {
           >
             <FlexRowItems>
               <CardProfile>
-                <Image
+                <RandomAvatar size={60} name={traderData.name!} />
+                {/* <Image
                   src={traderData?.photo}
                   height={100}
                   width={100}
                   alt="profile"
                   loading="lazy"
-                />
+                /> */}
               </CardProfile>
               <FlexColumnItems sx={{ gap: "3px", ml: "10px" }}>
                 <FlexRowItems>
@@ -251,14 +252,14 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  Deposit Asset
+                  Choose What you want to trade with
                 </label>
                 <select
-                  id="token-select"
-                  value={token}
+                  id="type-select"
+                  value={type}
                   onChange={(e) => {
-                    console.log("Token: ", e.target.value);
-                    setToken(e.target.value);
+                    console.log("type: ", e.target.value);
+                    setType(e.target.value);
                   }}
                   style={{
                     fontSize: "12px",
@@ -281,14 +282,9 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option>Choose Asset To Trade With</option>
-                  {tokens?.myCryptoWallet?.map((token, cIndex) => (
-                    <option key={cIndex} value={token.address}>
-                      {`${token.symbol}  $${Number(token.amountInUsd).toFixed(
-                        5
-                      )}`}
-                    </option>
-                  ))}
+                  <option>Choose what To Trade With</option>
+                  <option value="crypto">Crypto</option>
+                  <option value="forex">Forex</option>
                 </select>
               </FlexColumnItems>
             </FlexRowItems>
@@ -321,14 +317,14 @@ const TraderSingle = () => {
                         fontFamily: "DM Sans",
                       }}
                     >
-                      <option value="90 days" disabled id="options">
-                        90 days
+                      <option value="1X" disabled id="options">
+                        Trade 1 of 1
                       </option>
-                      <option value="60 days" id="options">
-                        60 days
+                      <option value="3X" id="options">
+                        5X
                       </option>
-                      <option value="30 days" id="options">
-                        30 days
+                      <option value="5X" id="options">
+                        5X
                       </option>
                     </select>
                   </FlexColumnItems>
@@ -473,21 +469,25 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option value="10" id="options">
-                    10 Days
-                  </option>
-                  <option value="21" id="options">
-                    21 Days
-                  </option>
-                  <option value="40" id="options">
-                    40 Days
-                  </option>
                   <option
-                    value="60"
+                    value="1"
                     className="coming-soon"
                     style={{ position: "relative" }}
                   >
-                    2 Month &nbsp;
+                    1 Day
+                  </option>
+                  <option value="5" id="options">
+                    5 Days
+                  </option>
+                  <option value="10" id="options">
+                    10 Days
+                  </option>
+                  <option
+                    value="30"
+                    className="coming-soon"
+                    style={{ position: "relative" }}
+                  >
+                    30 Days
                   </option>
                 </select>
               </FlexColumnItems>
