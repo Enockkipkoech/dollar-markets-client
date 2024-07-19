@@ -39,6 +39,11 @@ import {
 } from "wagmi";
 import Spinner from "../Spinner";
 import { contracts } from "@/contracts/config";
+import SelectInput from "@mui/material/Select/SelectInput";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select, { SelectChangeEvent } from "@mui/material/Select";
 
 const formattoAddress = (toAddress: string) => {
   return toAddress.length > 10
@@ -177,6 +182,10 @@ const Index = () => {
     args: [],
   });
 
+  const handleChangeForLeverage = (event: SelectChangeEvent) => {
+    setInputFields({ ...inputFields, leverage: event.target.value as string });
+  };
+
   return (
     <ShillerContainer>
       <ShillerWrapper>
@@ -248,27 +257,62 @@ const Index = () => {
                 },
               }}
             />
-            <TextField
-              name="leverage"
-              label="Leverage"
-              variant="outlined"
-              value={inputFields.leverage}
-              onChange={handleInputChange}
-              fullWidth
-              sx={{
-                input: { color: "#fff" },
-                label: { color: "#6C7293" },
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": {
-                    borderColor: "#2C2E33",
-                    borderRadius: "8px",
+            <FormControl fullWidth>
+              <InputLabel
+                sx={{
+                  color: "#fff", // Placeholder color
+                  fontFamily: "DM Sans",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  "&.Mui-focused": {
+                    color: "#fff", // Color when focused
                   },
-                  "&:hover fieldset": { borderColor: "#3F4147" },
-                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
-                  borderRadius: "8px",
-                },
-              }}
-            />
+                }}
+                shrink={true} // Always show the label as placeholder
+              >
+                Leverage
+              </InputLabel>
+              <Select
+                labelId="leverage-label"
+                id="leverage"
+                value={inputFields.leverage}
+                label="Leverage"
+                onChange={handleChangeForLeverage}
+                displayEmpty
+                sx={{
+                  color: "#fff", // Text color
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "#6C7293",
+                  },
+                  "&:hover .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "#6C7293",
+                  },
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                    borderColor: "#6C7293",
+                  },
+                }}
+                inputProps={{
+                  sx: {
+                    color: "#fff", // Text color
+                  },
+                }}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      bgcolor: "#333", // Background color of the dropdown menu
+                      color: "#fff", // Text color of the dropdown items
+                    },
+                  },
+                }}
+              >
+                <MenuItem value="" disabled>
+                  Select Leverage
+                </MenuItem>
+                <MenuItem value={1}>Trade 1 of 1</MenuItem>
+                <MenuItem value={3}>3x</MenuItem>
+                <MenuItem value={5}>5x</MenuItem>
+              </Select>
+            </FormControl>
 
             <div
               style={{ display: "flex", justifyContent: "center", top: "2rem" }}

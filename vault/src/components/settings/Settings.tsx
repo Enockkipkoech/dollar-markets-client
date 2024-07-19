@@ -1,117 +1,259 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
-  CardContents,
-  CardData,
-  CardPercentage,
-  Cardsection,
-  CardsSection,
-  CardTitle,
-  CardValue,
-  IconCard,
-  TradingCardsContainer,
-  TradingCardsWrapper,
-} from "@/styles/CopyTrading/TradingCards-styles";
+  Box,
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+} from "@mui/material";
 import Image from "next/image";
-import { Box } from "@mui/material";
+import { useQuery } from "@apollo/client";
+import { COPY_TRADES_QUERY, ICopyTrade, ITrader } from "@/queries/copytrades";
 
-interface CardInfo {
-  title: string;
-  value: string;
-  percentage: string;
-  timeFrame: string;
-  icon: string;
-  valueColor: string;
-  backgroundColor: string;
-  showIn?: boolean;
-}
+import {
+  ShillerCard,
+  ShillerContainer,
+  ShillerContent,
+  ShillerData,
+  ShillerName,
+  ShillerTable,
+  ShillerTableContent,
+  ShillerTitle,
+  ShillerTrader,
+  ShillerType,
+  ShillerWrapper,
+  TableBtn,
+  TableTitle,
+} from "@/styles/Withdraw-v2/Shillers2-styles";
 
-const cardInfoArray: CardInfo[] = [
-  {
-    title: "Transfers",
-    value: "$60, 123.43",
-    percentage: "+11.5%",
-    timeFrame: "24h",
-    icon: "/svg/Transfers.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#FFCB6626",
-    showIn: true,
-  },
-  {
-    title: "Savings",
-    value: "$150, 345.67",
-    percentage: "+12.2%",
-    timeFrame: "This Week",
-    icon: "/svg/Savings.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#FC424A26",
-  },
-  {
-    title: "Withdrawals",
-    value: "$45, 678.90",
-    percentage: "+36.2%",
-    timeFrame: "This Month",
-    icon: "/svg/Earned.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#00D25B26",
-  },
-];
+import { ConnectBox, ConnectBtn } from "@/styles/TopNavBar/TopNav-styles";
+import LoadingSpinner from "../Loading";
+import {
+  useReadContract,
+  useWaitForTransactionReceipt,
+  useWriteContract,
+} from "wagmi";
+import Spinner from "../Spinner";
+import { contracts } from "@/contracts/config";
 
-const Settings = () => {
+const formattoAddress = (toAddress: string) => {
+  return toAddress.length > 10
+    ? `${toAddress.substring(0, 4)}...${toAddress.substring(
+        toAddress.length - 4
+      )}`
+    : toAddress;
+};
+
+const Index = () => {
+  const [inputFields, setInputFields] = useState({
+    token: "",
+  });
+
+  const handleInputChange = (event: any) => {
+    const { name, value } = event.target;
+    setInputFields((prevFields) => ({
+      ...prevFields,
+      [name]: value,
+    }));
+  };
+
+  const [selectedShiller, setSelectedShiller] = useState<string | null>(null);
+  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [manager, setManager] = useState("");
+
+  const {
+    loading: tradesLoading,
+    error: tradesError,
+    data: tradesData,
+    refetch: refetchTrades,
+  } = useQuery<{ copyTrades: ICopyTrade[] }>(COPY_TRADES_QUERY, {
+    variables: {},
+  });
+
+  useEffect(() => {
+    if (tradesLoading) {
+    } else if (tradesError) {
+      console.error("Error fetching trades:", tradesError);
+    } else if (tradesData) {
+    }
+  }, [tradesLoading, tradesError, tradesData]);
+
+  // Filter unique shillers based on their IDs
+  const uniqueShillers =
+    tradesData?.copyTrades.reduce((acc: ITrader[], trade) => {
+      if (!acc.some((trader) => trader.id === trade.trader.id)) {
+        acc.push(trade.trader);
+      }
+      return acc;
+    }, []) || [];
+
+  // Filter trades based on selected shiller and tab index
+  const selectedShillerTrades = useMemo(() => {
+    return (
+      tradesData?.copyTrades.filter(
+        (trade) => selectedShiller === trade.trader.id
+      ) || []
+    );
+  }, [selectedShiller, tradesData]);
+
+  useEffect(() => {}, [selectedShillerTrades]);
+
+  const handleTabChange = (index: number) => {
+    setSelectedTab(index);
+  };
+
+  const getFilteredTableData = () => {
+    switch (selectedTab) {
+      case 0:
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Pending"
+        );
+      case 1:
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Ongoing"
+        );
+      case 2:
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Completed"
+        );
+      default:
+        return selectedShillerTrades;
+    }
+  };
+
+  const countTradesByStatus = (status: string) => {
+    return selectedShillerTrades.filter((trade) => trade.status === status)
+      .length;
+  };
+
+  const CustomBadge = ({ count }: { count: number }) =>
+    count > 0 ? (
+      <Box
+        sx={{
+          backgroundColor: "#212126",
+          color: "#fff",
+          borderRadius: "50%",
+          padding: "2px",
+          fontSize: "12px",
+          fontWeight: "bold",
+          display: "inline-block",
+          minWidth: "20px",
+          textAlign: "center",
+          marginBottom: "10px",
+        }}
+      >
+        {count}
+      </Box>
+    ) : null;
+
+  const { data: hash, writeContract } = useWriteContract();
+  const performWithdraw = async () => {
+    console.log("Started approving  ....");
+    writeContract({
+      address: contracts.vault.address!,
+      abi: contracts.vault.abi,
+      functionName: "setAllowedToken",
+      args: [inputFields.token],
+    });
+
+    setInputFields({ token: "" });
+  };
+
+  const { isLoading, isSuccess } = useWaitForTransactionReceipt({ hash });
+
+  const { data: getCopyTrades } = useReadContract({
+    address: contracts.vault.address!,
+    abi: contracts.vault.abi,
+    functionName: "getCopyTrades",
+    args: [],
+  });
+
   return (
-    <TradingCardsContainer>
-      <TradingCardsWrapper>
-        <CardsSection>
-          <Box
-            sx={{
-              display: "flex",
-              width: "100%",
-              justifyContent: "space-between",
-              overflowX: "auto",
-            }}
-          >
-            {cardInfoArray.map((card, index) => (
-              <Cardsection key={index}>
-                <CardTitle>{card.title}</CardTitle>
-                <CardContents>
-                  <CardData>
-                    <CardValue>
-                      {card.value}
-                      <span
-                        style={{
-                          color: card.valueColor,
-                          fontFamily: "DM Sans",
-                          fontWeight: 500,
-                          fontSize: "14px",
-                        }}
-                      >
-                        {card.percentage}
-                      </span>
-                    </CardValue>
-                    <CardPercentage>
-                      {card.percentage} {card.showIn && <>in</>}
-                      <span
-                        style={{
-                          color: "#6C7293",
-                          fontFamily: "DM Sans",
-                          fontWeight: 500,
-                          fontSize: "14px",
-                        }}
-                      >
-                        &#xa0;{card.timeFrame}
-                      </span>
-                    </CardPercentage>
-                  </CardData>
-                  <IconCard sx={{ backgroundColor: card.backgroundColor }}>
-                    <Image src={card.icon} height={20} width={20} alt="" />
-                  </IconCard>
-                </CardContents>
-              </Cardsection>
-            ))}
+    <ShillerContainer>
+      <ShillerWrapper>
+        <ShillerContent>
+          <ShillerTitle>Set Allowed Token</ShillerTitle>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 3 }}>
+            <TextField
+              name="token"
+              label="Token"
+              placeholder="0xc29...B654"
+              variant="outlined"
+              value={inputFields.token}
+              onChange={handleInputChange}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+
+            <div
+              style={{ display: "flex", justifyContent: "center", top: "2rem" }}
+            >
+              <ConnectBox>
+                <ConnectBtn onClick={() => performWithdraw()}>
+                  {isLoading ? <Spinner /> : "Set Token"}
+                </ConnectBtn>
+              </ConnectBox>
+            </div>
           </Box>
-        </CardsSection>
-      </TradingCardsWrapper>
-    </TradingCardsContainer>
+        </ShillerContent>
+        <ShillerContent>
+          <ShillerTitle>Set Manager</ShillerTitle>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mb: 3 }}>
+            <TextField
+              name="manager"
+              label="manager"
+              placeholder="0xc29...B654"
+              variant="outlined"
+              value={manager}
+              onChange={(e) => {
+                setManager(e.target.value);
+              }}
+              fullWidth
+              sx={{
+                input: { color: "#fff" },
+                label: { color: "#6C7293" },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: "#2C2E33",
+                    borderRadius: "8px",
+                  },
+                  "&:hover fieldset": { borderColor: "#3F4147" },
+                  "&.Mui-focused fieldset": { borderColor: "#3F4147" },
+                  borderRadius: "8px",
+                },
+              }}
+            />
+
+            <div
+              style={{ display: "flex", justifyContent: "center", top: "2rem" }}
+            >
+              <ConnectBox>
+                <ConnectBtn onClick={() => performWithdraw()}>
+                  {isLoading ? <Spinner /> : "Set Manager"}
+                </ConnectBtn>
+              </ConnectBox>
+            </div>
+          </Box>
+        </ShillerContent>
+      </ShillerWrapper>
+    </ShillerContainer>
   );
 };
 
-export default Settings;
+export default Index;
