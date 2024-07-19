@@ -1,6 +1,6 @@
 import { Badge, Box, styled, Typography } from "@mui/material";
 interface AdminMenuItemProps {
-  isActive: boolean;
+  isactive: boolean;
 }
 
 export const SideBarContainer = styled(Box)(() => ({
@@ -85,14 +85,14 @@ export const AdminMenu = styled(Box)(() => ({
 }));
 
 export const AdminMenuItem = styled(Box)<AdminMenuItemProps>(
-  ({ isActive }) => ({
+  ({ isactive }) => ({
     display: "flex",
     alignItems: "center",
     fontFamily: "DM Sans",
     padding: "1rem 0 1rem 2rem",
     gap: "10px",
-    color: isActive ? "white" : "#6C7293",
-    backgroundColor: isActive ? "#111113" : "transparent",
+    color: isactive ? "white" : "#6C7293",
+    backgroundColor: isactive ? "#111113" : "transparent",
     cursor: "pointer",
     position: "relative",
     transition: "background-color 1s, color 0.3s",
@@ -100,7 +100,7 @@ export const AdminMenuItem = styled(Box)<AdminMenuItemProps>(
       backgroundColor: "#333",
       color: "white",
     },
-    "&::before": isActive
+    "&::before": isactive
       ? {
           content: '""',
           position: "absolute",
