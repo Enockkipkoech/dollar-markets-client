@@ -295,7 +295,7 @@ const ProTraders = () => {
                           fontFamily: "DM Sans",
                         }}
                       >
-                        {formattedNumber(Number(trader.winRate! || 0))}%
+                        {formattedNumber(Number(trader.winPercentage! || 0))}%
                       </Box>
                     </GraphRate>
                     <Box>
