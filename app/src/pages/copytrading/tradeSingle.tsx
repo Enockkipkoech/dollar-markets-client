@@ -299,36 +299,6 @@ const TraderSingle = () => {
               <GraphRate>
                 <GraphValues>
                   <GraphValue>Gain/Loss</GraphValue>
-                  <FlexColumnItems>
-                    <select
-                      id="select-items"
-                      value={selectLeverage}
-                      onChange={handleLeverageChange}
-                      style={{
-                        fontSize: "12px",
-                        borderRadius: "4px",
-                        border: "none",
-                        marginTop: "2px",
-                        color: "#575B66",
-                        lineHeight: "14px",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "flex-start",
-                        background: "#232329",
-                        fontFamily: "DM Sans",
-                      }}
-                    >
-                      <option value="1" disabled id="options">
-                        Trade 1 of 1
-                      </option>
-                      <option value="3" id="options">
-                        5
-                      </option>
-                      <option value="5X" id="options">
-                        5X
-                      </option>
-                    </select>
-                  </FlexColumnItems>
                 </GraphValues>
                 <Box
                   sx={{
