@@ -11,7 +11,7 @@ import ComingSoon from "../comingSoon/ComingSoon";
 import { ConnectBox } from "@/styles/TopNavBar/TopNav-styles";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import WithdrawTransaction from "../withdraw-v2/Transactions";
+import SettingsIndex from "../settings/Settings";
 import WithdrawIndex from "../withdraw-v2/Index";
 
 interface VaultLayoutProps {
@@ -197,7 +197,7 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             }}
           >
             <TradingCards />
-            <WithdrawIndex />
+            <SettingsIndex />
           </Box>
         );
     }

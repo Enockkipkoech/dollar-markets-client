@@ -31,7 +31,7 @@ const TraderSingle = () => {
   const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [selectedItem, setSelectedItem] = useState("1");
   const [type, setType] = useState("crypto");
-  const [selectLeverage, setLeverage] = useState("1X");
+  const [selectLeverage, setLeverage] = useState("1");
   const [selectLock, setLock] = useState("21");
 
   const router = useRouter();
@@ -317,11 +317,11 @@ const TraderSingle = () => {
                         fontFamily: "DM Sans",
                       }}
                     >
-                      <option value="1X" disabled id="options">
+                      <option value="1" disabled id="options">
                         Trade 1 of 1
                       </option>
-                      <option value="3X" id="options">
-                        5X
+                      <option value="3" id="options">
+                        5
                       </option>
                       <option value="5X" id="options">
                         5X

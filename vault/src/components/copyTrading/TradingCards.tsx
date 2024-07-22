@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   CardContents,
   CardData,
@@ -14,6 +14,12 @@ import {
 import Image from "next/image";
 import { Box } from "@mui/material";
 
+import { useReadContract, useWaitForTransactionReceipt } from "wagmi";
+import Spinner from "../Spinner";
+import { contracts } from "@/contracts/config";
+import { VaultCopyTrade } from "./../../types";
+import { formattedNumber } from "@/utils";
+
 interface CardInfo {
   title: string;
   value: string;
@@ -25,38 +31,49 @@ interface CardInfo {
   showIn?: boolean;
 }
 
-const cardInfoArray: CardInfo[] = [
-  {
-    title: "Transfers",
-    value: "$60, 123.43",
-    percentage: "+11.5%",
-    timeFrame: "24h",
-    icon: "/svg/Transfers.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#FFCB6626",
-    showIn: true,
-  },
-  {
-    title: "Savings",
-    value: "$150, 345.67",
-    percentage: "+12.2%",
-    timeFrame: "This Week",
-    icon: "/svg/Savings.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#FC424A26",
-  },
-  {
-    title: "Withdrawals",
-    value: "$45, 678.90",
-    percentage: "+36.2%",
-    timeFrame: "This Month",
-    icon: "/svg/Earned.svg",
-    valueColor: "#00D25B",
-    backgroundColor: "#00D25B26",
-  },
-];
-
 const TradingCards = () => {
+  const [activeTrades, setActiveTrades] = useState(0);
+  const [completedTrades, setCompletedTrades] = useState(0);
+  const [pendingTrades, setPendingTrades] = useState(0);
+
+  const { data: getCopyTrades } = useReadContract({
+    address: contracts.vault.address!,
+    abi: contracts.vault.abi,
+    functionName: "getCopyTrades",
+    args: [],
+  });
+
+  console.log("Data: ", getCopyTrades);
+
+  const { data: vaultBalance } = useReadContract({
+    address: contracts.vault.address!,
+    abi: contracts.vault.abi,
+    functionName: "totalBalance",
+    args: [],
+  });
+
+  console.log("totalBalance: ", vaultBalance);
+
+  useEffect(() => {
+    let complete = 0;
+    let pending = 0;
+    let active = 0;
+    getCopyTrades?.forEach((item: VaultCopyTrade) => {
+      console.log("Item: ", item);
+      if (Number(item.status) == 0) {
+        active += 1;
+      }
+      if (Number(item.status) == 1) {
+        pending += 1;
+      }
+      if (Number(item.status) == 2) {
+        complete += 1;
+      }
+    });
+    setCompletedTrades(complete);
+    setPendingTrades(pending);
+    setActiveTrades(active);
+  }, [getCopyTrades]);
   return (
     <TradingCardsContainer>
       <TradingCardsWrapper>
@@ -74,7 +91,10 @@ const TradingCards = () => {
               <CardContents>
                 <CardData>
                   <CardValue>
-                    {"$ 23,565.00"}
+                    $
+                    {vaultBalance
+                      ? formattedNumber(Number(vaultBalance!) / 10 ** 18)
+                      : "0.0"}
                     <span
                       style={{
                         color: "#00D25B",
@@ -102,7 +122,31 @@ const TradingCards = () => {
               <CardContents>
                 <CardData>
                   <CardValue>
-                    {"1,230.05"}
+                    {completedTrades}
+                    <span
+                      style={{
+                        color: "#00D25B",
+                        fontFamily: "DM Sans",
+                        fontWeight: 500,
+                        fontSize: "14px",
+                      }}
+                    >
+                      {/* {card.percentage} */}
+                    </span>
+                  </CardValue>
+                </CardData>
+                <IconCard sx={{ backgroundColor: "#FFCB6626" }}>
+                  <Image src="/svg/Earned.svg" height={20} width={20} alt="" />
+                </IconCard>
+              </CardContents>
+            </Cardsection>
+
+            <Cardsection>
+              <CardTitle>Pending Trades</CardTitle>
+              <CardContents>
+                <CardData>
+                  <CardValue>
+                    {pendingTrades}
                     <span
                       style={{
                         color: "#00D25B",
@@ -126,7 +170,7 @@ const TradingCards = () => {
               <CardContents>
                 <CardData>
                   <CardValue>
-                    {"2,000"}
+                    {activeTrades}
                     <span
                       style={{
                         color: "#00D25B",
