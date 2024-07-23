@@ -24,7 +24,7 @@ const NewsFeed = () => {
     <NewsContainer>
       <NewsWrapper>
         <NewsBox>
-          <NewsTitle>News</NewsTitle>
+          <NewsTitle>News & Updates</NewsTitle>
           <NewsLabel>
             Latest
             <Image src="/sortIcon.svg" height={15} width={22} alt="latest" />
