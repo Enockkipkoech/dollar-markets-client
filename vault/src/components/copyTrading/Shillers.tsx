@@ -31,6 +31,11 @@ import {
 } from "@/styles/CopyTrading/Shillers-styles";
 import LoadingSpinner from "../Loading";
 
+import { VaultCopyTrade } from "./../../types";
+import { formattedNumber } from "@/utils";
+import { useReadContract } from "wagmi";
+import { contracts } from "@/contracts/config";
+
 const formatAddress = (address: string) => {
   return address.length > 10
     ? `${address.substring(0, 4)}...${address.substring(address.length - 4)}`
@@ -59,22 +64,24 @@ const Shillers = () => {
   }, [tradesLoading, tradesError, tradesData]);
 
   // Filter unique shillers based on their IDs
-  const uniqueShillers = tradesData?.copyTrades.reduce((acc: ITrader[], trade) => {
-    if (!acc.some(trader => trader.id === trade.trader.id)) {
-      acc.push(trade.trader);
-    }
-    return acc;
-  }, []) || [];
+  const uniqueShillers =
+    tradesData?.copyTrades.reduce((acc: ITrader[], trade) => {
+      if (!acc.some((trader) => trader.id === trade.trader.id)) {
+        acc.push(trade.trader);
+      }
+      return acc;
+    }, []) || [];
 
   // Filter trades based on selected shiller and tab index
   const selectedShillerTrades = useMemo(() => {
-    return tradesData?.copyTrades.filter(
-      (trade) => selectedShiller === trade.trader.id
-    ) || [];
+    return (
+      tradesData?.copyTrades.filter(
+        (trade) => selectedShiller === trade.trader.id
+      ) || []
+    );
   }, [selectedShiller, tradesData]);
 
-  useEffect(() => {
-  }, [selectedShillerTrades]);
+  useEffect(() => {}, [selectedShillerTrades]);
 
   const handleTabChange = (index: number) => {
     setSelectedTab(index);
@@ -83,18 +90,25 @@ const Shillers = () => {
   const getFilteredTableData = () => {
     switch (selectedTab) {
       case 0:
-        return selectedShillerTrades.filter((trade) => trade.status === "Pending");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Pending"
+        );
       case 1:
-        return selectedShillerTrades.filter((trade) => trade.status === "Ongoing");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Ongoing"
+        );
       case 2:
-        return selectedShillerTrades.filter((trade) => trade.status === "Completed");
+        return selectedShillerTrades.filter(
+          (trade) => trade.status === "Completed"
+        );
       default:
         return selectedShillerTrades;
     }
   };
 
   const countTradesByStatus = (status: string) => {
-    return selectedShillerTrades.filter((trade) => trade.status === status).length;
+    return selectedShillerTrades.filter((trade) => trade.status === status)
+      .length;
   };
 
   const CustomBadge = ({ count }: { count: number }) =>
@@ -121,6 +135,15 @@ const Shillers = () => {
     setSelectedShiller(shillerId);
   };
 
+  const { data: getCopyTrades } = useReadContract({
+    address: contracts.vault.address!,
+    abi: contracts.vault.abi,
+    functionName: "getCopyTrades",
+    args: [],
+  });
+
+  console.log("Data: ", getCopyTrades);
+
   return (
     <ShillerContainer>
       <ShillerWrapper>
@@ -145,7 +168,7 @@ const Shillers = () => {
                     height={50}
                     width={50}
                     alt="profile"
-                    style={{ borderRadius: '8px' }}
+                    style={{ borderRadius: "8px" }}
                   />
                   <Box>
                     <ShillerName>{shiller?.name}</ShillerName>
@@ -237,7 +260,7 @@ const Shillers = () => {
           </Box>
           {tradesLoading ? (
             <LoadingSpinner />
-          ) : getFilteredTableData().length > 0 ? (
+          ) : getCopyTrades!?.length > 0 ? (
             <TableContainer
               sx={{
                 maxHeight: "400px",
@@ -314,7 +337,7 @@ const Shillers = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {getFilteredTableData().map((trade, index) => (
+                  {getCopyTrades?.map((trade: VaultCopyTrade, index) => (
                     <TableRow key={index}>
                       <TableCell
                         style={{
@@ -324,7 +347,7 @@ const Shillers = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {`${trade.user.firstName} ${trade.user.lastName}`}
+                        {`${trade.userName}`}
                       </TableCell>
                       <TableCell
                         align="center"
@@ -335,7 +358,7 @@ const Shillers = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {formatAddress(trade.user.pkAddress)}
+                        {formatAddress(trade.userWallet)}
                       </TableCell>
                       <TableCell
                         align="center"
@@ -368,7 +391,7 @@ const Shillers = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {trade.period} Day(s)
+                        {trade.lockPeriod} Day(s)
                       </TableCell>
                     </TableRow>
                   ))}
