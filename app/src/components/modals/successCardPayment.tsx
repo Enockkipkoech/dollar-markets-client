@@ -71,7 +71,7 @@ const InnerBoxWrapper = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
   position: "relative",
-  width: "80%",
+  width: "345px",
   height: "215px",
   backgroundColor: "#131316",
   borderRadius: "16px",

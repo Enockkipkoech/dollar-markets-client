@@ -36,28 +36,28 @@ import {
 const joinCardData = [
   {
     title:
-      "Skip the commute, chase your dreams. Make money online with Dollar App",
+      "Not another complex crypto exchange! A DIY Money Earning App",
     imageSource: "/coins.svg",
     imageAlt: "coins icon",
     imageHeight: 86,
     imageWidth: 69,
   },
   {
-    title: "Make money, your way. Flexible opportunities at your fingertips",
+    title: "Multiple Money Making Options to choose from, with less Volatility",
     imageSource: "/coins.svg",
     imageAlt: "coins icon",
     imageHeight: 86,
     imageWidth: 69,
   },
   {
-    title: "Money moves, made simple!",
+    title: "You’re in Control: Access your funds at any Stage",
     imageSource: "/coins.svg",
     imageAlt: "coins icon",
     imageHeight: 86,
     imageWidth: 69,
   },
   {
-    title: "Skill Up, Earn Up.",
+    title: "Lean on the Go: Skill Up, Earn Up",
     imageSource: "/coins.svg",
     imageAlt: "coins icon",
     imageHeight: 86,
