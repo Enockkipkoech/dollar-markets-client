@@ -31,7 +31,9 @@ export const TrendingBox = styled(Box)(() => ({
   ".seemore":{
     fontSize: "12px",
     fontWeight: 400,
-    color:"#575B66"
+    color:"#575B66",
+    cursor: "pointer",
+    
   }
 }));
 
