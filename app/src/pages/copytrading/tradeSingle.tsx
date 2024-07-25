@@ -34,6 +34,7 @@ const TraderSingle = () => {
   const [type, setType] = useState("crypto");
   const [selectLeverage, setLeverage] = useState("1");
   const [selectLock, setLock] = useState("2");
+  const [isClicked, setIsClicked] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -76,6 +77,7 @@ const TraderSingle = () => {
   };
 
   const handleLeverageChange = (event) => {
+    console.log("Leverage: ", event.target.value);
     setLeverage(event.target.value);
   };
 
@@ -88,20 +90,25 @@ const TraderSingle = () => {
   };
 
   const handleCopyButtonClick = async () => {
+    setIsClicked(true);
     if (!selectedItem) {
       toast.error("Please select an item to copy.");
+      setIsClicked(false);
       return;
     }
     if (!selectLeverage) {
       toast.error("Please select desired leverage.");
+      setIsClicked(false);
       return;
     }
     if (!selectLock) {
       toast.error("Please select lock period.");
+      setIsClicked(false);
       return;
     }
     if (!amount || parseFloat(amount) <= 0) {
       toast.error("Please enter a valid amount.");
+      setIsClicked(false);
       return;
     }
 
@@ -134,13 +141,16 @@ const TraderSingle = () => {
       )}&selectLeverage=${encodeURIComponent(
         selectLeverage
       )}&selectLock=${encodeURIComponent(selectLock)}`;
+      setIsClicked(false);
       router.push(`/copytrading/receiptTrade${queryString}`);
     } catch (error) {
       toast.error(
         copyTheTraderError?.message
           ? copyTheTraderError?.message
-          : "nsufficient balance. Please try again later"
+          : "Insufficient balance. Please try again later"
       );
+
+      setIsClicked(false);
     }
   };
 
@@ -388,13 +398,13 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option value="1x" id="options">
+                  <option value="1" id="options">
                     Trade 1 for 1
                   </option>
-                  <option value="3x" id="options">
+                  <option value="3" id="options">
                     3x
                   </option>
-                  <option value="5x" id="options">
+                  <option value="5" id="options">
                     5x
                   </option>
                 </select>
@@ -507,21 +517,39 @@ const TraderSingle = () => {
               </FlexColumnItems>
             </FlexRowItems>
 
-            <BlueButton
-              sx={{
-                position: "fixed",
-                bottom: "calc(57px + 10px)",
-                left: "50%",
-                transform: "translateX(-50%)",
-                background: "#D6FC3E",
-                color: "#000",
-                fontFamily: "DM Sans",
-              }}
-              onClick={handleCopyButtonClick}
-              // disabled={!amount || parseFloat(amount) <= 0}
-            >
-              {isTraderCopied ? "Already Copied" : "Copy Now"}
-            </BlueButton>
+            {isClicked ? (
+              <BlueButton
+                sx={{
+                  position: "fixed",
+                  bottom: "calc(57px + 10px)",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  background: "#D6FC3E",
+                  color: "#000",
+                  fontFamily: "DM Sans",
+                }}
+                onClick={handleCopyButtonClick}
+                // disabled={!amount || parseFloat(amount) <= 0}
+              >
+                {isTraderCopied ? "Copying Trade  ...." : "Copy Now"}
+              </BlueButton>
+            ) : (
+              <BlueButton
+                sx={{
+                  position: "fixed",
+                  bottom: "calc(57px + 10px)",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  background: "#D6FC3E",
+                  color: "#000",
+                  fontFamily: "DM Sans",
+                }}
+                onClick={handleCopyButtonClick}
+                // disabled={!amount || parseFloat(amount) <= 0}
+              >
+                {isTraderCopied ? "Copied Trade" : "Copy Now"}
+              </BlueButton>
+            )}
           </Box>
         </TraderSinglePermance>
       </OurProTradersWrapper>
