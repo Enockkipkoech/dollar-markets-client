@@ -7,7 +7,7 @@ import Receive from "../../../public/receive.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
@@ -15,6 +15,7 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
+import { SWAP_TOKEN_INPUT } from "@/queries/swap";
 
 interface ExploreProps {
   title: string;
@@ -108,6 +109,8 @@ const CryptoWallet = () => {
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
 
+  const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
   useEffect(() => {
     let balance = 0;
     if (wallet) {
@@ -136,6 +139,8 @@ const CryptoWallet = () => {
       },
     },
   });
+
+  //
 
   const renderWalletContent = () => {
     if (walletLoading) {
@@ -223,8 +228,34 @@ const CryptoWallet = () => {
     handleCloseModal();
   };
 
-  const handleSwapSubmit = () => {
-    handleCloseModal();
+  const handleSwapSubmit = async (
+    tokenIn: string,
+    tokenOut: string,
+    amountIn: string
+  ) => {
+    try {
+      console.log("Submitting swap with", { tokenIn, tokenOut, amountIn });
+
+      const { data } = await swapTokens({
+        variables: {
+          data: {
+            tokenIn,
+            tokenOut,
+            amountIn,
+          },
+        },
+      });
+
+      if (data && data.swapTokens) {
+        console.log("Swap result:", data.swapTokens);
+      } else {
+        console.error("No data returned from the swapTokens mutation.");
+      }
+    } catch (error) {
+      console.error("Error swapping tokens:", error);
+    }
+
+    handleCloseModal(); 
   };
 
   return (

@@ -32,7 +32,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   useEffect(() => {
     setUser(currentUser);
-    console.log("User", user);
   }, [currentUser]);
 
   const handleUpdateProfile = async () => {

@@ -45,8 +45,6 @@ const TraderSingle = () => {
     { loading: copyTheTraderLoading, error: copyTheTraderError },
   ] = useMutation(COPY_THE_TRADER_MUTATION);
 
-  console.log("traderData", traderData);
-
   const shapeStyles = { bgcolor: "primary.main", width: 40, height: 40 };
   const shapeCircleStyles = { borderRadius: "50%" };
   const rectangle = <Box component="span" sx={shapeStyles} />;
@@ -71,7 +69,6 @@ const TraderSingle = () => {
   };
 
   const handleSelectChange = (event) => {
-    console.log("Choose the asset to trade with: ", event.target.value);
     setSelectedItem(event.target.value);
   };
 
@@ -139,7 +136,7 @@ const TraderSingle = () => {
       toast.error(
         copyTheTraderError?.message
           ? copyTheTraderError?.message
-          : "nsufficient balance. Please try again later"
+          : "Insufficient balance. Please try again later"
       );
     }
   };
