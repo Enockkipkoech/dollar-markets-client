@@ -46,7 +46,7 @@ const CryptoWallet = () => {
   const [activeRateType, setActiveRateType] = useState("dollar");
   const [selectedDollar, setSelectedDollar] = useState("USD");
   const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
-    useState("KES");
+    useState("USD");
 
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
@@ -193,12 +193,8 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts
-                  ? "********"
-                  : formattedNumber(
-                      Number(balance) * currencyRates.currencyRate.data.value
-                    )}{" "}
-                KES
+                {hideAmounts ? "********" : formattedNumber(Number(balance))}{" "}
+                USD
               </span>
             </ItemsRow>
           </ItemsColumn>
