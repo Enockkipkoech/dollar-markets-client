@@ -116,7 +116,7 @@ const Ip2p = () => {
     return () => clearInterval(interval);
   }, [refetchAds, refetchPaymentMethods, refetchCoins]);
 
-  //refetch after every 1 minute
+  //refetch after every 60 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       refetchAds();

@@ -48,8 +48,8 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 const formattoAddress = (toAddress: string) => {
   return toAddress.length > 10
     ? `${toAddress.substring(0, 4)}...${toAddress.substring(
-        toAddress.length - 4
-      )}`
+      toAddress.length - 4
+    )}`
     : toAddress;
 };
 
@@ -107,7 +107,7 @@ const Index = () => {
     );
   }, [selectedShiller, tradesData]);
 
-  useEffect(() => {}, [selectedShillerTrades]);
+  useEffect(() => { }, [selectedShillerTrades]);
 
   const handleTabChange = (index: number) => {
     setSelectedTab(index);
@@ -181,6 +181,8 @@ const Index = () => {
     functionName: "getCopyTrades",
     args: [],
   });
+
+  console.log("Data on index: ", getCopyTrades);
 
   const handleChangeForLeverage = (event: SelectChangeEvent) => {
     setInputFields({ ...inputFields, leverage: event.target.value as string });
@@ -389,7 +391,7 @@ const Index = () => {
           </Box>
           {tradesLoading ? (
             <LoadingSpinner />
-          ) : getFilteredTableData().length > 0 ? (
+          ) : getCopyTrades!?.length > 0 ? (
             <TableContainer
               sx={{
                 maxHeight: "400px",
@@ -466,7 +468,7 @@ const Index = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {getFilteredTableData().map((trade, index) => (
+                  {getCopyTrades?.map((trade, index) => (
                     <TableRow key={index}>
                       <TableCell
                         style={{
@@ -476,7 +478,7 @@ const Index = () => {
                           borderBottomColor: "#2C2E33",
                         }}
                       >
-                        {`${trade.user.firstName} ${trade.user.lastName}`}
+                        {`${trade.userName}`}
                       </TableCell>
                       <TableCell
                         align="center"

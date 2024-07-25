@@ -13,10 +13,10 @@ const WorkOnline = () => {
     <div>
       <DefaultLayout>
         <LiveNews />
-        <MoneyBlogs />
         <OnlineWork />
-        <Mentors />
         <Learn />
+        <Mentors />
+        <MoneyBlogs />
         <TrendingSingle />
         <AroundWeb />
         <NewsCollection />
