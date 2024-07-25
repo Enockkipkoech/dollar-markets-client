@@ -50,6 +50,7 @@ const FiatWallet = () => {
   const [modalTitle, setModalTitle] = useState("");
   const [number, setNumber] = useState("");
   const [Amount, setAmount] = useState("");
+  const [fiatWalletBalance, setFiatWalletBalance] = useState(0);
 
   const handleOpenModal = (title: string) => {
     setModalTitle(title);
@@ -150,6 +151,17 @@ const FiatWallet = () => {
   });
 
   useEffect(() => {
+    let bal = 0;
+
+    if (transactions?.fiatTransactions) {
+      transactions?.fiatTransactions.map((transaction) => {
+        if (transaction.status === "Completed") {
+          bal += transaction.amount;
+        } else {
+          bal -= transaction.amount;
+        }
+      });
+    }
     const interval = setInterval(() => {
       refetchWallet();
       refetchTransactions();
