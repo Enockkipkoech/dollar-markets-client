@@ -31,6 +31,7 @@ const CryptoWallet = () => {
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
   const [modalType, setModalType] = useState("");
+  const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
@@ -71,6 +72,12 @@ const CryptoWallet = () => {
       icon: Receive,
       link: "",
       onClick: () => router.push("/wallet/paymentQR"),
+    },
+    {
+      title: "Swap",
+      icon: Buy,
+      link: "",
+      onClick: () => router.push("/instant-pay/ip2p"),
     },
     {
       title: "Buy",
@@ -210,6 +217,12 @@ const CryptoWallet = () => {
   };
 
   const handleOpenModal = (type: string, title: string) => {
+    setModalType(type); // Set modal type (Send or Receive)
+    setModalTitle(title); // Set modal title
+    setIsModalOpen(true); // Open modal
+  };
+
+  const handleSwapModal = (type: string, title: string) => {
     setModalType(type); // Set modal type (Send or Receive)
     setModalTitle(title); // Set modal title
     setIsModalOpen(true); // Open modal
