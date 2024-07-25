@@ -14,6 +14,7 @@ import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import WithdrawModal from "./withdrawModal";
+import SwapModal from "./swapModal";
 
 interface ExploreProps {
   title: string;
@@ -26,12 +27,12 @@ const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
+  const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
-  const [modalType, setModalType] = useState("");
-  const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
+  const [figure, setFigure] = useState("");
 
   const router = useRouter();
   const theme = useTheme();
@@ -65,7 +66,7 @@ const CryptoWallet = () => {
       title: "Send",
       icon: Send,
       link: "",
-      onClick: () => handleOpenModal("send", "Send"),
+      onClick: () => handleOpenModal("send", "Send Crypto"),
     },
     {
       title: "Receive",
@@ -77,7 +78,7 @@ const CryptoWallet = () => {
       title: "Swap",
       icon: Buy,
       link: "",
-      onClick: () => router.push("/instant-pay/ip2p"),
+      onClick: () => handleOpenModal("swap", "Swap"),
     },
     {
       title: "Buy",
@@ -178,19 +179,6 @@ const CryptoWallet = () => {
             <ItemsRow
               style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
-              {/* <span
-                className="balance"
-                style={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontSize: "1rem",
-                  alignItems: "bottom",
-                  fontWeight: "400",
-                }}
-              >
-                {hideAmounts
-                  ? "***"
-                  : balance * currencyRates.currencyRate.data.value || "KES"}
-              </span> */}
               <span
                 className="currency"
                 style={{
@@ -217,26 +205,25 @@ const CryptoWallet = () => {
   };
 
   const handleOpenModal = (type: string, title: string) => {
-    setModalType(type); // Set modal type (Send or Receive)
     setModalTitle(title); // Set modal title
-    setIsModalOpen(true); // Open modal
-  };
-
-  const handleSwapModal = (type: string, title: string) => {
-    setModalType(type); // Set modal type (Send or Receive)
-    setModalTitle(title); // Set modal title
-    setIsModalOpen(true); // Open modal
+    if (type === "send") {
+      setIsWithdrawModalOpen(true); // Open WithdrawModal
+    } else if (type === "swap") {
+      setIsSwapModalOpen(true); // Open SwapModal
+      setFigure(""); // Clear amount when opening swap modal
+    }
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false); // Close modal
+    setIsWithdrawModalOpen(false); // Close WithdrawModal
+    setIsSwapModalOpen(false); // Close SwapModal
   };
 
   const handleSend = () => {
     handleCloseModal();
   };
 
-  const handleReceive = () => {
+  const handleSwapSubmit = () => {
     handleCloseModal();
   };
 
@@ -408,26 +395,42 @@ const CryptoWallet = () => {
           })}
         </Box>
       </Box>
-
-      <WithdrawModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        onSubmit={handleSend}
-        modalTitle={modalTitle}
-        Address={Address}
-        setAddress={setAddress}
-        Amount={Amount}
-        setAmount={setAmount}
-        selectAssetTitle="Select Asset"
-        ButtonTitle="Send"
-        AddressLabel="Recipient Address"
-        cancelText="Cancel"
-        assetOptions={[
-          { value: "USDT", label: "USDT" },
-          { value: "USDC", label: "USDC" },
-          { value: "BNB", label: "BNB" },
-        ]}
-      />
+      {isWithdrawModalOpen && (
+        <WithdrawModal
+          isOpen={isWithdrawModalOpen}
+          onClose={handleCloseModal}
+          onSubmit={handleSend}
+          modalTitle={modalTitle}
+          Address={Address}
+          setAddress={setAddress}
+          Amount={Amount}
+          setAmount={setAmount}
+          ButtonTitle="Send"
+          AddressLabel="Withdrawal Address"
+          cancelText="Cancel"
+          selectAssetTitle="Select Asset"
+          assetOptions={[
+            { value: "USDT", label: "USDT" },
+            { value: "USDC", label: "USDC" },
+            { value: "BNB", label: "BNB" },
+          ]}
+        />
+      )}
+     {isSwapModalOpen && (
+  <SwapModal
+    isOpen={isSwapModalOpen}
+    onClose={handleCloseModal}
+    onSubmit={handleSwapSubmit}
+    modalTitle={modalTitle}
+    Amount={figure} // Use 'figure' as the amount
+    setAmount={setFigure} // Use 'setFigure' to update the amount
+    assetOptions={[
+      { value: "USDT", label: "USDT" },
+      { value: "USDC", label: "USDC" },
+      { value: "BNB", label: "BNB" },
+    ]}
+  />
+)}
     </>
   );
 };
