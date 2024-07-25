@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
-import WithdrawModal from "./withdrawModal";
+import WithdrawModal from "./cryptoSendModal";
 import DefaultLayout from "@/components/layouts";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";

@@ -21,6 +21,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
+import WIthdrawFiatModal from "./withdrawFiatModal";
 
 interface ExploreProps {
   title: string;
@@ -50,11 +51,16 @@ const FiatWallet = () => {
   const [modalTitle, setModalTitle] = useState("");
   const [number, setNumber] = useState("");
   const [Amount, setAmount] = useState("");
-  const [fiatWalletBalance, setFiatWalletBalance] = useState(0);
+  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
+  const [withdrawAmount, setWithdrawAmount] = useState("");
 
   const handleOpenModal = (title: string) => {
-    setModalTitle(title);
-    setIsModalOpen(true);
+    if (title === "Withdraw") {
+      setIsWithdrawModalOpen(true);
+    } else {
+      setModalTitle(title);
+      setIsModalOpen(true);
+    }
   };
 
   const handleCloseModal = () => {
@@ -62,8 +68,12 @@ const FiatWallet = () => {
   };
 
   const handleSend = () => {
-    console.log("Sending...");
     setIsModalOpen(false);
+  };
+
+  const handleWithdraw = () => {
+    console.log("Withdrawing amount:", withdrawAmount);
+    setIsWithdrawModalOpen(false);
   };
 
   //useEffect to update dollar section states onselect
@@ -91,7 +101,7 @@ const FiatWallet = () => {
     {
       title: "Withdraw",
       icon: WithDraw,
-      link: "/wallet/withdraw",
+      link: "",
     },
     {
       title: "History",
@@ -273,11 +283,15 @@ const FiatWallet = () => {
                 display: "flex",
                 justifyContent: "center",
               }}
-              onClick={() =>
-                item.title === "Send"
-                  ? handleOpenModal(item.title)
-                  : router.push(item.link)
-              }
+              onClick={() => {
+                if (item.title === "Send") {
+                  handleOpenModal(item.title); // Opens the Send modal
+                } else if (item.title === "Withdraw") {
+                  setIsWithdrawModalOpen(true); // Opens the Withdraw modal
+                } else {
+                  router.push(item.link); // Navigates to the link for other menu items
+                }
+              }}
             >
               <Box
                 sx={{
@@ -355,6 +369,17 @@ const FiatWallet = () => {
         Amount={Amount}
         setAmount={setAmount}
         ButtonTitle="Send"
+        cancelText="Cancel"
+      />
+
+      <WIthdrawFiatModal
+        isOpen={isWithdrawModalOpen}
+        onClose={() => setIsWithdrawModalOpen(false)}
+        onSubmit={handleWithdraw}
+        modalTitle="Withdraw"
+        amount={withdrawAmount}
+        setAmount={setWithdrawAmount}
+        ButtonTitle="Withdraw"
         cancelText="Cancel"
       />
     </>

@@ -13,7 +13,7 @@ import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
-import WithdrawModal from "./withdrawModal";
+import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
 
 interface ExploreProps {
@@ -416,21 +416,21 @@ const CryptoWallet = () => {
           ]}
         />
       )}
-     {isSwapModalOpen && (
-  <SwapModal
-    isOpen={isSwapModalOpen}
-    onClose={handleCloseModal}
-    onSubmit={handleSwapSubmit}
-    modalTitle={modalTitle}
-    Amount={figure} // Use 'figure' as the amount
-    setAmount={setFigure} // Use 'setFigure' to update the amount
-    assetOptions={[
-      { value: "USDT", label: "USDT" },
-      { value: "USDC", label: "USDC" },
-      { value: "BNB", label: "BNB" },
-    ]}
-  />
-)}
+      {isSwapModalOpen && (
+        <SwapModal
+          isOpen={isSwapModalOpen}
+          onClose={handleCloseModal}
+          onSubmit={handleSwapSubmit}
+          modalTitle={modalTitle}
+          Amount={figure}
+          setAmount={setFigure}
+          assetOptions={[
+            { value: "USDT", label: "USDT" },
+            { value: "USDC", label: "USDC" },
+            { value: "BNB", label: "BNB" },
+          ]}
+        />
+      )}
     </>
   );
 };
