@@ -12,7 +12,6 @@ import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
-import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/SuccessModal";
 import SelectPaymentMethodModal, {
@@ -54,7 +53,6 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
       sx={{
         display: "flex",
         flexDirection: "row",
-        // width: "95%",
         justifyContent: "space-between",
         marginTop: "10px",
 
@@ -81,8 +79,6 @@ const Topup = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [payBillNO, setPayBillNO] = useState("8578194");
-  const [accountNumber, setAccountNumber] = useState("0712896799");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [orderCreated, setOrderCreated] = useState(false);
   const [wallet, setWallet] = useState("");
@@ -273,6 +269,7 @@ const Topup = () => {
 
   return (
     <DefaultLayout>
+<<<<<<< HEAD
       <AuthRequireWrapper>
         {!orderCreated && (
           <SubPagesWrapper>
@@ -280,6 +277,42 @@ const Topup = () => {
               style={{
                 color: theme.palette.secondary.main,
                 marginTop: "30px",
+=======
+      <Box sx={{ mt: 1 }}>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={resetForm}
+        />
+      </Box>
+      {!orderCreated && (
+        <SubPagesWrapper>
+          <h2
+            style={{
+              color: theme.palette.secondary.main,
+              marginTop: "30px",
+              fontFamily: "Inter",
+              fontWeight: "500",
+              fontSize: "14px",
+            }}
+          >
+            Top up
+          </h2>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "10px",
+              height: "200px",
+              "*": {
+                color: "#415156",
+>>>>>>> 7431425fba7293861297e78d274f05dba8539cb5
                 fontFamily: "Inter",
                 fontWeight: "500",
                 fontSize: "14px",

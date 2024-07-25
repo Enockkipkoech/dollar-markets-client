@@ -50,7 +50,7 @@ export const FlexRowItems = styled(Box)(() => ({
 
 export const FlexColumnItems = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "column",
+  flexDirection: "column", boxSizing: "border-box",
 }));
 
 export const CardButton = styled(Button)(() => ({
