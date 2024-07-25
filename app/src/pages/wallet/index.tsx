@@ -1,7 +1,7 @@
+import React from "react";
 import DefaultLayout from "@/components/layouts";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { Box, Tab, Tabs } from "@mui/material";
-import React from "react";
 import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
 
