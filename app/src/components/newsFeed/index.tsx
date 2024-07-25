@@ -40,7 +40,8 @@ const newsData: NewsProps[] = [
     time: "Jun 12, 2024",
     text: "How To Be Successful: Essential Tips for Success in Life",
     link: "https://www.shopify.com/blog/how-to-become-successful"
-  }
+  },
+
 ];
 
 const NewsFeed = () => {
@@ -57,9 +58,12 @@ const NewsFeed = () => {
           </NewsLabel>
         </NewsBox>
 
-        {loading && <NewsLoader />}
         <JoinCardContainer
-          sx={{ background: "inherit",gap:"40px",justifyContent: "flex-start"}}
+          sx={{
+            background: "inherit",
+            gap: "40px",
+            justifyContent: "flex-start"
+          }}
         >
           <Image src="/cube.png" alt="umbrella" width={125} height={176} />
           <Box>
@@ -71,6 +75,36 @@ const NewsFeed = () => {
             <span className="title">Dollars App</span>
           </Box>
         </JoinCardContainer>
+        {newsData.slice(0, 1).map((blogs, index) => (
+          <BlogsCardContainer
+            key={index}
+            onClick={() => {
+              window.open(blogs.link, "_blank", "noopener,noreferrer");
+            }}
+          >
+            <CategoryTitle>
+              <Image
+                src={blogs.icon}
+                height={15}
+                width={15}
+                alt="moreIcon"
+                style={{ borderRadius: "50%" }}
+              />
+              <span className="author">
+                {blogs.category} {blogs.time}
+              </span>
+            </CategoryTitle>
+            {/* <CardImg>
+              <Image
+                src={blogs.image}
+                alt="blogs img"
+                width={337}
+                height={100}
+              />
+            </CardImg> */}
+            <span className="desc">{blogs.text}</span>
+          </BlogsCardContainer>
+        ))}
         <JoinCardContainer>
           <Box
             sx={{
@@ -193,6 +227,7 @@ const NewsFeed = () => {
             <span className="desc">{news.text}</span>
           </BlogsCardContainer>
         ))}
+        {loading && <NewsLoader />}
 
         {data?.news.map((newsItem, index) => (
           <Link href={newsItem.link} target="__blank">
