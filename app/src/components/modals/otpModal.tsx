@@ -124,6 +124,8 @@ const OtpModal: React.FC<OtpModalProps> = ({
         console.log(urlWithoutQuery);
         router.push(urlWithoutQuery);
       }, 3000);
+
+      window.location.reload();
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"

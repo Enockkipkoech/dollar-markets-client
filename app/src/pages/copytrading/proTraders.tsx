@@ -41,6 +41,7 @@ import toast from "react-hot-toast";
 import { SHILLER_QUERY } from "@/queries/payment";
 import { RandomAvatar } from "react-random-avatars";
 import { IShiller } from "@/queries/copy-trade";
+import { formattedNumber } from "@/utils";
 
 interface TraderData {
   name: string;
@@ -294,7 +295,7 @@ const ProTraders = () => {
                           fontFamily: "DM Sans",
                         }}
                       >
-                        {trader.winRate!}
+                        {formattedNumber(Number(trader.winPercentage! || 0))}%
                       </Box>
                     </GraphRate>
                     <Box>
@@ -314,7 +315,7 @@ const ProTraders = () => {
                             alignItems: "flex-end",
                           }}
                         >
-                          {trader.avgVolume!}
+                          {formattedNumber(Number(trader.avgVolume! || 0))}
                         </Box>
                       </GraphRate>
                     </Box>
@@ -385,7 +386,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          35
+                          {trader.tradeCount!}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -404,7 +405,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            300
+                            {formattedNumber(Number(trader.avgVolume! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -426,7 +427,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            + 54.24
+                            {formattedNumber(Number(trader.pnlWin! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -451,7 +452,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          - 25.36
+                          {formattedNumber(Number(trader.pnlLoss! || 0))}
                         </Box>
                       </GraphRate>
                     </GraphData>
@@ -477,7 +478,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          + 57.14
+                          {formattedNumber(Number(trader.avgProfit! || 0))}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -496,7 +497,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            - 54.24
+                            {formattedNumber(Number(trader.lossCount! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -523,7 +524,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          + 56.73
+                          {formattedNumber(Number(trader.maxProfit! || 0))}
                         </Box>
                       </GraphRate>
 
@@ -548,7 +549,8 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          - 25.36
+                          {/* TODO: to fix */}
+                          {formattedNumber(Number(trader.lossCount! || 0))}
                         </Box>
                       </GraphRate>
                     </GraphData>
@@ -574,7 +576,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          12
+                          {formattedNumber(Number(trader.winCount! || 0))}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -592,7 +594,7 @@ const ProTraders = () => {
                               fontFamily: "DM Sans",
                             }}
                           >
-                            2
+                            {formattedNumber(Number(trader.lossCount! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -620,7 +622,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          37.14
+                          {formattedNumber(Number(trader.winPercentage! || 0))}%
                         </Box>
                       </GraphRate>
                       <Box>
@@ -648,7 +650,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            114.24
+                            {formattedNumber(Number(trader.gross! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -668,7 +670,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            6.5
+                            {formattedNumber(Number(trader.winRate! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
