@@ -12,7 +12,6 @@ import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
-import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/SuccessModal";
 import SelectPaymentMethodModal, {
@@ -52,7 +51,6 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
       sx={{
         display: "flex",
         flexDirection: "row",
-        // width: "95%",
         justifyContent: "space-between",
         marginTop: "10px",
 
@@ -79,8 +77,6 @@ const Topup = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [payBillNO, setPayBillNO] = useState("8578194");
-  const [accountNumber, setAccountNumber] = useState("0712896799");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [orderCreated, setOrderCreated] = useState(false);
   const [wallet, setWallet] = useState("");
@@ -267,6 +263,16 @@ const Topup = () => {
 
   return (
     <DefaultLayout>
+      <Box sx={{ mt: 1 }}>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={resetForm}
+        />
+      </Box>
       {!orderCreated && (
         <SubPagesWrapper>
           <h2
@@ -278,17 +284,9 @@ const Topup = () => {
               fontSize: "14px",
             }}
           >
-            Topup
+            Top up
           </h2>
-          <ArrowBackIcon
-            sx={{
-              color: theme.palette.secondary.main,
-              marginRight: "90%",
-              marginTop: "-20px",
-              cursor: "pointer",
-            }}
-            onClick={resetForm}
-          />
+
           <Box
             sx={{
               display: "flex",

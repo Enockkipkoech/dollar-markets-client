@@ -7,10 +7,13 @@ import QRCodeComponent from "./QRCodeComponent";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { useQuery } from "@apollo/client";
 import { ShareSocial } from 'react-share-social';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useRouter } from "next/router";
 
 const PaymentQR = () => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -33,12 +36,22 @@ const PaymentQR = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
+      <Box sx={{ mt: 1 }}>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={() => router.push("/wallet")}
+        />
+      </Box>
         <Box
           sx={{
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            minHeight: "80vh",
+            minHeight: "70vh",
           }}
         >
           <Box

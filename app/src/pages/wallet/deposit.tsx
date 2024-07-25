@@ -6,6 +6,7 @@ import {
   FormControl,
   styled,
   Typography,
+  useTheme,
 } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
@@ -20,10 +21,10 @@ import {
   LOAD_WALLET_WITH_MPESA,
 } from "@/queries/payment";
 import toast from "react-hot-toast";
-import { useRouter } from "next/router";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
-import { useTheme } from "@emotion/react";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useRouter } from "next/navigation";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -39,7 +40,6 @@ const LoadWallet = () => {
 
   const router = useRouter();
   const { user } = useAuth();
-  console.log("Current User: ", user);
 
   const [
     loadWithMpesa,
@@ -93,10 +93,6 @@ const LoadWallet = () => {
       if (response?.data?.loadFiatWalletWithCard.token) {
         router.push(response?.data?.loadFiatWalletWithCard.token);
       }
-      console.log(
-        "Card Payment Link: ",
-        response?.data?.loadFiatWalletWithCard.token
-      );
     } catch (error) {
       toast.error("Error loading to your wallet. Try again");
     }
@@ -160,12 +156,21 @@ const LoadWallet = () => {
   useEffect(() => {
     if (user) {
       setPhone(user?.phone);
-      console.log("Phone Number: ", phone);
     }
   }, [user]);
 
   return (
     <DefaultLayout>
+      <Box>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={() => router.push("/wallet")}
+        />
+      </Box>
       <AuthRequireWrapper>
         <SubPagesWrapper style={{ height: "75vh" }}>
           <h2
@@ -179,7 +184,7 @@ const LoadWallet = () => {
           >
             Load Wallet
           </h2>
-          <img
+          {/* <img
             src="/right.svg"
             alt="topup"
             width="14px"
@@ -191,7 +196,7 @@ const LoadWallet = () => {
               cursor: "pointer",
             }}
             onClick={() => router.push("/wallet")}
-          />
+          /> */}
           <Box
             sx={{
               display: "flex",
