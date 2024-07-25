@@ -79,8 +79,6 @@ const Topup = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [payBillNO, setPayBillNO] = useState("8578194");
-  const [accountNumber, setAccountNumber] = useState("0712896799");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [orderCreated, setOrderCreated] = useState(false);
   const [wallet, setWallet] = useState("");
@@ -278,7 +276,7 @@ const Topup = () => {
               fontSize: "14px",
             }}
           >
-            Topup
+            Top up
           </h2>
           <ArrowBackIcon
             sx={{
