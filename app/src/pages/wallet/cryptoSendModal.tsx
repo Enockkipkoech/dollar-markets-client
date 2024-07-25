@@ -119,10 +119,11 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   <GraphValues
                     sx={{
                       display: "flex",
-                      justifyContent: "flex-start",
+                      justifyContent: "space-between",
                       mb: 2,
                       mt: 3,
-                      gap: "10px",
+                      // gap: "10px",
+                      width: "100%",
                     }}
                   >
                     <GraphValue>{selectAssetTitle}</GraphValue>
@@ -144,6 +145,8 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                             alignItems: "flex-start",
                             background: "#232329",
                             fontFamily: "DM Sans",
+                            width: "100%",
+                            padding: "10px 5rem"
                           }}
                         >
                           {assetOptions.map((option) => (
@@ -164,7 +167,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                       paddingLeft: "3px",
                     }}
                   >
-                    {modalTitle}
+                    {AddressLabel}
                   </label>
 
                   <Box
