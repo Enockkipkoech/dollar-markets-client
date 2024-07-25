@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
-import WithdrawModal from "./withdrawModal";
+import WithdrawModal from "./cryptoSendModal";
 import DefaultLayout from "@/components/layouts";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
@@ -10,6 +10,8 @@ import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useQuery } from "@apollo/client";
 import Image from "next/image";
 import { formattedNumber } from "@/utils";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useRouter } from "next/router";
 
 const Withdraw = () => {
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
@@ -17,6 +19,7 @@ const Withdraw = () => {
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
   const theme = useTheme();
+  const router = useRouter();
 
   const {
     loading: walletLoading,
@@ -42,6 +45,16 @@ const Withdraw = () => {
   return (
     <>
       <DefaultLayout>
+      <Box sx={{ mt: 1 }}>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={() => router.push("/wallet")}
+        />
+      </Box>
         <Box>
           <Box>
             <CardContainer

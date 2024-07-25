@@ -12,7 +12,6 @@ import DefaultLayout from "@/components/layouts";
 import InputLabel from "@mui/material/InputLabel";
 import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
-import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/SuccessModal";
 import SelectPaymentMethodModal, {
@@ -32,8 +31,6 @@ import OrderCreatedModal, { orderDataProps } from "./orderCreated";
 import { isAddress } from "ethers";
 import OtpModal from "@/components/modals/otpModal";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { useAuth } from "@/context/AuthProvider";
 
 const BtnStyles = {
   ":hover": { background: "#0063F5" },
@@ -54,7 +51,6 @@ const YouWillReceive = ({ usdt }: { usdt: number }) => {
       sx={{
         display: "flex",
         flexDirection: "row",
-        // width: "95%",
         justifyContent: "space-between",
         marginTop: "10px",
 
@@ -81,8 +77,6 @@ const Topup = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [depositAmount, setDepositAmount] = useState("");
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [payBillNO, setPayBillNO] = useState("8578194");
-  const [accountNumber, setAccountNumber] = useState("0712896799");
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [orderCreated, setOrderCreated] = useState(false);
   const [wallet, setWallet] = useState("");
@@ -101,7 +95,6 @@ const Topup = () => {
     paymentUrl: "",
   });
 
-  const context = useAuth();
   const [otpOpen, setOtpOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
@@ -248,9 +241,6 @@ const Topup = () => {
   };
 
   useEffect(() => {
-    if (context) {
-      setWallet(context?.user?.pkAddress!);
-    }
     const interval = setInterval(() => {
       if (adId) {
         refetchSingleAd();
@@ -273,222 +263,220 @@ const Topup = () => {
 
   return (
     <DefaultLayout>
-      <AuthRequireWrapper>
-        {!orderCreated && (
-          <SubPagesWrapper>
-            <h2
-              style={{
-                color: theme.palette.secondary.main,
-                marginTop: "30px",
+      <Box sx={{ mt: 1 }}>
+        <ArrowBackIcon
+          sx={{
+            color: theme.palette.secondary.main,
+            marginRight: "90%",
+            cursor: "pointer",
+          }}
+          onClick={resetForm}
+        />
+      </Box>
+      {!orderCreated && (
+        <SubPagesWrapper>
+          <h2
+            style={{
+              color: theme.palette.secondary.main,
+              marginTop: "30px",
+              fontFamily: "Inter",
+              fontWeight: "500",
+              fontSize: "14px",
+            }}
+          >
+            Top up
+          </h2>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "10px",
+              height: "200px",
+              "*": {
+                color: "#415156",
                 fontFamily: "Inter",
-                fontWeight: "500",
-                fontSize: "14px",
-              }}
-            >
-              Topup
-            </h2>
-            <ArrowBackIcon
-              sx={{
-                color: theme.palette.secondary.main,
-                marginRight: "90%",
-                marginTop: "-20px",
-                cursor: "pointer",
-              }}
-              onClick={resetForm}
+              },
+              input: {
+                border: "none",
+                width: "100%",
+                textAlign: "center",
+                background: "inherit",
+                outline: "none",
+                fontSize: "22px",
+                fontWeight: "700",
+              },
+              label: {
+                fontSize: "10px",
+                fontWeight: "400",
+              },
+            }}
+          >
+            <input
+              type="number"
+              placeholder="0.00"
+              value={depositAmount}
+              onChange={handleInputChange}
             />
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "10px",
-                height: "200px",
-                "*": {
+            <label>Amount(Kes)</label>
+          </Box>
+
+          <FormControl
+            style={{
+              width: "100%",
+              padding: "18px 10px 18px 10px",
+              justifyContent: "space-between",
+              display: "flex",
+              alignItems: "center",
+              border: "1px solid #00000013",
+              marginBottom: "0px",
+              boxShadow: "0px 2px 4px 0px #00000013",
+              borderRadius: "5px",
+            }}
+            onClick={toggleSelectModal}
+          >
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <InputLabel
+                style={{
+                  fontFamily: "Montserrat",
+                  fontSize: "12px",
+                  fontWeight: "600",
                   color: "#415156",
-                  fontFamily: "Inter",
-                },
-                input: {
-                  border: "none",
-                  width: "100%",
-                  textAlign: "center",
-                  background: "inherit",
-                  outline: "none",
-                  fontSize: "22px",
-                  fontWeight: "700",
-                },
-                label: {
-                  fontSize: "10px",
-                  fontWeight: "400",
-                },
-              }}
-            >
-              <input
-                type="number"
-                placeholder="0.00"
-                value={depositAmount}
-                onChange={handleInputChange}
-              />
-              <label>Amount(Kes)</label>
+                }}
+              >
+                {selectedPaymentMethod === ""
+                  ? "Payment Method"
+                  : selectedPaymentMethod === "mpesa"
+                  ? "MPESA"
+                  : "Card"}
+              </InputLabel>
             </Box>
-
-            <FormControl
-              style={{
-                width: "100%",
-                padding: "18px 10px 18px 10px",
-                justifyContent: "space-between",
-                display: "flex",
-                alignItems: "center",
-                border: "1px solid #00000013",
-                marginBottom: "0px",
-                boxShadow: "0px 2px 4px 0px #00000013",
-                borderRadius: "5px",
-              }}
-              onClick={toggleSelectModal}
-            >
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <InputLabel
-                  style={{
-                    fontFamily: "Montserrat",
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    color: "#415156",
-                  }}
-                >
-                  {selectedPaymentMethod === ""
-                    ? "Payment Method"
-                    : selectedPaymentMethod === "mpesa"
-                    ? "MPESA"
-                    : "Card"}
-                </InputLabel>
-              </Box>
-              <Box sx={{ display: "flex", marginLeft: "90%" }}>
-                <img src="/arrow.svg" alt="mpesa" width="15px" height="15px" />
-              </Box>
-            </FormControl>
-
-            {isSelectModalOpen && (
-              <SelectPaymentMethodModal
-                onClose={() => setIsSelectModalOpen(false)}
-                handlePaymentChange={handlePaymentChange}
-                paymentMethods={paymentMethods}
-                setPaymentMethodId={setPaymentMethodId}
-              />
-            )}
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                width: "100%",
-                mt: "30px",
-              }}
-            >
-              <>
-                <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
-                  <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
-                    <h1
-                      style={{
-                        fontFamily: "Roboto",
-                        fontSize: "10px",
-                        fontWeight: "300",
-                        color: "#6C6C6C",
-                      }}
-                    >
-                      Wallet Address
-                    </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter"
-                      value={wallet}
-                      onChange={(e) => {
-                        setWallet(e.target.value);
-                      }}
-                      style={{
-                        fontFamily: "Roboto",
-                        fontSize: "12px",
-                        fontWeight: "400",
-                        color: "#415156",
-                      }}
-                    />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-                <YouWillReceive usdt={usdtEquivalent} />
-              </>
-
-              {selectedPaymentMethod && (
-                <TermsContainer>
-                  <TermsHeader>TERMS</TermsHeader>
-                  <ul>
-                    <li>{SingleAd?.ad?.terms}</li>
-                  </ul>
-                  {decoded?.id ? (
-                    <BlueButton
-                      sx={{
-                        ...BtnStyles,
-                        background: theme.palette.secondary.main,
-                        color: `${theme.palette.textDisabled.default} !important`,
-                        ":disabled": {
-                          color: theme.palette.textDisabled.default,
-                        },
-                        ":hover": {
-                          background: theme.palette.secondary.main,
-                        },
-                      }}
-                      onClick={() => handleCreateTx()}
-                      disabled={Number(depositAmount) <= 0}
-                    >
-                      {isLoading ? (
-                        <CircularProgress
-                          sx={{
-                            color: theme.palette.textDisabled.default,
-                            width: "20px",
-                          }}
-                        />
-                      ) : (
-                        "BUY USDT"
-                      )}
-                    </BlueButton>
-                  ) : (
-                    <BlueButton sx={BtnStyles} onClick={toggleOtpDrawer(true)}>
-                      Login to proceed
-                    </BlueButton>
-                  )}
-                </TermsContainer>
-              )}
+            <Box sx={{ display: "flex", marginLeft: "90%" }}>
+              <img src="/arrow.svg" alt="mpesa" width="15px" height="15px" />
             </Box>
-            <OtpModal
-              isOtpModalOpen={otpOpen}
-              onClose={toggleOtpDrawer(false)}
-              onOpen={toggleOtpDrawer(true)}
-              phoneNumber={phoneNumber}
-              setPhoneNumber={setPhoneNumber}
-              OtpValue={OtpValue}
-              setOtpValue={setOtpValue}
-              ButtonTitle="Continue"
+          </FormControl>
+
+          {isSelectModalOpen && (
+            <SelectPaymentMethodModal
+              onClose={() => setIsSelectModalOpen(false)}
+              handlePaymentChange={handlePaymentChange}
+              paymentMethods={paymentMethods}
+              setPaymentMethodId={setPaymentMethodId}
             />
-          </SubPagesWrapper>
-        )}
-        {orderCreated && (
-          <OrderCreatedModal
-            onClose={() => setOrderCreated(false)}
-            orderData={orderData}
-            notifySender={notifySender}
-          />
-        )}
+          )}
 
-        {isSuccessModalOpen && (
-          <SuccessModal
-            onClose={() => setIsSuccessModalOpen(false)}
-            TxId={"48isojdj4tr8"}
-            successMessage={
-              "Deposit Kes. " +
-              numberWithCommas(depositAmount) +
-              " to your wallet account success."
-            }
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+              mt: "30px",
+            }}
+          >
+            <>
+              <FieldBoxWithAButton sx={{ mb: "10px", marginTop: "0px" }}>
+                <FlexColumnItems sx={{ gap: "5px", width: "100%" }}>
+                  <h1
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "10px",
+                      fontWeight: "300",
+                      color: "#6C6C6C",
+                    }}
+                  >
+                    Wallet Address
+                  </h1>
+                  <input
+                    type="text"
+                    placeholder="Enter"
+                    value={wallet}
+                    onChange={(e) => setWallet(e.target.value)}
+                    style={{
+                      fontFamily: "Roboto",
+                      fontSize: "12px",
+                      fontWeight: "400",
+                      color: "#415156",
+                    }}
+                  />
+                </FlexColumnItems>
+              </FieldBoxWithAButton>
+              <YouWillReceive usdt={usdtEquivalent} />
+            </>
+
+            {selectedPaymentMethod && (
+              <TermsContainer>
+                <TermsHeader>TERMS</TermsHeader>
+                <ul>
+                  <li>{SingleAd?.ad?.terms}</li>
+                </ul>
+                {decoded?.id ? (
+                  <BlueButton
+                    sx={{
+                      ...BtnStyles,
+                      background: theme.palette.secondary.main,
+                      color: `${theme.palette.textDisabled.default} !important`,
+                      ":disabled": {
+                        color: theme.palette.textDisabled.default,
+                      },
+                      ":hover": {
+                        background: theme.palette.secondary.main,
+                      },
+                    }}
+                    onClick={() => handleCreateTx()}
+                    disabled={Number(depositAmount) <= 0}
+                  >
+                    {isLoading ? (
+                      <CircularProgress
+                        sx={{
+                          color: theme.palette.textDisabled.default,
+                          width: "20px",
+                        }}
+                      />
+                    ) : (
+                      "BUY USDT"
+                    )}
+                  </BlueButton>
+                ) : (
+                  <BlueButton sx={BtnStyles} onClick={toggleOtpDrawer(true)}>
+                    Login to proceed
+                  </BlueButton>
+                )}
+              </TermsContainer>
+            )}
+          </Box>
+          <OtpModal
+            isOtpModalOpen={otpOpen}
+            onClose={toggleOtpDrawer(false)}
+            onOpen={toggleOtpDrawer(true)}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            OtpValue={OtpValue}
+            setOtpValue={setOtpValue}
+            ButtonTitle="Continue"
           />
-        )}
-      </AuthRequireWrapper>
+        </SubPagesWrapper>
+      )}
+      {orderCreated && (
+        <OrderCreatedModal
+          onClose={() => setOrderCreated(false)}
+          orderData={orderData}
+          notifySender={notifySender}
+        />
+      )}
+
+      {isSuccessModalOpen && (
+        <SuccessModal
+          onClose={() => setIsSuccessModalOpen(false)}
+          TxId={"48isojdj4tr8"}
+          successMessage={
+            "Deposit Kes. " +
+            numberWithCommas(depositAmount) +
+            " to your wallet account success."
+          }
+        />
+      )}
     </DefaultLayout>
   );
 };
