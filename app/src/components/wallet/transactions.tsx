@@ -43,6 +43,21 @@ const TransactionsTable = ({
     }
   };
 
+  const getTextColor = (status) => {
+    switch (status) {
+      case "Pending":
+        return "black";
+      case "Completed":
+        return "black";
+      case "Failed":
+        return "lightcoral";
+      case "Cancelled":
+        return "lightgray";
+      default:
+        return "white";
+    }
+  };
+
   // TODO: handle pagination
   return (
     <TableContainer
@@ -97,6 +112,7 @@ const TransactionsTable = ({
                     sx={{
                       backgroundColor: getStatusColor(transaction.status),
                       padding: "2px",
+                      color: getTextColor(transaction.status),
                       borderRadius: "5px",
                       textAlign: "center",
                       fontFamily: "Montserrat",

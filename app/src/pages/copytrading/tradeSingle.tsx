@@ -24,6 +24,7 @@ import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
 import { RandomAvatar } from "react-random-avatars";
+import { formattedNumber } from "@/utils";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -32,7 +33,7 @@ const TraderSingle = () => {
   const [selectedItem, setSelectedItem] = useState("1");
   const [type, setType] = useState("crypto");
   const [selectLeverage, setLeverage] = useState("1");
-  const [selectLock, setLock] = useState("21");
+  const [selectLock, setLock] = useState("2");
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -226,7 +227,7 @@ const TraderSingle = () => {
                   fontFamily: "DM Sans",
                 }}
               >
-                77,634.00 USD
+                {formattedNumber(traderData?.avgVolume)}
               </Box>
             </FlexRowItems>
           </Box>
@@ -298,36 +299,6 @@ const TraderSingle = () => {
               <GraphRate>
                 <GraphValues>
                   <GraphValue>Gain/Loss</GraphValue>
-                  <FlexColumnItems>
-                    <select
-                      id="select-items"
-                      value={selectLeverage}
-                      onChange={handleLeverageChange}
-                      style={{
-                        fontSize: "12px",
-                        borderRadius: "4px",
-                        border: "none",
-                        marginTop: "2px",
-                        color: "#575B66",
-                        lineHeight: "14px",
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "flex-start",
-                        background: "#232329",
-                        fontFamily: "DM Sans",
-                      }}
-                    >
-                      <option value="1" disabled id="options">
-                        Trade 1 of 1
-                      </option>
-                      <option value="3" id="options">
-                        5
-                      </option>
-                      <option value="5X" id="options">
-                        5X
-                      </option>
-                    </select>
-                  </FlexColumnItems>
                 </GraphValues>
                 <Box
                   sx={{
@@ -338,7 +309,7 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  +1,200(46.5%)
+                  {formattedNumber(traderData?.gross)}
                 </Box>
               </GraphRate>
 
@@ -363,7 +334,7 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  87%
+                  {formattedNumber(traderData?.winPercentage)}%
                 </span>
               </FlexColumnItems>
             </FlexRowItems>
@@ -472,9 +443,13 @@ const TraderSingle = () => {
                   <option
                     value="1"
                     className="coming-soon"
+                    disabled={true}
                     style={{ position: "relative" }}
                   >
-                    1 Day
+                    1 Day Coming Soon
+                  </option>
+                  <option value="2" id="options">
+                    2 Days
                   </option>
                   <option value="5" id="options">
                     5 Days
@@ -485,9 +460,10 @@ const TraderSingle = () => {
                   <option
                     value="30"
                     className="coming-soon"
+                    disabled={true}
                     style={{ position: "relative" }}
                   >
-                    30 Days
+                    30 Days Coming Soon
                   </option>
                 </select>
               </FlexColumnItems>
