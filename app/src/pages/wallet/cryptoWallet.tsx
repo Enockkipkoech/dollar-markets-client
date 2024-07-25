@@ -106,7 +106,7 @@ const CryptoWallet = () => {
       setTokens(wallet.myCryptoWallet);
       wallet.myCryptoWallet.map((item: any) => {
         {
-          balance += Number(item.balance);
+          balance += Number(item.amountInUsd);
         }
       });
       setBalance(balance);
@@ -387,7 +387,7 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    ${formattedNumber(item.balance)}
+                    ${formattedNumber(item.amountInUsd)}
                   </Typography>
                 </Box>
               </Box>
