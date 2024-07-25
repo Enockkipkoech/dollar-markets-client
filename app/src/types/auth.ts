@@ -10,6 +10,7 @@ export interface User {
   photo: string;
   updatedAt: string;
   isActive: boolean;
+  pkAddress: string;
   Subscription: [
     {
       id: string;
