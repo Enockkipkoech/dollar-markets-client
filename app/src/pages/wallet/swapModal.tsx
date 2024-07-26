@@ -9,7 +9,7 @@ import { Box, ClickAwayListener, useTheme } from "@mui/material";
 interface SwapModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit?: () => void;
+  onSubmit?: (tokenIn: string, tokenOut: string, amountIn: string) => void;
   modalTitle?: string;
   Amount?: string;
   setAmount: React.Dispatch<React.SetStateAction<string>>;
@@ -42,11 +42,15 @@ const SwapModal: React.FC<SwapModalProps> = ({
   const handleAssetInChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setAssetIn(event.target.value);
   };
-
-  const handleAssetOutChange = (
-    event: React.ChangeEvent<HTMLSelectElement>
-  ) => {
+  
+  const handleAssetOutChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setAssetOut(event.target.value);
+  };
+
+  const handleSubmit = () => {
+    if (onSubmit) {
+      onSubmit(selectAssetIn, selectAssetOut, Amount || "");
+    }
   };
 
   return (
@@ -213,7 +217,9 @@ const SwapModal: React.FC<SwapModalProps> = ({
                     <CustomTextField
                       placeholder="87000.00"
                       value={Amount}
-                      onChange={(e) => setAmount(e.target.value)}
+                      onChange={(e) => {
+                        setAmount(e.target.value);
+                      }}
                       type="number"
                       sx={{
                         ".MuiInputBase-root": {
@@ -235,7 +241,7 @@ const SwapModal: React.FC<SwapModalProps> = ({
               </Box>
 
               <BlueButton
-                onClick={onSubmit}
+                 onClick={handleSubmit}
                 sx={{
                   margin: "30px 0 5px 0",
                   color: "#000",
