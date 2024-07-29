@@ -8,7 +8,7 @@ import Cookies from "js-cookie";
 import { WhiteButton } from "@/styles/Buttons";
 import { useRouter } from "next/router";
 
-function AuthCard({title}: {title: string}) {
+function AuthCard({ title }: { title: string }) {
   const [open, setOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
@@ -22,9 +22,9 @@ function AuthCard({title}: {title: string}) {
 
   useEffect(() => {
     console.log(query); // Log query parameters to the console
-  if(query?.action == "login"){
-    toggleDrawer(true)();
-  }
+    if (query?.action == "login") {
+      toggleDrawer(true)();
+    }
   }, [query]);
 
   return (
@@ -40,9 +40,7 @@ function AuthCard({title}: {title: string}) {
         ButtonTitle="Continue"
       />
       {is_authenticated ? (
-        <>
-          {" "}
-        </>
+        <> </>
       ) : (
         <>
           {" "}
@@ -55,7 +53,7 @@ function AuthCard({title}: {title: string}) {
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
               backgroundPosition: "center",
-              mb:2,
+              mb: 2,
             }}
           >
             <CardWhiteTypo>Welcome,</CardWhiteTypo>
@@ -68,8 +66,10 @@ function AuthCard({title}: {title: string}) {
               }}
             >
               <WhiteButton
-                onClick={toggleDrawer(true)}
-                sx={{ width: "auto", ":hover": {background: "#D6FC3E",}}}
+                onClick={() => {
+                  router.push("/auth");
+                }}
+                sx={{ width: "auto", ":hover": { background: "#D6FC3E" } }}
               >
                 Log In / Sign Up
               </WhiteButton>

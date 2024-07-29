@@ -41,7 +41,7 @@ const DropDown = () => {
         </>
       ) : (
         <>
-          <Button sx={{ p: 0 }} onClick={() => router.push("/")}>
+          <Button sx={{ p: 0 }} onClick={() => router.push("/auth")}>
             Sign In
           </Button>
         </>
