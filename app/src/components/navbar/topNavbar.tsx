@@ -58,7 +58,7 @@ const TopNavbar = () => {
           <Image
             src="/nav/menu.svg"
             alt="menu icon"
-            width={20}
+            width={15}
             height={20}
             onClick={handleOpen}
             style={{ cursor: "pointer" }}
