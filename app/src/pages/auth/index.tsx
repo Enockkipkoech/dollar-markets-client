@@ -23,8 +23,6 @@ import { BlueButton } from "@/styles/Buttons";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
-  const [open, setOpen] = useState(false);
-  const handleClose = () => setOpen(false);
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
@@ -79,6 +77,22 @@ function AuthUser() {
     }
   };
 
+  const handleResendCode = async () => {
+    try {
+      const response = await authUser({
+        variables: { data: { phone: phoneNumber } },
+      });
+      const notify = () =>
+        toast.success(
+          response.data.authUser.msg ||
+            "An OTP has been sent again. Please check your phone."
+        );
+      notify();
+    } catch (error) {
+      toast.error("Failed to resend OTP. Please try again later.");
+    }
+  };
+
   const handleAuthVerifyOTP = async () => {
     try {
       const response = await authVerifyOtp({
@@ -98,7 +112,6 @@ function AuthUser() {
       setTimeout(() => {
         // onClose();
         const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log(urlWithoutQuery);
         router.push(urlWithoutQuery);
       }, 3000);
 
@@ -118,6 +131,13 @@ function AuthUser() {
     if (e.key === "Enter") {
       handleAuthUser();
     }
+  };
+
+   const handleClose = () => {
+    setPhoneNumber("");
+    setOtpValue("");
+    setIsOtpSent(false);
+    router.push("/");
   };
 
   const handlePasteOtp = async () => {
@@ -293,13 +313,14 @@ function AuthUser() {
                 fontWeight: 400,
                 fontSize: "14px",
               }}
+              onClick={handleResendCode} 
             >
              &#xa0; Resend
             </Typography>
           </StaterTag>
           <BlueButton
             sx={{
-              margin: "30px 0 5px 0",
+              margin: "20px 0",
               color: "#000",
               background: theme.palette.secondary.main,
               ":hover": {
@@ -323,7 +344,7 @@ function AuthUser() {
               color: "#575B66",
               fontFamily: "DM Sans",
             }}
-            // onClick={onClose}
+            onClick={handleClose}
           >
            Cancel
           </BlueButton>
