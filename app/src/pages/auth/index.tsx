@@ -177,7 +177,7 @@ function AuthUser() {
   };
 
   return (
-    <AuthLayout pageTitle="Auth User">
+    <AuthLayout pageTitle="Auth | Dollar App Access">
       <Box
         sx={{
           display: "flex",
