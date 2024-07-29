@@ -1,8 +1,8 @@
+import React from "react";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
 import { Box, ClickAwayListener, useTheme } from "@mui/material";
-import React from "react";
 
 interface WIthdrawFiatModalProps {
   isOpen: boolean;

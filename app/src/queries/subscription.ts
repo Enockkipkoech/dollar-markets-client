@@ -70,15 +70,3 @@ query Category($where: CategoryWhereUniqueInput) {
   }
 }
 `
-
-// query Query {
-//   categories {
-//     id
-//     name
-//     posts {
-//       title
-//       author
-//       content
-//     }
-//   }
-// }
