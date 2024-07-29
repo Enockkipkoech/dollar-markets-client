@@ -18,7 +18,6 @@ import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
 import toast from "react-hot-toast";
 import Cookies from "js-cookie";
 import { CharacterInput } from "@/styles/Inputs";
-import { MiniTypo } from "@/styles/Typos";
 import { BlueButton } from "@/styles/Buttons";
 
 function AuthUser() {
@@ -57,16 +56,30 @@ function AuthUser() {
       const response = await authUser({
         variables: { data: { phone: phoneNumber } },
       });
-      const notify = () =>
-        toast.success(
-          response.data.authUser.msg ||
-            "An OTP has been sent. Proceed to verify your account."
-        );
-      notify();
-      setIsOtpSent(true);
-      setTimeout(() => {
-        handleClose();
-      }, 3000);
+
+      if (response.data.authUser.token) {
+        const notify = () => toast.success("Successful login. Redirecting...");
+        notify();
+        Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+        const urlWithoutQuery = router.asPath.split("?")[0];
+        console.log("URL: ", urlWithoutQuery);
+        if (urlWithoutQuery === "/auth") {
+          router.push("/");
+          return;
+        } else {
+          router.push(urlWithoutQuery);
+          window.location.reload();
+          return;
+        }
+      } else {
+        const notify = () =>
+          toast.success(
+            response.data.authUser.msg ||
+              "An OTP has been sent. Proceed to verify your account."
+          );
+        notify();
+        setIsOtpSent(true);
+      }
     } catch (error) {
       const notify = () =>
         toast.error(
@@ -109,11 +122,16 @@ function AuthUser() {
         );
       notify();
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
-      setTimeout(() => {
-        // onClose();
-        const urlWithoutQuery = router.asPath.split("?")[0];
+      const urlWithoutQuery = router.asPath.split("?")[0];
+
+      console.log("URL: ", urlWithoutQuery);
+
+      if (urlWithoutQuery === "/auth") {
+        router.push("/");
+        return;
+      } else {
         router.push(urlWithoutQuery);
-      }, 3000);
+      }
 
       window.location.reload();
     } catch (error) {
@@ -133,7 +151,7 @@ function AuthUser() {
     }
   };
 
-   const handleClose = () => {
+  const handleClose = () => {
     setPhoneNumber("");
     setOtpValue("");
     setIsOtpSent(false);
@@ -159,7 +177,7 @@ function AuthUser() {
   };
 
   return (
-    <AuthLayout pageTitle="Auth User">
+    <AuthLayout pageTitle="Auth | Dollar App Access">
       <Box
         sx={{
           display: "flex",
@@ -179,7 +197,7 @@ function AuthUser() {
             paddingBottom: "4rem",
           }}
         >
-          <Image src="/Logo.svg" height={150} width={150} alt="logo" />
+          <Image src="/Logo.svg" height={90} width={90} alt="logo" />
         </Box>
         <StaterTitle variant="h4">Get Started</StaterTitle>
         <StaterTag>Onboard to Earn</StaterTag>
@@ -299,12 +317,13 @@ function AuthUser() {
               color: "#706F6F",
               textAlign: "left",
               maxWidth: "100%",
+              fontWeight: 400,
               fontFamily: "DM Sans",
               display: "flex",
               alignItems: "center",
             }}
           >
-            Didn&apos;t receive code?{" "}
+            Didn&apos;t receive code ?{" "}
             <Typography
               sx={{
                 color: "#0063F5",
@@ -312,10 +331,14 @@ function AuthUser() {
                 cursor: "pointer",
                 fontWeight: 400,
                 fontSize: "14px",
+
+                "&:hover": {
+                  color: "#0063F5",
+                },
               }}
-              onClick={handleResendCode} 
+              onClick={handleResendCode}
             >
-             &#xa0; Resend
+              &#xa0; Resend
             </Typography>
           </StaterTag>
           <BlueButton
@@ -336,17 +359,6 @@ function AuthUser() {
             ) : (
               <>Continue</>
             )}
-          </BlueButton>
-          <BlueButton
-            sx={{
-              background: "transparent",
-              fontWeight: "400",
-              color: "#575B66",
-              fontFamily: "DM Sans",
-            }}
-            onClick={handleClose}
-          >
-           Cancel
           </BlueButton>
         </Box>
       </Box>
