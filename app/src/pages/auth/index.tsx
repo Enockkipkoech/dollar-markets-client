@@ -202,9 +202,10 @@ function AuthUser() {
           }}
         >
           <Image src="/Logo.svg" height={90} width={90} alt="logo" />
+          
         </Box>
         <StaterTitle variant="h4">Get Started</StaterTitle>
-        <StaterTag>Onboard to Earn</StaterTag>
+        {/* <StaterTag>Onboard to Earn</StaterTag> */}
         <Box sx={{ mt: 3 }}>
           <StaterTag
             sx={{
