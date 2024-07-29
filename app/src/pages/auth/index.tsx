@@ -1,24 +1,333 @@
-import DefaultLayout from "@/components/layouts";
-import { Box, Typography } from "@mui/material";
-import React from "react";
+import React, { ChangeEvent, KeyboardEvent, useRef, useState } from "react";
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Container,
+  InputAdornment,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { useRouter } from "next/router";
 import AuthLayout from "@/components/layouts/AuthLayout";
+import { StaterTag, StaterTitle } from "@/styles/auth-styles";
+import Image from "next/image";
+import { CustomTextField } from "@/components/textFields/textFields";
+import { useMutation } from "@apollo/client";
+import { AUTH_USER_QUERY, AUTH_VERIFY_QUERY } from "@/queries/auth";
+import toast from "react-hot-toast";
+import Cookies from "js-cookie";
+import { CharacterInput } from "@/styles/Inputs";
+import { MiniTypo } from "@/styles/Typos";
+import { BlueButton } from "@/styles/Buttons";
 
 function AuthUser() {
+  const [isOtpSent, setIsOtpSent] = useState(false);
+  const [open, setOpen] = useState(false);
+  const handleClose = () => setOpen(false);
+  const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [OtpValue, setOtpValue] = useState("");
+
   const router = useRouter();
+  const theme = useTheme();
+
+  const [authUser, { loading: authUserLoading, error: authUserError }] =
+    useMutation(AUTH_USER_QUERY);
+
+  const [
+    authVerifyOtp,
+    { loading: authVerifyOtpLoading, error: authVerifyError },
+  ] = useMutation(AUTH_VERIFY_QUERY);
+
+  const handleChange = async (index: number, newValue: string) => {
+    if (newValue.length > 1) return;
+
+    const newValueArray = [...OtpValue.split("")];
+    newValueArray[index] = newValue;
+
+    const updatedOtpValue = newValueArray.join("");
+    setOtpValue(updatedOtpValue);
+
+    if (newValue && index < inputRefs.current.length - 1) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleAuthUser = async () => {
+    try {
+      const response = await authUser({
+        variables: { data: { phone: phoneNumber } },
+      });
+      const notify = () =>
+        toast.success(
+          response.data.authUser.msg ||
+            "An OTP has been sent. Proceed to verify your account."
+        );
+      notify();
+      setIsOtpSent(true);
+      setTimeout(() => {
+        handleClose();
+      }, 3000);
+    } catch (error) {
+      const notify = () =>
+        toast.error(
+          authUserError?.message! || "An error occured, Please try again later"
+        );
+      setIsOtpSent(false);
+      notify();
+    }
+  };
+
+  const handleAuthVerifyOTP = async () => {
+    try {
+      const response = await authVerifyOtp({
+        variables: {
+          where: {
+            token: OtpValue,
+          },
+        },
+      });
+      response.data;
+      const notify = () =>
+        toast.success(
+          response.data.authVerify.msg || "Otp Verified Successfully."
+        );
+      notify();
+      Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+      setTimeout(() => {
+        // onClose();
+        const urlWithoutQuery = router.asPath.split("?")[0];
+        console.log(urlWithoutQuery);
+        router.push(urlWithoutQuery);
+      }, 3000);
+
+      window.location.reload();
+    } catch (error) {
+      toast.error(
+        authVerifyError?.message! || "An error occured, Please try again later"
+      );
+    }
+  };
+
+  const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setPhoneNumber(e.target.value);
+  };
+
+  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleAuthUser();
+    }
+  };
+
+  const handlePasteOtp = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text.length === 6 && /^\d+$/.test(text)) {
+        setOtpValue(text);
+        text.split("").forEach((char: any, index: any) => {
+          if (inputRefs.current[index]) {
+            inputRefs.current[index].value = char;
+          }
+        });
+      } else {
+        toast.error("Invalid OTP format");
+      }
+    } catch (error) {
+      toast.error("Failed to read clipboard content");
+    }
+  };
+
   return (
     <AuthLayout pageTitle="Auth User">
-      <Box sx={
-        {
+      <Box
+        sx={{
           display: "flex",
           flexDirection: "column",
           alignItems: "left",
           height: "100%",
           padding: "20px 15px 0 15px",
           position: "relative",
-        }
-      }>
-        <Typography variant="h4">Get Started</Typography>
+          marginTop: "5rem",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignContent: "center",
+            paddingBottom: "4rem",
+          }}
+        >
+          <Image src="/Logo.svg" height={150} width={150} alt="logo" />
+        </Box>
+        <StaterTitle variant="h4">Get Started</StaterTitle>
+        <StaterTag>Onboard to Earn</StaterTag>
+        <Box sx={{ mt: 3 }}>
+          <StaterTag
+            sx={{
+              paddingBottom: "10px",
+            }}
+          >
+            Phone Number
+          </StaterTag>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              height: "55px",
+              marginBottom: "1.5rem",
+            }}
+          >
+            <CustomTextField
+              placeholder="+254 725 123 456"
+              value={phoneNumber}
+              InputProps={{
+                inputProps: { min: 0 },
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Button
+                      sx={{
+                        background: "#232329",
+                        fontWeight: "400",
+                        borderRadius: "4px",
+                        textTransform: "capitalize",
+                        color: "#415156",
+                        fontSize: "12px",
+                        fontFamily: "DM Sans",
+                        height: "36px",
+                        padding: "0 1.76rem",
+                      }}
+                      onClick={() => handleAuthUser()}
+                    >
+                      Enter
+                    </Button>
+                  </InputAdornment>
+                ),
+              }}
+              onChange={handlePhoneNumberChange}
+              onKeyPress={handlePhoneNumberKeyPress}
+              onWheel={(e: any) => e.target.blur()}
+              type="number"
+              sx={{
+                ".MuiInputBase-root": {
+                  height: "calc(100% + 1px) !important",
+                },
+                "& input::placeholder": {
+                  fontFamily: "DM Sans",
+                },
+                "& input": {
+                  fontFamily: "DM Sans",
+                },
+                fontFamily: "DM Sans",
+                width: "100%",
+              }}
+            />
+          </Box>
+          {isOtpSent ? (
+            <>
+              <StaterTag
+                style={{
+                  marginTop: "30px",
+                  color: theme.palette.subTextColor.default,
+                  fontFamily: "DM Sans",
+                  paddingBottom: "10px",
+                }}
+              >
+                We&apos;ve sent a OTP to your number.
+              </StaterTag>
+              <Box
+                sx={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
+                }}
+              >
+                {[...Array(6)].map((_, index) => (
+                  <CharacterInput
+                    onWheel={(e: any) => e.target.blur()}
+                    placeholder="_"
+                    key={index}
+                    type="number"
+                    value={OtpValue[index] || ""}
+                    onChange={(e: any) => {
+                      handleChange(index, e.target.value);
+                    }}
+                    ref={(el) => {
+                      inputRefs.current[index] = el;
+                    }}
+                    maxLength={1}
+                  />
+                ))}
+              </Box>
+              <StaterTag
+                onClick={handlePasteOtp}
+                sx={{ mt: 2, mb: 2, fontFamily: "DM Sans" }}
+              >
+                Paste OTP
+              </StaterTag>
+            </>
+          ) : (
+            <>
+              <Container
+                sx={{ width: "100%", minHeight: "2.0rem" }}
+              ></Container>
+            </>
+          )}
+          <StaterTag
+            sx={{
+              color: "#706F6F",
+              textAlign: "left",
+              maxWidth: "100%",
+              fontFamily: "DM Sans",
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            Didn&apos;t receive code?{" "}
+            <Typography
+              sx={{
+                color: "#0063F5",
+                fontFamily: "DM Sans",
+                cursor: "pointer",
+                fontWeight: 400,
+                fontSize: "14px",
+              }}
+            >
+             &#xa0; Resend
+            </Typography>
+          </StaterTag>
+          <BlueButton
+            sx={{
+              margin: "30px 0 5px 0",
+              color: "#000",
+              background: theme.palette.secondary.main,
+              ":hover": {
+                background: theme.palette.secondary.main,
+              },
+              fontFamily: "DM Sans",
+            }}
+            onClick={handleAuthVerifyOTP}
+            disabled={authVerifyOtpLoading}
+          >
+            {authVerifyOtpLoading ? (
+              <CircularProgress sx={{ color: "#000" }} />
+            ) : (
+              <>Continue</>
+            )}
+          </BlueButton>
+          <BlueButton
+            sx={{
+              background: "transparent",
+              fontWeight: "400",
+              color: "#575B66",
+              fontFamily: "DM Sans",
+            }}
+            // onClick={onClose}
+          >
+           Cancel
+          </BlueButton>
+        </Box>
       </Box>
     </AuthLayout>
   );
