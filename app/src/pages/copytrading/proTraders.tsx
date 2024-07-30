@@ -40,6 +40,7 @@ import { SHILLER_QUERY } from "@/queries/payment";
 import { RandomAvatar } from "react-random-avatars";
 import { IShiller } from "@/queries/copy-trade";
 import { formattedNumber } from "@/utils";
+import Image from "next/image";
 
 interface TraderData {
   name: string;
@@ -297,6 +298,9 @@ const ProTraders = () => {
                         {formattedNumber(Number(trader.winPercentage! || 0))}%
                       </Box>
                     </GraphRate>
+                    <Box>
+                      <Image src="/Graph.png" height={31} width={97} alt="" />
+                    </Box>
                     <Box>
                       <GraphRate>
                         <GraphValues>
