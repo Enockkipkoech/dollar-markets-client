@@ -59,6 +59,20 @@ const TransactionsTable = ({
     }
   };
 
+  const getIconSrc = (status) => {
+    switch (status) {
+      case "Deposit":
+        return "/up.svg";
+      case "Withdraw":
+        return "/withdraw.svg";
+      case "Send":
+        return "/snd.svg";
+      
+      default:
+        return "/up.svg";
+    }
+  };
+
   // TODO: handle pagination
   return (
     <TableContainer
@@ -75,7 +89,7 @@ const TransactionsTable = ({
             <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
               Type
             </TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66",display:'flex',alignItems:"center",width:"100px" }}>
+            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66",display:'flex',alignItems:"center", }}>
             Amount (KES)
             </TableCell>
             <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
@@ -106,8 +120,8 @@ const TransactionsTable = ({
                 <TableCell sx={{ fontFamily: "DM Sans",color:"#575B66",fontSize:"10px" }}>
                   {index + 1}
                 </TableCell>
-                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px" }}>
-                  {transaction.type}
+                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px", alignItems:"center", width:"95px"}}>
+                  {transaction.type} <Image src={getIconSrc(transaction.type)} height={10} width={10} alt="statusIcon" />
                 </TableCell>
                 <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px",color:"#575B66" }}>{` ${formattedNumber(transaction.amount)} `}</TableCell>
                 <TableCell>
