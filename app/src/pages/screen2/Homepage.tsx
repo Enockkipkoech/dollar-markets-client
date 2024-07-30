@@ -213,7 +213,7 @@ const Homepage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const onDotClick = useCallback((index: number) => {
-    carouselRef.current.slideTo(index); // Function to change slide
+    carouselRef.current.slideTo(index); 
   }, []);
 
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
