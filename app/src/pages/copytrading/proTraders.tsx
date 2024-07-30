@@ -27,7 +27,6 @@ import {
   styled,
   Typography,
 } from "@mui/material";
-import Image from "next/image";
 import DefaultLayout from "@/components/layouts";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { useRouter } from "next/navigation";
@@ -37,11 +36,11 @@ import Cookies from "js-cookie";
 import OtpModal from "@/components/modals/otpModal";
 import { IconButtonProps } from "@mui/material/IconButton";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import toast from "react-hot-toast";
 import { SHILLER_QUERY } from "@/queries/payment";
 import { RandomAvatar } from "react-random-avatars";
 import { IShiller } from "@/queries/copy-trade";
 import { formattedNumber } from "@/utils";
+import Image from "next/image";
 
 interface TraderData {
   name: string;
@@ -180,8 +179,6 @@ const ProTraders = () => {
     variables: {},
   });
 
-  console.log("Balance tRADER", wallet?.fiatWallet?.balance);
-
   useEffect(() => {
     if (wallet && wallet.fiatWallet) {
       setWalletBalance(wallet.fiatWallet.balance);
@@ -236,6 +233,7 @@ const ProTraders = () => {
     <DefaultLayout>
       <ProContainer>
         <ProWrapper>
+        {/* <Box>What is Copy Trading?</Box> */}
           <ProTitle>Our Pro Traders</ProTitle>
           {tradesData?.shillers?.map((trader, index) => (
             <ProBox key={index}>
@@ -259,7 +257,9 @@ const ProTraders = () => {
                       /> */}
                     </CardProfile>
                     <CardSubSection>
-                      <ProSubTitle>{trader.name}</ProSubTitle>
+                      <ProSubTitle sx={{ textTransform: "capitalize" }}>
+                        {trader.name}
+                      </ProSubTitle>
                       <CardValue>
                         <Box sx={{ color: "#575B66", fontFamily: "DM Sans" }}>
                           {trader.tradeCount!}&#xa0;Followers
@@ -298,6 +298,9 @@ const ProTraders = () => {
                         {formattedNumber(Number(trader.winPercentage! || 0))}%
                       </Box>
                     </GraphRate>
+                    <Box>
+                      <Image src="/Graph.png" height={31} width={97} alt="" />
+                    </Box>
                     <Box>
                       <GraphRate>
                         <GraphValues>
@@ -527,7 +530,6 @@ const ProTraders = () => {
                           {formattedNumber(Number(trader.maxProfit! || 0))}
                         </Box>
                       </GraphRate>
-
                       <GraphRate
                         sx={{
                           display: "flex",
@@ -535,7 +537,6 @@ const ProTraders = () => {
                           fontSize: "16px",
                           color: "#28A470",
                           fontFamily: "DM Sans",
-                          alignItems: "flex-start",
                         }}
                       >
                         <GraphValues>
@@ -549,7 +550,6 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {/* TODO: to fix */}
                           {formattedNumber(Number(trader.lossCount! || 0))}
                         </Box>
                       </GraphRate>

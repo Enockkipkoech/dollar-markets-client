@@ -6,7 +6,7 @@ import Image, { StaticImageData } from 'next/image'
 import RemoveRedEyeOutlinedIcon from '@mui/icons-material/RemoveRedEyeOutlined'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 import Deposit from "../../../public/explorer/deposit.svg";
-import Withdraw from "../../../public/explorer/widthraw.svg";
+import Withdraw from "../../../public/explorer/withdraw.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import History from "../../../public/explorer/history.svg";
 import { BlackTypo, GreyTypo } from '@/styles/Typos'

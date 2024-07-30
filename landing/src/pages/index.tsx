@@ -54,10 +54,10 @@ export default function Home() {
       <Wrapper>
         <HeroSection />
         <IconSection />
-        <CurrenciesVsDollar />
+        {/* <CurrenciesVsDollar /> */}
+        <CopySection />
         <MakeSection />
         <IndustrySection />
-        <CopySection />
         <TestimonySection />
         <Footer ref={ref} />
       </Wrapper>

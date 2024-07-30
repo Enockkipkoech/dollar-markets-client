@@ -70,21 +70,20 @@ export const ProConatiner = styled(Box)(() => ({
   gap: "4px",
   width: "100%",
   fontFamily: "DM Sans",
-  backgroundColor: "#18181C",
   ".upgrade": {
     color: "#FFFFFF",
     fontSize: "17px",
-    fontWeigth: "700"
+    fontWeight: "700"
   },
   ".subs": {
     color: "#FFFFFF",
     fontSize: "13px",
-    fontWeigth: "400"
+    fontWeight: "400"
   },
   ".partner": {
     color: "#575B66",
     fontSize: "12px",
-    fontWeigth: "400"
+    fontWeight: "400"
   },
   ".event": {
     display: "flex",

@@ -65,7 +65,7 @@ const NewsFeed = () => {
             justifyContent: "flex-start"
           }}
         >
-          <Image src="/cube.png" alt="umbrella" width={125} height={176} />
+          <Image src="/cube2.svg" alt="umbrella" width={125} height={176} />
           <Box>
             <span className="title">Get Rewarded </span>
             <br />
@@ -111,7 +111,8 @@ const NewsFeed = () => {
               display: "flex",
               alignItems: "flex-start",
               flexDirection: "column",
-              gap: "5px"
+              gap: "5px",
+              backgroundImage: "url(/umbrella.svg)",
             }}
           >
             <span className="title">Join Our Airdrops Program & Earn $$</span>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   CoinsCard,
   CopyCard,
@@ -10,13 +10,13 @@ import {
   MoneyTopic,
   ReturnsCard,
   Revcard,
-  TextWrapper
+  TextWrapper,
 } from "@/styles/growMoney-styles";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import DefaultLayout from "../layouts";
 import GiftCard from "./giftCardComponent";
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Modal, Typography } from "@mui/material";
 import TraderNews from "../sapp/TraderNews";
 import { Container, FlexRow } from "../mmcCard/CommonCard";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
@@ -25,6 +25,7 @@ import CountdownTimer from "@/pages/gmc/CountdownTimer";
 import { BlogsImgContainer } from "@/styles/OnlineWork-styles";
 import { GuidesButton } from "@/styles/guides/guides-styles";
 import Carousel from "./Carousel";
+import { BlueButton } from "@/styles/Buttons";
 
 interface revCardDataProps {
   imageUrl: string;
@@ -41,8 +42,8 @@ const cards = [
     username: "sikolia",
     time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/profilePic.png"
-  }
+    chart: "/profilePic.png",
+  },
 ];
 
 const coinsCard = [
@@ -51,29 +52,29 @@ const coinsCard = [
     title: "BTC",
     coin: "Bitcoin",
     dollar: "$64,209",
-    change: "+0.5%"
+    change: "+0.5%",
   },
   {
     imageUrl: "/ETH.png",
     title: "ETH",
     coin: "Ethereum",
     dollar: "$34,209",
-    change: "+0.5%"
+    change: "+0.5%",
   },
   {
     imageUrl: "/BTC1.png",
     title: "REV",
     coin: "Revian",
     dollar: "$129",
-    change: "+0.5%"
+    change: "+0.5%",
   },
   {
     imageUrl: "/BTC.png",
     title: "BTC",
     coin: "Bitcoin",
     dollar: "$64,209",
-    change: "-0.5%"
-  }
+    change: "-0.5%",
+  },
 ];
 
 const revCardData: revCardDataProps[] = [
@@ -82,38 +83,136 @@ const revCardData: revCardDataProps[] = [
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
-  }
+    rateCount: 33,
+  },
 ];
-const MoneyCards = () => {
+
+const CopyTradingModal = ({ open, onClose }) => {
   const router = useRouter();
+
+  const handleNavigate = () => {
+    onClose();
+    router.push("/copytrading/proTraders");
+  };
+
+  return (
+    <Modal open={open} onClose={onClose}>
+      <Box
+        sx={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          width: 400,
+          bgcolor: "background.paper",
+          boxShadow: 24,
+          p: 4,
+          borderRadius: 2,
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "DM Sans",
+            fontWeight: 400,
+            fontSize: "1rem",
+            padding: "10px",
+          }}
+        >
+          What is Copy Trading?
+        </Typography>
+        <Box
+          sx={{
+            position: "relative",
+            paddingTop: "56.25%",
+            height: 0,
+            overflow: "hidden",
+            backgroundColor: "#000",
+            borderRadius: 2,
+          }}
+        >
+          <iframe
+            src="https://www.youtube.com/embed/9Enl-t3S1kM"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+            }}
+            title="What is Copy Trading"
+          ></iframe>
+        </Box>
+        <BlueButton
+          fullWidth
+          onClick={handleNavigate}
+          sx={{
+            mt: 2,
+            color: "#000",
+            fontFamily: "DM Sans",
+            cursor: "pointer",
+          }}
+        >
+          Skip
+        </BlueButton>
+      </Box>
+    </Modal>
+  );
+};
+
+const MoneyCards = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    const hasSeenModal = localStorage.getItem("hasSeenCopyTradingModal");
+    if (hasSeenModal) {
+      setModalOpen(false);
+    }
+  }, []);
+
+  const handleCopyTradingClick = () => {
+    const hasSeenModal = localStorage.getItem("hasSeenCopyTradingModal");
+    if (hasSeenModal) {
+      router.push("/copytrading/proTraders");
+    } else {
+      setModalOpen(true);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setModalOpen(false);
+    localStorage.setItem("hasSeenCopyTradingModal", "true");
+  };
 
   return (
     <DefaultLayout>
       <MoneyContainer>
         <Carousel />
-        <MoneyTopic>
+        <MoneyTopic sx={{ mt: 2 }}>
           Grow Your Money
           <picture>
             <source
@@ -129,7 +228,7 @@ const MoneyCards = () => {
           </picture>
         </MoneyTopic>
         <MoneyBoxCards>
-          <MoneyBox onClick={() => router.push("/copytrading/proTraders")}>
+          <MoneyBox onClick={handleCopyTradingClick}>
             <IconWrapper>
               <Image src="/Copy.svg" height={24} width={24} alt="" />
             </IconWrapper>
@@ -154,7 +253,7 @@ const MoneyCards = () => {
             <TextWrapper>Social Finance</TextWrapper>
           </MoneyBox>
         </MoneyBoxCards>
-        <Box>
+        <Box sx={{ marginY: 3 }}>
           <GiftCard
             title="Invite Your Friends"
             subtitle="Get $20 gift box"
@@ -192,7 +291,7 @@ const MoneyCards = () => {
                       color:
                         parseFloat(coin.change) > 0 ? "#40BF6A" : "#E25C5C",
                       display: "flex",
-                      alignItems: "center"
+                      alignItems: "center",
                     }}
                   >
                     {parseFloat(coin.change) > 0 ? (
@@ -222,7 +321,8 @@ const MoneyCards = () => {
             height: "81px",
             background: "#D6FC3E",
             gap: "24px",
-            padding: "7px"
+            padding: "7px",
+            marginY: 3,
           }}
         >
           <Image src="/tab.png" alt="tab" width={67} height={67} />
@@ -232,14 +332,14 @@ const MoneyCards = () => {
               fontWeight: 500,
               color: "#131316",
               fontFamily: "DM Sans",
-              width: "205px"
+              width: "205px",
             }}
           >
             Think Social media, but for making money! Join now
           </Typography>
         </Box>
         <TraderNews cards={cards} />
-        <CryptoCard>
+        <CryptoCard sx={{ marginY: 3 }}>
           <span className="title">
             Crypto Signals Super Flash Sale! 50% Off
           </span>
@@ -253,7 +353,7 @@ const MoneyCards = () => {
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between"
+              justifyContent: "space-between",
             }}
           >
             <span className="dollar">$1,328.87</span>
@@ -262,7 +362,7 @@ const MoneyCards = () => {
             </span>
           </Box>
         </ReturnsCard>
-        <CopyCard>
+        <CopyCard sx={{ marginY: 3 }}>
           <span className="title">Copy Trading MasterclassSale</span>
           <span className="nairobi">Nairobi Street Kitchen</span>
         </CopyCard>
@@ -270,8 +370,10 @@ const MoneyCards = () => {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            gap: "10px",
-            marginBottom: "10px"
+            gap: "12px",
+            marginBottom: "10px",
+            width: "100%",
+            justifyContent: "center",
           }}
         >
           {revCardData.map((card, index) => (
@@ -283,7 +385,7 @@ const MoneyCards = () => {
                   alignItems: "flex-start",
                   flexDirection: "column",
                   gap: "6px",
-                  padding: "2px 9px 10px 8px"
+                  padding: "2px 9px 10px 8px",
                 }}
               >
                 <span className="title">{card.title}</span>
@@ -292,7 +394,7 @@ const MoneyCards = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    width: "100%"
+                    width: "100%",
                   }}
                 >
                   <Box className="join">
@@ -327,6 +429,7 @@ const MoneyCards = () => {
             </Revcard>
           ))}
         </Box>
+        <CopyTradingModal open={modalOpen} onClose={handleCloseModal} />
       </MoneyContainer>
     </DefaultLayout>
   );
