@@ -57,10 +57,13 @@ function AuthUser() {
         variables: { data: { phone: phoneNumber } },
       });
 
+      console.log("Response: ", response);
+
       if (response.data.authUser.token) {
+
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
-        Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+        Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("URL: ", urlWithoutQuery);
         if (urlWithoutQuery === "/auth") {
@@ -81,6 +84,7 @@ function AuthUser() {
         setIsOtpSent(true);
       }
     } catch (error) {
+      console.log("Error: ", error);
       const notify = () =>
         toast.error(
           authUserError?.message! || "An error occured, Please try again later"
@@ -198,9 +202,10 @@ function AuthUser() {
           }}
         >
           <Image src="/Logo.svg" height={90} width={90} alt="logo" />
+          
         </Box>
         <StaterTitle variant="h4">Get Started</StaterTitle>
-        <StaterTag>Onboard to Earn</StaterTag>
+        {/* <StaterTag>Onboard to Earn</StaterTag> */}
         <Box sx={{ mt: 3 }}>
           <StaterTag
             sx={{
