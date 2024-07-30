@@ -85,10 +85,14 @@ function InstallPwaComponent({
 
 // Component for password protection handling
 function ProtectedComponent({ Component, pageProps }) {
-  const { isAllowed } = usePasswordWrapper();
+  // const { isAllowed } = usePasswordWrapper();
+
+  // return (
+  //   <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+  // );
 
   return (
-    <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+    <Component {...pageProps} />
   );
 }
 
