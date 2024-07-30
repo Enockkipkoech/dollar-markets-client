@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import DefaultLayout from "../layouts";
 import { Box, Grid, styled } from "@mui/material";
 import Deposit from "../../../public/explorer/deposit.svg";
-import Withdraw from "../../../public/explorer/widthraw.svg";
+import Withdraw from "../../../public/explorer/withdraw.svg";
 import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
