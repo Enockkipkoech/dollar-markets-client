@@ -23,6 +23,8 @@ import { BlueButton } from "@/styles/Buttons";
 import Homepage2 from "./Homepage2";
 import Homepage3 from "./Homepage3";
 import Homepage4 from "./Homepage4";
+import ExpertGuides from "./ExpertGuides";
+import { useRouter } from "next/router";
 
 const HomepageContainer = styled(Box)({
   display: "flex",
@@ -49,7 +51,7 @@ const CircleButtonsContainer = styled(Box)({
   display: "flex",
   gap: "8px",
   justifyContent: "space-around",
-  marginTop: "60px",
+  marginTop: "20px",
   cursor: "pointer",
 
   "& p": {
@@ -168,12 +170,36 @@ const circleButtonData = [
 ];
 
 const moneyButtonData = [
-  { src: "/Copy.svg", text: "Make Money Guides" },
-  { src: "/MoneyBlogs.svg", text: "Make Money Blogs" },
-  { src: "/MoneyTrends.svg", text: "Make Money Trends" },
-  { src: "/Copy.svg", text: "Copy Trading" },
-  { src: "/IP2P.svg", text: "iP2P" },
-  { src: "/Save.svg", text: "Save & Earn" },
+  {
+    src: "/Copy.svg",
+    text: "Make Money Guides",
+    link: "/workOnline#make-money-guides",
+  },
+  {
+    src: "/MoneyBlogs.svg",
+    text: "Make Money Blogs",
+    link: "/workOnline#make-money-blogs",
+  },
+  {
+    src: "/MoneyTrends.svg",
+    text: "Make Money Trends",
+    link: "/workOnline#make-money-trends",
+  },
+  {
+    src: "/Copy.svg",
+    text: "Copy Trading",
+    link: "/copytrading/proTraders",
+  },
+  {
+    src: "/IP2P.svg",
+    text: "iP2P",
+    link: "/instant-pay/ip2p",
+  },
+  {
+    src: "/Save.svg",
+    text: "Save & Earn",
+    link: "#",
+  },
 ];
 
 const CarouselData = [
@@ -198,6 +224,7 @@ const CarouselData = [
 ];
 
 const Homepage = () => {
+  const router = useRouter();
   const [isTapped, setIsTapped] = useState(false);
 
   const handleTapToView = () => {
@@ -243,7 +270,7 @@ const Homepage = () => {
   return (
     <DefaultLayout pageTitle="Dollars App">
       <HomepageContainer>
-        <SubNavbar>
+        {/* <SubNavbar>
           <NavbarLogo>
             <img src="/homepage2/logo.svg" alt="logo" />
           </NavbarLogo>
@@ -255,10 +282,10 @@ const Homepage = () => {
               <MenuIcon sx={{ color: "#fff", fontSize: "24px" }} />
             </IconButton>
           </Box>
-        </SubNavbar>
+        </SubNavbar> */}
         <CircleButtonsContainer>
           {circleButtonData.map(({ src, text }, index) => (
-            <FlexColumnItems>
+            <FlexColumnItems sx={{ cursor: "pointer" }}>
               <CircleBtn key={index}>
                 <img src={src} alt="" />
               </CircleBtn>
@@ -270,12 +297,9 @@ const Homepage = () => {
           <AliceCarousel
             items={CarouselData.map((item, index) => (
               <CarouselItem
+                backgroundImage="/homepage2/CardBgImage.svg"
                 key={index}
-                sx={{
-                  background: "#1E2027",
-                  width: "100%",
-                  height: "190px",
-                }}
+                sx={{ width: "100%", height: "190px" }}
               >
                 <FlexRowItems
                   sx={{
@@ -306,7 +330,8 @@ const Homepage = () => {
                     <BlueButton
                       sx={{
                         height: "31px !important",
-                        width: "90px",
+                        minWidth: "90px !important",
+                        width: "90px !important",
                         ml: "0",
                         borderRadius: "3px",
                         fontSize: "12px",
@@ -393,8 +418,12 @@ const Homepage = () => {
             <span>See more</span>
           </SectionHeading>
           <MoneyButtonsContainer>
-            {moneyButtonData.map(({ src, text }, index) => (
-              <Box key={index} className="btn">
+            {moneyButtonData.map(({ src, text, link }, index) => (
+              <Box
+                key={index}
+                className="btn"
+                onClick={() => router.push(`${link}`)}
+              >
                 <MakeMoneyBtn>
                   <img src={src} alt="" />
                 </MakeMoneyBtn>
@@ -428,7 +457,8 @@ const Homepage = () => {
             <BlueButton
               sx={{
                 height: "31px !important",
-                width: "90px",
+                minWidth: "90px !important",
+                width: "90px !important",
                 ml: "0",
                 borderRadius: "3px",
                 fontSize: "12px",
@@ -440,8 +470,10 @@ const Homepage = () => {
           </FlexColumnItems>
           <img src="/homepage2/JoinOurTrades.svg" alt="JoinOurTrades" />
         </FlexRowItems>
+
         <Homepage2 />
         <Homepage3 />
+        <ExpertGuides />
         <Homepage4 />
       </HomepageContainer>
     </DefaultLayout>

@@ -166,8 +166,8 @@ export const CarouselContainer = styled(Box)(() => ({
   overflowY: "hidden",
   overflowX: "auto",
   backgroundImage: "url(/CarouselBackground.svg)",
-  backgroundSize: "cover", 
-  backgroundPosition: "center", 
+  backgroundSize: "cover",
+  backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
   borderRadius: "10px",
   zIndex: 1,
@@ -193,7 +193,6 @@ export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
   borderRadius: "8px",
-  
 
   ".carouselContent": {
     display: "flex",

@@ -65,15 +65,10 @@ function AuthUser() {
         notify();
         Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
         const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log("URL: ", urlWithoutQuery);
-        if (urlWithoutQuery === "/auth") {
-          router.push("/");
-          return;
-        } else {
-          router.push(urlWithoutQuery);
-          window.location.reload();
-          return;
-        }
+        console.log("Page: ", urlWithoutQuery === "/auth")
+        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
+          router.reload();
+        });
       } else {
         const notify = () =>
           toast.success(
@@ -130,14 +125,10 @@ function AuthUser() {
 
       console.log("URL: ", urlWithoutQuery);
 
-      if (urlWithoutQuery === "/auth") {
-        router.push("/");
-        return;
-      } else {
-        router.push(urlWithoutQuery);
-      }
+      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
+        router.reload();
+      });
 
-      window.location.reload();
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
@@ -231,11 +222,11 @@ function AuthUser() {
                   <InputAdornment position="end">
                     <Button
                       sx={{
-                        background: "#232329",
+                        background: "#D6FC3E",
                         fontWeight: "400",
                         borderRadius: "4px",
                         textTransform: "capitalize",
-                        color: "#415156",
+                        color: "#131316",
                         fontSize: "12px",
                         fontFamily: "DM Sans",
                         height: "36px",
@@ -317,7 +308,12 @@ function AuthUser() {
               ></Container>
             </>
           )}
-          <StaterTag
+
+
+          {
+            isOtpSent ? (
+              <>
+              <StaterTag
             sx={{
               color: "#706F6F",
               textAlign: "left",
@@ -364,7 +360,10 @@ function AuthUser() {
             ) : (
               <>Continue</>
             )}
-          </BlueButton>
+          </BlueButton></>
+            ) : null
+          }
+          
         </Box>
       </Box>
     </AuthLayout>

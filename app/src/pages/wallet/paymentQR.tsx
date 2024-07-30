@@ -2,21 +2,33 @@ import DefaultLayout from "@/components/layouts";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { Box, Button, Modal, Typography, useTheme } from "@mui/material";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import QRCodeComponent from "./QRCodeComponent";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { useQuery } from "@apollo/client";
-import { ShareSocial } from 'react-share-social';
+import { ShareSocial } from "react-share-social";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
+import { FlexColumnItems } from "@/styles/account-styles";
+import { CRYPTO_WALLET } from "@/queries/explore";
 
 const PaymentQR = () => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
+
+  const {
+    loading: walletLoading,
+    error,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
 
   const {
     loading: currentUserLoading,
@@ -33,19 +45,35 @@ const PaymentQR = () => {
     alert("Address copied to clipboard!");
   };
 
+  const [selectAsset, setAsset] = useState("0x55d398326f99059ff775485246999027b3197955");
+
+  const handleAssetChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    console.log(event.target.value);
+    setAsset(event.target.value);
+  };
+
+  useEffect(() => {
+    if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
+      const fullAddress = currentUserData.currentUser.pkAddress;
+    }
+    if (wallet) {
+      setTokens(wallet.myCryptoWallet);
+    }
+  }, [currentUserLoading, currentUserData]);
+
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
-      <Box sx={{ mt: 1 }}>
-        <ArrowBackIcon
-          sx={{
-            color: theme.palette.secondary.main,
-            marginRight: "90%",
-            cursor: "pointer",
-          }}
-          onClick={() => router.push("/wallet")}
-        />
-      </Box>
+        <Box sx={{ mt: 1 }}>
+          <ArrowBackIcon
+            sx={{
+              color: theme.palette.secondary.main,
+              marginRight: "90%",
+              cursor: "pointer",
+            }}
+            onClick={() => router.push("/wallet")}
+          />
+        </Box>
         <Box
           sx={{
             display: "flex",
@@ -73,22 +101,43 @@ const PaymentQR = () => {
                 margin: "auto",
               }}
             >
-              <Image
+              {/* <Image
                 width={18}
                 height={18}
                 src="/currency/usdt_circle.png"
                 alt="QR Code"
-              />
+              /> */}
 
-              <Typography
-                sx={{
-                  fontSize: "18px",
-                  fontFamily: "DM Sans",
-                  fontWeight: "400",
-                }}
-              >
-                USDT
-              </Typography>
+              <FlexColumnItems>
+                {tokens.length > 0 && (
+                  <select
+                    id="select-items"
+                    value={selectAsset}
+                    onChange={handleAssetChange}
+                    style={{
+                      fontSize: "12px",
+                      borderRadius: "4px",
+                      border: "none",
+                      marginTop: "2px",
+                      color: "#575B66",
+                      lineHeight: "14px",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "flex-start",
+                      background: "#232329",
+                      fontFamily: "DM Sans",
+                      width: "100%",
+                      padding: "10px 5rem",
+                    }}
+                  >
+                    {tokens.map((option) => (
+                      <option key={option.address} value={option.address}>
+                        {option.symbol}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </FlexColumnItems>
               <Typography
                 sx={{
                   fontSize: "9.8px",
@@ -100,7 +149,7 @@ const PaymentQR = () => {
                   fontWeight: 400,
                 }}
               >
-                Polygon
+                BSC
               </Typography>
             </Box>
             <QRCodeComponent value={pkAddress} />
@@ -174,24 +223,24 @@ const PaymentQR = () => {
         >
           <Box
             sx={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
               width: "100%",
-              bgcolor: '#1E1E24',
+              bgcolor: "#1E1E24",
               boxShadow: 24,
               p: 4,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              borderRadius: "10px"
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              borderRadius: "10px",
             }}
           >
             <ShareSocial
               url={pkAddress}
-              socialTypes={['facebook', 'twitter', 'whatsapp', "telegram"]}
-              onSocialButtonClicked={data => console.log(data)}
+              socialTypes={["facebook", "twitter", "whatsapp", "telegram"]}
+              onSocialButtonClicked={(data) => console.log(data)}
             />
           </Box>
         </Modal>
