@@ -40,8 +40,7 @@ const newsData: NewsProps[] = [
     time: "Jun 12, 2024",
     text: "How To Be Successful: Essential Tips for Success in Life",
     link: "https://www.shopify.com/blog/how-to-become-successful"
-  },
-
+  }
 ];
 
 const NewsFeed = () => {
@@ -67,12 +66,13 @@ const NewsFeed = () => {
         >
           <Image src="/cube.png" alt="umbrella" width={125} height={176} />
           <Box>
-            <span className="title">Get Rewarded </span>
-            <br />
-            <span className="title">for using</span>
-            <br />
-
-            <span className="title">Dollars App</span>
+            <span className="title">
+              Get Rewarded
+              <br />
+              for using
+              <br />
+              Dollars Ap
+            </span>
           </Box>
         </JoinCardContainer>
         {newsData.slice(0, 1).map((blogs, index) => (
