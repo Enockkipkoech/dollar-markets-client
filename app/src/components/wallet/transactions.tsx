@@ -89,11 +89,15 @@ const TransactionsTable = ({
             </TableRow>
           ) : isError ? (
             <TableRow>
-              <TableCell colSpan={6}>Error loading transactions.</TableCell>
+              <TableCell colSpan={6} sx={{ fontFamily: "DM Sans, Montserrat" }}>
+                Error loading transactions.
+              </TableCell>
             </TableRow>
           ) : transactions.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={6}>No transactions found.</TableCell>
+              <TableCell colSpan={6} sx={{ fontFamily: "DM Sans, Montserrat" }}>
+                No transactions found.
+              </TableCell>
             </TableRow>
           ) : (
             transactions.map((transaction, index) => (
