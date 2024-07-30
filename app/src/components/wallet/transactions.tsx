@@ -14,6 +14,7 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 import { Transaction } from "../../types/payment";
 import { formattedNumber } from "@/utils";
+import Image from "next/image";
 
 // create prop types for
 interface TransactionsTableProps {
@@ -31,13 +32,13 @@ const TransactionsTable = ({
   const getStatusColor = (status) => {
     switch (status) {
       case "Pending":
-        return "lightyellow";
+        return "#FFAB00";
       case "Completed":
-        return "lightgreen";
+        return "#00D25B";
       case "Failed":
         return "lightcoral";
       case "Cancelled":
-        return "lightgray";
+        return "#FC424A";
       default:
         return "white";
     }
@@ -46,13 +47,13 @@ const TransactionsTable = ({
   const getTextColor = (status) => {
     switch (status) {
       case "Pending":
-        return "black";
+        return "#FFAB00";
       case "Completed":
-        return "black";
+        return "#00D25B";
       case "Failed":
         return "lightcoral";
       case "Cancelled":
-        return "lightgray";
+        return "#FC424A";
       default:
         return "white";
     }
@@ -70,14 +71,14 @@ const TransactionsTable = ({
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>ID</TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
+            <TableCell sx={{ fontFamily: "DM Sans", fontSize:"10px",color:"#575B66" }}>ID</TableCell>
+            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
               Type
             </TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
-              Amount
+            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66",display:'flex',alignItems:"center",width:"100px" }}>
+            Amount (KES)
             </TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans, Montserrat" }}>
+            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
               Status
             </TableCell>
           </TableRow>
@@ -102,20 +103,18 @@ const TransactionsTable = ({
           ) : (
             transactions.map((transaction, index) => (
               <TableRow key={transaction.id}>
-                <TableCell sx={{ fontFamily: "Montserrat" }}>
+                <TableCell sx={{ fontFamily: "DM Sans",color:"#575B66",fontSize:"10px" }}>
                   {index + 1}
                 </TableCell>
-                <TableCell sx={{ fontFamily: "Montserrat" }}>
+                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px" }}>
                   {transaction.type}
                 </TableCell>
-                <TableCell sx={{ fontFamily: "Montserrat" }}>{`${
-                  transaction?.fiat?.symbol
-                } ${formattedNumber(transaction.amount)} `}</TableCell>
+                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px",color:"#575B66" }}>{` ${formattedNumber(transaction.amount)} `}</TableCell>
                 <TableCell>
                   <Typography
                     sx={{
-                      backgroundColor: getStatusColor(transaction.status),
-                      padding: "2px",
+                      border:`1px solid ${getStatusColor(transaction.status)}`,
+                      padding: "2px 4px",
                       color: getTextColor(transaction.status),
                       borderRadius: "5px",
                       textAlign: "center",
