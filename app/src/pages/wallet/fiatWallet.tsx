@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Box, Grid, Typography, useTheme } from "@mui/material";
+import Send from "../../../public/explorer/send.svg";
 import Deposit from "../../../public/explorer/deposit.svg";
-import Transfer from "../../../public/explorer/transfer.svg";
 import Image, { StaticImageData } from "next/image";
 import History from "../../../public/explorer/history.svg";
 import WithDraw from "../../../public/explorer/withdraw.svg";
@@ -72,7 +72,6 @@ const FiatWallet = () => {
   };
 
   const handleWithdraw = () => {
-    console.log("Withdrawing amount:", withdrawAmount);
     setIsWithdrawModalOpen(false);
   };
 
@@ -90,7 +89,7 @@ const FiatWallet = () => {
   const Menu: ExploreProps[] = [
     {
       title: "Send",
-      icon: Transfer,
+      icon: Send,
       link: "",
     },
     {
@@ -267,7 +266,7 @@ const FiatWallet = () => {
 
         <Grid
           container
-          spacing={2}
+          spacing={1}
           sx={{
             display: "flex",
             justifyContent: "center",
@@ -300,7 +299,7 @@ const FiatWallet = () => {
                   alignItems: "center",
                   justifyContent: "center",
                   background: theme.palette.cardBg.main,
-                  height: "75px",
+                  height: "80px",
                   borderRadius: "5px",
                   boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
                   width: "100%",

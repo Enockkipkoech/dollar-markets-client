@@ -6,13 +6,18 @@ export const HeroSectionComponent = styled(Box)(() => ({
   padding: "20px",
   backgroundColor: "#131316",
 
-  ".hero_section__title_box": {
+  ".hero_content": {
     display: "flex",
     flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  ".hero_text": {
+    display: "flex",
+    flexDirection: "column",
     justifyContent: "center",
     minHeight: "159px",
     fontFamily: "DM Sans",
-
     h1: {
       color: "#F4F5F7",
       fontSize: "18px",
@@ -24,7 +29,17 @@ export const HeroSectionComponent = styled(Box)(() => ({
       fontSize: "12px",
       lineHeight: "18px",
       marginTop: "10px",
-      width: "90%",
+      width: "100%",
+      fontWeight: "400",
+    },
+  },
+  ".hero_image": {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    img: {
+      maxWidth: "100%",
+      height: "auto",
     },
   },
   ".join_to_earn__box": {
@@ -82,4 +97,69 @@ export const LoginButton = styled(Button)(() => ({
   ":hover": {
     backgroundColor: "#D6FC3E",
   },
+}));
+
+export const CardGrid = styled(Box)(() => ({
+  display: "flex",
+  width: "190px",
+  alignItems: "center",
+  justifyContent: "center",
+  marginTop: "20px",
+}));
+
+export const CWrapper = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  width: "100%",
+  height: "auto",
+}));
+
+export const ICover = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "25%",
+  height: "auto",
+  gap: "10px",
+  color: "#fff",
+
+  h2: {
+    fontSize: "8px",
+    margin: "0",
+    textAlign: "center",
+    fontFamily: "DM Sans",
+    fontWeight: 700,
+    color: "var(--Color-Grey-50, #F9FAFB)",
+    height: "34px",
+  },
+}));
+
+export const IBox = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "48px",
+  height: "42px",
+  borderRadius: "6px",
+  flexGrow: 1,
+  background: "rgba(55, 65, 81, 0.20)",
+}));
+
+export const NewImage = styled(Box)(() => ({
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  alignItems: "center",
+  justifyContent: "center",
+
+}));
+
+export const WImage = styled(Box)(() => ({
+  display: "flex",
+  width: "100%",
+  height: "100%",
+  alignItems: "center",
+  justifyContent: "center",
 }));

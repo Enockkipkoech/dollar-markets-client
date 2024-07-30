@@ -212,7 +212,7 @@ const MoneyCards = () => {
     <DefaultLayout>
       <MoneyContainer>
         <Carousel />
-        <MoneyTopic>
+        <MoneyTopic sx={{ mt: 2 }}>
           Grow Your Money
           <picture>
             <source
