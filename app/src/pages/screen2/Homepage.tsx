@@ -20,12 +20,15 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { NavbarLogo } from "@/components/navbar/launch";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
+import Homepage2 from "./Homepage2";
+import Homepage3 from "./Homepage3";
+import Homepage4 from "./Homepage4";
 
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
   background: "#121317",
-  paddingBottom: "30px",
+  paddingBottom: "20px",
 });
 
 const SubNavbar = styled(Box)({
@@ -79,9 +82,13 @@ const TapToView = styled(Button)({
   textTransform: "none",
   color: "#131316",
   backgroundColor: "#D6FC3E",
+  fontFamily: "Inter",
+  fontWeight: 700,
+  fontSize: "13px",
   height: "62px",
+  borderRadius: "8px",
   "& img": {
-    marginRight: "10px",
+    marginRight: "5px",
   },
   "&:hover": {
     backgroundColor: "#D6FC3E",
@@ -380,7 +387,7 @@ const Homepage = () => {
         <MoneySection>
           <SectionHeading>
             <h1>Make Money</h1>
-            <span>see more</span>
+            <span>See more</span>
           </SectionHeading>
           <MoneyButtonsContainer>
             {moneyButtonData.map(({ src, text }, index) => (
@@ -400,7 +407,7 @@ const Homepage = () => {
             alignItems: "center",
             padding: "20px",
             height: "166px",
-            mt: "30px",
+            marginY: "30px",
             borderRadius: "8px",
           }}
         >
@@ -447,6 +454,9 @@ const Homepage = () => {
           <img src="/CartIcon.svg" alt="" />
           <h1>Bulk Trading Trading via Our OTC channel</h1>
         </FlexRowItems>
+        <Homepage2 />
+        <Homepage3 />
+        <Homepage4 />
       </HomepageContainer>
     </DefaultLayout>
   );
