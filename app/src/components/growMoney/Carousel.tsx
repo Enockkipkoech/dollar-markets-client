@@ -56,7 +56,7 @@ const Carousel = () => {
   };
 
   return (
-    <CarouselContainer sx={{ mt: "10px" }}>
+    <CarouselContainer sx={{ mt: "1px" }}>
     <AliceCarousel
       items={data.map((item, index) => (
         <CarouselItem

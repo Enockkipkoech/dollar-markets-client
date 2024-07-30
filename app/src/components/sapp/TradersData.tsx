@@ -19,7 +19,7 @@ import TraderNews from "./TraderNews";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
-interface TraderData {
+export interface TraderData {
   rank: string;
   name: string;
   category: string;
@@ -335,7 +335,6 @@ const TradersData: React.FC = () => {
             </Box>
           </Box>
         </TraderCards>
-        {/* </Slider> */}
       </TraderHeader>
       <Squads />
       <TradeOffs />

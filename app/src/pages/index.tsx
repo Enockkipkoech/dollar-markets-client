@@ -127,10 +127,14 @@
 // export default PWAHome;
 
 import React from "react";
-import Homepage from "./homepage2";
+import Homepage from "./screen2/Homepage";
 
 const PWAHome = () => {
-  return <Homepage />;
+  return (
+    <div>
+      <Homepage />
+    </div>
+  );
 };
 
 export default PWAHome;
