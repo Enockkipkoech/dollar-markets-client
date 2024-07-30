@@ -82,7 +82,7 @@ const CopySection = () => {
     }, 100);
 
     const interval2 = setInterval(() => {
-      setCount2((prevCount) => (prevCount >= 30 ? 30 : prevCount + 10));
+      setCount2((prevCount) => (prevCount >= 300 ? 300 : prevCount + 10));
     }, 50);
 
     const interval3 = setInterval(() => {
