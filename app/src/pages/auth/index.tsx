@@ -223,11 +223,11 @@ function AuthUser() {
                   <InputAdornment position="end">
                     <Button
                       sx={{
-                        background: "#232329",
+                        background: "#D6FC3E",
                         fontWeight: "400",
                         borderRadius: "4px",
                         textTransform: "capitalize",
-                        color: "#415156",
+                        color: "#131316",
                         fontSize: "12px",
                         fontFamily: "DM Sans",
                         height: "36px",
@@ -309,7 +309,12 @@ function AuthUser() {
               ></Container>
             </>
           )}
-          <StaterTag
+
+
+          {
+            isOtpSent ? (
+              <>
+              <StaterTag
             sx={{
               color: "#706F6F",
               textAlign: "left",
@@ -356,7 +361,10 @@ function AuthUser() {
             ) : (
               <>Continue</>
             )}
-          </BlueButton>
+          </BlueButton></>
+            ) : null
+          }
+          
         </Box>
       </Box>
     </AuthLayout>
