@@ -1,10 +1,9 @@
-import { Padding } from '@mui/icons-material'
 import { Box, styled, Typography } from '@mui/material'
 
 export const MoneyContainer = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'column',
-  gap: '14px',
+  // gap: '14px',
 }))
 
 export const MoneyTopic = styled(Box)(() => ({
@@ -183,7 +182,7 @@ export const CryptoCard = styled(Box)(() => ({
 }))
 
 export const Revcard = styled(Box)(() => ({
-  width: '160px',
+  width: '175px',
   height: '188px',
   display: 'flex',
   flexDirection: 'column',
