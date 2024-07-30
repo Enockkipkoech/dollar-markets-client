@@ -43,6 +43,21 @@ export const CRYPTO_WALLET = gql`
       decimals
       balance
       amountInUsd
+      info {
+        name
+        symbol
+        circulating_supply
+        total_supply
+        max_supply
+        cmc_rank
+        price
+        volume_24h
+        market_cap
+        percent_change_1h
+        percent_change_24h
+        percent_change_7d
+        percent_change_30d
+      }
     }
   }
 `;

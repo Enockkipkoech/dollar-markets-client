@@ -18,7 +18,6 @@ import Receive from "../../../public/explorer/withdraw.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 
-
 interface ExploreProps {
   title: string;
   icon: StaticImageData;
@@ -30,6 +29,7 @@ const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
+  const [sortedTokens, setSortedTokens] = useState<any>([]);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
@@ -387,22 +387,42 @@ const CryptoWallet = () => {
                           fontWeight: "400",
                         }}
                       >
-                        $67,987.98
-                        <span
-                          style={{
-                            fontFamily: "DM Sans",
-                            fontSize: "10px",
-                            color: "#40BF6A",
-                            fontWeight: "400",
-                          }}
-                        >
-                         &nbsp;(+1.6%)
-                        </span>
+                        ${formattedNumber(item.info.price)}&nbsp;
+                        {item.info.percent_change_24h > 0 ? (
+                          <span
+                            style={{
+                              fontFamily: "DM Sans",
+                              fontSize: "10px",
+                              color: "#40BF6A",
+                              fontWeight: "400",
+                            }}
+                          >
+                            &nbsp;(
+                            {formattedNumber(item.info.percent_change_24h)}%)
+                          </span>
+                        ) : (
+                          <span
+                            style={{
+                              fontFamily: "DM Sans",
+                              fontSize: "10px",
+                              color: "#FC424A",
+                              fontWeight: "400",
+                            }}
+                          >
+                            &nbsp;(
+                            {formattedNumber(item.info.percent_change_24h)}%)
+                          </span>
+                        )}
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
-                <Image src="/graph.svg" width={84} height={35} alt="Graph" />
+
+                {item.info.percent_change_24h > 0 ? (
+                  <Image src="/graph.svg" width={84} height={35} alt="Up Trend Graph" />
+                ) : (
+                  <Image src="/graph.svg" width={84} height={35} alt="Down Trend Graph" />
+                )}
                 <Box
                   sx={{
                     display: "flex",
