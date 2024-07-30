@@ -188,7 +188,6 @@ export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
   borderRadius: "8px",
-  
 
   ".carouselContent": {
     display: "flex",

@@ -263,12 +263,9 @@ const Homepage = () => {
           <AliceCarousel
             items={CarouselData.map((item, index) => (
               <CarouselItem
+                backgroundImage="/homepage2/CardBgImage.svg"
                 key={index}
-                sx={{
-                  background: "#1E2027",
-                  width: "100%",
-                  height: "190px",
-                }}
+                sx={{ width: "100%", height: "190px" }}
               >
                 <FlexRowItems
                   sx={{
