@@ -189,7 +189,7 @@ const CryptoWallet = () => {
                 style={{
                   fontWeight: "400",
                   fontSize: "30px",
-                  fontFamily: "DM Sans, Montserrat",
+                  fontFamily: "DM Sans",
                   marginBottom: "7px",
                 }}
               >
@@ -251,7 +251,7 @@ const CryptoWallet = () => {
       console.error("Error swapping tokens:", error);
     }
 
-    handleCloseModal(); 
+    handleCloseModal();
   };
 
   return (
@@ -357,14 +357,19 @@ const CryptoWallet = () => {
                   >
                     <Image
                       src={`/currency/${item.symbol}.svg`}
-                      width={40}
-                      height={41}
+                      width={45}
+                      height={44}
                       alt="Graph"
                     />
-                    <Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
                       <Typography
                         sx={{
-                          fontFamily: "DM Sans, Montserrat",
+                          fontFamily: "DM Sans",
                           fontSize: "14px",
                           color: "#FFFFFF",
                           fontWeight: "400",
@@ -372,16 +377,26 @@ const CryptoWallet = () => {
                       >
                         {item.symbol}
                       </Typography>
-                      {/* <Typography
+                      <Typography
                         sx={{
-                          fontFamily: "DM Sans, Montserrat",
-                          fontSize: "12px",
-                          color: "#40BF6A",
+                          fontFamily: "DM Sans",
+                          fontSize: "10px",
+                          color: "#575B66",
                           fontWeight: "400",
                         }}
                       >
-                        +1.6%
-                      </Typography> */}
+                        $67,987.98
+                        <span
+                          style={{
+                            fontFamily: "DM Sans",
+                            fontSize: "10px",
+                            color: "#40BF6A",
+                            fontWeight: "400",
+                          }}
+                        >
+                         &nbsp;(+1.6%)
+                        </span>
+                      </Typography>
                     </Box>
                   </Box>
                 </Box>
@@ -396,7 +411,7 @@ const CryptoWallet = () => {
                 >
                   <Typography
                     sx={{
-                      fontFamily: "DM Sans, Montserrat",
+                      fontFamily: "DM Sans",
                       fontSize: "16px",
                       color: "#ffff",
                       fontWeight: "400",
@@ -407,7 +422,7 @@ const CryptoWallet = () => {
                   </Typography>
                   <Typography
                     sx={{
-                      fontFamily: "DM Sans, Montserrat",
+                      fontFamily: "DM Sans",
                       fontSize: "12px",
                       color: "#575B66",
                       fontWeight: "400",
