@@ -1,13 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
-import Buy from "../../../public/buy.svg";
-import Send from "../../../public/send.svg";
-import Receive from "../../../public/receive.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
@@ -15,6 +12,12 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
+import { SWAP_TOKEN_INPUT } from "@/queries/swap";
+import Send from "../../../public/explorer/deposit.svg";
+import Receive from "../../../public/explorer/withdraw.svg";
+import Buy from "../../../public/explorer/buy.svg";
+import Swap from "../../../public/explorer/swap.svg";
+
 
 interface ExploreProps {
   title: string;
@@ -76,7 +79,7 @@ const CryptoWallet = () => {
     },
     {
       title: "Swap",
-      icon: Buy,
+      icon: Swap,
       link: "",
       onClick: () => handleOpenModal("swap", "Swap"),
     },
@@ -108,6 +111,8 @@ const CryptoWallet = () => {
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
 
+  const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
   useEffect(() => {
     let balance = 0;
     if (wallet) {
@@ -136,6 +141,8 @@ const CryptoWallet = () => {
       },
     },
   });
+
+  //
 
   const renderWalletContent = () => {
     if (walletLoading) {
@@ -184,7 +191,7 @@ const CryptoWallet = () => {
                 style={{
                   fontWeight: "400",
                   fontSize: "30px",
-                  fontFamily: "DM Sans, Montserrat",
+                  fontFamily: "DM Sans",
                   marginBottom: "7px",
                 }}
               >
@@ -219,7 +226,33 @@ const CryptoWallet = () => {
     handleCloseModal();
   };
 
-  const handleSwapSubmit = () => {
+  const handleSwapSubmit = async (
+    tokenIn: string,
+    tokenOut: string,
+    amountIn: string
+  ) => {
+    try {
+      console.log("Submitting swap with", { tokenIn, tokenOut, amountIn });
+
+      const { data } = await swapTokens({
+        variables: {
+          data: {
+            tokenIn,
+            tokenOut,
+            amountIn,
+          },
+        },
+      });
+
+      if (data && data.swapTokens) {
+        console.log("Swap result:", data.swapTokens);
+      } else {
+        console.error("No data returned from the swapTokens mutation.");
+      }
+    } catch (error) {
+      console.error("Error swapping tokens:", error);
+    }
+
     handleCloseModal();
   };
 
@@ -236,7 +269,7 @@ const CryptoWallet = () => {
 
         <Grid
           container
-          spacing={2}
+          spacing={1}
           sx={{
             display: "flex",
             justifyContent: "center",
@@ -262,7 +295,7 @@ const CryptoWallet = () => {
                   alignItems: "center",
                   justifyContent: "center",
                   background: theme.palette.cardBg.main,
-                  height: "75px",
+                  height: "80px",
                   borderRadius: "5px",
                   boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
                   width: "100%",
@@ -326,14 +359,19 @@ const CryptoWallet = () => {
                   >
                     <Image
                       src={`/currency/${item.symbol}.svg`}
-                      width={40}
-                      height={41}
+                      width={45}
+                      height={44}
                       alt="Graph"
                     />
-                    <Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
                       <Typography
                         sx={{
-                          fontFamily: "DM Sans, Montserrat",
+                          fontFamily: "DM Sans",
                           fontSize: "14px",
                           color: "#FFFFFF",
                           fontWeight: "400",
@@ -341,16 +379,26 @@ const CryptoWallet = () => {
                       >
                         {item.symbol}
                       </Typography>
-                      {/* <Typography
+                      <Typography
                         sx={{
-                          fontFamily: "DM Sans, Montserrat",
-                          fontSize: "12px",
-                          color: "#40BF6A",
+                          fontFamily: "DM Sans",
+                          fontSize: "10px",
+                          color: "#575B66",
                           fontWeight: "400",
                         }}
                       >
-                        +1.6%
-                      </Typography> */}
+                        $67,987.98
+                        <span
+                          style={{
+                            fontFamily: "DM Sans",
+                            fontSize: "10px",
+                            color: "#40BF6A",
+                            fontWeight: "400",
+                          }}
+                        >
+                         &nbsp;(+1.6%)
+                        </span>
+                      </Typography>
                     </Box>
                   </Box>
                 </Box>
@@ -365,7 +413,7 @@ const CryptoWallet = () => {
                 >
                   <Typography
                     sx={{
-                      fontFamily: "DM Sans, Montserrat",
+                      fontFamily: "DM Sans",
                       fontSize: "16px",
                       color: "#ffff",
                       fontWeight: "400",
@@ -376,7 +424,7 @@ const CryptoWallet = () => {
                   </Typography>
                   <Typography
                     sx={{
-                      fontFamily: "DM Sans, Montserrat",
+                      fontFamily: "DM Sans",
                       fontSize: "12px",
                       color: "#575B66",
                       fontWeight: "400",

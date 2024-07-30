@@ -18,6 +18,20 @@ export const MainWrapper = styled(Box)<MainWrapperProps>(
     },
   })
 );
+export const AuthWrapper = styled(Box)<MainWrapperProps>(
+  ({ theme, height }) => ({
+    height: "100vh",
+    width: "100%",
+    backgroundColor: theme.palette.background.default,
+    overflowY: "auto",
+    overflowX: "hidden",
+
+    //hide scrollbar
+    "&::-webkit-scrollbar": {
+      display: "none",
+    },
+  })
+);
 
 export const SubPagesWrapper = styled(Box)(() => ({
   display: "flex",

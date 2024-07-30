@@ -15,9 +15,9 @@ export const NavWrapper = styled(Box)(({theme}) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  width: "100%",
+  width: "100vh",
   height: "100%",
-  padding: "0 20px",
+  
   background: theme.palette.cardBg.main,
   ".logo": {
     cursor: "pointer"

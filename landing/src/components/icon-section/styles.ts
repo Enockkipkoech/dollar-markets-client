@@ -2,23 +2,21 @@ import { Box, styled } from "@mui/material";
 
 export const IconSectionContainer = styled(Box)(() => ({
   width: "100%",
-  height: "fit-content",
+  height: "100%",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#000",
+  backgroundColor: "#131316",
   position: "relative",
   padding: "20px",
 }));
 
 export const IconSectionWrapper = styled(Box)(() => ({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
+  display: "grid",
+  gridTemplateColumns: "repeat(3, 1fr)",
+  gridGap: "20px",
   width: "100%",
   height: "auto",
-  flexWrap: "wrap",
-  gap: "20px",
 }));
 
 export const IconCover = styled(Box)(() => ({
@@ -26,19 +24,17 @@ export const IconCover = styled(Box)(() => ({
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
-  width: "20%",
   height: "auto",
   gap: "10px",
   color: "#fff",
-
-
+  
   h1: {
-    fontSize: "12px",
+    fontSize: "10px",
     margin: "0",
     textAlign: "center",
     fontFamily: "DM Sans",
-    fontWeight: 400,
-    color: "#F4F5F7",
+    fontWeight: 700,
+    color: "var(--Color-Grey-50, #F9FAFB)",
     height: "34px",
   },
 }));
@@ -49,9 +45,9 @@ export const IconBox = styled(Box)(() => ({
   justifyContent: "center",
   width: "48px",
   height: "48px",
-  border: "1px solid #27282B",
   borderRadius: "8px",
   flexGrow: 1,
+ background: "rgba(55, 65, 81, 0.20)",
 }));
 
 export const IconImage = styled(Box)(() => ({
@@ -60,4 +56,15 @@ export const IconImage = styled(Box)(() => ({
   height: "100%",
   alignItems: "center",
   justifyContent: "center",
+}));
+
+export const WBox = styled(Box)(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "90px",
+  height: "120px",
+  border: "1px solid #27282B",
+  borderRadius: "8px",
+  background: "#131316",
 }));
