@@ -21,6 +21,8 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (currentUserData) {
       setUser(currentUserData.currentUser);
+    }else  {
+      setUser(null);
     }
   }, [currentUserData]);
 
@@ -36,5 +38,7 @@ export const useAuth = () => {
   if (context === undefined) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
+
+  // check if the provided token is valid by mak
   return context;
 };
