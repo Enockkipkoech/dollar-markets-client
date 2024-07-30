@@ -2,7 +2,7 @@ import {
   Blogscard,
   BlogsImgContainer,
   OnlineWorkContainer,
-  OnlineWorkWrapper
+  OnlineWorkWrapper,
 } from "@/styles/OnlineWork-styles";
 import React, { useEffect, useState } from "react";
 import { Container } from "../mmcCard/CommonCard";
@@ -14,6 +14,7 @@ import SocialMediaFeed from "../feedCard/socialMediaFeed";
 import { useRouter } from "next/router";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { LinkAnchor } from "@/styles/common-styles";
 
 interface BlogsItem {
   icon: string;
@@ -32,7 +33,7 @@ export const newsData: BlogsItem[] = [
     category: "The Muse",
     time: "5/31/2024",
     text: "How to Make a Budget in 7 Steps (Plus, a Spreadsheet For You)",
-    link: "https://www.themuse.com/advice/start-your-budget-now"
+    link: "https://www.themuse.com/advice/start-your-budget-now",
   },
   {
     bgImage:
@@ -41,7 +42,7 @@ export const newsData: BlogsItem[] = [
     category: "Financial Samurai",
     time: "06/05/2024",
     text: "When Do You Finally Feel Rich? It’s Not Always About The Money",
-    link: "https://www.financialsamurai.com/when-do-you-finally-feel-rich/"
+    link: "https://www.financialsamurai.com/when-do-you-finally-feel-rich/",
   },
   {
     bgImage:
@@ -50,7 +51,7 @@ export const newsData: BlogsItem[] = [
     category: "Shopify",
     time: "Jun 12, 2024",
     text: "How To Be Successful: Essential Tips for Success in Life",
-    link: "https://www.shopify.com/blog/how-to-become-successful"
+    link: "https://www.shopify.com/blog/how-to-become-successful",
   },
   {
     bgImage:
@@ -59,7 +60,7 @@ export const newsData: BlogsItem[] = [
     category: "Shopify",
     time: "Jun 12, 2024",
     text: "$200/Day working Online. Is it Possible",
-    link: "https://www.shopify.com/blog/117806725-how-to-launch-an-online-store-with-no-cash-investment"
+    link: "https://www.shopify.com/blog/117806725-how-to-launch-an-online-store-with-no-cash-investment",
   },
   {
     bgImage:
@@ -68,8 +69,8 @@ export const newsData: BlogsItem[] = [
     category: "Ramsey Solutions",
     time: "Jun 11, 2024",
     text: "$200/Day working Online. Is it Possible",
-    link: "https://www.ramseysolutions.com/career-advice/where-do-you-see-yourself-in-5-years"
-  }
+    link: "https://www.ramseysolutions.com/career-advice/where-do-you-see-yourself-in-5-years",
+  },
 ];
 
 const MoneyBlogs = () => {
@@ -102,9 +103,11 @@ const MoneyBlogs = () => {
           width: "100%",
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between"
+          justifyContent: "space-between",
+          position: "relative",
         }}
       >
+        <LinkAnchor id="make-money-blogs" />
         <span className="heading">Make Money Blogs</span>
         <span
           className="seemore"
@@ -129,7 +132,7 @@ const MoneyBlogs = () => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-start",
-                  padding: "12px 0 0 0"
+                  padding: "12px 0 0 0",
                 }}
               >
                 <CategoryTitle>
@@ -172,7 +175,7 @@ const MoneyBlogs = () => {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "0 10px 15px 10px",
-            width: "100%"
+            width: "100%",
           }}
         >
           <Box sx={{ display: "flex", gap: "10px" }}>
@@ -186,7 +189,7 @@ const MoneyBlogs = () => {
                 alignItems: "center",
                 cursor: "pointer",
                 width: 32,
-                height: 32
+                height: 32,
               }}
               onClick={prevSlide}
             >
@@ -202,7 +205,7 @@ const MoneyBlogs = () => {
                 alignItems: "center",
                 cursor: "pointer",
                 width: 32,
-                height: 32
+                height: 32,
               }}
               onClick={nextSlide}
             >
@@ -214,7 +217,7 @@ const MoneyBlogs = () => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              gap: "5px"
+              gap: "5px",
             }}
           >
             {newsData.map((_, index) => (
@@ -225,7 +228,7 @@ const MoneyBlogs = () => {
                   background: "grey",
                   height: "7px",
                   width: index === currentSlide ? "30px" : "7px",
-                  transition: "width 0.6s"
+                  transition: "width 0.6s",
                 }}
               ></Box>
             ))}
