@@ -5,39 +5,34 @@ import {
   IconImage,
   IconSectionContainer,
   IconSectionWrapper,
+  WBox,
 } from "./styles";
 import Image from "next/image";
 
 const icons = [
-  { src: "/icons/p2p.svg", alt: "icon1", text: "Swap Money" },
-  { src: "/icons/wallet.svg", alt: "icon2", text: "Save" },
-  { src: "/icons/Copy.svg", alt: "icon3", text: "Copy Trading" },
-  { src: "/icons/bag.svg", alt: "icon4", text: "Make Money" },
-  { src: "/icons/fx.svg", alt: "icon5", text: "FX Data" },
-  { src: "/icons/people.svg", alt: "icon6", text: "Gang Gang" },
-  { src: "/icons/trends.svg", alt: "icon7", text: "Buzz" },
-  { src: "/icons/explore.svg", alt: "icon8", text: "Explore" },
+  { src: "/icons/p2p.svg", alt: "icon1", text: "Buy or Sell Crypto" },
+  { src: "/icons/wallet.svg", alt: "icon2", text: "Live FX Data" },
+  { src: "/icons/Copy.svg", alt: "icon3", text: "Instant Money" },
+  { src: "/icons/bag.svg", alt: "icon4", text: "Crypto Wallet" },
+  { src: "/icons/fx.svg", alt: "icon5", text: "Bulk OTC" },
+  { src: "/icons/people.svg", alt: "icon6", text: "Save in Dollars" },
 ];
-
 
 const IconSection = () => {
   return (
     <IconSectionContainer>
       <IconSectionWrapper>
         {icons.map((icon, index) => (
-          <IconCover key={index}>
-            <IconBox>
-              <IconImage>
-                <Image
-                  src={icon.src}
-                  alt={icon.alt}
-                  width={21}
-                  height={21}
-                />
-              </IconImage>
-            </IconBox>
-            <h1>{icon.text}</h1>
-          </IconCover>
+          <WBox key={index}>
+            <IconCover>
+              <IconBox>
+                <IconImage>
+                  <Image src={icon.src} alt={icon.alt} width={21} height={21} />
+                </IconImage>
+              </IconBox>
+              <h1>{icon.text}</h1>
+            </IconCover>
+          </WBox>
         ))}
       </IconSectionWrapper>
     </IconSectionContainer>

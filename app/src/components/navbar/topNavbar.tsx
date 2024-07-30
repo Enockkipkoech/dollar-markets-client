@@ -20,12 +20,21 @@ const TopNavbar = () => {
           alt="logo"
           className="logo"
           onClick={() => router.push("/")}
+          style={{ marginLeft: "20px" }}
         />
         <Box
           sx={{
             display: "flex",
             alignItems: "center",
             gap: "20px",
+            "& img": {
+              cursor: "pointer",
+              backdropFilter: "blur(5px)",
+              "&:last-of-type": {
+                marginRight: "0",
+                gap: "0px",
+              },
+            },
           }}
         >
           <Image
@@ -49,8 +58,8 @@ const TopNavbar = () => {
           <Image
             src="/nav/menu.svg"
             alt="menu icon"
-            width={20}
-            height={15}
+            width={15}
+            height={20}
             onClick={handleOpen}
             style={{ cursor: "pointer" }}
           />

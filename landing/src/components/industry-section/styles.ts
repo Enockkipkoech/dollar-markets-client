@@ -8,7 +8,6 @@ export const IndustrySectionContainer = styled(Box)(() => ({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    // backgroundColor: "#131316",
     position: "relative",
     padding: "20px",
 }));
@@ -28,12 +27,12 @@ export const IndustryTitle = styled(Box)(() => ({
     width: "100%",
     height: "auto",
     display: "flex",
-    alignItems: "start",
     justifyContent: "center",
     fontSize: "15px",
     color: "#FFFFFF",
     fontFamily: "Arial",
     lineHeight: "24px",
+    marginRight: "20px",
     h2: {
         color: "#F4F5F7",
         fontFamily: "DM Sans",
@@ -54,6 +53,7 @@ export const IndustryCard = styled(Box)(() => ({
     backgroundRepeat: "no-repeat",
     backgroundPosition: "center",
     display: "flex",
+
     
 }));
 
