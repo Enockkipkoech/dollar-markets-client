@@ -9,7 +9,7 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import { CRYPTO_WALLET } from "@/queries/explore";
+import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
 import { SWAP_TOKEN_INPUT } from "@/queries/swap";
@@ -17,7 +17,6 @@ import Send from "../../../public/explorer/deposit.svg";
 import Receive from "../../../public/explorer/withdraw.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
-
 
 interface ExploreProps {
   title: string;
@@ -30,6 +29,7 @@ const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
+  const [sortedTokens, setSortedTokens] = useState<any>([]);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
@@ -112,6 +112,8 @@ const CryptoWallet = () => {
   } = useQuery(CRYPTO_WALLET);
 
   const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
+  const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
   useEffect(() => {
     let balance = 0;
@@ -222,7 +224,28 @@ const CryptoWallet = () => {
     setIsSwapModalOpen(false); // Close SwapModal
   };
 
-  const handleSend = () => {
+  const handleSend = async (withdrawAsset:  string, amountIn:  string) => {
+
+    try {
+      console.log("Submitting swap with", { withdrawAsset, amountIn });
+
+      const { data } = await sendTokens({
+        variables: {
+          data: {
+            token: withdrawAsset,
+            amount: amountIn,
+          },
+        },
+      });
+
+      if (data && data.swapTokens) {
+        console.log("Send result:", data.swapTokens);
+      } else {
+        console.error("No data returned from the send token mutation.");
+      }
+    } catch (error) {
+      console.error("Error send tokens:", error);
+    }
     handleCloseModal();
   };
 
@@ -387,22 +410,42 @@ const CryptoWallet = () => {
                           fontWeight: "400",
                         }}
                       >
-                        $67,987.98
-                        <span
-                          style={{
-                            fontFamily: "DM Sans",
-                            fontSize: "10px",
-                            color: "#40BF6A",
-                            fontWeight: "400",
-                          }}
-                        >
-                         &nbsp;(+1.6%)
-                        </span>
+                        ${formattedNumber(item.info.price)}&nbsp;
+                        {item.info.percent_change_24h > 0 ? (
+                          <span
+                            style={{
+                              fontFamily: "DM Sans",
+                              fontSize: "10px",
+                              color: "#40BF6A",
+                              fontWeight: "400",
+                            }}
+                          >
+                            &nbsp;(
+                            {formattedNumber(item.info.percent_change_24h)}%)
+                          </span>
+                        ) : (
+                          <span
+                            style={{
+                              fontFamily: "DM Sans",
+                              fontSize: "10px",
+                              color: "#FC424A",
+                              fontWeight: "400",
+                            }}
+                          >
+                            &nbsp;(
+                            {formattedNumber(item.info.percent_change_24h)}%)
+                          </span>
+                        )}
                       </Typography>
                     </Box>
                   </Box>
                 </Box>
-                <Image src="/graph.svg" width={84} height={35} alt="Graph" />
+
+                {item.info.percent_change_24h > 0 ? (
+                  <Image src="/graph.svg" width={84} height={35} alt="Up Trend Graph" />
+                ) : (
+                  <Image src="/downtrend.svg" width={84} height={35} alt="Down Trend Graph" />
+                )}
                 <Box
                   sx={{
                     display: "flex",

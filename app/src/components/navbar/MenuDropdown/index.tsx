@@ -8,7 +8,7 @@ const DropDown = () => {
   const router = useRouter();
   const LogoutFx = () => {
     Cookies.remove("token");
-    router.push("/");
+    router.push("/").then(() => router.reload());  
   };
 
   const is_authenticated = Cookies.get("token");
