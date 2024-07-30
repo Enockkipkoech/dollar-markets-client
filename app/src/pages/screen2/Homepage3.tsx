@@ -14,6 +14,8 @@ import React, { useState } from "react";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Squads from "@/components/sapp/Squads";
+import { FlexRowItems } from "@/styles/account-styles";
+import { CryptoTable } from "@/components/landing-section";
 
 export const Title = styled(Typography)(() => ({
   fontWeight: 700,
@@ -189,6 +191,29 @@ const Homepage3 = () => {
             </Title>
           </Box>
         </JoinCardContainer>
+        <FlexRowItems
+          sx={{
+            display: "flex",
+            background: "#1E1E24",
+            padding: "35px 25px",
+            borderRadius: "8px",
+            gap: "15px",
+            mt: "20px",
+            mb: "20px",
+            h1: {
+              fontFamily: "DM Sans",
+              weight: "700",
+              color: "#D6FC3E",
+              fontSize: "16px",
+            },
+          }}
+        >
+          <img src="/homepage2/CartIcon.svg" alt="" />
+          <h1>Bulk Trading Trading via Our OTC channel</h1>
+        </FlexRowItems>
+
+        <CryptoTable />
+        <br />
         <Box
           sx={{
             display: "flex",
