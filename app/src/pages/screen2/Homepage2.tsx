@@ -116,7 +116,7 @@ const Homepage2 = () => {
             flexDirection: "column",
             background: "#18181C",
             borderRadius: "8px",
-            padding: "12px"
+            padding: "12px",
           }}
         >
           {Competitions.map((item, index) => {
