@@ -16,8 +16,6 @@ import {
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
-import MenuIcon from "@mui/icons-material/Menu";
-import { NavbarLogo } from "@/components/navbar/launch";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
 import Homepage2 from "./Homepage2";
@@ -240,7 +238,7 @@ const Homepage = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const onDotClick = useCallback((index: number) => {
-    carouselRef.current.slideTo(index); // Function to change slide
+    carouselRef.current.slideTo(index); 
   }, []);
 
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
