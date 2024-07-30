@@ -8,10 +8,11 @@ import WithDraw from "../../../public/explorer/withdraw.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import {
   GET_FIAT_WALLET_QUERY,
   FIAT_TRANSACTION_QUERY,
+  FIAT_WALLET_SEND_MONEY
 } from "../../queries/payment";
 import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
@@ -22,6 +23,7 @@ import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
+import toast from "react-hot-toast";
 
 interface ExploreProps {
   title: string;
@@ -54,6 +56,8 @@ const FiatWallet = () => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
+  const [sendMoney,  {loading: sendLoading, error: sendError}] = useMutation(FIAT_WALLET_SEND_MONEY);
+
   const handleOpenModal = (title: string) => {
     if (title === "Withdraw") {
       setIsWithdrawModalOpen(true);
@@ -67,8 +71,25 @@ const FiatWallet = () => {
     setIsModalOpen(false);
   };
 
-  const handleSend = () => {
-    setIsModalOpen(false);
+  const handleSend = async () => {
+    try {
+      const response = await sendMoney({
+        variables: { data: { phone:  number, amount: Amount } },
+      });
+
+      console.log("Response: ", response);
+      const notify = () => toast.success("Successful sent money. Redirecting...");
+        notify();
+      setIsModalOpen(false);
+
+    } catch (error) {
+      console.log("Error: ", sendError);
+      const notify = () =>
+        toast.error(
+          sendError?.message! || "Error sending money. Please try again."
+        );
+      notify();
+    }
   };
 
   const handleWithdraw = () => {
