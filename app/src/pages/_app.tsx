@@ -34,6 +34,7 @@ import PasswordWrapperProvider, {
 import { AuthProvider } from "@/context/AuthProvider";
 import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
+import { useRouter } from "next/router";
 
 // Define Apollo Client setup
 // const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
@@ -98,6 +99,7 @@ function ProtectedComponent({ Component, pageProps }) {
 
 // Main App component .
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
+  const router = useRouter();
   const getLayout = Component.getLayout ?? ((page) => page);
 
   let pwaInstance = null;

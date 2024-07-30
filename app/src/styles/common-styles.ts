@@ -170,3 +170,8 @@ export const ItemsSelect = styled("select")(() => ({
     outline: "none",
   },
 }));
+
+export const LinkAnchor = styled(Box)(() => ({
+  position: "absolute",
+  top: "-10px",
+}));

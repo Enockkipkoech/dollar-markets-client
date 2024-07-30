@@ -29,23 +29,26 @@ import { Box } from "@mui/material";
 const copyCardData = [
   {
     title: "What is Copy Trading?",
-    description: "Copy Trading is... successful grow with Dollarapp.",
+    description:
+      "Copy trading lets you Mirror experienced traders' moves automatically.",
     image: "/down.svg",
     imageAlt: "Copy Icon",
     imageWidth: 57,
     imageHeight: 70,
   },
   {
-    title: "What is Copy Trading?",
-    description: "Copy Trading is... successful grow with Dollarapp.",
+    title: "What Do You Need to Copy Trade?",
+    description:
+      "Create account, choose compatible trader, let Dollarapp automate your investments.",
     image: "/down.svg",
     imageAlt: "Copy Icon",
     imageWidth: 57,
     imageHeight: 70,
   },
-    {
-    title: "What is Copy Trading?",
-    description: "Copy Trading is... successful grow with Dollarapp.",
+  {
+    title: "Why Copy Trade with Dollarapp?",
+    description:
+      "Dollarapp gives you Expert traders,time-saving strategies with higher return potential. ",
     image: "/down.svg",
     imageAlt: "Copy Icon",
     imageWidth: 57,
@@ -61,13 +64,25 @@ const CopySection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
 
+  const [copyDotIndex, setCopyDotIndex] = useState(0);
+  const copyDotTexts = [
+    "Copy the experts with Dollarapp",
+    "Follow the Dollarapp experts",
+    "Invest smarter with Dollarapp",
+    "Expert trades, effortless gains",
+    "Mimic the masters",
+    "Join Dollarapp today",
+    "Emulate top investors.",
+    "Connect with trading pros",
+  ];
+
   useEffect(() => {
     const interval1 = setInterval(() => {
-      setCount1((prevCount) => (prevCount >= 15 ? 15 : prevCount + 1));
+      setCount1((prevCount) => (prevCount >= 10 ? 10 : prevCount + 1));
     }, 100);
 
     const interval2 = setInterval(() => {
-      setCount2((prevCount) => (prevCount >= 1300 ? 1300 : prevCount + 10));
+      setCount2((prevCount) => (prevCount >= 300 ? 300 : prevCount + 10));
     }, 50);
 
     const interval3 = setInterval(() => {
@@ -76,10 +91,15 @@ const CopySection = () => {
       );
     }, 50);
 
+    const copyDotInterval = setInterval(() => {
+      setCopyDotIndex((prevIndex) => (prevIndex + 1) % copyDotTexts.length);
+    }, 5000);
+
     return () => {
       clearInterval(interval1);
       clearInterval(interval2);
       clearInterval(interval3);
+      clearInterval(copyDotInterval);
     };
   }, []);
 
@@ -120,7 +140,7 @@ const CopySection = () => {
           <CopyTitle>
             Trade With <span>Experts</span>
           </CopyTitle>
-          <Copydot>Trade Smarter, Not Harder</Copydot>
+          <Copydot>{copyDotTexts[copyDotIndex]}</Copydot>
         </CopyTitle2>
         <CopyWrapper>
           <CopyContent>
