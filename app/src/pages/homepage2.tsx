@@ -47,7 +47,6 @@ const CircleButtonsContainer = styled(Box)({
   gap: "8px",
   justifyContent: "space-around",
   marginTop: "60px",
-  cursor: "pointer",
 
   "& p": {
     fontFamily: "DM Sans",
@@ -251,7 +250,7 @@ const Homepage = () => {
         </SubNavbar>
         <CircleButtonsContainer>
           {circleButtonData.map(({ src, text }, index) => (
-            <FlexColumnItems>
+            <FlexColumnItems sx={{ cursor: "pointer" }}>
               <CircleBtn key={index}>
                 <img src={src} alt="" />
               </CircleBtn>
@@ -296,7 +295,8 @@ const Homepage = () => {
                     <BlueButton
                       sx={{
                         height: "31px !important",
-                        width: "90px",
+                        minWidth: "90px !important",
+                        width: "90px !important",
                         ml: "0",
                         borderRadius: "3px",
                         fontSize: "12px",
@@ -418,7 +418,8 @@ const Homepage = () => {
             <BlueButton
               sx={{
                 height: "31px !important",
-                width: "90px",
+                minWidth: "90px !important",
+                width: "90px !important",
                 ml: "0",
                 borderRadius: "3px",
                 fontSize: "12px",
@@ -429,6 +430,22 @@ const Homepage = () => {
             </BlueButton>
           </FlexColumnItems>
           <img src="/homepage2/JoinOurTrades.svg" alt="JoinOurTrades" />
+        </FlexRowItems>
+        <FlexRowItems
+          sx={{
+            display: "flex",
+            background: "#1E1E24",
+            padding: "20px",
+            h1: {
+              fontFamily: "DM Sans",
+              weight: "700",
+              color: "#D6FC3E",
+              fontSize: "16px",
+            },
+          }}
+        >
+          <img src="/CartIcon.svg" alt="" />
+          <h1>Bulk Trading Trading via Our OTC channel</h1>
         </FlexRowItems>
       </HomepageContainer>
     </DefaultLayout>
