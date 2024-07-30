@@ -42,6 +42,9 @@ const Withdraw = () => {
     setHideAmounts(!hideAmounts);
   };
 
+
+  const handleWithdraw = async (asset:  string, amountIn: string) => { };
+
   return (
     <>
       <DefaultLayout>
@@ -162,6 +165,7 @@ const Withdraw = () => {
           onClose={handleCloseModal}
           Address={Address}
           setAddress={setAddress}
+          onSubmit={handleWithdraw}
           Amount={Amount}
           setAmount={setAmount}
           ButtonTitle="Continue"

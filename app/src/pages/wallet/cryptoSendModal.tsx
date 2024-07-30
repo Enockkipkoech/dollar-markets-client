@@ -7,11 +7,12 @@ import { GraphValue, GraphValues } from "@/styles/proTaders-styles";
 import { FlexColumnItems } from "@/styles/account-styles";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import { CRYPTO_WALLET } from "@/queries/explore";
 
 interface WithdrawModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit?: () => void; // Adjust this type according to your actual submission logic
+  onSubmit: (withdrawAsset: string, amountIn: string) => void; // Adjust this type according to your actual submission logic
   modalTitle?: string;
   Address?: string;
   setAddress: React.Dispatch<React.SetStateAction<string>>;
@@ -40,6 +41,9 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   assetOptions = [],
 }) => {
   const theme = useTheme();
+  const [tokens, setTokens] = useState<any>([]);
+  const [withdrawAsset, setWithdrawAsset] = useState("");
+
   const [selectAsset, setAsset] = useState(
     assetOptions.length > 0 ? assetOptions[0].value : ""
   ); // Default value or you can set it dynamically based on props or state
@@ -56,6 +60,20 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
     }
   );
 
+
+  const SendAmount = async () => {
+    console.log("Send amount to the address");
+    onSubmit(withdrawAsset, Amount!);
+  }
+
+  const {
+    loading: walletLoading,
+    error,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+
   useEffect(() => {
     if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
       const fullAddress = currentUserData.currentUser.pkAddress;
@@ -64,6 +82,10 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
         "..." +
         fullAddress.substring(fullAddress.length - 5);
       setAddress(truncatedAddress);
+    }
+
+    if (wallet) {
+      setTokens(wallet.myCryptoWallet);
     }
   }, [currentUserLoading, currentUserData, setAddress]);
 
@@ -128,7 +150,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   >
                     <GraphValue>{selectAssetTitle}</GraphValue>
                     <FlexColumnItems>
-                      {assetOptions.length > 0 && (
+                      {tokens.length > 0 && (
                         <select
                           id="select-items"
                           value={selectAsset}
@@ -149,9 +171,9 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                             padding: "10px 5rem"
                           }}
                         >
-                          {assetOptions.map((option) => (
-                            <option key={option.value} value={option.value}>
-                              {option.label}
+                          {tokens.map((option) => (
+                            <option key={option.address} value={option.address}>
+                              {option.symbol}
                             </option>
                           ))}
                         </select>
@@ -180,8 +202,8 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   >
                     <CustomTextField
                       placeholder={AddressLabel}
-                      value={Address}
-                      onChange={(e) => setAddress(e.target.value)}
+                      value={withdrawAsset}
+                      onChange={(e) => setWithdrawAsset(e.target.value)}
                       type="text"
                       sx={{
                         ".MuiInputBase-root": {
@@ -221,7 +243,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                     }}
                   >
                     <CustomTextField
-                      placeholder="87000.00"
+                      placeholder="500"
                       value={Amount}
                       onChange={(e) => setAmount(e.target.value)}
                       type="number"
@@ -246,7 +268,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
               </Box>
 
               <BlueButton
-                onClick={onSubmit}
+                onClick={() => SendAmount()}
                 sx={{
                   margin: "30px 0 5px 0",
                   color: "#000",

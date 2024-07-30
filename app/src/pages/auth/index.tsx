@@ -65,15 +65,10 @@ function AuthUser() {
         notify();
         Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
         const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log("URL: ", urlWithoutQuery);
-        if (urlWithoutQuery === "/auth") {
-          router.push("/");
-          return;
-        } else {
-          router.push(urlWithoutQuery);
-          window.location.reload();
-          return;
-        }
+        console.log("Page: ", urlWithoutQuery === "/auth")
+        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
+          router.reload();
+        });
       } else {
         const notify = () =>
           toast.success(
@@ -130,12 +125,9 @@ function AuthUser() {
 
       console.log("URL: ", urlWithoutQuery);
 
-      if (urlWithoutQuery === "/auth") {
-        router.push("/");
-        return;
-      } else {
-        router.push(urlWithoutQuery);
-      }
+      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
+        router.reload();
+      });
 
       window.location.reload();
     } catch (error) {

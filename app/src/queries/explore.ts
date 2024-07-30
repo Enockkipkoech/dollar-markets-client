@@ -61,3 +61,12 @@ export const CRYPTO_WALLET = gql`
     }
   }
 `;
+
+export const WITHDRAW_CRYPTO = gql`
+  mutation Mutation($data: WithdrawCryptoInput!) {
+    withdrawCrypto(data: $data) {
+      status
+      msg
+    }
+  }
+`;

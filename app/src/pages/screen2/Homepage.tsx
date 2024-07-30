@@ -49,7 +49,7 @@ const CircleButtonsContainer = styled(Box)({
   display: "flex",
   gap: "8px",
   justifyContent: "space-around",
-  marginTop: "60px",
+  marginTop: "20px",
   cursor: "pointer",
 
   "& p": {
@@ -243,7 +243,7 @@ const Homepage = () => {
   return (
     <DefaultLayout pageTitle="Dollars App">
       <HomepageContainer>
-        <SubNavbar>
+        {/* <SubNavbar>
           <NavbarLogo>
             <img src="/homepage2/logo.svg" alt="logo" />
           </NavbarLogo>
@@ -255,7 +255,7 @@ const Homepage = () => {
               <MenuIcon sx={{ color: "#fff", fontSize: "24px" }} />
             </IconButton>
           </Box>
-        </SubNavbar>
+        </SubNavbar> */}
         <CircleButtonsContainer>
           {circleButtonData.map(({ src, text }, index) => (
             <FlexColumnItems>

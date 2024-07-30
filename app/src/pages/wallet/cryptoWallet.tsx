@@ -9,7 +9,7 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import { CRYPTO_WALLET } from "@/queries/explore";
+import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
 import { SWAP_TOKEN_INPUT } from "@/queries/swap";
@@ -112,6 +112,8 @@ const CryptoWallet = () => {
   } = useQuery(CRYPTO_WALLET);
 
   const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
+  const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
   useEffect(() => {
     let balance = 0;
@@ -222,7 +224,28 @@ const CryptoWallet = () => {
     setIsSwapModalOpen(false); // Close SwapModal
   };
 
-  const handleSend = () => {
+  const handleSend = async (withdrawAsset:  string, amountIn:  string) => {
+
+    try {
+      console.log("Submitting swap with", { withdrawAsset, amountIn });
+
+      const { data } = await sendTokens({
+        variables: {
+          data: {
+            token: withdrawAsset,
+            amount: amountIn,
+          },
+        },
+      });
+
+      if (data && data.swapTokens) {
+        console.log("Send result:", data.swapTokens);
+      } else {
+        console.error("No data returned from the send token mutation.");
+      }
+    } catch (error) {
+      console.error("Error send tokens:", error);
+    }
     handleCloseModal();
   };
 
@@ -421,7 +444,7 @@ const CryptoWallet = () => {
                 {item.info.percent_change_24h > 0 ? (
                   <Image src="/graph.svg" width={84} height={35} alt="Up Trend Graph" />
                 ) : (
-                  <Image src="/graph.svg" width={84} height={35} alt="Down Trend Graph" />
+                  <Image src="/downtrend.svg" width={84} height={35} alt="Down Trend Graph" />
                 )}
                 <Box
                   sx={{
