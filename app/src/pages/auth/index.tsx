@@ -129,7 +129,6 @@ function AuthUser() {
         router.reload();
       });
 
-      window.location.reload();
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
