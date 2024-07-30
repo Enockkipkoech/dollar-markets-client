@@ -51,6 +51,17 @@ const BottomNavbar = () => {
     }
   }, [router.pathname]);
 
+  //smooth scroll to view
+  useEffect(() => {
+    if (router.asPath.includes("#")) {
+      const id = router.asPath.split("#")[1];
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [router.asPath]);
+
   return (
     <BottomNavbarWrapper>
       {navItems.map((item, index) => (
