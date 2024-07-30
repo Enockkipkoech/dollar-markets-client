@@ -1,9 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
-import Buy from "../../../public/buy.svg";
-import Send from "../../../public/send.svg";
-import Receive from "../../../public/receive.svg";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
@@ -16,6 +13,11 @@ import { CRYPTO_WALLET } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
 import { SWAP_TOKEN_INPUT } from "@/queries/swap";
+import Send from "../../../public/explorer/deposit.svg";
+import Receive from "../../../public/explorer/withdraw.svg";
+import Buy from "../../../public/explorer/buy.svg";
+import Swap from "../../../public/explorer/swap.svg";
+
 
 interface ExploreProps {
   title: string;
@@ -77,7 +79,7 @@ const CryptoWallet = () => {
     },
     {
       title: "Swap",
-      icon: Buy,
+      icon: Swap,
       link: "",
       onClick: () => handleOpenModal("swap", "Swap"),
     },
@@ -267,7 +269,7 @@ const CryptoWallet = () => {
 
         <Grid
           container
-          spacing={2}
+          spacing={1}
           sx={{
             display: "flex",
             justifyContent: "center",
@@ -293,7 +295,7 @@ const CryptoWallet = () => {
                   alignItems: "center",
                   justifyContent: "center",
                   background: theme.palette.cardBg.main,
-                  height: "75px",
+                  height: "80px",
                   borderRadius: "5px",
                   boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
                   width: "100%",
