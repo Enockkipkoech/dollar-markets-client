@@ -1,3 +1,4 @@
+import React, { useCallback, useRef, useState } from "react";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
 import {
@@ -6,7 +7,6 @@ import {
   CarouselItem,
 } from "@/styles/pwaHome.styles";
 import { Box, Typography } from "@mui/material";
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import AliceCarousel from "react-alice-carousel";
 import CarouselCustomDots from "../screen2/CarouselCustomDots";
 
@@ -120,8 +120,6 @@ const TopContent = () => {
               justifyContent: "space-between",
               alignItems: "center",
               padding: "20px",
-              // height: "166px",
-              // marginY: "30px",
               borderRadius: "8px",
               marginBottom: "1rem",
             }}
