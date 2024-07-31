@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, Modal, styled, Typography } from "@mui/material";
 import SideBar from "./SideBar";
 import TopNavBar from "./TopNavBar";
@@ -50,7 +50,20 @@ const ContentArea = styled(Box)<{ isblurred: boolean }>(({ isblurred }) => ({
 
 export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
   open,
-}) => (
+}) =>   {
+  useEffect(() => {
+    const appRoot = document.getElementById("app-root");
+    if (appRoot) {
+      if (open) {
+        appRoot.style.filter = "blur(8px)";
+        appRoot.style.pointerEvents = "none"; // Optional: prevents interaction with blurred content
+      } else {
+        appRoot.style.filter = "";
+        appRoot.style.pointerEvents = "";
+      }
+    }
+  }, [open]);
+  return (
   <Modal
     open={open}
     aria-labelledby="wallet-connect-modal-title"
@@ -118,7 +131,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
       </ConnectBox>
     </Box>
   </Modal>
-);
+); 
+}
 
 const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const [selectedMenuItem, setSelectedMenuItem] =
