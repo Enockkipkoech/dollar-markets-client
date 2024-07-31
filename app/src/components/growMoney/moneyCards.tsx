@@ -367,14 +367,14 @@ const MoneyCards = () => {
           <span className="nairobi">Nairobi Street Kitchen</span>
         </CopyCard>
         <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "12px",
-            marginBottom: "10px",
-            width: "100%",
-            justifyContent: "center",
-          }}
+        sx={{
+          display: "grid",
+          gridTemplateColumns: "repeat(2, 1fr)", 
+          gap: "7px",
+          marginBottom: "10px",
+          width: "100%",
+          justifyContent: "center",
+        }}
         >
           {revCardData.map((card, index) => (
             <Revcard key={index}>
