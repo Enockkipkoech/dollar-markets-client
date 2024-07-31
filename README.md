@@ -9,4 +9,5 @@
 - Do not push `node_modules`.
   
 ```Failure to adhere to the above guidelines will result in the pull request being reverted```
+## GETTING STARTED
   
