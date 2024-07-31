@@ -164,6 +164,10 @@ export const CopyCard = styled(Box)(() => ({
   backgroundColor: "#1E2027",
   borderRadius: "8px",
   marginTop: "10px",
+  backgroundImage: "url('/bgc.svg')",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  backgroundSize: "contain",
 }));
 
 export const InviteCard = styled(Box)(() => ({
