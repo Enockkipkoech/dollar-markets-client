@@ -215,11 +215,9 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
                 <Toaster />
                 {/* <NoSSR> */}
                 {getLayout(
-                  <InstallPwaComponent
+                  <ProtectedComponent
                     Component={Component}
                     pageProps={pageProps}
-                    installPrompt={handleInstallClick}
-                    pwaInstance={pwaInstance}
                   />
                 )}
                 {/* </NoSSR> */}
