@@ -182,7 +182,7 @@ export const CryptoCard = styled(Box)(() => ({
 }))
 
 export const Revcard = styled(Box)(() => ({
-  width: '175px',
+  width: '165px',
   height: '188px',
   display: 'flex',
   flexDirection: 'column',

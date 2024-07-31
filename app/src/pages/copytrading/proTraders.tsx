@@ -41,6 +41,8 @@ import { RandomAvatar } from "react-random-avatars";
 import { IShiller } from "@/queries/copy-trade";
 import { formattedNumber } from "@/utils";
 import Image from "next/image";
+import TopContent from "./topContent";
+import Detailed from "./detailed";
 
 interface TraderData {
   name: string;
@@ -232,8 +234,8 @@ const ProTraders = () => {
   return (
     <DefaultLayout>
       <ProContainer>
-        <ProWrapper>
-        {/* <Box>What is Copy Trading?</Box> */}
+        <TopContent />
+        <ProWrapper sx={{ marginTop: "2rem" }}>
           <ProTitle>Our Pro Traders</ProTitle>
           {tradesData?.shillers?.map((trader, index) => (
             <ProBox key={index}>
@@ -267,7 +269,12 @@ const ProTraders = () => {
                       </CardValue>
                     </CardSubSection>
                   </Box>
-                  <ProBtn onClick={() => handleCopyClick(trader)}>Copy</ProBtn>
+                  <ProBtn
+                    onClick={() => handleCopyClick(trader)}
+                    sx={{ color: "#000", background: "#D6FC3E" }}
+                  >
+                    Copy
+                  </ProBtn>
                 </TopCard>
 
                 <RateCard>
@@ -701,6 +708,109 @@ const ProTraders = () => {
         ButtonTitle="Continue"
         // onSubmit={handleOtpSubmit}
       />
+      <Box>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "13px" }}>
+          <Typography
+            sx={{ fontWeight: 700, fontFamily: "DM Sans", fontSize: "1rem" }}
+          >
+            More Traders
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "1rem",
+              marginBottom: "2.2rem",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                background: "#18181C",
+                padding: "12px",
+                borderRadius: "8px",
+              }}
+            >
+              <Image src="/Risk1.svg" height={20} width={20} alt="" />
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  fontFamily: "DM Sans",
+                  fontSize: "14px",
+                }}
+              >
+                Medium Risk
+              </Typography>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                background: "#18181C",
+                padding: "12px",
+                borderRadius: "8px",
+              }}
+            >
+              <Image src="/Risk1.svg" height={20} width={20} alt="" />
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  fontFamily: "DM Sans",
+                  fontSize: "14px",
+                }}
+              >
+                Medium Risk
+              </Typography>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                background: "#18181C",
+                padding: "12px",
+                borderRadius: "8px",
+              }}
+            >
+              <Image src="/Risk1.svg" height={20} width={20} alt="" />
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  fontFamily: "DM Sans",
+                  fontSize: "14px",
+                }}
+              >
+                Medium Risk
+              </Typography>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                background: "#18181C",
+                padding: "12px",
+                borderRadius: "8px",
+              }}
+            >
+              <Image src="/Risk1.svg" height={20} width={20} alt="" />
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  fontFamily: "DM Sans",
+                  fontSize: "14px",
+                }}
+              >
+                Low Risk
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+        <Detailed />
+      </Box>
     </DefaultLayout>
   );
 };
