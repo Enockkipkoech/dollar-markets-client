@@ -218,17 +218,17 @@ const circleButtonData = [
 const moneyButtonData = [
   {
     src: "/Copy.svg",
-    text: "Make Money Guides",
+    text: "Guides",
     link: "/workOnline#make-money-guides",
   },
   {
     src: "/MoneyBlogs.svg",
-    text: "Make Money Blogs",
+    text: "Blogs",
     link: "/workOnline#make-money-blogs",
   },
   {
     src: "/MoneyTrends.svg",
-    text: "Make Money Trends",
+    text: "Trends",
     link: "/workOnline#make-money-trends",
   },
   {
@@ -626,7 +626,7 @@ const Homepage = () => {
         )}
         <MoneySection>
           <SectionHeading>
-            <h1>Make Money</h1>
+            <h1>Earn Dollars</h1>
             <span>See more</span>
           </SectionHeading>
           <MoneyButtonsContainer>
