@@ -161,7 +161,7 @@ export const CarouselContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
-  height: "192px",
+  height: "132px",
   position: "relative",
   overflowY: "hidden",
   overflowX: "auto",
@@ -187,7 +187,7 @@ export const CarouselItem = styled(Box)<CarouselItemProps>((props) => ({
   alignItems: "center",
   justifyContent: "center",
   width: "342px",
-  height: "172px",
+  height: "132px",
   backgroundImage: `url(${props.backgroundImage})`,
   backgroundSize: "contain",
   backgroundPosition: "center",
@@ -262,7 +262,7 @@ export const CarouselCustomDotsContainer = styled(Box)(() => ({
   position: "absolute",
   left: "calc(50% - 40px)",
   translate: "transform: translateX(-50%)",
-  bottom: "20px",
+  bottom: "10px",
   zIndex: 1,
 
   ".carousel_customDots__button": {
@@ -274,10 +274,10 @@ export const CarouselCustomDotsContainer = styled(Box)(() => ({
     display: "flex",
     height: "1px",
     width: "15px",
-    background: "#ffffff",
+    background: "var(--Grayscale-500, #A6A6A6)",
     zIndex: 2,
     "&.active": {
-      background: "#a6a6a6",
+      background: "var(--White-01, #FFF);",
     },
   },
 }));

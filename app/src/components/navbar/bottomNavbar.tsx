@@ -3,6 +3,8 @@ import { useTheme } from "@mui/material/styles";
 import {
   BottomNavbarWrapper,
   IconAndTextWrapper,
+  CurvedHome,
+  CurvedHomeWrapper,
 } from "@/styles/navbar-styles/navstyles";
 import {
   ExploreIcon,
@@ -12,6 +14,7 @@ import {
   MmcIcon,
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
+import Image from "next/image";
 
 const BottomNavbar = () => {
   const theme = useTheme();
@@ -19,14 +22,14 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
-    { Icon: FXDataIcon, label: "FX Data", link: "/landing/singleProduct" },
-    { Icon: GmcIcon, label: "Grow Money", link: "/grow-money" },
-    { Icon: HomeIcon, label: "Home", link: "/" },
-    { Icon: MmcIcon, label: "Make Money", link: "/workOnline" },
-    { Icon: ExploreIcon, label: "Explore", link: "/news" },
+    { Icon: FXDataIcon, label: "Explore", link: "/landing/singleProduct" },
+    { Icon: GmcIcon, label: "Trade", link: "/grow-money" },
+    { Icon: HomeIcon, label: "", link: "/" },
+    { Icon: MmcIcon, label: "Earn", link: "/workOnline" },
+    { Icon: ExploreIcon, label: "Communities", link: "/news" },
   ];
 
-  const handleItemClick = (label: string) => {
+  const handleItemClick = (label: string, link: string) => {
     setActiveItem(label);
   };
 
@@ -64,13 +67,38 @@ const BottomNavbar = () => {
 
   return (
     <BottomNavbarWrapper>
-      {navItems.map((item, index) => (
+      {navItems.slice(0, 2).map((item, index) => (
         <IconAndTextWrapper
           key={index}
-          onClick={() => {
-            handleItemClick(item.label);
-            router.push(item.link);
-          }}
+          onClick={() => handleItemClick(item.label, item.link)}
+        >
+          <item.Icon
+            fillColor={
+              item.label === activeItem
+                ? theme.palette.secondary.main
+                : theme.palette.primary.main
+            }
+          />
+          <span className={activeItem === item.label ? "active" : ""}>
+            {item.label}
+          </span>
+        </IconAndTextWrapper>
+      ))}
+      <CurvedHomeWrapper>
+        <CurvedHome onClick={() => handleItemClick("Home", "/")}>
+          <HomeIcon
+            fillColor={
+              "Home" === activeItem
+                ? theme.palette.secondary.main
+                : theme.palette.primary.main
+            }
+          />
+        </CurvedHome>
+      </CurvedHomeWrapper>
+      {navItems.slice(3).map((item, index) => (
+        <IconAndTextWrapper
+          key={index}
+          onClick={() => handleItemClick(item.label, item.link)}
         >
           <item.Icon
             fillColor={
@@ -87,5 +115,6 @@ const BottomNavbar = () => {
     </BottomNavbarWrapper>
   );
 };
+
 
 export default BottomNavbar;
