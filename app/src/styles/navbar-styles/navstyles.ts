@@ -1,5 +1,27 @@
 import { BottomNavigation, Box, styled } from "@mui/material";
 
+export const CurvedHomeWrapper = styled(Box)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  position: "relative",
+  width: "80px",
+  height: "60px",
+  top: "-20px", // Adjust this to position the curve properly
+}));
+
+export const CurvedHome = styled(Box)(({ theme }) => ({
+  width: "70px",
+  height: "70px",
+  backgroundColor: theme.palette.cardBg.main,
+  borderRadius: "50% 50% 0 0", // This creates a top curve only
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  // boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.25)",
+  cursor: "pointer",
+}));
+
 export const BottomNavbarWrapper = styled(BottomNavigation)(({theme}) => ({
   display: "flex",
   flexDirection: "row",
