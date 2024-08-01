@@ -48,7 +48,7 @@ const TopNavbar = () => {
             }}
           >
             <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
-            <Image src="/nav/flag.svg" width={21} height={17} alt="" />
+            <Image src="/nav/flag.svg" width={21} height={15} alt="" />
           </Box>
           <Typography
             sx={{
@@ -56,7 +56,7 @@ const TopNavbar = () => {
               fontWeight: 300,
               display: "flex",
               gap: "2px",
-              fontSize: "1.4rem",
+              fontSize: "1.1rem",
               alignItems: "flex-start",
             }}
           >
@@ -65,7 +65,7 @@ const TopNavbar = () => {
                 color: "#D6FC3E",
                 fontSize: "10px",
                 fontWeight: "400",
-                lineHeight: "1.7rem",
+                lineHeight: "1.4rem",
               }}
             >
               KES
@@ -78,10 +78,10 @@ const TopNavbar = () => {
               display: "flex",
               gap: "2px",
               flexDirection: "column",
-              paddingTop: "8px"
+              paddingTop: "8px",
             }}
           >
-            <Image src="/bar.svg" height={12} width={12} alt="" />
+            <Image src="/nav/live.gif" height={12} width={12} alt="" />
             <Typography
               sx={{
                 color: "white",
@@ -90,6 +90,7 @@ const TopNavbar = () => {
                 fontSize: "7px",
               }}
             >
+              {" "}
               LIVE
             </Typography>
           </Box>
