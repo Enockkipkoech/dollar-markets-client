@@ -51,7 +51,27 @@ export const FlexRowItems = styled(Box)(() => ({
 export const FlexColumnItems = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column", boxSizing: "border-box",
+  alignItems: "center",
+  justifyContent: "center",
 }));
+
+export const IconContainer = styled('div')({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  
+  '& img': {
+    width: '40px',   // Adjust size as needed
+    height: '40px',  // Adjust size as needed
+    marginBottom: '8px',  // Space between icon and text
+  },
+  
+  '& p': {
+    margin: 0,
+    fontSize: '10px',  // Adjust text size as needed
+    textAlign: 'center',
+  },
+});
 
 export const CardButton = styled(Button)(() => ({
   width: "96.5px",
