@@ -4,7 +4,7 @@ export const NavContainer = styled(Box)(() => ({
   width: "100%",
   height: "54px",
   display: "flex",
-  alignItems: "center",
+  // alignItems: "center",
   justifyContent: "center",
   position: "relative",
   zIndex: 100,
