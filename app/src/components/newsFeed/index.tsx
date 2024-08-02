@@ -13,7 +13,18 @@ import {
   ProConatiner
 } from "@/styles/news-styles";
 import Image from "next/image";
-import { Box, Skeleton } from "@mui/material";
+import {
+  Box,
+  Paper,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography
+} from "@mui/material";
 import { useQuery } from "@apollo/client";
 import { GET_LATEST_NEWS } from "@/queries/news";
 import Link from "next/link";
@@ -42,20 +53,33 @@ const newsData: NewsProps[] = [
     link: "https://www.shopify.com/blog/how-to-become-successful"
   }
 ];
-
+const products = [
+  {
+    token: "Geek AI",
+    date: "Aug 30 2024",
+    imageSrc: "/explore/ai.svg",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+  },
+  {
+    token: "Maskani",
+    date: "Aug 30 2024",
+    imageSrc: "/explore/ai.svg",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+  },
+  {
+    token: "COMO",
+    date: "Aug 30 2024",
+    imageSrc: "/explore/ai.svg",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+  }
+];
 const NewsFeed = () => {
   const { data, refetch, loading, error } = useQuery(GET_LATEST_NEWS);
 
   return (
     <NewsContainer>
       <NewsWrapper>
-        <NewsBox>
-          <NewsTitle>News & Updates</NewsTitle>
-          <NewsLabel>
-            Latest
-            <Image src="/sortIcon.svg" height={15} width={22} alt="latest" />
-          </NewsLabel>
-        </NewsBox>
+        <NewsTitle>Dollars App Deals</NewsTitle>
 
         <JoinCardContainer
           sx={{
@@ -73,6 +97,23 @@ const NewsFeed = () => {
               <br />
               Dollars Ap
             </span>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#212126",
+                color: "#575B66",
+                padding: "3px 8px",
+                borderRadius: "43px",
+                fontFamily: "DM Sans",
+                fontSize: "12px",
+                fontWeight: 400,
+                marginTop: "10px"
+              }}
+            >
+              Coming Soon
+            </Box>
           </Box>
         </JoinCardContainer>
         {newsData.slice(0, 1).map((blogs, index) => (
@@ -82,18 +123,6 @@ const NewsFeed = () => {
               window.open(blogs.link, "_blank", "noopener,noreferrer");
             }}
           >
-            <CategoryTitle>
-              <Image
-                src={blogs.icon}
-                height={15}
-                width={15}
-                alt="moreIcon"
-                style={{ borderRadius: "50%" }}
-              />
-              <span className="author">
-                {blogs.category} {blogs.time}
-              </span>
-            </CategoryTitle>
             {/* <CardImg>
               <Image
                 src={blogs.image}
@@ -103,6 +132,32 @@ const NewsFeed = () => {
               />
             </CardImg> */}
             <span className="desc">{blogs.text}</span>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                color: "#575B66",
+                gap: "10px"
+              }}
+            >
+              <span className="author">By Dollars App Team · 23h</span>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#212126",
+                  padding: "3px 8px",
+                  borderRadius: "43px",
+                  fontFamily: "DM Sans",
+                  fontSize: "12px",
+                  fontWeight: 400
+                }}
+              >
+                Article
+              </Box>
+            </Box>
           </BlogsCardContainer>
         ))}
         <JoinCardContainer>
@@ -112,7 +167,7 @@ const NewsFeed = () => {
               alignItems: "flex-start",
               flexDirection: "column",
               gap: "5px",
-              backgroundImage: "url(/umbrella.svg)",
+              backgroundImage: "url(/umbrella.svg)"
             }}
           >
             <span className="title">Join Our Airdrops Program & Earn $$</span>
@@ -134,6 +189,140 @@ const NewsFeed = () => {
           </Box>
           <Image src="/umbrella.png" alt="umbrella" width={100} height={116} />
         </JoinCardContainer>
+        <h4>Upcoming Token Listings</h4>
+        <TableContainer component={Paper}>
+          <Table sx={{ minWidth: 350 }} aria-label="product table">
+            <TableHead>
+              <TableRow>
+                <TableCell
+                  sx={{
+                    borderBottom: "none",
+                    color: "#575B66",
+                    fontSize: "10px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "400",
+                    padding: "8px"
+                  }}
+                >
+                  Token
+                </TableCell>
+                <TableCell
+                  sx={{
+                    borderBottom: "none",
+                    color: "#575B66",
+                    fontSize: "10px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "400",
+                    padding: "8px"
+                  }}
+                >
+                  Launch Date
+                </TableCell>
+                <TableCell
+                  sx={{
+                    borderBottom: "none",
+                    color: "#575B66",
+                    fontSize: "10px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "400",
+                    padding: "8px"
+                  }}
+                >
+                  Purchase Methods
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {products.map((product, index) => (
+                <TableRow key={index}>
+                  <TableCell
+                    sx={{
+                      borderBottom: "none",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      padding: "8px"
+                    }}
+                  >
+                    <Image
+                      src={product.imageSrc}
+                      alt={product.token}
+                      width={21}
+                      height={21}
+                      objectFit="contain"
+                      style={{ borderRadius: "50%" }}
+                    />
+                    <Typography
+                      sx={{
+                        color: "#FFFFFF",
+                        fontSize: "12px",
+                        fontFamily: "DM Sans",
+                        fontWeight: "500"
+                      }}
+                    >
+                      {product.token}
+                    </Typography>
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: "none", padding: "8px" }}>
+                    <Typography
+                      sx={{
+                        color: "#575B66",
+                        fontSize: "12px",
+                        fontFamily: "DM Sans",
+                        fontWeight: "500"
+                      }}
+                    >
+                      {product.date}
+                    </Typography>
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      borderBottom: "none",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px"
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        position: "relative",
+                        width: "47px",
+                        height: "21px",
+                      }}
+                    >
+                      {product.icon.map((iconSrc, idx) => (
+                        <Image
+                          key={idx}
+                          src={iconSrc}
+                          alt={`icon-${idx}`}
+                          width={21}
+                          height={21}
+                          objectFit="contain"
+                          style={{
+                            borderRadius: "50%",
+                            position: "absolute",
+                            left: `${idx * 10}px`
+                          }}
+                        />
+                      ))}
+                    </Box>
+                    <Typography
+                      sx={{
+                        color: "#575B66",
+                        fontSize: "10px",
+                        fontFamily: "DM Sans",
+                        fontWeight: "400",
+                        textDecoration: "underline"
+                      }}
+                    >
+                      Learn More
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
         <Box>
           <GiftCard
             title="Invite Your Friends"
@@ -228,7 +417,7 @@ const NewsFeed = () => {
             <span className="desc">{news.text}</span>
           </BlogsCardContainer>
         ))}
-        {loading && <NewsLoader />}
+        {/* {loading && <NewsLoader />}
 
         {data?.news.map((newsItem, index) => (
           <Link href={newsItem.link} target="__blank">
@@ -251,7 +440,7 @@ const NewsFeed = () => {
               </Box>
             </NewsCard>
           </Link>
-        ))}
+        ))} */}
       </NewsWrapper>
     </NewsContainer>
   );
