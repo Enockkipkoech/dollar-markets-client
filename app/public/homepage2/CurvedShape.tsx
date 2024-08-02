@@ -7,7 +7,7 @@ const CurvedShape = () => {
       sx={{
         position: "absolute",
         right: "0",
-        background: "#000",
+        background: "#131316",
         width: "100%",
       }}
     >
