@@ -7,9 +7,12 @@ import {
   BuySellBtn,
   BuySellTab,
   BuySellTabsWrapper,
+  CardWrapper,
   GetListedBtn,
   Ip2pContainer,
   ItemsSelectBox,
+  SwapCard,
+  SwapContainer,
 } from "@/styles/instant-styles";
 import { Box } from "@mui/material";
 import AccessTimeFilledIcon from "@mui/icons-material/AccessTimeFilled";
@@ -25,6 +28,7 @@ import { useRouter } from "next/router";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import AddIcon from "@mui/icons-material/Add";
+import { TextContainer } from "@/styles/subscriptionStyles";
 
 const Ip2p = () => {
   const router = useRouter();
@@ -127,8 +131,19 @@ const Ip2p = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
+        <SwapContainer>
+          {/* <TextContainer> */}
+            <h1>Swap Anytime<br /><h2>Anywhere</h2></h1>
+          {/* </TextContainer> */}
+          <SwapCard>
+            <CardWrapper>
+            <h1>What is Swap</h1>
+            <p>Experience seamless trading with our Instant Peer-to-Peer Swap feature. Effortlessly exchange assets directly with other users in real time, ensuring quick, secure, and efficient transactions. Harness the power of decentralization for your trading needs.</p>
+            </CardWrapper>
+          </SwapCard>
+        </SwapContainer>
         <Ip2pContainer>
-          <h1>IP2P</h1>
+          {/* <h1>IP2P</h1> */}
           <Box
             sx={{
               display: "flex",

@@ -74,7 +74,7 @@ const CircleButtonsContainer = styled(Box)({
   gap: "8px",
   justifyContent: "space-around",
   marginTop: "20px",
-  cursor: "pointer",
+  // cursor: "pointer",
 
   "& p": {
     fontFamily: "DM Sans",
@@ -209,11 +209,14 @@ const Mcontainer = styled(Box)({
 });
 
 const circleButtonData = [
-  { src: "/T1.svg", text: "Earn" },
-  { src: "/E1.svg", text: "Trade" },
-  { src: "/X1.svg", text: "Exchange" },
-  { src: "/TT1.svg", text: "Transfers" },
+  { src: "/T1.svg", text: "Earn", link: "/workOnline" },
+  { src: "/E1.svg", text: "Trade", link: "/copytrading/proTraders" },
+  { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
+  { src: "/gift.svg", text: "Gifts", link: "/news"},
 ];
+
+
+
 
 const moneyButtonData = [
   {
@@ -329,6 +332,7 @@ const Homepage = () => {
       </CarouselCustomDotsContainer>
     );
   };
+  
 
   return (
     <DefaultLayout pageTitle="Dollars App">
@@ -475,16 +479,18 @@ const Homepage = () => {
           </CarouselItem>
         </CarouselContainer> */}
 
-        <CircleButtonsContainer>
-          {circleButtonData.map(({ src, text }, index) => (
-            <FlexColumnItems sx={{ cursor: "pointer" }}>
-              <CircleBtn key={index}>
-                <img src={src} alt="" />
-              </CircleBtn>
-              <p>{text}</p>
-            </FlexColumnItems>
-          ))}
-        </CircleButtonsContainer>
+<CircleButtonsContainer>
+  {circleButtonData.map(({ src, text, link }, index) => (
+    <a href={link} key={index} style={{ textDecoration: 'none', color: 'inherit' }}>
+      <FlexColumnItems sx={{ cursor: "pointer" }}>
+        <CircleBtn>
+          <img src={src} alt={text} />
+        </CircleBtn>
+        <p>{text}</p>
+      </FlexColumnItems>
+    </a>
+  ))}
+</CircleButtonsContainer>
 
 <Mcontainer>
   <img src="/dropdown.svg" alt="$" className="dollar-sign" />
