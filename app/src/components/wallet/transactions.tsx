@@ -21,12 +21,16 @@ interface TransactionsTableProps {
   isLoading: boolean;
   isError: boolean;
   transactions: Transaction[];
+  rate?: number;
+  symbol?: string;
 }
 
 const TransactionsTable = ({
   isLoading,
   isError,
   transactions,
+  rate,
+  symbol,
 }: TransactionsTableProps) => {
   const theme = useTheme();
   const getStatusColor = (status) => {
@@ -67,7 +71,7 @@ const TransactionsTable = ({
         return "/withdraw.svg";
       case "Send":
         return "/snd.svg";
-      
+
       default:
         return "/up.svg";
     }
@@ -85,14 +89,30 @@ const TransactionsTable = ({
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ fontFamily: "DM Sans", fontSize:"10px",color:"#575B66" }}>ID</TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
+            <TableCell
+              sx={{ fontFamily: "DM Sans", fontSize: "10px", color: "#575B66" }}
+            >
+              ID
+            </TableCell>
+            <TableCell
+              sx={{ fontFamily: "DM Sans", fontSize: "10px", color: "#575B66" }}
+            >
               Type
             </TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66",display:'flex',alignItems:"center", }}>
-            Amount (KES)
+            <TableCell
+              sx={{
+                fontFamily: "DM Sans",
+                fontSize: "10px",
+                color: "#575B66",
+                display: "flex",
+                alignItems: "center",
+              }}
+            >
+              Amount ({symbol ? symbol : "KES"})
             </TableCell>
-            <TableCell sx={{ fontFamily: "DM Sans",fontSize:"10px",color:"#575B66" }}>
+            <TableCell
+              sx={{ fontFamily: "DM Sans", fontSize: "10px", color: "#575B66" }}
+            >
               Status
             </TableCell>
           </TableRow>
@@ -117,17 +137,46 @@ const TransactionsTable = ({
           ) : (
             transactions.map((transaction, index) => (
               <TableRow key={transaction.id}>
-                <TableCell sx={{ fontFamily: "DM Sans",color:"#575B66",fontSize:"10px" }}>
+                <TableCell
+                  sx={{
+                    fontFamily: "DM Sans",
+                    color: "#575B66",
+                    fontSize: "10px",
+                  }}
+                >
                   {index + 1}
                 </TableCell>
-                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px", alignItems:"center", width:"95px"}}>
-                  {transaction.type} <Image src={getIconSrc(transaction.type)} height={10} width={10} alt="statusIcon" />
+                <TableCell
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontSize: "12px",
+                    alignItems: "center",
+                    width: "95px",
+                  }}
+                >
+                  {transaction.type}{" "}
+                  <Image
+                    src={getIconSrc(transaction.type)}
+                    height={10}
+                    width={10}
+                    alt="statusIcon"
+                  />
                 </TableCell>
-                <TableCell sx={{ fontFamily: "DM Sans",fontSize:"12px",color:"#575B66" }}>{` ${formattedNumber(transaction.amount)} `}</TableCell>
+                <TableCell
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontSize: "12px",
+                    color: "#575B66",
+                  }}
+                >{` ${formattedNumber(
+                  symbol == "USD"
+                    ? transaction.amount / rate!
+                    : transaction.amount
+                )} `}</TableCell>
                 <TableCell>
                   <Typography
                     sx={{
-                      border:`1px solid ${getStatusColor(transaction.status)}`,
+                      border: `1px solid ${getStatusColor(transaction.status)}`,
                       padding: "2px 4px",
                       color: getTextColor(transaction.status),
                       borderRadius: "5px",
