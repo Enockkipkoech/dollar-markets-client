@@ -1,9 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import ModalWithDropdown from "./MenuDropdown";
+import CurvedShape from "../../../public/homepage2/CurvedShape";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
+
+function toOneDecimalPlaceWithoutRounding(number) {
+  // Convert the number to a string
+  let numStr = number.toString();
+
+  // Find the position of the decimal point
+  let decimalIndex = numStr.indexOf(".");
+
+  // If there's no decimal point, return the number as is
+  if (decimalIndex === -1) {
+    return number;
+  }
+
+  // Extract the portion of the string up to one digit after the decimal point
+  let truncatedStr = numStr.slice(0, decimalIndex + 2);
+
+  // Convert the truncated string back to a number
+  return Number(truncatedStr);
+}
 
 const TopNavbar = () => {
   const router = useRouter();
@@ -11,6 +33,38 @@ const TopNavbar = () => {
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: "KES",
+        value: "1",
+      },
+    },
+  });
+
+  useEffect(() => {
+    //refecth every 60 seconds
+    const interval = setInterval(() => {
+      refetchCurrencyRates();
+    }, 1000 * 60 * 60);
+
+    return () => clearInterval(interval);
+  }, [refetchCurrencyRates]);
+
+  let currencyRate = 0;
+
+  if (currencyRates && currencyRates.currencyRate) {
+    currencyRate = toOneDecimalPlaceWithoutRounding(
+      currencyRates.currencyRate.data.value
+    );
+  }
 
   return (
     <NavContainer>
@@ -70,7 +124,7 @@ const TopNavbar = () => {
             >
               KES
             </span>
-            128.7
+            {currencyRate}
           </Typography>
 
           <Box
@@ -116,7 +170,8 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            onClick={() => router.push("/instant-pay/ip2p")}
+            // onClick={() => router.push("/instant-pay/ip2p")}
+            onClick={() => router.push("/transfer")}
           />
 
           <Image
@@ -140,6 +195,15 @@ const TopNavbar = () => {
           <ModalWithDropdown open={open} handleClose={handleClose} />
         </Box>
       </NavWrapper>
+
+      <CurvedShape />
+      <Box
+        sx={{
+          position: "absolute",
+          background: "#000",
+          width: "100%",
+        }}
+      ></Box>
     </NavContainer>
   );
 };
