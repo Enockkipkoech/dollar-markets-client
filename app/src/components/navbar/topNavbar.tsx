@@ -4,6 +4,7 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import ModalWithDropdown from "./MenuDropdown";
+import CurvedShape from "../../../public/homepage2/CurvedShape";
 
 const TopNavbar = () => {
   const router = useRouter();
@@ -13,8 +14,8 @@ const TopNavbar = () => {
   const handleClose = () => setOpen(false);
 
   return (
-    <NavContainer>
-      <NavWrapper>
+    <NavContainer sx={{ height: "54px", position: "relative" }}>
+      {/* <NavWrapper>
         <img
           src="/logo1.svg"
           alt="logo"
@@ -66,7 +67,16 @@ const TopNavbar = () => {
 
           <ModalWithDropdown open={open} handleClose={handleClose} />
         </Box>
-      </NavWrapper>
+      </NavWrapper> */}
+
+      <CurvedShape />
+      <Box
+        sx={{
+          position: "absolute",
+          background: "#000",
+          width: "100%",
+        }}
+      ></Box>
     </NavContainer>
   );
 };
