@@ -6,6 +6,7 @@ export const CardContainer = styled(Box)(() => ({
   borderRadius: "12px",
   padding: "5%",
   marginTop: "10px",
+  
 
   ".balance": {
     fontFamily: "Roboto",
@@ -50,11 +51,105 @@ export const InstantText = styled(Box)(() => ({
 }));
 
 //ip2p
+
+export const SwapContainer  = styled(Box)(() => ({
+display: "flex",
+flexDirection: "column",
+width: "100%",
+height: "auto",
+gap: "30px",
+h1: {
+  fontFamily: "DM Sans",
+  fontSize: "28px",
+  fontWeight: "700",
+  color:" var(--white-100, #FFF)",
+},
+h2: {
+  fontFamily: "DM Sans",
+  fontSize: "28px",
+  fontWeight: "700",
+  color:"#D6FC3E",
+}
+}));
+
+export const TextContainer  = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  height: "auto",
+  textAlign: "start",
+  h1: {
+    fontFamily: "DM Sans",
+    fontSize: "28px",
+    fontWeight: "700",
+    color:" var(--white-100, #FFF)",
+  },
+  h2: {
+    fontFamily: "DM Sans",
+    fontSize: "28px",
+    fontWeight: "700",
+    color:"#D6FC3E",
+  }
+  }));
+
+  export const SwapCard = styled(Box)(() => ({
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    height: "182px",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundImage: "url('/NBG.svg')",
+    backgroundRepeat: "no-repeat",
+    backgroundSize: "cover",
+    backgroundPosition : "center",
+    borderRadius: "8px",
+    gap: "6px",
+    h1: {
+      fontFamily: "DM Sans",
+      fontSize: "18px",
+      fontWeight: "700",
+      color:" #D6FC3E",
+      marginBottom: "15px",
+    },
+    p: {
+      fontFamily: "Poppins",
+      fontSize: "12px",
+      fontWeight: "400",
+      color:" #FFF",
+      width: "90%",
+    }
+  }));
+
+  export const CardWrapper = styled(Box)(() => ({
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    height: "auto",
+    h1: {
+      fontFamily: "DM Sans",
+      fontSize: "18px",
+      fontWeight: "700",
+      color:" #D6FC3E",
+      marginBottom: "15px",
+    },
+    p: {
+      fontFamily: "Poppins",
+      fontSize: "12px",
+      fontWeight: "400",
+      color:" #FFF",
+      width: "90%",
+    }
+  }));
+  
+
+
 export const Ip2pContainer = styled(Box)(() => ({
   h1: {
     fontFamily: "Plus Jakarta Sans",
     fontSize: "18px",
     fontWeight: "600",
+
   },
 }));
 
