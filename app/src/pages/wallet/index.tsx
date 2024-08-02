@@ -4,6 +4,7 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { Box, Tab, Tabs } from "@mui/material";
 import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
+import DollarWallet from "./dollarWallet";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(0);
@@ -29,27 +30,45 @@ const Wallets = () => {
             }}
           >
             <Tab
+             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: -4, top: 25 }} />}
+              iconPosition="start"
               sx={{
                 textTransform: "none",
                 fontFamily: "DM Sans, Montserrat",
-                fontSize: "16px",
-                fontWeight: "600",
+                fontSize: "14px",
+                fontWeight: "400",
+
               }}
-              label="Fiat"
+              label="Local Currency"
             />
             <Tab
+             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: 1, top: 25 }} />}
+              iconPosition="start"
               sx={{
                 textTransform: "none",
                 fontFamily: "DM Sans, Montserrat",
-                fontSize: "16px",
-                fontWeight: "600",
+                fontSize: "14px",
+                fontWeight: "400",
               }}
               label="Crypto"
+            />
+            <Tab
+             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: 1, top: 25 }} />}
+              iconPosition="start"
+              sx={{
+                textTransform: "none",
+                fontFamily: "DM Sans, Montserrat",
+                fontSize: "14px",
+                fontWeight: "400",
+              }}
+              label="Dollars"
             />
           </Tabs>
 
           {value == 0 && <FiatWallet />}
           {value == 1 && <CryptoWallet />}
+          {value == 2 && <DollarWallet />}
+
         </Box>
       </AuthRequireWrapper>
     </DefaultLayout>
