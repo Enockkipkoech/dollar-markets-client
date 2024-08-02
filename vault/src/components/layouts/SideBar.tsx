@@ -57,8 +57,8 @@ const SideBar: React.FC<SideBarProps> = ({ onMenuItemClick }) => {
               <Avatar alt="Remy Sharp" src="/Profile.png" />
             </StyledBadge>
             <AdminTitles>
-              <AdminName>Kimuzi</AdminName>
-              <AdminRole>Dollars App Admin</AdminRole>
+              <AdminName>Eqam Desk</AdminName>
+              <AdminRole>The Call Trader</AdminRole>
             </AdminTitles>
           </Box>
           <Image src="/svg/Selector.svg" height={13} width={3} alt="" />

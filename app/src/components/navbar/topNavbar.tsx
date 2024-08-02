@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavContainer, NavWrapper } from "@/styles/navbar-styles/topbar-styles";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import ModalWithDropdown from "./MenuDropdown";
@@ -14,15 +14,88 @@ const TopNavbar = () => {
   const handleClose = () => setOpen(false);
 
   return (
-    <NavContainer sx={{ height: "54px", position: "relative" }}>
-      {/* <NavWrapper>
-        <img
-          src="/logo1.svg"
-          alt="logo"
-          className="logo"
-          onClick={() => router.push("/")}
-          style={{ marginLeft: "20px" }}
-        />
+    <NavContainer>
+      <NavWrapper>
+        <Box
+          sx={{
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            zIndex: 2,
+            padding: "0 20px",
+            height: "100%",
+
+            // "&::before": {
+            //   content: '""',
+            //   position: "absolute",
+            //   top: 0,
+            //   left: "-20px",
+            //   width: "calc(100% + 40px)",
+            //   height: "100%",
+            //   zIndex: -1,
+            //   background: "#131316",
+            //   clipPath: "path('M0 0 C50 10, 170 -5, 325 10 C400 85, 400 60, 450 20 V100 H0 Z')",
+            // },
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              gap: "5px",
+              alignItems: "flex-start",
+              height: "20px",
+              paddingRight: "5px",
+            }}
+          >
+            <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
+            <Image src="/nav/flag.svg" width={21} height={15} alt="" />
+          </Box>
+          <Typography
+            sx={{
+              color: "white",
+              fontWeight: 300,
+              display: "flex",
+              gap: "2px",
+              fontSize: "1.1rem",
+              alignItems: "flex-start",
+            }}
+          >
+            <span
+              style={{
+                color: "#D6FC3E",
+                fontSize: "10px",
+                fontWeight: "400",
+                lineHeight: "1.4rem",
+              }}
+            >
+              KES
+            </span>
+            128.7
+          </Typography>
+
+          <Box
+            sx={{
+              display: "flex",
+              gap: "2px",
+              flexDirection: "column",
+              paddingTop: "8px",
+            }}
+          >
+            <Image src="/nav/live.gif" height={12} width={12} alt="" />
+            <Typography
+              sx={{
+                color: "white",
+                height: "3px",
+                width: "10px",
+                fontSize: "7px",
+              }}
+            >
+              {" "}
+              LIVE
+            </Typography>
+          </Box>
+        </Box>
         <Box
           sx={{
             display: "flex",
@@ -39,7 +112,7 @@ const TopNavbar = () => {
           }}
         >
           <Image
-            src="/nav/arrow.svg"
+            src="/nav/arrow-2.svg"
             alt="menu icon"
             width={20}
             height={20}
@@ -48,7 +121,7 @@ const TopNavbar = () => {
           />
 
           <Image
-            src="/nav/wallet.svg"
+            src="/nav/wallet-3.svg"
             alt="menu icon"
             width={20}
             height={20}
@@ -57,9 +130,9 @@ const TopNavbar = () => {
           />
 
           <Image
-            src="/nav/menu.svg"
+            src="/nav/user.svg"
             alt="menu icon"
-            width={15}
+            width={20}
             height={20}
             onClick={handleOpen}
             style={{ cursor: "pointer" }}

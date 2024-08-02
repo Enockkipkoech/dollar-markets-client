@@ -32,7 +32,7 @@ const Navbar = () => {
   return (
     <NavbarComponent>
       <LaunchComponent />
-      <SharedNavWrapper>
+      {/* <SharedNavWrapper>
         <NavbarLogo>
           <img src="/logo1.svg" alt="logo" />
         </NavbarLogo>
@@ -44,7 +44,13 @@ const Navbar = () => {
             <MenuIcon sx={{ color: "#fff", fontSize: "24px" }} />
           </IconButton>
         </Box>
-      </SharedNavWrapper>
+      </SharedNavWrapper> */}
+
+
+
+
+
+      
       
       <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
       <Toolbar sx={{ justifyContent: "flex-end", backgroundColor: "#212126", }}>

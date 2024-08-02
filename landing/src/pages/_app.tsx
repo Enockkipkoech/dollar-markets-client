@@ -14,8 +14,11 @@ interface ProtectedComponentProps {
 function ProtectedComponent({ Component, pageProps }: ProtectedComponentProps) {
   const { isAllowed } = usePasswordWrapper();
 
+  // return (
+  //   <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+  // );
   return (
-    <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
+   <Component {...pageProps} />
   );
 }
 

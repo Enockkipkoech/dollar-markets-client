@@ -2,26 +2,35 @@ import { Box, styled } from "@mui/material";
 
 export const NavContainer = styled(Box)(() => ({
   width: "100%",
-  height: "49px",
+  height: "54px",
   display: "flex",
   // alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "#F8F9FA",
   position: "relative",
-  zIndex: 100
+  zIndex: 100,
 }));
 
-export const NavWrapper = styled(Box)(({theme}) => ({
+export const NavWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  width: "100vh",
-  height: "100%",
-  
-  background: theme.palette.cardBg.main,
+  width: "100%",
+  height: "54px",
+  backgroundImage: "url(/nav/new.svg)",
+  backgroundPosition: "center",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  position: "relative",
+  zIndex: 1,
+
   ".logo": {
-    cursor: "pointer"
-  }
+    cursor: "pointer",
+  },
+
+  "& > *": {
+    position: "relative",
+    zIndex: 2,
+  },
 }));
 
 export const LandingNavWrapper = styled(Box)(() => ({
@@ -36,6 +45,6 @@ export const LandingNavWrapper = styled(Box)(() => ({
   backgroundRepeat: "no-repeat",
 
   ".logo": {
-    cursor: "pointer"
-  }
+    cursor: "pointer",
+  },
 }));
