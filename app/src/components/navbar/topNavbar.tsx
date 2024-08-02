@@ -170,7 +170,8 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            onClick={() => router.push("/instant-pay/ip2p")}
+            // onClick={() => router.push("/instant-pay/ip2p")}
+            onClick={() => router.push("/transfer")}
           />
 
           <Image

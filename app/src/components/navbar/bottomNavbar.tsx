@@ -31,6 +31,7 @@ const BottomNavbar = () => {
 
   const handleItemClick = (label: string, link: string) => {
     setActiveItem(label);
+    router.push(link);
   };
 
   // useEffect to check the active route and set the activeItem
