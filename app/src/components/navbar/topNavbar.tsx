@@ -4,6 +4,7 @@ import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import ModalWithDropdown from "./MenuDropdown";
+import Link from "next/link";
 
 const TopNavbar = () => {
   const router = useRouter();
@@ -15,6 +16,7 @@ const TopNavbar = () => {
   return (
     <NavContainer>
       <NavWrapper>
+        <Link href="https://app.dollarapp.me/landing/singleProduct">
         <Box
           sx={{
             position: "relative",
@@ -95,6 +97,7 @@ const TopNavbar = () => {
             </Typography>
           </Box>
         </Box>
+        </Link>
         <Box
           sx={{
             display: "flex",
