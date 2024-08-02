@@ -10,27 +10,28 @@ import React, { useCallback, useRef, useState } from "react";
 import AliceCarousel from "react-alice-carousel";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import Link from "next/link";
 
 
 
 const CarouselData = [
   {
     header: "Copy Trading",
-    description:
-      "Copy successful traders and watch your portfolio grow with Dollarapp.",
+    description: "Copy successful traders and watch your portfolio grow with Dollarapp.",
     image: "/homepage2/CopyTrading.svg",
+    link: "/copy-trading",
   },
   {
     header: "Learn, Earn",
-    description:
-      "Empower yourself with financial knowledge and tools through DollarApp.",
+    description: "Empower yourself with financial knowledge and tools through DollarApp.",
     image: "/homepage2/LearnEarn.svg",
+    link: "/learn-earn",
   },
   {
     header: "Grow Wealth",
-    description:
-      "Grow  your wealth effortlessly with Dollarapp, your finance companion.",
+    description: "Grow your wealth effortlessly with Dollarapp, your finance companion.",
     image: "/homepage2/GrowWealth.svg",
+    link: "/grow-wealth",
   },
 ];
 
@@ -81,7 +82,7 @@ const Carousel = () => {
         <CarouselItem
           backgroundImage="/homepage2/CardBgImage.svg"
           key={index}
-          sx={{ width: "100%", height: "190px" }}
+          sx={{ width: "100%", height: "130px" }}
         >
           <FlexRowItems
             sx={{
@@ -98,30 +99,35 @@ const Carousel = () => {
                   weight: "700",
                   color: "#D6FC3E",
                   fontSize: "18px",
+                marginRight: "auto",
                 },
                 p: {
                   fontFamily: "DM Sans",
                   weight: "400",
                   color: "#FFF",
                   fontSize: "12px",
+                  width: "100%",
                 },
               }}
             >
               <header>{item.header}</header>
               <p>{item.description}</p>
-              <BlueButton
-                sx={{
-                  height: "31px !important",
-                  minWidth: "90px !important",
-                  width: "90px !important",
-                  ml: "0",
-                  borderRadius: "3px",
-                  fontSize: "12px",
-                  fontWeight: "500",
-                }}
-              >
-                Start Now
-              </BlueButton>
+              <Link href={item.link} passHref>
+                  <BlueButton
+                    sx={{
+                      height: "31px !important",
+                      minWidth: "90px !important",
+                      width: "90px !important",
+                      mr: "150px",
+                      borderRadius: "3px",
+                      fontSize: "12px",
+                      fontWeight: "500",
+                      alignItems: "flex-start",
+                    }}
+                  >
+                    Start Now
+                  </BlueButton>
+                </Link>
             </FlexColumnItems>
             <img src={item.image} alt={item.header} />
           </FlexRowItems>
