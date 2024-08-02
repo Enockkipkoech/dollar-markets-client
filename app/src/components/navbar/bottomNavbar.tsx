@@ -22,11 +22,11 @@ const BottomNavbar = () => {
   const router = useRouter();
   const [activeItem, setActiveItem] = useState("home");
   const navItems = [
-    { Icon: FXDataIcon, label: "Explore", link: "/landing/singleProduct" },
+    { Icon: FXDataIcon, label: "Explore", link: "/news" },
     { Icon: GmcIcon, label: "Trade", link: "/grow-money" },
     { Icon: HomeIcon, label: "", link: "/" },
     { Icon: MmcIcon, label: "Earn", link: "/workOnline" },
-    { Icon: ExploreIcon, label: "Communities", link: "/news" },
+    { Icon: ExploreIcon, label: "Feeds", link: "/news" },
   ];
 
   const handleItemClick = (label: string, link: string) => {
