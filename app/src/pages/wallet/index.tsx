@@ -8,6 +8,7 @@ import DollarWallet from "./dollarWallet";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(0);
+  const [currency, setCurrency] = React.useState("local");
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -16,15 +17,22 @@ const Wallets = () => {
   const tabInfo = [
     {
       label: "Local Currency",
-      tooltip: "A wallet used to store and manage physical or digital currency issued by a country's government.",
+      currency: "LOCAL",
+      tooltip:
+        "A wallet used to store and manage physical or digital currency issued by a country's government.",
     },
+
     {
       label: "Crypto",
-      tooltip: "A software application or hardware device used to store, send, and receive cryptocurrencies.",
+      currency: "USD",
+      tooltip:
+        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
     },
     {
       label: "Dollars",
-      tooltip: "A specific type of local currency wallet designed to hold US dollars.",
+      currency: "USD",
+      tooltip:
+        "A specific type of local currency wallet designed to hold US dollars.",
     },
   ];
 
@@ -48,7 +56,13 @@ const Wallets = () => {
               <Tab
                 key={index}
                 icon={
-                  <Tooltip title={tab.tooltip} arrow>
+                  <Tooltip
+                    title={tab.tooltip}
+                    arrow
+                    onClick={() => {
+                      setCurrency(tab.label);
+                    }}
+                  >
                     <img
                       src="/TI.svg"
                       alt={`${tab.label} info`}
