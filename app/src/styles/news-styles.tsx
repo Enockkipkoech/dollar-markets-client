@@ -3,17 +3,16 @@ import { backdropClasses, Box, styled, Typography } from "@mui/material";
 
 export const NewsContainer = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center", 
   height: "100%",
-  width: "100%"
 }));
 export const NewsWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   gap: "1rem",
-  padding: "12px",
+  // padding: "12px",
   width: "100%",
-  fontFamily: "Montserrat"
 }));
 export const NewsBox = styled(Box)(() => ({
   display: "flex",
@@ -69,6 +68,7 @@ export const ProConatiner = styled(Box)(() => ({
   flexDirection: "column",
   gap: "4px",
   width: "100%",
+  background:"#18181C",
   fontFamily: "DM Sans",
   ".upgrade": {
     color: "#FFFFFF",
