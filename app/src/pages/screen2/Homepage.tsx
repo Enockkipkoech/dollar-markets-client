@@ -497,7 +497,7 @@ const Homepage = () => {
   <h2>More</h2>
 </Mcontainer>
 <CarouselContainer sx={{ mt: "30px", mb: "10px" }}>
-<AliceCarousel
+  {/* <AliceCarousel
     items={CarouselData2.map((item, index) => (
       <CarouselItem
         backgroundImage="/homepage2/CardBgImage.svg"
@@ -556,12 +556,12 @@ const Homepage = () => {
             >
               Start Now
             </BlueButton> */}
-          </FlexColumnItems>
-          {/* <img src={item.image} alt={item.header} /> */}
-        </FlexRowItems>
-      </CarouselItem>
-    ))}
-    responsive={responsive}
+          {/* </FlexColumnItems>
+          <img src={item.image} alt={item.header} />
+        </FlexRowItems> */}
+      {/* </CarouselItem> */}
+    {/* ))} */}
+    {/* responsive={responsive}
     disableDotsControls={false}
     infinite={true}
     autoPlay={true}
@@ -578,13 +578,78 @@ const Homepage = () => {
       setActiveIndex(correctIndex);
     }}
     onResized={() => setInfinite(false)}
-  />
-  <CarouselCustomDots
+  /> */}
+  {/* <CarouselCustomDots
     itemsCount={CarouselData2.length}
     onDotClick={onDotClick}
     activeIndex={activeIndex}
-  />
+  /> */} 
+
+  {/* Static Card */}
+  <CarouselItem
+    backgroundImage="/homepage2/CardBgImage.svg"
+    sx={{ width: "100%", height: "190px",  }}
+  >
+    <FlexRowItems
+      sx={{
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "20px",
+      }}
+    >
+      <FlexColumnItems
+        sx={{
+          width: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+          header: {
+            fontFamily: "DM Sans",
+            fontWeight: "700",
+            color: "#D6FC3E",
+            fontSize: "18px",
+          },
+          p: {
+            fontFamily: "DM Sans",
+            fontWeight: "700",
+            color: "#FFF",
+            fontSize: "18px",
+            marginBottom: "60px",
+            display: "inline",
+          },
+          span: {
+            fontFamily: "DM Sans",
+            fontWeight: "700",
+            color: "#D6FC3E",
+            fontSize: "18px",
+            display: "inline",
+          },
+        }}
+      >
+        <header>{CarouselData2[0].header}</header>
+        <p>
+          {CarouselData2[0].description[0]}
+          <span>{CarouselData2[0].description[1]}</span>
+          {CarouselData2[0].description[2]}
+        </p>
+        {/* <BlueButton
+          sx={{
+            height: "31px !important",
+            minWidth: "90px !important",
+            width: "90px !important",
+            ml: "0",
+            borderRadius: "3px",
+            fontSize: "12px",
+            fontWeight: "500",
+          }}
+        >
+          Start Now
+        </BlueButton> */}
+      </FlexColumnItems>
+      {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
+    </FlexRowItems>
+  </CarouselItem>
 </CarouselContainer>
+
 
 
         {!isTapped && (
