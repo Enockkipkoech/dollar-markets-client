@@ -12,6 +12,7 @@ import TestimonySection from "@/components/testimony-section";
 import MakeSection from "@/components/make-section";
 import Modal from '@/components/modal';
 import { useInView } from 'react-intersection-observer';
+import ViewSection from '@/components/view-section';
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -52,6 +53,7 @@ export default function Home() {
       <HeadMetaData />
       <Navbar />
       <Wrapper>
+        <ViewSection />
         <HeroSection />
         <IconSection />
         {/* <CurrenciesVsDollar /> */}
