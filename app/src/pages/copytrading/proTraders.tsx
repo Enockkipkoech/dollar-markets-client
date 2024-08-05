@@ -16,7 +16,6 @@ import {
   ProWrapper,
   RateCard,
   TopCard,
-  TraderStats,
 } from "@/styles/proTaders-styles";
 import {
   Box,
@@ -271,7 +270,7 @@ const ProTraders = () => {
                   </Box>
                   <ProBtn
                     onClick={() => handleCopyClick(trader)}
-                    sx={{ color: "#000", background: "#D6FC3E" }}
+                    sx={{ color: "#000", background: "#D6FC3E", cursor: "pointer" }}
                   >
                     Copy
                   </ProBtn>
@@ -709,7 +708,7 @@ const ProTraders = () => {
         // onSubmit={handleOtpSubmit}
       />
       <Box>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: "13px" }}>
+        {/* <Box sx={{ display: "flex", flexDirection: "column", gap: "13px" }}>
           <Typography
             sx={{ fontWeight: 700, fontFamily: "DM Sans", fontSize: "1rem" }}
           >
@@ -808,7 +807,7 @@ const ProTraders = () => {
               </Typography>
             </Box>
           </Box>
-        </Box>
+        </Box> */}
         <Detailed />
       </Box>
     </DefaultLayout>
