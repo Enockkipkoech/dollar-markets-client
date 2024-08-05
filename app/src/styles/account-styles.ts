@@ -50,8 +50,9 @@ export const FlexRowItems = styled(Box)(() => ({
 
 export const FlexColumnItems = styled(Box)(() => ({
   display: "flex",
-  flexDirection: "column", boxSizing: "border-box",
-  alignItems: "center",
+  flexDirection: "column", 
+  boxSizing: "border-box",
+  // alignItems: "center",
   justifyContent: "center",
 }));
 
