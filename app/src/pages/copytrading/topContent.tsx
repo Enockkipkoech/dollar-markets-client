@@ -126,12 +126,9 @@ const TopContent = () => {
           >
             <FlexColumnItems
               sx={{
-                header: {
-                  fontFamily: "DM Sans",
-                  weight: "700",
-                  color: "#FFF",
-                  fontSize: "18px",
-                },
+                fontFamily: "DM Sans",
+                weight: "700",
+                color: "#FFF",
               }}
             >
               <Box
@@ -160,7 +157,7 @@ const TopContent = () => {
               <BlueButton
                 sx={{
                   height: "31px !important",
-                  width: "80px",
+                  maxWidth: "100px",
                   ml: "0",
                   borderRadius: "5px",
                   fontSize: "12px",
