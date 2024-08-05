@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { Wrapper } from "@/styles/common-styles";
 import IconSection from "@/components/icon-section";
 import CopySection from "@/components/copy-section";
@@ -10,9 +10,10 @@ import Footer from "@/components/footer";
 import IndustrySection from "@/components/industry-section";
 import TestimonySection from "@/components/testimony-section";
 import MakeSection from "@/components/make-section";
-import Modal from '@/components/modal';
-import { useInView } from 'react-intersection-observer';
-import WestSection from '@/components/West-section';
+import Modal from "@/components/modal";
+import { useInView } from "react-intersection-observer";
+import IconsButtons from "@/components/icons-buttons";
+import WestSection from "@/components/West-section";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -23,10 +24,10 @@ export default function Home() {
   const [hasShownModal, setHasShownModal] = useState(false);
 
   useEffect(() => {
-    const hasReloaded = sessionStorage.getItem('hasReloaded') === 'true';
-    
+    const hasReloaded = sessionStorage.getItem("hasReloaded") === "true";
+
     if (!hasReloaded) {
-      sessionStorage.setItem('hasReloaded', 'true');
+      sessionStorage.setItem("hasReloaded", "true");
     }
 
     let timeoutId;
@@ -53,6 +54,7 @@ export default function Home() {
       <HeadMetaData />
       <Navbar />
       <Wrapper>
+        <IconsButtons />
         <WestSection />
         <HeroSection />
         <IconSection />
