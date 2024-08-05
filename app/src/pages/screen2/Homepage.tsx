@@ -81,6 +81,7 @@ const CircleButtonsContainer = styled(Box)({
     fontSize: "12px",
     fontWeight: 400,
     color: "#FFFFFF",
+    textAlign: "center",
   },
 });
 
@@ -124,6 +125,32 @@ const MoneySection = styled(Box)({
   display: "flex",
   flexDirection: "column",
   marginTop: "30px",
+});
+
+const Pcard = styled(Box)({
+  display: "flex",
+  height: "130px",
+  backgroundImage: "url('/homepage2/CardBgImage.svg')",
+  backgroundPosition: "center",
+  backgroundSize: "cover",
+  backgroundRepeat: "no-repeat",
+  width: "100%",
+  borderRadius: "10px",
+  padding: "20px",
+  marginTop: "30px",
+  marginBottom: "10px",
+  // "& h1": {
+  //   fontFamily: "DM Sans",
+  //   fontWeight: 700,
+  //   fontSize: "16px",
+  //   color: "#FFFFFF",
+  // },
+  // "& p": {
+  //   fontFamily: "DM Sans",
+  //   fontWeight: 400,
+  //   fontSize: "12px",
+  //   color: "#A4A6AC",
+  // },
 });
 
 const SectionHeading = styled(Box)({
@@ -212,11 +239,8 @@ const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/workOnline" },
   { src: "/E1.svg", text: "Trade", link: "/copytrading/proTraders" },
   { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
-  { src: "/gift.svg", text: "Gifts", link: "/news"},
+  { src: "/gift.svg", text: "Gifts", link: "/news" },
 ];
-
-
-
 
 const moneyButtonData = [
   {
@@ -332,7 +356,6 @@ const Homepage = () => {
       </CarouselCustomDotsContainer>
     );
   };
-  
 
   return (
     <DefaultLayout pageTitle="Dollars App">
@@ -351,13 +374,15 @@ const Homepage = () => {
           </Box>
         </SubNavbar> */}
 
-<h1>
-  Africa's <span className="mega-app">Mega App</span><br />
-  for All Things<br />
-  <span className="dollar-container">
-    <img src="/ds.svg" alt="$" className="dollar-sign" /> Dollars
-  </span>
-</h1>
+        <h1>
+          Africa's <span className="mega-app">Mega App</span>
+          <br />
+          for All Things
+          <br />
+          <span className="dollar-container">
+            <img src="/ds.svg" alt="$" className="dollar-sign" /> Dollars
+          </span>
+        </h1>
 
         {/* <CarouselContainer sx={{ mt: "30px", mb: "10px" }}> */}
         {/* <AliceCarousel
@@ -479,159 +504,70 @@ const Homepage = () => {
           </CarouselItem>
         </CarouselContainer> */}
 
-<CircleButtonsContainer>
-  {circleButtonData.map(({ src, text, link }, index) => (
-    <a href={link} key={index} style={{ textDecoration: 'none', color: 'inherit' }}>
-      <FlexColumnItems sx={{ cursor: "pointer" }}>
-        <CircleBtn>
-          <img src={src} alt={text} />
-        </CircleBtn>
-        <p>{text}</p>
-      </FlexColumnItems>
-    </a>
-  ))}
-</CircleButtonsContainer>
+        <CircleButtonsContainer>
+          {circleButtonData.map(({ src, text, link }, index) => (
+            <a
+              href={link}
+              key={index}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <FlexColumnItems sx={{ cursor: "pointer" }}>
+                <CircleBtn>
+                  <img src={src} alt={text} />
+                </CircleBtn>
+                <p>{text}</p>
+              </FlexColumnItems>
+            </a>
+          ))}
+        </CircleButtonsContainer>
 
-<Mcontainer>
-  <img src="/dropdown.svg" alt="$" className="dollar-sign" />
-  <h2>More</h2>
-</Mcontainer>
-<CarouselContainer sx={{ mt: "30px", mb: "10px" }}>
-  {/* <AliceCarousel
-    items={CarouselData2.map((item, index) => (
-      <CarouselItem
-        backgroundImage="/homepage2/CardBgImage.svg"
-        key={index}
-        sx={{ width: "100%", height: "190px" }}
-      >
-        <FlexRowItems
-          sx={{
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <FlexColumnItems
-            sx={{
-              width: "100%",
-              header: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#D6FC3E",
-                fontSize: "18px",
-              },
-              p: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#FFF",
-                fontSize: "18px",
-                marginBottom: "60px",
-                display: "inline",
-              },
-              span: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#D6FC3E",
-                fontSize: "18px",
-                display: "inline",
-              },
-            }}
-          >
-            <header>{item.header}</header>
-            <p>
-              {item.description[0]}
-              <span>{item.description[1]}</span>
-              {item.description[2]}
-            </p>
-            {/* <BlueButton
+        <Mcontainer>
+          <img src="/dropdown.svg" alt="$" className="dollar-sign" />
+          <h2>More</h2>
+        </Mcontainer>
+<Pcard>
+            <FlexRowItems
               sx={{
-                height: "31px !important",
-                minWidth: "90px !important",
-                width: "90px !important",
-                ml: "0",
-                borderRadius: "3px",
-                fontSize: "12px",
-                fontWeight: "500",
+                justifyContent: "center",
+                alignItems: "center",
+                padding: "20px",
               }}
             >
-              Start Now
-            </BlueButton> */}
-          {/* </FlexColumnItems>
-          <img src={item.image} alt={item.header} />
-        </FlexRowItems> */}
-      {/* </CarouselItem> */}
-    {/* ))} */}
-    {/* responsive={responsive}
-    disableDotsControls={false}
-    infinite={true}
-    autoPlay={true}
-    autoPlayInterval={3000}
-    disableButtonsControls={true}
-    autoPlayControls={false}
-    swipeDelta={50}
-    touchTracking={true}
-    mouseTracking={true}
-    autoPlayStrategy={"default"}
-    ref={carouselRef}
-    onSlideChanged={(event) => {
-      const correctIndex = event.item % CarouselData2.length;
-      setActiveIndex(correctIndex);
-    }}
-    onResized={() => setInfinite(false)}
-  /> */}
-  {/* <CarouselCustomDots
-    itemsCount={CarouselData2.length}
-    onDotClick={onDotClick}
-    activeIndex={activeIndex}
-  /> */} 
-
-  {/* Static Card */}
-  <CarouselItem
-    backgroundImage="/homepage2/CardBgImage.svg"
-    sx={{ width: "100%", height: "190px",  }}
-  >
-    <FlexRowItems
-      sx={{
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "20px",
-      }}
-    >
-      <FlexColumnItems
-        sx={{
-          width: "100%",
-          alignItems: "center",
-          justifyContent: "center",
-          header: {
-            fontFamily: "DM Sans",
-            fontWeight: "700",
-            color: "#D6FC3E",
-            fontSize: "18px",
-          },
-          p: {
-            fontFamily: "DM Sans",
-            fontWeight: "700",
-            color: "#FFF",
-            fontSize: "18px",
-            marginBottom: "60px",
-            display: "inline",
-          },
-          span: {
-            fontFamily: "DM Sans",
-            fontWeight: "700",
-            color: "#D6FC3E",
-            fontSize: "18px",
-            display: "inline",
-          },
-        }}
-      >
-        <header>{CarouselData2[0].header}</header>
-        <p>
-          {CarouselData2[0].description[0]}
-          <span>{CarouselData2[0].description[1]}</span>
-          {CarouselData2[0].description[2]}
-        </p>
-        {/* <BlueButton
+              <FlexColumnItems
+                sx={{
+                  width: "100%",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  header: {
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                    color: "#D6FC3E",
+                    fontSize: "18px",
+                  },
+                  p: {
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                    color: "#FFF",
+                    fontSize: "18px",
+                    marginBottom: "60px",
+                    display: "inline",
+                  },
+                  span: {
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                    color: "#D6FC3E",
+                    fontSize: "18px",
+                    display: "inline",
+                  },
+                }}
+              >
+                <header>{CarouselData2[0].header}</header>
+                <p>
+                  {CarouselData2[0].description[0]}
+                  <span>{CarouselData2[0].description[1]}</span>
+                  {CarouselData2[0].description[2]}
+                </p>
+                {/* <BlueButton
           sx={{
             height: "31px !important",
             minWidth: "90px !important",
@@ -644,13 +580,10 @@ const Homepage = () => {
         >
           Start Now
         </BlueButton> */}
-      </FlexColumnItems>
-      {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
-    </FlexRowItems>
-  </CarouselItem>
-</CarouselContainer>
-
-
+              </FlexColumnItems>
+              {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
+            </FlexRowItems>
+            </Pcard>
 
         {!isTapped && (
           <TapToView onClick={handleTapToView}>

@@ -108,7 +108,8 @@ const NewsFeed = () => {
                 fontFamily: "DM Sans",
                 fontSize: "12px",
                 fontWeight: 400,
-                marginTop: "10px"
+                marginTop: "10px",
+                cursor: "pointer"
               }}
             >
               Coming Soon
