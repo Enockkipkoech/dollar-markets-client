@@ -14,6 +14,7 @@ export const IconsButtonsBox = styled(Box)(({}) => ({
     width: "165px",
     height: "165px",
     borderRadius: "8px",
+    cursor: "pointer",
   },
 
   ".inner_box": {
@@ -24,5 +25,17 @@ export const IconsButtonsBox = styled(Box)(({}) => ({
     width: "48px",
     height: "48px",
     borderRadius: "8px",
+  },
+
+  "@media (max-width: 599px)": {
+    ".subBox": {
+      width: "47%",
+    },
+  },
+  "@media (max-width: 300px)": {
+    ".subBox": {
+      width: "45%",
+      height: "120px",
+    },
   },
 }));

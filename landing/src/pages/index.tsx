@@ -13,6 +13,7 @@ import MakeSection from "@/components/make-section";
 import Modal from "@/components/modal";
 import { useInView } from "react-intersection-observer";
 import IconsButtons from "@/components/icons-buttons";
+import WestSection from "@/components/West-section";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -54,6 +55,7 @@ export default function Home() {
       <Navbar />
       <Wrapper>
         <IconsButtons />
+        <WestSection />
         <HeroSection />
         <IconSection />
         {/* <CurrenciesVsDollar /> */}
