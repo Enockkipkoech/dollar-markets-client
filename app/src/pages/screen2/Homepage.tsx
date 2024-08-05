@@ -631,7 +631,7 @@ const Homepage = () => {
         <MoneySection>
           <SectionHeading>
             <h1>Earn Dollars</h1>
-            <span>See more</span>
+            {/* <span>See more</span> */}
           </SectionHeading>
           <MoneyButtonsContainer>
             {moneyButtonData.map(({ src, text, link }, index) => (

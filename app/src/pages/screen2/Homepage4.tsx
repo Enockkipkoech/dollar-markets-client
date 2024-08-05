@@ -113,7 +113,7 @@ const Homepage4 = () => {
           >
             <span className="time">
               <AccessTimeIcon sx={{ width: "20px", height: "20px" }} />
-              Ends in 10h:51m:24s
+              Coming Soon
             </span>
           </Box>
         </Box>
@@ -203,9 +203,9 @@ const Homepage4 = () => {
                 }}
               >
                 <span className="partner">
-                  Partnership with Dile Tech&nbsp;&#xb7;&nbsp;3 days left
+                  Coming Soon
                 </span>
-                <span className="event">Event</span>
+                {/* <span className="event">Event</span> */}
               </Box>
               <Image
                 src="/ar.svg"

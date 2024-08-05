@@ -8,21 +8,21 @@ const Competitions = [
   {
     symbol: "/DMx.svg",
     name: "DMx Trading",
-    days: "12",
+    days: "",
     amount: "1,000",
     reward: "Prize",
   },
   {
     symbol: "/HedgeX.svg",
     name: "HedgeX LLC",
-    days: "12",
+    days: "",
     amount: "3,500",
     reward: "Prize",
   },
   {
     symbol: "/Klin.svg",
     name: "Klin",
-    days: "12",
+    days: "",
     amount: "5,000",
     reward: "Prize",
   },
@@ -107,7 +107,7 @@ const Homepage2 = () => {
             fontSize: "1rem",
           }}
         >
-          Ongoing Competitions
+          Upcoming Competitions
         </Typography>
         <Box
           style={{
@@ -168,7 +168,7 @@ const Homepage2 = () => {
                           fontWeight: "400",
                         }}
                       >
-                        {item.days}&nbsp;days left
+                        {item.days}&nbsp;Coming Soon
                       </Typography>
                     </Box>
                   </Box>
