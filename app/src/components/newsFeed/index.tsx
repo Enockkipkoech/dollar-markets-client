@@ -55,22 +55,25 @@ const newsData: NewsProps[] = [
 ];
 const products = [
   {
-    token: "Geek AI",
-    date: "Aug 30 2024",
-    imageSrc: "/explore/ai.svg",
-    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+    token: "Liquidswap",
+    date: "Coming Soon",
+    imageSrc: "https://airdrops.io/wp-content/uploads/2022/08/Pontem-logo.jpg",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
+    link:"https://claim.liquidswap.com/"
   },
   {
-    token: "Maskani",
-    date: "Aug 30 2024",
-    imageSrc: "/explore/ai.svg",
-    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+    token: "Hamster Kombat",
+    date: "Coming Soon",
+    imageSrc: "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
+    link:"https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown."
   },
   {
-    token: "COMO",
-    date: "Aug 30 2024",
-    imageSrc: "/explore/ai.svg",
-    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"]
+    token: "Pixelverse",
+    date: "Launched",
+    imageSrc: "https://cdn.prod.website-files.com/65ddc95690adaad78f8add57/65e0a2093a737eb60f509231_Group%204.webp",
+    icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
+    link:"https://airdrops.io/pixelverse/"
   }
 ];
 const NewsFeed = () => {
@@ -80,7 +83,6 @@ const NewsFeed = () => {
     <NewsContainer>
       <NewsWrapper>
         <NewsTitle>Dollars App Deals</NewsTitle>
-
         <JoinCardContainer
           sx={{
             background: "inherit",
@@ -109,7 +111,8 @@ const NewsFeed = () => {
                 fontFamily: "DM Sans",
                 fontSize: "12px",
                 fontWeight: 400,
-                marginTop: "10px"
+                marginTop: "10px",
+                cursor: "pointer"
               }}
             >
               Coming Soon
@@ -191,7 +194,7 @@ const NewsFeed = () => {
         </JoinCardContainer>
         <h4>Upcoming Token Listings</h4>
         <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 350 }} aria-label="product table">
+          <Table sx={{ minWidth: 360 }} aria-label="product table">
             <TableHead>
               <TableRow>
                 <TableCell
@@ -306,6 +309,7 @@ const NewsFeed = () => {
                         />
                       ))}
                     </Box>
+                    <Link href={product.link} target="_blank" >
                     <Typography
                       sx={{
                         color: "#575B66",
@@ -317,6 +321,7 @@ const NewsFeed = () => {
                     >
                       Learn More
                     </Typography>
+                    </Link>
                   </TableCell>
                 </TableRow>
               ))}

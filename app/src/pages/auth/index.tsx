@@ -25,6 +25,7 @@ function AuthUser() {
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
+  const [phoneError, setPhoneError] = useState("");
 
   const router = useRouter();
   const theme = useTheme();
@@ -51,24 +52,45 @@ function AuthUser() {
     }
   };
 
+  const normalizePhoneNumber = (number: string) => {
+    if (number.startsWith("+254")) {
+      return "0" + number.slice(4);
+    }
+    return number;
+  };
+
+  const validatePhoneNumber = (number: string) => {
+    const normalizedNumber = normalizePhoneNumber(number);
+    // const phoneRegex = /^07\d{8}$/;
+    // if (!phoneRegex.test(normalizedNumber)) {
+    //   return "Please enter a valid phone number starting with +254 or 07";
+    // }
+    return "";
+  };
+
   const handleAuthUser = async () => {
+    const error = validatePhoneNumber(phoneNumber);
+    if (error) {
+      setPhoneError(error);
+      return;
+    }
+
     try {
       const response = await authUser({
-        variables: { data: { phone: phoneNumber } },
+        variables: { data: { phone: normalizePhoneNumber(phoneNumber) } },
       });
 
-      console.log("Response: ", response);
-
       if (response.data.authUser.token) {
-
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
         Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
         const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log("Page: ", urlWithoutQuery === "/auth")
-        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
-          router.reload();
-        });
+        console.log("Page: ", urlWithoutQuery === "/auth");
+        router
+          .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
+          .then(() => {
+            router.reload();
+          });
       } else {
         const notify = () =>
           toast.success(
@@ -79,7 +101,6 @@ function AuthUser() {
         setIsOtpSent(true);
       }
     } catch (error) {
-      console.log("Error: ", error);
       const notify = () =>
         toast.error(
           authUserError?.message! || "An error occured, Please try again later"
@@ -92,8 +113,9 @@ function AuthUser() {
   const handleResendCode = async () => {
     try {
       const response = await authUser({
-        variables: { data: { phone: phoneNumber } },
+        variables: { data: { phone: normalizePhoneNumber(phoneNumber) } },
       });
+
       const notify = () =>
         toast.success(
           response.data.authUser.msg ||
@@ -123,12 +145,11 @@ function AuthUser() {
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
       const urlWithoutQuery = router.asPath.split("?")[0];
 
-      console.log("URL: ", urlWithoutQuery);
-
-      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery).then(() => {
-        router.reload();
-      });
-
+      router
+        .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
+        .then(() => {
+          router.reload();
+        });
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
@@ -138,6 +159,7 @@ function AuthUser() {
 
   const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
     setPhoneNumber(e.target.value);
+    setPhoneError("");
   };
 
   const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -193,7 +215,6 @@ function AuthUser() {
           }}
         >
           <Image src="/Logo.svg" height={90} width={90} alt="logo" />
-          
         </Box>
         <StaterTitle variant="h4">Get Started</StaterTitle>
         {/* <StaterTag>Onboard to Earn</StaterTag> */}
@@ -232,7 +253,7 @@ function AuthUser() {
                         height: "36px",
                         padding: "0 1.76rem",
                       }}
-                      onClick={() => handleAuthUser()}
+                      onClick={handleAuthUser}
                     >
                       Enter
                     </Button>
@@ -258,6 +279,11 @@ function AuthUser() {
               }}
             />
           </Box>
+          {phoneError && (
+            <Typography color="error" sx={{ mb: 2, fontFamily: "DM Sans" }}>
+              {phoneError}
+            </Typography>
+          )}
           {isOtpSent ? (
             <>
               <StaterTag
@@ -309,61 +335,58 @@ function AuthUser() {
             </>
           )}
 
-
-          {
-            isOtpSent ? (
-              <>
+          {isOtpSent ? (
+            <>
               <StaterTag
-            sx={{
-              color: "#706F6F",
-              textAlign: "left",
-              maxWidth: "100%",
-              fontWeight: 400,
-              fontFamily: "DM Sans",
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
-            Didn&apos;t receive code ?{" "}
-            <Typography
-              sx={{
-                color: "#0063F5",
-                fontFamily: "DM Sans",
-                cursor: "pointer",
-                fontWeight: 400,
-                fontSize: "14px",
+                sx={{
+                  color: "#706F6F",
+                  textAlign: "left",
+                  maxWidth: "100%",
+                  fontWeight: 400,
+                  fontFamily: "DM Sans",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                Didn&apos;t receive code ?{" "}
+                <Typography
+                  sx={{
+                    color: "#0063F5",
+                    fontFamily: "DM Sans",
+                    cursor: "pointer",
+                    fontWeight: 400,
+                    fontSize: "14px",
 
-                "&:hover": {
-                  color: "#0063F5",
-                },
-              }}
-              onClick={handleResendCode}
-            >
-              &#xa0; Resend
-            </Typography>
-          </StaterTag>
-          <BlueButton
-            sx={{
-              margin: "20px 0",
-              color: "#000",
-              background: theme.palette.secondary.main,
-              ":hover": {
-                background: theme.palette.secondary.main,
-              },
-              fontFamily: "DM Sans",
-            }}
-            onClick={handleAuthVerifyOTP}
-            disabled={authVerifyOtpLoading}
-          >
-            {authVerifyOtpLoading ? (
-              <CircularProgress sx={{ color: "#000" }} />
-            ) : (
-              <>Continue</>
-            )}
-          </BlueButton></>
-            ) : null
-          }
-          
+                    "&:hover": {
+                      color: "#0063F5",
+                    },
+                  }}
+                  onClick={handleResendCode}
+                >
+                  &#xa0; Resend
+                </Typography>
+              </StaterTag>
+              <BlueButton
+                sx={{
+                  margin: "20px 0",
+                  color: "#000",
+                  background: theme.palette.secondary.main,
+                  ":hover": {
+                    background: theme.palette.secondary.main,
+                  },
+                  fontFamily: "DM Sans",
+                }}
+                onClick={handleAuthVerifyOTP}
+                disabled={authVerifyOtpLoading}
+              >
+                {authVerifyOtpLoading ? (
+                  <CircularProgress sx={{ color: "#000" }} />
+                ) : (
+                  <>Continue</>
+                )}
+              </BlueButton>
+            </>
+          ) : null}
         </Box>
       </Box>
     </AuthLayout>

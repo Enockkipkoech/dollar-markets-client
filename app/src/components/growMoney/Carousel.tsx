@@ -10,32 +10,28 @@ import React, { useCallback, useRef, useState } from "react";
 import AliceCarousel from "react-alice-carousel";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
-
-
+import Link from "next/link";
 
 const CarouselData = [
   {
     header: "Copy Trading",
-    description:
-      "Copy successful traders and watch your portfolio grow with Dollarapp.",
+    description: "Copy successful traders and watch your portfolio grow with Dollarapp.",
     image: "/homepage2/CopyTrading.svg",
+    link: "/copy-trading",
   },
   {
     header: "Learn, Earn",
-    description:
-      "Empower yourself with financial knowledge and tools through DollarApp.",
+    description: "Empower yourself with financial knowledge and tools through DollarApp.",
     image: "/homepage2/LearnEarn.svg",
+    link: "/learn-earn",
   },
   {
     header: "Grow Wealth",
-    description:
-      "Grow  your wealth effortlessly with Dollarapp, your finance companion.",
+    description: "Grow your wealth effortlessly with Dollarapp, your finance companion.",
     image: "/homepage2/GrowWealth.svg",
+    link: "/grow-wealth",
   },
 ];
-
-
-
 
 const Carousel = () => {
   const [infinite, setInfinite] = useState(false);
@@ -75,82 +71,88 @@ const Carousel = () => {
   };
 
   return (
-    <CarouselContainer sx={{ mt: "30px", mb: "10px" }}>
-    <AliceCarousel
-      items={CarouselData.map((item, index) => (
-        <CarouselItem
-          backgroundImage="/homepage2/CardBgImage.svg"
-          key={index}
-          sx={{ width: "100%", height: "190px" }}
-        >
-          <FlexRowItems
-            sx={{
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "20px",
-            }}
+    <CarouselContainer
+      sx={{
+        mt: "10px",
+        mb: "10px",
+        padding: "20px 0",
+      }}
+    >
+      <AliceCarousel
+        items={CarouselData.map((item, index) => (
+          <CarouselItem
+            backgroundImage="/homepage2/CardBgImage.svg"
+            key={index}
+            sx={{ width: "100%" }}
           >
-            <FlexColumnItems
+            <FlexRowItems
               sx={{
-                width: "50%",
-                header: {
-                  fontFamily: "DM Sans",
-                  weight: "700",
-                  color: "#D6FC3E",
-                  fontSize: "18px",
-                },
-                p: {
-                  fontFamily: "DM Sans",
-                  weight: "400",
-                  color: "#FFF",
-                  fontSize: "12px",
-                },
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "20px",
               }}
             >
-              <header>{item.header}</header>
-              <p>{item.description}</p>
-              <BlueButton
+              <FlexColumnItems
                 sx={{
-                  height: "31px !important",
-                  minWidth: "90px !important",
-                  width: "90px !important",
-                  ml: "0",
-                  borderRadius: "3px",
-                  fontSize: "12px",
-                  fontWeight: "500",
+                  width: "50%",
+                  header: {
+                    fontFamily: "DM Sans",
+                    weight: "700",
+                    color: "#D6FC3E",
+                    fontSize: "18px",
+                  },
+                  p: {
+                    fontFamily: "DM Sans",
+                    weight: "400",
+                    color: "#FFF",
+                    fontSize: "12px",
+                  },
                 }}
               >
-                Start Now
-              </BlueButton>
-            </FlexColumnItems>
-            <img src={item.image} alt={item.header} />
-          </FlexRowItems>
-        </CarouselItem>
-      ))}
-      responsive={responsive}
-      disableDotsControls={true}
-      infinite={true}
-      autoPlay={true}
-      autoPlayInterval={3000}
-      disableButtonsControls={true}
-      autoPlayControls={false}
-      swipeDelta={50}
-      touchTracking={true}
-      mouseTracking={true}
-      autoPlayStrategy={"default"}
-      ref={carouselRef}
-      onSlideChanged={(event) => {
-        const correctIndex = event.item % CarouselData.length;
-        setActiveIndex(correctIndex);
-      }}
-      onResized={() => setInfinite(false)}
-    />
-    <CarouselCustomDots
-      itemsCount={CarouselData.length}
-      onDotClick={onDotClick}
-      activeIndex={activeIndex}
-    />
-  </CarouselContainer>
+                <header>{item.header}</header>
+                <p>{item.description}</p>
+                <BlueButton
+                  sx={{
+                    height: "31px !important",
+                    minWidth: "90px !important",
+                    width: "90px !important",
+                    ml: "0",
+                    borderRadius: "3px",
+                    fontSize: "12px",
+                    fontWeight: "500",
+                  }}
+                >
+                  Start Now
+                </BlueButton>
+              </FlexColumnItems>
+              <img src={item.image} alt={item.header} />
+            </FlexRowItems>
+          </CarouselItem>
+        ))}
+        responsive={responsive}
+        disableDotsControls={true}
+        infinite={true}
+        autoPlay={true}
+        autoPlayInterval={3000}
+        disableButtonsControls={true}
+        autoPlayControls={false}
+        swipeDelta={50}
+        touchTracking={true}
+        mouseTracking={true}
+        autoPlayStrategy={"default"}
+        ref={carouselRef}
+        onSlideChanged={(event) => {
+          const correctIndex = event.item % CarouselData.length;
+          setActiveIndex(correctIndex);
+        }}
+        onResized={() => setInfinite(false)}
+      />
+      <CarouselCustomDots
+        itemsCount={CarouselData.length}
+        onDotClick={onDotClick}
+        activeIndex={activeIndex}
+      />
+    </CarouselContainer>
   );
 };
 

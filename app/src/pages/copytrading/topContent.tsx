@@ -47,72 +47,45 @@ const TopContent = () => {
         }}
       >
         <Box>
-          <CarouselContainer sx={{ mt: "0px", mb: "10px" }}>
-            <AliceCarousel
-              items={CarouselData.map((item, index) => (
-                <CarouselItem
-                  key={index}
-                  sx={{ width: "100%", height: "190px" }}
-                >
-                  <FlexRowItems
-                    sx={{
-                      display: "flex",
-                      gap: "3rem",
-                      alignItems: "center",
-                      padding: "30px",
-                    }}
-                  >
-                    <FlexColumnItems
-                      sx={{
-                        width: "60%",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "6px",
-                        header: {
-                          fontFamily: "DM Sans",
-                          fontWeight: "700",
-                          color: "#D6FC3E",
-                          fontSize: "20px",
-                        },
-                        p: {
-                          fontFamily: "DM Sans",
-                          fontWeight: "400",
-                          color: "#FFF",
-                          fontSize: "14px",
-                        },
-                      }}
-                    >
-                      <header>{item.header}</header>
-                      <p>{item.description}</p>
-                    </FlexColumnItems>
-                    <img src={item.image} alt={item.header} />
-                  </FlexRowItems>
-                </CarouselItem>
-              ))}
-              responsive={responsive}
-              disableDotsControls={true}
-              infinite={true}
-              autoPlay={true}
-              autoPlayInterval={3000}
-              disableButtonsControls={true}
-              autoPlayControls={false}
-              swipeDelta={50}
-              touchTracking={true}
-              mouseTracking={true}
-              autoPlayStrategy={"default"}
-              ref={carouselRef}
-              onSlideChanged={(event) => {
-                const correctIndex = event.item % CarouselData.length;
-                setActiveIndex(correctIndex);
+          <FlexRowItems
+            sx={{
+              display: "flex",
+              gap: "3rem",
+              alignItems: "center",
+              padding: "30px",
+              height: "190px",
+              borderRadius: "8px",
+              backgroundImage: "url(/NBG.svg)",
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            <FlexColumnItems
+              sx={{
+                width: "100%",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+                header: {
+                  fontFamily: "DM Sans",
+                  fontWeight: "700",
+                  color: "#D6FC3E",
+                  fontSize: "20px",
+                },
+                p: {
+                  fontFamily: "DM Sans",
+                  fontWeight: "400",
+                  color: "#FFF",
+                  fontSize: "14px",
+                },
               }}
-              onResized={() => setInfinite(false)}
-            />
-            <CarouselCustomDots
-              itemsCount={CarouselData.length}
-              onDotClick={onDotClick}
-              activeIndex={activeIndex}
-            />
-          </CarouselContainer>
+            >
+              <header>What is Copy Trading?</header>
+              <p>Copy Trading is... successful grow with Dollar app.</p>
+            </FlexColumnItems>
+            <img src="/homepage2/CopyTrading.svg" alt="Description of image" />
+          </FlexRowItems>
         </Box>
         <Box>
           <FlexRowItems
@@ -126,12 +99,9 @@ const TopContent = () => {
           >
             <FlexColumnItems
               sx={{
-                header: {
-                  fontFamily: "DM Sans",
-                  weight: "700",
-                  color: "#FFF",
-                  fontSize: "18px",
-                },
+                fontFamily: "DM Sans",
+                weight: "700",
+                color: "#FFF",
               }}
             >
               <Box
@@ -160,7 +130,7 @@ const TopContent = () => {
               <BlueButton
                 sx={{
                   height: "31px !important",
-                  width: "80px",
+                  maxWidth: "100px",
                   ml: "0",
                   borderRadius: "5px",
                   fontSize: "12px",

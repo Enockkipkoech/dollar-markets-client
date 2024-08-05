@@ -33,13 +33,16 @@ export const NavbarLogo = styled(Box)(() => ({
     flexDirection: "column",
     fontFamily: "DM Sans",
 
+
     h1: {
       fontSize: "14px",
       fontWeight: "700",
+      color: "#F4F5F7",
     },
     span: {
-      fontSize: "10px",
-      fontWeight: "400",
+      fontSize: "12px",
+      fontWeight: "500",
+      color: "#D6FC3E",
     },
   },
 }));
