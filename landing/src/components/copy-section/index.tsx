@@ -26,117 +26,117 @@ import {
 } from "./styles";
 import { Box } from "@mui/material";
 
-const copyCardData = [
-  {
-    title: "What is Copy Trading?",
-    description:
-      "Copy trading lets you Mirror experienced traders' moves automatically.",
-    image: "/down.svg",
-    imageAlt: "Copy Icon",
-    imageWidth: 57,
-    imageHeight: 70,
-  },
-  {
-    title: "What Do You Need to Copy Trade?",
-    description:
-      "Create account, choose compatible trader, let Dollarapp automate your investments.",
-    image: "/down.svg",
-    imageAlt: "Copy Icon",
-    imageWidth: 57,
-    imageHeight: 70,
-  },
-  {
-    title: "Why Copy Trade with Dollarapp?",
-    description:
-      "Dollarapp gives you Expert traders,time-saving strategies with higher return potential. ",
-    image: "/down.svg",
-    imageAlt: "Copy Icon",
-    imageWidth: 57,
-    imageHeight: 70,
-  },
-  // Add more items if necessary
-];
+// const copyCardData = [
+//   {
+//     title: "What is Copy Trading?",
+//     description:
+//       "Copy trading lets you Mirror experienced traders' moves automatically.",
+//     image: "/down.svg",
+//     imageAlt: "Copy Icon",
+//     imageWidth: 57,
+//     imageHeight: 70,
+//   },
+//   {
+//     title: "What Do You Need to Copy Trade?",
+//     description:
+//       "Create account, choose compatible trader, let Dollarapp automate your investments.",
+//     image: "/down.svg",
+//     imageAlt: "Copy Icon",
+//     imageWidth: 57,
+//     imageHeight: 70,
+//   },
+//   {
+//     title: "Why Copy Trade with Dollarapp?",
+//     description:
+//       "Dollarapp gives you Expert traders,time-saving strategies with higher return potential. ",
+//     image: "/down.svg",
+//     imageAlt: "Copy Icon",
+//     imageWidth: 57,
+//     imageHeight: 70,
+//   },
+//   // Add more items if necessary
+// ];
 
 const CopySection = () => {
-  const [count1, setCount1] = useState(0);
-  const [count2, setCount2] = useState(0);
-  const [count3, setCount3] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const carouselRef = useRef<AliceCarousel>(null);
+  // const [count1, setCount1] = useState(0);
+  // const [count2, setCount2] = useState(0);
+  // const [count3, setCount3] = useState(0);
+  // const [activeIndex, setActiveIndex] = useState(0);
+  // const carouselRef = useRef<AliceCarousel>(null);
 
-  const [copyDotIndex, setCopyDotIndex] = useState(0);
-  const copyDotTexts = [
-    "Copy the experts with Dollarapp",
-    "Follow the Dollarapp experts",
-    "Invest smarter with Dollarapp",
-    "Expert trades, effortless gains",
-    "Mimic the masters",
-    "Join Dollarapp today",
-    "Emulate top investors.",
-    "Connect with trading pros",
-  ];
+  // const [copyDotIndex, setCopyDotIndex] = useState(0);
+  // const copyDotTexts = [
+  //   "Copy the experts with Dollarapp",
+  //   "Follow the Dollarapp experts",
+  //   "Invest smarter with Dollarapp",
+  //   "Expert trades, effortless gains",
+  //   "Mimic the masters",
+  //   "Join Dollarapp today",
+  //   "Emulate top investors.",
+  //   "Connect with trading pros",
+  // ];
 
-  useEffect(() => {
-    const interval1 = setInterval(() => {
-      setCount1((prevCount) => (prevCount >= 10 ? 10 : prevCount + 1));
-    }, 100);
+  // useEffect(() => {
+  //   const interval1 = setInterval(() => {
+  //     setCount1((prevCount) => (prevCount >= 10 ? 10 : prevCount + 1));
+  //   }, 100);
 
-    const interval2 = setInterval(() => {
-      setCount2((prevCount) => (prevCount >= 300 ? 300 : prevCount + 10));
-    }, 50);
+  //   const interval2 = setInterval(() => {
+  //     setCount2((prevCount) => (prevCount >= 300 ? 300 : prevCount + 10));
+  //   }, 50);
 
-    const interval3 = setInterval(() => {
-      setCount3((prevCount) =>
-        prevCount >= 20000000 ? 20000000 : prevCount + 500000
-      );
-    }, 50);
+  //   const interval3 = setInterval(() => {
+  //     setCount3((prevCount) =>
+  //       prevCount >= 20000000 ? 20000000 : prevCount + 500000
+  //     );
+  //   }, 50);
 
-    const copyDotInterval = setInterval(() => {
-      setCopyDotIndex((prevIndex) => (prevIndex + 1) % copyDotTexts.length);
-    }, 5000);
+  //   const copyDotInterval = setInterval(() => {
+  //     setCopyDotIndex((prevIndex) => (prevIndex + 1) % copyDotTexts.length);
+  //   }, 5000);
 
-    return () => {
-      clearInterval(interval1);
-      clearInterval(interval2);
-      clearInterval(interval3);
-      clearInterval(copyDotInterval);
-    };
-  }, []);
+  //   return () => {
+  //     clearInterval(interval1);
+  //     clearInterval(interval2);
+  //     clearInterval(interval3);
+  //     clearInterval(copyDotInterval);
+  //   };
+  // }, []);
 
-  const onDotClick = useCallback((index) => {
-    if (carouselRef.current) {
-      carouselRef.current.slideTo(index);
-    }
-  }, []);
+  // const onDotClick = useCallback((index) => {
+  //   if (carouselRef.current) {
+  //     carouselRef.current.slideTo(index);
+  //   }
+  // }, []);
 
-  const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
-    return (
-      <CarouselCustomDotsContainer
-        sx={{ display: itemsCount === 1 ? "none" : "" }}
-      >
-        {Array.from({ length: itemsCount }).map((_, index) => (
-          <Box
-            className="carousel_customDots__button"
-            onClick={() => onDotClick(index)}
-            key={index}
-          >
-            <Box
-              className={
-                activeIndex === index
-                  ? "carousel_customDots active"
-                  : "carousel_customDots"
-              }
-            />
-          </Box>
-        ))}
-      </CarouselCustomDotsContainer>
-    );
-  };
+  // const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
+  //   return (
+  //     <CarouselCustomDotsContainer
+  //       sx={{ display: itemsCount === 1 ? "none" : "" }}
+  //     >
+  //       {Array.from({ length: itemsCount }).map((_, index) => (
+  //         <Box
+  //           className="carousel_customDots__button"
+  //           onClick={() => onDotClick(index)}
+  //           key={index}
+  //         >
+  //           <Box
+  //             className={
+  //               activeIndex === index
+  //                 ? "carousel_customDots active"
+  //                 : "carousel_customDots"
+  //             }
+  //           />
+  //         </Box>
+  //       ))}
+  //     </CarouselCustomDotsContainer>
+  //   );
+  // };
 
   return (
     <CopySectionContainer>
       <CopySectionWrapper>
-        <CopyTitle2>
+        {/* <CopyTitle2>
           <CopyTitle>
             Trade With <span>Experts</span>
           </CopyTitle>
@@ -201,9 +201,9 @@ const CopySection = () => {
             setActiveIndex(correctIndex);
           }}
           ref={carouselRef}
-        />
+        /> */}
         <img src="/lady.svg" alt="Copy Image" />
-        <InviteCard>
+        {/* <InviteCard>
           <CopyGrid>
             <InviteGrid1>
               <h1>Invite your friends</h1>
@@ -217,11 +217,11 @@ const CopySection = () => {
               <Image src="/gift.svg" alt="Copy Icon" width={59} height={57} />
             </CopyGrid2>
           </CopyGrid>
-        </InviteCard>
+        </InviteCard> */}
       </CopySectionWrapper>
-      <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders/?action=login">
+      {/* <CopyBtn href="https://app.dollarapp.me/copytrading/proTraders/?action=login">
         Start Copy Trading
-      </CopyBtn>
+      </CopyBtn> */}
     </CopySectionContainer>
   );
 };
