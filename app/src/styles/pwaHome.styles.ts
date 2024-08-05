@@ -161,7 +161,7 @@ export const CarouselContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "row",
   alignItems: "center",
-  height: "132px",
+  // height: "132px",
   position: "relative",
   overflowY: "hidden",
   overflowX: "auto",
