@@ -1,24 +1,18 @@
 import React from "react";
 import {
   VContainer,
-  VWrapper,
-  VLogo,
   VContent,
+  VLogo,
+  VWrapper,
   LearnMoreButton,
   PriceBox,
   CurrencyBox,
+  //   LiveIndicator,
 } from "./styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 
 const ViewSection = () => {
-  const scrollToIcons = () => {
-    const iconsSection = document.getElementById("icons-buttons");
-    if (iconsSection) {
-      iconsSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <VContainer>
       <VWrapper>
@@ -30,7 +24,7 @@ const ViewSection = () => {
           </CurrencyBox>
 
           <PriceBox>
-            <Image src="/live.svg" height={18} width={18} alt="logo" />
+            <Image src="/live4.gif" height={18} width={18} alt="logo" />
             <Typography
               sx={{
                 color: "#FFF",
@@ -49,11 +43,12 @@ const ViewSection = () => {
               }}
             >
               <span style={{ color: "#D6FC3E" }}>KES/</span> <br />
-              <span style={{ color: "#FFF" }}>$ USD</span>
+              <span style={{ color: "#FFF" }}>$ USD</span>{" "}
+              {/* Change color as needed */}
             </Typography>
           </PriceBox>
         </VContent>
-        <LearnMoreButton onClick={scrollToIcons}>
+        <LearnMoreButton>
           <Typography
             sx={{
               color: "#FFF",
