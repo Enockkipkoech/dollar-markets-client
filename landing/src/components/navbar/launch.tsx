@@ -29,8 +29,8 @@ const LaunchComponent = () => {
       <NavbarLogo>
         <img src="/logo.svg" alt="logo" />
         <Box className="text-box">
-          <h1>Dollars App</h1>
-          <span>Earn & Grow Money</span>
+          <h1>DollarsApp</h1>
+          <span>.me</span>
         </Box>
       </NavbarLogo>
       <OpenButton href="https://app.dollarapp.me/?action=login">Open</OpenButton>

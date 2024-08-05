@@ -10,6 +10,7 @@ import {
   BlogsImgContainer,
   OnlineWorkWrapper,
 } from "@/styles/OnlineWork-styles";
+import Link from "next/link";
 
 const ContainerBox = styled(Box)(() => ({
   display: "flex",
@@ -114,7 +115,9 @@ const ExpertGuides = () => {
     <ContainerBox>
       <FlexRowItems sx={{ width: "100%", justifyContent: "space-between" }}>
         <h1>Expert Guides</h1>
-        <span>See more</span>
+        <Link href="/workOnline" style={{ textDecoration: 'none' }}>
+          <span>See more</span>
+        </Link>
       </FlexRowItems>
       {/* <FlexRowItems
         sx={{
