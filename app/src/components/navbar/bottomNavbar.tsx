@@ -26,7 +26,7 @@ const BottomNavbar = () => {
     { Icon: GmcIcon, label: "Trade", link: "/grow-money" },
     { Icon: HomeIcon, label: "", link: "/" },
     { Icon: MmcIcon, label: "Earn", link: "/workOnline" },
-    { Icon: ExploreIcon, label: "Feeds", link: "/news" },
+    { Icon: ExploreIcon, label: "Feeds", link: "/feeds" },
   ];
 
   const handleItemClick = (label: string, link: string) => {
