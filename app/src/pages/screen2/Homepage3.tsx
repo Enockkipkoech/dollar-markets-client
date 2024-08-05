@@ -223,7 +223,7 @@ const Homepage3 = () => {
           }}
         >
           <TraderHeader>
-            <TraderTitle>Top Traders this week</TraderTitle>
+            <TraderTitle>Top Traders</TraderTitle>
             {/* <Slider {...settings}> */}
             <TraderCards sx={{ gap: "14px" }}>
               <Box
