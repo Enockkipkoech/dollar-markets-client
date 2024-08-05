@@ -4,6 +4,7 @@ import {
   CopyCard,
   CryptoCard,
   IconWrapper,
+  MCard,
   MoneyBox,
   MoneyBoxCards,
   MoneyContainer,
@@ -211,7 +212,55 @@ const MoneyCards = () => {
   return (
     <DefaultLayout>
       <MoneyContainer>
-        <Carousel />
+        <Typography
+          variant="h1"
+          sx={{
+            color: "#FFFFFF",
+            fontSize: "28px",
+            fontWeight: "bold",
+            marginTop: "20px",
+            padding: "10px",
+          }}
+        >
+          Trade{" "}
+          <span
+            style={{
+              fontFamily: "DM Sans",
+              fontWeight: 700,
+              fontSize: "28px",
+              color: "#D6FC3E",
+            }}
+          >
+            Smarter
+          </span>
+          , Trade <br />with the Best
+        </Typography>
+
+        <MCard>
+          <Typography
+            variant="h2"
+            style={{
+              fontFamily: "DM Sans",
+              fontWeight: 700,
+              fontSize: "18px",
+              color: "#D6FC3E",
+            }}
+          >
+            What is Trading?
+          </Typography>
+          <Typography variant="body1"  style={{
+               fontFamily: "Poppins",
+               fontWeight: 400,
+               fontSize: "12px",
+               color: "#FFFFFF",
+            }}>
+              <span style={{ fontWeight: "700",  }}>Trading:</span> The process of
+            Growing your Dollar balance through strategic buying, selling or
+            copying trades in cryptocurrencies, forex and commodities to
+            generate profits.
+          </Typography>
+        </MCard>
+        {/* <Carousel /> */}
         <MoneyTopic sx={{ mt: 2 }}>
           Grow Your Money
           <picture>
@@ -345,7 +394,7 @@ const MoneyCards = () => {
           </span>
           <CountdownTimer initialTime={36000} />
         </CryptoCard>
-        <ReturnsCard>
+        {/* <ReturnsCard>
           <span className="saving">Saving made Easy</span>
           <span className="earn">Earn in Dollars. Save in Dollars.</span>
           <span className="return">Weekly High Returns</span>
@@ -361,20 +410,20 @@ const MoneyCards = () => {
               <ArrowDropUpIcon /> +1.36%
             </span>
           </Box>
-        </ReturnsCard>
-        <CopyCard sx={{ marginY: 3 }}>
+        </ReturnsCard> */}
+        {/* <CopyCard sx={{ marginY: 3 }}>
           <span className="title">Copy Trading MasterclassSale</span>
           <span className="nairobi">Nairobi Street Kitchen</span>
-        </CopyCard>
-        <Box
-        sx={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, 1fr)", 
-          gap: "7px",
-          marginBottom: "10px",
-          width: "100%",
-          justifyContent: "center",
-        }}
+        </CopyCard> */}
+        {/* <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: "7px",
+            marginBottom: "10px",
+            width: "100%",
+            justifyContent: "center",
+          }}
         >
           {revCardData.map((card, index) => (
             <Revcard key={index}>
@@ -428,7 +477,7 @@ const MoneyCards = () => {
               </Box>
             </Revcard>
           ))}
-        </Box>
+        </Box> */}
         <CopyTradingModal open={modalOpen} onClose={handleCloseModal} />
       </MoneyContainer>
     </DefaultLayout>
