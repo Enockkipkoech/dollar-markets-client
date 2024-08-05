@@ -12,7 +12,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import {
   GET_FIAT_WALLET_QUERY,
   FIAT_TRANSACTION_QUERY,
-  FIAT_WALLET_SEND_MONEY
+  FIAT_WALLET_SEND_MONEY,
 } from "../../queries/payment";
 import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
@@ -56,7 +56,9 @@ const DollarWallet = () => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
-  const [sendMoney,  {loading: sendLoading, error: sendError}] = useMutation(FIAT_WALLET_SEND_MONEY);
+  const [sendMoney, { loading: sendLoading, error: sendError }] = useMutation(
+    FIAT_WALLET_SEND_MONEY
+  );
 
   const handleOpenModal = (title: string) => {
     if (title === "Withdraw") {
@@ -74,14 +76,14 @@ const DollarWallet = () => {
   const handleSend = async () => {
     try {
       const response = await sendMoney({
-        variables: { data: { phone:  number, amount: Amount } },
+        variables: { data: { phone: number, amount: Amount } },
       });
 
       console.log("Response: ", response);
-      const notify = () => toast.success("Successful sent money. Redirecting...");
-        notify();
+      const notify = () =>
+        toast.success("Successful sent money. Redirecting...");
+      notify();
       setIsModalOpen(false);
-
     } catch (error) {
       console.log("Error: ", sendError);
       const notify = () =>
@@ -250,7 +252,7 @@ const DollarWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
+                {hideAmounts ? "***" : "USD"}
               </span>
               <span
                 className="currency"
@@ -263,7 +265,10 @@ const DollarWallet = () => {
               >
                 {hideAmounts
                   ? "********"
-                  : formattedNumber(wallet?.fiatWallet?.balance)}
+                  : formattedNumber(
+                      wallet?.fiatWallet?.balance /
+                        currencyRates?.currencyRate?.data?.value!
+                    )}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -375,6 +380,8 @@ const DollarWallet = () => {
             isLoading={transactionsLoading}
             isError={!!transactionsError}
             transactions={transactions?.fiatTransactions || []}
+            rate={currencyRates?.currencyRate?.data?.value}
+            symbol="USD"
           />
         </Box>
       </Box>

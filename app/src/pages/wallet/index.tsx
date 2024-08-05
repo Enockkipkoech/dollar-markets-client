@@ -1,17 +1,40 @@
 import React from "react";
 import DefaultLayout from "@/components/layouts";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { Box, Tab, Tabs } from "@mui/material";
+import { Box, Tab, Tabs, Tooltip } from "@mui/material";
 import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
 import DollarWallet from "./dollarWallet";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(0);
+  const [currency, setCurrency] = React.useState("local");
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
+
+  const tabInfo = [
+    {
+      label: "Local Currency",
+      currency: "LOCAL",
+      tooltip:
+        "A wallet used to store and manage physical or digital currency issued by a country's government.",
+    },
+
+    {
+      label: "Crypto",
+      currency: "USD",
+      tooltip:
+        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
+    },
+    {
+      label: "Dollars",
+      currency: "USD",
+      tooltip:
+        "A specific type of local currency wallet designed to hold US dollars.",
+    },
+  ];
 
   return (
     <DefaultLayout pageTitle="Wallet">
@@ -20,7 +43,7 @@ const Wallets = () => {
           <Tabs
             value={value}
             onChange={handleChange}
-            aria-label="basic tabs example"
+            aria-label="wallet tabs"
             TabIndicatorProps={{
               style: {
                 backgroundColor: "#D6FC3E",
@@ -29,46 +52,46 @@ const Wallets = () => {
               },
             }}
           >
-            <Tab
-             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: -4, top: 25 }} />}
-              iconPosition="start"
-              sx={{
-                textTransform: "none",
-                fontFamily: "DM Sans, Montserrat",
-                fontSize: "14px",
-                fontWeight: "400",
-
-              }}
-              label="Local Currency"
-            />
-            <Tab
-             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: 1, top: 25 }} />}
-              iconPosition="start"
-              sx={{
-                textTransform: "none",
-                fontFamily: "DM Sans, Montserrat",
-                fontSize: "14px",
-                fontWeight: "400",
-              }}
-              label="Crypto"
-            />
-            <Tab
-             icon={<img src="/TI.svg" alt="Local Currency" style={{ width: 9, height: 9, position: "absolute", right: 1, top: 25 }} />}
-              iconPosition="start"
-              sx={{
-                textTransform: "none",
-                fontFamily: "DM Sans, Montserrat",
-                fontSize: "14px",
-                fontWeight: "400",
-              }}
-              label="Dollars"
-            />
+            {tabInfo.map((tab, index) => (
+              <Tab
+                key={index}
+                icon={
+                  <Tooltip
+                    title={tab.tooltip}
+                    arrow
+                    onClick={() => {
+                      setCurrency(tab.label);
+                    }}
+                  >
+                    <img
+                      src="/TI.svg"
+                      alt={`${tab.label} info`}
+                      style={{
+                        width: 9,
+                        height: 9,
+                        position: "absolute",
+                        right: index === 0 ? -4 : 1,
+                        top: 25,
+                        cursor: "help",
+                      }}
+                    />
+                  </Tooltip>
+                }
+                iconPosition="start"
+                sx={{
+                  textTransform: "none",
+                  fontFamily: "DM Sans, Montserrat",
+                  fontSize: "14px",
+                  fontWeight: "400",
+                }}
+                label={tab.label}
+              />
+            ))}
           </Tabs>
 
-          {value == 0 && <FiatWallet />}
-          {value == 1 && <CryptoWallet />}
-          {value == 2 && <DollarWallet />}
-
+          {value === 0 && <FiatWallet />}
+          {value === 1 && <CryptoWallet />}
+          {value === 2 && <DollarWallet />}
         </Box>
       </AuthRequireWrapper>
     </DefaultLayout>
