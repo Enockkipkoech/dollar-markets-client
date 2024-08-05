@@ -76,11 +76,13 @@ const CircleButtonsContainer = styled(Box)({
   marginTop: "20px",
   // cursor: "pointer",
 
+
   "& p": {
     fontFamily: "DM Sans",
     fontSize: "12px",
     fontWeight: 400,
     color: "#FFFFFF",
+    textAlign: "center",
   },
 });
 
@@ -497,95 +499,7 @@ const Homepage = () => {
   <h2>More</h2>
 </Mcontainer>
 <CarouselContainer sx={{ mt: "30px", mb: "10px" }}>
-  {/* <AliceCarousel
-    items={CarouselData2.map((item, index) => (
-      <CarouselItem
-        backgroundImage="/homepage2/CardBgImage.svg"
-        key={index}
-        sx={{ width: "100%", height: "190px" }}
-      >
-        <FlexRowItems
-          sx={{
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <FlexColumnItems
-            sx={{
-              width: "100%",
-              header: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#D6FC3E",
-                fontSize: "18px",
-              },
-              p: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#FFF",
-                fontSize: "18px",
-                marginBottom: "60px",
-                display: "inline",
-              },
-              span: {
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-                color: "#D6FC3E",
-                fontSize: "18px",
-                display: "inline",
-              },
-            }}
-          >
-            <header>{item.header}</header>
-            <p>
-              {item.description[0]}
-              <span>{item.description[1]}</span>
-              {item.description[2]}
-            </p>
-            {/* <BlueButton
-              sx={{
-                height: "31px !important",
-                minWidth: "90px !important",
-                width: "90px !important",
-                ml: "0",
-                borderRadius: "3px",
-                fontSize: "12px",
-                fontWeight: "500",
-              }}
-            >
-              Start Now
-            </BlueButton> */}
-          {/* </FlexColumnItems>
-          <img src={item.image} alt={item.header} />
-        </FlexRowItems> */}
-      {/* </CarouselItem> */}
-    {/* ))} */}
-    {/* responsive={responsive}
-    disableDotsControls={false}
-    infinite={true}
-    autoPlay={true}
-    autoPlayInterval={3000}
-    disableButtonsControls={true}
-    autoPlayControls={false}
-    swipeDelta={50}
-    touchTracking={true}
-    mouseTracking={true}
-    autoPlayStrategy={"default"}
-    ref={carouselRef}
-    onSlideChanged={(event) => {
-      const correctIndex = event.item % CarouselData2.length;
-      setActiveIndex(correctIndex);
-    }}
-    onResized={() => setInfinite(false)}
-  /> */}
-  {/* <CarouselCustomDots
-    itemsCount={CarouselData2.length}
-    onDotClick={onDotClick}
-    activeIndex={activeIndex}
-  /> */} 
 
-  {/* Static Card */}
   <CarouselItem
     backgroundImage="/homepage2/CardBgImage.svg"
     sx={{ width: "100%", height: "190px",  }}
