@@ -126,7 +126,7 @@ const Mentors = () => {
                     className="text"
                     onClick={() => {
                         window.open(
-                          "https://calendly.com/d/cn6t-svk-y5y/speak-to-an-expert",
+                          "https://calendly.com/dollarapp99/speak-to-an-expert",
                           "_blank",
                           "noopener,noreferrer"
                         );
