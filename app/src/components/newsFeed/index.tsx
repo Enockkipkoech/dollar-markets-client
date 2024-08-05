@@ -80,7 +80,6 @@ const NewsFeed = () => {
     <NewsContainer>
       <NewsWrapper>
         <NewsTitle>Dollars App Deals</NewsTitle>
-
         <JoinCardContainer
           sx={{
             background: "inherit",
