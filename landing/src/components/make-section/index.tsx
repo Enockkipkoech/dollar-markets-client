@@ -19,7 +19,7 @@ const MakeSection = () => {
         <MakeSectionWrapper>
           <MakeBody>
             <MakeSectionTitle>
-              <h1>Make <span>Money</span></h1>
+              <h1>Earn <span>Dollars</span></h1>
               <p>Join &amp; Learn from the Best</p>
             </MakeSectionTitle>
           </MakeBody>

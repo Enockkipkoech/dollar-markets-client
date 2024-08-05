@@ -1,5 +1,6 @@
 import { Box, styled } from '@mui/material'
 export const WestContainer = styled(Box)(() => ({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
   padding: "20px",

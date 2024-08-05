@@ -10,6 +10,7 @@ import Footer from "@/components/footer";
 import IndustrySection from "@/components/industry-section";
 import TestimonySection from "@/components/testimony-section";
 import MakeSection from "@/components/make-section";
+import ViewSection from '@/components/view-section';
 import Modal from "@/components/modal";
 import { useInView } from "react-intersection-observer";
 import IconsButtons from "@/components/icons-buttons";
@@ -54,6 +55,7 @@ export default function Home() {
       <HeadMetaData />
       <Navbar />
       <Wrapper>
+        <ViewSection />
         <IconsButtons />
         <WestSection />
         <HeroSection />
