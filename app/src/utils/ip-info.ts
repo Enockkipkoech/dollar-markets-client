@@ -40,8 +40,7 @@ export const getUserCurrentIpInfo = async (): Promise<IpInfo | null> => {
     const result = await axios.get(
       `https://ipinfo.io/${response.data.ip}?token=24e70a7946ed76`
     );
-    console.log("IP Info: ", result.data);
-    return null;
+    return result.data;
   } catch (error) {
     return null;
   }

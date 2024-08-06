@@ -26,7 +26,7 @@ import Cookies from "js-cookie";
 import { CharacterInput } from "@/styles/Inputs";
 import { BlueButton } from "@/styles/Buttons";
 import { setCookie } from "@/utils/auth-lib";
-import { getUserCurrentIpInfo } from "@/utils/ip-info";
+import { getCountryCountryCode } from "@/utils/ip-info";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -62,9 +62,9 @@ function AuthUser() {
 
   useEffect(() => {
     console.log("Router: ", router);
-    getUserCurrentIpInfo()
+    getCountryCountryCode()
       .then((data) => {
-        console.log("User IP Info: ", data);
+        console.log("User IP: -> ", data);
       })
       .catch((error) => {
         console.error("Error getting user IP info: ", error);
