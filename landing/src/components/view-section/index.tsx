@@ -30,7 +30,7 @@ const ViewSection = () => {
           </CurrencyBox>
 
           <PriceBox>
-            <Image src="/live4.gif" height={18} width={18} alt="logo" />
+            <Image src="/live16.gif" height={18} width={18} alt="logo" />
             <Typography
               sx={{
                 color: "#FFF",
