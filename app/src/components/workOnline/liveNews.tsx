@@ -167,13 +167,13 @@ const LiveNews = () => {
                 sx={{
                   width: "auto",
                   height: "190px",
-                  padding:"30px"
+                  padding:"15px",                  
                 }}
               >
                 <JoinGrid>
                   <JoinGrid1>
                     <JoinTitle>{item.title}</JoinTitle>
-                    <StartBtn>Start Now</StartBtn>
+                    {/* <StartBtn>Start Now</StartBtn> */}
                   </JoinGrid1>
                   <JoinGrid2>
                     <Image
