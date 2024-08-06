@@ -4,17 +4,16 @@ export const ProfileContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   gap: "20px",
-  padding: "5%",
   justifyContent: "center",
   alignItems: "center",
+  marginBottom: "2rem",
 }));
 
 export const UserAvator = styled(Box)(() => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
+  background: "#D6FC3E",
   borderRadius: "50%",
-  border: "1px solid gray",
-  width: "150px",
-  height: "150px",
+  padding: "15px"
 }));
