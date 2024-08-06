@@ -14,6 +14,7 @@ import { CountryInfo } from "@/utils/ip-info";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { CURRENCY_RATES_CONVERTER } from "../../../queries/rates";
+import { formattedNumber } from "@/utils/common";
 
 interface ViewSectionProps {
   info: CountryInfo | null;
@@ -62,7 +63,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
     variables: {
       input: {
         base_currency: "USD",
-        currency: "KES",
+        currency: "UGX",
         value: "1",
       },
     },
@@ -83,6 +84,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
     currencyRate = toOneDecimalPlaceWithoutRounding(
       currencyRates.currencyRate.data.value
     );
+    // setExchangeRate(currencyRate);
   }
 
   return (
@@ -110,7 +112,9 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
                 fontFamily: "DM Sans",
               }}
             >
-              {currencyRate}
+              {currencyRates && currencyRates.currencyRate
+                ? `${formattedNumber(currencyRates.currencyRate.data.value)} `
+                : "129.34"}
             </Typography>
             <Typography
               sx={{
