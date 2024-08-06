@@ -87,7 +87,7 @@ const TopContent = () => {
             <img src="/homepage2/CopyTrading.svg" alt="Description of image" />
           </FlexRowItems>
         </Box>
-        <Box>
+        <Box sx={{ padding: "10px 0"}}>
           <FlexRowItems
             sx={{
               justifyContent: "space-between",
@@ -127,7 +127,7 @@ const TopContent = () => {
                   Profitable
                 </span>
               </Box>
-              <BlueButton
+              {/* <BlueButton
                 sx={{
                   height: "31px !important",
                   maxWidth: "100px",
@@ -140,7 +140,7 @@ const TopContent = () => {
                 }}
               >
                 Start Now
-              </BlueButton>
+              </BlueButton> */}
             </FlexColumnItems>
             <img src="/Trader.svg" alt="" />
           </FlexRowItems>

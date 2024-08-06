@@ -686,7 +686,6 @@ const Homepage = () => {
           </FlexColumnItems>
           <img src="/homepage2/JoinOurTrades.svg" alt="JoinOurTrades" />
         </FlexRowItems>
-
         <Homepage2 />
         <Homepage3 />
         <ExpertGuides />
