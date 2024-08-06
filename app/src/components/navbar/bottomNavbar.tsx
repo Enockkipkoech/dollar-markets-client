@@ -14,7 +14,6 @@ import {
   MmcIcon,
 } from "./iconsSvgs";
 import { useRouter } from "next/router";
-import Image from "next/image";
 
 const BottomNavbar = () => {
   const theme = useTheme();
