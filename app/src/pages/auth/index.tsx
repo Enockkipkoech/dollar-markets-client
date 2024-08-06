@@ -1,4 +1,10 @@
-import React, { ChangeEvent, KeyboardEvent, useRef, useState } from "react";
+import React, {
+  ChangeEvent,
+  KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Box,
   Button,
@@ -20,6 +26,7 @@ import Cookies from "js-cookie";
 import { CharacterInput } from "@/styles/Inputs";
 import { BlueButton } from "@/styles/Buttons";
 import { setCookie } from "@/utils/auth-lib";
+import { getUserCurrentIpInfo } from "@/utils/ip-info";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -52,6 +59,17 @@ function AuthUser() {
       inputRefs.current[index + 1]?.focus();
     }
   };
+
+  useEffect(() => {
+    console.log("Router: ", router);
+    getUserCurrentIpInfo()
+      .then((data) => {
+        console.log("User IP Info: ", data);
+      })
+      .catch((error) => {
+        console.error("Error getting user IP info: ", error);
+      });
+  }, [router]);
 
   const normalizePhoneNumber = (number: string) => {
     // if (number.startsWith("+254")) {

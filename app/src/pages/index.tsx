@@ -126,11 +126,24 @@
 
 // export default PWAHome;
 
-import React from "react";
+import React, { useEffect } from "react";
 import Homepage from "./screen2/Homepage";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import { useRouter } from "next/router";
+import { getUserCurrentIpInfo } from "@/utils/ip-info";
 
 const PWAHome = () => {
+  const router = useRouter();
+  useEffect(() => {
+    getUserCurrentIpInfo()
+      .then((data) => {
+        console.log("User IP Info: ", data);
+      })
+      .catch((error) => {
+        console.error("Error getting user IP info: ", error);
+      });
+  }, [router]);
+
   return (
     <AuthRequireWrapper>
       <div>
