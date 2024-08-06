@@ -1,4 +1,4 @@
-import React from "react";
+import React, { use, useEffect } from "react";
 import {
   VContainer,
   VWrapper,
@@ -10,14 +10,33 @@ import {
 } from "./styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
+import { CountryInfo } from "@/utils/ip-info";
+import { useRouter } from "next/router";
 
-const ViewSection = () => {
+interface ViewSectionProps {
+  info: CountryInfo | null;
+}
+
+const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
+  console.log("Info: ", info);
+  const [countryCode, setCountryCode] = React.useState<string>("KES");
+  const [countryCodeUSD, setCountryCodeUSD] = React.useState<string>("USD");
+  const [exchangeRate, setExchangeRate] = React.useState<number>(129.34);
+  const [ctrInfo, setctrInfo] = React.useState<CountryInfo | null>(null);
+  const router = useRouter();
+
   const scrollToIcons = () => {
     const iconsSection = document.getElementById("icons-buttons");
     if (iconsSection) {
       iconsSection.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    setctrInfo(info);
+
+    console.log("CTR Info: ", ctrInfo);
+  }, [router]);
 
   return (
     <VContainer>
@@ -26,7 +45,12 @@ const ViewSection = () => {
         <VContent>
           <CurrencyBox>
             <Image src="/dd.svg" height={3.7} width={9.9} alt="logo" />
-            <Image src="/kf.svg" width={29} height={24} alt="flag" />
+            <Image
+              src={info ? info.country?.url! : "/kf.svg"}
+              width={29}
+              height={24}
+              alt="flag"
+            />
           </CurrencyBox>
 
           <PriceBox>
@@ -39,7 +63,7 @@ const ViewSection = () => {
                 fontFamily: "DM Sans",
               }}
             >
-              129.34
+              {exchangeRate}
             </Typography>
             <Typography
               sx={{
@@ -48,8 +72,8 @@ const ViewSection = () => {
                 lineHeight: "normal",
               }}
             >
-              <span style={{ color: "#D6FC3E" }}>KES/</span> <br />
-              <span style={{ color: "#FFF" }}>$ USD</span>
+              <span style={{ color: "#D6FC3E" }}>{countryCode}/</span> <br />
+              <span style={{ color: "#FFF" }}>$ {countryCodeUSD}</span>
             </Typography>
           </PriceBox>
         </VContent>
