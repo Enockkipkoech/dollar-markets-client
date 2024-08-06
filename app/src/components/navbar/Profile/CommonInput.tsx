@@ -28,7 +28,7 @@ const CommonInput = ({ fields, handleChangeUserInfo }: Props) => {
         <Grid container spacing={2}>
           {fields.map((field, index) => (
             <Grid item xs={12} key={index}>
-              <TextField
+             <TextField
                 fullWidth
                 id={`outlined-${field.name}-input`}
                 label={field.name.charAt(0).toUpperCase() + field.name.slice(1)}
@@ -40,12 +40,19 @@ const CommonInput = ({ fields, handleChangeUserInfo }: Props) => {
                 variant="outlined"
                 sx={{
                   "& .MuiInputBase-input::placeholder": {
-                    fontFamily: "Inter",
+                    fontFamily: "DM Sans",
+                  },
+                  "& .MuiInputBase-input": {
+                  fontFamily: "DM Sans",
                   },
                 }}
                 InputLabelProps={{
                   shrink: true,
-                  style: { position: "absolute", top: 0 },
+                  style: {
+                    position: "absolute",
+                    top: 0,
+                    fontFamily: "DM Sans",
+                  },
                 }}
               />
             </Grid>

@@ -31,7 +31,7 @@ const DropDown = () => {
               sx={{ pb: 1, cursor: "pointer" }}
               onClick={() => router.push("/profile")}
             >
-              Profile
+              Update Profile
             </Box>
             <hr />
             <Box sx={{ pt: 1, cursor: "pointer" }} onClick={() => LogoutFx()}>
