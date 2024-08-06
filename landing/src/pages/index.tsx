@@ -58,16 +58,16 @@ export default function Home() {
         <ViewSection />
         <IconsButtons />
         <WestSection />
-        <HeroSection />
-        <IconSection />
+        {/* <HeroSection /> */}
+        {/* <IconSection /> */}
         {/* <CurrenciesVsDollar /> */}
         <CopySection />
-        <MakeSection />
+        {/* <MakeSection />
         <IndustrySection />
-        <TestimonySection />
+        <TestimonySection /> */}
         <Footer ref={ref} />
       </Wrapper>
-      {isModalOpen && <Modal onClose={handleCloseModal} />}
+      {/* {isModalOpen && <Modal onClose={handleCloseModal} />} */}
     </>
   );
 }
