@@ -16,7 +16,6 @@ import CommonInput from "./CommonInput";
 import { UPDATE_USER_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { FaRegUser } from "react-icons/fa";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
 import toast from "react-hot-toast";
@@ -60,13 +59,14 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
             firstName: user?.firstName,
             lastName: user?.lastName,
             photo: selectedAvatar,
-            phoneNo: user?.phone,
+            phone: user?.phone,
           },
         },
       });
       toast.success("Successfully updated your profile!");
     } catch (error) {
       toast.error("Error updating profile");
+      console.error('Update profile error:', error);
     }
   };
 
@@ -110,15 +110,15 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
             <Image
               src={selectedAvatar}
               alt="Selected Avatar"
-              width={150}
-              height={150}
+              width={100}
+              height={100}
               style={{ borderRadius: "50%" }}
             />
             <Box
               sx={{
                 position: "absolute",
                 bottom: 0,
-                right: 12,
+                right:0,
                 borderRadius: "50%",
                 cursor: "pointer",
               }}
