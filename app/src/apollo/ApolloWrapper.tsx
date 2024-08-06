@@ -5,7 +5,15 @@ import { getSession } from "@/utils/auth-lib";
 
 export const ApolloWrapper = ({ children }: { children: React.ReactNode }) => {
   let token = getSession();
+
+  console.log("Window Type: ", typeof window);
+  if (typeof window === "undefined") {
+    console.log("server -> ApolloWrapper: ", token);
+  } else {
+    token = localStorage.getItem("token") || "";
+    console.log("client -> ApolloWrapper: ", token);
+  }
+
   const client = useApollo(token || "");
-  console.log("ApolloWrapper: ", token);
   return <ApolloProvider client={client}>{children}</ApolloProvider>;
 };

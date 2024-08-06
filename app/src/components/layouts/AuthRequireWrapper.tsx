@@ -11,11 +11,16 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const router = useRouter();
 
   useEffect(() => {
-    console.log("User: ", user, router.pathname);
-    if (!user && router.pathname !== "/auth") {
-      router.push("/auth");
-    } else if (user && router.pathname === "/auth") {
-      router.push("/");
+    console.log("Window Type: ", typeof window !== "undefined");
+    console.log("Router: ", router.pathname);
+    console.log("User: ", user);
+
+    if (typeof window !== "undefined") {
+      if (user && router.pathname === "/auth") {
+        router.push("/");
+      } else if (!user && router.pathname !== "/auth") {
+        router.push("/auth");
+      }
     }
   }, [user, router]);
 

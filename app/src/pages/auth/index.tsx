@@ -103,6 +103,7 @@ function AuthUser() {
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
         setCookie(response.data.authUser.token);
+        localStorage.setItem("token", response.data.authUser.token);
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
         router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
@@ -162,6 +163,7 @@ function AuthUser() {
       notify();
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
       setCookie(response.data.authVerify.token);
+      localStorage.setItem("token", response.data.authVerify.token);
       const urlWithoutQuery = router.asPath.split("?")[0];
 
       router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
