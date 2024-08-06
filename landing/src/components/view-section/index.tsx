@@ -123,7 +123,10 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
                 lineHeight: "normal",
               }}
             >
-              <span style={{ color: "#D6FC3E" }}>{countryCode}/</span> <br />
+              <span style={{ color: "#D6FC3E" }}>
+                {info ? info.country?.code!.toLocaleUpperCase() : countryCode}/
+              </span>{" "}
+              <br />
               <span style={{ color: "#FFF" }}>$ {countryCodeUSD}</span>
             </Typography>
           </PriceBox>
