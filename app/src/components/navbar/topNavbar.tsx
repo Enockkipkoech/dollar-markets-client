@@ -137,7 +137,7 @@ const TopNavbar = () => {
               paddingTop: "8px",
             }}
           >
-            <Image src="/nav/live.gif" height={12} width={12} alt="" />
+            <Image src="/live8.gif" height={12} width={12} alt="" />
             <Typography
               sx={{
                 color: "white",
