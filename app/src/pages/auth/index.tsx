@@ -19,6 +19,7 @@ import toast from "react-hot-toast";
 import Cookies from "js-cookie";
 import { CharacterInput } from "@/styles/Inputs";
 import { BlueButton } from "@/styles/Buttons";
+import { setCookie } from "@/utils/auth-lib";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -53,9 +54,9 @@ function AuthUser() {
   };
 
   const normalizePhoneNumber = (number: string) => {
-    if (number.startsWith("+254")) {
-      return "0" + number.slice(4);
-    }
+    // if (number.startsWith("+254")) {
+    //   return "0" + number.slice(4);
+    // }
     return number;
   };
 
@@ -83,14 +84,13 @@ function AuthUser() {
       if (response.data.authUser.token) {
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
-        Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
+        setCookie(response.data.authUser.token);
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
-        router
-          .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
-          .then(() => {
-            router.reload();
-          });
+        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+        // .then(() => {
+        //   // router.reload();
+        // });
       } else {
         const notify = () =>
           toast.success(
@@ -143,13 +143,13 @@ function AuthUser() {
         );
       notify();
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+      setCookie(response.data.authVerify.token);
       const urlWithoutQuery = router.asPath.split("?")[0];
 
-      router
-        .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
-        .then(() => {
-          router.reload();
-        });
+      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+      // .then(() => {
+      //   // router.reload();
+      // });
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"

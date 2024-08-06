@@ -20,8 +20,9 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (currentUserData) {
+      console.log("currentUserData: ", currentUserData);
       setUser(currentUserData.currentUser);
-    }else  {
+    } else {
       setUser(null);
     }
   }, [currentUserData]);

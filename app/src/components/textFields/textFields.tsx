@@ -40,12 +40,12 @@ const StyledTextField = styled(TextField)(({ theme }) => ({
     "-moz-appearance": "textfield",
   },
 
-   // Add WebKit autofill styles
-   '& .MuiInputBase-input:-webkit-autofill': {
-    '-webkit-box-shadow': '0 0 0 100px #266798 inset', // Changes autofill background to match your design
-    '-webkit-text-fill-color': '#fff', // Changes autofill text color to white
-    'caret-color': '#fff', // Changes caret color to white
-  }
+  // Add WebKit autofill styles
+  "& .MuiInputBase-input:-webkit-autofill": {
+    "-webkit-box-shadow": "0 0 0 100px #266798 inset", // Changes autofill background to match your design
+    "-webkit-text-fill-color": "#fff", // Changes autofill text color to white
+    "caret-color": "#fff", // Changes caret color to white
+  },
 }));
 
 export const CustomTextField = ({ ...props }: TextFieldProps) => {
