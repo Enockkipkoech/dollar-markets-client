@@ -33,7 +33,7 @@ const Footer = forwardRef((props, ref) => {
           gap: "12px",
         }}
       >
-        <h1>Africa&apos;s First Mega App</h1>
+        <h1>Your First Mega app</h1>
         <WebCard>Powered By Web3</WebCard>
       </Box>
       <FooterPages>
