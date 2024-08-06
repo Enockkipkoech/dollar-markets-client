@@ -237,7 +237,7 @@ const Mcontainer = styled(Box)({
 
 const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/workOnline" },
-  { src: "/E1.svg", text: "Trade", link: "/copytrading/proTraders" },
+  { src: "/E1.svg", text: "Trade", link: "/grow-money" },
   { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
   { src: "/gift.svg", text: "Gifts", link: "/news" },
 ];
@@ -525,49 +525,52 @@ const Homepage = () => {
           <img src="/dropdown.svg" alt="$" className="dollar-sign" />
           <h2>More</h2>
         </Mcontainer>
-<Pcard>
-            <FlexRowItems
+        <Pcard>
+          <FlexRowItems
+            sx={{
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+              display: "flex",
+            }}
+          >
+            <FlexColumnItems
               sx={{
-                justifyContent: "center",
+                width: "100%",
                 alignItems: "center",
-                padding: "20px",
+                justifyContent: "center",
+                display: "flex",
+                marginTop: "55px",
+                header: {
+                  fontFamily: "DM Sans",
+                  fontWeight: "700",
+                  color: "#D6FC3E",
+                  fontSize: "18px",
+                },
+                p: {
+                  fontFamily: "DM Sans",
+                  fontWeight: "700",
+                  color: "#FFF",
+                  fontSize: "18px",
+                  marginBottom: "60px",
+                  display: "inline",
+                },
+                span: {
+                  fontFamily: "DM Sans",
+                  fontWeight: "700",
+                  color: "#D6FC3E",
+                  fontSize: "18px",
+                  display: "inline",
+                },
               }}
             >
-              <FlexColumnItems
-                sx={{
-                  width: "100%",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  header: {
-                    fontFamily: "DM Sans",
-                    fontWeight: "700",
-                    color: "#D6FC3E",
-                    fontSize: "18px",
-                  },
-                  p: {
-                    fontFamily: "DM Sans",
-                    fontWeight: "700",
-                    color: "#FFF",
-                    fontSize: "18px",
-                    marginBottom: "60px",
-                    display: "inline",
-                  },
-                  span: {
-                    fontFamily: "DM Sans",
-                    fontWeight: "700",
-                    color: "#D6FC3E",
-                    fontSize: "18px",
-                    display: "inline",
-                  },
-                }}
-              >
-                <header>{CarouselData2[0].header}</header>
-                <p>
-                  {CarouselData2[0].description[0]}
-                  <span>{CarouselData2[0].description[1]}</span>
-                  {CarouselData2[0].description[2]}
-                </p>
-                {/* <BlueButton
+              <header>{CarouselData2[0].header}</header>
+              <p>
+                {CarouselData2[0].description[0]}
+                <span>{CarouselData2[0].description[1]}</span>
+                {CarouselData2[0].description[2]}
+              </p>
+              {/* <BlueButton
           sx={{
             height: "31px !important",
             minWidth: "90px !important",
@@ -580,10 +583,10 @@ const Homepage = () => {
         >
           Start Now
         </BlueButton> */}
-              </FlexColumnItems>
-              {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
-            </FlexRowItems>
-            </Pcard>
+            </FlexColumnItems>
+            {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
+          </FlexRowItems>
+        </Pcard>
 
         {!isTapped && (
           <TapToView onClick={handleTapToView}>
