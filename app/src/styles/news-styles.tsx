@@ -1,5 +1,4 @@
-import { Height, Padding } from "@mui/icons-material";
-import { backdropClasses, Box, styled, Typography } from "@mui/material";
+import { Box, styled, Typography } from "@mui/material";
 
 export const NewsContainer = styled(Box)(() => ({
   display: "flex",
@@ -11,8 +10,8 @@ export const NewsWrapper = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   gap: "1rem",
-  // padding: "12px",
   width: "100%",
+  marginBottom: "1.5rem"
 }));
 export const NewsBox = styled(Box)(() => ({
   display: "flex",
@@ -26,7 +25,8 @@ export const NewsTitle = styled(Box)(() => ({
   display: "flex",
   alignItems: "center",
   fontSize: "22px",
-  fontWeight: "600"
+  fontWeight: "600",
+  fontFamily: "DM Sans"
 }));
 export const NewsLabel = styled(Box)(() => ({
   display: "flex",
