@@ -75,3 +75,18 @@ alignItems: "flex-start",
 gap:"30px",
 marginTop: "20px",
 }));
+
+export const WebCard = styled(Box)(() => ({
+  display: "flex",
+  width: "121px",
+  height: "34px",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+  color: "#F4F5F7",
+  fontWeight: "400",
+  fontSize: "12px",
+  fontFamily: "DM Sans",
+  borderRadius: "4px",
+  background: "#2B2B31",
+  }));
