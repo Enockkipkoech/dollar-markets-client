@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import {
   VContainer,
   VWrapper,
@@ -10,29 +10,21 @@ import {
 } from "./styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
-import { useQuery } from "@apollo/client";
-import { CURRENCY_RATES_CONVERTER } from "../../../queries/rates";
+import { CountryInfo } from "@/utils/ip-info";
+import { useRouter } from "next/router";
 
-function toOneDecimalPlaceWithoutRounding(number) {
-  // Convert the number to a string
-  let numStr = number.toString();
-
-  // Find the position of the decimal point
-  let decimalIndex = numStr.indexOf(".");
-
-  // If there's no decimal point, return the number as is
-  if (decimalIndex === -1) {
-    return number;
-  }
-
-  // Extract the portion of the string up to one digit after the decimal point
-  let truncatedStr = numStr.slice(0, decimalIndex + 2);
-
-  // Convert the truncated string back to a number
-  return Number(truncatedStr);
+interface ViewSectionProps {
+  info: CountryInfo | null;
 }
 
-const ViewSection = () => {
+const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
+  console.log("Info: ", info);
+  const [countryCode, setCountryCode] = React.useState<string>("KES");
+  const [countryCodeUSD, setCountryCodeUSD] = React.useState<string>("USD");
+  const [exchangeRate, setExchangeRate] = React.useState<number>(129.34);
+  const [ctrInfo, setctrInfo] = React.useState<CountryInfo | null>(null);
+  const router = useRouter();
+
   const scrollToIcons = () => {
     const iconsSection = document.getElementById("icons-buttons");
     if (iconsSection) {
@@ -40,37 +32,11 @@ const ViewSection = () => {
     }
   };
 
-  const {
-    data: currencyRates,
-    loading: isLoadingCurrencyRates,
-    error: currencyError,
-    refetch: refetchCurrencyRates,
-  } = useQuery(CURRENCY_RATES_CONVERTER, {
-    variables: {
-      input: {
-        base_currency: "USD",
-        currency: "KES",
-        value: "1",
-      },
-    },
-  });
-
   useEffect(() => {
-    //refecth every 60 seconds
-    const interval = setInterval(() => {
-      refetchCurrencyRates();
-    }, 1000 * 60 * 60);
+    setctrInfo(info);
 
-    return () => clearInterval(interval);
-  }, [refetchCurrencyRates]);
-
-  let currencyRate = 0;
-
-  if (currencyRates && currencyRates.currencyRate) {
-    currencyRate = toOneDecimalPlaceWithoutRounding(
-      currencyRates.currencyRate.data.value
-    );
-  }
+    console.log("CTR Info: ", ctrInfo);
+  }, [router]);
 
   return (
     <VContainer>
@@ -79,7 +45,12 @@ const ViewSection = () => {
         <VContent>
           <CurrencyBox>
             <Image src="/dd.svg" height={3.7} width={9.9} alt="logo" />
-            <Image src="/kf.svg" width={29} height={24} alt="flag" />
+            <Image
+              src={info ? info.country?.url! : "/kf.svg"}
+              width={29}
+              height={24}
+              alt="flag"
+            />
           </CurrencyBox>
 
           <PriceBox>
@@ -92,7 +63,7 @@ const ViewSection = () => {
                 fontFamily: "DM Sans",
               }}
             >
-              {currencyRate}
+              {exchangeRate}
             </Typography>
             <Typography
               sx={{
@@ -101,8 +72,8 @@ const ViewSection = () => {
                 lineHeight: "normal",
               }}
             >
-              <span style={{ color: "#D6FC3E" }}>KES/</span> <br />
-              <span style={{ color: "#FFF" }}>$ USD</span>
+              <span style={{ color: "#D6FC3E" }}>{countryCode}/</span> <br />
+              <span style={{ color: "#FFF" }}>$ {countryCodeUSD}</span>
             </Typography>
           </PriceBox>
         </VContent>

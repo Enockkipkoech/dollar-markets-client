@@ -1,4 +1,10 @@
-import React, { ChangeEvent, KeyboardEvent, useRef, useState } from "react";
+import React, {
+  ChangeEvent,
+  KeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   Box,
   Button,
@@ -19,6 +25,8 @@ import toast from "react-hot-toast";
 import Cookies from "js-cookie";
 import { CharacterInput } from "@/styles/Inputs";
 import { BlueButton } from "@/styles/Buttons";
+import { setCookie } from "@/utils/auth-lib";
+import { getCountryCountryCode } from "@/utils/ip-info";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -52,19 +60,30 @@ function AuthUser() {
     }
   };
 
+  useEffect(() => {
+    console.log("Router: ", router);
+    getCountryCountryCode()
+      .then((data) => {
+        console.log("User IP: -> ", data);
+      })
+      .catch((error) => {
+        console.error("Error getting user IP info: ", error);
+      });
+  }, [router]);
+
   const normalizePhoneNumber = (number: string) => {
-    if (number.startsWith("+254")) {
-      return "0" + number.slice(4);
-    }
+    // if (number.startsWith("+254")) {
+    //   return "0" + number.slice(4);
+    // }
     return number;
   };
 
   const validatePhoneNumber = (number: string) => {
     const normalizedNumber = normalizePhoneNumber(number);
-    const phoneRegex = /^07\d{8}$/;
-    if (!phoneRegex.test(normalizedNumber)) {
-      return "Please enter a valid phone number starting with +254 or 07";
-    }
+    // const phoneRegex = /^07\d{8}$/;
+    // if (!phoneRegex.test(normalizedNumber)) {
+    //   return "Please enter a valid phone number starting with +254 or 07";
+    // }
     return "";
   };
 
@@ -83,14 +102,14 @@ function AuthUser() {
       if (response.data.authUser.token) {
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
-        Cookies.set("token", response.data.authUser.token, { expires: 1 }); // Expires in 1 day
+        setCookie(response.data.authUser.token);
+        localStorage.setItem("token", response.data.authUser.token);
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
-        router
-          .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
-          .then(() => {
-            router.reload();
-          });
+        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+        // .then(() => {
+        //   // router.reload();
+        // });
       } else {
         const notify = () =>
           toast.success(
@@ -143,13 +162,14 @@ function AuthUser() {
         );
       notify();
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+      setCookie(response.data.authVerify.token);
+      localStorage.setItem("token", response.data.authVerify.token);
       const urlWithoutQuery = router.asPath.split("?")[0];
 
-      router
-        .push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery)
-        .then(() => {
-          router.reload();
-        });
+      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+      // .then(() => {
+      //   // router.reload();
+      // });
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
