@@ -21,7 +21,6 @@ import InfoIcon from "@mui/icons-material/Info";
 import Link from "next/link";
 import CloseIcon from "@mui/icons-material/Close";
 
-
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -30,7 +29,11 @@ const Navbar = () => {
   };
 
   return (
-    <NavbarComponent>
+    <NavbarComponent
+      sx={{
+        background: "#131316",
+      }}
+    >
       <LaunchComponent />
       {/* <SharedNavWrapper>
         <NavbarLogo>
@@ -46,19 +49,17 @@ const Navbar = () => {
         </Box>
       </SharedNavWrapper> */}
 
-
-
-
-
-      
-      
       <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
-      <Toolbar sx={{ justifyContent: "flex-end", backgroundColor: "#212126", }}>
+        <Toolbar
+          sx={{ justifyContent: "flex-end", backgroundColor: "#212126" }}
+        >
           <IconButton onClick={toggleDrawer}>
-            <CloseIcon sx={{ color: "#D1D3D4" }}/>
+            <CloseIcon sx={{ color: "#D1D3D4" }} />
           </IconButton>
         </Toolbar>
-        <Box sx={{ width: "360px", backgroundColor: "#212126", height: "100%" }}>
+        <Box
+          sx={{ width: "360px", backgroundColor: "#212126", height: "100%" }}
+        >
           <List>
             <Link href="https://app.dollarapp.me/">
               <ListItem button>
@@ -79,47 +80,50 @@ const Navbar = () => {
             <Link href="https://app.dollarapp.me/wallet">
               <ListItem button>
                 <ListItemIcon>
-                  <AccountBalanceWalletIcon sx={{ color: "#FFFFFF" }}/>
+                  <AccountBalanceWalletIcon sx={{ color: "#FFFFFF" }} />
                 </ListItemIcon>
-                <ListItemText primary="Payments"
-                 sx={{
-                  color: "#FFFFFF",
-                  fontSize: "15px",
-                  fontFamily: "DM Sans",
-                  fontWeight: "700",
-                }}
-                 />
+                <ListItemText
+                  primary="Payments"
+                  sx={{
+                    color: "#FFFFFF",
+                    fontSize: "15px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                  }}
+                />
               </ListItem>
             </Link>
             <Link href="/about-us">
-            <ListItem button>
-              <ListItemIcon>
-                <InfoIcon sx={{ color: "#FFFFFF" }}/>
-              </ListItemIcon>
-              <ListItemText primary="About" 
-               sx={{
-                color: "#FFFFFF",
-                fontSize: "15px",
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-              }}
-              />
-            </ListItem>
+              <ListItem button>
+                <ListItemIcon>
+                  <InfoIcon sx={{ color: "#FFFFFF" }} />
+                </ListItemIcon>
+                <ListItemText
+                  primary="About"
+                  sx={{
+                    color: "#FFFFFF",
+                    fontSize: "15px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                  }}
+                />
+              </ListItem>
             </Link>
             <Link href="https://api.whatsapp.com/send?phone=254103828407">
-            <ListItem button>
-              <ListItemIcon>
-                <CallIcon sx={{ color: "#FFFFFF" }}/>
-              </ListItemIcon>
-              <ListItemText primary="Support" 
-               sx={{
-                color: "#FFFFFF",
-                fontSize: "15px",
-                fontFamily: "DM Sans",
-                fontWeight: "700",
-              }}
-              />
-            </ListItem>
+              <ListItem button>
+                <ListItemIcon>
+                  <CallIcon sx={{ color: "#FFFFFF" }} />
+                </ListItemIcon>
+                <ListItemText
+                  primary="Support"
+                  sx={{
+                    color: "#FFFFFF",
+                    fontSize: "15px",
+                    fontFamily: "DM Sans",
+                    fontWeight: "700",
+                  }}
+                />
+              </ListItem>
             </Link>
           </List>
         </Box>

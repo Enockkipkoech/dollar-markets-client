@@ -70,7 +70,7 @@ const TopNavbar = () => {
   return (
     <NavContainer>
       <NavWrapper>
-        <Link href="https://app.dollarapp.me/landing/singleProduct">
+        <Link href="/landing/singleProduct">
         <Box
           sx={{
             position: "relative",
