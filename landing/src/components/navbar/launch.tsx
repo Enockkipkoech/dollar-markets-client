@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { NavbarLogo, OpenButton, SharedNavWrapper } from "./styles";
 import { Box, IconButton } from "@mui/material";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 
 const LaunchComponent = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -16,7 +16,13 @@ const LaunchComponent = () => {
   }
 
   return (
-    <SharedNavWrapper sx={{ paddingBottom: "1px", display: "flex", alignItems: "center" }}>
+    <SharedNavWrapper
+      sx={{
+        paddingBottom: "1px",
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
       {/* <IconButton
         onClick={handleClose}
         sx={{
@@ -33,7 +39,9 @@ const LaunchComponent = () => {
           <span>.me</span>
         </Box>
       </NavbarLogo>
-      <OpenButton href="https://app.dollarapp.me/?action=login">Open</OpenButton>
+      <OpenButton href="https://app.dollarapp.me/?action=login">
+        Open
+      </OpenButton>
     </SharedNavWrapper>
   );
 };
