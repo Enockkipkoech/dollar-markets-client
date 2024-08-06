@@ -375,7 +375,7 @@ const Homepage = () => {
         </SubNavbar> */}
 
         <h1>
-          Africa's <span className="mega-app">Mega App</span>
+          Your First <span className="mega-app">Mega App</span>
           <br />
           for All Things
           <br />
