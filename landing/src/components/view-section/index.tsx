@@ -63,7 +63,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
     variables: {
       input: {
         base_currency: "USD",
-        currency: "UGX",
+        currency: info ? info.country?.code?.toLocaleUpperCase() : "KES",
         value: "1",
       },
     },
