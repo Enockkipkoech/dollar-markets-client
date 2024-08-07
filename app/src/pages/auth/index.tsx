@@ -62,10 +62,9 @@ function AuthUser() {
   };
 
   useEffect(() => {
-    console.log("Router: ", router);
     getCountryCountryCode()
       .then((data) => {
-        console.log("User IP: -> ", data);
+        console.log("IP User info: -> ", data);
       })
       .catch((error) => {
         console.error("Error getting user IP info: ", error);
