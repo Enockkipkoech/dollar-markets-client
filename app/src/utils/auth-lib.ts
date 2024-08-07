@@ -23,6 +23,11 @@ export async function deleteCookie() {
  * @returns
  */
 export function getSession() {
-  let token = Cookie.get(TOKEN_SECRET_NAME) || "";
+  let token = "";
+  if (typeof window !== "undefined") {
+    token = localStorage.getItem(TOKEN_SECRET_NAME) || "";
+  } else {
+    token = Cookie.get(TOKEN_SECRET_NAME) || "";
+  }
   return token;
 }
