@@ -72,18 +72,12 @@ function AuthUser() {
   }, [router]);
 
   const normalizePhoneNumber = (number: string) => {
-    // if (number.startsWith("+254")) {
-    //   return "0" + number.slice(4);
-    // }
     return number;
   };
 
   const validatePhoneNumber = (number: string) => {
     const normalizedNumber = normalizePhoneNumber(number);
-    // const phoneRegex = /^07\d{8}$/;
-    // if (!phoneRegex.test(normalizedNumber)) {
-    //   return "Please enter a valid phone number starting with +254 or 07";
-    // }
+    console.log("Normalized Number: ", normalizedNumber);
     return "";
   };
 
@@ -107,9 +101,6 @@ function AuthUser() {
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
         router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-        // .then(() => {
-        //   // router.reload();
-        // });
       } else {
         const notify = () =>
           toast.success(
@@ -167,9 +158,6 @@ function AuthUser() {
       const urlWithoutQuery = router.asPath.split("?")[0];
 
       router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-      // .then(() => {
-      //   // router.reload();
-      // });
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
