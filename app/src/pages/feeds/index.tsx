@@ -30,7 +30,6 @@ const index = () => {
       time: "20 mins",
       chart:
         "https://s3.coinmarketcap.com/static-gravity/image/6e7d8e965fb04e39ab5656a0aeacb229.png",
-      verifyImageUrl: "/Verify.svg",
     },
     {
       imageUrl:
