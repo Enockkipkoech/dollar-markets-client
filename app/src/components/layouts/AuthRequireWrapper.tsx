@@ -1,15 +1,12 @@
 import { useAuth } from "@/context/AuthProvider";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
-
 interface DefaultLayoutProps {
   children: React.ReactNode;
 }
-
 const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const { user } = useAuth();
   const router = useRouter();
-
   useEffect(() => {
     // GEt the authenticated user
     if (typeof window !== "undefined") {
@@ -24,8 +21,6 @@ const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   if (!user && router.pathname !== "/auth") {
     return null;
   }
-
   return <>{children}</>;
 };
-
 export default AuthRequireWrapper;
