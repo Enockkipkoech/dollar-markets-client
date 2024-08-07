@@ -160,7 +160,7 @@ const TopContent = () => {
               padding: "10px",
             }}
           >
-            Learn and Earn Dollars online. Your First Mega App
+           Simplify investing with expert-led trading solutions
           </Typography>
           <Box
             sx={{
