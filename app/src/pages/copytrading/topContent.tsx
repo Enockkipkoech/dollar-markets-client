@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
-import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import { FlexColumnItems } from "@/styles/account-styles";
 import { Box, Typography } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
@@ -60,7 +60,7 @@ const TopContent = () => {
     {
       header: "Why Copy Trade with DollarsApp?",
       description:
-        "Dollarapp gives you Expert traders,time-saving strategies with higher return potential.",
+        "Dollarapp gives you Expert traders, time-saving strategies with higher return potential.",
       image: "/homepage2/CopyTrading.svg",
     },
   ];
@@ -127,7 +127,7 @@ const TopContent = () => {
           disableDotsControls
           infinite
           autoPlay
-          autoPlayInterval={3000}
+          autoPlayInterval={9000}
           disableButtonsControls
           mouseTracking
           onSlideChanged={(event) => {
@@ -160,7 +160,7 @@ const TopContent = () => {
               padding: "10px",
             }}
           >
-            Learn and Earn Dollars online. Your First Mega App
+           Simplify investing with expert-led trading solutions
           </Typography>
           <Box
             sx={{
