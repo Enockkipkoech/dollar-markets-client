@@ -58,7 +58,7 @@ const TopContent = () => {
       image: "/homepage2/CopyTrading.svg",
     },
     {
-      header: "Why Copy Trade with DollarApp?",
+      header: "Why Copy Trade with DollarsApp?",
       description:
         "Dollarapp gives you Expert traders,time-saving strategies with higher return potential.",
       image: "/homepage2/CopyTrading.svg",
@@ -84,7 +84,7 @@ const TopContent = () => {
                 flexDirection: "row",
                 gap: "2rem",
                 alignItems: "center",
-                padding: "20px",
+                padding: "20px 30px",
                 justifyContent: "space-between",
                 height: "190px",
                 borderRadius: "8px",
@@ -160,7 +160,7 @@ const TopContent = () => {
               padding: "10px",
             }}
           >
-            Watch The Tutorial Below on How To Copy Trade on Dollars App
+            Learn and Earn Dollars online. Your First Mega App
           </Typography>
           <Box
             sx={{
@@ -170,7 +170,7 @@ const TopContent = () => {
               overflow: "hidden",
               backgroundColor: "#000",
               borderRadius: 2,
-              marginTop: 4,
+              marginTop: 2,
             }}
           >
             <iframe

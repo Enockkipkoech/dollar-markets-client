@@ -303,11 +303,17 @@ const Homepage3 = () => {
                           </Typography>
                         </Box>
                       </TraderInfo>
-                      <Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
                         <Image
                           src={trader.graphImageUrl}
-                          height={50}
-                          width={100}
+                          height={40}
+                          width={60}
                           alt="graph"
                         />
                       </Box>
