@@ -37,7 +37,8 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const router = useRouter();
   const [user, setUser] = React.useState<User | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedAvatar, setSelectedAvatar] = useState<string>(Avatar1);
+  const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
+  const [avatar, setAvatar] = useState<string>(Avatar1);
 
   const [
     updateProfile,
@@ -46,7 +47,24 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   useEffect(() => {
     setUser(currentUser);
-    setSelectedAvatar(currentUser?.photo || Avatar1);
+
+    if (!currentUser?.photo.includes("avatar")) {
+      const val = Number(currentUser ? currentUser.photo : "1");
+      if (val === 1) {
+        setAvatar(Avatar1);
+      } else if (val === 2) {
+        setAvatar(Avatar2);
+      } else if (val === 3) {
+        setAvatar(Avatar3);
+      } else if (val === 4) {
+        setAvatar(Avatar4);
+      } else if (val === 5) {
+        setAvatar(Avatar5);
+      }
+      setSelectedAvatar(`${val}`);
+    } else {
+      setSelectedAvatar("1");
+    }
   }, [currentUser]);
 
   const handleUpdateProfile = async () => {
@@ -58,15 +76,14 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
             email: user?.email,
             firstName: user?.firstName,
             lastName: user?.lastName,
-            photo: selectedAvatar,
-            phone: user?.phone,
+            photo: selectedAvatar?.toString(),
           },
         },
       });
       toast.success("Successfully updated your profile!");
     } catch (error) {
       toast.error("Error updating profile");
-      console.error('Update profile error:', error);
+      console.error("Update profile error:", error);
     }
   };
 
@@ -78,10 +95,34 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleAvatarSelect = (avatar: string) => {
-    setSelectedAvatar(avatar);
+  const handleAvatarSelect = (avatar: any) => {
+    const val = extractNumberFromAvatarString(avatar.src);
+    console.log("Avatar selected", `Avatar${val}`);
+    setSelectedAvatar(1);
+
+    if (val === 1) {
+      setAvatar(Avatar1);
+      setSelectedAvatar(1);
+    } else if (val === 2) {
+      setAvatar(Avatar2);
+      setSelectedAvatar(2);
+    } else if (val === 3) {
+      setAvatar(Avatar3);
+      setSelectedAvatar(3);
+    } else if (val === 4) {
+      setAvatar(Avatar4);
+      setSelectedAvatar(4);
+    } else if (val === 5) {
+      setAvatar(Avatar5);
+      setSelectedAvatar(5);
+    }
     setAnchorEl(null);
   };
+
+  function extractNumberFromAvatarString(avatarString) {
+    const match = avatarString.match(/\d+/);
+    return match ? parseInt(match[0], 10) : null;
+  }
 
   const handleClose = () => {
     setAnchorEl(null);
@@ -108,7 +149,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
         <Box position="relative">
           <UserAvator onClick={handleAvatarClick}>
             <Image
-              src={selectedAvatar}
+              src={avatar}
               alt="Selected Avatar"
               width={100}
               height={100}
@@ -118,7 +159,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
               sx={{
                 position: "absolute",
                 bottom: 0,
-                right:0,
+                right: 0,
                 borderRadius: "50%",
                 cursor: "pointer",
               }}
@@ -139,26 +180,26 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
               vertical: "top",
               horizontal: "center",
             }}
-            sx={{ borderRadius: "10px"}}
+            sx={{ borderRadius: "10px" }}
           >
             <Box p={2} sx={{ display: "flex", background: "#D6FC3E" }}>
               {[Avatar1, Avatar2, Avatar3, Avatar4, Avatar5].map(
-                (avatar, index) => (
+                (avtr, index) => (
                   <Box
                     key={index}
                     sx={{
                       marginBottom: 1,
                       borderRadius: "50%",
                       display: "flex",
-                      justifyContent: "space-between"
+                      justifyContent: "space-between",
                     }}
                   >
                     <Image
-                      src={avatar}
+                      src={avtr}
                       height={50}
                       width={50}
                       alt=""
-                      onClick={() => handleAvatarSelect(avatar)}
+                      onClick={() => handleAvatarSelect(avtr)}
                       style={{ cursor: "pointer", borderRadius: "50%" }}
                     />
                   </Box>
@@ -191,7 +232,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
                   fontSize: "14px",
                   color: "#131316",
                   width: "100%",
-                  padding: "0 6rem"
+                  padding: "0 6rem",
                 }}
               >
                 Update
