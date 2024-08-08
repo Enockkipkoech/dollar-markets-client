@@ -27,33 +27,31 @@ import { Toaster } from "react-hot-toast";
 // import NoSSR from "react-no-ssr";
 import { Box } from "@mui/material";
 import AllowInstallPwaWrapper from "@/components/Wrapper/AllowInstallPwaWrapper";
-import AllowPasswordWrapper from "@/components/Wrapper/AllowPasswordWrapper";
-import PasswordWrapperProvider, {
-  usePasswordWrapper,
-} from "@/components/hooks/usePasswordWrapper";
+import PasswordWrapperProvider from "@/components/hooks/usePasswordWrapper";
 import { AuthProvider } from "@/context/AuthProvider";
 import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
 import { useRouter } from "next/router";
+import { ApolloWrapper } from "@/apollo/ApolloWrapper";
 
 // Define Apollo Client setup
-// const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
-const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
+// // const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
+// const httpLink = new HttpLink({ uri: "https://api.dollarapp.me/graphql" });
 
-const authLink = new ApolloLink((operation, forward) => {
-  const token = Cookies.get("token");
-  operation.setContext({
-    headers: {
-      authorization: token ? `Bearer ${token}` : "",
-    },
-  });
-  return forward(operation);
-});
+// const authLink = new ApolloLink((operation, forward) => {
+//   const token = Cookies.get("token");
+//   operation.setContext({
+//     headers: {
+//       authorization: token ? `Bearer ${token}` : "",
+//     },
+//   });
+//   return forward(operation);
+// });
 
-const client = new ApolloClient({
-  link: authLink.concat(httpLink),
-  cache: new InMemoryCache(),
-});
+// const client = new ApolloClient({
+//   link: authLink.concat(httpLink),
+//   cache: new InMemoryCache(),
+// });
 
 // Types for page and layout props
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
@@ -92,9 +90,7 @@ function ProtectedComponent({ Component, pageProps }) {
   //   <>{isAllowed ? <Component {...pageProps} /> : <AllowPasswordWrapper />}</>
   // );
 
-  return (
-    <Component {...pageProps} />
-  );
+  return <Component {...pageProps} />;
 }
 
 // Main App component .
@@ -209,7 +205,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
       <PasswordWrapperProvider>
         <ThemeProvider>
           <CssBaseline />
-          <ApolloProvider client={client}>
+          <ApolloWrapper>
             <AuthProvider>
               <Box>
                 <Toaster />
@@ -223,7 +219,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
                 {/* </NoSSR> */}
               </Box>
             </AuthProvider>
-          </ApolloProvider>
+          </ApolloWrapper>
         </ThemeProvider>
       </PasswordWrapperProvider>
     </InstallPwaWrapperProvider>

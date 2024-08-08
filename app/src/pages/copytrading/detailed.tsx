@@ -23,37 +23,37 @@ const faqData = [
   {
     question: "What is copy trading?",
     answer:
-      "Copy trading allows you to copy the trades of experienced traders in real-time.",
+      "Copy trading is a feature that allows you to automatically replicate the trades of experienced traders. It enables you to benefit from their expertise without needing to make trading decisions yourself.",
   },
   {
     question: "How does copy trading work?",
     answer:
-      "You select a trader to follow, and your account automatically replicates their trades.",
+      "When you choose to copy a trader, our system automatically mimics their trades in your account, proportional to your investment. When they open a position, a similar one opens in your account.",
   },
   {
     question: "Is copy trading safe?",
     answer:
-      "While it can be profitable, copy trading carries risks, including potential losses.",
+      "While copy trading can reduce some risks associated with inexperience, all trading involves risk. Past performance doesn't guarantee future results. Always invest responsibly and within your means.",
   },
   {
     question: "Do I need any trading experience to start copy trading?",
     answer:
-      "No, copy trading is designed for beginners and experienced traders alike.",
+      "No, copy trading is designed to be accessible to beginners. However, understanding basic trading concepts is beneficial for managing your investments effectively.",
   },
   {
     question: "How much does copy trading cost?",
     answer:
-      "Costs vary by platform and trader, often including performance fees and spreads.",
+      "Copy trading itself is free on DollarsApp. Standard trading fees apply to the copied trades. Some top traders may charge a success fee, which will be clearly indicated on their profile.",
   },
   {
     question: "Can I stop copying a trader at any time?",
     answer:
-      "Yes, you can stop copying a trader and close any open trades at any time.",
+      "Yes, you can stop copying a trader after your  lock period has elapsed.",
   },
   {
     question: "What is the minimum amount required to start copy trading?",
     answer:
-      "The minimum amount varies by platform but is generally between $100 and $500.",
+      "The minimum amount to start copy trading on DollarsApp is $50. Kindly note that the more you invest the more returns you get.",
   },
 ];
 
@@ -235,11 +235,17 @@ const Detailed = () => {
                       </Typography>
                     </Box>
                   </TraderInfo>
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
                     <Image
                       src={trader.graphImageUrl}
-                      height={50}
-                      width={100}
+                      height={40}
+                      width={80}
                       alt="graph"
                     />
                   </Box>

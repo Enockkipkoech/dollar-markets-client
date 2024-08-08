@@ -9,37 +9,42 @@ const DropDown = () => {
   const router = useRouter();
   const LogoutFx = () => {
     Cookies.remove("token");
+    localStorage.removeItem("token");
     router.push("/");
-  }
+  };
 
   const is_authenticated = Cookies.get("token");
 
-
-
   return (
     <>
-    {is_authenticated ? (<>
-    <Box
-      sx={{
-        fontFamily: "Inter",
-        paddingX: 2,
-        boxShadow: 1,
-        p: 2,
-        borderRadius: 1,
-      }}
-    >
-      <Box
-        sx={{ pb: 1, cursor: "pointer" }}
-        onClick={() => router.push("/profile")}
-      >
-        Profile
-      </Box>
-      <hr />
-      <Box sx={{ pt: 1, cursor: "pointer" }}  onClick={() => LogoutFx()}>Sign Out</Box>
-    </Box>
-    </>): (<>
-    <BlueButton>Sign In</BlueButton>
-    </>)}
+      {is_authenticated ? (
+        <>
+          <Box
+            sx={{
+              fontFamily: "Inter",
+              paddingX: 2,
+              boxShadow: 1,
+              p: 2,
+              borderRadius: 1,
+            }}
+          >
+            <Box
+              sx={{ pb: 1, cursor: "pointer" }}
+              onClick={() => router.push("/profile")}
+            >
+              Profile
+            </Box>
+            <hr />
+            <Box sx={{ pt: 1, cursor: "pointer" }} onClick={() => LogoutFx()}>
+              Sign Out
+            </Box>
+          </Box>
+        </>
+      ) : (
+        <>
+          <BlueButton>Sign In</BlueButton>
+        </>
+      )}
     </>
   );
 };

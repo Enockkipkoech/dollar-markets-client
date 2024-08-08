@@ -186,7 +186,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
           >
             <StateCardHeader>
               <Box
-                sx={{ display: "flex", gap: "15px" }}
+                sx={{ display: "flex", gap: "5px" }}
                 onClick={() => router.push("/copytrading/profile")}
               >
                 <div

@@ -33,7 +33,6 @@ export const NavbarLogo = styled(Box)(() => ({
     flexDirection: "column",
     fontFamily: "DM Sans",
 
-
     h1: {
       fontSize: "14px",
       fontWeight: "700",
@@ -68,6 +67,5 @@ export const SharedNavWrapper = styled(Box)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   gap: "10px",
-  background: "#000",
   width: "100%",
 }));
