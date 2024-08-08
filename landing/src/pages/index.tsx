@@ -56,7 +56,6 @@ export default function Home() {
   };
 
   useEffect(() => {
-    console.log("Router: ", router);
     getCountryCountryCode()
       .then((data) => {
         console.log("User IP: -> ", data);

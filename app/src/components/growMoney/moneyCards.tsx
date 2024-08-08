@@ -233,7 +233,8 @@ const MoneyCards = () => {
           >
             Smarter
           </span>
-          , Trade <br />with the Best
+          , Trade <br />
+          with the Best
         </Typography>
 
         <MCard>
@@ -248,13 +249,16 @@ const MoneyCards = () => {
           >
             What is Trading?
           </Typography>
-          <Typography variant="body1"  style={{
-               fontFamily: "Poppins",
-               fontWeight: 400,
-               fontSize: "12px",
-               color: "#FFFFFF",
-            }}>
-              <span style={{ fontWeight: "700",  }}>Trading:</span> The process of
+          <Typography
+            variant="body1"
+            style={{
+              fontFamily: "Poppins",
+              fontWeight: 400,
+              fontSize: "12px",
+              color: "#FFFFFF",
+            }}
+          >
+            <span style={{ fontWeight: "700" }}>Trading:</span> The process of
             Growing your Dollar balance through strategic buying, selling or
             copying trades in cryptocurrencies, forex and commodities to
             generate profits.
@@ -287,7 +291,24 @@ const MoneyCards = () => {
             <IconWrapper>
               <Image src="/Save.svg" height={24} width={24} alt="" />
             </IconWrapper>
-            <TextWrapper>Save & Earn</TextWrapper>
+            <TextWrapper>
+              <span
+                style={{
+                  fontSize: "8px",
+                  background: "#D6FC3E",
+                  // width: "28px",
+                  // height: "9px",
+                  borderRadius: "2px",
+                  color: "#000",
+                  padding: "1px 3px",
+                  display: "flex", 
+                  justifyContent: "flex-end",
+                }}
+              >
+                Coming soon
+              </span>{" "}
+              Save & Earn <br />{" "}
+            </TextWrapper>
           </MoneyBox>
           <MoneyBox onClick={() => router.push("/instant-pay/ip2p")}>
             <IconWrapper>

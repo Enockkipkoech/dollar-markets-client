@@ -27,6 +27,7 @@ import { CharacterInput } from "@/styles/Inputs";
 import { BlueButton } from "@/styles/Buttons";
 import { setCookie } from "@/utils/auth-lib";
 import { getCountryCountryCode } from "@/utils/ip-info";
+import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -61,10 +62,9 @@ function AuthUser() {
   };
 
   useEffect(() => {
-    console.log("Router: ", router);
     getCountryCountryCode()
       .then((data) => {
-        console.log("User IP: -> ", data);
+        console.log("IP User info: -> ", data);
       })
       .catch((error) => {
         console.error("Error getting user IP info: ", error);
@@ -72,18 +72,12 @@ function AuthUser() {
   }, [router]);
 
   const normalizePhoneNumber = (number: string) => {
-    // if (number.startsWith("+254")) {
-    //   return "0" + number.slice(4);
-    // }
     return number;
   };
 
   const validatePhoneNumber = (number: string) => {
     const normalizedNumber = normalizePhoneNumber(number);
-    // const phoneRegex = /^07\d{8}$/;
-    // if (!phoneRegex.test(normalizedNumber)) {
-    //   return "Please enter a valid phone number starting with +254 or 07";
-    // }
+    console.log("Normalized Number: ", normalizedNumber);
     return "";
   };
 
@@ -107,9 +101,6 @@ function AuthUser() {
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
         router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-        // .then(() => {
-        //   // router.reload();
-        // });
       } else {
         const notify = () =>
           toast.success(
@@ -167,9 +158,6 @@ function AuthUser() {
       const urlWithoutQuery = router.asPath.split("?")[0];
 
       router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-      // .then(() => {
-      //   // router.reload();
-      // });
     } catch (error) {
       toast.error(
         authVerifyError?.message! || "An error occured, Please try again later"
@@ -214,202 +202,204 @@ function AuthUser() {
   };
 
   return (
-    <AuthLayout pageTitle="Auth | Dollar App Access">
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "left",
-          height: "100%",
-          padding: "20px 15px 0 15px",
-          position: "relative",
-          marginTop: "5rem",
-        }}
-      >
+    <AuthRequireWrapper>
+      <AuthLayout pageTitle="Auth | Dollar App Access">
         <Box
           sx={{
             display: "flex",
-            justifyContent: "center",
-            alignContent: "center",
-            paddingBottom: "4rem",
+            flexDirection: "column",
+            alignItems: "left",
+            height: "100%",
+            padding: "20px 15px 0 15px",
+            position: "relative",
+            marginTop: "5rem",
           }}
         >
-          <Image src="/Logo.svg" height={90} width={90} alt="logo" />
-        </Box>
-        <StaterTitle variant="h4">Get Started</StaterTitle>
-        {/* <StaterTag>Onboard to Earn</StaterTag> */}
-        <Box sx={{ mt: 3 }}>
-          <StaterTag
-            sx={{
-              paddingBottom: "10px",
-            }}
-          >
-            Phone Number
-          </StaterTag>
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
-              height: "55px",
-              marginBottom: "1.5rem",
+              justifyContent: "center",
+              alignContent: "center",
+              paddingBottom: "4rem",
             }}
           >
-            <CustomTextField
-              placeholder="+254 725 123 456"
-              value={phoneNumber}
-              InputProps={{
-                inputProps: { min: 0 },
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <Button
-                      sx={{
-                        background: "#D6FC3E",
-                        fontWeight: "400",
-                        borderRadius: "4px",
-                        textTransform: "capitalize",
-                        color: "#131316",
-                        fontSize: "12px",
-                        fontFamily: "DM Sans",
-                        height: "36px",
-                        padding: "0 1.76rem",
-                      }}
-                      onClick={handleAuthUser}
-                    >
-                      Enter
-                    </Button>
-                  </InputAdornment>
-                ),
-              }}
-              onChange={handlePhoneNumberChange}
-              onKeyPress={handlePhoneNumberKeyPress}
-              onWheel={(e: any) => e.target.blur()}
-              type="number"
-              sx={{
-                ".MuiInputBase-root": {
-                  height: "calc(100% + 1px) !important",
-                },
-                "& input::placeholder": {
-                  fontFamily: "DM Sans",
-                },
-                "& input": {
-                  fontFamily: "DM Sans",
-                },
-                fontFamily: "DM Sans",
-                width: "100%",
-              }}
-            />
+            <Image src="/Logo.svg" height={90} width={90} alt="logo" />
           </Box>
-          {phoneError && (
-            <Typography color="error" sx={{ mb: 2, fontFamily: "DM Sans" }}>
-              {phoneError}
-            </Typography>
-          )}
-          {isOtpSent ? (
-            <>
-              <StaterTag
-                style={{
-                  marginTop: "30px",
-                  color: theme.palette.subTextColor.default,
-                  fontFamily: "DM Sans",
-                  paddingBottom: "10px",
+          <StaterTitle variant="h4">Get Started</StaterTitle>
+          {/* <StaterTag>Onboard to Earn</StaterTag> */}
+          <Box sx={{ mt: 3 }}>
+            <StaterTag
+              sx={{
+                paddingBottom: "10px",
+              }}
+            >
+              Phone Number
+            </StaterTag>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                height: "55px",
+                marginBottom: "1.5rem",
+              }}
+            >
+              <CustomTextField
+                placeholder="+254 725 123 456"
+                value={phoneNumber}
+                InputProps={{
+                  inputProps: { min: 0 },
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <Button
+                        sx={{
+                          background: "#D6FC3E",
+                          fontWeight: "400",
+                          borderRadius: "4px",
+                          textTransform: "capitalize",
+                          color: "#131316",
+                          fontSize: "12px",
+                          fontFamily: "DM Sans",
+                          height: "36px",
+                          padding: "0 1.76rem",
+                        }}
+                        onClick={handleAuthUser}
+                      >
+                        Enter
+                      </Button>
+                    </InputAdornment>
+                  ),
                 }}
-              >
-                We&apos;ve sent a OTP to your number.
-              </StaterTag>
-              <Box
+                onChange={handlePhoneNumberChange}
+                onKeyPress={handlePhoneNumberKeyPress}
+                onWheel={(e: any) => e.target.blur()}
+                type="number"
                 sx={{
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "space-between",
-                }}
-              >
-                {[...Array(6)].map((_, index) => (
-                  <CharacterInput
-                    onWheel={(e: any) => e.target.blur()}
-                    placeholder="_"
-                    key={index}
-                    type="number"
-                    value={OtpValue[index] || ""}
-                    onChange={(e: any) => {
-                      handleChange(index, e.target.value);
-                    }}
-                    ref={(el) => {
-                      inputRefs.current[index] = el;
-                    }}
-                    maxLength={1}
-                  />
-                ))}
-              </Box>
-              <StaterTag
-                onClick={handlePasteOtp}
-                sx={{ mt: 2, mb: 2, fontFamily: "DM Sans" }}
-              >
-                Paste OTP
-              </StaterTag>
-            </>
-          ) : (
-            <>
-              <Container
-                sx={{ width: "100%", minHeight: "2.0rem" }}
-              ></Container>
-            </>
-          )}
-
-          {isOtpSent ? (
-            <>
-              <StaterTag
-                sx={{
-                  color: "#706F6F",
-                  textAlign: "left",
-                  maxWidth: "100%",
-                  fontWeight: 400,
-                  fontFamily: "DM Sans",
-                  display: "flex",
-                  alignItems: "center",
-                }}
-              >
-                Didn&apos;t receive code ?{" "}
-                <Typography
-                  sx={{
-                    color: "#0063F5",
+                  ".MuiInputBase-root": {
+                    height: "calc(100% + 1px) !important",
+                  },
+                  "& input::placeholder": {
                     fontFamily: "DM Sans",
-                    cursor: "pointer",
-                    fontWeight: 400,
-                    fontSize: "14px",
-
-                    "&:hover": {
-                      color: "#0063F5",
-                    },
-                  }}
-                  onClick={handleResendCode}
-                >
-                  &#xa0; Resend
-                </Typography>
-              </StaterTag>
-              <BlueButton
-                sx={{
-                  margin: "20px 0",
-                  color: "#000",
-                  background: theme.palette.secondary.main,
-                  ":hover": {
-                    background: theme.palette.secondary.main,
+                  },
+                  "& input": {
+                    fontFamily: "DM Sans",
                   },
                   fontFamily: "DM Sans",
+                  width: "100%",
                 }}
-                onClick={handleAuthVerifyOTP}
-                disabled={authVerifyOtpLoading}
-              >
-                {authVerifyOtpLoading ? (
-                  <CircularProgress sx={{ color: "#000" }} />
-                ) : (
-                  <>Continue</>
-                )}
-              </BlueButton>
-            </>
-          ) : null}
+              />
+            </Box>
+            {phoneError && (
+              <Typography color="error" sx={{ mb: 2, fontFamily: "DM Sans" }}>
+                {phoneError}
+              </Typography>
+            )}
+            {isOtpSent ? (
+              <>
+                <StaterTag
+                  style={{
+                    marginTop: "30px",
+                    color: theme.palette.subTextColor.default,
+                    fontFamily: "DM Sans",
+                    paddingBottom: "10px",
+                  }}
+                >
+                  We&apos;ve sent a OTP to your number.
+                </StaterTag>
+                <Box
+                  sx={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {[...Array(6)].map((_, index) => (
+                    <CharacterInput
+                      onWheel={(e: any) => e.target.blur()}
+                      placeholder="_"
+                      key={index}
+                      type="number"
+                      value={OtpValue[index] || ""}
+                      onChange={(e: any) => {
+                        handleChange(index, e.target.value);
+                      }}
+                      ref={(el) => {
+                        inputRefs.current[index] = el;
+                      }}
+                      maxLength={1}
+                    />
+                  ))}
+                </Box>
+                <StaterTag
+                  onClick={handlePasteOtp}
+                  sx={{ mt: 2, mb: 2, fontFamily: "DM Sans" }}
+                >
+                  Paste OTP
+                </StaterTag>
+              </>
+            ) : (
+              <>
+                <Container
+                  sx={{ width: "100%", minHeight: "2.0rem" }}
+                ></Container>
+              </>
+            )}
+
+            {isOtpSent ? (
+              <>
+                <StaterTag
+                  sx={{
+                    color: "#706F6F",
+                    textAlign: "left",
+                    maxWidth: "100%",
+                    fontWeight: 400,
+                    fontFamily: "DM Sans",
+                    display: "flex",
+                    alignItems: "center",
+                  }}
+                >
+                  Didn&apos;t receive code ?{" "}
+                  <Typography
+                    sx={{
+                      color: "#0063F5",
+                      fontFamily: "DM Sans",
+                      cursor: "pointer",
+                      fontWeight: 400,
+                      fontSize: "14px",
+
+                      "&:hover": {
+                        color: "#0063F5",
+                      },
+                    }}
+                    onClick={handleResendCode}
+                  >
+                    &#xa0; Resend
+                  </Typography>
+                </StaterTag>
+                <BlueButton
+                  sx={{
+                    margin: "20px 0",
+                    color: "#000",
+                    background: theme.palette.secondary.main,
+                    ":hover": {
+                      background: theme.palette.secondary.main,
+                    },
+                    fontFamily: "DM Sans",
+                  }}
+                  onClick={handleAuthVerifyOTP}
+                  disabled={authVerifyOtpLoading}
+                >
+                  {authVerifyOtpLoading ? (
+                    <CircularProgress sx={{ color: "#000" }} />
+                  ) : (
+                    <>Continue</>
+                  )}
+                </BlueButton>
+              </>
+            ) : null}
+          </Box>
         </Box>
-      </Box>
-    </AuthLayout>
+      </AuthLayout>
+    </AuthRequireWrapper>
   );
 }
 
