@@ -13,6 +13,8 @@ import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import SettingsIndex from "../settings/Settings";
 import WithdrawIndex from "../withdraw-v2/Index";
+import IP2PEqam from "../i2p2Eqam/IP2PEqam";
+import IP2PEqamOverview from "../i2p2Eqam/IP2PEqamOverview";
 
 interface VaultLayoutProps {
   children: React.ReactNode;
@@ -50,7 +52,7 @@ const ContentArea = styled(Box)<{ isblurred: boolean }>(({ isblurred }) => ({
 
 export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
   open,
-}) =>   {
+}) => {
   useEffect(() => {
     const appRoot = document.getElementById("app-root");
     if (appRoot) {
@@ -64,75 +66,75 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
     }
   }, [open]);
   return (
-  <Modal
-    open={open}
-    aria-labelledby="wallet-connect-modal-title"
-    aria-describedby="wallet-connect-modal-description"
-  >
-    <Box
-      sx={{
-        position: "absolute",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        maxWidth: 450,
-        width: "100%",
-        height: "231px",
-        bgcolor: "#1C1C21",
-        borderRadius: "12px",
-        boxShadow: 24,
-        p: 4,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: "1rem",
-      }}
+    <Modal
+      open={open}
+      aria-labelledby="wallet-connect-modal-title"
+      aria-describedby="wallet-connect-modal-description"
     >
-      <Typography
-        id="wallet-connect-modal-title"
-        variant="h6"
-        component="h2"
+      <Box
         sx={{
-          color: "#fff",
-          fontFamily: "DM Sans",
-          fontWeight: 400,
-          fontSize: "1rem",
-        }}
-      >
-        Connect Wallet
-      </Typography>
-      <Typography
-        id="wallet-connect-modal-description"
-        sx={{
-          // mt: 2,
-          color: "#575B66",
-          fontFamily: "DM Sans",
-          fontWeight: 400,
-          fontSize: "12px",
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          maxWidth: 450,
+          width: "100%",
+          height: "231px",
+          bgcolor: "#1C1C21",
+          borderRadius: "12px",
+          boxShadow: 24,
+          p: 4,
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
           justifyContent: "center",
+          alignItems: "center",
+          gap: "1rem",
         }}
       >
-        Join Africa’s first Super App for Making & Growing Money
-      </Typography>
-
-      <ConnectBox>
-        <ConnectButton
-          label="Connect Wallet"
-          accountStatus={{
-            smallScreen: "avatar",
-            largeScreen: "full",
+        <Typography
+          id="wallet-connect-modal-title"
+          variant="h6"
+          component="h2"
+          sx={{
+            color: "#fff",
+            fontFamily: "DM Sans",
+            fontWeight: 400,
+            fontSize: "1rem",
           }}
-          chainStatus="icon"
-          showBalance={true}
-        />
-      </ConnectBox>
-    </Box>
-  </Modal>
-); 
-}
+        >
+          Connect Wallet
+        </Typography>
+        <Typography
+          id="wallet-connect-modal-description"
+          sx={{
+            // mt: 2,
+            color: "#575B66",
+            fontFamily: "DM Sans",
+            fontWeight: 400,
+            fontSize: "12px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          Join Africa’s first Super App for Making & Growing Money
+        </Typography>
+
+        <ConnectBox>
+          <ConnectButton
+            label="Connect Wallet"
+            accountStatus={{
+              smallScreen: "avatar",
+              largeScreen: "full",
+            }}
+            chainStatus="icon"
+            showBalance={true}
+          />
+        </ConnectBox>
+      </Box>
+    </Modal>
+  );
+};
 
 const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
   const [selectedMenuItem, setSelectedMenuItem] =
@@ -214,6 +216,22 @@ const DefaultLayout: React.FC<VaultLayoutProps> = ({ pageTitle }) => {
             <SettingsIndex />
           </Box>
         );
+
+      case "iP2P EQAM": {
+        return (
+          <Box
+            sx={{
+              color: "#fff",
+              display: "flex",
+              flexDirection: "column",
+              gap: "3rem",
+            }}
+          >
+            <IP2PEqamOverview />
+            <IP2PEqam />
+          </Box>
+        );
+      }
     }
   };
 
