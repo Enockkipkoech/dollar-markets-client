@@ -1,0 +1,192 @@
+import React from "react";
+import { Box, IconButton } from "@mui/material";
+import { Typography, styled } from "@mui/material";
+import { useRouter } from "next/router";
+import HeadMetaData from "../headMetaData";
+import Navbar from "../navbar";
+import Footer from "../footer";
+import Image from "next/image";
+import { text } from "stream/consumers";
+
+const ProductsContainer = styled(Box)({
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+  position: "relative",
+  flexDirection: "column",
+  padding: "15% 0",
+});
+
+const ProductsWrapper = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  textAlign: "start",
+  width: "90%",
+});
+
+const Grid = styled(Box)({
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    justifyContent: "center",
+    width: "100%",
+    h1: {
+      fontSize: "36px",  
+      fontWeight: "700",
+      color: "#D6FC3E",
+      fontFamily: "DM Sans",
+      textAlign: "start",
+      width: "100%",
+      margin: 0, 
+    },
+    "& span": {
+      fontSize: "36px",  
+      fontWeight: "700",
+      color: "#FFF",  
+      fontFamily: "DM Sans",
+      textAlign: "start",
+      width: "100%",
+      margin: 0, 
+    },
+  });
+
+const Grid1 = styled(Box)({
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    justifyContent: "center",
+    gap: "20px",  
+    width: "100%",
+    p: {
+      fontSize: "15.125px",
+      fontWeight: "400",
+      color: "var(--delta-app-chatelle, #BCB0C7)",
+      fontFamily: "DM Sans",
+    },
+  });
+
+const Grid2 = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  width: "100%",
+  gap: "20px",
+  marginTop: "50px",
+  h1: {
+    fontSize: "32px",
+    fontWeight: "700",
+    color: "#FFF",
+    fontFamily: "DM Sans",
+    textAlign: "start",
+    width: "100%",
+  },
+  p: {
+    fontSize: "14px",
+    fontWeight: "400",
+    color: "#BCB0C7",
+    fontFamily: "DM Sans",
+  },
+});
+
+const Products = () => {
+  return (
+    <>
+      <HeadMetaData pageTitle="Our Products" />
+      <Navbar />
+      <Box
+        sx={{
+          position: "absolute !important",
+          left: "50%",
+          "@media (min-width: 600px)": {
+            width: "396px",
+            left: "50%",
+            transform: "translateX(-50%)",
+          },
+          "@media (max-width: 599px)": {
+            width: "100vw",
+            left: "0",
+            transform: "none",
+          },
+        }}
+      >
+        <ProductsContainer>
+          <ProductsWrapper>
+            <Grid1>
+                <Grid>
+              <h1>Dollars App</h1>
+              <span>Products</span>
+              </Grid>
+              <p>
+                A digital wallet securely stores your assets, while swapping
+                digital currencies enables instant exchanges, enhancing
+                flexibility and global transactions
+              </p>
+            </Grid1>
+            <Grid2>
+              <Image
+                src="/wallet.svg"
+                alt="Dollar Wallet"
+                width={126}
+                height={151}
+              />
+              <h1>Dollar Wallet</h1>
+              <p>
+                Experience seamless transactions with Dollars App! Store,
+                exchange digital products, connect, and grow securely.
+              </p>
+            </Grid2>
+            <br />
+            <Grid2>
+              <Image
+                src="/cSwap.svg"
+                alt="Dollar Wallet"
+                width={248}
+                height={124}
+              />
+              <h1>Dollar Swap</h1>
+              <p>
+                Dive into the depths of your portfolio with powerful insights
+                tailored to your holdings. Check your performance, diversity,
+                decision-making skills, and more.
+              </p>
+            </Grid2>
+            <br />
+
+            <Grid2>
+              <Image
+                src="/switch.svg"
+                alt="Dollar Wallet"
+                width={270}
+                height={109}
+              />
+              <h1>ip2p</h1>
+              <p>
+              Dive into the depths of your portfolio with powerful insights tailored to your holdings. Check your performance, diversity, 
+              decision-making skills, and more.
+              </p>
+            </Grid2>
+            <br />
+
+            <Grid2>
+              <Image
+                src="/se.svg"
+                alt="Dollar Wallet"
+                width={162}
+                height={180}
+              />
+              <h1>Save & Earn</h1>
+              <p>
+              Dive into the depths of your portfolio with powerful insights tailored to your holdings. Check your performance, diversity, 
+              decision-making skills, and more.
+              </p>
+            </Grid2>
+          </ProductsWrapper>
+        </ProductsContainer>
+        <Footer />
+      </Box>
+    </>
+  );
+};
+
+export default Products;
