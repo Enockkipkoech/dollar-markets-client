@@ -6,12 +6,13 @@ import {
   ClickAwayListener,
   IconButton,
   styled,
+  Typography
 } from "@mui/material";
 import RatesCardComponent from "@/components/rates-converter";
 import {
   CarouselContainer,
   CarouselCustomDotsContainer,
-  CarouselItem,
+  CarouselItem
 } from "@/styles/pwaHome.styles";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
@@ -19,7 +20,7 @@ import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import {
   FlexColumnItems,
   FlexRowItems,
-  IconContainer,
+  IconContainer
 } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
 import Homepage2 from "./Homepage2";
@@ -27,12 +28,14 @@ import Homepage3 from "./Homepage3";
 import Homepage4 from "./Homepage4";
 import ExpertGuides from "./ExpertGuides";
 import { useRouter } from "next/router";
+import Image from "next/image";
 
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  background: "#121317",
-  // padding: "20px",
+  // background: "#121317",
+  marginBottom: "50px",
+  // padding: "10px 10px 30px 10px",
   h1: {
     fontFamily: "DM Sans, sans-serif",
     fontWeight: 700,
@@ -41,18 +44,31 @@ const HomepageContainer = styled(Box)({
     margin: 0,
     lineHeight: 1.5,
     "& .mega-app": {
-      color: "#D6FC3E",
+      color: "#D6FC3E"
     },
     "& .dollar-container": {
       display: "flex",
       alignItems: "center",
-      gap: "8px",
+      gap: "8px"
     },
     "& .dollar-sign": {
       width: "21px",
-      height: "21px",
-    },
-  },
+      height: "21px"
+    }
+  }
+});
+const PoweredText = styled(Box)({
+  h6: {
+    fontFamily: "DM Sans, sans-serif",
+    fontWeight: 700,
+    fontSize: "10px",
+    color: "#FFF",
+    margin: 0,
+    lineHeight: 1.5,
+    "& .powered": {
+      color: "#A8C538"
+    }
+  }
 });
 
 const SubNavbar = styled(Box)({
@@ -66,7 +82,7 @@ const SubNavbar = styled(Box)({
   left: 0,
   top: 0,
   width: "100%",
-  height: "60px",
+  height: "60px"
 });
 
 const CircleButtonsContainer = styled(Box)({
@@ -81,8 +97,8 @@ const CircleButtonsContainer = styled(Box)({
     fontSize: "12px",
     fontWeight: 400,
     color: "#FFFFFF",
-    textAlign: "center",
-  },
+    textAlign: "center"
+  }
 });
 
 const CircleBtn = styled(Box)({
@@ -91,40 +107,40 @@ const CircleBtn = styled(Box)({
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  height: "72px",
-  width: "72px",
+  height: "56px",
+  width: "56px",
   borderRadius: "50%",
   border: "2px solid #D6FC3E",
   marginBottom: "10px",
 
   "& img": {
     width: "25px",
-    height: "25px",
-  },
+    height: "25px"
+  }
 });
 
 const TapToView = styled(Button)({
-  marginTop: "20px",
+  marginTop: "32px",
   textTransform: "none",
-  color: "#131316",
-  backgroundColor: "#D6FC3E",
+  color: "#FFFFFF",
+  backgroundColor: "#1A1C22",
   fontFamily: "Inter",
   fontWeight: 700,
   fontSize: "13px",
   height: "62px",
   borderRadius: "8px",
   "& img": {
-    marginRight: "5px",
+    marginRight: "5px"
   },
   "&:hover": {
-    backgroundColor: "#D6FC3E",
-  },
+    backgroundColor: "#D6FC3E"
+  }
 });
 
 const MoneySection = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  marginTop: "30px",
+  marginTop: "60px"
 });
 
 const Pcard = styled(Box)({
@@ -138,7 +154,7 @@ const Pcard = styled(Box)({
   borderRadius: "10px",
   padding: "20px",
   marginTop: "30px",
-  marginBottom: "10px",
+  marginBottom: "10px"
   // "& h1": {
   //   fontFamily: "DM Sans",
   //   fontWeight: 700,
@@ -155,22 +171,42 @@ const Pcard = styled(Box)({
 
 const SectionHeading = styled(Box)({
   display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
+  flexDirection: "column",
+  justifyContent: "",
+  alignItems: "flex-start",
   "& h1": {
     fontFamily: "DM Sans",
-    fontWeight: 400,
-    fontSize: "18px",
-    color: "#FFFFFF",
+    fontWeight: 700,
+    fontSize: "24px",
+    color: "#FFFFFF"
   },
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px",
-    color: "#A4A6AC",
-    cursor: "pointer",
-  },
+    fontSize: "11px",
+    color: "#575B66"
+  }
+});
+
+const StartButton = styled(Button)({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "#D6FC3E",
+  // not capitalaizing texts
+  textTransform: "none",
+  width: "305px",
+  height: "50px",
+  borderRadius: "8px",
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  color: "#131316",
+  cursor: "pointer",
+  // hover
+  "&:hover": {
+    background: "#D6FC3E"
+  }
 });
 
 const MoneyButtonsContainer = styled(Box)({
@@ -193,9 +229,9 @@ const MoneyButtonsContainer = styled(Box)({
       fontSize: "12px",
       fontWeight: 700,
       color: "#F9FAFB",
-      textAlign: "center",
-    },
-  },
+      textAlign: "center"
+    }
+  }
 });
 
 const MakeMoneyBtn = styled(Box)({
@@ -207,8 +243,8 @@ const MakeMoneyBtn = styled(Box)({
   height: "75px",
   borderRadius: "10px",
   "& img": {
-    width: "34px",
-  },
+    width: "34px"
+  }
 });
 
 const Mcontainer = styled(Box)({
@@ -225,92 +261,215 @@ const Mcontainer = styled(Box)({
   "& img": {
     width: "10px",
     height: "5px",
-    fill: "#D6FC3E",
+    fill: "#D6FC3E"
   },
   "& h2": {
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "10px",
-    color: "#FFFFFF",
+    color: "#FFFFFF"
+  }
+});
+const TurnTradeContainer = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "flex-start",
+  alignItems: "flex-start",
+  marginTop: "60px",
+  ".trade-moves": {
+    color: "#A3A3A4",
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "12px",
+    marginTop: "10px"
   },
+  ".reward-text": {
+    color: "#FFFFFF",
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "15.5px",
+    marginTop: "10px"
+  }
 });
 
+const CopyTradingContainer = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "flex-start",
+  alignItems: "flex-start",
+  marginTop: "60px",
+  background: "#1A1C22",
+  ".trade-moves": {
+    color: "#A3A3A4",
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "12px",
+    marginTop: "10px"
+  }
+});
+
+const SwapContainer = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "flex-start",
+  alignItems: "flex-start",
+  marginTop: "60px",
+  background: "#18181C",
+  borderRadius: "16px",
+  padding: "10px",
+  gap: "20px",
+  ".swap-dollars": {
+    color: "#A1A1A2",
+    fontFamily: "DM Sans",
+    fontWeight: 300,
+    fontSize: "16px"
+  }
+});
+
+const StepsContainer = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "flex-start",
+  alignItems: "flex-start",
+  marginTop: "60px",
+  gap: "20px",
+  ".heading": {
+    width: "100%",
+    color: "#FFFFFF",
+    fontFamily: "DM Sans",
+    fontWeight: 700,
+    fontSize: "32px",
+    textAlign: "center"
+  },
+  ".title": {
+    color: "#FFFFFF",
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "16.88px"
+  },
+  ".content": {
+    color: "#A1A1A2",
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "12px"
+  }
+});
+
+const DollarContainer = styled(Box)({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "flex-start",
+  alignItems: "flex-start",
+  marginTop: "60px",
+
+  gap: "10px",
+  "& img": {
+    width: "292px",
+    height: "209px"
+  },
+  ".content": {
+    fontFamily: "DM Sans",
+    fontWeight: 400,
+    fontSize: "16px",
+    color: "#E2E3E7"
+  }
+});
 const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/workOnline" },
   { src: "/E1.svg", text: "Trade", link: "/grow-money" },
   { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
-  { src: "/gift.svg", text: "Gifts", link: "/news" },
+  { src: "/gift.svg", text: "Gifts", link: "/news" }
 ];
 
 const moneyButtonData = [
   {
     src: "/Copy.svg",
     text: "Guides",
-    link: "/workOnline#make-money-guides",
+    link: "/workOnline#make-money-guides"
   },
   {
     src: "/MoneyBlogs.svg",
     text: "Blogs",
-    link: "/workOnline#make-money-blogs",
+    link: "/workOnline#make-money-blogs"
   },
   {
     src: "/MoneyTrends.svg",
     text: "Trends",
-    link: "/workOnline#make-money-trends",
+    link: "/workOnline#make-money-trends"
   },
   {
     src: "/Copy.svg",
     text: "Copy Trading",
-    link: "/copytrading/proTraders",
+    link: "/copytrading/proTraders"
   },
   {
     src: "/IP2P.svg",
     text: "iP2P",
-    link: "/instant-pay/ip2p",
+    link: "/instant-pay/ip2p"
   },
   {
     src: "/Save.svg",
     text: "Save & Earn",
-    link: "#",
-  },
+    link: "#"
+  }
 ];
 
 const CarouselData = [
   {
     header: "",
     description: "Africa's Mega App For All Things Dollars.",
-    image: "/homepage2/CopyTrading.svg",
+    image: "/homepage2/CopyTrading.svg"
   },
   {
     header: "Learn, Earn",
     description:
       "Empower yourself with financial knowledge and tools through DollarApp.",
-    image: "/homepage2/LearnEarn.svg",
+    image: "/homepage2/LearnEarn.svg"
   },
   {
     header: "Grow Wealth",
     description:
       "Grow  your wealth effortlessly with Dollarapp, your finance companion.",
-    image: "/homepage2/GrowWealth.svg",
-  },
+    image: "/homepage2/GrowWealth.svg"
+  }
 ];
 
 const CarouselData2 = [
   {
     header: "",
     description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/CopyTrading.svg",
+    image: "/homepage2/CopyTrading.svg"
   },
   {
     header: "",
     description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/LearnEarn.svg",
+    image: "/homepage2/LearnEarn.svg"
   },
   {
     header: "",
     description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/GrowWealth.svg",
+    image: "/homepage2/GrowWealth.svg"
+  }
+];
+
+const stepsData = [
+  {
+    image: "/homepage2/register.svg",
+    title: "Register as a copy trader",
+    content: "Head over to the Copy Trading section and register as a trader"
   },
+  {
+    image: "/homepage2/follow.svg",
+    title: "Follow  & Copy Top Traders",
+    content:
+      "Follow & copy top traders to maximize your profits effortlessly today"
+  },
+  {
+    image: "/homepage2/win.svg",
+    title: "Win & Share with community",
+    content:
+      "Follow & copy top traders to maximize your profits effortlessly today"
+  }
 ];
 
 const Homepage = () => {
@@ -324,7 +483,7 @@ const Homepage = () => {
   const [infinite, setInfinite] = useState(false);
   const [responsive] = useState({
     0: { items: 1 },
-    599: { items: 1 },
+    599: { items: 1 }
   });
   const carouselRef: any = useRef();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -375,14 +534,20 @@ const Homepage = () => {
         </SubNavbar> */}
 
         <h1>
-          Your First <span className="mega-app">Mega App</span>
+          Africa's <span className="mega-app">Mega App</span> for
           <br />
-          for All Things
+          All Things Dollars
           <br />
-          <span className="dollar-container">
+          {/* <span className="dollar-container">
             <img src="/ds.svg" alt="$" className="dollar-sign" /> Dollars
-          </span>
+          </span> */}
         </h1>
+        <PoweredText>
+          <h6>
+            Powered By{" "}
+            <span className="powered">Web3 & Blockchain Technologies</span>
+          </h6>
+        </PoweredText>
 
         {/* <CarouselContainer sx={{ mt: "30px", mb: "10px" }}> */}
         {/* <AliceCarousel
@@ -521,17 +686,17 @@ const Homepage = () => {
           ))}
         </CircleButtonsContainer>
 
-        <Mcontainer>
+        {/* <Mcontainer>
           <img src="/dropdown.svg" alt="$" className="dollar-sign" />
           <h2>More</h2>
-        </Mcontainer>
-        <Pcard>
+        </Mcontainer> */}
+        {/* <Pcard>
           <FlexRowItems
             sx={{
               justifyContent: "center",
               alignItems: "center",
               padding: "20px",
-              display: "flex",
+              display: "flex"
             }}
           >
             <FlexColumnItems
@@ -545,7 +710,7 @@ const Homepage = () => {
                   fontFamily: "DM Sans",
                   fontWeight: "700",
                   color: "#D6FC3E",
-                  fontSize: "18px",
+                  fontSize: "18px"
                 },
                 p: {
                   fontFamily: "DM Sans",
@@ -553,15 +718,15 @@ const Homepage = () => {
                   color: "#FFF",
                   fontSize: "18px",
                   marginBottom: "60px",
-                  display: "inline",
+                  display: "inline"
                 },
                 span: {
                   fontFamily: "DM Sans",
                   fontWeight: "700",
                   color: "#D6FC3E",
                   fontSize: "18px",
-                  display: "inline",
-                },
+                  display: "inline"
+                }
               }}
             >
               <header>{CarouselData2[0].header}</header>
@@ -570,23 +735,10 @@ const Homepage = () => {
                 <span>{CarouselData2[0].description[1]}</span>
                 {CarouselData2[0].description[2]}
               </p>
-              {/* <BlueButton
-          sx={{
-            height: "31px !important",
-            minWidth: "90px !important",
-            width: "90px !important",
-            ml: "0",
-            borderRadius: "3px",
-            fontSize: "12px",
-            fontWeight: "500",
-          }}
-        >
-          Start Now
-        </BlueButton> */}
+    
             </FlexColumnItems>
-            {/* <img src={CarouselData2[0].image} alt={CarouselData2[0].header} /> */}
           </FlexRowItems>
-        </Pcard>
+        </Pcard> */}
 
         {!isTapped && (
           <TapToView onClick={handleTapToView}>
@@ -609,14 +761,14 @@ const Homepage = () => {
                 width: "396px",
                 height: "100%",
                 left: "50%",
-                transform: "translateX(-50%)",
+                transform: "translateX(-50%)"
               },
               "@media (max-width: 599px)": {
                 width: "100%",
                 height: "100%",
                 left: "50%",
-                transform: "translateX(-50%)",
-              },
+                transform: "translateX(-50%)"
+              }
             }}
           >
             <Box
@@ -624,7 +776,7 @@ const Homepage = () => {
                 display: "flex",
                 position: "relative",
                 width: "94%",
-                margin: "auto",
+                margin: "auto"
               }}
             >
               <RatesCardComponent toggleShow={handleTapToView} />
@@ -634,7 +786,7 @@ const Homepage = () => {
         <MoneySection>
           <SectionHeading>
             <h1>Earn Dollars</h1>
-            {/* <span>See more</span> */}
+            <span>Explore these features to maximize your dolllars</span>
           </SectionHeading>
           <MoneyButtonsContainer>
             {moneyButtonData.map(({ src, text, link }, index) => (
@@ -650,16 +802,212 @@ const Homepage = () => {
               </Box>
             ))}
           </MoneyButtonsContainer>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: "25px"
+            }}
+          >
+            <StartButton>Start today!</StartButton>
+          </Box>
         </MoneySection>
 
-        <FlexRowItems
+        <TurnTradeContainer>
+          <h1>
+            Turn <span className="mega-app">Trade Moves</span>
+            <br />
+            into Dollars
+            <br />
+          </h1>
+
+          <span className="trade-moves">
+            Want to grow your Dollars? Trading is your key. Here's how it works:
+            Buy low and sell high - pocket the difference. Simple! With Dollars
+            App, trade it all: Stocks, Commodities, Forex, Crypto, and ETFs.
+            Your next trade could be your best yet!
+          </span>
+        </TurnTradeContainer>
+
+        <StepsContainer>
+          <span className="heading">Earn In 3 steps</span>
+
+          {/* map stepsData */}
+          {stepsData.map((item, index) => (
+            <Box
+              sx={{ display: "flex", alignItems: "center", gap: "20px" }}
+              key={index}
+            >
+              <div>
+                <img src={item.image} alt="step" />
+              </div>
+              <Box
+                sx={{ display: "flex", flexDirection: "column", gap: "5px" }}
+              >
+                <span className="title">{item.title}</span>
+                <span className="content">{item.content}</span>
+              </Box>
+            </Box>
+          ))}
+
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: "25px"
+            }}
+          >
+            <StartButton>Get Started</StartButton>
+          </Box>
+        </StepsContainer>
+
+        <SwapContainer>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              width: "100%",
+              justifyContent: "center"
+            }}
+          >
+            <Image
+              src="/homepage2/swap.png"
+              alt="swap"
+              width={248}
+              height={124}
+            />
+          </Box>
+          <h1>
+            Swap <span className="mega-app">Dollars</span>
+            <br />
+            Hussle free
+            <br />
+          </h1>
+          <span className="swap-dollars">
+            You’re One Step Away from Making your First Dollar with Dollars App
+          </span>
+
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: "25px"
+            }}
+          >
+            <StartButton>Get Started</StartButton>
+          </Box>
+        </SwapContainer>
+
+        <TurnTradeContainer>
+          <h1>
+            Get Rewarded
+            <br />
+            for using Dollars
+            <br />
+            App
+            <br />
+          </h1>
+          <span className="reward-text">
+            Join Dollars App today to earn dollars effortlessly! Unlock endless
+            opportunities and cash rewards.
+            <br />
+            <br />
+            <span style={{ fontWeight: "700" }}>
+              {" "}
+              Airdrops, Sign Up Bonuses & More Await
+            </span>
+          </span>
+          <Box
+            sx={{
+              display: "flex",
+              width: "100%",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginTop: "20px"
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: "DM Sans",
+                fontSize: "17.3px",
+                fontWeight: "600",
+                color: "#D6FC3E",
+                paddingLeft: "20px",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px"
+              }}
+            >
+              Learn more
+              <svg
+                width="16"
+                height="18"
+                viewBox="0 0 16 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M6 3.5L11 8.5L6 13.5"
+                  stroke="#D6FC3E"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </Typography>
+            <Image
+              src="/cube2.svg"
+              alt="GetRewarded"
+              width={145}
+              height={192}
+            />
+          </Box>
+        </TurnTradeContainer>
+
+        <DollarContainer>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              width: "100%"
+            }}
+          >
+            <img src="/homepage2/dollar.png" alt="GetDollars" />
+          </Box>
+          <h1 style={{ marginTop: "10px" }}>
+            Get <span className="mega-app">Dollars</span> from
+            <br />
+            Open Market
+            <br />
+          </h1>
+          <span className="content">
+            You’re One Step Away from Making your First Dollar with Dollars App
+          </span>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: "25px"
+            }}
+          >
+            <StartButton>Get Started</StartButton>
+          </Box>
+        </DollarContainer>
+
+        {/* <FlexRowItems
           sx={{
             justifyContent: "space-between",
             alignItems: "center",
             padding: "20px",
             height: "166px",
             marginY: "30px",
-            borderRadius: "8px",
+            borderRadius: "8px"
           }}
         >
           <FlexColumnItems
@@ -668,8 +1016,8 @@ const Homepage = () => {
                 fontFamily: "DM Sans",
                 weight: "700",
                 color: "#FFF",
-                fontSize: "18px",
-              },
+                fontSize: "18px"
+              }
             }}
           >
             <header>Join Our Trading Challenges & Earn</header>
@@ -681,18 +1029,18 @@ const Homepage = () => {
                 ml: "0",
                 borderRadius: "3px",
                 fontSize: "12px",
-                fontWeight: "500",
+                fontWeight: "500"
               }}
             >
               Explore
             </BlueButton>
           </FlexColumnItems>
           <img src="/homepage2/JoinOurTrades.svg" alt="JoinOurTrades" />
-        </FlexRowItems>
-        <Homepage2 />
+        </FlexRowItems> */}
+        {/* <Homepage2 />
         <Homepage3 />
         <ExpertGuides />
-        <Homepage4 />
+        <Homepage4 /> */}
       </HomepageContainer>
     </DefaultLayout>
   );
