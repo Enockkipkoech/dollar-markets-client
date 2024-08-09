@@ -9,7 +9,6 @@ import Image from "next/image";
 import { text } from "stream/consumers";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
 
-
 const ProductsContainer = styled(Box)({
   display: "flex",
   alignItems: "center",
@@ -27,48 +26,51 @@ const ProductsWrapper = styled(Box)({
 });
 
 const Grid = styled(Box)({
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    justifyContent: "center",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "flex-start",
+  justifyContent: "center",
+  width: "100%",
+  h1: {
+    fontSize: "36px",
+    fontWeight: "700",
+    color: "#D6FC3E",
+    fontFamily: "DM Sans",
+    textAlign: "start",
     width: "100%",
-    h1: {
-      fontSize: "36px",  
-      fontWeight: "700",
-      color: "#D6FC3E",
-      fontFamily: "DM Sans",
-      textAlign: "start",
-      width: "100%",
-      margin: 0, 
-    },
-    "& span": {
-      fontSize: "36px",  
-      fontWeight: "700",
-      color: "#FFF",  
-      fontFamily: "DM Sans",
-      textAlign: "start",
-      width: "100%",
-      margin: 0, 
-    },
-  });
+    margin: 0,
+  },
+  "& span": {
+    fontSize: "36px",
+    fontWeight: "700",
+    color: "#FFF",
+    fontFamily: "DM Sans",
+    textAlign: "start",
+    width: "100%",
+    margin: 0,
+  },
+});
 
 const Grid1 = styled(Box)({
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    justifyContent: "center",
-    gap: "20px",  
-    width: "100%",
-    p: {
-      fontSize: "15.125px",
-      fontWeight: "400",
-      color: "var(--delta-app-chatelle, #BCB0C7)",
-      fontFamily: "DM Sans",
-    },
-  });
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "flex-start",
+  justifyContent: "center",
+  gap: "20px",
+  width: "100%",
+  p: {
+    fontSize: "15.125px",
+    fontWeight: "400",
+    color: "var(--delta-app-chatelle, #BCB0C7)",
+    fontFamily: "DM Sans",
+  },
+});
 
 const Grid2 = styled(Box)({
   display: "flex",
+  background: "#18181C",
+  borderRadius: "16px",
+  padding: "24px",
   flexDirection: "column",
   alignItems: "center",
   justifyContent: "center",
@@ -88,15 +90,17 @@ const Grid2 = styled(Box)({
     fontWeight: "400",
     color: "#BCB0C7",
     fontFamily: "DM Sans",
+    textAlign: "start",
+    width: "100%",
   },
 });
 
 const Products = () => {
-    const router = useRouter();
-    
-    const handleBackClick = () => {
-        router.push("/");
-      };
+  const router = useRouter();
+
+  const handleBackClick = () => {
+    router.push("/");
+  };
   return (
     <>
       <HeadMetaData pageTitle="Our Products" />
@@ -119,7 +123,7 @@ const Products = () => {
       >
         <ProductsContainer>
           <ProductsWrapper>
-          <IconButton
+            <IconButton
               onClick={handleBackClick}
               sx={{
                 position: "absolute",
@@ -143,9 +147,9 @@ const Products = () => {
               </h1>
             </IconButton>
             <Grid1>
-                <Grid>
-              <h1>Dollars App</h1>
-              <span>Products</span>
+              <Grid>
+                <h1>Dollars App</h1>
+                <span>Products</span>
               </Grid>
               <p>
                 A digital wallet securely stores your assets, while swapping
@@ -162,8 +166,8 @@ const Products = () => {
               />
               <h1>Dollar Wallet</h1>
               <p>
-                Experience seamless transactions with Dollars App! Store,
-                exchange digital products, connect, and grow securely.
+                Manage multiple currencies in one place. Access your crypto,
+                Dollar and local currency wallets tailored to your country -
               </p>
             </Grid2>
             <br />
@@ -176,9 +180,8 @@ const Products = () => {
               />
               <h1>Dollar Swap</h1>
               <p>
-                Dive into the depths of your portfolio with powerful insights
-                tailored to your holdings. Check your performance, diversity,
-                decision-making skills, and more.
+                Manage multiple currencies in one place. Access your crypto,
+                Dollar and local currency wallets tailored to your country -
               </p>
             </Grid2>
             <br />
@@ -192,8 +195,12 @@ const Products = () => {
               />
               <h1>ip2p</h1>
               <p>
-              Dive into the depths of your portfolio with powerful insights tailored to your holdings. Check your performance, diversity, 
-              decision-making skills, and more.
+                IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies
+                directly with others in real-time. Transactions are executed
+                instantly, without waiting for the counterparty. You can pay
+                with Mpesa, Credit Cards, bank transfers or e-wallets. This
+                platform offers fast, safe transactions using a peer-to-peer
+                model.
               </p>
             </Grid2>
             <br />
@@ -206,10 +213,7 @@ const Products = () => {
                 height={180}
               />
               <h1>Save & Earn</h1>
-              <p>
-              Dive into the depths of your portfolio with powerful insights tailored to your holdings. Check your performance, diversity, 
-              decision-making skills, and more.
-              </p>
+              <p>coming soon</p>
             </Grid2>
           </ProductsWrapper>
         </ProductsContainer>

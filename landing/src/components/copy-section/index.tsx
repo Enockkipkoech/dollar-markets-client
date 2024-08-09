@@ -202,7 +202,7 @@ const CopySection = () => {
           }}
           ref={carouselRef}
         /> */}
-        <img src="/lady.svg" alt="Copy Image" />
+        <img src="/nw.svg" alt="Copy Image" />
         {/* <InviteCard>
           <CopyGrid>
             <InviteGrid1>
