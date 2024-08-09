@@ -133,12 +133,12 @@ const Ip2p = () => {
       <AuthRequireWrapper>
         <SwapContainer>
           {/* <TextContainer> */}
-            <h1>Swap Anytime<br /><h2>Anywhere</h2></h1>
+            <h1>Buy & Sell <br /><h2>Cryptocurrency</h2></h1>
           {/* </TextContainer> */}
           <SwapCard>
             <CardWrapper>
-            <h1>What is Swap</h1>
-            <p>Experience seamless trading with our Instant Peer-to-Peer Swap feature. Effortlessly exchange assets directly with other users in real time, ensuring quick, secure, and efficient transactions. Harness the power of decentralization for your trading needs.</p>
+            <h1>What is ip2p</h1>
+            <p>IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. You can pay with Mpesa, Credit Cards, bank transfers or e-wallets This platform offers fast, safe transactions using a peer-to-peer model.</p>
             </CardWrapper>
           </SwapCard>
         </SwapContainer>
