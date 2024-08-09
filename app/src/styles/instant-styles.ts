@@ -118,7 +118,7 @@ export const SwapCard = styled(Box)(() => ({
     fontSize: "12px",
     fontWeight: "400",
     color: " #FFF",
-    width: "90%",
+    width: "95%",
   },
 }));
 
