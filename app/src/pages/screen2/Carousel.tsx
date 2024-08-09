@@ -233,6 +233,7 @@ const CarouselCard = styled(Box)(({}) => ({
   justifyContent: "flex-start",
   textAlign: "start",
   backgroundColor: "#1A1C22",
+  fontFamily:"DM Sans",
   "& img": {
     width: "87px",
     height: "103px"
@@ -245,7 +246,7 @@ const CarouselCard = styled(Box)(({}) => ({
   },
   ".content": {
     color: "#BCB0C7",
-    fontSize: "15.25px",
+    fontSize: "14px",
     fontWeight: 400,
     marginTop: "10px"
   },

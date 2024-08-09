@@ -188,8 +188,8 @@ const SectionHeading = styled(Box)({
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "11px",
-    color: "#575B66"
+    fontSize: "12px",
+    color: "#A3A3A4"
   }
 });
 
@@ -281,7 +281,7 @@ const TurnTradeContainer = styled(Box)({
   justifyContent: "flex-start",
   alignItems: "flex-start",
   marginTop: "60px",
-  padding:"5px 20px",
+  padding: "5px 20px",
   ".trade-moves": {
     color: "#A3A3A4",
     fontFamily: "DM Sans",
@@ -488,8 +488,6 @@ const Homepage = () => {
   const handleTapToView = () => {
     setIsTapped((prev) => !prev);
   };
-
-
 
   return (
     <DefaultLayout pageTitle="Dollars App">
@@ -761,7 +759,10 @@ const Homepage = () => {
         <MoneySection id="earn">
           <SectionHeading>
             <h1>Earn Dollars</h1>
-            <span>Explore these features to maximize your dolllars</span>
+            <span>
+              Explore Guides, participate in copy trading and follow
+              financial markets trends to start earning dollars.
+            </span>
           </SectionHeading>
           <MoneyButtonsContainer>
             {moneyButtonData.map(({ src, text, link }, index) => (
