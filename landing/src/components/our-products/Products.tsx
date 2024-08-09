@@ -7,6 +7,8 @@ import Navbar from "../navbar";
 import Footer from "../footer";
 import Image from "next/image";
 import { text } from "stream/consumers";
+import { IoArrowBackCircleOutline } from "react-icons/io5";
+
 
 const ProductsContainer = styled(Box)({
   display: "flex",
@@ -90,6 +92,11 @@ const Grid2 = styled(Box)({
 });
 
 const Products = () => {
+    const router = useRouter();
+    
+    const handleBackClick = () => {
+        router.push("/");
+      };
   return (
     <>
       <HeadMetaData pageTitle="Our Products" />
@@ -112,6 +119,29 @@ const Products = () => {
       >
         <ProductsContainer>
           <ProductsWrapper>
+          <IconButton
+              onClick={handleBackClick}
+              sx={{
+                position: "absolute",
+                top: "0px",
+                left: "10px",
+                color: "#F4F5F7",
+                display: "flex",
+                gap: "10px",
+              }}
+            >
+              <IoArrowBackCircleOutline />
+              <h1
+                style={{
+                  fontFamily: "DM Sans",
+                  fontSize: "16px",
+                  fontWeight: "500",
+                  color: "#D6FC3E",
+                }}
+              >
+                Back
+              </h1>
+            </IconButton>
             <Grid1>
                 <Grid>
               <h1>Dollars App</h1>
