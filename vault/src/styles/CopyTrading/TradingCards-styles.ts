@@ -29,7 +29,7 @@ export const Cardsection = styled(Box)(() => ({
 export const CardTitle = styled(Typography)(() => ({
   color: "#fff",
   fontFamily: "DM Sans",
-  fontWeigt: 500,
+  fontWeight: 500,
   fontSize: "16px",
 }));
 
