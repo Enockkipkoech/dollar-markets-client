@@ -189,7 +189,7 @@ const SectionHeading = styled(Box)({
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "11px",
-    color: "#575B66"
+    color: "#A3A3A4"
   }
 });
 
