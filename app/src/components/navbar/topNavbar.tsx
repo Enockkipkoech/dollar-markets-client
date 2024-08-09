@@ -79,8 +79,8 @@ const TopNavbar = () => {
   }
 
   useEffect(() => {
-    if (!user?.photo.includes("avatar")) {
-      const val = Number(user ? user.photo : "1");
+    if (user?.photo && !user.photo.includes("avatar")) {
+      const val = Number(user.photo);
       if (val === 1) {
         setAvatar(Avatar1);
       } else if (val === 2) {
@@ -97,7 +97,7 @@ const TopNavbar = () => {
       setSelectedAvatar("1");
     }
   }, [user]);
-
+  
   return (
     <NavContainer>
       <NavWrapper>
