@@ -188,7 +188,7 @@ const SectionHeading = styled(Box)({
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "11px",
+    fontSize: "12px",
     color: "#A3A3A4"
   }
 });
