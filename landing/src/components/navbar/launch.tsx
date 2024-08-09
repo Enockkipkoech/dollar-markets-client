@@ -1,11 +1,25 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { NavbarLogo, OpenButton, SharedNavWrapper } from "./styles";
-import { Box, IconButton } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import { Box } from "@mui/material";
 
 const LaunchComponent = () => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const componentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+      if (componentRef.current) {
+        componentRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -17,21 +31,13 @@ const LaunchComponent = () => {
 
   return (
     <SharedNavWrapper
+    ref={componentRef}
       sx={{
         paddingBottom: "1px",
         display: "flex",
         alignItems: "center",
       }}
     >
-      {/* <IconButton
-        onClick={handleClose}
-        sx={{
-          color: "#D6FC3E",
-          marginLeft: "-10px",
-        }}
-      >
-        <CloseIcon />
-      </IconButton> */}
       <NavbarLogo>
         <img src="/logo.svg" alt="logo" />
         <Box className="text-box">
