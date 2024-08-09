@@ -16,7 +16,7 @@ const LaunchComponent = () => {
           block: "start",
         });
       }
-    }, 30000);
+    }, 5000);
 
     return () => clearTimeout(timer);
   }, []);
