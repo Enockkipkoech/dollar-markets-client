@@ -10,19 +10,24 @@ import Footer from "@/components/footer";
 import IndustrySection from "@/components/industry-section";
 import TestimonySection from "@/components/testimony-section";
 import MakeSection from "@/components/make-section";
-import ViewSection from '@/components/view-section';
+import ViewSection from "@/components/view-section";
 import Modal from "@/components/modal";
 import { useInView } from "react-intersection-observer";
 import IconsButtons from "@/components/icons-buttons";
 import WestSection from "@/components/West-section";
+import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
+import { useRouter } from "next/router";
 
 export default function Home() {
   const [ref, inView] = useInView({
     threshold: 0,
   });
 
+  const router = useRouter();
+
   const [isModalOpen, setModalOpen] = useState(false);
   const [hasShownModal, setHasShownModal] = useState(false);
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   useEffect(() => {
     const hasReloaded = sessionStorage.getItem("hasReloaded") === "true";
@@ -50,12 +55,23 @@ export default function Home() {
     setModalOpen(false);
   };
 
+  useEffect(() => {
+    getCountryCountryCode()
+      .then((data) => {
+        console.log("User IP: -> ", data);
+        setCountryInfo(data);
+      })
+      .catch((error) => {
+        console.error("Error getting user IP info: ", error);
+      });
+  }, [router]);
+
   return (
     <>
       <HeadMetaData />
       <Navbar />
       <Wrapper>
-        <ViewSection />
+        <ViewSection info={countrInfo} />
         <IconsButtons />
         <WestSection />
         {/* <HeroSection /> */}

@@ -12,19 +12,20 @@ export const AuthProvider = ({ children }) => {
 
   const {
     loading: currentUserLoading,
-    refetch: refetchCurrentUser,
     data: currentUserData,
+    refetch: refetchCurrentUser,
   } = useQuery(GET_CURRENT_USER_QUERY, {
     variables: {},
   });
 
   useEffect(() => {
     if (currentUserData) {
+      console.log("currentUserData: ", currentUserData);
       setUser(currentUserData.currentUser);
-    }else  {
+    } else {
       setUser(null);
     }
-  }, [currentUserData]);
+  }, [currentUserData, router]);
 
   return currentUserLoading ? (
     <LoadingOverlay />
@@ -39,6 +40,5 @@ export const useAuth = () => {
     throw new Error("useAuth must be used within an AuthProvider");
   }
 
-  // check if the provided token is valid by mak
   return context;
 };

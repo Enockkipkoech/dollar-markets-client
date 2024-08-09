@@ -237,7 +237,7 @@ const Mcontainer = styled(Box)({
 
 const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/workOnline" },
-  { src: "/E1.svg", text: "Trade", link: "/copytrading/proTraders" },
+  { src: "/E1.svg", text: "Trade", link: "/grow-money" },
   { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
   { src: "/gift.svg", text: "Gifts", link: "/news" },
 ];
@@ -531,6 +531,7 @@ const Homepage = () => {
               justifyContent: "center",
               alignItems: "center",
               padding: "20px",
+              display: "flex",
             }}
           >
             <FlexColumnItems
@@ -538,6 +539,8 @@ const Homepage = () => {
                 width: "100%",
                 alignItems: "center",
                 justifyContent: "center",
+                display: "flex",
+                marginTop: "55px",
                 header: {
                   fontFamily: "DM Sans",
                   fontWeight: "700",
@@ -686,7 +689,6 @@ const Homepage = () => {
           </FlexColumnItems>
           <img src="/homepage2/JoinOurTrades.svg" alt="JoinOurTrades" />
         </FlexRowItems>
-
         <Homepage2 />
         <Homepage3 />
         <ExpertGuides />

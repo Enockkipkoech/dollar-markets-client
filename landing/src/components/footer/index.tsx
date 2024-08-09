@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";import {
   FooterGrid,
   FooterGrid2,
   FooterPages,
+  WebCard,
 } from "./styles";
 import { Box, IconButton } from "@mui/material";
 import Image from "next/image";
@@ -21,6 +22,19 @@ const Footer = forwardRef((props, ref) => {
         }}
       >
         <img src="/logo1.svg" alt="logo" />
+      </Box>
+      <br />
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: "100%",
+          gap: "12px",
+        }}
+      >
+        <h1>Your First Mega app</h1>
+        <WebCard>Powered By Web3</WebCard>
       </Box>
       <FooterPages>
         <FooterGrid>

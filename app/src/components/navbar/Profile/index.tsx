@@ -1,9 +1,12 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
+  Avatar,
   Box,
   Button,
   CircularProgress,
+  Popover,
+  useTheme,
 } from "@mui/material";
 import {
   ProfileContainer,
@@ -12,51 +15,121 @@ import {
 import CommonInput from "./CommonInput";
 import { UPDATE_USER_QUERY } from "@/queries/auth";
 import { useMutation } from "@apollo/client";
-import { FaChevronLeft } from "react-icons/fa";
-import { FaRegUser } from "react-icons/fa";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
 import toast from "react-hot-toast";
+import Avatar1 from "../../../../public/nav/Avatar1.svg";
+import Avatar2 from "../../../../public/nav/Avatar2.svg";
+import Avatar3 from "../../../../public/nav/Avatar3.svg";
+import Avatar4 from "../../../../public/nav/Avatar4.svg";
+import Avatar5 from "../../../../public/nav/Avatar5.svg";
+import PinterestIcon from "@mui/icons-material/Pinterest";
+import Image from "next/image";
+import { BlueButton } from "@/styles/Buttons";
 
 interface UserProfileProps {
   currentUser: User | null;
 }
 
 const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
+  const theme = useTheme();
+  const router = useRouter();
+  const [user, setUser] = React.useState<User | null>(null);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
+  const [avatar, setAvatar] = useState<string>(Avatar1);
+
   const [
     updateProfile,
     { loading: profileLoading, data: userData, error: profileError },
   ] = useMutation(UPDATE_USER_QUERY);
-  const router = useRouter();
-  const [user, setUser] = React.useState<User | null>(null);
 
   useEffect(() => {
     setUser(currentUser);
+
+    if (!currentUser?.photo.includes("avatar")) {
+      const val = Number(currentUser ? currentUser.photo : "1");
+      if (val === 1) {
+        setAvatar(Avatar1);
+      } else if (val === 2) {
+        setAvatar(Avatar2);
+      } else if (val === 3) {
+        setAvatar(Avatar3);
+      } else if (val === 4) {
+        setAvatar(Avatar4);
+      } else if (val === 5) {
+        setAvatar(Avatar5);
+      }
+      setSelectedAvatar(`${val}`);
+    } else {
+      setSelectedAvatar("1");
+    }
   }, [currentUser]);
 
   const handleUpdateProfile = async () => {
     try {
-      const response = await updateProfile({
+      await updateProfile({
         variables: {
           input: {
             username: user?.username,
             email: user?.email,
             firstName: user?.firstName,
             lastName: user?.lastName,
-            photo: user?.photo,
-            phoneNo: user?.phone,
+            photo: selectedAvatar?.toString(),
           },
         },
       });
-      toast.success("Succefully updated your profile!");
+      toast.success("Successfully updated your profile!");
     } catch (error) {
       toast.error("Error updating profile");
+      console.error("Update profile error:", error);
     }
   };
 
   const handleChangeUserInfo = (e: any) => {
     setUser({ ...user, [e.target.name]: e.target.value } as User);
   };
+
+  const handleAvatarClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleAvatarSelect = (avatar: any) => {
+    const val = extractNumberFromAvatarString(avatar.src);
+    console.log("Avatar selected", `Avatar${val}`);
+    setSelectedAvatar(1);
+
+    if (val === 1) {
+      setAvatar(Avatar1);
+      setSelectedAvatar(1);
+    } else if (val === 2) {
+      setAvatar(Avatar2);
+      setSelectedAvatar(2);
+    } else if (val === 3) {
+      setAvatar(Avatar3);
+      setSelectedAvatar(3);
+    } else if (val === 4) {
+      setAvatar(Avatar4);
+      setSelectedAvatar(4);
+    } else if (val === 5) {
+      setAvatar(Avatar5);
+      setSelectedAvatar(5);
+    }
+    setAnchorEl(null);
+  };
+
+  function extractNumberFromAvatarString(avatarString) {
+    const match = avatarString.match(/\d+/);
+    return match ? parseInt(match[0], 10) : null;
+  }
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
 
   return (
     <DefaultLayout>
@@ -65,11 +138,76 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           sx={{ display: "flex", alignItems: "left", width: "100%" }}
           onClick={() => router.push("/")}
         >
-          <FaChevronLeft style={{ color: "gray", fontSize: "15" }} />
+          <ArrowBackIcon
+            sx={{
+              color: theme.palette.secondary.main,
+              marginRight: "90%",
+              cursor: "pointer",
+            }}
+          />
         </Box>
-        <UserAvator>
-          <FaRegUser style={{ fontSize: "50" }} />
-        </UserAvator>
+        <Box position="relative">
+          <UserAvator onClick={handleAvatarClick}>
+            <Image
+              src={avatar}
+              alt="Selected Avatar"
+              width={100}
+              height={100}
+              style={{ borderRadius: "50%" }}
+            />
+            <Box
+              sx={{
+                position: "absolute",
+                bottom: 0,
+                right: 0,
+                borderRadius: "50%",
+                cursor: "pointer",
+              }}
+            >
+              <PinterestIcon />
+            </Box>
+          </UserAvator>
+          <Popover
+            id={id}
+            open={open}
+            anchorEl={anchorEl}
+            onClose={handleClose}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "center",
+            }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "center",
+            }}
+            sx={{ borderRadius: "10px" }}
+          >
+            <Box p={2} sx={{ display: "flex", background: "#D6FC3E" }}>
+              {[Avatar1, Avatar2, Avatar3, Avatar4, Avatar5].map(
+                (avtr, index) => (
+                  <Box
+                    key={index}
+                    sx={{
+                      marginBottom: 1,
+                      borderRadius: "50%",
+                      display: "flex",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Image
+                      src={avtr}
+                      height={50}
+                      width={50}
+                      alt=""
+                      onClick={() => handleAvatarSelect(avtr)}
+                      style={{ cursor: "pointer", borderRadius: "50%" }}
+                    />
+                  </Box>
+                )
+              )}
+            </Box>
+          </Popover>
+        </Box>
         <Box>
           <CommonInput
             handleChangeUserInfo={handleChangeUserInfo}
@@ -78,21 +216,30 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
               { name: "firstName", value: user?.firstName! },
               { name: "lastName", value: user?.lastName! },
               { name: "username", value: user?.username! },
-              {name: "phone number", value: user?.phone!}
+              { name: "phone number", value: user?.phone! },
             ]}
           />
         </Box>
-        <Button
-          variant="contained"
-          sx={{ width: "200px" }}
-          onClick={() => handleUpdateProfile()}
-        >
+        <Box onClick={() => handleUpdateProfile()}>
           {profileLoading ? (
             <CircularProgress sx={{ color: "#fff" }} />
           ) : (
-            <>Update</>
+            <>
+              <BlueButton
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 700,
+                  fontSize: "14px",
+                  color: "#131316",
+                  width: "100%",
+                  padding: "0 6rem",
+                }}
+              >
+                Update
+              </BlueButton>
+            </>
           )}
-        </Button>
+        </Box>
       </ProfileContainer>
     </DefaultLayout>
   );

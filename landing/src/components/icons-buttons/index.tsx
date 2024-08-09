@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import { styled } from "@mui/system";
@@ -42,6 +43,40 @@ const icons = [
 const IconsButtons = () => {
   return (
     <StyledBox id="icons-buttons">
+      <h1
+        style={{
+          color: "#FFF",
+          fontSize: "24px",
+          fontFamily: "DM Sans",
+          fontWeight: 700,
+        }}
+      >
+        Learn from the Best,{" "}
+        <span
+          style={{
+            color: "#D6FC3E",
+            fontSize: "24px",
+            fontFamily: "DM Sans",
+            fontWeight: 700,
+          }}
+        >
+          Grow
+        </span>{" "}
+        <br />
+        Your{" "}
+        <span
+          style={{
+            color: "#D6FC3E",
+            fontSize: "24px",
+            fontFamily: "DM Sans",
+            fontWeight: 700,
+          }}
+        >
+          Dollars
+        </span>{" "}
+        Today
+      </h1>
+      <br />
       <Grid container spacing={2}>
         {icons.map((icon, index) => (
           <Grid item xs={6} key={index}>

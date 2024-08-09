@@ -9,6 +9,13 @@ import CurvedShape from "../../../public/homepage2/CurvedShape";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 
+import Avatar1 from "./../../../public/nav/Avatar1.svg";
+import Avatar2 from "./../../../public/nav/Avatar2.svg";
+import Avatar3 from "./../../../public/nav/Avatar3.svg";
+import Avatar4 from "./../../../public/nav/Avatar4.svg";
+import Avatar5 from "./../../../public/nav/Avatar5.svg";
+import { useAuth } from "@/context/AuthProvider";
+
 function toOneDecimalPlaceWithoutRounding(number) {
   // Convert the number to a string
   let numStr = number.toString();
@@ -34,6 +41,10 @@ const TopNavbar = () => {
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
+  const [avatar, setAvatar] = useState<string>(Avatar1);
+
+  const { user } = useAuth();
 
   const {
     data: currencyRates,
@@ -67,90 +78,110 @@ const TopNavbar = () => {
     );
   }
 
+  useEffect(() => {
+    if (user?.photo && !user.photo.includes("avatar")) {
+      const val = Number(user.photo);
+      if (val === 1) {
+        setAvatar(Avatar1);
+      } else if (val === 2) {
+        setAvatar(Avatar2);
+      } else if (val === 3) {
+        setAvatar(Avatar3);
+      } else if (val === 4) {
+        setAvatar(Avatar4);
+      } else if (val === 5) {
+        setAvatar(Avatar5);
+      }
+      setSelectedAvatar(`${val}`);
+    } else {
+      setSelectedAvatar("1");
+    }
+  }, [user]);
+  
   return (
     <NavContainer>
       <NavWrapper>
-        <Link href="https://app.dollarapp.me/landing/singleProduct">
-        <Box
-          sx={{
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            zIndex: 2,
-            padding: "0 20px",
-            height: "100%",
-
-            // "&::before": {
-            //   content: '""',
-            //   position: "absolute",
-            //   top: 0,
-            //   left: "-20px",
-            //   width: "calc(100% + 40px)",
-            //   height: "100%",
-            //   zIndex: -1,
-            //   background: "#131316",
-            //   clipPath: "path('M0 0 C50 10, 170 -5, 325 10 C400 85, 400 60, 450 20 V100 H0 Z')",
-            // },
-          }}
-        >
+        <Link href="/landing/singleProduct">
           <Box
             sx={{
+              position: "relative",
               display: "flex",
-              gap: "5px",
-              alignItems: "flex-start",
-              height: "20px",
-              paddingRight: "5px",
+              alignItems: "center",
+              gap: "10px",
+              zIndex: 2,
+              padding: "0 20px",
+              height: "100%",
+
+              // "&::before": {
+              //   content: '""',
+              //   position: "absolute",
+              //   top: 0,
+              //   left: "-20px",
+              //   width: "calc(100% + 40px)",
+              //   height: "100%",
+              //   zIndex: -1,
+              //   background: "#131316",
+              //   clipPath: "path('M0 0 C50 10, 170 -5, 325 10 C400 85, 400 60, 450 20 V100 H0 Z')",
+              // },
             }}
           >
-            <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
-            <Image src="/nav/flag.svg" width={21} height={15} alt="" />
-          </Box>
-          <Typography
-            sx={{
-              color: "white",
-              fontWeight: 300,
-              display: "flex",
-              gap: "2px",
-              fontSize: "1.1rem",
-              alignItems: "flex-start",
-            }}
-          >
-            <span
-              style={{
-                color: "#D6FC3E",
-                fontSize: "10px",
-                fontWeight: "400",
-                lineHeight: "1.4rem",
+            <Box
+              sx={{
+                display: "flex",
+                gap: "5px",
+                alignItems: "flex-start",
+                height: "20px",
+                paddingRight: "5px",
               }}
             >
-              KES
-            </span>
-            {currencyRate}
-          </Typography>
-
-          <Box
-            sx={{
-              display: "flex",
-              gap: "2px",
-              flexDirection: "column",
-              paddingTop: "8px",
-            }}
-          >
-            <Image src="/nav/live.gif" height={12} width={12} alt="" />
+              <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
+              <Image src="/nav/flag.svg" width={21} height={15} alt="" />
+            </Box>
             <Typography
               sx={{
                 color: "white",
-                height: "3px",
-                width: "10px",
-                fontSize: "7px",
+                fontWeight: 300,
+                display: "flex",
+                gap: "2px",
+                fontSize: "1.1rem",
+                alignItems: "flex-start",
               }}
             >
-              {" "}
-              LIVE
+              <span
+                style={{
+                  color: "#D6FC3E",
+                  fontSize: "10px",
+                  fontWeight: "400",
+                  lineHeight: "1.4rem",
+                }}
+              >
+                KES
+              </span>
+              {currencyRate}
             </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                gap: "2px",
+                flexDirection: "column",
+                paddingTop: "8px",
+              }}
+            >
+              <Image src="/live8.gif" height={12} width={12} alt="" />
+              <Typography
+                sx={{
+                  color: "white",
+                  height: "3px",
+                  width: "10px",
+                  fontSize: "7px",
+                }}
+              >
+                {" "}
+                LIVE
+              </Typography>
+            </Box>
           </Box>
-        </Box>
         </Link>
         <Box
           sx={{
@@ -187,7 +218,7 @@ const TopNavbar = () => {
           />
 
           <Image
-            src="/nav/user.svg"
+            src={avatar}
             alt="menu icon"
             width={20}
             height={20}

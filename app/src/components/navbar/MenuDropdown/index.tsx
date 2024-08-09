@@ -3,15 +3,19 @@ import Image from "next/image";
 import { Box, Modal, Fade, Backdrop, Button } from "@mui/material";
 import { useRouter } from "next/router";
 import Cookies from "js-cookie";
+import { getSession } from "@/utils/auth-lib";
 
 const DropDown = () => {
   const router = useRouter();
   const LogoutFx = () => {
     Cookies.remove("token");
-    router.push("/").then(() => router.reload());  
+    router.push("/").then(() => {
+      localStorage.removeItem("token");
+      router.reload();
+    });
   };
 
-  const is_authenticated = Cookies.get("token");
+  const is_authenticated = getSession();
 
   return (
     <>
@@ -31,7 +35,7 @@ const DropDown = () => {
               sx={{ pb: 1, cursor: "pointer" }}
               onClick={() => router.push("/profile")}
             >
-              Profile
+              Update Profile
             </Box>
             <hr />
             <Box sx={{ pt: 1, cursor: "pointer" }} onClick={() => LogoutFx()}>
