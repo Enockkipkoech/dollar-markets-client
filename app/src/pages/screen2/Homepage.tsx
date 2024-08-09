@@ -287,11 +287,11 @@ const TurnTradeContainer = styled(Box)({
     marginTop: "10px"
   },
   ".reward-text": {
-    color: "#FFFFFF",
+    color: "#A3A3A4",
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "15.5px",
-    marginTop: "10px"
+    marginTop: "30px"
   }
 });
 
@@ -921,7 +921,7 @@ const Homepage = () => {
             opportunities and cash rewards.
             <br />
             <br />
-            <span style={{ fontWeight: "700" }}>
+            <span style={{ fontWeight: "700",color:"#FFFFFF" }}>
               {" "}
               Airdrops, Sign Up Bonuses & More Await
             </span>
@@ -963,7 +963,7 @@ const Homepage = () => {
               </svg>
             </Typography>
             <Image
-              src="/cube2.svg"
+              src="/homepage2/cube.svg"
               alt="GetRewarded"
               width={145}
               height={192}
