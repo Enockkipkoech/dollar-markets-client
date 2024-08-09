@@ -33,8 +33,10 @@ import Image from "next/image";
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
+  // margin:"50px",
   // background: "#121317",
   marginBottom: "50px",
+  marginTop: "50px",
   // padding: "10px 10px 30px 10px",
   h1: {
     fontFamily: "DM Sans, sans-serif",
@@ -89,7 +91,7 @@ const CircleButtonsContainer = styled(Box)({
   display: "flex",
   gap: "8px",
   justifyContent: "space-around",
-  marginTop: "20px",
+  marginTop: "50px",
   // cursor: "pointer",
 
   "& p": {
@@ -133,7 +135,8 @@ const TapToView = styled(Button)({
     marginRight: "5px"
   },
   "&:hover": {
-    backgroundColor: "#D6FC3E"
+    backgroundColor: "#D6FC3E",
+    color: "#000000"
   }
 });
 
