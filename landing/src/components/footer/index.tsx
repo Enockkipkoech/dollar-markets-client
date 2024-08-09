@@ -54,7 +54,7 @@ const Footer = forwardRef((props, ref) => {
           </Link>
         </FooterGrid>
         <FooterGrid>
-          <Link href="https://app.dollarapp.me/gmc/select">
+          <Link href="/our-products">
           <h2>Our Products</h2>
           </Link>
           <Link href="https://app.dollarapp.me/gmc/select">
