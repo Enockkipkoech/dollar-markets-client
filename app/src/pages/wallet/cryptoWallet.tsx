@@ -503,7 +503,7 @@ const CryptoWallet = () => {
           ]}
         />
       )}
-      {isSwapModalOpen && (
+      {/* {isSwapModalOpen && (
         <SwapModal
           isOpen={isSwapModalOpen}
           onClose={handleCloseModal}
@@ -517,7 +517,7 @@ const CryptoWallet = () => {
             { value: "BNB", label: "BNB" },
           ]}
         />
-      )}
+      )} */}
     </>
   );
 };
