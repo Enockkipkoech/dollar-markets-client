@@ -29,6 +29,7 @@ import Homepage4 from "./Homepage4";
 import ExpertGuides from "./ExpertGuides";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import Carousel from "./Carousel";
 
 const HomepageContainer = styled(Box)({
   display: "flex",
@@ -177,6 +178,7 @@ const SectionHeading = styled(Box)({
   flexDirection: "column",
   justifyContent: "",
   alignItems: "flex-start",
+  padding: "0 20px",
   "& h1": {
     fontFamily: "DM Sans",
     fontWeight: 700,
@@ -186,8 +188,8 @@ const SectionHeading = styled(Box)({
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "11px",
-    color: "#575B66"
+    fontSize: "12px",
+    color: "#A3A3A4"
   }
 });
 
@@ -279,6 +281,7 @@ const TurnTradeContainer = styled(Box)({
   justifyContent: "flex-start",
   alignItems: "flex-start",
   marginTop: "60px",
+  padding: "5px 20px",
   ".trade-moves": {
     color: "#A3A3A4",
     fontFamily: "DM Sans",
@@ -287,11 +290,11 @@ const TurnTradeContainer = styled(Box)({
     marginTop: "10px"
   },
   ".reward-text": {
-    color: "#FFFFFF",
+    color: "#A3A3A4",
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "15.5px",
-    marginTop: "10px"
+    marginTop: "30px"
   }
 });
 
@@ -319,7 +322,7 @@ const SwapContainer = styled(Box)({
   marginTop: "60px",
   background: "#18181C",
   borderRadius: "16px",
-  padding: "10px",
+  padding: "20px",
   gap: "20px",
   ".swap-dollars": {
     color: "#A1A1A2",
@@ -364,6 +367,9 @@ const DollarContainer = styled(Box)({
   justifyContent: "flex-start",
   alignItems: "flex-start",
   marginTop: "60px",
+  background: "#18181C",
+  borderRadius: "16px",
+  padding: "32px 20px",
 
   gap: "10px",
   "& img": {
@@ -378,10 +384,10 @@ const DollarContainer = styled(Box)({
   }
 });
 const circleButtonData = [
-  { src: "/T1.svg", text: "Earn", link: "/workOnline" },
-  { src: "/E1.svg", text: "Trade", link: "/grow-money" },
-  { src: "/X1.svg", text: "Swap", link: "/instant-pay/ip2p" },
-  { src: "/gift.svg", text: "Gifts", link: "/news" }
+  { src: "/T1.svg", text: "Earn", link: "/#earn" },
+  { src: "/E1.svg", text: "Trade", link: "/#trade" },
+  { src: "/X1.svg", text: "Swap", link: "/#swap" },
+  { src: "/gift.svg", text: "Gifts", link: "/#gifts" }
 ];
 
 const moneyButtonData = [
@@ -481,42 +487,6 @@ const Homepage = () => {
 
   const handleTapToView = () => {
     setIsTapped((prev) => !prev);
-  };
-
-  const [infinite, setInfinite] = useState(false);
-  const [responsive] = useState({
-    0: { items: 1 },
-    599: { items: 1 }
-  });
-  const carouselRef: any = useRef();
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const onDotClick = useCallback((index: number) => {
-    carouselRef.current.slideTo(index);
-  }, []);
-
-  const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
-    return (
-      <CarouselCustomDotsContainer
-        sx={{ display: itemsCount === 1 ? "none" : "" }}
-      >
-        {Array.from({ length: itemsCount }).map((_, index) => (
-          <Box
-            className="carousel_customDots__button"
-            onClick={() => onDotClick(index)}
-            key={index}
-          >
-            <Box
-              className={
-                activeIndex === index
-                  ? "carousel_customDots"
-                  : "carousel_customDots active"
-              }
-            />
-          </Box>
-        ))}
-      </CarouselCustomDotsContainer>
-    );
   };
 
   return (
@@ -786,10 +756,13 @@ const Homepage = () => {
             </Box>
           </Box>
         )}
-        <MoneySection>
+        <MoneySection id="earn">
           <SectionHeading>
             <h1>Earn Dollars</h1>
-            <span>Explore these features to maximize your dolllars</span>
+            <span>
+              Explore Guides, participate in copy trading and follow
+              financial markets trends to start earning dollars.
+            </span>
           </SectionHeading>
           <MoneyButtonsContainer>
             {moneyButtonData.map(({ src, text, link }, index) => (
@@ -818,7 +791,7 @@ const Homepage = () => {
           </Box>
         </MoneySection>
 
-        <TurnTradeContainer>
+        <TurnTradeContainer id="trade">
           <h1>
             Turn <span className="mega-app">Trade Moves</span>
             <br />
@@ -833,6 +806,8 @@ const Homepage = () => {
             Your next trade could be your best yet!
           </span>
         </TurnTradeContainer>
+
+        <Carousel />
 
         <StepsContainer>
           <span className="heading">Earn In 3 steps</span>
@@ -868,7 +843,7 @@ const Homepage = () => {
           </Box>
         </StepsContainer>
 
-        <SwapContainer>
+        <SwapContainer id="swap">
           <Box
             sx={{
               display: "flex",
@@ -907,7 +882,7 @@ const Homepage = () => {
           </Box>
         </SwapContainer>
 
-        <TurnTradeContainer>
+        <TurnTradeContainer id="gifts">
           <h1>
             Get Rewarded
             <br />
@@ -921,7 +896,7 @@ const Homepage = () => {
             opportunities and cash rewards.
             <br />
             <br />
-            <span style={{ fontWeight: "700" }}>
+            <span style={{ fontWeight: "700", color: "#FFFFFF" }}>
               {" "}
               Airdrops, Sign Up Bonuses & More Await
             </span>
@@ -963,7 +938,7 @@ const Homepage = () => {
               </svg>
             </Typography>
             <Image
-              src="/cube2.svg"
+              src="/homepage2/cube.svg"
               alt="GetRewarded"
               width={145}
               height={192}
