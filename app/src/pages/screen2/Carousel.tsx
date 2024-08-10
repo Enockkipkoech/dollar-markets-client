@@ -1,36 +1,14 @@
 import React, { useCallback, useRef, useState } from "react";
 import {
-  CardData,
-  FollowBtn,
-  IconWrapper,
-  ImageWrapper,
-  JoinGrid,
-  JoinGrid1,
-  JoinGrid2,
-  JoinTitle,
-  MainNews,
-  NewsHeader,
-  NewsSocials,
-  NewsSubtitle,
-  NewsUpdate,
-  StartBtn,
-  WorkOnlineBox,
-  WorkOnlineCard,
-  WorkOnlineCards,
   WorkOnlineContainer,
-  WorkOnlineSort,
-  WorkOnlineTitle,
   WorkOnlineWrapper,
   CarouselContainer
 } from "@/styles/workOnline/liveNews-styles";
-import Image from "next/image";
-import { Box, Menu, MenuItem, Typography, styled } from "@mui/material";
+import { Box, styled } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
-import {
-  CarouselCustomDotsContainer,
-  CarouselItem
-} from "@/styles/pwaHome.styles";
+import { CarouselCustomDotsContainer } from "@/styles/pwaHome.styles";
+import { useRouter } from "next/router";
 
 const joinCardData = [
   {
@@ -68,39 +46,36 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
+      " Copy trading lets you Mirror experienced traders' moves automatically.",
+    link: "/copytrading/proTraders"
   },
   {
     icon: "/homepage2/copy.svg",
-    title: "Copy Trading",
+    title: "IP2P",
     content:
-      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
-  },
-  {
-    icon: "/homepage2/copy.svg",
-    title: "Copy Trading",
-    content:
-      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
-  },
-  {
-    icon: "/homepage2/copy.svg",
-    title: "Copy Trading",
-    content:
-      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
+      "IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty.",
+    link: "/instant-pay/ip2p"
   }
+  // {
+  //   icon: "/homepage2/copy.svg",
+  //   title: "Copy Trading",
+  //   content:
+  //     "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
+  // },
+  // {
+  //   icon: "/homepage2/copy.svg",
+  //   title: "Copy Trading",
+  //   content:
+  //     "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
+  // }
 ];
-const SortByContainer = styled(Box)(({}) => ({
-  display: "flex",
-  alignItems: "center",
-  cursor: "pointer"
-}));
 
 const Carousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<AliceCarousel>(null);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedOption, setSelectedOption] = useState("Latest");
-
+  const router = useRouter();
   const onDotClick = useCallback((index: number) => {
     if (carouselRef.current) {
       carouselRef.current.slideTo(index);
@@ -115,8 +90,6 @@ const Carousel = () => {
     setSelectedOption(option);
     setAnchorEl(null);
   };
-
-  const sortOptions = ["Latest", "Trending", "Author", "Topic"];
 
   const CarouselCustomDots = ({ itemsCount, activeIndex, onDotClick }) => {
     return (
@@ -152,7 +125,7 @@ const Carousel = () => {
             padding: 0,
             display: "flex",
             flexDirection: "column",
-            marginTop: "30px",
+            marginTop: "30px"
           }}
         >
           <AliceCarousel
@@ -171,7 +144,10 @@ const Carousel = () => {
                 <span className="title">{item.title}</span>
                 <span className="content">{item.content}</span>
 
-                <span className="learn-more">
+                <span
+                  className="learn-more"
+                  onClick={() => router.push(`${item.link}`)}
+                >
                   Learn More
                   <svg
                     width="16"
@@ -198,7 +174,7 @@ const Carousel = () => {
             disableDotsControls
             infinite
             autoPlay
-            autoPlayInterval={3000}
+            autoPlayInterval={6000}
             disableButtonsControls
             mouseTracking
             onSlideChanged={(event) => {
@@ -207,13 +183,12 @@ const Carousel = () => {
             }}
             ref={carouselRef}
           />
-         <CarouselCustomDots
+          <CarouselCustomDots
             itemsCount={joinCardData.length}
             onDotClick={onDotClick}
             activeIndex={activeIndex}
           />
         </CarouselContainer>
-      
       </WorkOnlineWrapper>
     </WorkOnlineContainer>
   );
@@ -233,7 +208,7 @@ const CarouselCard = styled(Box)(({}) => ({
   justifyContent: "flex-start",
   textAlign: "start",
   backgroundColor: "#1A1C22",
-  fontFamily:"DM Sans",
+  fontFamily: "DM Sans",
   "& img": {
     width: "87px",
     height: "103px"
@@ -258,6 +233,6 @@ const CarouselCard = styled(Box)(({}) => ({
     gap: "5px",
     alignItems: "center",
     marginTop: "20px",
-    justifyContent: "center",
+    justifyContent: "center"
   }
 }));
