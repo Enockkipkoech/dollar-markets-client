@@ -787,7 +787,7 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton>Start today!</StartButton>
+            <StartButton onClick={() => router.push("/workOnline#make-money-trends")}>Start today!</StartButton>
           </Box>
         </MoneySection>
 
@@ -839,7 +839,8 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton>Get Started</StartButton>
+             {/* using router.push to route when button is clicked */}
+            <StartButton  onClick={() => router.push("/copytrading/proTraders")} >Get Started</StartButton>
           </Box>
         </StepsContainer>
 
