@@ -879,7 +879,7 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton>Get Started</StartButton>
+            <StartButton  onClick={() => router.push("/swap")}>Get Started</StartButton>
           </Box>
         </SwapContainer>
 
@@ -975,7 +975,7 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton>Get Started</StartButton>
+            <StartButton  onClick={() => router.push("/news")}>Get Started</StartButton>
           </Box>
         </DollarContainer>
 
