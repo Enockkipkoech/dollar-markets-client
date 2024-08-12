@@ -8,18 +8,6 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import Carousel from "./Carousel";
 
-const textAnimation = keyframes`
-  0% {margin-top: 0;}
-  10% {margin-top: 0;}
-  20% {margin-top: -3.5rem;}
-  30% {margin-top: -3.5rem;}
-  40% {margin-top: -7rem;}
-  60% {margin-top: -7rem;}
-  70% {margin-top: -3.5rem;}
-  80% {margin-top: -3.5rem;}
-  90% {margin-top: 0;}
-  100% {margin-top: 0;}
-`;
 
 const textAnimationMobile = keyframes`
   0% {margin-top: 0;}
@@ -49,7 +37,7 @@ const AnimationSection = styled(Box)({
   display: "inline-block"
 });
 
-const AnimatedText = styled(Box)(({ theme }) => ({
+const AnimatedText = styled(Box)({
   display: 'flex',
   flexDirection: 'column',
   animation: `${textAnimationMobile} 8s infinite`,
@@ -66,7 +54,7 @@ const AnimatedText = styled(Box)(({ theme }) => ({
    
   },
  
-}));
+});
 
 
 const HomepageContainer = styled(Box)({
