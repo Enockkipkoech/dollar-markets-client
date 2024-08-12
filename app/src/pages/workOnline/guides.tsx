@@ -1,22 +1,19 @@
 import DefaultLayout from "@/components/layouts";
 import {
   CardImg,
-  GuideCardContainer,
   GuideContainer,
   GuideImageContainer,
   GuidesButton,
   GuidesCard,
-  GuidesColumn,
   GuidesContentContainer,
   GuidesFlex,
   GuidesSButton,
   GuidesSingleCard,
   GuideWrapper,
 } from "@/styles/guides/guides-styles";
-import { Box, Rating, Typography } from "@mui/material";
+import { Box, } from "@mui/material";
 import Image from "next/image";
 import React from "react";
-import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { useRouter } from "next/router";
 import { Container } from "@/components/mmcCard/CommonCard";
 import {
@@ -25,9 +22,7 @@ import {
   OnlineWorkWrapper,
 } from "@/styles/OnlineWork-styles";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
-import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
-import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
-import AroundWeb from "@/components/workOnline/AroundWeb";
+
 // TODO:creating interface for the data belo
 interface GuideData {
   title: string;
@@ -479,54 +474,8 @@ const Guides = () => {
               ))}
             </Container>
           </OnlineWorkWrapper>
-          <AroundWeb />
 
-          {/* <GuideCardContainer>
-            <Image
-              src="/guides/person.png"
-              alt="Transcription"
-              width={120}
-              height={130}
-            />
-            <GuidesColumn>
-              <GuidesFlex>
-                <span className="mark">Mak M</span>
-                <BookmarkBorderIcon
-                  sx={{ color: "#FFFFFF", cursor: "pointer" }}
-                />
-              </GuidesFlex>
-              <span className="seo">SE0 Basics</span>
-              <GuidesFlex>
-                <span className="connie">Robertson Connie</span>
-                <span className="time">1.5 hours</span>
-              </GuidesFlex>
-              <Box
-                sx={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "flex-end"
-                }}
-              >
-                <GuidesButton>
-                  <Box
-                    className="text"
-                    onClick={() => {
-                      router.push("/workOnline/singleGuide");
-                    }}
-                  >
-                    View Profile
-                  </Box>
-                  <Image
-                    src="/guides/Arrowupright.svg"
-                    alt="buttton txt"
-                    width={14}
-                    height={14}
-                  />
-                </GuidesButton>
-              </Box>
-            </GuidesColumn>
-          </GuideCardContainer> */}
+     
           {data.map((data, index) => (
             <GuidesSingleCard key={index}>
               <CardImg>
