@@ -1,35 +1,61 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import {
-  Box,
-  Button,
-  ClickAwayListener,
-  IconButton,
-  styled,
-  Typography
-} from "@mui/material";
+import { Box, Button, styled, Typography, keyframes } from "@mui/material";
 import RatesCardComponent from "@/components/rates-converter";
-import {
-  CarouselContainer,
-  CarouselCustomDotsContainer,
-  CarouselItem
-} from "@/styles/pwaHome.styles";
-import AliceCarousel from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
-import {
-  FlexColumnItems,
-  FlexRowItems,
-  IconContainer
-} from "@/styles/account-styles";
-import { BlueButton } from "@/styles/Buttons";
-import Homepage2 from "./Homepage2";
-import Homepage3 from "./Homepage3";
-import Homepage4 from "./Homepage4";
-import ExpertGuides from "./ExpertGuides";
+import { FlexColumnItems } from "@/styles/account-styles";
 import { useRouter } from "next/router";
 import Image from "next/image";
 import Carousel from "./Carousel";
+
+
+const textAnimationMobile = keyframes`
+  0% {margin-top: 0;}
+  10% {margin-top: 0;}
+  20% {margin-top: -2.5rem;}
+  30% {margin-top: -2.5rem;}
+  40% {margin-top: -5rem;}
+  60% {margin-top: -5rem;}
+  70% {margin-top: -2.5rem;}
+  80% {margin-top: -2.5rem;}
+  90% {margin-top: 0;}
+  100% {margin-top: 0;}
+`;
+
+// start
+
+const Container = styled(Box)({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+});
+const AnimationSection = styled(Box)({
+  height: "2.5rem",
+  overflow: "hidden",
+  margin: "0 0.2rem",
+  display: "inline-block"
+});
+
+const AnimatedText = styled(Box)({
+  display: 'flex',
+  flexDirection: 'column',
+  animation: `${textAnimationMobile} 8s infinite`,
+  fontSize: '25px',
+  color: "#D6FC3E",
+  fontFamily: "DM Sans",
+  fontWeight: 'bold',
+  '& > div': {
+    padding: 0,
+    height: '2.5rem',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+   
+  },
+ 
+});
+
 
 const HomepageContainer = styled(Box)({
   display: "flex",
@@ -72,20 +98,6 @@ const PoweredText = styled(Box)({
       color: "#A8C538"
     }
   }
-});
-
-const SubNavbar = styled(Box)({
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  padding: "1rem",
-  background: "#0f0f0e",
-  position: "absolute",
-  left: 0,
-  top: 0,
-  width: "100%",
-  height: "60px"
 });
 
 const CircleButtonsContainer = styled(Box)({
@@ -145,32 +157,6 @@ const MoneySection = styled(Box)({
   display: "flex",
   flexDirection: "column",
   marginTop: "60px"
-});
-
-const Pcard = styled(Box)({
-  display: "flex",
-  height: "130px",
-  backgroundImage: "url('/homepage2/CardBgImage.svg')",
-  backgroundPosition: "center",
-  backgroundSize: "cover",
-  backgroundRepeat: "no-repeat",
-  width: "100%",
-  borderRadius: "10px",
-  padding: "20px",
-  marginTop: "30px",
-  marginBottom: "10px"
-  // "& h1": {
-  //   fontFamily: "DM Sans",
-  //   fontWeight: 700,
-  //   fontSize: "16px",
-  //   color: "#FFFFFF",
-  // },
-  // "& p": {
-  //   fontFamily: "DM Sans",
-  //   fontWeight: 400,
-  //   fontSize: "12px",
-  //   color: "#A4A6AC",
-  // },
 });
 
 const SectionHeading = styled(Box)({
@@ -298,22 +284,6 @@ const TurnTradeContainer = styled(Box)({
   }
 });
 
-const CopyTradingContainer = styled(Box)({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "flex-start",
-  alignItems: "flex-start",
-  marginTop: "60px",
-  background: "#1A1C22",
-  ".trade-moves": {
-    color: "#A3A3A4",
-    fontFamily: "DM Sans",
-    fontWeight: 400,
-    fontSize: "12px",
-    marginTop: "10px"
-  }
-});
-
 const SwapContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
@@ -383,6 +353,7 @@ const DollarContainer = styled(Box)({
     color: "#E2E3E7"
   }
 });
+
 const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/#earn" },
   { src: "/E1.svg", text: "Trade", link: "/#trade" },
@@ -760,8 +731,8 @@ const Homepage = () => {
           <SectionHeading>
             <h1>Earn Dollars</h1>
             <span>
-              Explore Guides, participate in copy trading and follow
-              financial markets trends to start earning dollars.
+              Explore Guides, participate in copy trading and follow financial
+              markets trends to start earning dollars.
             </span>
           </SectionHeading>
           <MoneyButtonsContainer>
@@ -787,7 +758,11 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton onClick={() => router.push("/workOnline#make-money-trends")}>Start today!</StartButton>
+            <StartButton
+              onClick={() => router.push("/workOnline#make-money-trends")}
+            >
+              Start today
+            </StartButton>
           </Box>
         </MoneySection>
 
@@ -839,8 +814,10 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-             {/* using router.push to route when button is clicked */}
-            <StartButton  onClick={() => router.push("/copytrading/proTraders")} >Get Started</StartButton>
+            {/* using router.push to route when button is clicked */}
+            <StartButton onClick={() => router.push("/copytrading/proTraders")}>
+              Get Started
+            </StartButton>
           </Box>
         </StepsContainer>
 
@@ -861,8 +838,16 @@ const Homepage = () => {
             />
           </Box>
           <h1>
-            Swap <span className="mega-app">Dollars</span>
-            <br />
+            <Container>
+              Swap 
+              <AnimationSection>
+                <AnimatedText>
+                  <div>Dollars</div>
+                  <div>Crypto</div>
+                  <div>Dollars</div>
+                </AnimatedText>
+              </AnimationSection>
+            </Container>
             Hussle free
             <br />
           </h1>
@@ -879,7 +864,9 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton  onClick={() => router.push("/swap")}>Get Started</StartButton>
+            <StartButton onClick={() => router.push("/swap")}>
+              Get Started
+            </StartButton>
           </Box>
         </SwapContainer>
 
@@ -922,6 +909,7 @@ const Homepage = () => {
                 alignItems: "center",
                 gap: "10px"
               }}
+              onClick={() => router.push("/news")}
             >
               Learn more
               <svg
@@ -958,13 +946,14 @@ const Homepage = () => {
             <img src="/homepage2/dollar.png" alt="GetDollars" />
           </Box>
           <h1 style={{ marginTop: "10px" }}>
-            Get <span className="mega-app">Dollars</span> from
+            <span className="mega-app">Dollar</span> Rates at
             <br />
-            Open Market
+            Your Finger Tips
             <br />
           </h1>
           <span className="content">
-            You’re One Step Away from Making your First Dollar with Dollars App
+            Get the latest dollar rates, convert and track your dollars with
+            ease.
           </span>
           <Box
             sx={{
@@ -975,7 +964,9 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton  onClick={() => router.push("/news")}>Get Started</StartButton>
+            <StartButton onClick={() => router.push("/landing/singleProduct")}>
+              Get Started
+            </StartButton>
           </Box>
         </DollarContainer>
 
