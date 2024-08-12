@@ -814,7 +814,6 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            {/* using router.push to route when button is clicked */}
             <StartButton onClick={() => router.push("/copytrading/proTraders")}>
               Get Started
             </StartButton>
