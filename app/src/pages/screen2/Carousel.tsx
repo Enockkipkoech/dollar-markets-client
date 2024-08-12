@@ -10,36 +10,7 @@ import "react-alice-carousel/lib/alice-carousel.css";
 import { CarouselCustomDotsContainer } from "@/styles/pwaHome.styles";
 import { useRouter } from "next/router";
 
-const joinCardData = [
-  {
-    title: "Not another complex crypto exchange! A DIY Money Earning App",
-    imageSource: "/coins.svg",
-    imageAlt: "coins icon",
-    imageHeight: 86,
-    imageWidth: 69
-  },
-  {
-    title: "Multiple Money Making Options to choose from, with less Volatility",
-    imageSource: "/coins.svg",
-    imageAlt: "coins icon",
-    imageHeight: 86,
-    imageWidth: 69
-  },
-  {
-    title: "You’re in Control: Access your funds at any Stage",
-    imageSource: "/coins.svg",
-    imageAlt: "coins icon",
-    imageHeight: 86,
-    imageWidth: 69
-  },
-  {
-    title: "Lean on the Go: Skill Up, Earn Up",
-    imageSource: "/coins.svg",
-    imageAlt: "coins icon",
-    imageHeight: 86,
-    imageWidth: 69
-  }
-];
+
 
 const data = [
   {
@@ -178,13 +149,13 @@ const Carousel = () => {
             disableButtonsControls
             mouseTracking
             onSlideChanged={(event) => {
-              const correctIndex = event.item % joinCardData.length;
+              const correctIndex = event.item % data.length;
               setActiveIndex(correctIndex);
             }}
             ref={carouselRef}
           />
           <CarouselCustomDots
-            itemsCount={joinCardData.length}
+            itemsCount={data.length}
             onDotClick={onDotClick}
             activeIndex={activeIndex}
           />
