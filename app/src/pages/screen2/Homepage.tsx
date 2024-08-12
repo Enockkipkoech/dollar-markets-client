@@ -760,8 +760,8 @@ const Homepage = () => {
           <SectionHeading>
             <h1>Earn Dollars</h1>
             <span>
-              Explore Guides, participate in copy trading and follow
-              financial markets trends to start earning dollars.
+              Explore Guides, participate in copy trading and follow financial
+              markets trends to start earning dollars.
             </span>
           </SectionHeading>
           <MoneyButtonsContainer>
@@ -787,7 +787,11 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton onClick={() => router.push("/workOnline#make-money-trends")}>Start today!</StartButton>
+            <StartButton
+              onClick={() => router.push("/workOnline#make-money-trends")}
+            >
+              Start today
+            </StartButton>
           </Box>
         </MoneySection>
 
@@ -839,8 +843,10 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-             {/* using router.push to route when button is clicked */}
-            <StartButton  onClick={() => router.push("/copytrading/proTraders")} >Get Started</StartButton>
+            {/* using router.push to route when button is clicked */}
+            <StartButton onClick={() => router.push("/copytrading/proTraders")}>
+              Get Started
+            </StartButton>
           </Box>
         </StepsContainer>
 
@@ -879,7 +885,9 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton  onClick={() => router.push("/swap")}>Get Started</StartButton>
+            <StartButton onClick={() => router.push("/swap")}>
+              Get Started
+            </StartButton>
           </Box>
         </SwapContainer>
 
@@ -922,6 +930,7 @@ const Homepage = () => {
                 alignItems: "center",
                 gap: "10px"
               }}
+              onClick={() => router.push("/news")}
             >
               Learn more
               <svg
@@ -958,13 +967,14 @@ const Homepage = () => {
             <img src="/homepage2/dollar.png" alt="GetDollars" />
           </Box>
           <h1 style={{ marginTop: "10px" }}>
-            Get <span className="mega-app">Dollars</span> from
+             <span className="mega-app">Dollar</span> Rates at
             <br />
-            Open Market
+            Your Finger Tips
             <br />
           </h1>
           <span className="content">
-            You’re One Step Away from Making your First Dollar with Dollars App
+            Get the latest dollar rates, convert and track your dollars with
+            ease.
           </span>
           <Box
             sx={{
@@ -975,7 +985,9 @@ const Homepage = () => {
               marginTop: "25px"
             }}
           >
-            <StartButton  onClick={() => router.push("/news")}>Get Started</StartButton>
+            <StartButton onClick={() => router.push("/landing/singleProduct")}>
+              Get Started
+            </StartButton>
           </Box>
         </DollarContainer>
 
