@@ -15,7 +15,7 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      " Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now",
+      "IP2P (Instant Peer-to-Peer) feature allows you to directly trade cryptocurrencies with other users in real-time,providing a convenient and efficient way to buy and sell digital assets.",
     link: "/copytrading/proTraders",
   },
   {
@@ -29,7 +29,7 @@ const data = [
     icon: "/homepage2/social.svg",
     title: "Social Finance",
     content:
-      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now",
+      "Social finance combines financial management with social interaction, allowing users to share strategies, learn from peers and make collaborative financial decisions through digital platforms.",
       link:"#"
   },
   // {
@@ -173,7 +173,7 @@ const CarouselCard = styled(Box)(({}) => ({
   gap: "5px",
   borderRadius: "10px",
   width: "100%",
-  height: "100%",
+  height: "450px",
   alignItems: "flex-start",
   justifyContent: "flex-start",
   textAlign: "start",
