@@ -379,17 +379,17 @@ const moneyButtonData = [
   },
   {
     src: "/Copy.svg",
-    text: "Copy Trading",
+    text: "Masterclasses",
     link: "/copytrading/proTraders"
   },
   {
     src: "/IP2P.svg",
-    text: "iP2P",
-    link: "/instant-pay/ip2p"
+    text: "Bootcamp",
+    link: "/"
   },
   {
     src: "/Save.svg",
-    text: "Save & Earn",
+    text: "Experts",
     link: "#"
   }
 ];
@@ -740,7 +740,7 @@ const Homepage = () => {
               <Box
                 key={index}
                 className="btn"
-                onClick={() => router.push(`${link}`)}
+                // onClick={() => router.push(`${link}`)}
               >
                 <MakeMoneyBtn>
                   <img src={src} alt="" />
@@ -906,7 +906,8 @@ const Homepage = () => {
                 paddingLeft: "20px",
                 display: "flex",
                 alignItems: "center",
-                gap: "10px"
+                gap: "10px",
+                cursor: "pointer"
               }}
               onClick={() => router.push("/news")}
             >

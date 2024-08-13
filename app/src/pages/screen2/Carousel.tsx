@@ -25,7 +25,7 @@ const data = [
     title: "IP2P",
     content:
       "IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty.",
-    link: "/instant-pay/ip2p"
+    link: "/instant-ip2p"
   }
   // {
   //   icon: "/homepage2/copy.svg",
@@ -204,6 +204,7 @@ const CarouselCard = styled(Box)(({}) => ({
     gap: "5px",
     alignItems: "center",
     marginTop: "20px",
-    justifyContent: "center"
+    justifyContent: "center",
+    cursor:"pointer"
   }
 }));
