@@ -60,7 +60,6 @@ const AnimatedText = styled(Box)({
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  // margin:"50px",
   // background: "#121317",
   marginBottom: "50px",
   marginTop: "50px",
