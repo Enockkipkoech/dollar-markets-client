@@ -1,8 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Box, IconButton, Typography } from "@mui/material";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import PauseIcon from "@mui/icons-material/Pause";
-import NewsCollection from "./newsCollection";
+
 
 const AroundWeb = () => {
   const [isPlaying, setIsPlaying] = useState(false);
