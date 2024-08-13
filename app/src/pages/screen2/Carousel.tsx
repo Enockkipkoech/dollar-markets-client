@@ -15,22 +15,23 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      " Copy trading lets you Mirror experienced traders' moves automatically.",
+      " Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now",
     link: "/copytrading/proTraders",
   },
   {
-    icon: "/homepage2/copy.svg",
+    icon: "/homepage2/ip2p.svg",
     title: "IP2P",
     content:
-      "IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty.",
+      "IP2P lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. ",
     link: "/instant-pay",
   },
-  // {
-  //   icon: "/homepage2/copy.svg",
-  //   title: "Copy Trading",
-  //   content:
-  //     "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
-  // },
+  {
+    icon: "/homepage2/social.svg",
+    title: "Social Finance",
+    content:
+      "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now",
+      link:"#"
+  },
   // {
   //   icon: "/homepage2/copy.svg",
   //   title: "Copy Trading",
@@ -94,7 +95,7 @@ const Carousel = () => {
             padding: 0,
             display: "flex",
             flexDirection: "column",
-            marginTop: "30px",
+            // marginTop: "30px",
           }}
         >
           <AliceCarousel
@@ -108,7 +109,7 @@ const Carousel = () => {
                     width: "100%",
                   }}
                 >
-                  <img src={item.icon} alt="icon" />
+                  <img src={item.icon} alt="icon"  />
                 </Box>
                 <span className="title">{item.title}</span>
                 <span className="content">{item.content}</span>
@@ -178,10 +179,7 @@ const CarouselCard = styled(Box)(({}) => ({
   textAlign: "start",
   backgroundColor: "#1A1C22",
   fontFamily: "DM Sans",
-  "& img": {
-    width: "87px",
-    height: "103px",
-  },
+ 
   ".title": {
     color: "#FFFFFF",
     fontSize: "18.59px",
