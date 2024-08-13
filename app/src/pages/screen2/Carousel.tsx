@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from "react";
 import {
   WorkOnlineContainer,
   WorkOnlineWrapper,
-  CarouselContainer
+  CarouselContainer,
 } from "@/styles/workOnline/liveNews-styles";
 import { Box, styled } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
@@ -10,23 +10,21 @@ import "react-alice-carousel/lib/alice-carousel.css";
 import { CarouselCustomDotsContainer } from "@/styles/pwaHome.styles";
 import { useRouter } from "next/router";
 
-
-
 const data = [
   {
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
       " Copy trading lets you Mirror experienced traders' moves automatically.",
-    link: "/copytrading/proTraders"
+    link: "/copytrading/proTraders",
   },
   {
     icon: "/homepage2/copy.svg",
     title: "IP2P",
     content:
       "IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty.",
-    link: "/instant-ip2p"
-  }
+    link: "/instant-pay",
+  },
   // {
   //   icon: "/homepage2/copy.svg",
   //   title: "Copy Trading",
@@ -96,7 +94,7 @@ const Carousel = () => {
             padding: 0,
             display: "flex",
             flexDirection: "column",
-            marginTop: "30px"
+            marginTop: "30px",
           }}
         >
           <AliceCarousel
@@ -107,7 +105,7 @@ const Carousel = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "100%"
+                    width: "100%",
                   }}
                 >
                   <img src={item.icon} alt="icon" />
@@ -140,7 +138,7 @@ const Carousel = () => {
               0: { items: 1 },
               300: { items: 1 },
               375: { items: 1 },
-              400: { items: 1 }
+              400: { items: 1 },
             }}
             disableDotsControls
             infinite
@@ -182,19 +180,19 @@ const CarouselCard = styled(Box)(({}) => ({
   fontFamily: "DM Sans",
   "& img": {
     width: "87px",
-    height: "103px"
+    height: "103px",
   },
   ".title": {
     color: "#FFFFFF",
     fontSize: "18.59px",
     fontWeight: "bold",
-    marginTop: "30px"
+    marginTop: "30px",
   },
   ".content": {
     color: "#BCB0C7",
     fontSize: "14px",
     fontWeight: 400,
-    marginTop: "10px"
+    marginTop: "10px",
   },
   ".learn-more": {
     color: "#D6FC3E",
@@ -205,6 +203,6 @@ const CarouselCard = styled(Box)(({}) => ({
     alignItems: "center",
     marginTop: "20px",
     justifyContent: "center",
-    cursor:"pointer"
-  }
+    cursor: "pointer",
+  },
 }));
