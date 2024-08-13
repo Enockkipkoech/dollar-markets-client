@@ -431,19 +431,19 @@ const stepsData = [
   {
     image: "/homepage2/register.svg",
     title: "Register as a copy trader",
-    content: "Head over to the Copy Trading section and register as a trader",
+    content: "Create an account on DollarsApp, Verify and fund it with the amount you want to invest.",
   },
   {
     image: "/homepage2/follow.svg",
     title: "Follow  & Copy Top Traders",
     content:
-      "Follow & copy top traders to maximize your profits effortlessly today",
+      "Review and choose top traders on DollarsApp that align with your goals, decide how much to invest and automatically copy their trades.",
   },
   {
     image: "/homepage2/win.svg",
     title: "Win & Share with community",
     content:
-      "Follow & copy top traders to maximize your profits effortlessly today",
+      "Track your gains and engage with the DollarsApp community to share insights, discuss strategies and learn from fellow traders.",
   },
 ];
 
@@ -780,7 +780,7 @@ const Homepage = () => {
         <Carousel />
 
         <StepsContainer>
-          <span className="heading">Earn In 3 steps</span>
+          <span className="heading">Earn in 3 Steps with copy trading</span>
 
           {/* map stepsData */}
           {stepsData.map((item, index) => (
