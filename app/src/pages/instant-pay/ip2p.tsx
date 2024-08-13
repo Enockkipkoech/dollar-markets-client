@@ -131,19 +131,17 @@ const Ip2p = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
-        <SwapContainer>
-          {/* <TextContainer> */}
+        {/* <SwapContainer>
             <h1>Buy & Sell <br /><h2>Cryptocurrency</h2></h1>
-          {/* </TextContainer> */}
           <SwapCard>
             <CardWrapper>
             <h1>What is ip2p</h1>
             <p>IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. You can pay with Mpesa, Credit Cards, bank transfers or e-wallets This platform offers fast, safe transactions using a peer-to-peer model.</p>
             </CardWrapper>
           </SwapCard>
-        </SwapContainer>
+        </SwapContainer> */}
         <Ip2pContainer>
-          {/* <h1>IP2P</h1> */}
+          <h1>IP2P</h1>
           <Box
             sx={{
               display: "flex",
