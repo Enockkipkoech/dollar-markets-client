@@ -56,10 +56,9 @@ const AnimatedText = styled(Box)({
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  // background: "#121317",
   marginBottom: "50px",
-  marginTop: "50px",
-  // padding: "10px 10px 30px 10px",
+  marginTop: "30px",
+  padding: "0 10px",
   h1: {
     fontFamily: "DM Sans, sans-serif",
     fontWeight: 700,
@@ -98,9 +97,8 @@ const PoweredText = styled(Box)({
 const CircleButtonsContainer = styled(Box)({
   display: "flex",
   gap: "8px",
-  justifyContent: "space-around",
+  justifyContent: "space-between",
   marginTop: "50px",
-  // cursor: "pointer",
 
   "& p": {
     fontFamily: "DM Sans",
@@ -151,7 +149,7 @@ const TapToView = styled(Button)({
 const MoneySection = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  marginTop: "60px",
+  marginTop: "30px"
 });
 
 const SectionHeading = styled(Box)({
@@ -159,7 +157,7 @@ const SectionHeading = styled(Box)({
   flexDirection: "column",
   justifyContent: "",
   alignItems: "flex-start",
-  padding: "0 20px",
+  // padding: "0 20px",
   "& h1": {
     fontFamily: "DM Sans",
     fontWeight: 700,
@@ -261,7 +259,7 @@ const TurnTradeContainer = styled(Box)({
   flexDirection: "column",
   justifyContent: "flex-start",
   alignItems: "flex-start",
-  marginTop: "60px",
+  marginTop: "40px",
   padding: "5px 20px",
   ".trade-moves": {
     color: "#A3A3A4",
@@ -302,7 +300,7 @@ const StepsContainer = styled(Box)({
   flexDirection: "column",
   justifyContent: "flex-start",
   alignItems: "flex-start",
-  marginTop: "60px",
+  marginTop: "50px",
   gap: "20px",
   ".heading": {
     width: "100%",
@@ -750,7 +748,7 @@ const Homepage = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "25px",
+              marginTop: "50px"
             }}
           >
             <StartButton
@@ -780,12 +778,10 @@ const Homepage = () => {
         <Carousel />
 
         <StepsContainer>
-          <span className="heading">Earn in 3 Steps with copy trading</span>
-
-          {/* map stepsData */}
+          <span className="heading">Earn In 3 steps</span>
           {stepsData.map((item, index) => (
             <Box
-              sx={{ display: "flex", alignItems: "center", gap: "20px" }}
+              sx={{ display: "flex", alignItems: "center", gap: "20px", paddingTop: "1rem" }}
               key={index}
             >
               <div>
@@ -822,10 +818,11 @@ const Homepage = () => {
               alignItems: "center",
               width: "100%",
               justifyContent: "center",
+              padding: "1.7rem 0"
             }}
           >
             <Image
-              src="/homepage2/swap.png"
+              src="/Swap.svg"
               alt="swap"
               width={248}
               height={124}
@@ -890,21 +887,20 @@ const Homepage = () => {
               justifyContent: "space-between",
               alignItems: "center",
               marginTop: "20px",
+              gap: "1rem"
             }}
           >
             <Typography
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "17.3px",
+                fontSize: "15px",
                 fontWeight: "600",
                 color: "#D6FC3E",
-                paddingLeft: "20px",
+                // paddingLeft: "20px",
                 display: "flex",
                 alignItems: "center",
-                gap: "10px",
-                cursor: "pointer"
+                gap: "1px",
               }}
-              onClick={() => router.push("/news")}
             >
               Learn more
               <svg

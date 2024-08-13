@@ -49,7 +49,6 @@ const Transfer = () => {
   };
 
   const handleSubmitPush = (amount: string) => {
-    console.log("Push amount submitted:", amount);
     setIsPushModalOpen(false);
     setWalletAddress("");
     setIsQRModalOpen(true);

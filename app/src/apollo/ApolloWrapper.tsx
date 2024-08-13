@@ -8,10 +8,10 @@ export const ApolloWrapper = ({ children }: { children: React.ReactNode }) => {
 
   console.log("Window Type: ", typeof window);
   if (typeof window === "undefined") {
-    console.log("server -> ApolloWrapper: ", token);
+    // console.log("server -> ApolloWrapper: ", token);
   } else {
     token = localStorage.getItem("token") || "";
-    console.log("client -> ApolloWrapper: ", token);
+    // console.log("client -> ApolloWrapper: ", token);
   }
 
   const client = useApollo(token || "");
