@@ -12,6 +12,8 @@ import {
 import Image from "next/image";
 import QRCodeComponent from "@/pages/wallet/QRCodeComponent";
 import MoneyPushedModal from "./moneyPushedModal";
+import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
+import { useQuery } from "@apollo/client";
 
 interface PushPaymentQRProps {
   walletAddress: string;
@@ -67,8 +69,18 @@ const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
     setSelectedTab(newValue);
   };
 
+  const {
+    loading: currentUserLoading,
+    refetch: refetchCurrentUser,
+    data: currentUserData,
+  } = useQuery(GET_CURRENT_USER_QUERY, {
+    variables: {},
+  });
+
+  const pkAddress = currentUserData?.currentUser?.pkAddress || "";
+
   const handleCopy = () => {
-    navigator.clipboard.writeText(walletAddress);
+    navigator.clipboard.writeText(pkAddress);
     alert("Address copied to clipboard!");
   };
 
@@ -264,7 +276,7 @@ const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
                   fontSize: "12px",
                 }}
               >
-                {walletAddress.substring(0, 10) + "..." + walletAddress.slice(-4)}
+                {pkAddress.substring(0, 6) + "..." + pkAddress.slice(-4)}
               </Typography>
               <Button onClick={handleCopy} sx={{ minWidth: "auto", padding: 0 }}>
                 <Image width={20} height={20} src="/GC.svg" alt="Copy" />
