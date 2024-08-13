@@ -46,24 +46,26 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   ] = useMutation(UPDATE_USER_QUERY);
 
   useEffect(() => {
-    setUser(currentUser);
-
-    if (!currentUser?.photo.includes("avatar")) {
-      const val = Number(currentUser ? currentUser.photo : "1");
-      if (val === 1) {
-        setAvatar(Avatar1);
-      } else if (val === 2) {
-        setAvatar(Avatar2);
-      } else if (val === 3) {
-        setAvatar(Avatar3);
-      } else if (val === 4) {
-        setAvatar(Avatar4);
-      } else if (val === 5) {
-        setAvatar(Avatar5);
+    if (currentUser) {
+      setUser(currentUser);
+  
+      if (currentUser.photo && !currentUser.photo.includes("avatar")) {
+        const val = Number(currentUser.photo);
+        if (val === 1) {
+          setAvatar(Avatar1);
+        } else if (val === 2) {
+          setAvatar(Avatar2);
+        } else if (val === 3) {
+          setAvatar(Avatar3);
+        } else if (val === 4) {
+          setAvatar(Avatar4);
+        } else if (val === 5) {
+          setAvatar(Avatar5);
+        }
+        setSelectedAvatar(`${val}`);
+      } else {
+        setSelectedAvatar("1");
       }
-      setSelectedAvatar(`${val}`);
-    } else {
-      setSelectedAvatar("1");
     }
   }, [currentUser]);
 
@@ -97,7 +99,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   const handleAvatarSelect = (avatar: any) => {
     const val = extractNumberFromAvatarString(avatar.src);
-    console.log("Avatar selected", `Avatar${val}`);
     setSelectedAvatar(1);
 
     if (val === 1) {

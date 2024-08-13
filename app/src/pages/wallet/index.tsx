@@ -39,7 +39,7 @@ const Wallets = () => {
   return (
     <DefaultLayout pageTitle="Wallet">
       <AuthRequireWrapper>
-        <Box sx={{ width: "100%" }}>
+        <Box sx={{ width: "100%",  mb: 4 }}>
           <Tabs
             value={value}
             onChange={handleChange}

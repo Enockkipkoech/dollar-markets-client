@@ -78,12 +78,6 @@ const CryptoWallet = () => {
       onClick: () => router.push("/wallet/paymentQR"),
     },
     {
-      title: "Swap",
-      icon: Swap,
-      link: "",
-      onClick: () => handleOpenModal("swap", "Swap"),
-    },
-    {
       title: "Buy",
       icon: Buy,
       link: "",
@@ -111,7 +105,7 @@ const CryptoWallet = () => {
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
 
-  const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
 
   const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
@@ -197,7 +191,7 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "********" : formattedNumber(Number(balance))}{" "}
+                {hideAmounts ? "******" : formattedNumber(Number(balance))}{" "}
                 USD
               </span>
             </ItemsRow>
@@ -249,35 +243,7 @@ const CryptoWallet = () => {
     handleCloseModal();
   };
 
-  const handleSwapSubmit = async (
-    tokenIn: string,
-    tokenOut: string,
-    amountIn: string
-  ) => {
-    try {
-      console.log("Submitting swap with", { tokenIn, tokenOut, amountIn });
-
-      const { data } = await swapTokens({
-        variables: {
-          data: {
-            tokenIn,
-            tokenOut,
-            amountIn,
-          },
-        },
-      });
-
-      if (data && data.swapTokens) {
-        console.log("Swap result:", data.swapTokens);
-      } else {
-        console.error("No data returned from the swapTokens mutation.");
-      }
-    } catch (error) {
-      console.error("Error swapping tokens:", error);
-    }
-
-    handleCloseModal();
-  };
+ 
 
   return (
     <>
@@ -503,21 +469,6 @@ const CryptoWallet = () => {
           ]}
         />
       )}
-      {/* {isSwapModalOpen && (
-        <SwapModal
-          isOpen={isSwapModalOpen}
-          onClose={handleCloseModal}
-          onSubmit={handleSwapSubmit}
-          modalTitle={modalTitle}
-          Amount={figure}
-          setAmount={setFigure}
-          assetOptions={[
-            { value: "USDT", label: "USDT" },
-            { value: "USDC", label: "USDC" },
-            { value: "BNB", label: "BNB" },
-          ]}
-        />
-      )} */}
     </>
   );
 };
