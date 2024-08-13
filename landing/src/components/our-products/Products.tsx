@@ -181,9 +181,10 @@ const Products = () => {
               />
               <h1>Dollar Swap</h1>
               <p>
-                Instantly swap assets peer-to-peer with real-time, secure and
-                efficient transactions. Experience seamless, decentralized
-                trading today.
+                Swap in DollarsApp allows users to instantly exchange dollars
+                and digital assets peer to peer. It offers secure, real-time
+                transactions for efficient trading. Users can directly swap
+                assets with each other on the platform.
               </p>
             </Grid2>
             <br />
@@ -197,12 +198,9 @@ const Products = () => {
               />
               <h1>ip2p</h1>
               <p>
-                IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies
-                directly with others in real-time. Transactions are executed
-                instantly, without waiting for the counterparty. You can pay
-                with Mpesa, Credit Cards, bank transfers or e-wallets. This
-                platform offers fast, safe transactions using a peer-to-peer
-                model .
+                IP2P (Instant Peer-to-Peer) feature allows you to directly trade
+                cryptocurrencies with other users in real-time,providing a
+                convenient and efficient way to buy and sell digital assets.
               </p>
             </Grid2>
             <br />
