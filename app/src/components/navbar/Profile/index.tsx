@@ -48,7 +48,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   useEffect(() => {
     setUser(currentUser);
 
-    if (!currentUser?.photo.includes("avatar")) {
+    if (currentUser?.photo && !currentUser?.photo.includes("avatar")) {
       const val = Number(currentUser ? currentUser.photo : "1");
       if (val === 1) {
         setAvatar(Avatar1);
