@@ -16,6 +16,7 @@ const ProductsContainer = styled(Box)({
   position: "relative",
   flexDirection: "column",
   padding: "15% 0",
+  backgroundColor: "#131316",
 });
 
 const ProductsWrapper = styled(Box)({
@@ -167,7 +168,7 @@ const Products = () => {
               <h1>Dollar Wallet</h1>
               <p>
                 Manage multiple currencies in one place. Access your crypto,
-                Dollar and local currency wallets tailored to your country -
+                Dollar and local currency wallets tailored to your country.
               </p>
             </Grid2>
             <br />
@@ -180,8 +181,9 @@ const Products = () => {
               />
               <h1>Dollar Swap</h1>
               <p>
-                Manage multiple currencies in one place. Access your crypto,
-                Dollar and local currency wallets tailored to your country -
+                Instantly swap assets peer-to-peer with real-time, secure and
+                efficient transactions. Experience seamless, decentralized
+                trading today.
               </p>
             </Grid2>
             <br />
@@ -200,7 +202,7 @@ const Products = () => {
                 instantly, without waiting for the counterparty. You can pay
                 with Mpesa, Credit Cards, bank transfers or e-wallets. This
                 platform offers fast, safe transactions using a peer-to-peer
-                model.
+                model .
               </p>
             </Grid2>
             <br />

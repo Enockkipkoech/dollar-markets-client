@@ -42,7 +42,7 @@ const Footer = forwardRef((props, ref) => {
             <h2>About</h2>
           </Link>
           <Link href="/about-us">
-            <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+            <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
         <FooterGrid>
@@ -50,15 +50,15 @@ const Footer = forwardRef((props, ref) => {
           <h2>Support</h2>
           </Link>
           <Link href="https://api.whatsapp.com/send?phone=254103828407">
-          <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
         <FooterGrid>
           <Link href="/our-products">
           <h2>Our Products</h2>
           </Link>
-          <Link href="https://app.dollarapp.me/gmc/select">
-          <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+          <Link href="/our-products">
+          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
       </FooterPages>
