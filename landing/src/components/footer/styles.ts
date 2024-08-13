@@ -57,7 +57,9 @@ export const FooterGrid = styled(Box)(() => ({
   display: "flex",
   width: "100%",
   height: "auto",
-  justifyContent: "space-between",
+  // justifyContent: "space-between",
+  alignItems: "center",
+  gap: "8px",
 }));
 
 export const FooterRights = styled(Box)(() => ({
@@ -72,7 +74,7 @@ display: "flex",
 width: "100%",
 height: "auto",
 alignItems: "flex-start",
-gap:"30px",
+gap:"25px",
 marginTop: "20px",
 }));
 
