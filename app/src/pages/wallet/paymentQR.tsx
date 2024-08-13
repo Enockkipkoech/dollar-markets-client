@@ -39,13 +39,14 @@ const PaymentQR = () => {
   });
 
   const pkAddress = currentUserData?.currentUser?.pkAddress || "";
+  console.log(pkAddress);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(pkAddress);
     alert("Address copied to clipboard!");
   };
 
-  const [selectAsset, setAsset] = useState("0x55d398326f99059ff775485246999027b3197955");
+  const [selectAsset, setAsset] = useState("");
 
   const handleAssetChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     console.log(event.target.value);
