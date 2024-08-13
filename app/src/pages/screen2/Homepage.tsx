@@ -56,7 +56,6 @@ const AnimatedText = styled(Box)({
 const HomepageContainer = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  // margin:"50px",
   // background: "#121317",
   marginBottom: "50px",
   marginTop: "50px",
@@ -375,19 +374,19 @@ const moneyButtonData = [
   },
   {
     src: "/Copy.svg",
-    text: "Copy Trading",
-    link: "/copytrading/proTraders",
+    text: "Masterclasses",
+    link: "/copytrading/proTraders"
   },
   {
     src: "/IP2P.svg",
-    text: "iP2P",
-    link: "/instant-pay",
+    text: "Bootcamp",
+    link: "/"
   },
   {
     src: "/Save.svg",
-    text: "Save & Earn",
-    link: "#",
-  },
+    text: "Experts",
+    link: "#"
+  }
 ];
 
 const CarouselData = [
@@ -736,7 +735,7 @@ const Homepage = () => {
               <Box
                 key={index}
                 className="btn"
-                onClick={() => router.push(`${link}`)}
+                // onClick={() => router.push(`${link}`)}
               >
                 <MakeMoneyBtn>
                   <img src={src} alt="" />
@@ -903,6 +902,7 @@ const Homepage = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: "10px",
+                cursor: "pointer"
               }}
               onClick={() => router.push("/news")}
             >
