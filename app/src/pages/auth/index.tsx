@@ -77,7 +77,6 @@ function AuthUser() {
 
   const validatePhoneNumber = (number: string) => {
     const normalizedNumber = normalizePhoneNumber(number);
-    console.log("Normalized Number: ", normalizedNumber);
     return "";
   };
 

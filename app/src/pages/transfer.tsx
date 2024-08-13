@@ -1,12 +1,12 @@
-import Transfer from "@/components/transferComponent/transfer";
 import React from "react";
+import Transfer from "@/components/transferComponent/transfer";
 
 const transfer = () => {
   return (
     <>
-      <Transfer />;
+      <Transfer />
     </>
-  );
+  )
 };
 
 export default transfer;
