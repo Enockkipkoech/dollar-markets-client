@@ -31,57 +31,88 @@ interface NewsItem {
 
 const newsData: NewsItem[] = [
   {
-    icon: "https://www.the-star.co.ke/publication/custom/static/logo.png",
-    title: "The Star",
-    time: "27 June 2024",
-    text: "US lauds Ruto for withdrawing Finance Bill, pledging dialogue",
-    author: "BRIAN ORUTA",
-    link: "https://www.the-star.co.ke/news/2024-06-27-us-lauds-ruto-for-withdrawing-finance-bill-pledging-dialogue/",
+    icon: "https://d3iuzwoiyg9qa8.cloudfront.net/version5/images/small-header-logo.svg",
+    title: "Coin Gabbar",
+    time: "15-Jul-2024",
+    text: "TapSwap Secrets",
+    author: "Sakshi Jain",
+    link: "https://www.coingabbar.com/en/crypto-blogs-details/tapswap-daily-codes-tips-to-get-ahead-in-tap-to-earn-game",
     image:
-      "https://lh3.googleusercontent.com/vOMWulc68TPNqtV0R8qlCGxxhR4NBmf-F6sSlcY0tsSgMugVaZD6_TaYUDEjmpgR8nGoQnAK-OLphFBp245fc1pRlIPOq1002gq0P1KlCg=s586",
+      "https://d3iuzwoiyg9qa8.cloudfront.net/webadmin/storage/public/posts/July2024/S2Li3V8cnT28xgj9HRPmRVwl5ZkuH9WXlbEc9azi.webp",
   },
   {
-    icon: "https://www.the-star.co.ke/publication/custom/static/logo.png",
-    title: "The Star",
-    time: "27 June 2024",
-    text: "Why Ruto's humbling shows power of African youth",
-    author: "BBC News",
-    link: "https://www.the-star.co.ke/news/2024-06-27-why-rutos-humbling-shows-power-of-african-youth/",
+    icon: "https://d3iuzwoiyg9qa8.cloudfront.net/version5/images/small-header-logo.svg",
+    title: "Coin Gabbar",
+    time: "7-Jul-2024",
+    text: "Unlock Hamster Kombat's Daily Combo & Cipher",
+    author: "Sakshi Jain",
+    link: "https://www.coingabbar.com/en/crypto-blogs-details/unlock-hamster-kombats-daily-combo-and-cipher",
     image:
-      "https://lh3.googleusercontent.com/vJrCOA2qYDh_FM1mV0O5iY5ZrxVF7KT3KZPkHteFTwfsMEQtPLP6qLlHxPGOGXnXT5PZ9N1albnPHYb3nJsKDy_UXQ3_oreeLcHdz3vtqg=s645",
+      "https://d3iuzwoiyg9qa8.cloudfront.net/webadmin/storage/public/posts/July2024/tDIUDN84Hr9vx8WTb332OSQoZP5hgc5tZ08QzVv7.webp",
   },
   {
-    icon: "https://creativekigen.com/wp-content/uploads/2023/08/Creative-Kigen-Website-Logo-2024-01.png",
-    title: "CREATIVE K",
-    time: "",
-    text: "25 Best Online Business Ideas in Kenya For 2024",
-    author: "CREATIVE K",
-    link: "https://creativekigen.com/25-best-online-business-ideas-in-kenya/",
+    icon: "https://www.bankrate.com/2023/07/26183126/popular-investment-trends-right-now.jpeg?auto=webp&optimize=high&crop=16:9&width=912",
+    title: "Bankrate",
+    time: "July 14, 2024",
+    text: "5 popular investment trends for the second half of 2024",
+    author: "Giovanny Moreano",
+    link: "https://www.bankrate.com/investing/investing-trends-right-now/",
     image:
-      "https://creativekigen.com/wp-content/uploads/2021/12/Online-Business-Ideas-in-Kenya17.jpg",
+      "https://www.bankrate.com/2023/07/26183126/popular-investment-trends-right-now.jpeg?auto=webp&optimize=high&crop=16:9&width=912",
   },
+  {
+    icon: "https://cdn.shopify.com/s/files/1/0070/7032/files/how_20to_20make_20money_20online_20for_20beginners.png?v=1722517555",
+    title: "Shopify",
+    time: "August 1, 2024",
+    text: "How To Make Money Online for Beginners: 28 Easy Ideas (2024)",
+    author: "Dayna Winter",
+    link: "https://www.shopify.com/blog/make-money-online-for-beginners",
+    image:
+      "https://cdn.shopify.com/s/files/1/0070/7032/files/how_20to_20make_20money_20online_20for_20beginners.png?v=1722517555",
+  },
+  {
+    icon: "https://d26oc3sg82pgk3.cloudfront.net/files/media/edit/image/46329/article_full%401x.png",
+    title: "BackStage",
+    time: "July 31, 2024",
+    text: "How to Go Viral + Earn Money With Facebook Reels",
+    author: "Diep Tran",
+    link: "https://www.backstage.com/magazine/article/facebook-reels-how-to-get-paid-74792/",
+    image:
+      "https://d26oc3sg82pgk3.cloudfront.net/files/media/edit/image/46329/article_full%401x.png",
+  },
+  {
+    icon: "https://cimg.co/p/2/crypto-news-logo-full.svg",
+    title: "CryptoNews",
+    time: "August 6, 2024",
+    text: "10 Ways to Make Money with Cryptocurrency in 2024",
+    author: "Alan Draper",
+    link: "https://cryptonews.com/cryptocurrency/how-to-make-money-with-cryptocurrency/",
+    image:
+      "https://cimg.co/news/88912/223485/make-money-with-cryptocurrency.jpg",
+  },
+
 ];
 
 const blogsData: NewsItem[] = [
   {
-    icon: "https://centwarrior.com/wp-content/uploads/2023/10/Cent-Warrior-Logo-06.png",
-    title: "CENT WARRIOR",
-    time: "",
-    text: "How to Make 10k in 3 Months (16 Foolproof Ideas!)",
-    author: "Centworrior",
-    link: "https://centwarrior.com/how-to-make-10k-in-3-months/",
+    icon: "https://cimg.co/p/2/crypto-news-logo-full.svg",
+    title: "CryptoNews",
+    time: "August 6, 2024",
+    text: "10 Ways to Make Money with Cryptocurrency in 2024",
+    author: "Alan Draper",
+    link: "https://cryptonews.com/cryptocurrency/how-to-make-money-with-cryptocurrency/",
     image:
-      "https://centwarrior.com/wp-content/uploads/2024/01/how-to-make-10k-in-3-months.jpg",
+      "https://cimg.co/news/88912/223485/make-money-with-cryptocurrency.jpg",
   },
   {
-    icon: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg",
-    title: "Tuko",
-    time: "November 15, 2023",
-    text: "Kenyan Man Becomes Millionaire ...",
-    author: "Japhet Ruto",
-    link: "https://www.tuko.co.ke/business-economy/528045-kenyan-man-millionaire-investing-k-sh-300-bitcoin/",
+    icon: "https://influencermarketinghub.com/wp-content/uploads/2022/02/Logo_IMH.svg",
+    title: "Influencer Marketing Hub",
+    time: "July 31st, 2024",
+    text: "8 Best Courses to Learn How to Make Money Online",
+    author: "Influencer Marketing Hub",
+    link: "https://influencermarketinghub.com/courses-how-to-make-money/",
     image:
-      "https://netstorage-tuko.akamaized.net/images/c8d154abe3ab27bf.jpg?imwidth=720",
+      "https://influencermarketinghub.com/wp-content/uploads/2024/07/banner_68_1720697785.webp",
   },
 ];
 

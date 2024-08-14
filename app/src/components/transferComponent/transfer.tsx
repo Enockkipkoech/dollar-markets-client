@@ -2,13 +2,14 @@ import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import React, { useState } from "react";
 import Send from "../../../public/explorer/send.svg";
+import cd from "../../../public/explorer/cd.svg";
+import ld from "../../../public/explorer/ld.svg";
+import pd from "../../../public/explorer/pd.svg";
 import Deposit from "../../../public/explorer/deposit.svg";
-import Receive from "../../../public/Receive.svg";
-import WithDraw from "../../../public/explorer/withdraw.svg";
-import { useRouter } from "next/router";
-import SendModal from "@/pages/wallet/sendModal";
-import WIthdrawFiatModal from "@/pages/wallet/withdrawFiatModal";
+import Claim from "../../../public/explorer/claim.svg";
+import PushModal from "../modals/PushModal";
 import DefaultLayout from "../layouts";
+import PushPaymentQR from "../modals/PushPaymentQR"; 
 
 interface ExploreProps {
   title: string;
@@ -16,48 +17,65 @@ interface ExploreProps {
   link: string;
 }
 
+interface Transaction {
+  id: number;
+  type: string;
+  amount: number;
+  status: string;
+}
+
 const Transfer = () => {
-  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPushModalOpen, setIsPushModalOpen] = useState(false);
+  const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [walletAddress, setWalletAddress] = useState("");
 
   const theme = useTheme();
-  const router = useRouter();
 
   const handleOpenModal = (title: string) => {
-    if (title === "Withdraw") {
-      setIsWithdrawModalOpen(true);
-    } else {
-      setModalTitle(title);
-      setIsModalOpen(true);
+    if (title === "Push") {
+      setModalTitle("Details");
+      setIsPushModalOpen(true);
     }
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false);
+    setIsPushModalOpen(false);
+  };
+
+  const handleCloseQRModal = () => {
+    setIsQRModalOpen(false);
+  };
+
+  const handleSubmitPush = (amount: string) => {
+    setIsPushModalOpen(false);
+    setWalletAddress("");
+    setIsQRModalOpen(true);
   };
 
   const Menu: ExploreProps[] = [
     {
-      title: "Top Up",
-      icon: Deposit,
-      link: "",
-    },
-    {
-      title: "Send",
+      title: "Push",
       icon: Send,
       link: "",
     },
     {
-      title: "Receive",
-      icon: Receive,
+      title: "Pull",
+      icon: Deposit,
       link: "",
     },
     {
-      title: "Withdraw",
-      icon: WithDraw,
+      title: "Claim",
+      icon: Claim,
       link: "",
     },
+  ];
+
+  const transactions: Transaction[] = [
+    { id: 1, type: "Push", amount: 31.54, status: "Completed" },
+    { id: 2, type: "Claim", amount: 31.54, status: "Completed" },
+    { id: 3, type: "Pull", amount: 54.55, status: "Completed" },
   ];
 
   return (
@@ -71,6 +89,9 @@ const Transfer = () => {
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
+            height: "100dvh",
+            transition: "filter 0.3s ease",
+            filter: isPushModalOpen || isQRModalOpen ? "blur(3px)" : "none",
           }}
         >
           <Box
@@ -79,7 +100,7 @@ const Transfer = () => {
               flexDirection: "column",
               gap: "1rem",
               paddingTop: "4rem",
-              paddingLeft: "4px"
+              paddingLeft: "4px",
             }}
           >
             <Typography
@@ -102,13 +123,13 @@ const Transfer = () => {
                 fontSize: "14px",
               }}
             >
-              &#x22;Top up, receive and withdraw money across borders seamlessly
-              with just a click!&#x22;
+              "Top up, send, receive, and withdraw money across borders
+              seamlessly with just a click!"
             </Typography>
           </Box>
           <Grid
             container
-            spacing={1}
+            spacing={2}
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -119,19 +140,16 @@ const Transfer = () => {
             {Menu.map((item, index) => (
               <Grid
                 item
-                xs={3}
+                xs={5}
                 key={index}
                 sx={{
                   display: "flex",
                   justifyContent: "center",
+                  gap: "18px",
                 }}
                 onClick={() => {
-                  if (item.title === "Send") {
-                    handleOpenModal(item.title); // Opens the Send modal
-                  } else if (item.title === "Withdraw") {
-                    setIsWithdrawModalOpen(true); // Opens the Withdraw modal
-                  } else {
-                    router.push(item.link); // Navigates to the link for other menu items
+                  if (item.title === "Push") {
+                    handleOpenModal(item.title); 
                   }
                 }}
               >
@@ -142,9 +160,9 @@ const Transfer = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     background: theme.palette.cardBg.main,
-                    height: "80px",
-                    borderRadius: "5px",
-                    boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
+                    height: "107px",
+                    borderRadius: "10px",
+                    boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
                     width: "100%",
                     margin: "auto",
                     gap: "5px",
@@ -171,32 +189,168 @@ const Transfer = () => {
               </Grid>
             ))}
           </Grid>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+            }}
+          >
+            <Typography
+              variant="h5"
+              align="left"
+              gutterBottom
+              sx={{
+                fontFamily: "DM Sans, Montserrat",
+                fontWeight: 600,
+                fontSize: "18px",
+              }}
+            >
+              My Transactions
+            </Typography>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr 1fr 1fr",
+                gap: "0.5rem",
+                padding: "1rem",
+                borderRadius: "10px",
+                boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  color: "#6C757D",
+                }}
+              >
+                ID
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  color: "#6C757D",
+                }}
+              >
+                Type
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  color: "#6C757D",
+                }}
+              >
+                Amount (USD)
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontWeight: 400,
+                  fontSize: "14px",
+                  color: "#6C757D",
+                }}
+              >
+                Status
+              </Typography>
+            </Box>
+            {transactions.map((transaction) => (
+              <Box
+                key={transaction.id}
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr 1fr 1fr",
+                  gap: "0.5rem",
+                  padding: "1rem",
+                  borderRadius: "10px",
+                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans, Montserrat",
+                    fontWeight: 400,
+                    fontSize: "14px",
+                    color: "#6C757D",
+                  }}
+                >
+                  {transaction.id}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontWeight: 500,
+                    fontSize: "12px",
+                    color: "#FFF",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                  }}
+                >
+                  {transaction.type}
+                  <Image
+                    src={
+                      transaction.type === "Push"
+                        ? pd
+                        : transaction.type === "Claim"
+                        ? cd
+                        : ld
+                    }
+                    width={8}
+                    height={7}
+                    alt={transaction.type}
+                  />
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans, Montserrat",
+                    fontWeight: 400,
+                    fontSize: "10px",
+                    color: "#575B66",
+                  }}
+                >
+                  {transaction.amount}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontWeight: 400,
+                    fontSize: "10px",
+                    color: "#00B67A",
+                    border: "0.5px solid #00D25B",
+                    textAlign: "center",
+                    borderRadius: "4px",
+                    padding: "4px 10px",
+                  }}
+                >
+                  {transaction.status}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
         </Box>
       </DefaultLayout>
 
-      {/* <SendModal
-      isOpen={isModalOpen}
-      onClose={handleCloseModal}
-      onSubmit={handleSend}
-      modalTitle={modalTitle}
-      number={number}
-      setNumber={setNumber}
-      Amount={Amount}
-      setAmount={setAmount}
-      ButtonTitle="Send"
-      cancelText="Cancel"
-    /> */}
+      <PushModal
+        isOpen={isPushModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleSubmitPush}
+        modalTitle={modalTitle}
+        amount={amount}
+        setAmount={setAmount}
+        buttonTitle="Submit"
+        cancelText="Cancel"
+      />
 
-      {/* <WIthdrawFiatModal
-      isOpen={isWithdrawModalOpen}
-      onClose={() => setIsWithdrawModalOpen(false)}
-      onSubmit={handleWithdraw}
-      modalTitle="Withdraw"
-      amount={withdrawAmount}
-      setAmount={setWithdrawAmount}
-      ButtonTitle="Withdraw"
-      cancelText="Cancel"
-    /> */}
+     
+      {isQRModalOpen && (
+        <PushPaymentQR walletAddress={walletAddress} onClose={handleCloseQRModal} />
+      )}
     </>
   );
 };

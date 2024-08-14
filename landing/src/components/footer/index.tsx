@@ -42,7 +42,7 @@ const Footer = forwardRef((props, ref) => {
             <h2>About</h2>
           </Link>
           <Link href="/about-us">
-            <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+            <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
         <FooterGrid>
@@ -50,34 +50,34 @@ const Footer = forwardRef((props, ref) => {
           <h2>Support</h2>
           </Link>
           <Link href="https://api.whatsapp.com/send?phone=254103828407">
-          <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
         <FooterGrid>
-          <Link href="https://app.dollarapp.me/gmc/select">
+          <Link href="/our-products">
           <h2>Our Products</h2>
           </Link>
-          <Link href="https://app.dollarapp.me/gmc/select">
-          <Image src="/RA.svg" alt="arrow" width={9.33} height={9.55} />
+          <Link href="/our-products">
+          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
       </FooterPages>
       <Box className="socials">
-        <Link href="https://x.com/dollarapp260">
+        <Link href="https://x.com/dollars_App">
         <IconButton>
           <Box className="socials__icons">
             <img src="/twitter.svg" alt="twitter" />
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://t.me/+9cETVWMPMHc5OGI0">
+        <Link href="https://t.me/ngenilabs">
         <IconButton>
           <Box className="socials__icons">
             <img src="/telegram.svg" alt="twitter" />
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://api.whatsapp.com/send?phone=254103828407">
+        <Link href="https://api.whatsapp.com/send?phone=254792284449">
         <IconButton>
           <Box className="socials__icons">
             <img src="/whatsapp.svg" alt="twitter" />

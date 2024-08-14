@@ -48,7 +48,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   useEffect(() => {
     setUser(currentUser);
 
-    if (!currentUser?.photo.includes("avatar")) {
+    if (currentUser?.photo && !currentUser?.photo.includes("avatar")) {
       const val = Number(currentUser ? currentUser.photo : "1");
       if (val === 1) {
         setAvatar(Avatar1);
@@ -61,9 +61,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
       } else if (val === 5) {
         setAvatar(Avatar5);
       }
-      setSelectedAvatar(`${val}`);
-    } else {
-      setSelectedAvatar("1");
     }
   }, [currentUser]);
 
@@ -97,7 +94,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   const handleAvatarSelect = (avatar: any) => {
     const val = extractNumberFromAvatarString(avatar.src);
-    console.log("Avatar selected", `Avatar${val}`);
     setSelectedAvatar(1);
 
     if (val === 1) {

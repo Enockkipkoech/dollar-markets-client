@@ -540,13 +540,14 @@ const TableContent: React.FC<TableContentProps> = ({
             color="primary"
             onClick={handleSubscribe}
             sx={{
+              width: "95%",
               padding: "10px 20px",
               backgroundColor: theme.palette.secondary.main,
               color: theme.palette.inputBackground.default,
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
-              textDecoration: "uppercase",
+              textDecoration: "none",
             }}
           >
             Subscribe to see more

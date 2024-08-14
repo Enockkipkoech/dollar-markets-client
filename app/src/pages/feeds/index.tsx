@@ -2,8 +2,6 @@ import DefaultLayout from "@/components/layouts";
 import TraderNews from "@/components/sapp/TraderNews";
 import {
   JoinCardContainer,
-  NewsContainer,
-  NewsWrapper,
 } from "@/styles/news-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";

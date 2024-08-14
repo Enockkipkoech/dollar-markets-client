@@ -35,21 +35,8 @@ const Navbar = () => {
       }}
     >
       <LaunchComponent />
-      {/* <SharedNavWrapper>
-        <NavbarLogo>
-          <img src="/logo1.svg" alt="logo" />
-        </NavbarLogo>
-        <Box sx={{ display: "flex", flexDirection: "row" }}>
-          <IconButton>
-            <SearchOutlinedIcon sx={{ color: "#fff", fontSize: "24px" }} />
-          </IconButton>
-          <IconButton onClick={toggleDrawer}>
-            <MenuIcon sx={{ color: "#fff", fontSize: "24px" }} />
-          </IconButton>
-        </Box>
-      </SharedNavWrapper> */}
-
-      <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
+      
+      {/* <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
         <Toolbar
           sx={{ justifyContent: "flex-end", backgroundColor: "#212126" }}
         >
@@ -127,7 +114,7 @@ const Navbar = () => {
             </Link>
           </List>
         </Box>
-      </Drawer>
+      </Drawer> */}
     </NavbarComponent>
   );
 };

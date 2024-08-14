@@ -58,7 +58,7 @@ export default function Home() {
   useEffect(() => {
     getCountryCountryCode()
       .then((data) => {
-        console.log("User IP: -> ", data);
+        // console.log("User IP: -> ", data);
         setCountryInfo(data);
       })
       .catch((error) => {

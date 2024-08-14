@@ -81,7 +81,7 @@ const CryptoWallet = () => {
       title: "Swap",
       icon: Swap,
       link: "",
-      onClick: () => handleOpenModal("swap", "Swap"),
+      onClick: () => handleOpenModal("swap", "Swap Crypto"),
     },
     {
       title: "Buy",
@@ -111,7 +111,7 @@ const CryptoWallet = () => {
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
 
-  const [swapTokens] = useMutation(SWAP_TOKEN_INPUT);
+
 
   const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
@@ -197,7 +197,7 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "********" : formattedNumber(Number(balance))}{" "}
+                {hideAmounts ? "******" : formattedNumber(Number(balance))}{" "}
                 USD
               </span>
             </ItemsRow>
@@ -249,35 +249,7 @@ const CryptoWallet = () => {
     handleCloseModal();
   };
 
-  const handleSwapSubmit = async (
-    tokenIn: string,
-    tokenOut: string,
-    amountIn: string
-  ) => {
-    try {
-      console.log("Submitting swap with", { tokenIn, tokenOut, amountIn });
-
-      const { data } = await swapTokens({
-        variables: {
-          data: {
-            tokenIn,
-            tokenOut,
-            amountIn,
-          },
-        },
-      });
-
-      if (data && data.swapTokens) {
-        console.log("Swap result:", data.swapTokens);
-      } else {
-        console.error("No data returned from the swapTokens mutation.");
-      }
-    } catch (error) {
-      console.error("Error swapping tokens:", error);
-    }
-
-    handleCloseModal();
-  };
+ 
 
   return (
     <>
@@ -507,10 +479,13 @@ const CryptoWallet = () => {
         <SwapModal
           isOpen={isSwapModalOpen}
           onClose={handleCloseModal}
-          onSubmit={handleSwapSubmit}
-          modalTitle={modalTitle}
+          onSubmit={handleSend}
           Amount={figure}
           setAmount={setFigure}
+          modalTitle={modalTitle}
+          ButtonTitle="Swap"
+          cancelText="Cancel"
+          selectAssetTitle="Select Asset"
           assetOptions={[
             { value: "USDT", label: "USDT" },
             { value: "USDC", label: "USDC" },
