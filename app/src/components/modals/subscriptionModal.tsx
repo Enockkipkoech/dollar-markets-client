@@ -122,7 +122,7 @@ const SubscriptionModal: React.FC<SelectModalProps> = ({
           >
             <Box
               sx={{ display: "flex", gap: 2, alignItems: "center" }}
-              onClick={() => router.push("/card")}
+              // onClick={() => router.push("/card")}
             >
               <Box>
                 <Image src="/card.svg" width={53} height={21} alt="" />
