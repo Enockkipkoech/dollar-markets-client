@@ -351,7 +351,7 @@ const NewsFeed = () => {
         <Box>
           <GiftCard
             title="Invite Your Friends"
-            subtitle="Get $20 gift box"
+            subtitle="Get 10% in sign up bonuses when your referrals start copy trading"
             buttonText="Invite"
             imageUrl="/explore/prize.png"
             imageAlt="Prize Image"
