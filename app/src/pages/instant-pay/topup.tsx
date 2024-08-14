@@ -130,7 +130,7 @@ const Topup = () => {
 
   //check if payment methods include mpesa
   const hasMpesa = paymentMethods?.some((method) =>
-    method.name.toLowerCase().includes("m-pesa")
+    method.name.toLowerCase().includes("card")
   );
 
   //create transaction query
@@ -199,7 +199,7 @@ const Topup = () => {
           orderAmount: depositAmount,
           unitPrice: SingleAd?.ad?.price,
           quantity: String(Number(depositAmount) / Number(SingleAd?.ad?.price)),
-          paymentMethod: hasMpesa ? "Mpesa" : "Card",
+          paymentMethod: selectedPaymentMethod,
           paymentUrl: res.data.createTransaction.transaction.paymentUrl,
         });
       } else {
@@ -228,6 +228,7 @@ const Topup = () => {
 
   const handlePaymentChange = (paymentMethod: any) => {
     setSelectedPaymentMethod(paymentMethod);
+    // setPaymentMethodName(paymentMethod.name);
     setIsSelectModalOpen(false);
   };
 
