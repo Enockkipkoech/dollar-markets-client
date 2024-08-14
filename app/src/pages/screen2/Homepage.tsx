@@ -723,7 +723,6 @@ const Homepage = () => {
         <TurnTradeContainer id="trade">
           <h1>
             Trade <span className="mega-app">Dollars</span>
-           
           </h1>
 
           <span className="trade-moves">

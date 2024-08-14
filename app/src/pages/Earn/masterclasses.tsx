@@ -1,15 +1,16 @@
+import GiftCard from "@/components/growMoney/giftCardComponent";
 import DefaultLayout from "@/components/layouts";
 import { InviteCard } from "@/styles/guides/events-styles";
 import {
   GuideContainer,
   GuidesFlex,
   GuideWrapper,
-  MentorsButton
+  MentorsButton,
 } from "@/styles/guides/guides-styles";
 import {
   MasterclassCard,
   MasterClassColumn,
-  TopicsCard
+  TopicsCard,
 } from "@/styles/guides/masterclass-styles";
 import { Box } from "@mui/material";
 import Image from "next/image";
@@ -24,7 +25,7 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Blockchain",
       date: "1.5-3 Hours of Learning",
-      link: "https://alison.com/course/a-cryptocurrency-masterclass"
+      link: "https://alison.com/course/a-cryptocurrency-masterclass",
     },
     {
       image:
@@ -33,7 +34,7 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Wordpress",
       date: "4-5 Hours of Learning",
-      link: "https://alison.com/course/wordpress-masterclass-create-your-website-for-free-with-no-coding-skills#l-main-pub"
+      link: "https://alison.com/course/wordpress-masterclass-create-your-website-for-free-with-no-coding-skills#l-main-pub",
     },
     {
       image:
@@ -42,7 +43,7 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Make Money",
       date: "1.5-3 Hours of Learning",
-      link: "https://alison.com/course/how-to-make-money-online-reselling-free-items"
+      link: "https://alison.com/course/how-to-make-money-online-reselling-free-items",
     },
     {
       image:
@@ -51,7 +52,7 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Digital Marketing",
       date: "2.0 Hours of Learning",
-      link: "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-digital-marketing"
+      link: "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-digital-marketing",
     },
     {
       image:
@@ -60,7 +61,7 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Digital Marketing",
       date: "2 Hours of Learning",
-      link: "https://www.simplilearn.com/free-digital-marketing-basics-course-skillup"
+      link: "https://www.simplilearn.com/free-digital-marketing-basics-course-skillup",
     },
     {
       image:
@@ -69,8 +70,8 @@ const MasterClasses = () => {
       amount: "Free",
       topic: "Virtual Assistant",
       date: "1.5-3 Hours of Learning",
-      link: "https://alison.com/course/working-as-a-virtual-assistant"
-    }
+      link: "https://alison.com/course/working-as-a-virtual-assistant",
+    },
   ];
 
   return (
@@ -83,7 +84,7 @@ const MasterClasses = () => {
               color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: "400",
-              textAlign: "flex-start"
+              textAlign: "flex-start",
             }}
           >
             Masterclasses
@@ -113,15 +114,15 @@ const MasterClasses = () => {
               </GuidesFlex>
             </MasterclassCard>
           ))}
-          <InviteCard>
-            <span className="friendstxt">Invite your friends</span>
-            <span className="gifttxt">Get $20 gift box</span>
-            <MentorsButton
-              sx={{ width: "72px", height: "32px", borderRadius: "5px" }}
-            >
-              <span className="text">Invite</span>
-            </MentorsButton>
-          </InviteCard>
+          <Box>
+            <GiftCard
+              title="Invite Your Friends"
+              subtitle="Get 10% in sign up bonuses on your referrals"
+              buttonText="Invite"
+              imageUrl="/Prize.svg"
+              imageAlt="Prize Image"
+            />
+          </Box>
           {masterCalssData.slice(1).map((item, index) => (
             <MasterclassCard key={index}>
               <Box sx={{ display: "flex", alignItems: "center", gap: "15px" }}>
