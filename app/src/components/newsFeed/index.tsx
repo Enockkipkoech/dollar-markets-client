@@ -194,7 +194,7 @@ const NewsFeed = () => {
         </JoinCardContainer>
         <h4>Upcoming Token Listings</h4>
         <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 400 }} aria-label="product table">
+          <Table sx={{ minWidth: 360 }} aria-label="product table">
             <TableHead>
               <TableRow>
                 <TableCell
