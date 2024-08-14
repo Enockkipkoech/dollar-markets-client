@@ -431,7 +431,7 @@ const Detailed = () => {
           </Box>
         ))}
       </Box>
-      <Box sx={{ marginBottom: "2rem" }}>
+      {/* <Box sx={{ marginBottom: "2rem" }}>
         <CompeCard sx={{ padding: "30px 20px" }}>
           <Box
             sx={{
@@ -456,7 +456,7 @@ const Detailed = () => {
             <Image src="/Prize.svg" height={100} width={70} alt="" />
           </Box>
         </CompeCard>
-      </Box>
+      </Box> */}
     </Box>
   );
 };

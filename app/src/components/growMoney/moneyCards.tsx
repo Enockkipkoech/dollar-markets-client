@@ -258,7 +258,7 @@ const MoneyCards = () => {
               color: "#FFFFFF",
             }}
           >
-            <span style={{ fontWeight: "700" }}>Trading:</span> The process of
+            <span style={{ fontWeight: "700" }}>Trading: </span> The process of
             Growing your Dollar balance through strategic buying, selling or
             copying trades in cryptocurrencies, forex and commodities to
             generate profits.
@@ -299,7 +299,7 @@ const MoneyCards = () => {
                   borderRadius: "2px",
                   color: "#000",
                   padding: "1px 3px",
-                  display: "flex", 
+                  display: "flex",
                   justifyContent: "flex-end",
                 }}
               >
@@ -319,20 +319,21 @@ const MoneyCards = () => {
               <Image src="/Wallet.svg" height={24} width={24} alt="" />
             </IconWrapper>
             <TextWrapper>
-            <span
+              <span
                 style={{
                   fontSize: "8px",
                   background: "#D6FC3E",
                   borderRadius: "2px",
                   color: "#000",
                   padding: "1px 3px",
-                  display: "flex", 
+                  display: "flex",
                   justifyContent: "flex-end",
                 }}
               >
                 Coming soon
               </span>{" "}
-              Social Finance</TextWrapper>
+              Social Finance
+            </TextWrapper>
           </MoneyBox>
         </MoneyBoxCards>
         <Box sx={{ marginY: 3 }}>
@@ -418,6 +419,19 @@ const MoneyCards = () => {
             }}
           >
             Think Social media, but for making money! Join now
+            <span
+              style={{
+                fontSize: "8px",
+                background: "#D6FC3E",
+                borderRadius: "2px",
+                color: "#000",
+                padding: "1px 3px",
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              Coming soon
+            </span>{" "}
           </Typography>
         </Box>
         <TraderNews cards={cards} />

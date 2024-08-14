@@ -153,7 +153,7 @@ const ProTraders = () => {
     } else if (tradesError) {
       console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData);
+      console.log("Fetched trades data:", tradesData.shillers);
     }
   }, [tradesLoading, tradesError, tradesData]);
 
@@ -430,7 +430,7 @@ const ProTraders = () => {
                               display: "flex",
                               fontWeight: 700,
                               fontSize: "12px",
-                              padding: "2px 3px",
+                              padding: "2px",
                               color: "#28A470",
                               fontFamily: "DM Sans",
                               alignItems: "flex-end",
@@ -447,7 +447,7 @@ const ProTraders = () => {
                           fontSize: "16px",
                           color: "#28A470",
                           fontFamily: "DM Sans",
-                          alignItems: "flex-start",
+                          padding: "0 2px"
                         }}
                       >
                         <GraphValues>
@@ -459,6 +459,7 @@ const ProTraders = () => {
                             fontWeight: 700,
                             fontSize: "12px",
                             fontFamily: "DM Sans",
+                            padding: "0",
                           }}
                         >
                           {formattedNumber(Number(trader.pnlLoss! || 0))}

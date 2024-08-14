@@ -10,7 +10,7 @@ import {
   NewsText,
   NewsTitle,
   NewsWrapper,
-  ProConatiner
+  ProConatiner,
 } from "@/styles/news-styles";
 import Image from "next/image";
 import {
@@ -23,7 +23,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Typography
+  Typography,
 } from "@mui/material";
 import { useQuery } from "@apollo/client";
 import { GET_LATEST_NEWS } from "@/queries/news";
@@ -50,8 +50,8 @@ const newsData: NewsProps[] = [
     category: "Usdc",
     time: "Jun 12, 2024",
     text: "How To Be Successful: Essential Tips for Success in Life",
-    link: "https://www.shopify.com/blog/how-to-become-successful"
-  }
+    link: "https://www.shopify.com/blog/how-to-become-successful",
+  },
 ];
 const products = [
   {
@@ -59,22 +59,24 @@ const products = [
     date: "Coming Soon",
     imageSrc: "https://airdrops.io/wp-content/uploads/2022/08/Pontem-logo.jpg",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://claim.liquidswap.com/"
+    link: "https://claim.liquidswap.com/",
   },
   {
     token: "Hamster Kombat",
     date: "Coming Soon",
-    imageSrc: "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
+    imageSrc:
+      "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown."
+    link: "https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown.",
   },
   {
     token: "Pixelverse",
     date: "Launched",
-    imageSrc: "https://cdn.prod.website-files.com/65ddc95690adaad78f8add57/65e0a2093a737eb60f509231_Group%204.webp",
+    imageSrc:
+      "https://cdn.prod.website-files.com/65ddc95690adaad78f8add57/65e0a2093a737eb60f509231_Group%204.webp",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://airdrops.io/pixelverse/"
-  }
+    link: "https://airdrops.io/pixelverse/",
+  },
 ];
 const NewsFeed = () => {
   const { data, refetch, loading, error } = useQuery(GET_LATEST_NEWS);
@@ -82,18 +84,18 @@ const NewsFeed = () => {
   return (
     <NewsContainer>
       <NewsWrapper>
-      <Typography
+        <Typography
           sx={{
             fontFamily: "DM Sans",
             fontSize: "2rem",
             fontWeight: "600",
-            marginTop: "2rem"
+            marginTop: "2rem",
           }}
         >
           {" "}
           <span
             style={{
-              color: "#D6FC3E"
+              color: "#D6FC3E",
             }}
           >
             Learn
@@ -101,7 +103,7 @@ const NewsFeed = () => {
           from the{" "}
           <span
             style={{
-              color: "#D6FC3E"
+              color: "#D6FC3E",
             }}
           >
             Best
@@ -122,7 +124,7 @@ const NewsFeed = () => {
             display: "flex",
             // gap: "10px",
             alignItems: "center",
-            marginTop: "1.5rem"
+            marginTop: "1.5rem",
           }}
         >
           <Typography
@@ -130,19 +132,17 @@ const NewsFeed = () => {
               fontFamily: "DM Sans",
               fontSize: "1rem",
               fontWeight: "600",
-             width:"max-content",
+              width: "max-content",
             }}
           >
             <span
               style={{
-                color: "#D6FC3E"
+                color: "#D6FC3E",
               }}
             >
               Airdrops
             </span>
-            <br /> Sign Up bonuses{" "}
-          {/* <br/> */}
-          & More
+            <br /> Sign Up bonuses {/* <br/> */}& More
           </Typography>
           <Box>
             <Image src="/explore/gift.png" height={100} width={150} alt="" />
@@ -170,7 +170,7 @@ const NewsFeed = () => {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 color: "#575B66",
-                gap: "10px"
+                gap: "10px",
               }}
             >
               <span className="author">By Dollars App Team · 23h</span>
@@ -184,7 +184,7 @@ const NewsFeed = () => {
                   borderRadius: "43px",
                   fontFamily: "DM Sans",
                   fontSize: "12px",
-                  fontWeight: 400
+                  fontWeight: 400,
                 }}
               >
                 Article
@@ -199,7 +199,7 @@ const NewsFeed = () => {
               alignItems: "flex-start",
               flexDirection: "column",
               gap: "5px",
-              backgroundImage: "url(/umbrella.svg)"
+              backgroundImage: "url(/umbrella.svg)",
             }}
           >
             <span className="title">Join Our Airdrops Program & Earn $$</span>
@@ -210,7 +210,7 @@ const NewsFeed = () => {
                 justifyContent: "center",
                 background: "#212126",
                 padding: "4px 12px",
-                borderRadius: "38px"
+                borderRadius: "38px",
               }}
             >
               <span className="time">
@@ -233,7 +233,7 @@ const NewsFeed = () => {
                     fontSize: "10px",
                     fontFamily: "DM Sans",
                     fontWeight: "400",
-                    padding: "0 18px"
+                    padding: "0 18px",
                   }}
                 >
                   Token
@@ -245,7 +245,7 @@ const NewsFeed = () => {
                     fontSize: "10px",
                     fontFamily: "DM Sans",
                     fontWeight: "400",
-                    padding: "8px"
+                    padding: "8px",
                   }}
                 >
                   Launch Date
@@ -257,7 +257,7 @@ const NewsFeed = () => {
                     fontSize: "10px",
                     fontFamily: "DM Sans",
                     fontWeight: "400",
-                    padding: "8px"
+                    padding: "8px",
                   }}
                 >
                   Purchase Methods
@@ -273,7 +273,7 @@ const NewsFeed = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: "5px",
-                      padding: "0 18px"
+                      padding: "0 18px",
                     }}
                   >
                     <Image
@@ -289,7 +289,7 @@ const NewsFeed = () => {
                         color: "#FFFFFF",
                         fontSize: "12px",
                         fontFamily: "DM Sans",
-                        fontWeight: "500"
+                        fontWeight: "500",
                       }}
                     >
                       {product.token}
@@ -301,7 +301,7 @@ const NewsFeed = () => {
                         color: "#575B66",
                         fontSize: "12px",
                         fontFamily: "DM Sans",
-                        fontWeight: "500"
+                        fontWeight: "500",
                       }}
                     >
                       {product.date}
@@ -312,7 +312,7 @@ const NewsFeed = () => {
                       borderBottom: "none",
                       display: "flex",
                       alignItems: "center",
-                      gap: "5px"
+                      gap: "5px",
                     }}
                   >
                     <Box
@@ -333,23 +333,23 @@ const NewsFeed = () => {
                           style={{
                             borderRadius: "50%",
                             position: "absolute",
-                            left: `${idx * 10}px`
+                            left: `${idx * 10}px`,
                           }}
                         />
                       ))}
                     </Box>
-                    <Link href={product.link} target="_blank" >
-                    <Typography
-                      sx={{
-                        color: "#575B66",
-                        fontSize: "10px",
-                        fontFamily: "DM Sans",
-                        fontWeight: "400",
-                        textDecoration: "underline"
-                      }}
-                    >
-                      Explore
-                    </Typography>
+                    <Link href={product.link} target="_blank">
+                      <Typography
+                        sx={{
+                          color: "#575B66",
+                          fontSize: "10px",
+                          fontFamily: "DM Sans",
+                          fontWeight: "400",
+                          textDecoration: "underline",
+                        }}
+                      >
+                        Explore
+                      </Typography>
                     </Link>
                   </TableCell>
                 </TableRow>
@@ -360,9 +360,9 @@ const NewsFeed = () => {
         <Box>
           <GiftCard
             title="Invite Your Friends"
-            subtitle="Get $20 gift box"
+            subtitle="Get 10% in sign up bonuses when your referrals start copy trading"
             buttonText="Invite"
-            imageUrl="/explore/prize.png"
+            imageUrl="/Prize.svg"
             imageAlt="Prize Image"
           />
         </Box>
@@ -376,7 +376,7 @@ const NewsFeed = () => {
               display: "flex",
               flexDirection: "column",
               borderRadius: "8px",
-              padding: "10px 9px"
+              padding: "10px 9px",
             }}
           >
             <Box
@@ -391,7 +391,7 @@ const NewsFeed = () => {
                 backgroundColor: "#D6FC3E",
                 color: "#131316",
                 fontSize: "12.8px",
-                fontWeigth: 700
+                fontWeigth: 700,
               }}
             >
               PRO
@@ -403,7 +403,7 @@ const NewsFeed = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "10px"
+                gap: "10px",
               }}
             >
               <span className="partner">
