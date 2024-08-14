@@ -202,7 +202,7 @@ const MoneyCards = () => {
   const handleCopyTradingClick = () => {
     const hasSeenModal = localStorage.getItem("hasSeenCopyTradingModal");
     if (hasSeenModal) {
-      router.push("/copytrading/proTraders");
+      router.push("/copytrade");
     } else {
       setModalOpen(true);
     }
@@ -213,7 +213,6 @@ const MoneyCards = () => {
     localStorage.setItem("hasSeenCopyTradingModal", "true");
   };
 
-  //recreate the coinsCard array with the new data including the rates
   const newCoinsCard = coinsCard.map((coin) => {
     const {
       data: cryptoRates,
@@ -233,9 +232,9 @@ const MoneyCards = () => {
     useEffect(() => {
       const intervalId = setInterval(() => {
         refetchCryptoRates();
-      }, 1000 * 60 * 60); // Refetch every 1 hr
+      }, 1000 * 60 * 60); 
 
-      return () => clearInterval(intervalId); // Cleanup interval on component unmount
+      return () => clearInterval(intervalId); 
     }, [refetchCryptoRates]);
 
     return {
@@ -433,6 +432,19 @@ const MoneyCards = () => {
             }}
           >
             Think Social media, but for making money! Join now
+            <span
+              style={{
+                fontSize: "8px",
+                background: "#D6FC3E",
+                borderRadius: "2px",
+                color: "#000",
+                padding: "1px 3px",
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              Coming soon
+            </span>{" "}
           </Typography>
         </Box>
         <TraderNews cards={cards} />
