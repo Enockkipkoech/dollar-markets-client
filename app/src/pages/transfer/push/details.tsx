@@ -61,7 +61,7 @@ const PushPayDetailsPage = () => {
   };
 
   return (
-    <DefaultLayout pageTitle="PushPay">
+    <DefaultLayout pageTitle="Transfer Push |  Details">
       <AuthRequireWrapper>
         <Box sx={{ width: "100%", height: "100vh" }}>
           <Box

@@ -169,15 +169,8 @@ const PushPayPage = () => {
     setMethod(defaultmethod?.value || "");
   }, [wallet]);
 
-  const cryptoData = [
-    { code: "BTC", label: "BTC", image: "/BTC.png" },
-    { code: "ETH", label: "ETH", image: "/ETH.svg" },
-    { code: "BNB", label: "BNB", image: "/BNB.svg" },
-    { code: "SOL", label: "SOL", image: "/SOL.svg" },
-  ];
-
   return (
-    <DefaultLayout pageTitle="Wallet">
+    <DefaultLayout pageTitle="Transfer | Push">
       <AuthRequireWrapper>
         <Box sx={{ width: "100%", height: "100vh" }}>
           <Box
@@ -414,8 +407,8 @@ const PushPayPage = () => {
                     const selectedToken = e.target.value as string;
                     setToken(selectedToken);
                     setSelectedToken(
-                      cryptoData.find((crypto) => crypto.code === selectedToken)
-                        ?.image || ""
+                      tokens.find((crypto) => crypto.address === selectedToken)
+                        ?.symbol || ""
                     );
                   }}
                   sx={tokenSelectStyle}
