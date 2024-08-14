@@ -3,7 +3,7 @@ import {
   SubRow,
   SubscriptionContainer,
   SubscriptionWrapper,
-  TextContainer
+  TextContainer,
 } from "@/styles/subscriptionStyles";
 import { Box, CircularProgress } from "@mui/material";
 import SubscriptionModal from "../modals/subscriptionModal";
@@ -21,7 +21,6 @@ const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
   const token = Cookies.get("token");
   const decoded: any = token ? jwtDecode(token) : null;
   const phone = decoded?.phone;
@@ -33,33 +32,41 @@ const Subscription = () => {
   };
 
   const handlePayment = async (paymentMethod: string) => {
-    setSelectedPaymentMethod(paymentMethod);
     setIsModalOpen(false);
     setIsLoading(true);
 
     try {
       const response = await paymentData({
         variables: {
-          data: { payment_method: paymentMethod, phone: String(phone) }
-        }
+          data: { payment_method: paymentMethod, phone: String(phone) },
+        },
       });
 
-      if (response.data.subscribeToPlan.status === "success") {
+      const { status, msg, token } = response.data.subscribeToPlan;
+
+      if (status === "success") {
+        if (paymentMethod === "card") {
+          toast.success(msg, { duration: 5000 });
+          setIsLoading(false);
+          return router.push(token);
+        }
+
         toast.success("Wait for Mpesa pop up then enter your pin", {
-          duration: 5000
+          duration: 5000,
         });
 
-        // Simulating a delay to represent pending status, if needed
+        // Delay for Mpesa processing
         setTimeout(() => {
           setIsLoading(false);
-          setShowSuccessMessage(true); // Show success message
-          // Router push is delayed to allow the user to see the success message
+          setShowSuccessMessage(true);
+
+          // Additional delay to show the success message
           setTimeout(() => {
             router.push("/landing/singleProduct");
           }, 3000);
         }, 15000);
-      } else if (response.data.subscribeToPlan.status !== "success") {
-        toast.error(response.data.subscribeToPlan.msg);
+      } else {
+        toast.error(msg);
         setIsLoading(false);
       }
     } catch (error) {
@@ -86,7 +93,7 @@ const Subscription = () => {
               <Box
                 sx={{
                   display: "flex",
-                  gap: "10px"
+                  gap: "10px",
                 }}
               >
                 <span className="dollar-cut">$9.99</span>
@@ -114,7 +121,7 @@ const Subscription = () => {
                 color: "#131316",
                 fontWeight: "500",
                 marginTop: "20px",
-                cursor: "pointer"
+                cursor: "pointer",
               }}
             >
               {isLoading ? (
