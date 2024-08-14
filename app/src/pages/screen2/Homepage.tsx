@@ -753,7 +753,7 @@ const Homepage = () => {
             }}
           >
             <StartButton
-              onClick={() => router.push("/workOnline#make-money-trends")}
+              onClick={() => router.push("/earn")}
             >
               Start today
             </StartButton>
