@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from "react";
 import {
   WorkOnlineContainer,
   WorkOnlineWrapper,
-  CarouselContainer,
+  CarouselContainer
 } from "@/styles/workOnline/liveNews-styles";
 import { Box, styled } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
@@ -15,8 +15,9 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      "IP2P (Instant Peer-to-Peer) feature allows you to directly trade cryptocurrencies with other users in real-time,providing a convenient and efficient way to buy and sell digital assets.",
+      "Copy trading  enables users to automatically execute trades based on the actions of high-performing traders. By selecting and following successful traders, users can have trades replicated in their own accounts.",
     link: "/copytrading/proTraders",
+    linkContent: "Learn More"
   },
   {
     icon: "/homepage2/ip2p.svg",
@@ -24,14 +25,16 @@ const data = [
     content:
       "IP2P lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. ",
     link: "/instant-pay",
+    linkContent: "Learn More"
   },
   {
     icon: "/homepage2/social.svg",
     title: "Social Finance",
     content:
       "Social finance combines financial management with social interaction, allowing users to share strategies, learn from peers and make collaborative financial decisions through digital platforms.",
-      link:"#"
-  },
+    link: "#",
+    linkContent: "Coming Soon"
+  }
   // {
   //   icon: "/homepage2/copy.svg",
   //   title: "Copy Trading",
@@ -94,7 +97,7 @@ const Carousel = () => {
             margin: 0,
             padding: 0,
             display: "flex",
-            flexDirection: "column",
+            flexDirection: "column"
             // marginTop: "30px",
           }}
         >
@@ -106,10 +109,10 @@ const Carousel = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "100%",
+                    width: "100%"
                   }}
                 >
-                  <img src={item.icon} alt="icon"  />
+                  <img src={item.icon} alt="icon" />
                 </Box>
                 <span className="title">{item.title}</span>
                 <span className="content">{item.content}</span>
@@ -118,7 +121,7 @@ const Carousel = () => {
                   className="learn-more"
                   onClick={() => router.push(`${item.link}`)}
                 >
-                  Learn More
+                  {item.linkContent}
                   <svg
                     width="16"
                     height="16"
@@ -139,7 +142,7 @@ const Carousel = () => {
               0: { items: 1 },
               300: { items: 1 },
               375: { items: 1 },
-              400: { items: 1 },
+              400: { items: 1 }
             }}
             disableDotsControls
             infinite
@@ -179,18 +182,18 @@ const CarouselCard = styled(Box)(({}) => ({
   textAlign: "start",
   backgroundColor: "#1A1C22",
   fontFamily: "DM Sans",
- 
+
   ".title": {
     color: "#FFFFFF",
     fontSize: "18.59px",
     fontWeight: "bold",
-    marginTop: "30px",
+    marginTop: "30px"
   },
   ".content": {
     color: "#BCB0C7",
     fontSize: "14px",
     fontWeight: 400,
-    marginTop: "10px",
+    marginTop: "10px"
   },
   ".learn-more": {
     color: "#D6FC3E",
@@ -201,6 +204,6 @@ const CarouselCard = styled(Box)(({}) => ({
     alignItems: "center",
     marginTop: "20px",
     justifyContent: "center",
-    cursor: "pointer",
-  },
+    cursor: "pointer"
+  }
 }));

@@ -2,7 +2,7 @@ import React from "react";
 import { Box, styled } from "@mui/material";
 import { FlexRowItems } from "@/styles/account-styles";
 import StarIcon from "@mui/icons-material/Star";
-import { resourcesData } from "../workOnline/guides";
+import { resourcesData } from "../Earn/guides";
 import { Container } from "@/components/mmcCard/CommonCard";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import {
