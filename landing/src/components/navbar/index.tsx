@@ -35,8 +35,7 @@ const Navbar = () => {
       }}
     >
       <LaunchComponent />
-     
-
+      
       {/* <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
         <Toolbar
           sx={{ justifyContent: "flex-end", backgroundColor: "#212126" }}
