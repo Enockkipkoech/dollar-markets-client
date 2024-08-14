@@ -69,8 +69,9 @@ const TransactionsTable = ({
         return "/up.svg";
       case "Withdraw":
         return "/withdraw.svg";
-      case "Send":
+      case "Transfer":
         return "/snd.svg";
+
 
       default:
         return "/up.svg";

@@ -82,43 +82,72 @@ const NewsFeed = () => {
   return (
     <NewsContainer>
       <NewsWrapper>
-        <NewsTitle>Dollars App Deals</NewsTitle>
-        <JoinCardContainer
+      <Typography
           sx={{
-            background: "inherit",
-            gap: "40px",
-            justifyContent: "flex-start"
+            fontFamily: "DM Sans",
+            fontSize: "2rem",
+            fontWeight: "600",
+            marginTop: "2rem"
           }}
         >
-          <Image src="/cube2.svg" alt="umbrella" width={125} height={176} />
-          <Box>
-            <span className="title">
-              Get Rewarded
-              <br />
-              for using
-              <br />
-              Dollars App
-            </span>
-            {/* <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "#212126",
-                color: "#575B66",
-                padding: "3px 8px",
-                borderRadius: "43px",
-                fontFamily: "DM Sans",
-                fontSize: "12px",
-                fontWeight: 400,
-                marginTop: "10px",
-                cursor: "pointer"
+          {" "}
+          <span
+            style={{
+              color: "#D6FC3E"
+            }}
+          >
+            Learn
+          </span>{" "}
+          from the{" "}
+          <span
+            style={{
+              color: "#D6FC3E"
+            }}
+          >
+            Best
+          </span>{" "}
+          <br />
+          and Start Earning
+        </Typography>
+        <Typography sx={{ fontFamily: "DM Sans" }}>
+          Your wealth creation journey starts by <br /> enrolling in Dollars App
+          Masterclasses with <br /> others in real-time, using Mpesa, cards, or{" "}
+          <br /> bank transfers
+        </Typography>
+        <Box
+          sx={{
+            background: "#212126",
+            borderRadius: "10px",
+            padding: "30px 20px",
+            display: "flex",
+            // gap: "10px",
+            alignItems: "center",
+            marginTop: "1.5rem"
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: "DM Sans",
+              fontSize: "1rem",
+              fontWeight: "600",
+             width:"max-content",
+            }}
+          >
+            <span
+              style={{
+                color: "#D6FC3E"
               }}
             >
-              Coming Soon
-            </Box> */}
+              Airdrops
+            </span>
+            <br /> Sign Up bonuses{" "}
+          {/* <br/> */}
+          & More
+          </Typography>
+          <Box>
+            <Image src="/explore/gift.png" height={100} width={150} alt="" />
           </Box>
-        </JoinCardContainer>
+        </Box>
         {newsData.slice(0, 1).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
@@ -333,7 +362,7 @@ const NewsFeed = () => {
             title="Invite Your Friends"
             subtitle="Get $20 gift box"
             buttonText="Invite"
-            imageUrl="/Prize.png"
+            imageUrl="/explore/prize.png"
             imageAlt="Prize Image"
           />
         </Box>
