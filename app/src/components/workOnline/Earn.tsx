@@ -5,26 +5,29 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 
 function Earn() {
-  const earndata=[
+  const earndata = [
     {
-      icon:"/homepage2/copy.svg",
-      title:"Guides",
-      content:"Discover step-by-step strategies to boost your income and achieve financial goals.",
-      link:"/Earn/guides",  
+      icon: "/homepage2/copy.svg",
+      title: "Guides",
+      content:
+        "Discover step-by-step strategies to boost your income and achieve financial goals.",
+      link: "/Earn/guides"
     },
     {
-      icon:"/homepage2/copy.svg",
-      title:"Masterclasses",
-      content:"Learn from experts and acquire valuable skills to maximize your earning potential.",
-      link:"/Earn/msaterclasses",
+      icon: "/homepage2/copy.svg",
+      title: "Masterclasses",
+      content:
+        "Learn from experts and acquire valuable skills to maximize your earning potential.",
+      link: "/Earn/masterclasses"
     },
     {
-      icon:"/homepage2/copy.svg",
-      title:"Blogs",
-      content:"Explore innovative money-making ideas and expert tips for financial success.",
-      link:"/Earn/Blogs",
+      icon: "/homepage2/copy.svg",
+      title: "Blogs",
+      content:
+        "Explore innovative money-making ideas and expert tips for financial success.",
+      link: "/Earn/Blogs"
     }
-  ]
+  ];
   const router = useRouter();
   return (
     <DefaultLayout>
@@ -137,8 +140,8 @@ function Earn() {
           Make smarter decisions like the world's top investors, track your
           journey to success with Delta
         </Typography>
-        {earndata.slice(0,2).map((data,index)=>(
-            <Box
+        {earndata.slice(0, 2).map((data, index) => (
+          <Box
             key={index}
             sx={{
               background: "#212126",
@@ -182,6 +185,7 @@ function Earn() {
                 fontWeight: 600,
                 fontFamily: "DM Sans"
               }}
+              onClick={() => router.push(data.link)}
             >
               Get Started
               <svg
@@ -196,7 +200,7 @@ function Earn() {
             </span>
           </Box>
         ))}
-      
+
         <Box
           sx={{
             display: "flex",
@@ -212,8 +216,8 @@ function Earn() {
             height={335}
           />
         </Box>
-        {earndata.slice(2).map((data,index)=>(
-            <Box
+        {earndata.slice(2).map((data, index) => (
+          <Box
             key={index}
             sx={{
               background: "#212126",
