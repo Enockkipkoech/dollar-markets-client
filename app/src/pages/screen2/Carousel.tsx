@@ -15,23 +15,23 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      "Copy trading  enables users to automatically execute trades based on the actions of high-performing traders. By selecting and following successful traders, users can have trades replicated in their own accounts.",
+      "Follow top performers and replicate their success. Choose expert traders, set your investment, and automatically copy their moves. ",
     link: "/copytrading/proTraders",
-    linkContent: "Learn More"
+    linkContent: "Start Copying Now"
   },
   {
     icon: "/homepage2/ip2p.svg",
-    title: "IP2P",
+    title: "iP2P (Instant Peer-to-Peer)",
     content:
-      "IP2P lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. ",
+      "Trade crypto directly with others, instantly. Use Mpesa, cards, bank transfers, or e-wallets for fast, safe, and simple transactions. ",
     link: "/instant-pay",
-    linkContent: "Learn More"
+    linkContent: "Trade iP2P Today"
   },
   {
     icon: "/homepage2/social.svg",
     title: "Social Finance",
     content:
-      "Social finance combines financial management with social interaction, allowing users to share strategies, learn from peers and make collaborative financial decisions through digital platforms.",
+      "Join a community of traders. Share insights, discuss strategies, and learn from peers while making informed trading decisions. ",
     link: "#",
     linkContent: "Coming Soon"
   }
