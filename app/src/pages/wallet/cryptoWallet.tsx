@@ -78,6 +78,12 @@ const CryptoWallet = () => {
       onClick: () => router.push("/wallet/paymentQR"),
     },
     {
+      title: "Swap",
+      icon: Swap,
+      link: "",
+      onClick: () => handleOpenModal("swap", "Swap Crypto"),
+    },
+    {
       title: "Buy",
       icon: Buy,
       link: "",
@@ -460,6 +466,24 @@ const CryptoWallet = () => {
           setAmount={setAmount}
           ButtonTitle="Send"
           AddressLabel="Withdrawal Address"
+          cancelText="Cancel"
+          selectAssetTitle="Select Asset"
+          assetOptions={[
+            { value: "USDT", label: "USDT" },
+            { value: "USDC", label: "USDC" },
+            { value: "BNB", label: "BNB" },
+          ]}
+        />
+      )}
+      {isSwapModalOpen && (
+        <SwapModal
+          isOpen={isSwapModalOpen}
+          onClose={handleCloseModal}
+          onSubmit={handleSend}
+          Amount={figure}
+          setAmount={setFigure}
+          modalTitle={modalTitle}
+          ButtonTitle="Swap"
           cancelText="Cancel"
           selectAssetTitle="Select Asset"
           assetOptions={[
