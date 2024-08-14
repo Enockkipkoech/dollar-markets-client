@@ -37,7 +37,7 @@ const Transfer = () => {
     if (title === "Push") {
       setModalTitle("Details");
       setIsPushModalOpen(true);
-    }
+    }  
   };
 
   const handleCloseModal = () => {
