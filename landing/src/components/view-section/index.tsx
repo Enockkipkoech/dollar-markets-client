@@ -20,6 +20,11 @@ interface ViewSectionProps {
   info: CountryInfo | null;
 }
 
+/**
+ * @param param0
+ * @returns
+ */
+
 const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
   console.log("Info: ", info);
   const [countryCode, setCountryCode] = React.useState<string>("KES");

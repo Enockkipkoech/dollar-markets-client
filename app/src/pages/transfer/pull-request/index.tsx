@@ -15,7 +15,7 @@ import { InnerDrawer } from "@/styles/common-styles";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
-import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import { PAY_PUSH_MUTATION, PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import DefaultLayout from "@/components/layouts";
@@ -26,68 +26,48 @@ const PushPayPage = () => {
   const theme = useTheme();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
-  const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [tokens, setTokens] = useState<Array<any>>([]);
-  const [token, setToken] = useState("");
-  const [method, setMethod] = useState<string>("");
-  const [selectedToken, setSelectedToken] = useState<string>("");
+  const [phone, setPhone] = useState("");
+  const [currency, setCurrency] = useState("");
+  const [description, setDescription] = useState("");
+
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [methods, setMethods] = useState<
-    Array<{ label: string; value: string }>
-  >([
-    { label: "Crypto", value: "crypto" },
-    { label: "Wallet", value: "wallet" },
-  ]);
 
   // use hooks
-  const [payPush, { loading: pushLoading, error: pushError }] =
-    useMutation(PAY_PUSH_MUTATION);
+  const [payPull, { loading: pushLoading, error: pushError }] = useMutation(
+    PUSH_PAY_PULL_MUTATION
+  );
 
   //  actions
-  const handlePush = async (opts: {
+  const handlePullRequest = async (opts: {
     amount: string;
-    email: string;
+    currency: string;
     name?: string;
     phone: string;
-    method: string;
-    token?: string;
+    description: string;
   }) => {
     try {
-      const { data } = await payPush({
+      const { data } = await payPull({
         variables: {
           data: {
             amount: opts.amount,
-            email: opts.email,
+            currency: opts.currency,
             name: opts.name,
             phone: opts.phone,
-            method: opts.method,
-            token: opts.token,
+            description: opts.description,
           },
         },
       });
 
-      if (data?.payPush) {
+      if (data?.payPull) {
         console.log("data", data);
 
         setResponse({
-          email: data.payPush.email,
-          link: data.payPush.link,
-          message: data.payPush.message,
-          token: data.payPush.token,
+          email: data.payPull.email,
+          link: data.payPull.link,
+          message: data.payPull.message,
+          token: data.payPull.token,
         });
-        toast.success("Payment link generated successfully");
-
-        let query = new URLSearchParams();
-
-        query.set("email", data.payPush.email);
-        query.set("link", data.payPush.link);
-        query.set("message", data.payPush.message);
-        query.set("token", data.payPush.token);
-
-        router.push(`/transfer/push/details?${query}`);
+        toast.success("Sucessfull request for a payment");
       }
     } catch (error) {
       console.error("error", error);
@@ -111,11 +91,11 @@ const PushPayPage = () => {
   });
   const [error, setError] = useState({
     name: false,
-    phoneNumber: false,
+    phone: false,
     amount: false,
-    email: false,
+    currency: false,
     token: false,
-    method: false,
+    description: false,
   });
 
   const handleSubmit = () => {
@@ -124,10 +104,10 @@ const PushPayPage = () => {
     // Validate fields
     const fields = [
       "name",
-      "phoneNumber",
+      "phome",
+      "currency",
+      "description",
       "amount",
-      "token",
-      "method",
     ] as const;
     fields.forEach((field) => {
       if (!eval(field)) {
@@ -139,45 +119,18 @@ const PushPayPage = () => {
     });
 
     if (!hasError) {
-      handlePush({
+      handlePullRequest({
         amount: amount!,
         name,
-        phone: phoneNumber,
-        email,
-        token,
-        method,
+        phone: phone,
+        currency: currency,
+        description,
       });
     }
   };
 
-  const {
-    loading: walletLoading,
-    error: walletError,
-    data: wallet,
-    refetch: refetchWallet,
-  } = useQuery(CRYPTO_WALLET);
-
-  useEffect(() => {
-    if (wallet) {
-      setTokens(wallet.myCryptoWallet);
-      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
-      console.log("M wallet Crypto ", wallet.myCryptoWallet);
-      setToken(defaultToken?.address || "");
-    }
-
-    const defaultmethod = methods.find((method) => method.value === "crypto");
-    setMethod(defaultmethod?.value || "");
-  }, [wallet]);
-
-  const cryptoData = [
-    { code: "BTC", label: "BTC", image: "/BTC.png" },
-    { code: "ETH", label: "ETH", image: "/ETH.svg" },
-    { code: "BNB", label: "BNB", image: "/BNB.svg" },
-    { code: "SOL", label: "SOL", image: "/SOL.svg" },
-  ];
-
   return (
-    <DefaultLayout pageTitle="Transfer Claim">
+    <DefaultLayout pageTitle="Transfer | Push">
       <AuthRequireWrapper>
         <Box sx={{ width: "100%", height: "100vh" }}>
           <Box
@@ -211,7 +164,7 @@ const PushPayPage = () => {
                   color: "#FFFFFF",
                 }}
               >
-                Pull Money
+                Pull/Request
               </Typography>
             </Box>
           </Box>
@@ -244,7 +197,8 @@ const PushPayPage = () => {
                 fontSize: "14px",
               }}
             >
-              Send money to anyone, anywhere, anytime. It's that simple
+              Request money from anyone, anywhere in the world. All you need is
+              a phone number
             </Typography>
           </Box>
 
@@ -301,16 +255,16 @@ const PushPayPage = () => {
                   marginBottom: "8px",
                 }}
               >
-                Phone Number
+                Receiver Phone Number
               </Typography>
               <TextField
                 placeholder="e.g 0712345678"
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                error={error.phoneNumber}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                error={error.phone}
                 sx={{
                   width: "100%",
-                  background: error.phoneNumber
+                  background: error.phone
                     ? "#1E1E24"
                     : theme.palette.background.default,
                   borderRadius: "3px",
@@ -376,12 +330,12 @@ const PushPayPage = () => {
               </Typography>
               <TextField
                 placeholder="e.g email@gmail.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                error={error.email}
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                error={error.currency}
                 sx={{
                   width: "100%",
-                  background: error.email ? "#1E1E24" : "#1E1E24",
+                  background: error.currency ? "#1E1E24" : "#1E1E24",
                   borderRadius: "3px",
                   "& .MuiInputBase-root": {
                     color: "#FFFFFF",
@@ -394,7 +348,7 @@ const PushPayPage = () => {
               />
             </Box>
 
-            {/* Select Token */}
+            {/* Email Field */}
             <Box>
               <Typography
                 variant="body2"
@@ -405,114 +359,26 @@ const PushPayPage = () => {
                   marginBottom: "8px",
                 }}
               >
-                Select Token
+                Description
               </Typography>
-              <FormControl fullWidth error={error.token}>
-                <Select
-                  value={token}
-                  onChange={(e) => {
-                    const selectedToken = e.target.value as string;
-                    setToken(selectedToken);
-                    setSelectedToken(
-                      cryptoData.find((crypto) => crypto.code === selectedToken)
-                        ?.image || ""
-                    );
-                  }}
-                  sx={tokenSelectStyle}
-                  displayEmpty
-                  IconComponent={KeyboardArrowDownIcon}
-                  renderValue={(value) => {
-                    console.log("Value ", value);
-                    let symbol = tokens.find(
-                      (crypto) => crypto.address === value
-                    )?.symbol;
-
-                    let tokenImage = `/currency/${symbol}.svg`;
-
-                    console.log("Token Image ", tokenImage);
-                    return (
-                      <Box
-                        sx={{
-                          position: "relative",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "8px",
-                        }}
-                      >
-                        {tokenImage && (
-                          <img
-                            src={tokenImage}
-                            alt={value}
-                            style={{
-                              width: "20px",
-                              height: "20px",
-                              position: "absolute",
-                              top: "4px",
-                              right: "5px",
-                            }}
-                          />
-                        )}
-                        <Typography
-                          variant="body2"
-                          sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
-                        >
-                          {symbol}
-                        </Typography>
-                      </Box>
-                    );
-                  }}
-                >
-                  {tokens.map((crypto) => (
-                    <MenuItem key={crypto.symbol} value={crypto.address}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "8px",
-                        }}
-                      >
-                        <img
-                          src={`/currency/${crypto.symbol}.svg`}
-                          alt={crypto.symbol}
-                          style={{ width: "20px", height: "20px" }}
-                        />
-                        <Typography
-                          variant="body2"
-                          sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
-                        >
-                          {crypto.symbol}
-                        </Typography>
-                      </Box>
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-
-            {/* Select Method */}
-            <Box>
-              <Typography
-                variant="body2"
+              <TextField
+                placeholder="e.g Description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                error={error.description}
                 sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
+                  width: "100%",
+                  background: error.description ? "#1E1E24" : "#1E1E24",
+                  borderRadius: "3px",
+                  "& .MuiInputBase-root": {
+                    color: "#FFFFFF",
+                    fontFamily: "DM Sans",
+                  },
+                  "& .MuiInputBase-root::placeholder": {
+                    color: "#1E1E24",
+                  },
                 }}
-              >
-                Select Method
-              </Typography>
-              <FormControl fullWidth error={error.method}>
-                <Select
-                  value={method}
-                  onChange={(e) => setMethod(e.target.value as string)}
-                  sx={selectStyle}
-                >
-                  {methods.map((method) => (
-                    <MenuItem value={method.value}>{method.label}</MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+              />
             </Box>
           </Box>
 

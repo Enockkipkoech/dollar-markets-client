@@ -115,7 +115,7 @@ const Transfer = () => {
     {
       title: "Pull",
       icon: Deposit,
-      link: "/transfer/pull-reqeust",
+      link: "/transfer/pull-request",
     },
     {
       title: "Claim",
