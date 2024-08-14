@@ -11,7 +11,7 @@ import {
   MoneyTopic,
   ReturnsCard,
   Revcard,
-  TextWrapper,
+  TextWrapper
 } from "@/styles/growMoney-styles";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -27,6 +27,8 @@ import { BlogsImgContainer } from "@/styles/OnlineWork-styles";
 import { GuidesButton } from "@/styles/guides/guides-styles";
 import Carousel from "./Carousel";
 import { BlueButton } from "@/styles/Buttons";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
 
 interface revCardDataProps {
   imageUrl: string;
@@ -43,8 +45,8 @@ const cards = [
     username: "sikolia",
     time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/profilePic.png",
-  },
+    chart: "/profilePic.png"
+  }
 ];
 
 const coinsCard = [
@@ -52,29 +54,31 @@ const coinsCard = [
     imageUrl: "/BTC1.png",
     title: "BTC",
     coin: "Bitcoin",
-    dollar: "$64,209",
-    change: "+0.5%",
   },
   {
     imageUrl: "/ETH.png",
     title: "ETH",
     coin: "Ethereum",
-    dollar: "$34,209",
-    change: "+0.5%",
   },
   {
-    imageUrl: "/BTC1.png",
-    title: "REV",
-    coin: "Revian",
-    dollar: "$129",
-    change: "+0.5%",
+    imageUrl: "/USDT.webp",
+    title: "USDT",
+    coin: "Tether",
   },
   {
-    imageUrl: "/BTC.png",
-    title: "BTC",
-    coin: "Bitcoin",
-    dollar: "$64,209",
-    change: "-0.5%",
+    imageUrl: "/BNB.svg",
+    title: "BNB",
+    coin: "Binance Coin",
+  },
+  {
+    imageUrl: "/SOL.svg",
+    title: "SOL",
+    coin: "Solana",
+  },
+  {
+    imageUrl: "/USDC.webp",
+    title: "USDC",
+    coin: "USD Coin",
   },
 ];
 
@@ -84,29 +88,29 @@ const revCardData: revCardDataProps[] = [
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33,
+    rateCount: 33
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33,
+    rateCount: 33
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33,
+    rateCount: 33
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33,
-  },
+    rateCount: 33
+  }
 ];
 
 const CopyTradingModal = ({ open, onClose }) => {
@@ -129,7 +133,7 @@ const CopyTradingModal = ({ open, onClose }) => {
           bgcolor: "background.paper",
           boxShadow: 24,
           p: 4,
-          borderRadius: 2,
+          borderRadius: 2
         }}
       >
         <Typography
@@ -137,7 +141,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             fontFamily: "DM Sans",
             fontWeight: 400,
             fontSize: "1rem",
-            padding: "10px",
+            padding: "10px"
           }}
         >
           What is Copy Trading?
@@ -149,7 +153,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             height: 0,
             overflow: "hidden",
             backgroundColor: "#000",
-            borderRadius: 2,
+            borderRadius: 2
           }}
         >
           <iframe
@@ -162,7 +166,7 @@ const CopyTradingModal = ({ open, onClose }) => {
               top: 0,
               left: 0,
               width: "100%",
-              height: "100%",
+              height: "100%"
             }}
             title="What is Copy Trading"
           ></iframe>
@@ -174,7 +178,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             mt: 2,
             color: "#000",
             fontFamily: "DM Sans",
-            cursor: "pointer",
+            cursor: "pointer"
           }}
         >
           Skip
@@ -198,7 +202,7 @@ const MoneyCards = () => {
   const handleCopyTradingClick = () => {
     const hasSeenModal = localStorage.getItem("hasSeenCopyTradingModal");
     if (hasSeenModal) {
-      router.push("/copytrading/proTraders");
+      router.push("/copytrade");
     } else {
       setModalOpen(true);
     }
@@ -209,61 +213,70 @@ const MoneyCards = () => {
     localStorage.setItem("hasSeenCopyTradingModal", "true");
   };
 
+  const newCoinsCard = coinsCard.map((coin) => {
+    const {
+      data: cryptoRates,
+      loading: isLoadingCryptoRates,
+      error: cryptoError,
+      refetch: refetchCryptoRates,
+    } = useQuery(CURRENCY_RATES_CONVERTER, {
+      variables: {
+        input: {
+          base_currency: coin.title,
+          currency: "USD",
+          value: "1",
+        },
+      },
+    });
+
+    useEffect(() => {
+      const intervalId = setInterval(() => {
+        refetchCryptoRates();
+      }, 1000 * 60 * 60); 
+
+      return () => clearInterval(intervalId); 
+    }, [refetchCryptoRates]);
+
+    return {
+      ...coin,
+      rate: cryptoRates?.currencyRate?.data?.value.toFixed(2),
+    };
+  });
+
   return (
     <DefaultLayout>
       <MoneyContainer>
         <Typography
-          variant="h1"
           sx={{
-            color: "#FFFFFF",
-            fontSize: "28px",
-            fontWeight: "bold",
-            marginTop: "20px",
-            padding: "10px",
+            fontFamily: "DM Sans",
+            fontSize: "2rem",
+            fontWeight: "600",
+            marginTop: "2rem"
           }}
         >
-          Trade{" "}
+          {" "}
           <span
             style={{
-              fontFamily: "DM Sans",
-              fontWeight: 700,
-              fontSize: "28px",
-              color: "#D6FC3E",
+              color: "#D6FC3E"
             }}
           >
-            Smarter
-          </span>
-          , Trade <br />
-          with the Best
+            Turn
+          </span>{" "}
+          Trade Moves into{" "}
+          <span
+            style={{
+              color: "#D6FC3E"
+            }}
+          >
+            Dollars
+          </span>{" "}
         </Typography>
-
-        <MCard>
-          <Typography
-            variant="h2"
-            style={{
-              fontFamily: "DM Sans",
-              fontWeight: 700,
-              fontSize: "18px",
-              color: "#D6FC3E",
-            }}
-          >
-            What is Trading?
-          </Typography>
-          <Typography
-            variant="body1"
-            style={{
-              fontFamily: "Poppins",
-              fontWeight: 400,
-              fontSize: "12px",
-              color: "#FFFFFF",
-            }}
-          >
-            <span style={{ fontWeight: "700" }}>Trading: </span> The process of
-            Growing your Dollar balance through strategic buying, selling or
-            copying trades in cryptocurrencies, forex and commodities to
-            generate profits.
-          </Typography>
-        </MCard>
+        <Typography sx={{ fontFamily: "DM Sans" }}>
+          Want to grow your Dollars? Trading is your key. Here's how it works:
+          Buy low and sell high - pocket the difference. Simple! With Dollars
+          App, trade it all: Stocks, Commodities, Forex, Crypto, and ETFs. Your
+          next trade could be your best yet!
+        </Typography>
         {/* <Carousel /> */}
         <MoneyTopic sx={{ mt: 2 }}>
           Grow Your Money
@@ -348,7 +361,7 @@ const MoneyCards = () => {
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <MoneyTopic>Markets preview</MoneyTopic>
           <Container sx={{ marginTop: "10px" }}>
-            {coinsCard.map((coin, index) => (
+            {newCoinsCard.map((coin, index) => (
               <CoinsCard key={index}>
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
@@ -367,14 +380,14 @@ const MoneyCards = () => {
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
                 >
-                  <span className="dollar">{coin.dollar}</span>
-                  <span
+                  <span className="dollar">${coin.rate}</span>
+                  {/* <span
                     className="change"
                     style={{
                       color:
                         parseFloat(coin.change) > 0 ? "#40BF6A" : "#E25C5C",
                       display: "flex",
-                      alignItems: "center",
+                      alignItems: "center"
                     }}
                   >
                     {parseFloat(coin.change) > 0 ? (
@@ -388,7 +401,7 @@ const MoneyCards = () => {
                         {coin.change}
                       </>
                     )}
-                  </span>
+                  </span> */}
                 </Box>
               </CoinsCard>
             ))}
@@ -405,7 +418,7 @@ const MoneyCards = () => {
             background: "#D6FC3E",
             gap: "24px",
             padding: "7px",
-            marginY: 3,
+            marginY: 3
           }}
         >
           <Image src="/tab.png" alt="tab" width={67} height={67} />
@@ -415,7 +428,7 @@ const MoneyCards = () => {
               fontWeight: 500,
               color: "#131316",
               fontFamily: "DM Sans",
-              width: "205px",
+              width: "205px"
             }}
           >
             Think Social media, but for making money! Join now

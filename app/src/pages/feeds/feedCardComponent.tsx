@@ -77,12 +77,46 @@ const emojiList: Emoji[] = [
 
 const cards = [
   {
-    text: "By the look of things, #Bitcoin may regain its ATH early July before breaking it. Fingers crossed",
-    chart: "/TraderC.avif",
+    text: "Top 3 Cryptos to Watch Right Now",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*Gxxpn3Mo_Ij95GgnTDAH0A.jpeg",
+    link: "https://medium.com/@dollars_App/top-3-cryptos-to-watch-right-now-69fa0c924615",
   },
   {
-    text: "Watch this interesting video about Bitcoin trends",
-    chart: "/TraderE.avif",
+    text: "How Instagram Actually Generates Billion Dollars in Revenue",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*t3hGMVLheTp_Ope8be87IA.jpeg",
+    link: "https://medium.com/@dollars_App/how-instagram-actually-generates-billion-dollars-in-revenue-dc7939867af9",
+  },
+  {
+    text: "Where Are We in the Market: Are We on The Brink of A Bull Run?",
+    link: "https://medium.com/@dollars_App/where-are-we-in-the-market-are-we-on-the-brink-of-a-bull-run-6e0e4c5c25ed",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:640/format:webp/1*YLauiDehr0dGkEQi6fGB1Q.jpeg",
+  },
+  {
+    text: "Polymarket: How Blockchain is Transforming the Future of Prediction Markets",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*xtzeDU5SiPdNi_hnrT8Fuw.jpeg",
+    link: "https://medium.com/@dollars_App/polymarket-how-blockchain-is-transforming-the-future-of-prediction-markets-ee51253285c2",
+  },
+  {
+    link: "https://medium.com/@dollars_App/a-guide-to-managing-your-digital-assets-an-understanding-of-ethereum-wallets-d8792682b962",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:640/format:webp/0*2Y2g-92NvzneafY0",
+    text: "A Guide to Managing Your Digital Assets: An Understanding of Ethereum Wallets",
+  },
+  {
+    text: "How to Farm Airdrops: An Essential Guide",
+    link: "https://medium.com/@dollars_App/how-to-farm-airdrops-an-essential-guide-9a91af32e3fe",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*9Fq_ymvPHoxGIBftSGTwuA.jpeg",
+  },
+  {
+    text: "The Power of Starting Today: Embracing Growth and Technology",
+    chart:
+      "https://miro.medium.com/v2/resize:fit:640/format:webp/1*qToqVkmeN11nsBrPFdvbIw.jpeg",
+    link: "https://medium.com/@dollars_App/the-power-of-starting-today-embracing-growth-and-technology-3d5b59a34b1b",
   },
 ];
 
@@ -169,32 +203,40 @@ const FeedCardComponent = () => {
             borderRadius: "10px",
           }}
         >
-          <Box
-            sx={{
-              position: "relative",
-              width: "100%",
-              paddingBottom: "40.25%",
-            }}
+          <a
+            href={card.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: "none" }}
           >
-            <Image
-              src={card.chart}
-              alt={card.text}
-              layout="fill"
-              objectFit="cover"
-              style={{ borderRadius: "4px" }}
-            />
-          </Box>
-          <Box
-            sx={{
-              fontWeight: 400,
-              fontSize: "14px",
-              fontFamily: "DM Sans",
-              color: "#fff",
-              padding: "1rem 2px",
-            }}
-          >
-            {card.text}
-          </Box>
+            <Box
+              sx={{
+                position: "relative",
+                width: "100%",
+                paddingBottom: "40.25%",
+              }}
+            >
+              <Image
+                src={card.chart}
+                alt={card.text}
+                layout="fill"
+                objectFit="cover"
+                style={{ borderRadius: "4px" }}
+              />
+            </Box>
+            <Box
+              sx={{
+                fontWeight: 400,
+                fontSize: "14px",
+                fontFamily: "DM Sans",
+                color: "#fff",
+                padding: "1rem 2px",
+              }}
+            >
+              {card.text}
+            </Box>
+          </a>
+
           <Box
             sx={{
               display: "flex",

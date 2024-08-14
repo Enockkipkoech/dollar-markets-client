@@ -10,22 +10,25 @@ function Earn() {
       icon: "/homepage2/copy.svg",
       title: "Guides",
       content:
-        "Discover step-by-step strategies to boost your income and achieve financial goals.",
-      link: "/Earn/guides"
+        "Step-by-Step Success: Practical Earning Guides Easy-to-follow guides on various money-making methods.",
+      link: "/Earn/guides",
+      linkText: "Start Learning"
     },
     {
       icon: "/homepage2/copy.svg",
       title: "Masterclasses",
       content:
-        "Learn from experts and acquire valuable skills to maximize your earning potential.",
-      link: "/Earn/masterclasses"
+        "Level Up Your Skills: In-Depth Masterclasses Comprehensive courses taught by professionals in different earning niches. ",
+      link: "/Earn/masterclasses",
+      linkText: "Enroll Today"
     },
     {
       icon: "/homepage2/copy.svg",
       title: "Blogs",
       content:
-        "Explore innovative money-making ideas and expert tips for financial success.",
-      link: "/Earn/Blogs"
+        "Insider Insights: Expert Money-Making Tips Expert advice and success stories to boost your earning potential.",
+      link: "/Earn/Blogs",
+      linkText: "Read Now"
     }
   ];
   const router = useRouter();
@@ -67,9 +70,8 @@ function Earn() {
           and Start Earning
         </Typography>
         <Typography sx={{ fontFamily: "DM Sans" }}>
-          Your wealth creation journey starts by <br /> enrolling in Dollars App
-          Masterclasses with <br /> others in real-time, using Mpesa, cards, or{" "}
-          <br /> bank transfers
+          Explore bite-sized guides, scroll through expert tips, join video
+          masterclasses, and swipe through lucrative trends.
         </Typography>
         <Box
           sx={{
@@ -187,7 +189,7 @@ function Earn() {
               }}
               onClick={() => router.push(data.link)}
             >
-              Get Started
+              {data.linkText}
               <svg
                 width="16"
                 height="16"
@@ -263,7 +265,7 @@ function Earn() {
               }}
               onClick={() => router.push(data.link)}
             >
-              Get Started
+              {data.linkText}
               <svg
                 width="16"
                 height="16"

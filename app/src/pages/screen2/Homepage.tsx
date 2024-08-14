@@ -62,7 +62,7 @@ const HomepageContainer = styled(Box)({
   h1: {
     fontFamily: "DM Sans, sans-serif",
     fontWeight: 700,
-    fontSize: "28px",
+    fontSize: "32px",
     color: "#FFF",
     margin: 0,
     lineHeight: 1.5,
@@ -320,7 +320,7 @@ const StepsContainer = styled(Box)({
     color: "#A1A1A2",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px"
+    fontSize: "13px"
   }
 });
 
@@ -387,28 +387,24 @@ const moneyButtonData = [
   }
 ];
 
-
-
-
-
 const stepsData = [
   {
     image: "/homepage2/register.svg",
     title: "Register as a copy trader",
     content:
-      "Create an account on DollarsApp, Verify and fund it with the amount you want to invest."
+      "Create your DollarsApp account, verify your identity, and fund it with at least $35 to start copy trading."
   },
   {
     image: "/homepage2/follow.svg",
     title: "Follow  & Copy Top Traders",
     content:
-      "Review and choose top traders on DollarsApp that align with your goals, decide how much to invest and automatically copy their trades."
+      "Browse DollarsApp's top performers, select traders matching your goals, set your investment, and auto-copy their trades."
   },
   {
     image: "/homepage2/win.svg",
     title: "Win & Share with community",
     content:
-      "Track your gains and engage with the DollarsApp community to share insights, discuss strategies and learn from fellow traders."
+      "Monitor your profits, share insights, and learn from fellow traders in the DollarsApp community."
   }
 ];
 
@@ -718,9 +714,7 @@ const Homepage = () => {
               marginTop: "50px"
             }}
           >
-            <StartButton
-              onClick={() => router.push("/Earn")}
-            >
+            <StartButton onClick={() => router.push("/Earn")}>
               Get Started
             </StartButton>
           </Box>
@@ -728,27 +722,41 @@ const Homepage = () => {
 
         <TurnTradeContainer id="trade">
           <h1>
-            Turn <span className="mega-app">Trade Moves</span>
-            <br />
-            into Dollars
-            <br />
+            Trade <span className="mega-app">Dollars</span>
           </h1>
 
           <span className="trade-moves">
-            Want to grow your Dollars? Trading is your key. Here's how it works:
-            Buy low and sell high - pocket the difference. Simple! With Dollars
-            App, trade it all: Stocks, Commodities, Forex, Crypto, and ETFs.
-            Your next trade could be your best yet!
+            Explore smart trading opportunities. Copy successful traders'
+            strategies, engage in secure peer-to-peer transactions, and use
+            community insights to your advantage. From beginners to experts,
+            Dollars App offers tools and social connections for everyone.
           </span>
         </TurnTradeContainer>
         <br />
         <Carousel />
-
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginTop: "20px"
+          }}
+        >
+          <StartButton onClick={() => router.push("/grow-money")}>
+            Get Started
+          </StartButton>
+        </Box>
         <StepsContainer>
           <span className="heading">Earn In 3 steps</span>
           {stepsData.map((item, index) => (
             <Box
-              sx={{ display: "flex", alignItems: "center", gap: "20px", paddingTop: "1rem" }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "20px",
+                paddingTop: "1rem"
+              }}
               key={index}
             >
               <div>
@@ -788,12 +796,7 @@ const Homepage = () => {
               padding: "1.7rem 0"
             }}
           >
-            <Image
-              src="/Swap.svg"
-              alt="swap"
-              width={248}
-              height={124}
-            />
+            <Image src="/Swap.svg" alt="swap" width={248} height={124} />
           </Box>
           <h1>
             <Container>
@@ -857,7 +860,7 @@ const Homepage = () => {
               gap: "1rem",
               cursor: "pointer"
             }}
-            onClick={() => router.push("/news")} 
+            onClick={() => router.push("/news")}
           >
             <Typography
               sx={{
@@ -868,7 +871,7 @@ const Homepage = () => {
                 // paddingLeft: "20px",
                 display: "flex",
                 alignItems: "center",
-                gap: "1px",
+                gap: "1px"
               }}
             >
               Learn more

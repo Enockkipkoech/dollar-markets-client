@@ -24,8 +24,7 @@ const index = () => {
               fontSize: "32px",
             }}
           >
-            Trending <span style={{ color: "#D6FC3E" }}>Dollar</span> <br />{" "}
-            Insights
+            <span style={{ color: "#D6FC3E" }}>Trending</span> Insights
           </Typography>
         </Box>
         <FeedCardComponent />

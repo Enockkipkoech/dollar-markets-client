@@ -218,22 +218,11 @@ const ProTraders = () => {
     // }
   };
 
-  const handleOtpSubmit = () => {
-    setOpen(false);
-    if (walletBalance !== null && walletBalance <= 0) {
-      router.push("/wallet");
-    } else {
-      router.push({
-        pathname: "/copytrading/tradeSingle",
-        query: { trader: JSON.stringify(traderToCopy) },
-      } as any);
-    }
-  };
 
   return (
     <DefaultLayout>
       <ProContainer>
-        <TopContent />
+        {/* <TopContent /> */}
         <ProWrapper sx={{ marginTop: "2rem" }}>
           <ProTitle>Our Pro Traders</ProTitle>
           {tradesData?.shillers?.map((trader, index) => (
@@ -249,13 +238,6 @@ const ProTraders = () => {
                   >
                     <CardProfile>
                       <RandomAvatar size={60} name={trader.name!} />
-                      {/* <Image
-                        src={"/DMlogo.svg"}
-                        height={70}
-                        width={70}
-                        alt="profile"
-                        loading="lazy"
-                      /> */}
                     </CardProfile>
                     <CardSubSection>
                       <ProSubTitle sx={{ textTransform: "capitalize" }}>
