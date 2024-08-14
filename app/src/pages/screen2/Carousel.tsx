@@ -176,7 +176,7 @@ const CarouselCard = styled(Box)(({}) => ({
   gap: "5px",
   borderRadius: "10px",
   width: "100%",
-  height: "450px",
+  height: "390px",
   alignItems: "flex-start",
   justifyContent: "flex-start",
   textAlign: "start",
