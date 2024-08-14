@@ -63,21 +63,21 @@ const Footer = forwardRef((props, ref) => {
         </FooterGrid>
       </FooterPages>
       <Box className="socials">
-        <Link href="https://x.com/dollarapp260">
+        <Link href="https://x.com/dollars_App">
         <IconButton>
           <Box className="socials__icons">
             <img src="/twitter.svg" alt="twitter" />
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://t.me/+9cETVWMPMHc5OGI0">
+        <Link href="https://t.me/ngenilabs">
         <IconButton>
           <Box className="socials__icons">
             <img src="/telegram.svg" alt="twitter" />
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://api.whatsapp.com/send?phone=254103828407">
+        <Link href="https://api.whatsapp.com/send?phone=254792284449">
         <IconButton>
           <Box className="socials__icons">
             <img src="/whatsapp.svg" alt="twitter" />
