@@ -310,7 +310,7 @@ const MoneyCards = () => {
               Save & Earn <br />{" "}
             </TextWrapper>
           </MoneyBox>
-          <MoneyBox onClick={() => router.push("/instant-pay/ip2p")}>
+          <MoneyBox onClick={() => router.push("/instant-pay")}>
             <IconWrapper>
               <Image src="/IP2P.svg" height={24} width={24} alt="" />
             </IconWrapper>

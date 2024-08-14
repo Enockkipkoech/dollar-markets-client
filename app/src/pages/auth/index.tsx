@@ -359,7 +359,7 @@ function AuthUser() {
                   Didn&apos;t receive code ?{" "}
                   <Typography
                     sx={{
-                      color: "#0063F5",
+                      color: "#D6FC3E",
                       fontFamily: "DM Sans",
                       cursor: "pointer",
                       fontWeight: 400,
