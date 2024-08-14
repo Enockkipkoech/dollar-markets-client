@@ -18,7 +18,7 @@ function Earn() {
       title: "Masterclasses",
       content:
         "Learn from experts and acquire valuable skills to maximize your earning potential.",
-      link: "/Earn/msaterclasses"
+      link: "/Earn/masterclasses"
     },
     {
       icon: "/homepage2/copy.svg",
@@ -85,7 +85,7 @@ function Earn() {
           <Typography
             sx={{
               fontFamily: "DM Sans",
-              fontSize: "1.2rem",
+              fontSize: "1rem",
               fontWeight: "600"
             }}
           >
@@ -107,7 +107,7 @@ function Earn() {
             </span>
           </Typography>
           <Box>
-            <Image src="/ip2p.svg" height={100} width={180} alt="" />
+            <Image src="/ip2p.svg" height={100} width={150} alt="" />
           </Box>
         </Box>
 
@@ -185,6 +185,7 @@ function Earn() {
                 fontWeight: 600,
                 fontFamily: "DM Sans"
               }}
+              onClick={() => router.push(data.link)}
             >
               Get Started
               <svg

@@ -39,11 +39,10 @@ const PaymentQR = () => {
   });
 
   const pkAddress = currentUserData?.currentUser?.pkAddress || "";
-  console.log(pkAddress);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(pkAddress);
-    alert("Address copied to clipboard!");
+    // alert("Address copied to clipboard!");
   };
 
   const [selectAsset, setAsset] = useState("");

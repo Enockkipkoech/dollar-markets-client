@@ -178,7 +178,10 @@ const TraderSingle = () => {
         <ProTraderCard>
           <Box
             className="trader"
-            sx={{ minHeight: "32px", padding: "0 10px 8px 10px !important" }}
+            sx={{
+              minHeight: "32px",
+              padding: "0 10px 8px 10px !important",
+            }}
           >
             <FlexRowItems>
               <CardProfile>
@@ -193,7 +196,9 @@ const TraderSingle = () => {
               </CardProfile>
               <FlexColumnItems sx={{ gap: "3px", ml: "10px" }}>
                 <FlexRowItems>
-                  <ProSubTitle>{traderData?.name}</ProSubTitle>
+                  <ProSubTitle sx={{ textTransform: "capitalize" }}>
+                    {traderData?.name}
+                  </ProSubTitle>
                   {isTraderCopied && (
                     <span
                       className="gray-tag-box"
@@ -225,7 +230,7 @@ const TraderSingle = () => {
                 gap: "3px",
               }}
             >
-              <ProSubTitle sx={{}}>Total Vol. Traded</ProSubTitle>
+              <ProSubTitle>Total Vol. Traded</ProSubTitle>
               <Box
                 sx={{
                   color: "#575B66",
@@ -260,7 +265,7 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  Choose What you want to trade with
+                  Select want to trade with
                 </label>
                 <select
                   id="type-select"
@@ -290,9 +295,8 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  <option>Choose what To Trade With</option>
+                  {/* <option>Select what to trade</option> */}
                   <option value="crypto">Crypto</option>
-                  <option value="forex">Forex</option>
                 </select>
               </FlexColumnItems>
             </FlexRowItems>
@@ -304,8 +308,8 @@ const TraderSingle = () => {
               }}
             >
               <GraphRate>
-                <GraphValues>
-                  <GraphValue>Gain/Loss</GraphValue>
+                <GraphValues sx={{ padding: "0" }}>
+                  <GraphValue sx={{ padding: "0"}}>Gain/Loss</GraphValue>
                 </GraphValues>
                 <Box
                   sx={{
@@ -513,40 +517,44 @@ const TraderSingle = () => {
                 />
               </FlexColumnItems>
             </FlexRowItems>
-
-            {isClicked ? (
-              <BlueButton
-                sx={{
-                  position: "fixed",
-                  bottom: "calc(57px + 10px)",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  background: "#D6FC3E",
-                  color: "#000",
-                  fontFamily: "DM Sans",
-                }}
-                onClick={handleCopyButtonClick}
-                // disabled={!amount || parseFloat(amount) <= 0}
-              >
-                {isTraderCopied ? "Copying Trade  ...." : "Copy Now"}
-              </BlueButton>
-            ) : (
-              <BlueButton
-                sx={{
-                  position: "fixed",
-                  bottom: "calc(57px + 10px)",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  background: "#D6FC3E",
-                  color: "#000",
-                  fontFamily: "DM Sans",
-                }}
-                onClick={handleCopyButtonClick}
-                // disabled={!amount || parseFloat(amount) <= 0}
-              >
-                {isTraderCopied ? "Copied Trade" : "Copy Now"}
-              </BlueButton>
-            )}
+            <Box sx={{}}>
+              {isClicked ? (
+                <BlueButton
+                  sx={{
+                    position: "fixed",
+                    bottom: "calc(57px + 10px)",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    background: "#D6FC3E",
+                    color: "#000",
+                    fontFamily: "DM Sans",
+                    maxWidth: "350px",
+                  }}
+                  onClick={handleCopyButtonClick}
+                  // disabled={!amount || parseFloat(amount) <= 0}
+                >
+                  {isTraderCopied ? "Copying Trade ...." : "Copy Now"}
+                </BlueButton>
+              ) : (
+                <BlueButton
+                  sx={{
+                    position: "fixed",
+                    bottom: "calc(57px + 10px)",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    background: "#D6FC3E",
+                    color: "#000",
+                    fontFamily: "DM Sans",
+                    marginBottom: "3rem",
+                    maxWidth: "350px",
+                  }}
+                  onClick={handleCopyButtonClick}
+                  // disabled={!amount || parseFloat(amount) <= 0}
+                >
+                  {isTraderCopied ? "Copied Trade" : "Copy Now"}
+                </BlueButton>
+              )}
+            </Box>
           </Box>
         </TraderSinglePermance>
       </OurProTradersWrapper>

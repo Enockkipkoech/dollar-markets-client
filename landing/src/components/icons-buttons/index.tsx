@@ -11,7 +11,7 @@ const StyledBox = styled(Box)({
 const IconBox = styled(Box)({
   backgroundColor: "#18181C",
   borderRadius: "8px",
-  padding: "16px",
+  padding: "30px 16px",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
