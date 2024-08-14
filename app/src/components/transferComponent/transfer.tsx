@@ -1,6 +1,6 @@
 import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
 import cd from "../../../public/explorer/cd.svg";
 import ld from "../../../public/explorer/ld.svg";
@@ -9,7 +9,12 @@ import Deposit from "../../../public/explorer/deposit.svg";
 import Claim from "../../../public/explorer/claim.svg";
 import PushModal from "../modals/PushModal";
 import DefaultLayout from "../layouts";
-import PushPaymentQR from "../modals/PushPaymentQR"; 
+import PushPaymentQR from "../modals/PushPaymentQR";
+import { useMutation, useQuery } from "@apollo/client";
+import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import toast from "react-hot-toast";
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useRouter } from "next/navigation";
 
 interface ExploreProps {
   title: string;
@@ -30,45 +35,92 @@ const Transfer = () => {
   const [modalTitle, setModalTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [walletAddress, setWalletAddress] = useState("");
+  const [tokens, setTokens] = useState<any>([]);
+  const router = useRouter();
+  const [response, setResponse] = useState<{
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  }>({
+    email: "",
+    link: "",
+    message: "",
+    token: "",
+  });
 
   const theme = useTheme();
-
-  const handleOpenModal = (title: string) => {
-    if (title === "Push") {
-      setModalTitle("Details");
-      setIsPushModalOpen(true);
-    }
-  };
-
-  const handleCloseModal = () => {
-    setIsPushModalOpen(false);
-  };
-
-  const handleCloseQRModal = () => {
-    setIsQRModalOpen(false);
-  };
 
   const handleSubmitPush = (amount: string) => {
     setIsPushModalOpen(false);
     setWalletAddress("");
     setIsQRModalOpen(true);
   };
+  // use hooks
+  const [payPush, { loading: pushLoading, error: pushError }] =
+    useMutation(PAY_PUSH_MUTATION);
+
+  //  actions
+  const handlePush = async (opts: {
+    amount: string;
+    email: string;
+    name?: string;
+    phone: string;
+    method: string;
+    token?: string;
+  }) => {
+    try {
+      const { data } = await payPush({
+        variables: {
+          data: {
+            amount: opts.amount,
+            email: opts.email,
+            name: opts.name,
+            phone: opts.phone,
+            method: opts.method,
+            token: opts.token,
+          },
+        },
+      });
+
+      if (data?.payPush) {
+        console.log("data", data);
+        setIsQRModalOpen(true);
+
+        setResponse({
+          email: data.payPush.email,
+          link: data.payPush.link,
+          message: data.payPush.message,
+          token: data.payPush.token,
+        });
+        toast.success("Payment link generated successfully");
+      }
+      setIsPushModalOpen(false);
+    } catch (error) {
+      setIsQRModalOpen(false);
+      console.error("error", error);
+      if (pushError?.message) {
+        toast.error(pushError.message);
+      }
+      toast.error("An error occurred while processing your request");
+    }
+  };
 
   const Menu: ExploreProps[] = [
     {
       title: "Push",
       icon: Send,
-      link: "",
+      link: "/transfer/push",
     },
     {
       title: "Pull",
       icon: Deposit,
-      link: "",
+      link: "/transfer/pull-reqeust",
     },
     {
       title: "Claim",
       icon: Claim,
-      link: "",
+      link: "/transfer/claim",
     },
   ];
 
@@ -148,9 +200,7 @@ const Transfer = () => {
                   gap: "18px",
                 }}
                 onClick={() => {
-                  if (item.title === "Push") {
-                    handleOpenModal(item.title); 
-                  }
+                  router.push(item.link);
                 }}
               >
                 <Box
@@ -336,10 +386,10 @@ const Transfer = () => {
         </Box>
       </DefaultLayout>
 
-      <PushModal
+      {/* <PushModal
         isOpen={isPushModalOpen}
         onClose={handleCloseModal}
-        onSubmit={handleSubmitPush}
+        onSubmit={handlePush}
         modalTitle={modalTitle}
         amount={amount}
         setAmount={setAmount}
@@ -347,10 +397,13 @@ const Transfer = () => {
         cancelText="Cancel"
       />
 
-     
       {isQRModalOpen && (
-        <PushPaymentQR walletAddress={walletAddress} onClose={handleCloseQRModal} />
-      )}
+        <PushPaymentQR
+          walletAddress={walletAddress}
+          response={response}
+          onClose={handleCloseQRModal}
+        />
+      )} */}
     </>
   );
 };
