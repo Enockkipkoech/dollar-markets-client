@@ -22,24 +22,24 @@ export const CurvedHome = styled(Box)(({ theme }) => ({
   cursor: "pointer",
 }));
 
-export const BottomNavbarWrapper = styled(BottomNavigation)(({theme}) => ({
+export const BottomNavbarWrapper = styled(BottomNavigation)(({ theme }) => ({
   display: "flex",
   flexDirection: "row",
   justifyContent: "space-between",
   alignItems: "center",
   height: "57px",
   // width: "100%",
-  margin:"auto",
+  margin: "auto",
   padding: "0 10px",
   background: theme.palette.cardBg.main,
   boxShadow: "8px 0px 16px 0px #00000026",
   // position: "fixed",
   bottom: 0,
   left: 0,
-  zIndex: 100
+  zIndex: 999,
 }));
 
-export const IconAndTextWrapper = styled(Box)(({theme}) => ({
+export const IconAndTextWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
@@ -55,7 +55,7 @@ export const IconAndTextWrapper = styled(Box)(({theme}) => ({
     color: theme.palette.primary.main,
 
     "&.active": {
-      color: theme.palette.secondary.main
-    }
-  }
+      color: theme.palette.secondary.main,
+    },
+  },
 }));

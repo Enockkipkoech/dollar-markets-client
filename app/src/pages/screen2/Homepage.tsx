@@ -320,7 +320,7 @@ const StepsContainer = styled(Box)({
     color: "#A1A1A2",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px"
+    fontSize: "13px"
   }
 });
 
@@ -387,62 +387,24 @@ const moneyButtonData = [
   }
 ];
 
-const CarouselData = [
-  {
-    header: "",
-    description: "Africa's Mega App For All Things Dollars.",
-    image: "/homepage2/CopyTrading.svg"
-  },
-  {
-    header: "Learn, Earn",
-    description:
-      "Empower yourself with financial knowledge and tools through DollarApp.",
-    image: "/homepage2/LearnEarn.svg"
-  },
-  {
-    header: "Grow Wealth",
-    description:
-      "Grow  your wealth effortlessly with Dollarapp, your finance companion.",
-    image: "/homepage2/GrowWealth.svg"
-  }
-];
-
-const CarouselData2 = [
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/CopyTrading.svg"
-  },
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/LearnEarn.svg"
-  },
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/GrowWealth.svg"
-  }
-];
-
 const stepsData = [
   {
     image: "/homepage2/register.svg",
     title: "Register as a copy trader",
     content:
-      "Create an account on DollarsApp, Verify and fund it with the amount you want to invest."
+      "Create your DollarsApp account, verify your identity, and fund it with at least $35 to start copy trading."
   },
   {
     image: "/homepage2/follow.svg",
     title: "Follow  & Copy Top Traders",
     content:
-      "Review and choose top traders on DollarsApp that align with your goals, decide how much to invest and automatically copy their trades."
+      "Browse DollarsApp's top performers, select traders matching your goals, set your investment, and auto-copy their trades."
   },
   {
     image: "/homepage2/win.svg",
     title: "Win & Share with community",
     content:
-      "Track your gains and engage with the DollarsApp community to share insights, discuss strategies and learn from fellow traders."
+      "Monitor your profits, share insights, and learn from fellow traders in the DollarsApp community."
   }
 ];
 
@@ -752,10 +714,8 @@ const Homepage = () => {
               marginTop: "50px"
             }}
           >
-            <StartButton
-              onClick={() => router.push("/workOnline#make-money-trends")}
-            >
-              Start today
+            <StartButton onClick={() => router.push("/Earn")}>
+              Get Started
             </StartButton>
           </Box>
         </MoneySection>
@@ -782,7 +742,12 @@ const Homepage = () => {
           <span className="heading">Earn In 3 steps</span>
           {stepsData.map((item, index) => (
             <Box
-              sx={{ display: "flex", alignItems: "center", gap: "20px", paddingTop: "1rem" }}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "20px",
+                paddingTop: "1rem"
+              }}
               key={index}
             >
               <div>
@@ -822,12 +787,7 @@ const Homepage = () => {
               padding: "1.7rem 0"
             }}
           >
-            <Image
-              src="/Swap.svg"
-              alt="swap"
-              width={248}
-              height={124}
-            />
+            <Image src="/Swap.svg" alt="swap" width={248} height={124} />
           </Box>
           <h1>
             <Container>
@@ -888,8 +848,10 @@ const Homepage = () => {
               justifyContent: "space-between",
               alignItems: "center",
               marginTop: "20px",
-              gap: "1rem"
+              gap: "1rem",
+              cursor: "pointer"
             }}
+            onClick={() => router.push("/news")}
           >
             <Typography
               sx={{
@@ -900,7 +862,7 @@ const Homepage = () => {
                 // paddingLeft: "20px",
                 display: "flex",
                 alignItems: "center",
-                gap: "1px",
+                gap: "1px"
               }}
             >
               Learn more

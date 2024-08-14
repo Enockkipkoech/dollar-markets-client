@@ -1,5 +1,6 @@
 import DefaultLayout from "@/components/layouts";
 import AroundWeb from "@/components/workOnline/AroundWeb";
+import Earn from "@/components/workOnline/Earn";
 import Learn from "@/components/workOnline/Learn";
 import LiveNews from "@/components/workOnline/liveNews";
 import Mentors from "@/components/workOnline/Mentors";
@@ -11,8 +12,7 @@ import React from "react";
 const WorkOnline = () => {
   return (
     <div>
-      <DefaultLayout>
-        <LiveNews />
+        {/* <LiveNews />
         <OnlineWork />
         <Learn />
         <Mentors />
@@ -20,12 +20,12 @@ const WorkOnline = () => {
         <TrendingSingle />
         <AroundWeb />
         <br/>
-        <NewsCollection />
+        <NewsCollection /> */}
+        <Earn />
 
         {/* <TrendingNews /> */}
         {/* <MakeMoney /> */}
         {/* <NewsCollection /> */}
-      </DefaultLayout>
     </div>
   );
 };
