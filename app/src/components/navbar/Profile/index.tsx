@@ -61,9 +61,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
       } else if (val === 5) {
         setAvatar(Avatar5);
       }
-      setSelectedAvatar(`${val}`);
-    } else {
-      setSelectedAvatar("1");
     }
   }, [currentUser]);
 
@@ -97,7 +94,6 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   const handleAvatarSelect = (avatar: any) => {
     const val = extractNumberFromAvatarString(avatar.src);
-    console.log("Avatar selected", `Avatar${val}`);
     setSelectedAvatar(1);
 
     if (val === 1) {

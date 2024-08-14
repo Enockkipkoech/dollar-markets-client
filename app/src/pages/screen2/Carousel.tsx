@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from "react";
 import {
   WorkOnlineContainer,
   WorkOnlineWrapper,
-  CarouselContainer,
+  CarouselContainer
 } from "@/styles/workOnline/liveNews-styles";
 import { Box, styled } from "@mui/material";
 import AliceCarousel from "react-alice-carousel";
@@ -15,22 +15,26 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      " Copy trading lets you Mirror experienced traders' moves automatically.",
+      "Copy trading  enables users to automatically execute trades based on the actions of high-performing traders. By selecting and following successful traders, users can have trades replicated in their own accounts.",
     link: "/copytrading/proTraders",
+    linkContent: "Learn More"
   },
   {
-    icon: "/homepage2/copy.svg",
+    icon: "/homepage2/ip2p.svg",
     title: "IP2P",
     content:
-      "IP2P (Instant Peer-to-Peer) lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty.",
+      "IP2P lets you trade cryptocurrencies directly with others in real-time. Transactions are executed instantly, without waiting for the counterparty. ",
     link: "/instant-pay",
+    linkContent: "Learn More"
   },
-  // {
-  //   icon: "/homepage2/copy.svg",
-  //   title: "Copy Trading",
-  //   content:
-  //     "Experience instant peer to peer trading Join Dollars App today to earn dollars effortlessly! Unlock endless opportunities, cash rewards, and financial freedom. Start now"
-  // },
+  {
+    icon: "/homepage2/social.svg",
+    title: "Social Finance",
+    content:
+      "Social finance combines financial management with social interaction, allowing users to share strategies, learn from peers and make collaborative financial decisions through digital platforms.",
+    link: "#",
+    linkContent: "Coming Soon"
+  }
   // {
   //   icon: "/homepage2/copy.svg",
   //   title: "Copy Trading",
@@ -93,8 +97,8 @@ const Carousel = () => {
             margin: 0,
             padding: 0,
             display: "flex",
-            flexDirection: "column",
-            marginTop: "30px",
+            flexDirection: "column"
+            // marginTop: "30px",
           }}
         >
           <AliceCarousel
@@ -105,7 +109,7 @@ const Carousel = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: "100%",
+                    width: "100%"
                   }}
                 >
                   <img src={item.icon} alt="icon" />
@@ -117,7 +121,7 @@ const Carousel = () => {
                   className="learn-more"
                   onClick={() => router.push(`${item.link}`)}
                 >
-                  Learn More
+                  {item.linkContent}
                   <svg
                     width="16"
                     height="16"
@@ -138,7 +142,7 @@ const Carousel = () => {
               0: { items: 1 },
               300: { items: 1 },
               375: { items: 1 },
-              400: { items: 1 },
+              400: { items: 1 }
             }}
             disableDotsControls
             infinite
@@ -172,27 +176,24 @@ const CarouselCard = styled(Box)(({}) => ({
   gap: "5px",
   borderRadius: "10px",
   width: "100%",
-  height: "100%",
+  height: "450px",
   alignItems: "flex-start",
   justifyContent: "flex-start",
   textAlign: "start",
   backgroundColor: "#1A1C22",
   fontFamily: "DM Sans",
-  "& img": {
-    width: "87px",
-    height: "103px",
-  },
+
   ".title": {
     color: "#FFFFFF",
     fontSize: "18.59px",
     fontWeight: "bold",
-    marginTop: "30px",
+    marginTop: "30px"
   },
   ".content": {
     color: "#BCB0C7",
     fontSize: "14px",
     fontWeight: 400,
-    marginTop: "10px",
+    marginTop: "10px"
   },
   ".learn-more": {
     color: "#D6FC3E",
@@ -203,6 +204,6 @@ const CarouselCard = styled(Box)(({}) => ({
     alignItems: "center",
     marginTop: "20px",
     justifyContent: "center",
-    cursor: "pointer",
-  },
+    cursor: "pointer"
+  }
 }));
