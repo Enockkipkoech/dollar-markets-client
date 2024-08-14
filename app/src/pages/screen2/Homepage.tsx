@@ -62,7 +62,7 @@ const HomepageContainer = styled(Box)({
   h1: {
     fontFamily: "DM Sans, sans-serif",
     fontWeight: 700,
-    fontSize: "28px",
+    fontSize: "32px",
     color: "#FFF",
     margin: 0,
     lineHeight: 1.5,
@@ -722,22 +722,32 @@ const Homepage = () => {
 
         <TurnTradeContainer id="trade">
           <h1>
-            Turn <span className="mega-app">Trade Moves</span>
-            <br />
-            into Dollars
-            <br />
+            Trade <span className="mega-app">Dollars</span>
+           
           </h1>
 
           <span className="trade-moves">
-            Want to grow your Dollars? Trading is your key. Here's how it works:
-            Buy low and sell high - pocket the difference. Simple! With Dollars
-            App, trade it all: Stocks, Commodities, Forex, Crypto, and ETFs.
-            Your next trade could be your best yet!
+            Explore smart trading opportunities. Copy successful traders'
+            strategies, engage in secure peer-to-peer transactions, and use
+            community insights to your advantage. From beginners to experts,
+            Dollars App offers tools and social connections for everyone.
           </span>
         </TurnTradeContainer>
         <br />
         <Carousel />
-
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginTop: "20px"
+          }}
+        >
+          <StartButton onClick={() => router.push("/grow-money")}>
+            Get Started
+          </StartButton>
+        </Box>
         <StepsContainer>
           <span className="heading">Earn In 3 steps</span>
           {stepsData.map((item, index) => (
