@@ -854,8 +854,10 @@ const Homepage = () => {
               justifyContent: "space-between",
               alignItems: "center",
               marginTop: "20px",
-              gap: "1rem"
+              gap: "1rem",
+              cursor: "pointer"
             }}
+            onClick={() => router.push("/news")} 
           >
             <Typography
               sx={{

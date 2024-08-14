@@ -27,7 +27,7 @@ const GiftCard: React.FC<GiftCardProps> = ({ title, subtitle, buttonText, imageU
           <CompBtn>{buttonText}</CompBtn>
         </Box>
         <Box sx={{ paddingRight: "1rem" }}>
-          <Image src={imageUrl} height={120} width={130} alt={imageAlt} />
+          <Image src={imageUrl} height={100} width={110} alt={imageAlt} />
         </Box>
       </CompeCard>
     </Box>
