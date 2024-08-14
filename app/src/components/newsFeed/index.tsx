@@ -204,7 +204,7 @@ const NewsFeed = () => {
                     fontSize: "10px",
                     fontFamily: "DM Sans",
                     fontWeight: "400",
-                    padding: "8px"
+                    padding: "0 18px"
                   }}
                 >
                   Token
@@ -244,7 +244,7 @@ const NewsFeed = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: "5px",
-                      padding: "8px"
+                      padding: "0 18px"
                     }}
                   >
                     <Image
