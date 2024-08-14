@@ -15,7 +15,7 @@ const data = [
     icon: "/homepage2/copy.svg",
     title: "Copy Trading",
     content:
-      "IP2P (Instant Peer-to-Peer) feature allows you to directly trade cryptocurrencies with other users in real-time,providing a convenient and efficient way to buy and sell digital assets.",
+      "Copy trading  enables users to automatically execute trades based on the actions of high-performing traders. By selecting and following successful traders, users can have trades replicated in their own accounts.",
     link: "/copytrading/proTraders",
     linkContent: "Learn More"
   },

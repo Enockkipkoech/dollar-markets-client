@@ -387,43 +387,9 @@ const moneyButtonData = [
   }
 ];
 
-const CarouselData = [
-  {
-    header: "",
-    description: "Africa's Mega App For All Things Dollars.",
-    image: "/homepage2/CopyTrading.svg"
-  },
-  {
-    header: "Learn, Earn",
-    description:
-      "Empower yourself with financial knowledge and tools through DollarApp.",
-    image: "/homepage2/LearnEarn.svg"
-  },
-  {
-    header: "Grow Wealth",
-    description:
-      "Grow  your wealth effortlessly with Dollarapp, your finance companion.",
-    image: "/homepage2/GrowWealth.svg"
-  }
-];
 
-const CarouselData2 = [
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/CopyTrading.svg"
-  },
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/LearnEarn.svg"
-  },
-  {
-    header: "",
-    description: ["Powered By ", "Web3 & Blockchain", " Technologies"],
-    image: "/homepage2/GrowWealth.svg"
-  }
-];
+
+
 
 const stepsData = [
   {
@@ -753,9 +719,9 @@ const Homepage = () => {
             }}
           >
             <StartButton
-              onClick={() => router.push("/earn")}
+              onClick={() => router.push("/Earn")}
             >
-              Start today
+              Get Started
             </StartButton>
           </Box>
         </MoneySection>
