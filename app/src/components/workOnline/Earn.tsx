@@ -7,7 +7,7 @@ import Image from "next/image";
 function Earn() {
   const earndata = [
     {
-      icon: "/homepage2/copy.svg",
+      icon: "/guides.svg",
       title: "Guides",
       content:
         "Step-by-Step Success: Practical Earning Guides Easy-to-follow guides on various money-making methods.",
@@ -15,7 +15,7 @@ function Earn() {
       linkText: "Start Learning"
     },
     {
-      icon: "/homepage2/copy.svg",
+      icon: "/masterclass.svg",
       title: "Masterclasses",
       content:
         "Level Up Your Skills: In-Depth Masterclasses Comprehensive courses taught by professionals in different earning niches. ",
@@ -23,7 +23,7 @@ function Earn() {
       linkText: "Enroll Today"
     },
     {
-      icon: "/homepage2/copy.svg",
+      icon: "/blogs.svg",
       title: "Blogs",
       content:
         "Insider Insights: Expert Money-Making Tips Expert advice and success stories to boost your earning potential.",
