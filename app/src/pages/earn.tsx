@@ -74,9 +74,9 @@ function Earn() {
             borderRadius: "10px",
             padding: "30px 20px",
             display: "flex",
-            gap: "1rem",
+            gap: "10px",
             alignItems: "center",
-            marginTop: "1.5rem"
+            marginTop: "1.5rem",
           }}
         >
           <Typography
