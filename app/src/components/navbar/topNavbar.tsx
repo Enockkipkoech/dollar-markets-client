@@ -15,6 +15,7 @@ import Avatar3 from "./../../../public/nav/Avatar3.svg";
 import Avatar4 from "./../../../public/nav/Avatar4.svg";
 import Avatar5 from "./../../../public/nav/Avatar5.svg";
 import { useAuth } from "@/context/AuthProvider";
+import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
 
 function toOneDecimalPlaceWithoutRounding(number) {
   // Convert the number to a string
@@ -43,6 +44,7 @@ const TopNavbar = () => {
   const handleClose = () => setOpen(false);
   const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
   const [avatar, setAvatar] = useState<string>(Avatar1);
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const { user } = useAuth();
 
@@ -55,7 +57,9 @@ const TopNavbar = () => {
     variables: {
       input: {
         base_currency: "USD",
-        currency: "KES",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
         value: "1",
       },
     },
@@ -79,6 +83,17 @@ const TopNavbar = () => {
   }
 
   useEffect(() => {
+    getCountryCountryCode()
+      .then((data) => {
+        console.log("User IP: -> ", data);
+        setCountryInfo(data);
+      })
+      .catch((error) => {
+        console.error("Error getting user IP info: ", error);
+      });
+  }, [router]);
+
+  useEffect(() => {
     if (user?.photo && !user.photo.includes("avatar")) {
       const val = Number(user.photo);
       if (val === 1) {
@@ -97,7 +112,7 @@ const TopNavbar = () => {
       setSelectedAvatar("1");
     }
   }, [user]);
-  
+
   return (
     <NavContainer>
       <NavWrapper>
@@ -135,7 +150,16 @@ const TopNavbar = () => {
               }}
             >
               <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
-              <Image src="/nav/flag.svg" width={21} height={15} alt="" />
+              <Image
+                src={
+                  countrInfo?.country?.url
+                    ? countrInfo?.country?.url
+                    : "/nav/flag.svg"
+                }
+                width={21}
+                height={21}
+                alt=""
+              />
             </Box>
             <Typography
               sx={{

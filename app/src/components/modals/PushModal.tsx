@@ -9,46 +9,90 @@ import {
   FormControl,
   InputLabel,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { InnerDrawer } from "@/styles/common-styles";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useMutation, useQuery } from "@apollo/client";
+import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import toast from "react-hot-toast";
 
-interface PushModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSubmit: (
-    amount: string,
-    name: string,
-    phoneNumber: string,
-    email: string,
-    token: string,
-    method: string
-  ) => void;
-  modalTitle?: string;
-  amount?: string;
-  setAmount: React.Dispatch<React.SetStateAction<string>>;
-  buttonTitle?: string;
-  cancelText?: string;
-}
-
-const PushModal: React.FC<PushModalProps> = ({
-  isOpen,
-  onClose,
-  onSubmit,
-  modalTitle = "Details",
-  amount,
-  setAmount,
-  buttonTitle = "Submit",
-  cancelText = "Cancel",
-}) => {
+const PushPayPage = () => {
   const theme = useTheme();
   const [name, setName] = useState("");
+  const [amount, setAmount] = useState("");
   const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [token, setToken] = useState<string>("");
+  const [tokens, setTokens] = useState<Array<any>>([]);
+  const [token, setToken] = useState("");
   const [method, setMethod] = useState<string>("");
   const [selectedToken, setSelectedToken] = useState<string>("");
+  const [methods, setMethods] = useState<
+    Array<{ label: string; value: string }>
+  >([
+    { label: "Crypto", value: "crypto" },
+    { label: "Wallet", value: "wallet" },
+  ]);
+
+  // use hooks
+  const [payPush, { loading: pushLoading, error: pushError }] =
+    useMutation(PAY_PUSH_MUTATION);
+
+  //  actions
+  const handlePush = async (opts: {
+    amount: string;
+    email: string;
+    name?: string;
+    phone: string;
+    method: string;
+    token?: string;
+  }) => {
+    try {
+      const { data } = await payPush({
+        variables: {
+          data: {
+            amount: opts.amount,
+            email: opts.email,
+            name: opts.name,
+            phone: opts.phone,
+            method: opts.method,
+            token: opts.token,
+          },
+        },
+      });
+
+      if (data?.payPush) {
+        console.log("data", data);
+
+        setResponse({
+          email: data.payPush.email,
+          link: data.payPush.link,
+          message: data.payPush.message,
+          token: data.payPush.token,
+        });
+        toast.success("Payment link generated successfully");
+      }
+    } catch (error) {
+      console.error("error", error);
+      if (pushError?.message) {
+        toast.error(pushError.message);
+      }
+      toast.error("An error occurred while processing your request");
+    }
+  };
+
+  const [response, setResponse] = useState<{
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  }>({
+    email: "",
+    link: "",
+    message: "",
+    token: "",
+  });
   const [error, setError] = useState({
     name: false,
     phoneNumber: false,
@@ -79,10 +123,35 @@ const PushModal: React.FC<PushModalProps> = ({
     });
 
     if (!hasError) {
-      onSubmit(amount!, name, phoneNumber, email, token, method);
-      onClose();
+      handlePush({
+        amount: amount!,
+        name,
+        phone: phoneNumber,
+        email,
+        token,
+        method,
+      });
     }
   };
+
+  const {
+    loading: walletLoading,
+    error: walletError,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+  useEffect(() => {
+    if (wallet) {
+      setTokens(wallet.myCryptoWallet);
+      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
+      console.log("M wallet Crypto ", wallet.myCryptoWallet);
+      setToken(defaultToken?.address || "");
+    }
+
+    const defaultmethod = methods.find((method) => method.value === "crypto");
+    setMethod(defaultmethod?.value || "");
+  }, [wallet]);
 
   const cryptoData = [
     { code: "BTC", label: "BTC", image: "/BTC.png" },
@@ -91,12 +160,9 @@ const PushModal: React.FC<PushModalProps> = ({
     { code: "SOL", label: "SOL", image: "/SOL.svg" },
   ];
 
-  if (!isOpen) return null;
-
   return (
     <>
       <Box
-        onClick={onClose}
         sx={{
           position: "fixed",
           top: 0,
@@ -143,9 +209,9 @@ const PushModal: React.FC<PushModalProps> = ({
                 color: "#FFFFFF",
               }}
             >
-              {modalTitle}
+              Push
             </Typography>
-            <Button onClick={onClose}>
+            <Button>
               <CloseIcon sx={{ color: "#6C757D" }} />
             </Button>
           </Box>
@@ -307,28 +373,29 @@ const PushModal: React.FC<PushModalProps> = ({
               >
                 Select Token
               </Typography>
-              <FormControl
-                fullWidth
-                error={error.token}
-                sx={{ maxWidth: "200px" }}
-              >
+              <FormControl fullWidth error={error.token}>
                 <Select
                   value={token}
                   onChange={(e) => {
                     const selectedToken = e.target.value as string;
                     setToken(selectedToken);
-                    setSelectedToken(cryptoData.find(
-                      (crypto) => crypto.code === selectedToken
-                    )?.image || "");
+                    setSelectedToken(
+                      cryptoData.find((crypto) => crypto.code === selectedToken)
+                        ?.image || ""
+                    );
                   }}
                   sx={tokenSelectStyle}
                   displayEmpty
                   IconComponent={KeyboardArrowDownIcon}
                   renderValue={(value) => {
-                    const tokenImage = cryptoData.find(
-                      (crypto) => crypto.code === value
-                    )?.image;
+                    console.log("Value ", value);
+                    let symbol = tokens.find(
+                      (crypto) => crypto.address === value
+                    )?.symbol;
 
+                    let tokenImage = `/currency/${symbol}.svg`;
+
+                    console.log("Token Image ", tokenImage);
                     return (
                       <Box
                         sx={{
@@ -342,21 +409,27 @@ const PushModal: React.FC<PushModalProps> = ({
                           <img
                             src={tokenImage}
                             alt={value}
-                            style={{ width: "20px", height: "20px",position: "absolute", top: "4px", right: "5px" }}
+                            style={{
+                              width: "20px",
+                              height: "20px",
+                              position: "absolute",
+                              top: "4px",
+                              right: "5px",
+                            }}
                           />
                         )}
                         <Typography
                           variant="body2"
                           sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
                         >
-                          {value}
+                          {symbol}
                         </Typography>
                       </Box>
                     );
                   }}
                 >
-                  {cryptoData.map((crypto) => (
-                    <MenuItem key={crypto.code} value={crypto.code}>
+                  {tokens.map((crypto) => (
+                    <MenuItem key={crypto.symbol} value={crypto.address}>
                       <Box
                         sx={{
                           display: "flex",
@@ -365,15 +438,15 @@ const PushModal: React.FC<PushModalProps> = ({
                         }}
                       >
                         <img
-                          src={crypto.image}
-                          alt={crypto.label}
+                          src={`/currency/${crypto.symbol}.svg`}
+                          alt={crypto.symbol}
                           style={{ width: "20px", height: "20px" }}
                         />
                         <Typography
                           variant="body2"
                           sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
                         >
-                          {crypto.label}
+                          {crypto.symbol}
                         </Typography>
                       </Box>
                     </MenuItem>
@@ -401,10 +474,9 @@ const PushModal: React.FC<PushModalProps> = ({
                   onChange={(e) => setMethod(e.target.value as string)}
                   sx={selectStyle}
                 >
-                  <MenuItem value="bank">Card</MenuItem>
-                  <MenuItem value="mobile">Mpesa</MenuItem>
-                  <MenuItem value="crypto">Crypto</MenuItem>
-                  <MenuItem value="wallet">Wallet</MenuItem>
+                  {methods.map((method) => (
+                    <MenuItem value={method.value}>{method.label}</MenuItem>
+                  ))}
                 </Select>
               </FormControl>
             </Box>
@@ -415,11 +487,7 @@ const PushModal: React.FC<PushModalProps> = ({
             onClick={handleSubmit}
             sx={submitButtonStyle}
           >
-            {buttonTitle}
-          </Button>
-
-          <Button onClick={onClose} variant="text" sx={cancelButtonStyle}>
-            {cancelText}
+            Submit
           </Button>
         </InnerDrawer>
       </Box>
@@ -496,4 +564,4 @@ const tokenSelectStyle = {
   },
 };
 
-export default PushModal;
+export default PushPayPage;
