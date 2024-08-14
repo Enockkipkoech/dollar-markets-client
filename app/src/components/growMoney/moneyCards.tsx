@@ -27,6 +27,8 @@ import { BlogsImgContainer } from "@/styles/OnlineWork-styles";
 import { GuidesButton } from "@/styles/guides/guides-styles";
 import Carousel from "./Carousel";
 import { BlueButton } from "@/styles/Buttons";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
 
 interface revCardDataProps {
   imageUrl: string;
@@ -52,29 +54,31 @@ const coinsCard = [
     imageUrl: "/BTC1.png",
     title: "BTC",
     coin: "Bitcoin",
-    dollar: "$64,209",
-    change: "+0.5%",
   },
   {
     imageUrl: "/ETH.png",
     title: "ETH",
     coin: "Ethereum",
-    dollar: "$34,209",
-    change: "+0.5%",
   },
   {
-    imageUrl: "/BTC1.png",
-    title: "REV",
-    coin: "Revian",
-    dollar: "$129",
-    change: "+0.5%",
+    imageUrl: "/USDT.webp",
+    title: "USDT",
+    coin: "Tether",
   },
   {
-    imageUrl: "/BTC.png",
-    title: "BTC",
-    coin: "Bitcoin",
-    dollar: "$64,209",
-    change: "-0.5%",
+    imageUrl: "/BNB.svg",
+    title: "BNB",
+    coin: "Binance Coin",
+  },
+  {
+    imageUrl: "/SOL.svg",
+    title: "SOL",
+    coin: "Solana",
+  },
+  {
+    imageUrl: "/USDC.webp",
+    title: "USDC",
+    coin: "USD Coin",
   },
 ];
 
@@ -209,6 +213,37 @@ const MoneyCards = () => {
     localStorage.setItem("hasSeenCopyTradingModal", "true");
   };
 
+  //recreate the coinsCard array with the new data including the rates
+  const newCoinsCard = coinsCard.map((coin) => {
+    const {
+      data: cryptoRates,
+      loading: isLoadingCryptoRates,
+      error: cryptoError,
+      refetch: refetchCryptoRates,
+    } = useQuery(CURRENCY_RATES_CONVERTER, {
+      variables: {
+        input: {
+          base_currency: coin.title,
+          currency: "USD",
+          value: "1",
+        },
+      },
+    });
+
+    useEffect(() => {
+      const intervalId = setInterval(() => {
+        refetchCryptoRates();
+      }, 1000 * 60 * 60); // Refetch every 1 hr
+
+      return () => clearInterval(intervalId); // Cleanup interval on component unmount
+    }, [refetchCryptoRates]);
+
+    return {
+      ...coin,
+      rate: cryptoRates?.currencyRate?.data?.value.toFixed(2),
+    };
+  });
+
   return (
     <DefaultLayout>
       <MoneyContainer>
@@ -299,7 +334,7 @@ const MoneyCards = () => {
                   borderRadius: "2px",
                   color: "#000",
                   padding: "1px 3px",
-                  display: "flex", 
+                  display: "flex",
                   justifyContent: "flex-end",
                 }}
               >
@@ -319,20 +354,21 @@ const MoneyCards = () => {
               <Image src="/Wallet.svg" height={24} width={24} alt="" />
             </IconWrapper>
             <TextWrapper>
-            <span
+              <span
                 style={{
                   fontSize: "8px",
                   background: "#D6FC3E",
                   borderRadius: "2px",
                   color: "#000",
                   padding: "1px 3px",
-                  display: "flex", 
+                  display: "flex",
                   justifyContent: "flex-end",
                 }}
               >
                 Coming soon
               </span>{" "}
-              Social Finance</TextWrapper>
+              Social Finance
+            </TextWrapper>
           </MoneyBox>
         </MoneyBoxCards>
         <Box sx={{ marginY: 3 }}>
@@ -347,7 +383,7 @@ const MoneyCards = () => {
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <MoneyTopic>Markets preview</MoneyTopic>
           <Container sx={{ marginTop: "10px" }}>
-            {coinsCard.map((coin, index) => (
+            {newCoinsCard.map((coin, index) => (
               <CoinsCard key={index}>
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
@@ -366,8 +402,8 @@ const MoneyCards = () => {
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
                 >
-                  <span className="dollar">{coin.dollar}</span>
-                  <span
+                  <span className="dollar">${coin.rate}</span>
+                  {/* <span
                     className="change"
                     style={{
                       color:
@@ -387,7 +423,7 @@ const MoneyCards = () => {
                         {coin.change}
                       </>
                     )}
-                  </span>
+                  </span> */}
                 </Box>
               </CoinsCard>
             ))}

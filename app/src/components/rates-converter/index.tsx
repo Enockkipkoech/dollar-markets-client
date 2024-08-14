@@ -32,7 +32,7 @@ import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 // const currencies = [{ code: "USD", label: "USD", image: "/usd-flag.png" }];
 
 const cryptoData = [
-  { code: "BTC", label: "BTC", image: "/BTC.png" },
+  { code: "BTC", label: "BTC", image: "/BTC1.png" },
   { code: "ETH", label: "ETH", image: "/ETH.svg" },
   { code: "BNB", label: "BNB", image: "/BNB.svg" },
   { code: "SOL", label: "SOL", image: "/SOL.svg" },
