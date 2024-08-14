@@ -132,3 +132,5 @@ export const JoinCardContainer = styled(Box)(() => ({
     
   }
 }));
+
+

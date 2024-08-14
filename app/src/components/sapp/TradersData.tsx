@@ -122,7 +122,8 @@ const TradersData: React.FC = () => {
     const interval = setInterval(() => {
       nextSlide();
     }, 4500);
-    return () => clearInterval(interval);  // useEffect(() => {
+    return () => clearInterval(interval);
+      // useEffect(() => {
       //   const interval = setInterval(() => {
       //     nextSlide();
       //   }, 4500);

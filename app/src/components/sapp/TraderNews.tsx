@@ -25,7 +25,6 @@ import {
   TwitterShareButton,
   TelegramIcon,
   TelegramShareButton,
-  TwitterIcon,
   WhatsappIcon,
   WhatsappShareButton,
 } from "react-share";
@@ -98,13 +97,11 @@ const emojiList = [
 ];
 
 const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
-  const [liked, setLiked] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedEmojis, setSelectedEmojis] = useState<Emoji[][]>(
     cards.map(() => [])
   );
-  const [openEmojiPicker, setOpenEmojiPicker] = useState(false);
   const urlToShare = "https://dollarapp.me/"; // The URL you want to share
   const twitterInviteUrl = "https://twitter.com/messages/compose?recipient_id="; // Replace with the actual Twitter invite URL
   const [openShareDialog, setOpenShareDialog] = useState(false);
