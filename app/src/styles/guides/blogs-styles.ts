@@ -5,8 +5,7 @@ export const BlogsCardContainer = styled(Box)(() => ({
   flexDirection: 'column',
   width: '100%',
   fontFamily: "DM Sans",
-
-//   height: '191px',
+  height: '101px',
   borderRadius: '8px',
   gap: '10px',
   padding: '10px 9px',

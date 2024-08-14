@@ -59,21 +59,23 @@ const products = [
     date: "Coming Soon",
     imageSrc: "https://airdrops.io/wp-content/uploads/2022/08/Pontem-logo.jpg",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://claim.liquidswap.com/"
+    link: "https://claim.liquidswap.com/"
   },
   {
     token: "Hamster Kombat",
     date: "Coming Soon",
-    imageSrc: "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
+    imageSrc:
+      "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown."
+    link: "https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown."
   },
   {
     token: "Pixelverse",
     date: "Launched",
-    imageSrc: "https://cdn.prod.website-files.com/65ddc95690adaad78f8add57/65e0a2093a737eb60f509231_Group%204.webp",
+    imageSrc:
+      "https://cdn.prod.website-files.com/65ddc95690adaad78f8add57/65e0a2093a737eb60f509231_Group%204.webp",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
-    link:"https://airdrops.io/pixelverse/"
+    link: "https://airdrops.io/pixelverse/"
   }
 ];
 const NewsFeed = () => {
@@ -82,7 +84,7 @@ const NewsFeed = () => {
   return (
     <NewsContainer>
       <NewsWrapper>
-      <Typography
+        <Typography
           sx={{
             fontFamily: "DM Sans",
             fontSize: "2rem",
@@ -90,29 +92,20 @@ const NewsFeed = () => {
             marginTop: "2rem"
           }}
         >
-          {" "}
+          Get{" "}
           <span
             style={{
               color: "#D6FC3E"
             }}
           >
-            Learn
+            Rewarded
           </span>{" "}
-          from the{" "}
-          <span
-            style={{
-              color: "#D6FC3E"
-            }}
-          >
-            Best
-          </span>{" "}
-          <br />
-          and Start Earning
+          for using Dollars App
         </Typography>
         <Typography sx={{ fontFamily: "DM Sans" }}>
-          Your wealth creation journey starts by <br /> enrolling in Dollars App
-          Masterclasses with <br /> others in real-time, using Mpesa, cards, or{" "}
-          <br /> bank transfers
+          Enjoy instant rewards through airdrops, increase your balance with
+          sign-up bonuses, and multiply your earnings by inviting friends– earn
+          bonuses when they join and start copy trading.
         </Typography>
         <Box
           sx={{
@@ -130,7 +123,7 @@ const NewsFeed = () => {
               fontFamily: "DM Sans",
               fontSize: "1rem",
               fontWeight: "600",
-             width:"max-content",
+              width: "max-content"
             }}
           >
             <span
@@ -140,9 +133,7 @@ const NewsFeed = () => {
             >
               Airdrops
             </span>
-            <br /> Sign Up bonuses{" "}
-          {/* <br/> */}
-          & More
+            <br /> Sign Up bonuses {/* <br/> */}& More
           </Typography>
           <Box>
             <Image src="/explore/gift.png" height={100} width={150} alt="" />
@@ -319,7 +310,7 @@ const NewsFeed = () => {
                       sx={{
                         position: "relative",
                         width: "47px",
-                        height: "21px",
+                        height: "21px"
                       }}
                     >
                       {product.icon.map((iconSrc, idx) => (
@@ -338,18 +329,18 @@ const NewsFeed = () => {
                         />
                       ))}
                     </Box>
-                    <Link href={product.link} target="_blank" >
-                    <Typography
-                      sx={{
-                        color: "#575B66",
-                        fontSize: "10px",
-                        fontFamily: "DM Sans",
-                        fontWeight: "400",
-                        textDecoration: "underline"
-                      }}
-                    >
-                      Explore
-                    </Typography>
+                    <Link href={product.link} target="_blank">
+                      <Typography
+                        sx={{
+                          color: "#575B66",
+                          fontSize: "10px",
+                          fontFamily: "DM Sans",
+                          fontWeight: "400",
+                          textDecoration: "underline"
+                        }}
+                      >
+                        Explore
+                      </Typography>
                     </Link>
                   </TableCell>
                 </TableRow>
@@ -360,7 +351,7 @@ const NewsFeed = () => {
         <Box>
           <GiftCard
             title="Invite Your Friends"
-            subtitle="Get $20 gift box"
+            subtitle="Get 10% in sign up bonuses when your referrals start copy trading"
             buttonText="Invite"
             imageUrl="/explore/prize.png"
             imageAlt="Prize Image"
