@@ -18,11 +18,18 @@ import { useQuery } from "@apollo/client";
 interface PushPaymentQRProps {
   walletAddress: string;
   onClose: () => void;
+  response?: {
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  };
 }
 
 const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
   walletAddress,
   onClose,
+  response,
 }) => {
   const theme = useTheme();
   const [selectedTab, setSelectedTab] = useState(0);
@@ -85,8 +92,8 @@ const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
   };
 
   const handleConfirmDeposit = () => {
-    setIsQRModalOpen(false);  // Close the PushPaymentQR modal
-    setIsMoneyPushedModalOpen(true);  // Open the MoneyPushedModal
+    setIsQRModalOpen(false); // Close the PushPaymentQR modal
+    setIsMoneyPushedModalOpen(true); // Open the MoneyPushedModal
   };
 
   const handleCloseMoneyPushedModal = () => {
@@ -278,7 +285,10 @@ const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
               >
                 {pkAddress.substring(0, 10) + "..." + pkAddress.slice(-4)}
               </Typography>
-              <Button onClick={handleCopy} sx={{ minWidth: "auto", padding: 0 }}>
+              <Button
+                onClick={handleCopy}
+                sx={{ minWidth: "auto", padding: 0 }}
+              >
                 <Image width={20} height={20} src="/GC.svg" alt="Copy" />
               </Button>
             </Box>
