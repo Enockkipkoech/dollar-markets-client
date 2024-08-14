@@ -296,8 +296,6 @@ const MoneyCards = () => {
                 style={{
                   fontSize: "8px",
                   background: "#D6FC3E",
-                  // width: "28px",
-                  // height: "9px",
                   borderRadius: "2px",
                   color: "#000",
                   padding: "1px 3px",
@@ -316,11 +314,25 @@ const MoneyCards = () => {
             </IconWrapper>
             <TextWrapper>IP2P</TextWrapper>
           </MoneyBox>
-          <MoneyBox onClick={() => router.push("/copytrading/miniapp")}>
+          <MoneyBox>
             <IconWrapper>
               <Image src="/Wallet.svg" height={24} width={24} alt="" />
             </IconWrapper>
-            <TextWrapper>Social Finance</TextWrapper>
+            <TextWrapper>
+            <span
+                style={{
+                  fontSize: "8px",
+                  background: "#D6FC3E",
+                  borderRadius: "2px",
+                  color: "#000",
+                  padding: "1px 3px",
+                  display: "flex", 
+                  justifyContent: "flex-end",
+                }}
+              >
+                Coming soon
+              </span>{" "}
+              Social Finance</TextWrapper>
           </MoneyBox>
         </MoneyBoxCards>
         <Box sx={{ marginY: 3 }}>

@@ -276,7 +276,7 @@ const PushPaymentQR: React.FC<PushPaymentQRProps> = ({
                   fontSize: "12px",
                 }}
               >
-                {pkAddress.substring(0, 6) + "..." + pkAddress.slice(-4)}
+                {pkAddress.substring(0, 10) + "..." + pkAddress.slice(-4)}
               </Typography>
               <Button onClick={handleCopy} sx={{ minWidth: "auto", padding: 0 }}>
                 <Image width={20} height={20} src="/GC.svg" alt="Copy" />
