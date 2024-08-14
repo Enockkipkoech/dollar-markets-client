@@ -97,9 +97,9 @@ const NewsFeed = () => {
               <br />
               for using
               <br />
-              Dollars Ap
+              Dollars App
             </span>
-            <Box
+            {/* <Box
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -116,7 +116,7 @@ const NewsFeed = () => {
               }}
             >
               Coming Soon
-            </Box>
+            </Box> */}
           </Box>
         </JoinCardContainer>
         {newsData.slice(0, 1).map((blogs, index) => (
@@ -185,8 +185,8 @@ const NewsFeed = () => {
               }}
             >
               <span className="time">
-                <AccessTimeIcon sx={{ width: "13px", heigth: "13px" }} />
-                Ends in 10h:51m:24s
+                {/* <AccessTimeIcon sx={{ width: "13px", heigth: "13px" }} /> */}
+                Coming Soon
               </span>
             </Box>
           </Box>
@@ -204,7 +204,7 @@ const NewsFeed = () => {
                     fontSize: "10px",
                     fontFamily: "DM Sans",
                     fontWeight: "400",
-                    padding: "8px"
+                    padding: "0 18px"
                   }}
                 >
                   Token
@@ -244,7 +244,7 @@ const NewsFeed = () => {
                       display: "flex",
                       alignItems: "center",
                       gap: "5px",
-                      padding: "8px"
+                      padding: "0 18px"
                     }}
                   >
                     <Image
@@ -319,7 +319,7 @@ const NewsFeed = () => {
                         textDecoration: "underline"
                       }}
                     >
-                      Learn More
+                      Explore
                     </Typography>
                     </Link>
                   </TableCell>
