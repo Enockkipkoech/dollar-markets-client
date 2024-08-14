@@ -121,7 +121,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
       setTimeout(() => {
         onClose();
         const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log(urlWithoutQuery);
+        // console.log(urlWithoutQuery);
         router.push(urlWithoutQuery);
       }, 3000);
 
@@ -154,7 +154,7 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
   const { query } = router;
   useEffect(() => {
-    console.log(query);
+    // console.log(query);
   }, [query]);
   return (
     <>

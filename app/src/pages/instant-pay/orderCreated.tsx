@@ -117,11 +117,12 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
 
   const [notifyTx, { data, loading, error }] = useMutation(NOTIFY_TRANSACTION);
 
-  const handleFundsSend = () => {
+  const handleFundsSend = async() => {
     try {
-      const response = notifyTx({
+      const response =await notifyTx({
         variables: { where: { invoiceNumber: orderData.orderId } },
       });
+      // console.log(response);
       setNotifyTime(5 * 60);
     } catch (error) {
       toast.error("an error accured while processing your request");
