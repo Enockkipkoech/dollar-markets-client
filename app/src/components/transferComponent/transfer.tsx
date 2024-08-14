@@ -15,6 +15,8 @@ import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useRouter } from "next/navigation";
+import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
+import TransactionsTable from "../wallet/transactions";
 
 interface ExploreProps {
   title: string;
@@ -51,60 +53,21 @@ const Transfer = () => {
 
   const theme = useTheme();
 
-  const handleSubmitPush = (amount: string) => {
-    setIsPushModalOpen(false);
-    setWalletAddress("");
-    setIsQRModalOpen(true);
-  };
   // use hooks
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
-  //  actions
-  const handlePush = async (opts: {
-    amount: string;
-    email: string;
-    name?: string;
-    phone: string;
-    method: string;
-    token?: string;
-  }) => {
-    try {
-      const { data } = await payPush({
-        variables: {
-          data: {
-            amount: opts.amount,
-            email: opts.email,
-            name: opts.name,
-            phone: opts.phone,
-            method: opts.method,
-            token: opts.token,
-          },
-        },
-      });
-
-      if (data?.payPush) {
-        console.log("data", data);
-        setIsQRModalOpen(true);
-
-        setResponse({
-          email: data.payPush.email,
-          link: data.payPush.link,
-          message: data.payPush.message,
-          token: data.payPush.token,
-        });
-        toast.success("Payment link generated successfully");
-      }
-      setIsPushModalOpen(false);
-    } catch (error) {
-      setIsQRModalOpen(false);
-      console.error("error", error);
-      if (pushError?.message) {
-        toast.error(pushError.message);
-      }
-      toast.error("An error occurred while processing your request");
-    }
-  };
+  const {
+    loading: transactionsLoading,
+    error: transactionsError,
+    data: transactions,
+    refetch: refetchTransactions,
+  } = useQuery(FIAT_TRANSACTION_QUERY, {
+    variables: {
+      take: 10,
+      skip: 0,
+    },
+  });
 
   const Menu: ExploreProps[] = [
     {
@@ -122,12 +85,6 @@ const Transfer = () => {
       icon: Claim,
       link: "/transfer/claim",
     },
-  ];
-
-  const transactions: Transaction[] = [
-    { id: 1, type: "Push", amount: 31.54, status: "Completed" },
-    { id: 2, type: "Claim", amount: 31.54, status: "Completed" },
-    { id: 3, type: "Pull", amount: 54.55, status: "Completed" },
   ];
 
   return (
@@ -309,79 +266,11 @@ const Transfer = () => {
                 Status
               </Typography>
             </Box>
-            {transactions.map((transaction) => (
-              <Box
-                key={transaction.id}
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr 1fr",
-                  gap: "0.5rem",
-                  padding: "1rem",
-                  borderRadius: "10px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans, Montserrat",
-                    fontWeight: 400,
-                    fontSize: "14px",
-                    color: "#6C757D",
-                  }}
-                >
-                  {transaction.id}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontWeight: 500,
-                    fontSize: "12px",
-                    color: "#FFF",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  {transaction.type}
-                  <Image
-                    src={
-                      transaction.type === "Push"
-                        ? pd
-                        : transaction.type === "Claim"
-                        ? cd
-                        : ld
-                    }
-                    width={8}
-                    height={7}
-                    alt={transaction.type}
-                  />
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans, Montserrat",
-                    fontWeight: 400,
-                    fontSize: "10px",
-                    color: "#575B66",
-                  }}
-                >
-                  {transaction.amount}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontWeight: 400,
-                    fontSize: "10px",
-                    color: "#00B67A",
-                    border: "0.5px solid #00D25B",
-                    textAlign: "center",
-                    borderRadius: "4px",
-                    padding: "4px 10px",
-                  }}
-                >
-                  {transaction.status}
-                </Typography>
-              </Box>
-            ))}
+            <TransactionsTable
+              isLoading={transactionsLoading}
+              isError={!!transactionsError}
+              transactions={transactions?.fiatTransactions || []}
+            />
           </Box>
         </Box>
       </DefaultLayout>
