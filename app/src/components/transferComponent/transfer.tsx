@@ -1,6 +1,6 @@
 import { Box, Grid, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
 import cd from "../../../public/explorer/cd.svg";
 import ld from "../../../public/explorer/ld.svg";
@@ -9,7 +9,14 @@ import Deposit from "../../../public/explorer/deposit.svg";
 import Claim from "../../../public/explorer/claim.svg";
 import PushModal from "../modals/PushModal";
 import DefaultLayout from "../layouts";
-import PushPaymentQR from "../modals/PushPaymentQR"; 
+import PushPaymentQR from "../modals/PushPaymentQR";
+import { useMutation, useQuery } from "@apollo/client";
+import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import toast from "react-hot-toast";
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useRouter } from "next/navigation";
+import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
+import TransactionsTable from "../wallet/transactions";
 
 interface ExploreProps {
   title: string;
@@ -30,52 +37,54 @@ const Transfer = () => {
   const [modalTitle, setModalTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [walletAddress, setWalletAddress] = useState("");
+  const [tokens, setTokens] = useState<any>([]);
+  const router = useRouter();
+  const [response, setResponse] = useState<{
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  }>({
+    email: "",
+    link: "",
+    message: "",
+    token: "",
+  });
 
   const theme = useTheme();
 
-  const handleOpenModal = (title: string) => {
-    if (title === "Push") {
-      setModalTitle("Details");
-      setIsPushModalOpen(true);
-    }
-  };
+  // use hooks
+  const [payPush, { loading: pushLoading, error: pushError }] =
+    useMutation(PAY_PUSH_MUTATION);
 
-  const handleCloseModal = () => {
-    setIsPushModalOpen(false);
-  };
-
-  const handleCloseQRModal = () => {
-    setIsQRModalOpen(false);
-  };
-
-  const handleSubmitPush = (amount: string) => {
-    setIsPushModalOpen(false);
-    setWalletAddress("");
-    setIsQRModalOpen(true);
-  };
+  const {
+    loading: transactionsLoading,
+    error: transactionsError,
+    data: transactions,
+    refetch: refetchTransactions,
+  } = useQuery(FIAT_TRANSACTION_QUERY, {
+    variables: {
+      take: 10,
+      skip: 0,
+    },
+  });
 
   const Menu: ExploreProps[] = [
     {
       title: "Push",
       icon: Send,
-      link: "",
+      link: "/transfer/push",
     },
     {
       title: "Pull",
       icon: Deposit,
-      link: "",
+      link: "/transfer/pull-request",
     },
     {
       title: "Claim",
       icon: Claim,
-      link: "",
+      link: "/transfer/claim",
     },
-  ];
-
-  const transactions: Transaction[] = [
-    { id: 1, type: "Push", amount: 31.54, status: "Completed" },
-    { id: 2, type: "Claim", amount: 31.54, status: "Completed" },
-    { id: 3, type: "Pull", amount: 54.55, status: "Completed" },
   ];
 
   return (
@@ -148,9 +157,7 @@ const Transfer = () => {
                   gap: "18px",
                 }}
                 onClick={() => {
-                  if (item.title === "Push") {
-                    handleOpenModal(item.title); 
-                  }
+                  router.push(item.link);
                 }}
               >
                 <Box
@@ -259,87 +266,19 @@ const Transfer = () => {
                 Status
               </Typography>
             </Box>
-            {transactions.map((transaction) => (
-              <Box
-                key={transaction.id}
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr 1fr",
-                  gap: "0.5rem",
-                  padding: "1rem",
-                  borderRadius: "10px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans, Montserrat",
-                    fontWeight: 400,
-                    fontSize: "14px",
-                    color: "#6C757D",
-                  }}
-                >
-                  {transaction.id}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontWeight: 500,
-                    fontSize: "12px",
-                    color: "#FFF",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  {transaction.type}
-                  <Image
-                    src={
-                      transaction.type === "Push"
-                        ? pd
-                        : transaction.type === "Claim"
-                        ? cd
-                        : ld
-                    }
-                    width={8}
-                    height={7}
-                    alt={transaction.type}
-                  />
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans, Montserrat",
-                    fontWeight: 400,
-                    fontSize: "10px",
-                    color: "#575B66",
-                  }}
-                >
-                  {transaction.amount}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontWeight: 400,
-                    fontSize: "10px",
-                    color: "#00B67A",
-                    border: "0.5px solid #00D25B",
-                    textAlign: "center",
-                    borderRadius: "4px",
-                    padding: "4px 10px",
-                  }}
-                >
-                  {transaction.status}
-                </Typography>
-              </Box>
-            ))}
+            <TransactionsTable
+              isLoading={transactionsLoading}
+              isError={!!transactionsError}
+              transactions={transactions?.fiatTransactions || []}
+            />
           </Box>
         </Box>
       </DefaultLayout>
 
-      <PushModal
+      {/* <PushModal
         isOpen={isPushModalOpen}
         onClose={handleCloseModal}
-        onSubmit={handleSubmitPush}
+        onSubmit={handlePush}
         modalTitle={modalTitle}
         amount={amount}
         setAmount={setAmount}
@@ -347,10 +286,13 @@ const Transfer = () => {
         cancelText="Cancel"
       />
 
-     
       {isQRModalOpen && (
-        <PushPaymentQR walletAddress={walletAddress} onClose={handleCloseQRModal} />
-      )}
+        <PushPaymentQR
+          walletAddress={walletAddress}
+          response={response}
+          onClose={handleCloseQRModal}
+        />
+      )} */}
     </>
   );
 };

@@ -3,15 +3,15 @@ import { Box, Button, keyframes, styled } from "@mui/material";
 const pulse = keyframes`
   0% {
     transform: scale(1);
-    box-shadow: rgb(76, 175, 80) 0px 0px 10px;
+    box-shadow: #D6FC3E 0px 0px 10px;
   }
   50% {
     transform: scale(1.1);
-   box-shadow: rgb(76, 175, 80) 0px 0px 10px;
+    box-shadow: #D6FC3E 0px 0px 15px;
   }
   100% {
     transform: scale(1);
-    box-shadow: rgb(76, 175, 80) 0px 0px 10px;
+    box-shadow: #D6FC3E 0px 0px 10px;
   }
 `;
 
@@ -70,8 +70,15 @@ export const OpenButton = styled(Button)(() => ({
   borderRadius: "16px",
   width: "72px",
   background: "#D6FC3E",
-  boxShadow: "rgb(76, 175, 80) 0px 0px 10px",
   animation: `${pulse} 1.5s ease infinite`,
+
+  "&:hover": {
+    color: "#fff",
+  },
+
+  "&:active": {
+    color: "#fff",
+  },
 }));
 
 export const SharedNavWrapper = styled(Box)(() => ({

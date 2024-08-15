@@ -95,7 +95,7 @@ function AuthUser() {
       if (response.data.authUser.token) {
         const notify = () => toast.success("Successful login. Redirecting...");
         notify();
-        setCookie(response.data.authUser.token);
+        Cookies.set("token", response.data.authUser.token, { expires: 1 });
         localStorage.setItem("token", response.data.authUser.token);
         const urlWithoutQuery = router.asPath.split("?")[0];
         console.log("Page: ", urlWithoutQuery === "/auth");
@@ -110,6 +110,7 @@ function AuthUser() {
         setIsOtpSent(true);
       }
     } catch (error) {
+      console.log("Error: ", error);
       const notify = () =>
         toast.error(
           authUserError?.message! || "An error occured, Please try again later"
@@ -152,7 +153,6 @@ function AuthUser() {
         );
       notify();
       Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
-      setCookie(response.data.authVerify.token);
       localStorage.setItem("token", response.data.authVerify.token);
       const urlWithoutQuery = router.asPath.split("?")[0];
 
