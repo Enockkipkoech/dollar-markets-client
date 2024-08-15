@@ -218,7 +218,6 @@ const ProTraders = () => {
     // }
   };
 
-
   return (
     <DefaultLayout>
       <ProContainer>
@@ -252,7 +251,11 @@ const ProTraders = () => {
                   </Box>
                   <ProBtn
                     onClick={() => handleCopyClick(trader)}
-                    sx={{ color: "#000", background: "#D6FC3E", cursor: "pointer" }}
+                    sx={{
+                      color: "#000",
+                      background: "#D6FC3E",
+                      cursor: "pointer",
+                    }}
                   >
                     Copy
                   </ProBtn>
@@ -429,7 +432,7 @@ const ProTraders = () => {
                           fontSize: "16px",
                           color: "#28A470",
                           fontFamily: "DM Sans",
-                          padding: "0 2px"
+                          padding: "0 2px",
                         }}
                       >
                         <GraphValues>

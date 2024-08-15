@@ -48,7 +48,7 @@ export const TextWrapper = styled(Typography)(() => ({
   fontSize: "calc(0.625rem + ((1vw - 7.68px) * 0.1736))",
   display: "flex",
   flexDirection: "column",
-  alignItems: "center"
+  alignItems: "center",
 }));
 
 export const CoinsCard = styled(Box)(() => ({
