@@ -29,6 +29,7 @@ import Carousel from "./Carousel";
 import { BlueButton } from "@/styles/Buttons";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
+import { numberWithCommas } from "../rates-converter";
 
 interface revCardDataProps {
   imageUrl: string;
@@ -240,7 +241,7 @@ const MoneyCards = () => {
 
     return {
       ...coin,
-      rate: cryptoRates?.currencyRate?.data?.value.toFixed(2),
+      rate: cryptoRates?.currencyRate?.data?.value,
     };
   });
 
@@ -402,7 +403,13 @@ const MoneyCards = () => {
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
                 >
-                  <span className="dollar">${coin.rate}</span>
+                  <span className="dollar">
+                    $
+                    {numberWithCommas({
+                      x: coin.rate,
+                      decimal: 2,
+                    })}
+                  </span>
                   {/* <span
                     className="change"
                     style={{

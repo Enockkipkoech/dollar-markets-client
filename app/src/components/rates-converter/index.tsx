@@ -29,6 +29,32 @@ import {
 import { useTheme } from "@mui/material/styles";
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 
+export const numberWithCommas = ({
+  x,
+  decimal = 2,
+}: {
+  x: string;
+  decimal?: number;
+}) => {
+  // Convert the scientific notation string to a number
+  const num = Number(x);
+
+  // Convert the number to a string with a fixed-point notation to ensure decimal representation
+  const numStr = num.toFixed(decimal); // Use a large precision to cover very small numbers
+
+  // Remove trailing zeros and the decimal point if there are no decimal places left
+  const trimmedNumStr = numStr.replace(/\.?0+$/, "");
+
+  // Split the number into integer and fractional parts
+  const parts = trimmedNumStr.split(".");
+
+  // Add commas to the integer part
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  // Join the integer and fractional parts
+  return parts.join(".");
+};
+
 // const currencies = [{ code: "USD", label: "USD", image: "/usd-flag.png" }];
 
 const cryptoData = [
@@ -66,26 +92,6 @@ function lengthBeforeDecimal(number) {
   }
   return lengthBeforeDecimal;
 }
-
-const numberWithCommas = (x: string) => {
-  // Convert the scientific notation string to a number
-  const num = Number(x);
-
-  // Convert the number to a string with a fixed-point notation to ensure decimal representation
-  const numStr = num.toFixed(20); // Use a large precision to cover very small numbers
-
-  // Remove trailing zeros and the decimal point if there are no decimal places left
-  const trimmedNumStr = numStr.replace(/\.?0+$/, "");
-
-  // Split the number into integer and fractional parts
-  const parts = trimmedNumStr.split(".");
-
-  // Add commas to the integer part
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-  // Join the integer and fractional parts
-  return parts.join(".");
-};
 
 const RatesCardComponent = ({ toggleShow }: { toggleShow?: () => void }) => {
   const theme = useTheme();
@@ -454,9 +460,10 @@ const RatesCardComponent = ({ toggleShow }: { toggleShow?: () => void }) => {
                           const formattedValue = getFormattedCryptoRateValue();
                           return lengthBeforeDecimal(formattedValue) > 10
                             ? Number(formattedValue).toExponential(2)
-                            : numberWithCommas(
-                                String(Number(formattedValue).toFixed())
-                              );
+                            : numberWithCommas({
+                                x: String(Number(formattedValue).toFixed()),
+                                decimal: 20,
+                              });
                         })()}
                       </>
                     ) : (
