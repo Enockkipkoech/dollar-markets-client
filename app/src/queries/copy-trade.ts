@@ -114,6 +114,8 @@ export interface IShiller {
   date?: string;
   createdAt?: string;
   updatedAt?: string;
+  maxLoss?: string;
+  avgLoss?: string;
 }
 
 export const COPY_TRADE_GROUP_QUERY = gql`

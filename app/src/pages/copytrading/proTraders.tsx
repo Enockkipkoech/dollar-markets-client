@@ -489,7 +489,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {formattedNumber(Number(trader.avgLoss! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -539,7 +539,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.lossCount! || 0))}
+                          {formattedNumber(Number(trader.maxLoss! || 0))}
                         </Box>
                       </GraphRate>
                     </GraphData>
@@ -565,7 +565,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.winCount! || 0))}
+                          {Number(trader.winCount! || 0)}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -583,7 +583,7 @@ const ProTraders = () => {
                               fontFamily: "DM Sans",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {Number(trader.lossCount! || 0)}
                           </Box>
                         </GraphRate>
                       </Box>
