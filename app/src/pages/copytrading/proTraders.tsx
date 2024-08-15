@@ -218,7 +218,6 @@ const ProTraders = () => {
     // }
   };
 
-
   return (
     <DefaultLayout>
       <ProContainer>
@@ -252,7 +251,11 @@ const ProTraders = () => {
                   </Box>
                   <ProBtn
                     onClick={() => handleCopyClick(trader)}
-                    sx={{ color: "#000", background: "#D6FC3E", cursor: "pointer" }}
+                    sx={{
+                      color: "#000",
+                      background: "#D6FC3E",
+                      cursor: "pointer",
+                    }}
                   >
                     Copy
                   </ProBtn>
@@ -429,7 +432,7 @@ const ProTraders = () => {
                           fontSize: "16px",
                           color: "#28A470",
                           fontFamily: "DM Sans",
-                          padding: "0 2px"
+                          padding: "0 2px",
                         }}
                       >
                         <GraphValues>
@@ -489,7 +492,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {formattedNumber(Number(trader.avgLoss! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -539,7 +542,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.lossCount! || 0))}
+                          {formattedNumber(Number(trader.maxLoss! || 0))}
                         </Box>
                       </GraphRate>
                     </GraphData>
@@ -565,7 +568,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.winCount! || 0))}
+                          {Number(trader.winCount! || 0)}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -583,7 +586,7 @@ const ProTraders = () => {
                               fontFamily: "DM Sans",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {Number(trader.lossCount! || 0)}
                           </Box>
                         </GraphRate>
                       </Box>
