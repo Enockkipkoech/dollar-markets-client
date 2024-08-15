@@ -140,7 +140,7 @@ function Earn() {
           }}
         >
           Make smarter decisions like the world's top investors, track your
-          journey to success with Delta
+          journey to success with DollarsApp
         </Typography>
         {earndata.slice(0, 2).map((data, index) => (
           <Box
