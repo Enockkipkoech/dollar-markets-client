@@ -169,7 +169,9 @@ export const SHILLER_QUERY = gql`
       pnlLoss
       pnlWin
       avgProfit
+      avgLoss
       maxProfit
+      maxLoss
       gross
       winCount
       lossCount
