@@ -46,7 +46,7 @@ const index = () => {
           </Typography>
           <Typography sx={{ fontFamily: "DM Sans" }}>
             Copying enables users to track highly successful traders and emulate
-            their trades with the goal of making profits from the similar
+            their trades with the goal of making profits from similar
             transactions
           </Typography>
           <Box
@@ -67,7 +67,7 @@ const index = () => {
                 fontWeight: "600",
               }}
             >
-              Grow your trades from experts
+              Copy the experts, grow your dollars
             </Typography>
             <Box>
               <Image src="/ip2p.svg" height={100} width={180} alt="" />
