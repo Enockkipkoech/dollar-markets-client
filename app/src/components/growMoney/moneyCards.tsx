@@ -11,7 +11,7 @@ import {
   MoneyTopic,
   ReturnsCard,
   Revcard,
-  TextWrapper
+  TextWrapper,
 } from "@/styles/growMoney-styles";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -45,8 +45,8 @@ const cards = [
     username: "sikolia",
     time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/profilePic.png"
-  }
+    chart: "/profilePic.png",
+  },
 ];
 
 const coinsCard = [
@@ -88,29 +88,29 @@ const revCardData: revCardDataProps[] = [
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
+    rateCount: 33,
   },
   {
     imageUrl: "/bk.png",
     title: "Rev Transcribers",
     joined: 34,
     rate: 4.8,
-    rateCount: 33
-  }
+    rateCount: 33,
+  },
 ];
 
 const CopyTradingModal = ({ open, onClose }) => {
@@ -133,7 +133,7 @@ const CopyTradingModal = ({ open, onClose }) => {
           bgcolor: "background.paper",
           boxShadow: 24,
           p: 4,
-          borderRadius: 2
+          borderRadius: 2,
         }}
       >
         <Typography
@@ -141,7 +141,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             fontFamily: "DM Sans",
             fontWeight: 400,
             fontSize: "1rem",
-            padding: "10px"
+            padding: "10px",
           }}
         >
           What is Copy Trading?
@@ -153,7 +153,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             height: 0,
             overflow: "hidden",
             backgroundColor: "#000",
-            borderRadius: 2
+            borderRadius: 2,
           }}
         >
           <iframe
@@ -166,7 +166,7 @@ const CopyTradingModal = ({ open, onClose }) => {
               top: 0,
               left: 0,
               width: "100%",
-              height: "100%"
+              height: "100%",
             }}
             title="What is Copy Trading"
           ></iframe>
@@ -178,7 +178,7 @@ const CopyTradingModal = ({ open, onClose }) => {
             mt: 2,
             color: "#000",
             fontFamily: "DM Sans",
-            cursor: "pointer"
+            cursor: "pointer",
           }}
         >
           Skip
@@ -202,7 +202,7 @@ const MoneyCards = () => {
   const handleCopyTradingClick = () => {
     const hasSeenModal = localStorage.getItem("hasSeenCopyTradingModal");
     if (hasSeenModal) {
-      router.push("/copytrading/proTraders");
+      router.push("/copytrade");
     } else {
       setModalOpen(true);
     }
@@ -213,7 +213,6 @@ const MoneyCards = () => {
     localStorage.setItem("hasSeenCopyTradingModal", "true");
   };
 
-  //recreate the coinsCard array with the new data including the rates
   const newCoinsCard = coinsCard.map((coin) => {
     const {
       data: cryptoRates,
@@ -233,9 +232,9 @@ const MoneyCards = () => {
     useEffect(() => {
       const intervalId = setInterval(() => {
         refetchCryptoRates();
-      }, 1000 * 60 * 60); // Refetch every 1 hr
+      }, 1000 * 60 * 60);
 
-      return () => clearInterval(intervalId); // Cleanup interval on component unmount
+      return () => clearInterval(intervalId);
     }, [refetchCryptoRates]);
 
     return {
@@ -252,13 +251,13 @@ const MoneyCards = () => {
             fontFamily: "DM Sans",
             fontSize: "2rem",
             fontWeight: "600",
-            marginTop: "2rem"
+            marginTop: "2rem",
           }}
         >
           {" "}
           <span
             style={{
-              color: "#D6FC3E"
+              color: "#D6FC3E",
             }}
           >
             Turn
@@ -266,20 +265,18 @@ const MoneyCards = () => {
           Trade Moves into{" "}
           <span
             style={{
-              color: "#D6FC3E"
+              color: "#D6FC3E",
             }}
           >
             Dollars
           </span>{" "}
         </Typography>
-        <Typography sx={{ fontFamily: "DM Sans" }}>
-          Want to grow your Dollars? Trading is your key. Here's how it works:
-          Buy low and sell high - pocket the difference. Simple! With Dollars
-          App, trade it all: Stocks, Commodities, Forex, Crypto, and ETFs. Your
-          next trade could be your best yet!
+        <Typography sx={{ fontFamily: "DM Sans", padding: "10px 0" }}>
+          Increase your Dollar balance through buying, selling on Instant peer
+          to peer or copying trades in cryptocurrencies with our pro traders.
         </Typography>
         {/* <Carousel /> */}
-        <MoneyTopic sx={{ mt: 2 }}>
+        <MoneyTopic sx={{ mt: 2, fontWeight: 700, fontSIie: "1.5rem" }}>
           Grow Your Money
           <picture>
             <source
@@ -419,7 +416,7 @@ const MoneyCards = () => {
             background: "#D6FC3E",
             gap: "24px",
             padding: "7px",
-            marginY: 3
+            marginY: 3,
           }}
         >
           <Image src="/tab.png" alt="tab" width={67} height={67} />
@@ -429,10 +426,23 @@ const MoneyCards = () => {
               fontWeight: 500,
               color: "#131316",
               fontFamily: "DM Sans",
-              width: "205px"
+              width: "205px",
             }}
           >
             Think Social media, but for making money! Join now
+            <span
+              style={{
+                fontSize: "8px",
+                background: "#D6FC3E",
+                borderRadius: "2px",
+                color: "#000",
+                padding: "1px 3px",
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              Coming soon
+            </span>{" "}
           </Typography>
         </Box>
         <TraderNews cards={cards} />
