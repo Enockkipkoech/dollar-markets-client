@@ -396,13 +396,14 @@ const NewsFeed = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "10px"
+                gap: "10px",
+                marginTop:"10px"
               }}
             >
-              <span className="partner">
-                Partnership with Dila Tech · 3 days left
-              </span>
-              <span className="event">Event</span>
+              {/* <span className="partner">
+                Coming Soon
+              </span> */}
+              <span className="event">Coming Soon</span>
             </Box>
             <Image
               src="/ar.svg"
