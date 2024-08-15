@@ -70,7 +70,7 @@ const index = () => {
               Copy the experts, grow your dollars
             </Typography>
             <Box>
-              <Image src="/ip2p.svg" height={100} width={180} alt="" />
+              <Image src="/trade.svg" height={100} width={180} alt="" />
             </Box>
           </Box>
           <BlueButton
