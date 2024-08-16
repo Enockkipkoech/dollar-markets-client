@@ -237,7 +237,7 @@ const Blogs = () => {
                     {blogs.text.slice(0, 40) +
                       (blogs.text.length > 40 ? "..." : "")}
                   </span>
-                  <NewsSocials sx={{ marginTop: "5px" }}>
+                  {/* <NewsSocials sx={{ marginTop: "5px" }}>
                     <SocialMediaFeed
                       initialLikeCount={1}
                       initialShareCount={2}
@@ -245,7 +245,7 @@ const Blogs = () => {
                       fontSize={10}
                       fontFamily="Arial"
                     />
-                  </NewsSocials>
+                  </NewsSocials> */}
                 </Box>
               </Blogscard>
             ))}
