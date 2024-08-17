@@ -84,7 +84,7 @@ const swap = () => {
             and <br /> Digital Assets
           </Typography>
           <Typography sx={{ fontFamily: "DM Sans" }}>
-            Instantly swap assets peer-to-peer with real-time, secure and
+            Instantly swap assets peer-to-peer with <br /> real-time, secure and
             efficient transactions. Experience seamless, decentralized trading
             today
           </Typography>
@@ -97,7 +97,7 @@ const swap = () => {
               alignItems: "center",
               justifyContent: "space-between",
               marginTop: "1.5rem",
-              gap: "1px"
+              gap: "1px",
             }}
           >
             <Typography
@@ -112,14 +112,9 @@ const swap = () => {
               }}
             >
               Dollars' Assets
-              <Image
-                src="/coing.svg"
-                height={50}
-                width={100}
-                alt=""
-              />
+              <Image src="/coing.svg" height={50} width={100} alt="" />
             </Typography>
-            <Box >
+            <Box>
               <Image src="/Swap.svg" height={160} width={200} alt="" />
             </Box>
           </Box>
@@ -134,7 +129,7 @@ const swap = () => {
           isOpen={isSwapModalOpen}
           onClose={handleCloseModal}
           onSubmit={handleSwapSubmit}
-          modalTitle="Swap Your Assets" 
+          modalTitle="Swap Your Assets"
           Amount={figure}
           setAmount={setFigure}
           assetOptions={[

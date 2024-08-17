@@ -113,7 +113,8 @@ const NewsFeed = () => {
             borderRadius: "10px",
             padding: "30px 20px",
             display: "flex",
-            // gap: "10px",
+            gap: "3rem",
+            // justifyContent: "space-between",
             alignItems: "center",
             marginTop: "1.5rem"
           }}
@@ -122,8 +123,8 @@ const NewsFeed = () => {
             sx={{
               fontFamily: "DM Sans",
               fontSize: "1rem",
-              fontWeight: "600",
-              width: "max-content"
+              fontWeight: "600"
+              // width: "max-content"
             }}
           >
             <span
@@ -133,10 +134,11 @@ const NewsFeed = () => {
             >
               Airdrops
             </span>
-            <br /> Sign Up bonuses {/* <br/> */}& More
+            <br /> Sign Up bonuses <br />& More
           </Typography>
           <Box>
-            <Image src="/explore/gift.png" height={100} width={150} alt="" />
+            {/* <Image src="/explore/gift.svg" height={101} width={67} alt="" /> */}
+            <img src="/explore/gift.svg" alt="gift" />
           </Box>
         </Box>
         {newsData.slice(0, 1).map((blogs, index) => (
@@ -353,7 +355,7 @@ const NewsFeed = () => {
             title="Invite Your Friends"
             subtitle="Get 10% in sign up bonuses when your referrals start copy trading"
             buttonText="Invite"
-            imageUrl="/explore/prize.png"
+            imageUrl="/Prize.svg"
             imageAlt="Prize Image"
           />
         </Box>
@@ -394,13 +396,14 @@ const NewsFeed = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "10px"
+                gap: "10px",
+                marginTop:"10px"
               }}
             >
-              <span className="partner">
-                Partnership with Dila Tech · 3 days left
-              </span>
-              <span className="event">Event</span>
+              {/* <span className="partner">
+                Coming Soon
+              </span> */}
+              <span className="event">Coming Soon</span>
             </Box>
             <Image
               src="/ar.svg"

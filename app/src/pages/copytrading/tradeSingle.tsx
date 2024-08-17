@@ -17,7 +17,6 @@ import {
   GraphValues,
   ProSubTitle,
 } from "@/styles/proTaders-styles";
-import Image from "next/image";
 import toast from "react-hot-toast";
 
 import { COPY_THE_TRADER_MUTATION } from "@/queries/payment";
@@ -265,7 +264,7 @@ const TraderSingle = () => {
                     fontFamily: "DM Sans",
                   }}
                 >
-                  Select want to trade with
+                  {/* Select want to trade with */}
                 </label>
                 <select
                   id="type-select"

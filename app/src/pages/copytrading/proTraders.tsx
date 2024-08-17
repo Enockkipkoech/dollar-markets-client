@@ -153,7 +153,7 @@ const ProTraders = () => {
     } else if (tradesError) {
       console.error("Error fetching trades:", tradesError);
     } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData);
+      console.log("Fetched trades data:", tradesData.shillers);
     }
   }, [tradesLoading, tradesError, tradesData]);
 
@@ -218,22 +218,10 @@ const ProTraders = () => {
     // }
   };
 
-  const handleOtpSubmit = () => {
-    setOpen(false);
-    if (walletBalance !== null && walletBalance <= 0) {
-      router.push("/wallet");
-    } else {
-      router.push({
-        pathname: "/copytrading/tradeSingle",
-        query: { trader: JSON.stringify(traderToCopy) },
-      } as any);
-    }
-  };
-
   return (
     <DefaultLayout>
       <ProContainer>
-        <TopContent />
+        {/* <TopContent /> */}
         <ProWrapper sx={{ marginTop: "2rem" }}>
           <ProTitle>Our Pro Traders</ProTitle>
           {tradesData?.shillers?.map((trader, index) => (
@@ -249,13 +237,6 @@ const ProTraders = () => {
                   >
                     <CardProfile>
                       <RandomAvatar size={60} name={trader.name!} />
-                      {/* <Image
-                        src={"/DMlogo.svg"}
-                        height={70}
-                        width={70}
-                        alt="profile"
-                        loading="lazy"
-                      /> */}
                     </CardProfile>
                     <CardSubSection>
                       <ProSubTitle sx={{ textTransform: "capitalize" }}>
@@ -270,7 +251,11 @@ const ProTraders = () => {
                   </Box>
                   <ProBtn
                     onClick={() => handleCopyClick(trader)}
-                    sx={{ color: "#000", background: "#D6FC3E", cursor: "pointer" }}
+                    sx={{
+                      color: "#000",
+                      background: "#D6FC3E",
+                      cursor: "pointer",
+                    }}
                   >
                     Copy
                   </ProBtn>
@@ -430,7 +415,7 @@ const ProTraders = () => {
                               display: "flex",
                               fontWeight: 700,
                               fontSize: "12px",
-                              padding: "2px 3px",
+                              padding: "2px",
                               color: "#28A470",
                               fontFamily: "DM Sans",
                               alignItems: "flex-end",
@@ -447,7 +432,7 @@ const ProTraders = () => {
                           fontSize: "16px",
                           color: "#28A470",
                           fontFamily: "DM Sans",
-                          alignItems: "flex-start",
+                          padding: "0 2px",
                         }}
                       >
                         <GraphValues>
@@ -459,6 +444,7 @@ const ProTraders = () => {
                             fontWeight: 700,
                             fontSize: "12px",
                             fontFamily: "DM Sans",
+                            padding: "0",
                           }}
                         >
                           {formattedNumber(Number(trader.pnlLoss! || 0))}
@@ -506,7 +492,7 @@ const ProTraders = () => {
                               alignItems: "flex-end",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {formattedNumber(Number(trader.avgLoss! || 0))}
                           </Box>
                         </GraphRate>
                       </Box>
@@ -556,7 +542,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.lossCount! || 0))}
+                          {formattedNumber(Number(trader.maxLoss! || 0))}
                         </Box>
                       </GraphRate>
                     </GraphData>
@@ -582,7 +568,7 @@ const ProTraders = () => {
                             fontFamily: "DM Sans",
                           }}
                         >
-                          {formattedNumber(Number(trader.winCount! || 0))}
+                          {Number(trader.winCount! || 0)}
                         </Box>
                       </GraphRate>
                       <Box>
@@ -600,7 +586,7 @@ const ProTraders = () => {
                               fontFamily: "DM Sans",
                             }}
                           >
-                            {formattedNumber(Number(trader.lossCount! || 0))}
+                            {Number(trader.lossCount! || 0)}
                           </Box>
                         </GraphRate>
                       </Box>

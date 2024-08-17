@@ -156,11 +156,10 @@ const Detailed = () => {
   }, []);
   return (
     <Box>
-      <TraderHeader>
+      {/* <TraderHeader>
         <TraderTitle sx={{ fontWeight: 400 }}>
           Top 5 Copy Traders this week
         </TraderTitle>
-        {/* <Slider {...settings}> */}
         <TraderCards sx={{ gap: "14px" }}>
           <Box
             sx={{ display: "flex", overflow: "hidden", position: "relative" }}
@@ -369,8 +368,8 @@ const Detailed = () => {
             </Box>
           </Box>
         </TraderCards>
-      </TraderHeader>
-      <Box sx={{ marginY: "2rem" }}>
+      </TraderHeader> */}
+      <Box sx={{ marginBottom: "2rem" }}>
         <Typography
           gutterBottom
           sx={{
@@ -431,7 +430,7 @@ const Detailed = () => {
           </Box>
         ))}
       </Box>
-      <Box sx={{ marginBottom: "2rem" }}>
+      {/* <Box sx={{ marginBottom: "2rem" }}>
         <CompeCard sx={{ padding: "30px 20px" }}>
           <Box
             sx={{
@@ -456,7 +455,7 @@ const Detailed = () => {
             <Image src="/Prize.svg" height={100} width={70} alt="" />
           </Box>
         </CompeCard>
-      </Box>
+      </Box> */}
     </Box>
   );
 };

@@ -1,7 +1,6 @@
 import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
 import DefaultLayout from "@/components/layouts";
 import { Container } from "@/components/mmcCard/CommonCard";
-import { newsData } from "@/components/workOnline/MoneyBlogs";
 import { BlogsCardContainer } from "@/styles/guides/blogs-styles";
 import { CardImg, GuideContainer } from "@/styles/guides/guides-styles";
 import {
@@ -29,33 +28,96 @@ interface NewsItem {
 }
 const Blogs = () => {
   const blogsData: NewsItem[] = [
-    {
-      bgImage:
-        "https://cdn.shopify.com/s/files/1/0070/7032/files/how_20to_20be_20successful_1848x970.png?v=1718060629",
-      icon: "https://download.logo.wine/logo/Shopify/Shopify-Logo.wine.png",
-      category: "Shopify",
-      time: "Jun 12, 2024",
-      text: "How To Be Successful: Essential Tips for Success in Life",
-      link: "https://www.shopify.com/blog/how-to-become-successful"
-    },
-    {
-      bgImage:
-        "https://cdn.shopify.com/s/files/1/0070/7032/files/how_20to_20start_20an_20online_20boutique_20with_20no_20money.png?v=1702486139",
-      icon: "https://download.logo.wine/logo/Shopify/Shopify-Logo.wine.png",
-      category: "Shopify",
-      time: "Jun 12, 2024",
-      text: "$200/Day working Online. Is it Possible",
-      link: "https://www.shopify.com/blog/117806725-how-to-launch-an-online-store-with-no-cash-investment"
-    },
-    {
-      bgImage:
-        "https://cdn2.ramseysolutions.net/dynamic-webp/media/blog/career/career-advice/where-do-you-see-yourself-in-5-years.jpg/640w.webp",
-      icon: "https://cdn.ramseysolutions.net/media/rscom/logos/masthead-logo-ramsey.svg",
-      category: "Ramsey Solutions",
-      time: "Jun 11, 2024",
-      text: "$200/Day working Online. Is it Possible",
-      link: "https://www.ramseysolutions.com/career-advice/where-do-you-see-yourself-in-5-years"
-    }
+
+{
+  bgImage: "https://www.noradarealestate.com/wp-content/uploads/2023/03/how-to-make-money-from-home.webp",
+  icon: "https://www.noradarealestate.com/wp-content/uploads/2021/07/NREI-Logo-12.png",
+  category: "Norada",
+  time: "July 28, 2024",
+  text: "20 Real Ways to Make Money From Home for Free in 2024",
+  link: "https://www.noradarealestate.com/blog/how-to-make-money-from-home/"
+},
+{
+  bgImage: "https://www.adamenfroy.com/wp-content/uploads/12-Best-Niche-Site-Ideas-for-Bloggers-Ultimate-Guide-for-2024.jpg",
+  icon: "https://www.adamenfroy.com/wp-content/uploads/Adam-Enfroy-Swoosh-AE-Logo.png",
+  category: "Adam Enfroy",
+  time: "July 10, 2024",
+  text: "12 Best Niche Site Ideas for Bloggers (Ultimate Guide for 2024)",
+  link: "https://www.adamenfroy.com/niche-site-ideas"
+},
+{
+  bgImage: "https://media.cybernews.com/images/featured-big/2024/07/how-to-start-a-book-blog.jpg",
+  icon: "https://cdn.flipboard.com/uploads/avatar/910941879be40e427c0edc9b0b193bc7a61e58b6.png",
+  category: "Cybernews",
+  time: "July 11, 2024",
+  text: "Starting a Book Blog: Step-by-Step",
+  link: "https://cybernews.com/best-website-builders/how-to-start-a-book-blog/"
+},
+{
+  bgImage: "https://www.noradarealestate.com/wp-content/uploads/2023/10/secret-websites-to-make-money-2.jpeg",
+  icon: "https://www.noradarealestate.com/wp-content/uploads/2021/07/NREI-Logo-12.png",
+  category: "Norada",
+  time: "August 3, 2024",
+  text: "45 Secret Websites to Make Money: 2024 Edition",
+  link: "https://www.noradarealestate.com/blog/secret-websites-to-make-money-online/"
+},
+{
+  bgImage: "https://eep.io/images/yzco4xsimv0y/3J1arYYkmdqwoV3h2tRB6P/f1aebb15964ea8d1da0e8a63573eafae/How_to_make_money_online_graphic_-1.png?w=580&fm=avif&q=60",
+  icon: "https://logos-world.net/wp-content/uploads/2023/12/Intuit-Logo-500x281.png",
+  category: "MailChimp",
+  time: "June 11, 2024",
+  text: "25 Proven Side Hustle Ideas",
+  link: "https://mailchimp.com/resources/make-money-online/"
+},
+{
+  bgImage: "https://www.uc.edu/news/articles/2024/07/n21266953/_jcr_content/main/responsive_section/par/textimage_1048406653/image.img.jpeg/1665004436359/220311aesports100.jpeg",
+  icon: "https://www.uc.edu/",
+  category: "University of Cincinnati",
+  time: "August 1, 2024",
+  text: "How to Make Money Playing Video Games",
+  link: "https://www.uc.edu/news/articles/2024/07/how-to-make-money-playing-video-games-2024-guide.html"
+},
+{
+  bgImage: "https://influencermarketinghub.com/wp-content/uploads/2024/07/banner_69_1721383976.webp",
+  icon: "https://influencermarketinghub.com/wp-content/uploads/2022/02/Logo_IMH.svg",
+  category: "Influencer MarketingHub",
+  time: "July 18, 2024",
+  text: "The Ultimate Guide to YouTube Monetization in 2024",
+  link: "https://influencermarketinghub.com/youtube-monetization/"
+},
+{
+  bgImage: "https://dollarsprout.com/wp-content/uploads/2023/07/real-money-earning-games.jpg",
+  icon: "https://dollarsprout.com/wp-content/uploads/2019/03/DS-logo-new-green.svg",
+  category: "DollarSprout",
+  time: "June 10, 2024",
+  text: "Best Apps That Pay Real Money",
+  link: "https://dollarsprout.com/real-money-earning-games/"
+},
+{
+  bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/0*YE7YiLb7e8S3MFun",
+  icon: "https://cdn-icons-png.flaticon.com/128/5968/5968933.png",
+  category: "Medium",
+  time: "July 15, 2024",
+  text: "How To Make Money Online for Beginners in 2024",
+  link: "https://medium.com/@sevensky823/how-to-make-money-online-for-beginners-in-2024-8df9a64a86af"
+},
+{
+  bgImage: "https://dollarsprout.com/wp-content/uploads/2024/07/make-1000.jpg",
+  icon: "https://dollarsprout.com/wp-content/uploads/2019/03/DS-logo-new-green.svg",
+  category: "DollarSprout",
+  time: "July 24, 2024",
+  text: "Ways to Make $1000 Fast",
+  link: "https://dollarsprout.com/make-1000-fast/"
+},
+{
+  bgImage: "https://smartblogger.com/wp-content/uploads/2016/05/make-money-blogging-v2-1.jpg",
+  icon: "https://smartblogger.com/wp-content/uploads/2022/10/sb-log-svg-2.svg",
+  category: "Smart Blogger",
+  time: "June 14, 2024",
+  text: "Make Money Blogging",
+  link: "https://smartblogger.com/make-money-blogging/"
+}
+
   ];
   return (
     <DefaultLayout>
@@ -73,7 +135,7 @@ const Blogs = () => {
           Make Money Blogs
         </Box>
         {/* TODO: slicing the first object of the arry */}
-        {newsData.slice(0, 1).map((blogs, index) => (
+        {blogsData.slice(0, 1).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
             onClick={() => {
@@ -138,7 +200,7 @@ const Blogs = () => {
 
         <OnlineWorkWrapper>
           <Container>
-            {newsData.slice(1, 3).map((blogs, index) => (
+            {blogsData.slice(1, 3).map((blogs, index) => (
               <Blogscard
                 key={index}
                 onClick={() => {
@@ -175,7 +237,7 @@ const Blogs = () => {
                     {blogs.text.slice(0, 40) +
                       (blogs.text.length > 40 ? "..." : "")}
                   </span>
-                  <NewsSocials sx={{ marginTop: "5px" }}>
+                  {/* <NewsSocials sx={{ marginTop: "5px" }}>
                     <SocialMediaFeed
                       initialLikeCount={1}
                       initialShareCount={2}
@@ -183,14 +245,14 @@ const Blogs = () => {
                       fontSize={10}
                       fontFamily="Arial"
                     />
-                  </NewsSocials>
+                  </NewsSocials> */}
                 </Box>
               </Blogscard>
             ))}
           </Container>
         </OnlineWorkWrapper>
 
-        {newsData.slice(3).map((blogs, index) => (
+        {blogsData.slice(3).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
             onClick={() => {
