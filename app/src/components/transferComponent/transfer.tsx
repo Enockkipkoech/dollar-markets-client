@@ -266,33 +266,16 @@ const Transfer = () => {
                 Status
               </Typography>
             </Box>
-            <TransactionsTable
-              isLoading={transactionsLoading}
-              isError={!!transactionsError}
-              transactions={transactions?.fiatTransactions || []}
-            />
+            <Box sx={{ mb: 8 }}>
+              <TransactionsTable
+                isLoading={transactionsLoading}
+                isError={!!transactionsError}
+                transactions={transactions?.fiatTransactions || []}
+              />
+            </Box>
           </Box>
         </Box>
       </DefaultLayout>
-
-      {/* <PushModal
-        isOpen={isPushModalOpen}
-        onClose={handleCloseModal}
-        onSubmit={handlePush}
-        modalTitle={modalTitle}
-        amount={amount}
-        setAmount={setAmount}
-        buttonTitle="Submit"
-        cancelText="Cancel"
-      />
-
-      {isQRModalOpen && (
-        <PushPaymentQR
-          walletAddress={walletAddress}
-          response={response}
-          onClose={handleCloseQRModal}
-        />
-      )} */}
     </>
   );
 };

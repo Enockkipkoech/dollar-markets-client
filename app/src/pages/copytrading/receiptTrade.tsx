@@ -22,6 +22,7 @@ import { useQuery } from "@apollo/client";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import withAuth from "@/wraps/withAuth";
 // import TextLoop from "react-text-loop";
 
 const ReceiptTrade = () => {
@@ -437,4 +438,4 @@ const ReceiptTrade = () => {
   );
 };
 
-export default ReceiptTrade;
+export default withAuth(ReceiptTrade);

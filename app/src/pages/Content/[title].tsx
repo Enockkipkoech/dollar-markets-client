@@ -1,5 +1,6 @@
 import DefaultLayout from "@/components/layouts";
 import { LandingCardContainer } from "@/styles/landing-styles";
+import withAuth from "@/wraps/withAuth";
 import { Box, Button, Typography, styled } from "@mui/material";
 import { useRouter } from "next/router";
 import React from "react";
@@ -136,4 +137,4 @@ function Articles() {
   );
 }
 
-export default Articles;
+export default withAuth(Articles);

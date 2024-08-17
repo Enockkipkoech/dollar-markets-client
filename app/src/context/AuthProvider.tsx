@@ -8,6 +8,7 @@ import { User } from "@/types/auth";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
 
   const {
@@ -22,15 +23,19 @@ export const AuthProvider = ({ children }) => {
     if (data) {
       console.log("User Info: ", data?.currentUser);
       setUser(data.currentUser);
+      setIsAuthenticated(true);
     } else {
       setUser(null);
+      setIsAuthenticated(false);
     }
   }, [data, router]);
 
   return currentUserLoading ? (
     <LoadingOverlay />
   ) : (
-    <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, isAuthenticated }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
 

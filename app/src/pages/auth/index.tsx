@@ -143,6 +143,7 @@ function AuthUser() {
         variables: {
           where: {
             token: OtpValue,
+            phone: phoneNumber,
           },
         },
       });

@@ -7,7 +7,7 @@ import {
   GuideWrapper,
   GuidesSingleCard,
   GdCardImg,
-  MentorsButton
+  MentorsButton,
 } from "@/styles/guides/guides-styles";
 import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
@@ -15,11 +15,12 @@ import React from "react";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import { useRouter } from "next/router";
 import { mentorsData } from "@/components/workOnline/Mentors";
+import withAuth from "@/wraps/withAuth";
 
 const Mentor = () => {
   const [value, setValue] = React.useState<number | null>(2);
   const router = useRouter();
-  const {name} = router.query;
+  const { name } = router.query;
 
   const decodedName = decodeURIComponent(name as string);
   console.log("Decoded Name:", decodedName); // Logging for debugging
@@ -27,15 +28,15 @@ const Mentor = () => {
   const mentor = mentorsData.find((mentor) => mentor.name === name);
 
   if (!mentor) {
-    return  <DefaultLayout>
-    <GuideContainer>
-      <GuideWrapper>
-        <GuideCardContainer>
-          Mentor Not Found
-        </GuideCardContainer>
-        </GuideWrapper>
-      </GuideContainer>
-    </DefaultLayout>
+    return (
+      <DefaultLayout>
+        <GuideContainer>
+          <GuideWrapper>
+            <GuideCardContainer>Mentor Not Found</GuideCardContainer>
+          </GuideWrapper>
+        </GuideContainer>
+      </DefaultLayout>
+    );
   }
 
   return (
@@ -60,16 +61,13 @@ const Mentor = () => {
                 />
               </GuidesFlex>
               <span className="lesson">33+ lessons</span>
-              <span className="contenttxt">
-            
-                {mentor.desc}
-              </span>
+              <span className="contenttxt">{mentor.desc}</span>
               <Box
                 sx={{
                   width: "100%",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "flex-end"
+                  justifyContent: "flex-end",
                 }}
               >
                 {/* <GuidesButton>
@@ -100,7 +98,7 @@ const Mentor = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: "5px",
-                marginTop: "5px"
+                marginTop: "5px",
               }}
             >
               <Typography
@@ -149,7 +147,7 @@ const Mentor = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "15px",
-                  mt: "10px"
+                  mt: "10px",
                 }}
               >
                 <Box
@@ -161,7 +159,7 @@ const Mentor = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    cursor: "pointer"
+                    cursor: "pointer",
                   }}
                 >
                   <Image
@@ -195,4 +193,4 @@ const Mentor = () => {
   );
 };
 
-export default Mentor;
+export default withAuth(Mentor);

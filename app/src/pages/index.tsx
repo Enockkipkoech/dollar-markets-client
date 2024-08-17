@@ -128,16 +128,10 @@
 
 import React from "react";
 import Homepage from "./screen2/Homepage";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import withAuth from "@/wraps/withAuth";
 
 const PWAHome = () => {
-  return (
-    <AuthRequireWrapper>
-      <div>
-        <Homepage />
-      </div>
-    </AuthRequireWrapper>
-  );
+  return <Homepage />;
 };
 
-export default PWAHome;
+export default withAuth(PWAHome);

@@ -20,6 +20,7 @@ import Posts from "@/components/sapp/Posts";
 import Signals from "@/components/sapp/Signals";
 import Competitions from "@/components/sapp/Competitions";
 import DefaultLayout from "@/components/layouts";
+import withAuth from "@/wraps/withAuth";
 
 const Profile = () => {
   const tabs = [
@@ -168,4 +169,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default withAuth(Profile);

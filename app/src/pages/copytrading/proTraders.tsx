@@ -42,6 +42,7 @@ import { formattedNumber } from "@/utils";
 import Image from "next/image";
 import TopContent from "./topContent";
 import Detailed from "./detailed";
+import withAuth from "@/wraps/withAuth";
 
 interface TraderData {
   name: string;
@@ -800,4 +801,4 @@ const ProTraders = () => {
   );
 };
 
-export default ProTraders;
+export default withAuth(ProTraders);

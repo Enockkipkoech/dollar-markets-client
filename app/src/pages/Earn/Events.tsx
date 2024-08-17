@@ -6,13 +6,13 @@ import {
   EventscardContainer,
   EventsImageCard,
   EventText,
-  InviteCard
+  InviteCard,
 } from "@/styles/guides/events-styles";
 import {
   GuideContainer,
   GuidesButton,
   GuidesFlex,
-  MentorsButton
+  MentorsButton,
 } from "@/styles/guides/guides-styles";
 import { Avatar, AvatarGroup, Box } from "@mui/material";
 import React, { useState } from "react";
@@ -21,6 +21,7 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import Image from "next/image";
 import { SearchBar, SearchBox, SearchIconLeft } from "@/styles/search-styles";
 import SearchIcon from "../../../public//guides/search.svg";
+import withAuth from "@/wraps/withAuth";
 const Events = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const eventsData = [
@@ -31,7 +32,7 @@ const Events = () => {
       avatar: "/guides/avator.svg",
       date: "11 Nov",
       time: "8:00 Am",
-      link: "https://blockchainafrica.co/?ref=afridigest.com"
+      link: "https://blockchainafrica.co/?ref=afridigest.com",
     },
     {
       image:
@@ -40,7 +41,7 @@ const Events = () => {
       avatar: "/guides/avator.svg",
       date: "11 Nov",
       time: "8:00 Am",
-      link: "https://africatechfestival.com/?ref=afridigest.com"
+      link: "https://africatechfestival.com/?ref=afridigest.com",
     },
     {
       image: "https://adfs.africa/img/about%204.svg",
@@ -48,7 +49,7 @@ const Events = () => {
       avatar: "/guides/avator.svg",
       date: "20 Nov",
       time: "8:00 Am",
-      link: "https://adfs.africa/?ref=afridigest.com"
+      link: "https://adfs.africa/?ref=afridigest.com",
     },
     {
       image:
@@ -57,7 +58,7 @@ const Events = () => {
       avatar: "/guides/avator.svg",
       date: "31 Oct",
       time: "8:00 Am",
-      link: "https://aiexpoafrica.com/?ref=afridigest.com"
+      link: "https://aiexpoafrica.com/?ref=afridigest.com",
     },
     {
       image:
@@ -66,8 +67,8 @@ const Events = () => {
       avatar: "/guides/avator.svg",
       date: "5 Aug ",
       time: "11.00 Am",
-      link: "https://www.eventbrite.com/e/master-the-forex-market-free-trading-class-interactive-workshop-tickets-841332246397?aff=ebdssbdestsearch"
-    }
+      link: "https://www.eventbrite.com/e/master-the-forex-market-free-trading-class-interactive-workshop-tickets-841332246397?aff=ebdssbdestsearch",
+    },
   ];
   return (
     <DefaultLayout>
@@ -94,13 +95,13 @@ const Events = () => {
               color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: "400",
-              textAlign: "flex-start"
+              textAlign: "flex-start",
             }}
           >
             Upcoming Events
           </Box>
 
-          {eventsData.slice(0,3).map((data, index) => (
+          {eventsData.slice(0, 3).map((data, index) => (
             <EventscardContainer
               key={index}
               onClick={() => {
@@ -123,7 +124,7 @@ const Events = () => {
                   color: "#FFFFFF",
                   fontSize: "18px",
                   fontWeight: "400",
-                  textAlign: "flex-start"
+                  textAlign: "flex-start",
                 }}
               >
                 {data.name}
@@ -186,7 +187,7 @@ const Events = () => {
                   color: "#FFFFFF",
                   fontSize: "18px",
                   fontWeight: "400",
-                  textAlign: "flex-start"
+                  textAlign: "flex-start",
                 }}
               >
                 {data.name}
@@ -216,7 +217,7 @@ const Events = () => {
               </GuidesFlex>
             </EventscardContainer>
           ))}
-           {/* <EventscardContainer>
+          {/* <EventscardContainer>
             <EventsImageCard backgroundImage={"/guides/boy.png"}>
               <EventImage>
                 <DayImage>
@@ -264,4 +265,4 @@ const Events = () => {
   );
 };
 
-export default Events;
+export default withAuth(Events);
