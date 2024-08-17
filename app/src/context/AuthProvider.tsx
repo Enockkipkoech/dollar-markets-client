@@ -12,20 +12,20 @@ export const AuthProvider = ({ children }) => {
 
   const {
     loading: currentUserLoading,
-    data: currentUserData,
-    refetch: refetchCurrentUser,
+    data,
+    refetch,
   } = useQuery(GET_CURRENT_USER_QUERY, {
     variables: {},
   });
 
   useEffect(() => {
-    if (currentUserData) {
-      // console.log("currentUserData: ", currentUserData);
-      setUser(currentUserData.currentUser);
+    if (data) {
+      console.log("User Info: ", data?.currentUser);
+      setUser(data.currentUser);
     } else {
       setUser(null);
     }
-  }, [currentUserData, router]);
+  }, [data, router]);
 
   return currentUserLoading ? (
     <LoadingOverlay />
