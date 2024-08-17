@@ -5,13 +5,14 @@ type HeadMetaDataProps = {
   pageTitle?: string;
 };
 
-const DEFAULT_TITLE = "Dollar App Pro";
-const DESCRIPTION = "Dollar App Pro";
+const DEFAULT_TITLE = "Dollars App | Your mega app for all things dollars";
+const DESCRIPTION =
+  "Dollars App is a mega app for all things dollars. Get the latest news, trends, and insights on the dollar market.";
 const LOGO_URL = "/logo.svg";
 
 const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
   const router = useRouter();
-  const title = pageTitle ? pageTitle : DEFAULT_TITLE;
+  const title = pageTitle ? `Dollars App | ${pageTitle} ` : DEFAULT_TITLE;
   const ogUrl = router.pathname ? router.pathname : "";
 
   return (
