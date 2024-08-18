@@ -2,14 +2,11 @@ import React from "react";
 import UserProfile from "@/components/navbar/Profile";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
+import withAuth from "@/wraps/withAuth";
 
 const index = () => {
   const { user } = useAuth();
-  return (
-    <AuthRequireWrapper>
-      <UserProfile currentUser={user} />
-    </AuthRequireWrapper>
-  );
+  return <UserProfile currentUser={user} />;
 };
 
-export default index;
+export default withAuth(index);

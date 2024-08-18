@@ -9,6 +9,7 @@ import {
   CarouselItem,
 } from "@/styles/pwaHome.styles";
 import CarouselCustomDots from "../screen2/CarouselCustomDots";
+import withAuth from "@/wraps/withAuth";
 
 const TopContent = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -160,7 +161,7 @@ const TopContent = () => {
               padding: "10px",
             }}
           >
-           Simplify investing with expert-led trading solutions
+            Simplify investing with expert-led trading solutions
           </Typography>
           <Box
             sx={{
@@ -194,4 +195,4 @@ const TopContent = () => {
   );
 };
 
-export default TopContent;
+export default withAuth(TopContent);

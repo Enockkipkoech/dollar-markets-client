@@ -33,6 +33,8 @@ import { NextPage } from "next";
 import InstallPwaWrapperProvider from "@/components/hooks/useInstallWrapper";
 import { useRouter } from "next/router";
 import { ApolloWrapper } from "@/apollo/ApolloWrapper";
+import { LoadingProvider } from "@/context/LoadingProvider";
+import Loading from "@/components/Loading/Loader";
 
 // Define Apollo Client setup
 // // const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
@@ -206,19 +208,22 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
         <ThemeProvider>
           <CssBaseline />
           <ApolloWrapper>
-            <AuthProvider>
-              <Box>
-                <Toaster />
-                {/* <NoSSR> */}
-                {getLayout(
-                  <ProtectedComponent
-                    Component={Component}
-                    pageProps={pageProps}
-                  />
-                )}
-                {/* </NoSSR> */}
-              </Box>
-            </AuthProvider>
+            <LoadingProvider>
+              <Loading />
+              <AuthProvider>
+                <Box>
+                  <Toaster />
+                  {/* <NoSSR> */}
+                  {getLayout(
+                    <ProtectedComponent
+                      Component={Component}
+                      pageProps={pageProps}
+                    />
+                  )}
+                  {/* </NoSSR> */}
+                </Box>
+              </AuthProvider>
+            </LoadingProvider>
           </ApolloWrapper>
         </ThemeProvider>
       </PasswordWrapperProvider>

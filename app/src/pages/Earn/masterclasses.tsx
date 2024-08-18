@@ -12,6 +12,7 @@ import {
   MasterClassColumn,
   TopicsCard,
 } from "@/styles/guides/masterclass-styles";
+import withAuth from "@/wraps/withAuth";
 import { Box } from "@mui/material";
 import Image from "next/image";
 import React from "react";
@@ -181,4 +182,4 @@ const MasterClasses = () => {
   );
 };
 
-export default MasterClasses;
+export default withAuth(MasterClasses);
