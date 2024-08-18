@@ -19,6 +19,7 @@ import CommonButton from "@/components/commonBtn";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import DisqusComments from "@/components/feeds/Disqus";
+import withAuth from "@/wraps/withAuth";
 
 const SingleFeed = () => {
   const router = useRouter();
@@ -170,4 +171,4 @@ const SingleFeed = () => {
   );
 };
 
-export default SingleFeed;
+export default withAuth(SingleFeed);

@@ -26,6 +26,7 @@ import {
 import Cookies from "js-cookie";
 import { jwtDecode } from "jwt-decode";
 import toast from "react-hot-toast";
+import withAuth from "@/wraps/withAuth";
 
 const PostAd = () => {
   const [tab, setTab] = useState("Buy");
@@ -71,7 +72,7 @@ const PostAd = () => {
     // setCoinId(coinbyId?.id);
     return { fiatId: fiatById?.id, coinId: coinbyId?.id };
   };
-  getFiatIdAndCoinId()
+  getFiatIdAndCoinId();
 
   // console.log(getFiatIdAndCoinId().fiatId, Coins);
 
@@ -195,203 +196,201 @@ const PostAd = () => {
 
   return (
     <DefaultLayout>
-      <AuthRequireWrapper>
-        <BuySellTabsWrapper>
-          {["Buy", "Sell"].map((item) => (
-            <BuySellTab
-              key={item}
-              onClick={() => setTab(item)}
-              className={tab === item ? "active" : ""}
-            >
-              {item}
-            </BuySellTab>
-          ))}
-        </BuySellTabsWrapper>
-        <PriceTypeContainer>
-          <Box
+      <BuySellTabsWrapper>
+        {["Buy", "Sell"].map((item) => (
+          <BuySellTab
+            key={item}
+            onClick={() => setTab(item)}
+            className={tab === item ? "active" : ""}
+          >
+            {item}
+          </BuySellTab>
+        ))}
+      </BuySellTabsWrapper>
+      <PriceTypeContainer>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginTop: "20px",
+          }}
+        >
+          <FlexColumnItems
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              marginTop: "20px",
+              width: "48% !important",
             }}
           >
-            <FlexColumnItems
-              sx={{
-                width: "48% !important",
+            <label>Asset</label>
+            <HandleSelectItems
+              selectItem={asset}
+              setSelectItem={setAsset}
+              placeholder="Select Asset"
+              styles={{
+                background: "#1E1E24",
+                width: "100%",
+                maxWidth: "100% !important",
+                height: "48px",
+                borderRadius: "3px",
+                fontFamily: "DM Sans",
+                fontSize: "15px",
+                fontWeight: "400px",
+                color: "#575B66",
               }}
-            >
-              <label>Asset</label>
-              <HandleSelectItems
-                selectItem={asset}
-                setSelectItem={setAsset}
-                placeholder="Select Asset"
-                styles={{
-                  background: "#1E1E24",
-                  width: "100%",
-                  maxWidth: "100% !important",
-                  height: "48px",
-                  borderRadius: "3px",
-                  fontFamily: "DM Sans",
-                  fontSize: "15px",
-                  fontWeight: "400px",
-                  color: "#575B66",
-                }}
-                selectDataItems={["USDT"]}
-              />
-            </FlexColumnItems>
-            <FlexColumnItems
-              sx={{
-                width: "48% !important",
-              }}
-            >
-              <label>Fiat</label>
-              <HandleSelectItems
-                selectItem={fiat}
-                setSelectItem={setFiat}
-                placeholder="Fiat Currency"
-                styles={{
-                  background: "#1E1E24",
-                  width: "100%",
-                  maxWidth: "100% !important",
-                  height: "48px",
-                  borderRadius: "3px",
-                  fontFamily: "DM Sans",
-                  fontSize: "15px",
-                  fontWeight: "400px",
-                  color: "#575B66",
-                }}
-                selectDataItems={["KES"]}
-              />
-            </FlexColumnItems>
-          </Box>
-          <label style={{ marginTop: "20px" }}>Rate</label>
-          <ValueAddMinusBox>
-            <IconButton
-              onClick={() => {
-                if (rate > 0) {
-                  setRate(rate - 1);
-                }
-              }}
-            >
-              <RemoveIcon />
-            </IconButton>
-            <input
-              onWheel={(e: any) => e.target.blur()}
-              type="number"
-              placeholder="0.0"
-              value={rate}
-              onChange={(e: any) => setRate(Number(e.target.value))}
-              min={0}
+              selectDataItems={["USDT"]}
             />
-            <IconButton
-              onClick={() => {
-                setRate(rate + 1);
+          </FlexColumnItems>
+          <FlexColumnItems
+            sx={{
+              width: "48% !important",
+            }}
+          >
+            <label>Fiat</label>
+            <HandleSelectItems
+              selectItem={fiat}
+              setSelectItem={setFiat}
+              placeholder="Fiat Currency"
+              styles={{
+                background: "#1E1E24",
+                width: "100%",
+                maxWidth: "100% !important",
+                height: "48px",
+                borderRadius: "3px",
+                fontFamily: "DM Sans",
+                fontSize: "15px",
+                fontWeight: "400px",
+                color: "#575B66",
               }}
-            >
-              <AddIcon />
-            </IconButton>
-          </ValueAddMinusBox>
-          <label style={{ marginTop: "20px" }}>Limit</label>
-          <ValueAddMinusBox>
-            <IconButton
-              onClick={() => {
-                if (limit > 0) {
-                  setLimit(limit - 1);
-                }
-              }}
-            >
-              <RemoveIcon />
-            </IconButton>
-            <input
-              onWheel={(e: any) => e.target.blur()}
-              type="number"
-              placeholder="0.0"
-              value={limit}
-              onChange={(e: any) => setLimit(Number(e.target.value))}
-              min={0}
+              selectDataItems={["KES"]}
             />
-            <IconButton
-              onClick={() => {
-                setLimit(limit + 1);
-              }}
-            >
-              <AddIcon />
-            </IconButton>
-          </ValueAddMinusBox>
-          <label style={{ marginTop: "20px" }}>Available</label>
-          <ValueAddMinusBox>
-            <IconButton
-              onClick={() => {
-                if (available > 0) {
-                  setAvailable(available - 1);
-                }
-              }}
-            >
-              <RemoveIcon />
-            </IconButton>
-            <input
-              placeholder="0.0"
-              onWheel={(e: any) => e.target.blur()}
-              type="number"
-              value={available}
-              onChange={(e: any) => setAvailable(Number(e.target.value))}
-              min={0}
-            />
-            <IconButton
-              onClick={() => {
-                setAvailable(available + 1);
-              }}
-            >
-              <AddIcon />
-            </IconButton>
-          </ValueAddMinusBox>
+          </FlexColumnItems>
+        </Box>
+        <label style={{ marginTop: "20px" }}>Rate</label>
+        <ValueAddMinusBox>
+          <IconButton
+            onClick={() => {
+              if (rate > 0) {
+                setRate(rate - 1);
+              }
+            }}
+          >
+            <RemoveIcon />
+          </IconButton>
+          <input
+            onWheel={(e: any) => e.target.blur()}
+            type="number"
+            placeholder="0.0"
+            value={rate}
+            onChange={(e: any) => setRate(Number(e.target.value))}
+            min={0}
+          />
+          <IconButton
+            onClick={() => {
+              setRate(rate + 1);
+            }}
+          >
+            <AddIcon />
+          </IconButton>
+        </ValueAddMinusBox>
+        <label style={{ marginTop: "20px" }}>Limit</label>
+        <ValueAddMinusBox>
+          <IconButton
+            onClick={() => {
+              if (limit > 0) {
+                setLimit(limit - 1);
+              }
+            }}
+          >
+            <RemoveIcon />
+          </IconButton>
+          <input
+            onWheel={(e: any) => e.target.blur()}
+            type="number"
+            placeholder="0.0"
+            value={limit}
+            onChange={(e: any) => setLimit(Number(e.target.value))}
+            min={0}
+          />
+          <IconButton
+            onClick={() => {
+              setLimit(limit + 1);
+            }}
+          >
+            <AddIcon />
+          </IconButton>
+        </ValueAddMinusBox>
+        <label style={{ marginTop: "20px" }}>Available</label>
+        <ValueAddMinusBox>
+          <IconButton
+            onClick={() => {
+              if (available > 0) {
+                setAvailable(available - 1);
+              }
+            }}
+          >
+            <RemoveIcon />
+          </IconButton>
+          <input
+            placeholder="0.0"
+            onWheel={(e: any) => e.target.blur()}
+            type="number"
+            value={available}
+            onChange={(e: any) => setAvailable(Number(e.target.value))}
+            min={0}
+          />
+          <IconButton
+            onClick={() => {
+              setAvailable(available + 1);
+            }}
+          >
+            <AddIcon />
+          </IconButton>
+        </ValueAddMinusBox>
 
-          {/* <label>Price: KES 500 - 2000</label> */}
-          {/* <label style={{ margin: "10px 0 0 0" }}>
+        {/* <label>Price: KES 500 - 2000</label> */}
+        {/* <label style={{ margin: "10px 0 0 0" }}>
             Your Price: <span>KES 132.34</span>
           </label> */}
-          {/* <label>
+        {/* <label>
             Highest Price: <span>KES 132.34</span>
           </label> */}
-        </PriceTypeContainer>
+      </PriceTypeContainer>
 
-        <PriceTypeContainer sx={{ gap: "10px" }}>
-          <CheckBoxesContainer onClick={handleMpesaClick}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
-              <img src="/mpesa.png" alt="" />
-              MPESA
-            </Box>
-            <span>Recommended {">"}</span>
-            <StyledCheckBox checked={mpesaChecked} />
-          </CheckBoxesContainer>
-          <CheckBoxesContainer onClick={handleCardClick}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
-              <img src="/card.svg" alt="" />
-              <span>Pay With Card</span>
-            </Box>
-            <StyledCheckBox checked={cardChecked} />
-          </CheckBoxesContainer>
-          <CheckBoxesContainer onClick={handleBothClick}>
-            <span>Both</span>
-            <StyledCheckBox checked={bothChecked} />
-          </CheckBoxesContainer>
-          <BlueButton
-            onClick={() => {
-              toggleConfirmationModal();
-              handleCreateAd();
-            }}
-          >
-            Continue
-          </BlueButton>
-        </PriceTypeContainer>
+      <PriceTypeContainer sx={{ gap: "10px" }}>
+        <CheckBoxesContainer onClick={handleMpesaClick}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+            <img src="/mpesa.png" alt="" />
+            MPESA
+          </Box>
+          <span>Recommended {">"}</span>
+          <StyledCheckBox checked={mpesaChecked} />
+        </CheckBoxesContainer>
+        <CheckBoxesContainer onClick={handleCardClick}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+            <img src="/card.svg" alt="" />
+            <span>Pay With Card</span>
+          </Box>
+          <StyledCheckBox checked={cardChecked} />
+        </CheckBoxesContainer>
+        <CheckBoxesContainer onClick={handleBothClick}>
+          <span>Both</span>
+          <StyledCheckBox checked={bothChecked} />
+        </CheckBoxesContainer>
+        <BlueButton
+          onClick={() => {
+            toggleConfirmationModal();
+            handleCreateAd();
+          }}
+        >
+          Continue
+        </BlueButton>
+      </PriceTypeContainer>
 
-        {IsConfirmationModalOpen && (
-          <Ip2pPostAdModal onClose={toggleConfirmationModal} />
-        )}
-      </AuthRequireWrapper>
+      {IsConfirmationModalOpen && (
+        <Ip2pPostAdModal onClose={toggleConfirmationModal} />
+      )}
     </DefaultLayout>
   );
 };
 
-export default PostAd;
+export default withAuth(PostAd);

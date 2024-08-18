@@ -34,6 +34,7 @@ import {
   WhatsappIcon,
   WhatsappShareButton,
 } from "react-share";
+import withAuth from "@/wraps/withAuth";
 
 interface PushPaymentQRProps {
   walletAddress: string;
@@ -62,104 +63,104 @@ const PushPayDetailsPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer Push |  Details">
-      <AuthRequireWrapper>
-        <Box sx={{ width: "100%", height: "100vh" }}>
+      <Box sx={{ width: "100%", height: "100vh" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.5rem",
+          }}
+        >
           <Box
             sx={{
+              m: 1,
               display: "flex",
+              width: "100%",
               justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "1.5rem",
             }}
           >
-            <Box
+            <ArrowBackIcon
               sx={{
-                m: 1,
-                display: "flex",
-                width: "100%",
-                justifyContent: "space-between",
+                color: theme.palette.secondary.main,
+                cursor: "pointer",
+              }}
+              onClick={() => router.push("/transfer")}
+            />
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#FFFFFF",
               }}
             >
-              <ArrowBackIcon
-                sx={{
-                  color: theme.palette.secondary.main,
-                  cursor: "pointer",
-                }}
-                onClick={() => router.push("/transfer")}
-              />
-              <Typography
-                variant="subtitle1"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#FFFFFF",
-                }}
-              >
-                Push Details
-              </Typography>
-            </Box>
+              Push Details
+            </Typography>
           </Box>
+        </Box>
+        <Box
+          sx={{
+            background: theme.palette.background.paper,
+            height: "auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           <Box
             sx={{
-              background: theme.palette.background.paper,
-              height: "auto",
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
+              gap: "1rem",
+              mb: 3,
+              p: 0,
             }}
           >
-            <Box
+            <Typography
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1rem",
-                mb: 3,
-                p: 0,
+                fontFamily: "DM Sans",
+                fontWeight: 700,
+                fontSize: "28px",
+                lineHeight: "36.46px",
               }}
             >
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 700,
-                  fontSize: "28px",
-                  lineHeight: "36.46px",
-                }}
-              >
-                Transfer Money,
-                <br /> <span style={{ color: "#D6FC3E" }}>Anywhere</span>{" "}
-                Anytime{" "}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                }}
-              >
-                Scan the QR code for payment link
-              </Typography>
-            </Box>
+              Transfer Money,
+              <br /> <span style={{ color: "#D6FC3E" }}>
+                Anywhere
+              </span> Anytime{" "}
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                fontSize: "14px",
+              }}
+            >
+              Scan the QR code for payment link
+            </Typography>
+          </Box>
 
-            <Box sx={{ marginBottom: "32px" }}>
-              <Box>
-                <QRCodeComponent value={params.get("link")!} />
-              </Box>
-            </Box>
-
+          <Box sx={{ marginBottom: "32px" }}>
             <Box>
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                  marginBottom: "16px",
-                }}
-              >
-                OR
-              </Typography>
+              <QRCodeComponent value={params.get("link")!} />
             </Box>
-            {/* 
+          </Box>
+
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                fontSize: "14px",
+                marginBottom: "16px",
+              }}
+            >
+              OR
+            </Typography>
+          </Box>
+          {/* 
             <Box
               sx={{
                 background: theme.palette.cardBg.main,
@@ -195,176 +196,175 @@ const PushPayDetailsPage = () => {
               </Button>
             </Box> */}
 
+          <Box
+            sx={{
+              width: "100%",
+              zIndex: 999,
+            }}
+          >
             <Box
               sx={{
+                background: "#18181C",
+                borderRadius: "10px",
+                height: "238px",
                 width: "100%",
-                zIndex: 999,
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                padding: "24px",
               }}
             >
               <Box
                 sx={{
-                  background: "#18181C",
-                  borderRadius: "10px",
-                  height: "238px",
-                  width: "100%",
                   display: "flex",
-                  flexDirection: "column",
-                  gap: "16px",
-                  padding: "24px",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 2,
                 }}
               >
-                <Box
+                <Typography
+                  variant="h6"
                   sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    mb: 2,
+                    fontFamily: "DM Sans",
+                    fontWeight: 600,
+                    color: "#FFFFFF",
                   }}
                 >
-                  <Typography
-                    variant="h6"
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontWeight: 600,
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    Share
-                  </Typography>
-                  <Button sx={{ minWidth: "auto", p: 0, color: "#9E9E9E" }}>
-                    <Image
-                      width={11.9}
-                      height={11.9}
-                      src="/close_icon.svg"
-                      alt="Close"
-                    />
-                  </Button>
-                </Box>
+                  Share
+                </Typography>
+                <Button sx={{ minWidth: "auto", p: 0, color: "#9E9E9E" }}>
+                  <Image
+                    width={11.9}
+                    height={11.9}
+                    src="/close_icon.svg"
+                    alt="Close"
+                  />
+                </Button>
+              </Box>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    mb: 3,
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  mb: 3,
+                }}
+              >
+                <WhatsappShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
                   }}
                 >
-                  <WhatsappShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <WhatsappIcon size={40} round={true} />
-                  </WhatsappShareButton>
-                  <FacebookShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <FacebookIcon size={40} round={true} />
-                  </FacebookShareButton>
-
-                  <TelegramShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <TelegramIcon size={40} round={true} />
-                  </TelegramShareButton>
-
-                  <TwitterShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <TwitterIcon size={40} round={true} />
-                  </TwitterShareButton>
-                  <LinkedinShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <LinkedinIcon size={40} round={true} />
-                  </LinkedinShareButton>
-                  <EmailShareButton
-                    url={params.get("link")!}
-                    style={{
-                      minWidth: "auto",
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "50%",
-                      // backgroundColor: platform.color,
-                      padding: 0,
-                    }}
-                  >
-                    <EmailIcon size={40} round={true} />
-                  </EmailShareButton>
-                </Box>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    background: "#272727",
-                    borderRadius: "8px",
-                    padding: "12px",
+                  <WhatsappIcon size={40} round={true} />
+                </WhatsappShareButton>
+                <FacebookShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
                   }}
                 >
-                  <Typography
-                    sx={{
-                      fontFamily: "DM Sans",
-                      color: "#FFFFFF",
-                      fontWeight: 400,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                      maxWidth: "80%",
-                    }}
-                  >
-                    {params.get("link")}
-                  </Typography>
-                  <Button
-                    onClick={() => handleCopy()}
-                    sx={{ minWidth: "auto", p: 0 }}
-                  >
-                    <Image width={20} height={20} src="/GC.svg" alt="Copy" />
-                  </Button>
-                </Box>
+                  <FacebookIcon size={40} round={true} />
+                </FacebookShareButton>
+
+                <TelegramShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
+                  }}
+                >
+                  <TelegramIcon size={40} round={true} />
+                </TelegramShareButton>
+
+                <TwitterShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
+                  }}
+                >
+                  <TwitterIcon size={40} round={true} />
+                </TwitterShareButton>
+                <LinkedinShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
+                  }}
+                >
+                  <LinkedinIcon size={40} round={true} />
+                </LinkedinShareButton>
+                <EmailShareButton
+                  url={params.get("link")!}
+                  style={{
+                    minWidth: "auto",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    // backgroundColor: platform.color,
+                    padding: 0,
+                  }}
+                >
+                  <EmailIcon size={40} round={true} />
+                </EmailShareButton>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  background: "#272727",
+                  borderRadius: "8px",
+                  padding: "12px",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "DM Sans",
+                    color: "#FFFFFF",
+                    fontWeight: 400,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "80%",
+                  }}
+                >
+                  {params.get("link")}
+                </Typography>
+                <Button
+                  onClick={() => handleCopy()}
+                  sx={{ minWidth: "auto", p: 0 }}
+                >
+                  <Image width={20} height={20} src="/GC.svg" alt="Copy" />
+                </Button>
               </Box>
             </Box>
           </Box>
         </Box>
-      </AuthRequireWrapper>
+      </Box>
     </DefaultLayout>
   );
 };
@@ -377,4 +377,4 @@ const shareModal = {
   },
 };
 
-export default PushPayDetailsPage;
+export default withAuth(PushPayDetailsPage);

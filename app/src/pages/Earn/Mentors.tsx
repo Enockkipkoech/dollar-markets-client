@@ -6,8 +6,9 @@ import {
   GuideContainer,
   GuidesButton,
   GuidesFlex,
-  GuidesSingleCard
+  GuidesSingleCard,
 } from "@/styles/guides/guides-styles";
+import withAuth from "@/wraps/withAuth";
 import { Box, Rating, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -20,7 +21,7 @@ interface MentorsProps {
   reviews: number;
   image: string;
   bio?: string;
-  desc?:string;
+  desc?: string;
 }
 const Mentors = () => {
   const [value, setValue] = React.useState<number | null>(4);
@@ -35,7 +36,7 @@ const Mentors = () => {
               color: "#FFFFFF",
               fontSize: "18px",
               fontWeight: "400",
-              textAlign: "flex-start"
+              textAlign: "flex-start",
             }}
           >
             Mentors
@@ -59,8 +60,10 @@ const Mentors = () => {
                 <GuidesButton
                   onClick={() => {
                     router.push({
-                      pathname: `/workOnline/${encodeURIComponent(mentor.name)}`,
-                      query: { name: mentor.name }
+                      pathname: `/workOnline/${encodeURIComponent(
+                        mentor.name
+                      )}`,
+                      query: { name: mentor.name },
                     });
                   }}
                 >
@@ -78,7 +81,7 @@ const Mentors = () => {
                   marginTop: "10px",
                   color: "#AAAAAA",
                   fontSize: "12px",
-                  fontWeight: 400
+                  fontWeight: 400,
                 }}
               >
                 {mentor.designation}
@@ -88,7 +91,7 @@ const Mentors = () => {
                     display: "flex",
                     alignItems: "center",
                     gap: "5px",
-                    marginTop: "10px"
+                    marginTop: "10px",
                   }}
                 >
                   <Rating
@@ -116,4 +119,4 @@ const Mentors = () => {
   );
 };
 
-export default Mentors;
+export default withAuth(Mentors);

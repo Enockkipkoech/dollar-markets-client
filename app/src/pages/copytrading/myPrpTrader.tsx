@@ -10,6 +10,7 @@ import {
 import { Box } from "@mui/material";
 import { useRouter } from "next/router";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import withAuth from "@/wraps/withAuth";
 
 //custom image url
 const image = "https://source.unsplash.com/1000x1000/?man";
@@ -122,4 +123,4 @@ const MyPrpTrader = () => {
   );
 };
 
-export default MyPrpTrader;
+export default withAuth(MyPrpTrader);
