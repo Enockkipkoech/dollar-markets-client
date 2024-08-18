@@ -81,37 +81,40 @@ const TraderSingle = () => {
     setLock(event.target.value);
   };
 
-  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAmountChange = (event) => {
     setAmount(event.target.value);
   };
 
+  const getInputBorderColor = () => {
+    const value = parseFloat(amount);
+    if (amount === "") {
+      return "transparent";
+    } else if (isNaN(value) || value < 35) {
+      return "red";
+    } else {
+      return "yellow";
+    }
+  };
+
   const handleCopyButtonClick = async () => {
+    const value = parseFloat(amount);
+    
+    if (isNaN(value) || value < 35) {
+      toast.error("Please enter an amount greater than or equal to 35.");
+      return;
+    }
+  
     setIsClicked(true);
-    if (!selectedItem) {
-      toast.error("Please select an item to copy.");
+  
+    // Check if all required fields are filled
+    if (!selectedItem || !selectLeverage || !selectLock || !amount || value <= 0) {
+      toast.error("Please fill all fields correctly.");
       setIsClicked(false);
       return;
     }
-    if (!selectLeverage) {
-      toast.error("Please select desired leverage.");
-      setIsClicked(false);
-      return;
-    }
-    if (!selectLock) {
-      toast.error("Please select lock period.");
-      setIsClicked(false);
-      return;
-    }
-    if (!amount || parseFloat(amount) <= 0) {
-      toast.error("Please enter a valid amount.");
-      setIsClicked(false);
-      return;
-    }
-
-    //  submit the form to backend  and then redirect the user with the trader
-
-    console.log("Trader: ", selectLeverage, selectLock, amount);
+  
     try {
+      // Perform the mutation to copy the trader
       const response = await copyTheTrader({
         variables: {
           data: {
@@ -120,16 +123,16 @@ const TraderSingle = () => {
             token: `0x55d398326f99059fF775485246999027B3197955`, // BUSDT
             period: selectLock,
             amount: amount,
-            copyType: type ? type : "crypto",
+            copyType: type || "crypto",
           },
         },
       });
-      response.data;
-      const notify = () =>
-        toast.success(response.data.authVerify.msg || "Successfully copied");
-      notify();
-
+  
+      // Show success message
+      toast.success(response.data.authVerify.msg || "Successfully copied");
       setIsTraderCopied(true);
+  
+      // Build the query string for the receiptTrade page
       const queryString = `?trader=${encodeURIComponent(
         JSON.stringify(traderData)
       )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
@@ -137,27 +140,27 @@ const TraderSingle = () => {
       )}&selectLeverage=${encodeURIComponent(
         selectLeverage
       )}&selectLock=${encodeURIComponent(selectLock)}`;
-      setIsClicked(false);
+  
+      // Navigate to the receiptTrade page
       router.push(`/copytrading/receiptTrade${queryString}`);
     } catch (error) {
+      // Show error message
       toast.error(
-        copyTheTraderError?.message
-          ? copyTheTraderError?.message
-          : "Insufficient balance. Please try again later"
+        copyTheTraderError?.message || "Insufficient balance. Please try again later"
       );
-
       setIsClicked(false);
     }
   };
+  
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
       <OurProTradersWrapper
         sx={{
           padding: "10px 25x",
-          position: "relative",
+          // position: "relative",
           width: "100%",
-          height: "100vh",
+          height: "auto",
         }}
       >
         <Box
@@ -308,7 +311,7 @@ const TraderSingle = () => {
             >
               <GraphRate>
                 <GraphValues sx={{ padding: "0" }}>
-                  <GraphValue sx={{ padding: "0"}}>Gain/Loss</GraphValue>
+                  <GraphValue sx={{ padding: "0" }}>Gain/Loss</GraphValue>
                 </GraphValues>
                 <Box
                   sx={{
@@ -478,49 +481,49 @@ const TraderSingle = () => {
                 </select>
               </FlexColumnItems>
               <FlexColumnItems>
-                <label
-                  htmlFor="input-items"
-                  style={{
-                    fontSize: "12px",
-                    padding: "3px",
-                    color: "#575B66",
-                    display: "flex",
-                    lineHeight: "21px",
-                    fontWeight: "400",
-                    fontFamily: "DM Sans",
-                  }}
-                >
-                  Max. 300,000 USDT
-                </label>
-                <input
-                  id="input-items"
-                  type="text"
-                  value={amount}
-                  onChange={handleAmountChange}
-                  placeholder="0.00"
-                  style={{
-                    fontSize: "12px",
-                    borderRadius: "4px",
-                    border: "none",
-                    padding: "12px",
-                    marginTop: "2px",
-                    background: "#1E1E24",
-                    color: "#585858",
-                    lineHeight: "14px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "flex-start",
-                    width: "100%",
-                    fontFamily: "DM Sans",
-                  }}
-                />
-              </FlexColumnItems>
+        <label
+          htmlFor="input-items"
+          style={{
+            fontSize: "12px",
+            padding: "3px",
+            color: "#575B66",
+            display: "flex",
+            lineHeight: "21px",
+            fontWeight: "400",
+            fontFamily: "DM Sans",
+          }}
+        >
+          Max. 300,000 USDT
+        </label>
+        <input
+          id="input-items"
+          type="text"
+          value={amount}
+          onChange={handleAmountChange}
+          placeholder="0.00"
+          style={{
+            fontSize: "12px",
+            borderRadius: "4px",
+            border: `2px solid ${getInputBorderColor()}`,
+            padding: "12px",
+            marginTop: "2px",
+            background: "#1E1E24",
+            color: "#585858",
+            lineHeight: "14px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "flex-start",
+            width: "100%",
+            fontFamily: "DM Sans",
+          }}
+        />
+      </FlexColumnItems>
             </FlexRowItems>
-            <Box sx={{}}>
+            <Box sx={{ marginTop: "7rem" }}>
               {isClicked ? (
                 <BlueButton
                   sx={{
-                    position: "fixed",
+                    // position: "fixed",
                     bottom: "calc(57px + 10px)",
                     left: "50%",
                     transform: "translateX(-50%)",
@@ -537,7 +540,7 @@ const TraderSingle = () => {
               ) : (
                 <BlueButton
                   sx={{
-                    position: "fixed",
+                    // position: "fixed",
                     bottom: "calc(57px + 10px)",
                     left: "50%",
                     transform: "translateX(-50%)",
