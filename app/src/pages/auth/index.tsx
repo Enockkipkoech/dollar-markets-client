@@ -31,12 +31,28 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 
+import { PhoneNumberUtil } from "google-libphonenumber";
+
+const phoneUtil = PhoneNumberUtil.getInstance();
+
+const isPhoneValid = (phone: string) => {
+  try {
+    return phoneUtil.isValidNumber(phoneUtil.parseAndKeepRawInput(phone));
+  } catch (error) {
+    return false;
+  }
+};
+
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const [phoneError, setPhoneError] = useState("");
+
+  const isValid = isPhoneValid(phoneNumber);
+
+  console.log("isValid: ", isValid);
 
   const router = useRouter();
   const theme = useTheme();
