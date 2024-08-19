@@ -17,6 +17,7 @@ import Send from "../../../public/explorer/deposit.svg";
 import Receive from "../../../public/explorer/withdraw.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
+import withAuth from "@/wraps/withAuth";
 
 interface ExploreProps {
   title: string;
@@ -111,8 +112,6 @@ const CryptoWallet = () => {
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
 
-
-
   const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
   useEffect(() => {
@@ -197,8 +196,7 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "******" : formattedNumber(Number(balance))}{" "}
-                USD
+                {hideAmounts ? "******" : formattedNumber(Number(balance))} USD
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -224,8 +222,7 @@ const CryptoWallet = () => {
     setIsSwapModalOpen(false); // Close SwapModal
   };
 
-  const handleSend = async (withdrawAsset:  string, amountIn:  string) => {
-
+  const handleSend = async (withdrawAsset: string, amountIn: string) => {
     try {
       console.log("Submitting swap with", { withdrawAsset, amountIn });
 
@@ -248,8 +245,6 @@ const CryptoWallet = () => {
     }
     handleCloseModal();
   };
-
- 
 
   return (
     <>
@@ -414,9 +409,19 @@ const CryptoWallet = () => {
                 </Box>
 
                 {item.info.percent_change_24h > 0 ? (
-                  <Image src="/graph.svg" width={84} height={35} alt="Up Trend Graph" />
+                  <Image
+                    src="/graph.svg"
+                    width={84}
+                    height={35}
+                    alt="Up Trend Graph"
+                  />
                 ) : (
-                  <Image src="/downtrend.svg" width={84} height={35} alt="Down Trend Graph" />
+                  <Image
+                    src="/downtrend.svg"
+                    width={84}
+                    height={35}
+                    alt="Down Trend Graph"
+                  />
                 )}
                 <Box
                   sx={{
@@ -497,4 +502,4 @@ const CryptoWallet = () => {
   );
 };
 
-export default CryptoWallet;
+export default withAuth(CryptoWallet);

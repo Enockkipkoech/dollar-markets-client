@@ -12,7 +12,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import {
   GET_FIAT_WALLET_QUERY,
   FIAT_TRANSACTION_QUERY,
-  FIAT_WALLET_SEND_MONEY
+  FIAT_WALLET_SEND_MONEY,
 } from "../../queries/payment";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
@@ -23,6 +23,7 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
 import toast from "react-hot-toast";
+import withAuth from "@/wraps/withAuth";
 
 interface ExploreProps {
   title: string;
@@ -55,7 +56,9 @@ const FiatWallet = () => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
-  const [sendMoney,  {loading: sendLoading, error: sendError}] = useMutation(FIAT_WALLET_SEND_MONEY);
+  const [sendMoney, { loading: sendLoading, error: sendError }] = useMutation(
+    FIAT_WALLET_SEND_MONEY
+  );
 
   const handleOpenModal = (title: string) => {
     if (title === "Withdraw") {
@@ -73,14 +76,14 @@ const FiatWallet = () => {
   const handleSend = async () => {
     try {
       const response = await sendMoney({
-        variables: { data: { phone:  number, amount: Amount } },
+        variables: { data: { phone: number, amount: Amount } },
       });
 
       console.log("Response: ", response);
-      const notify = () => toast.success("Successful sent money. Redirecting...");
-        notify();
+      const notify = () =>
+        toast.success("Successful sent money. Redirecting...");
+      notify();
       setIsModalOpen(false);
-
     } catch (error) {
       console.log("Error: ", sendError);
       const notify = () =>
@@ -405,4 +408,4 @@ const FiatWallet = () => {
   );
 };
 
-export default FiatWallet;
+export default withAuth(FiatWallet);

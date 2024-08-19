@@ -7,6 +7,7 @@ import Image from "next/image";
 import Butter from "buttercms";
 import { useRouter } from "next/router";
 import AuthCard from "@/components/AuthCard";
+import withAuth from "@/wraps/withAuth";
 
 function MMC() {
   const [posts, setPosts] = useState<any>([]);
@@ -28,7 +29,7 @@ function MMC() {
   return (
     <>
       <DefaultLayout>
-        <AuthCard title="Make money"/>
+        <AuthCard title="Make money" />
         <Box sx={{ width: "100%", m: "auto", mt: 4 }}>
           <Box sx={{ width: "100%", display: "flex", alignItems: "center" }}>
             <Image
@@ -453,7 +454,4 @@ function MMC() {
   );
 }
 
-export default MMC;
-function userEffect(arg0: () => void) {
-  throw new Error("Function not implemented.");
-}
+export default withAuth(MMC);

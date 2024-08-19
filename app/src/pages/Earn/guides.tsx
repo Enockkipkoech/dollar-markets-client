@@ -11,7 +11,7 @@ import {
   GuidesSingleCard,
   GuideWrapper,
 } from "@/styles/guides/guides-styles";
-import { Box, } from "@mui/material";
+import { Box } from "@mui/material";
 import Image from "next/image";
 import React from "react";
 import { useRouter } from "next/router";
@@ -22,6 +22,7 @@ import {
   OnlineWorkWrapper,
 } from "@/styles/OnlineWork-styles";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
+import withAuth from "@/wraps/withAuth";
 
 // TODO:creating interface for the data belo
 interface GuideData {
@@ -475,9 +476,13 @@ const Guides = () => {
             </Container>
           </OnlineWorkWrapper>
 
-     
           {data.map((data, index) => (
-            <GuidesSingleCard key={index}>
+            <GuidesSingleCard
+              key={index}
+              onClick={() => {
+                window.open(data.link, "_blank", "noopener,noreferrer");
+              }}
+            >
               <CardImg>
                 <Image
                   src={data.photo}
@@ -505,13 +510,8 @@ const Guides = () => {
                   </Box>
                 </Box>
 
-                <GuidesButton
-                  sx={{ padding: "6px" }}
-                  onClick={() => {
-                    window.open(data.link, "_blank", "noopener,noreferrer");
-                  }}
-                >
-                  <Box className="text">Get Started</Box>
+                <GuidesButton sx={{ padding: "3px", marginRight: "5px" }}>
+                  {/* <Box className="text">Get Started</Box> */}
                   <Image
                     src="/guides/Arrowupright.svg"
                     alt="buttton txt"
@@ -568,4 +568,4 @@ const Guides = () => {
   );
 };
 
-export default Guides;
+export default withAuth(Guides);

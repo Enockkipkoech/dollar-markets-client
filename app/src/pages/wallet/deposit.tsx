@@ -25,6 +25,7 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/navigation";
+import withAuth from "@/wraps/withAuth";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -458,7 +459,7 @@ const LoadWallet = () => {
   );
 };
 
-export default LoadWallet;
+export default withAuth(LoadWallet);
 
 const CopyButton = styled(Button)(() => ({
   textTransform: "none",

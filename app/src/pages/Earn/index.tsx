@@ -8,11 +8,12 @@ import MoneyBlogs from "@/components/workOnline/MoneyBlogs";
 import NewsCollection from "@/components/workOnline/newsCollection";
 import OnlineWork from "@/components/workOnline/OnlineWork";
 import TrendingSingle from "@/components/workOnline/trendingSingle";
+import withAuth from "@/wraps/withAuth";
 import React from "react";
 const WorkOnline = () => {
   return (
     <div>
-        {/* <LiveNews />
+      {/* <LiveNews />
         <OnlineWork />
         <Learn />
         <Mentors />
@@ -21,13 +22,13 @@ const WorkOnline = () => {
         <AroundWeb />
         <br/>
         <NewsCollection /> */}
-        <Earn />
+      <Earn />
 
-        {/* <TrendingNews /> */}
-        {/* <MakeMoney /> */}
-        {/* <NewsCollection /> */}
+      {/* <TrendingNews /> */}
+      {/* <MakeMoney /> */}
+      {/* <NewsCollection /> */}
     </div>
   );
 };
 
-export default WorkOnline;
+export default withAuth(WorkOnline);

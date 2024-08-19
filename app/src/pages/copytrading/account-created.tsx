@@ -16,6 +16,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import { SubPagesWrapper } from "@/styles/common-styles";
 import { useRouter } from "next/router";
 import Deposit from "./deposit";
+import withAuth from "@/wraps/withAuth";
 
 const Menu = [
   {
@@ -223,4 +224,4 @@ const AccountCreated = () => {
   );
 };
 
-export default AccountCreated;
+export default withAuth(AccountCreated);

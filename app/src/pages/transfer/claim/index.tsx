@@ -21,6 +21,7 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import withAuth from "@/wraps/withAuth";
 
 const PushPayPage = () => {
   const theme = useTheme();
@@ -189,147 +190,179 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer Claim">
-      <AuthRequireWrapper>
-        <Box sx={{ width: "100%", height: "100vh" }}>
+      <Box sx={{ width: "100%", height: "100vh" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.5rem",
+          }}
+        >
           <Box
             sx={{
+              m: 1,
               display: "flex",
+              width: "100%",
               justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "1.5rem",
             }}
           >
-            <Box
+            <ArrowBackIcon
               sx={{
-                m: 1,
-                display: "flex",
-                width: "100%",
-                justifyContent: "space-between",
+                color: theme.palette.secondary.main,
+                cursor: "pointer",
               }}
-            >
-              <ArrowBackIcon
-                sx={{
-                  color: theme.palette.secondary.main,
-                  cursor: "pointer",
-                }}
-                onClick={() => router.push("/transfer")}
-              />
-              <Typography
-                variant="subtitle1"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#FFFFFF",
-                }}
-              >
-                Claim Transfer
-              </Typography>
-            </Box>
-          </Box>
-          {/* describe pushing  */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              paddingLeft: "4px",
-            }}
-          >
+              onClick={() => router.push("/transfer")}
+            />
             <Typography
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 700,
-                fontSize: "28px",
-                lineHeight: "36.46px",
-              }}
-            >
-              Transfer Money,
-              <br /> <span style={{ color: "#D6FC3E" }}>
-                Anywhere
-              </span> Anytime{" "}
-            </Typography>
-            <Typography
+              variant="subtitle1"
               sx={{
                 fontFamily: "DM Sans",
                 fontWeight: 400,
-                fontSize: "14px",
+                color: "#FFFFFF",
               }}
             >
-              Send money to anyone, anywhere, anytime. It's that simple
+              Claim Transfer
             </Typography>
           </Box>
+        </Box>
+        {/* describe pushing  */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+            paddingLeft: "4px",
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: "DM Sans",
+              fontWeight: 700,
+              fontSize: "28px",
+              lineHeight: "36.46px",
+            }}
+          >
+            Transfer Money,
+            <br /> <span style={{ color: "#D6FC3E" }}>
+              Anywhere
+            </span> Anytime{" "}
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: "DM Sans",
+              fontWeight: 400,
+              fontSize: "14px",
+            }}
+          >
+            Send money to anyone, anywhere, anytime. It's that simple
+          </Typography>
+        </Box>
 
-          <Box sx={{ mt: 3 }} />
+        <Box sx={{ mt: 3 }} />
 
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+          }}
+        >
+          {/* Name Field */}
           <Box
             sx={{
               display: "flex",
               flexDirection: "column",
-              gap: "16px",
+              width: "100%",
             }}
           >
-            {/* Name Field */}
-            <Box
+            <Typography
+              variant="body2"
               sx={{
-                display: "flex",
-                flexDirection: "column",
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "2px",
                 width: "100%",
               }}
             >
-              <Typography
-                variant="body2"
+              Enter Claim Link
+            </Typography>
+            <Box
+              sx={{
+                display: "flex",
+                width: "100%",
+              }}
+            >
+              <TextField
+                placeholder="e.g Claim Link"
+                value={name}
+                onChange={(e) => getQueryParams(e.target.value)}
+                error={error.name}
                 sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "2px",
-                  width: "100%",
+                  background: error.name ? "#1E1E24" : "#1E1E24",
+                  borderRadius: "3px",
+                  "& .MuiInputBase-root": {
+                    color: "#FFFFFF",
+                    fontFamily: "DM Sans",
+                  },
+                  "& .MuiInputBase-root::placeholder": {
+                    color: "#1E1E24",
+                  },
+                  flexGrow: 1,
+                  marginRight: "8px", // space between the TextField and the Button
+                }}
+              />
+              <Button
+                variant="contained"
+                sx={{
+                  backgroundColor: "#1E1E24",
+                  color: "#D6FC3E",
+                  borderRadius: "3px",
+                  height: "56px",
                 }}
               >
-                Enter Claim Link
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  width: "100%",
-                }}
-              >
-                <TextField
-                  placeholder="e.g Claim Link"
-                  value={name}
-                  onChange={(e) => getQueryParams(e.target.value)}
-                  error={error.name}
+                PASTE
+              </Button>
+            </Box>
+          </Box>
+
+          <Box>
+            {isDataReady && (
+              <Box sx={{}}>
+                <Typography
+                  variant="body2"
                   sx={{
-                    background: error.name ? "#1E1E24" : "#1E1E24",
+                    fontFamily: "DM Sans",
+                    fontWeight: 400,
+                    color: "#575B66",
+                    marginBottom: "10px",
+                  }}
+                >
+                  Sender Phone
+                </Typography>
+                <TextField
+                  placeholder="e.g 0712345678"
+                  value={senderPhone}
+                  onChange={(e) => setSenderPhone(e.target.value)}
+                  type="number"
+                  disabled
+                  sx={{
+                    width: "100%",
+                    background: theme.palette.background.default,
                     borderRadius: "3px",
                     "& .MuiInputBase-root": {
                       color: "#FFFFFF",
                       fontFamily: "DM Sans",
                     },
                     "& .MuiInputBase-root::placeholder": {
-                      color: "#1E1E24",
+                      color: "#888888",
                     },
-                    flexGrow: 1,
-                    marginRight: "8px", // space between the TextField and the Button
                   }}
                 />
-                <Button
-                  variant="contained"
-                  sx={{
-                    backgroundColor: "#1E1E24",
-                    color: "#D6FC3E",
-                    borderRadius: "3px",
-                    height: "56px",
-                  }}
-                >
-                  PASTE
-                </Button>
-              </Box>
-            </Box>
 
-            <Box>
-              {isDataReady && (
-                <Box sx={{}}>
+                {/* Sender Invoice Number */}
+                <Box>
                   <Typography
                     variant="body2"
                     sx={{
@@ -339,62 +372,29 @@ const PushPayPage = () => {
                       marginBottom: "10px",
                     }}
                   >
-                    Sender Phone
+                    Sender Invoice Number
                   </Typography>
                   <TextField
-                    placeholder="e.g 0712345678"
-                    value={senderPhone}
-                    onChange={(e) => setSenderPhone(e.target.value)}
-                    type="number"
+                    placeholder="e.g  123456"
+                    value={senderInvoiceId}
+                    onChange={(e) => setSenderInvoiceId(e.target.value)}
                     disabled
                     sx={{
                       width: "100%",
-                      background: theme.palette.background.default,
+                      background: "#1E1E24",
                       borderRadius: "3px",
                       "& .MuiInputBase-root": {
                         color: "#FFFFFF",
                         fontFamily: "DM Sans",
                       },
                       "& .MuiInputBase-root::placeholder": {
-                        color: "#888888",
+                        color: "#1E1E24",
                       },
                     }}
                   />
+                </Box>
 
-                  {/* Sender Invoice Number */}
-                  <Box>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontFamily: "DM Sans",
-                        fontWeight: 400,
-                        color: "#575B66",
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Sender Invoice Number
-                    </Typography>
-                    <TextField
-                      placeholder="e.g  123456"
-                      value={senderInvoiceId}
-                      onChange={(e) => setSenderInvoiceId(e.target.value)}
-                      disabled
-                      sx={{
-                        width: "100%",
-                        background: "#1E1E24",
-                        borderRadius: "3px",
-                        "& .MuiInputBase-root": {
-                          color: "#FFFFFF",
-                          fontFamily: "DM Sans",
-                        },
-                        "& .MuiInputBase-root::placeholder": {
-                          color: "#1E1E24",
-                        },
-                      }}
-                    />
-                  </Box>
-
-                  {/* <Box>
+                {/* <Box>
                     <Typography
                       variant="body2"
                       sx={{
@@ -425,41 +425,41 @@ const PushPayPage = () => {
                     />
                   </Box> */}
 
-                  {/* Sender Invoice Number */}
-                  <Box>
-                    <Typography
-                      variant="body2"
-                      sx={{
+                {/* Sender Invoice Number */}
+                <Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontFamily: "DM Sans",
+                      fontWeight: 400,
+                      color: "#575B66",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    Token
+                  </Typography>
+                  <TextField
+                    placeholder="e.g 0712345678"
+                    value={receiverPhone}
+                    onChange={(e) => setReceiverPhone(e.target.value)}
+                    disabled
+                    sx={{
+                      width: "100%",
+                      background: error.email ? "#1E1E24" : "#1E1E24",
+                      borderRadius: "3px",
+                      "& .MuiInputBase-root": {
+                        color: "#FFFFFF",
                         fontFamily: "DM Sans",
-                        fontWeight: 400,
-                        color: "#575B66",
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Token
-                    </Typography>
-                    <TextField
-                      placeholder="e.g 0712345678"
-                      value={receiverPhone}
-                      onChange={(e) => setReceiverPhone(e.target.value)}
-                      disabled
-                      sx={{
-                        width: "100%",
-                        background: error.email ? "#1E1E24" : "#1E1E24",
-                        borderRadius: "3px",
-                        "& .MuiInputBase-root": {
-                          color: "#FFFFFF",
-                          fontFamily: "DM Sans",
-                        },
-                        "& .MuiInputBase-root::placeholder": {
-                          color: "#1E1E24",
-                        },
-                      }}
-                    />
-                  </Box>
+                      },
+                      "& .MuiInputBase-root::placeholder": {
+                        color: "#1E1E24",
+                      },
+                    }}
+                  />
+                </Box>
 
-                  {/* Sender Invoice Number */}
-                  {/* <Box>
+                {/* Sender Invoice Number */}
+                {/* <Box>
                     <Typography
                       variant="body2"
                       sx={{
@@ -489,20 +489,19 @@ const PushPayPage = () => {
                       }}
                     />
                   </Box> */}
-                </Box>
-              )}
-            </Box>
+              </Box>
+            )}
           </Box>
-
-          <Button
-            variant="contained"
-            onClick={handleSubmit}
-            sx={submitButtonStyle}
-          >
-            Claim
-          </Button>
         </Box>
-      </AuthRequireWrapper>
+
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          sx={submitButtonStyle}
+        >
+          Claim
+        </Button>
+      </Box>
     </DefaultLayout>
   );
 };
@@ -576,4 +575,4 @@ const tokenSelectStyle = {
   },
 };
 
-export default PushPayPage;
+export default withAuth(PushPayPage);

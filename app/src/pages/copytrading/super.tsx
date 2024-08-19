@@ -5,6 +5,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { OurProTradersWrapper, ProTraderCard } from "@/styles/traders-styles";
 import { useRouter } from "next/router";
+import withAuth from "@/wraps/withAuth";
 
 //custom image url
 const image = "https://source.unsplash.com/1000x1000/?man";
@@ -117,4 +118,4 @@ const OurProTraders = () => {
   );
 };
 
-export default OurProTraders;
+export default withAuth(OurProTraders);

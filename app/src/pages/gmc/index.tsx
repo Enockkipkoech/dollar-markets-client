@@ -5,6 +5,7 @@ import { Box, Button, Typography, styled } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { LandingCardContainer } from "@/styles/landing-styles";
 import { useRouter } from "next/router";
+import withAuth from "@/wraps/withAuth";
 function GMC() {
   const router = useRouter();
   const article_data = [
@@ -157,4 +158,4 @@ function GMC() {
   );
 }
 
-export default GMC;
+export default withAuth(GMC);

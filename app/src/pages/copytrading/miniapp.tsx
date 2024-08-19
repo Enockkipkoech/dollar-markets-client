@@ -1,6 +1,7 @@
 import React from "react";
 import { TradersData } from "@/components/sapp";
 import DefaultLayout from "@/components/layouts";
+import withAuth from "@/wraps/withAuth";
 
 const Miniapp = () => {
   return (
@@ -12,4 +13,4 @@ const Miniapp = () => {
   );
 };
 
-export default Miniapp;
+export default withAuth(Miniapp);

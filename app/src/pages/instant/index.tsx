@@ -12,6 +12,7 @@ import {
 import * as React from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import { CharacterInput, Container, PhoneInput } from "@/styles/Inputs";
+import withAuth from "@/wraps/withAuth";
 
 function Otp(props: any) {
   const SvgImage = styled("img")({
@@ -67,7 +68,9 @@ function Otp(props: any) {
             Earn up to 6% interest p.a
           </MainTypo>
           <br />
-          <MiniTypo sx={{width:"50%", fontSize:"12px"}}>Kwachua madollar and earn. Easy free for you</MiniTypo>
+          <MiniTypo sx={{ width: "50%", fontSize: "12px" }}>
+            Kwachua madollar and earn. Easy free for you
+          </MiniTypo>
           <br />
           <br />
           <br />
@@ -89,8 +92,8 @@ function Otp(props: any) {
               borderTopRightRadius: "28px",
               ".MuiDrawer-paper": {
                 borderTopLeftRadius: "30px",
-                borderTopRightRadius: "30px"
-              }
+                borderTopRightRadius: "30px",
+              },
             }}
             ModalProps={{
               keepMounted: true,
@@ -174,7 +177,7 @@ function Otp(props: any) {
                   send otp
                 </Button>
               </Box>
-              <br/>
+              <br />
               <MiniTypo
                 sx={{
                   pl: 2,
@@ -185,7 +188,7 @@ function Otp(props: any) {
               >
                 We&apos;ve sent a OTP to your number.
               </MiniTypo>
-              <br/>
+              <br />
               <Container>
                 {[...Array(4)].map((_, index) => (
                   <CharacterInput
@@ -196,7 +199,7 @@ function Otp(props: any) {
                   />
                 ))}
               </Container>
-              <br/>
+              <br />
               <MiniTypo
                 sx={{
                   pl: 2,
@@ -207,8 +210,21 @@ function Otp(props: any) {
               >
                 Didn&apos;t receive code? Resend.
               </MiniTypo>
-              <BlueButton sx={{width:"90%", margin:"5%"}}>Continue</BlueButton>
-              <BlueButton sx={{width:"90%", margin:"5%", marginTop:"1%", color:"rgb(0,0,0,0.7)", background:"transparent", fontWeight:"400"}}>cancel</BlueButton>
+              <BlueButton sx={{ width: "90%", margin: "5%" }}>
+                Continue
+              </BlueButton>
+              <BlueButton
+                sx={{
+                  width: "90%",
+                  margin: "5%",
+                  marginTop: "1%",
+                  color: "rgb(0,0,0,0.7)",
+                  background: "transparent",
+                  fontWeight: "400",
+                }}
+              >
+                cancel
+              </BlueButton>
             </StyledBox>
             <StyledBox
               sx={{
@@ -227,4 +243,4 @@ function Otp(props: any) {
   );
 }
 
-export default Otp;
+export default withAuth(Otp);

@@ -60,11 +60,10 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
     }
   );
 
-
   const SendAmount = async () => {
     console.log("Send amount to the address");
     onSubmit(withdrawAsset, Amount!);
-  }
+  };
 
   const {
     loading: walletLoading,
@@ -72,7 +71,6 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
     data: wallet,
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
-
 
   useEffect(() => {
     if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
@@ -168,7 +166,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                             background: "#232329",
                             fontFamily: "DM Sans",
                             width: "100%",
-                            padding: "10px 5rem"
+                            padding: "10px 5rem",
                           }}
                         >
                           {tokens.map((option) => (
