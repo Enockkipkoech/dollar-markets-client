@@ -12,7 +12,7 @@ import { useRouter } from "next/router";
 
 const data = [
   {
-    icon: "/homepage2/copy.svg",
+    icon: "/copied.svg",
     title: "Copy Trading",
     content:
       "Follow top performers and replicate their success. Choose expert traders, set your investment, and automatically copy their moves. ",
