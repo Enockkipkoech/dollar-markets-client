@@ -309,13 +309,9 @@ const TableContent: React.FC<TableContentProps> = ({
   const theme = useTheme();
   const router = useRouter();
 
-  const {
-    data: subsPlan,
-    error: error,
-    refetch: refetchingPlan,
-  } = useQuery(SUBSCRIPTION_PLAN);
+ 
   const formatTimestamp = (timestamp: any) => {
-    const date = new Date(parseInt(timestamp));
+    const date = new Date(timestamp);
     return date.toLocaleDateString();
   };
 
@@ -500,13 +496,27 @@ console.log("rateproviders",data?.rateProviders)
                     {row.rates[0] && row.rates[0].monthlyChange}%
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Image
-                      src="/traders/graphs.svg"
-                      alt="icon"
-                      style={{ color: "#647082" }}
-                      height={30}
-                      width={70}
-                    />
+                    {/* make the grapghs to be shown when the monthly change is positive
+                     and shown different when the monthly change is negative */}
+                   {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
+                       <Image
+                       src="/traders/graphs.svg"
+                       alt="icon"
+                       style={{ color: "#647082" }}
+                       height={30}
+                       width={70}
+                      />
+                    ) : (
+                      <Image
+                        src="/traders/loss.svg"
+                        alt="icon"
+                        style={{ color: "#647082" }}
+                        height={30}
+                        width={70}
+                      />
+                    )}
+                  
+                
                   </TableCell>
                   <TableCell
                     align="left"

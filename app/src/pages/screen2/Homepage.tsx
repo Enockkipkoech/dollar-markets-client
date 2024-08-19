@@ -227,7 +227,7 @@ const MakeMoneyBtn = styled(Box)({
   height: "75px",
   borderRadius: "10px",
   "& img": {
-    width: "34px"
+    width: "40px"
   }
 });
 
@@ -356,33 +356,33 @@ const circleButtonData = [
 
 const moneyButtonData = [
   {
-    src: "/Copy1.svg",
+    src: "/Guide.svg",
     text: "Guides",
     link: "/workOnline#make-money-guides"
   },
   {
-    src: "/MoneyBlogs.svg",
+    src: "/Blogs.svg",
     text: "Blogs",
     link: "/workOnline#make-money-blogs"
   },
   {
-    src: "/MoneyTrends.svg",
+    src: "/trends.svg",
     text: "Trends",
     link: "/workOnline#make-money-trends"
   },
   {
-    src: "/Copy.svg",
+    src: "/masterclass1.svg",
     text: "Masterclasses",
     link: "/copytrading/proTraders"
   },
   {
-    src: "/IP2P.svg",
-    text: "Bootcamp",
+    src: "/Experts.svg",
+    text: "Experts",
     link: "/"
   },
   {
-    src: "/Save.svg",
-    text: "Experts",
+    src: "/Earn&Save.svg",
+    text: "Save & Earn",
     link: "#"
   }
 ];
