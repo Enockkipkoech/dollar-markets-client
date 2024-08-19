@@ -381,7 +381,7 @@ const moneyButtonData = [
     link: "/"
   },
   {
-    src: "/Earn&Save.svg",
+    src: "/save&.svg",
     text: "Save & Earn",
     link: "#"
   }

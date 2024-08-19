@@ -53,6 +53,12 @@ const Transfer = () => {
 
   const theme = useTheme();
 
+  const handleOpenModal = (title: string) => {
+    if (title === "Push") {
+      setModalTitle("Details");
+      setIsPushModalOpen(true);
+    }  
+  };
   // use hooks
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);

@@ -172,7 +172,7 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100vh" }}>
+      <Box sx={{ width: "100%", height: "100%",padding: "20px 10px" }}>
         <Box
           sx={{
             display: "flex",
@@ -402,7 +402,7 @@ const PushPayPage = () => {
             </Typography>
             <FormControl fullWidth error={error.token}>
               <Select
-                value={token}
+                value={token || (tokens.length > 0 ? tokens[0].address : "")}
                 onChange={(e) => {
                   const selectedToken = e.target.value as string;
                   setToken(selectedToken);
@@ -449,7 +449,7 @@ const PushPayPage = () => {
                         variant="body2"
                         sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
                       >
-                        {symbol}
+                        {symbol || "Select Token"}
                       </Typography>
                     </Box>
                   );
@@ -554,6 +554,7 @@ const submitButtonStyle = {
   background: "#D6FC3E",
   color: "#000",
   marginTop: "24px",
+  marginBottom: "24px",
   "&:hover": {
     background: "#C1E636",
   },
