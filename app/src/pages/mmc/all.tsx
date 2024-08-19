@@ -1,6 +1,7 @@
 import DefaultLayout from "@/components/layouts";
 import { WhiteButton } from "@/styles/Buttons";
 import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
+import withAuth from "@/wraps/withAuth";
 import { Box, Typography, Button, Grid, Link, Avatar } from "@mui/material";
 import Butter from "buttercms";
 import React, { useEffect, useState } from "react";
@@ -111,4 +112,4 @@ function All() {
   );
 }
 
-export default All;
+export default withAuth(All);

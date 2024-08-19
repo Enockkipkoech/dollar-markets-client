@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { GuideWrapper } from "@/styles/guides";
 import Butter from "buttercms";
 import toast from "react-hot-toast";
+import withAuth from "@/wraps/withAuth";
 
 export const CategoryTitle = styled(Typography)({
   fontSize: "23px",
@@ -53,7 +54,6 @@ function Guide() {
         toast.error("Error fetching post");
       });
   };
-
 
   useEffect(() => {
     if (slug) {
@@ -110,4 +110,4 @@ function Guide() {
   );
 }
 
-export default Guide;
+export default withAuth(Guide);

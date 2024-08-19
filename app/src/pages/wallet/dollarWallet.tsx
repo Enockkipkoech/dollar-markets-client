@@ -24,6 +24,7 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
 import toast from "react-hot-toast";
+import withAuth from "@/wraps/withAuth";
 
 interface ExploreProps {
   title: string;
@@ -413,4 +414,4 @@ const DollarWallet = () => {
   );
 };
 
-export default DollarWallet;
+export default withAuth(DollarWallet);

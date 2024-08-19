@@ -4,6 +4,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import withAuth from "@/wraps/withAuth";
 
 const instant = () => {
   const router = useRouter();
@@ -84,4 +85,4 @@ const instant = () => {
   );
 };
 
-export default instant;
+export default withAuth(instant);
