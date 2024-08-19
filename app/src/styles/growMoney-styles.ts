@@ -4,6 +4,7 @@ export const MoneyContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   // gap: '14px',
+  paddingBottom: "20px",
 }));
 
 export const MoneyTopic = styled(Box)(() => ({

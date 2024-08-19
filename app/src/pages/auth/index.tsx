@@ -28,6 +28,8 @@ import { BlueButton } from "@/styles/Buttons";
 import { setCookie } from "@/utils/auth-lib";
 import { getCountryCountryCode } from "@/utils/ip-info";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -41,6 +43,8 @@ function AuthUser() {
 
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
+
+  console.log("isOtpSent: ", isOtpSent);
 
   const [
     authVerifyOtp,
@@ -168,9 +172,10 @@ function AuthUser() {
   const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
     setPhoneNumber(e.target.value);
     setPhoneError("");
+    setIsOtpSent(false);
   };
 
-  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
       handleAuthUser();
     }
@@ -261,8 +266,14 @@ function AuthUser() {
                           fontFamily: "DM Sans",
                           height: "36px",
                           padding: "0 1.76rem",
+
+                          ":disabled": {
+                            background: "#706F6F",
+                            color: "#131316",
+                          },
                         }}
                         onClick={handleAuthUser}
+                        disabled={isOtpSent ? true : false}
                       >
                         Enter
                       </Button>
@@ -270,7 +281,9 @@ function AuthUser() {
                   ),
                 }}
                 onChange={handlePhoneNumberChange}
-                onKeyPress={handlePhoneNumberKeyPress}
+                onKeyPress={(event) => {
+                  isOtpSent ? "" : handlePhoneNumberKeyPress(event);
+                }}
                 onWheel={(e: any) => e.target.blur()}
                 type="number"
                 sx={{

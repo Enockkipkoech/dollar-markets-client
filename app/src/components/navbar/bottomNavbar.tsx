@@ -17,13 +17,14 @@ import { useRouter } from "next/router";
 
 const BottomNavbar = () => {
   const theme = useTheme();
-
   const router = useRouter();
-  const [activeItem, setActiveItem] = useState("home");
+
+  const [activeItem, setActiveItem] = useState("Home");
+
   const navItems = [
     { Icon: FXDataIcon, label: "Explore", link: "/news" },
     { Icon: GmcIcon, label: "Trade", link: "/grow-money" },
-    { Icon: HomeIcon, label: "", link: "/" },
+    { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: MmcIcon, label: "Earn", link: "/Earn" },
     { Icon: ExploreIcon, label: "Feeds", link: "/feeds" },
   ];
@@ -33,28 +34,22 @@ const BottomNavbar = () => {
     router.push(link);
   };
 
-  // useEffect to check the active route and set the activeItem
   useEffect(() => {
-    const path = router.pathname;
-    const active = navItems.find((item) => item.link === path);
-    if (active) {
-      setActiveItem(active.label);
-    } else if (path.startsWith("/")) {
-      setActiveItem("home");
-    } else if (path.startsWith("/landing")) {
-      setActiveItem("FX Data");
-    } else if (path.startsWith("/subscription")) {
-      setActiveItem("FX Data");
-    } else if (path.startsWith("/gmc")) {
-      setActiveItem("Grow Money");
-    } else if (path.startsWith("/feed")) {
-      setActiveItem("Make Money");
+    const currentPath = router.pathname.toLowerCase();
+
+    // Find the corresponding nav item based on the current path
+    const activeNavItem = navItems.find((item) => {
+      if (item.link === "/") return currentPath === "/";
+      return currentPath.startsWith(item.link.toLowerCase());
+    });
+
+    if (activeNavItem) {
+      setActiveItem(activeNavItem.label);
     } else {
-      setActiveItem("");
+      setActiveItem(""); // Default case if no match found
     }
   }, [router.pathname]);
 
-  //smooth scroll to view
   useEffect(() => {
     if (router.asPath.includes("#")) {
       const id = router.asPath.split("#")[1];
@@ -115,6 +110,5 @@ const BottomNavbar = () => {
     </BottomNavbarWrapper>
   );
 };
-
 
 export default BottomNavbar;
