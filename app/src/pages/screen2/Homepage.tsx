@@ -356,7 +356,7 @@ const circleButtonData = [
 
 const moneyButtonData = [
   {
-    src: "/Copy.svg",
+    src: "/Copy1.svg",
     text: "Guides",
     link: "/workOnline#make-money-guides"
   },

@@ -79,7 +79,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
     skip: activeRateCategoryId === null,
   });
-  console.log("first",rateProvidersFiltered)
+  console.log("rateProvidersFiltered",rateProvidersFiltered)
 
   const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
     GET_RATE_PROVIDERS,
