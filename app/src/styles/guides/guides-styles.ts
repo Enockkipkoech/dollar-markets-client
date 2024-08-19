@@ -147,11 +147,11 @@ export const GuidesFlex = styled(Box)(() => ({
   justifyContent: 'space-between',
   width: '100%',
 
-  ".jobstxt":{
-    color:"#575B66",
+  '.jobstxt': {
+    color: '#575B66',
     fontWeight: 400,
     fontSize: '12px',
-  }
+  },
 }))
 
 export const GuidesButton = styled(Box)(() => ({
@@ -178,7 +178,7 @@ export const GuidesSButton = styled(Box)(() => ({
   fontSize: '12px',
   color: '#575B66',
   background: '#232329',
-  borderRadius:"3px"
+  borderRadius: '3px',
 }))
 export const GuidesSingleCard = styled(Box)(() => ({
   minWidth: '345px',

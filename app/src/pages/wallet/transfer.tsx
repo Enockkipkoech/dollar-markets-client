@@ -30,6 +30,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { BlueButton } from "@/styles/Buttons";
 import toast from "react-hot-toast";
+import withAuth from "@/wraps/withAuth";
 
 interface ExploreProps {
   title: string;
@@ -185,52 +186,50 @@ const Explore = () => {
 
   return (
     <DefaultLayout pageTitle="Dollar App | Wallet">
-      <AuthRequireWrapper>
-        <Box sx={{ background: theme.palette.background.default, p: "2%" }}>
-          {renderWalletContent()}
-          {/* Load wallet */}
-          <Box
-            sx={{
-              padding: "1rem",
-              display: "flex",
-              flexDirection: "column",
-              gap: "2rem",
-            }}
-          >
-            <Typography variant="h3">Send Money</Typography>
+      <Box sx={{ background: theme.palette.background.default, p: "2%" }}>
+        {renderWalletContent()}
+        {/* Load wallet */}
+        <Box
+          sx={{
+            padding: "1rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "2rem",
+          }}
+        >
+          <Typography variant="h3">Send Money</Typography>
 
-            <Box>
-              <InputLabel>Phone Number</InputLabel>
-              <TextField
-                placeholder="Receiver Phone Number"
-                sx={{ width: "100%" }}
-                value={phone}
-                onChange={handlePhoneNumberChange}
-              />
-            </Box>
-
-            <Box>
-              <InputLabel>Amount</InputLabel>
-              <TextField
-                placeholder="Amount to Send"
-                sx={{ width: "100%" }}
-                value={amount}
-                onChange={handleAmountChange}
-              />
-            </Box>
-
-            <BlueButton onClick={() => sendFiatToUserWithPhoneNumber()}>
-              {fiatWalletSendMoneyLoading ? (
-                <CircularProgress sx={{ color: "#fff" }} />
-              ) : (
-                "Send"
-              )}
-            </BlueButton>
+          <Box>
+            <InputLabel>Phone Number</InputLabel>
+            <TextField
+              placeholder="Receiver Phone Number"
+              sx={{ width: "100%" }}
+              value={phone}
+              onChange={handlePhoneNumberChange}
+            />
           </Box>
+
+          <Box>
+            <InputLabel>Amount</InputLabel>
+            <TextField
+              placeholder="Amount to Send"
+              sx={{ width: "100%" }}
+              value={amount}
+              onChange={handleAmountChange}
+            />
+          </Box>
+
+          <BlueButton onClick={() => sendFiatToUserWithPhoneNumber()}>
+            {fiatWalletSendMoneyLoading ? (
+              <CircularProgress sx={{ color: "#fff" }} />
+            ) : (
+              "Send"
+            )}
+          </BlueButton>
         </Box>
-      </AuthRequireWrapper>
+      </Box>
     </DefaultLayout>
   );
 };
 
-export default Explore;
+export default withAuth(Explore);

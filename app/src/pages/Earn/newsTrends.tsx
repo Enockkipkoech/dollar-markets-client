@@ -9,10 +9,11 @@ import SocialMediaFeed from "@/components/feedCard/socialMediaFeed";
 import {
   OnlineWorkWrapper,
   Blogscard,
-  BlogsImgContainer
+  BlogsImgContainer,
 } from "@/styles/OnlineWork-styles";
 import { NewsSocials } from "@/styles/workOnline/liveNews-styles";
 import { Container } from "@/components/mmcCard/CommonCard";
+import withAuth from "@/wraps/withAuth";
 interface NewsItem {
   icon: string;
   title: string;
@@ -102,7 +103,7 @@ const newsData: NewsItem[] = [
     author: "BRIAN ORUTA",
     link: "https://www.the-star.co.ke/news/2024-06-27-us-lauds-ruto-for-withdrawing-finance-bill-pledging-dialogue/",
     image:
-      "https://lh3.googleusercontent.com/vOMWulc68TPNqtV0R8qlCGxxhR4NBmf-F6sSlcY0tsSgMugVaZD6_TaYUDEjmpgR8nGoQnAK-OLphFBp245fc1pRlIPOq1002gq0P1KlCg=s586"
+      "https://lh3.googleusercontent.com/vOMWulc68TPNqtV0R8qlCGxxhR4NBmf-F6sSlcY0tsSgMugVaZD6_TaYUDEjmpgR8nGoQnAK-OLphFBp245fc1pRlIPOq1002gq0P1KlCg=s586",
   },
   {
     icon: "https://www.the-star.co.ke/publication/custom/static/logo.png",
@@ -112,7 +113,7 @@ const newsData: NewsItem[] = [
     author: "BBC News",
     link: "https://www.the-star.co.ke/news/2024-06-27-why-rutos-humbling-shows-power-of-african-youth/",
     image:
-      "https://lh3.googleusercontent.com/vJrCOA2qYDh_FM1mV0O5iY5ZrxVF7KT3KZPkHteFTwfsMEQtPLP6qLlHxPGOGXnXT5PZ9N1albnPHYb3nJsKDy_UXQ3_oreeLcHdz3vtqg=s645"
+      "https://lh3.googleusercontent.com/vJrCOA2qYDh_FM1mV0O5iY5ZrxVF7KT3KZPkHteFTwfsMEQtPLP6qLlHxPGOGXnXT5PZ9N1albnPHYb3nJsKDy_UXQ3_oreeLcHdz3vtqg=s645",
   },
   {
     icon: "https://creativekigen.com/wp-content/uploads/2023/08/Creative-Kigen-Website-Logo-2024-01.png",
@@ -122,7 +123,7 @@ const newsData: NewsItem[] = [
     author: "CREATIVE K",
     link: "https://creativekigen.com/25-best-online-business-ideas-in-kenya/",
     image:
-      "https://creativekigen.com/wp-content/uploads/2021/12/Online-Business-Ideas-in-Kenya17.jpg"
+      "https://creativekigen.com/wp-content/uploads/2021/12/Online-Business-Ideas-in-Kenya17.jpg",
   },
   {
     icon: "https://www.f6s.com/_assets/img/f6s-logo.45780d2.png",
@@ -132,7 +133,7 @@ const newsData: NewsItem[] = [
     author: "F6S Community",
     link: "https://www.f6s.com/companies/youth-empowerment/kenya/co",
     image:
-      "https://images.unsplash.com/40/10294420724_0300cf921d_o.jpg?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHlvdXRoJTIwZW1wb3dlbWVudCUyMHBob3Rvc3xlbnwwfHwwfHx8MA%3D%3D"
+      "https://images.unsplash.com/40/10294420724_0300cf921d_o.jpg?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHlvdXRoJTIwZW1wb3dlbWVudCUyMHBob3Rvc3xlbnwwfHwwfHx8MA%3D%3D",
   },
   {
     icon: "https://centwarrior.com/wp-content/uploads/2023/10/Cent-Warrior-Logo-06.png",
@@ -142,7 +143,7 @@ const newsData: NewsItem[] = [
     author: "Alex",
     link: "https://centwarrior.com/how-to-become-rich-in-kenya/",
     image:
-      "https://centwarrior.com/wp-content/uploads/2023/01/how-to-become-rich-in-Kenya.jpg"
+      "https://centwarrior.com/wp-content/uploads/2023/01/how-to-become-rich-in-Kenya.jpg",
   },
   {
     icon: "https://static-redesign.cnbcfm.com/dist/4aa16a5a247997e68dcd.svg",
@@ -152,7 +153,7 @@ const newsData: NewsItem[] = [
     author: "Graham Cochrane",
     link: "https://www.cnbc.com/2022/04/05/this-38-year-old-makes-160000-per-month-in-passive-income-and-only-works-5-hours-a-week-now.html",
     image:
-      "https://image.cnbcfm.com/api/v1/image/107040574-1648836117025-GrahamSteps.jpg?v=1672584604&w=740&h=416&ffmt=webp&vtcrop=y"
+      "https://image.cnbcfm.com/api/v1/image/107040574-1648836117025-GrahamSteps.jpg?v=1672584604&w=740&h=416&ffmt=webp&vtcrop=y",
   },
   {
     icon: "https://static-redesign.cnbcfm.com/dist/4aa16a5a247997e68dcd.svg",
@@ -162,7 +163,7 @@ const newsData: NewsItem[] = [
     author: "Megan Sauer",
     link: "https://www.cnbc.com/2024/06/10/passive-income-expert-questions-i-asked-before-quitting-my-day-job.html",
     image:
-      "https://image.cnbcfm.com/api/v1/image/107426587-1718038847046-ryan_replacement.jpg?v=1718045963&w=740&h=416&ffmt=webp&vtcrop=y"
+      "https://image.cnbcfm.com/api/v1/image/107426587-1718038847046-ryan_replacement.jpg?v=1718045963&w=740&h=416&ffmt=webp&vtcrop=y",
   },
   {
     icon: "https://static-redesign.cnbcfm.com/dist/4aa16a5a247997e68dcd.svg",
@@ -172,7 +173,7 @@ const newsData: NewsItem[] = [
     author: "Megan Sauer",
     link: "https://www.cnbc.com/2024/05/09/carter-osborne-how-i-built-my-side-hustle-to-quit-my-full-time-job.html",
     image:
-      "https://image.cnbcfm.com/api/v1/image/107412831-1715271075664-carter_osborne_.jpg?v=1715281784&w=740&h=416&ffmt=webp&vtcrop=y"
+      "https://image.cnbcfm.com/api/v1/image/107412831-1715271075664-carter_osborne_.jpg?v=1715281784&w=740&h=416&ffmt=webp&vtcrop=y",
   },
   {
     icon: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg",
@@ -182,7 +183,7 @@ const newsData: NewsItem[] = [
     author: "Grace Waruguru",
     link: "https://www.tuko.co.ke/262236-online-jobs-kenya-pay-m-pesa.html",
     image:
-      "https://netstorage-tuko.akamaized.net/images/72842baf52abd324.png?imwidth=720"
+      "https://netstorage-tuko.akamaized.net/images/72842baf52abd324.png?imwidth=720",
   },
   {
     icon: "https://sledge.co.ke/uploads/logo/logo_662151932a08b4-62054425.png",
@@ -192,7 +193,7 @@ const newsData: NewsItem[] = [
     author: "Joseph Richard",
     link: "https://www.sledge.co.ke/make-money-online-in-kenya",
     image:
-      "https://sledge.co.ke/uploads/images/202301/image_750x_63c135c65cc72.jpg"
+      "https://sledge.co.ke/uploads/images/202301/image_750x_63c135c65cc72.jpg",
   },
   {
     icon: "https://centwarrior.com/wp-content/uploads/2023/10/Cent-Warrior-Logo-06.png",
@@ -202,7 +203,7 @@ const newsData: NewsItem[] = [
     author: "",
     link: "https://centwarrior.com/how-to-make-10k-in-3-months/",
     image:
-      "https://centwarrior.com/wp-content/uploads/2024/01/how-to-make-10k-in-3-months.jpg"
+      "https://centwarrior.com/wp-content/uploads/2024/01/how-to-make-10k-in-3-months.jpg",
   },
   {
     icon: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg",
@@ -212,8 +213,8 @@ const newsData: NewsItem[] = [
     author: "Japhet Ruto",
     link: "https://www.tuko.co.ke/business-economy/528045-kenyan-man-millionaire-investing-k-sh-300-bitcoin/",
     image:
-      "https://netstorage-tuko.akamaized.net/images/c8d154abe3ab27bf.jpg?imwidth=720"
-  }
+      "https://netstorage-tuko.akamaized.net/images/c8d154abe3ab27bf.jpg?imwidth=720",
+  },
 ];
 
 const NewsTrends = () => {
@@ -227,7 +228,7 @@ const NewsTrends = () => {
             color: "#FFFFFF",
             fontSize: "18px",
             fontWeight: "400",
-            textAlign: "flex-start"
+            textAlign: "flex-start",
           }}
         >
           News
@@ -298,7 +299,7 @@ const NewsTrends = () => {
             color: "#FFFFFF",
             fontSize: "18px",
             fontWeight: "400",
-            textAlign: "flex-start"
+            textAlign: "flex-start",
           }}
         >
           Most Viewed
@@ -319,7 +320,7 @@ const NewsTrends = () => {
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "flex-start",
-                    padding: "12px 0 0 0"
+                    padding: "12px 0 0 0",
                   }}
                 >
                   <CategoryTitle>
@@ -423,4 +424,4 @@ const NewsTrends = () => {
   );
 };
 
-export default NewsTrends;
+export default withAuth(NewsTrends);

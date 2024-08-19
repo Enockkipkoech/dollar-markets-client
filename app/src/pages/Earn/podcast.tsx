@@ -7,6 +7,7 @@ import { GuideWrapper } from "@/styles/guides";
 import { EventText } from "@/styles/guides/events-styles";
 import { GuideContainer, GuidesButton } from "@/styles/guides/guides-styles";
 import { BlogsImgContainer, WorkGuidesCard } from "@/styles/OnlineWork-styles";
+import withAuth from "@/wraps/withAuth";
 import { Avatar, AvatarGroup, Box, Rating } from "@mui/material";
 import Image from "next/image";
 import React from "react";
@@ -23,7 +24,7 @@ const Podcast = () => {
       reviews: 16,
       image: "/guides/monte.jpg",
       desc: "Polish your Coding Skill with software Expert and get gigs from all over the world.",
-      bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
+      bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end.",
     },
     {
       name: "Rev Transcribers",
@@ -32,8 +33,8 @@ const Podcast = () => {
       reviews: 16,
       image: "/guides/monte.jpg",
       desc: "Polish your Coding Skill with software Expert and get gigs from all over the world.",
-      bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end."
-    }
+      bio: "I'm an experienced Full Stack Developer with more than 6 years expertise in Python, Django, JavaScript and React, dedicated to building robust and scalable web applications from front-end to back-end.",
+    },
   ];
 
   const users = [
@@ -41,7 +42,7 @@ const Podcast = () => {
     { id: 2, name: "Jane Smith", imageUrl: "/guides/avator.svg" },
     { id: 3, name: "Bob Johnson", imageUrl: "/guides/avator.svg" },
     { id: 4, name: "Alice Brown", imageUrl: "/guides/avator.svg" },
-    { id: 5, name: "Charlie Wilson", imageUrl: "/guides/avator.svg" }
+    { id: 5, name: "Charlie Wilson", imageUrl: "/guides/avator.svg" },
   ];
   return (
     <DefaultLayout>
@@ -53,7 +54,7 @@ const Podcast = () => {
             color: "#FFFFFF",
             fontSize: "18px",
             fontWeight: "400",
-            textAlign: "flex-start"
+            textAlign: "flex-start",
           }}
         >
           Upcoming Events
@@ -64,7 +65,7 @@ const Podcast = () => {
             color: "#FFFFFF",
             fontSize: "18px",
             fontWeight: "400",
-            textAlign: "flex-start"
+            textAlign: "flex-start",
           }}
         >
           Video section
@@ -76,7 +77,7 @@ const Podcast = () => {
               sx={{
                 minWidth: "220px",
                 display: "flex",
-                justifyContent: "flex-start"
+                justifyContent: "flex-start",
               }}
             >
               <BlogsImgContainer bgImage="/guides/podcast.png" />
@@ -88,7 +89,7 @@ const Podcast = () => {
                   gap: "7px",
                   justifyContent: "flex-start",
                   padding: "6px 5px 7px 10px",
-                  width: "100%"
+                  width: "100%",
                 }}
               >
                 <span className="title">{mentors.name}</span>
@@ -99,7 +100,7 @@ const Podcast = () => {
                     alignItems: "center",
                     gap: "7px",
                     justifyContent: "space-between",
-                    width: "100%"
+                    width: "100%",
                   }}
                 >
                   <EventText>
@@ -212,4 +213,4 @@ const Podcast = () => {
   );
 };
 
-export default Podcast;
+export default withAuth(Podcast);

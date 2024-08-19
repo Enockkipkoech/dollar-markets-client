@@ -18,6 +18,7 @@ import {
   CompSub,
   CompTitle,
 } from "@/styles/sapp-styles/miniApp-styles";
+import withAuth from "@/wraps/withAuth";
 
 const faqData = [
   {
@@ -156,11 +157,10 @@ const Detailed = () => {
   }, []);
   return (
     <Box>
-      <TraderHeader>
+      {/* <TraderHeader>
         <TraderTitle sx={{ fontWeight: 400 }}>
           Top 5 Copy Traders this week
         </TraderTitle>
-        {/* <Slider {...settings}> */}
         <TraderCards sx={{ gap: "14px" }}>
           <Box
             sx={{ display: "flex", overflow: "hidden", position: "relative" }}
@@ -369,8 +369,8 @@ const Detailed = () => {
             </Box>
           </Box>
         </TraderCards>
-      </TraderHeader>
-      <Box sx={{ marginY: "2rem" }}>
+      </TraderHeader> */}
+      <Box sx={{ marginBottom: "2rem" }}>
         <Typography
           gutterBottom
           sx={{
@@ -461,4 +461,4 @@ const Detailed = () => {
   );
 };
 
-export default Detailed;
+export default withAuth(Detailed);

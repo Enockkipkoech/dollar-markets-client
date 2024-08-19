@@ -4,6 +4,7 @@ import { BlueButton } from "@/styles/Buttons";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
+import withAuth from "@/wraps/withAuth";
 
 const index = () => {
   const router = useRouter();
@@ -46,7 +47,7 @@ const index = () => {
           </Typography>
           <Typography sx={{ fontFamily: "DM Sans" }}>
             Copying enables users to track highly successful traders and emulate
-            their trades with the goal of making profits from the similar
+            their trades with the goal of making profits from similar
             transactions
           </Typography>
           <Box
@@ -67,10 +68,10 @@ const index = () => {
                 fontWeight: "600",
               }}
             >
-              Grow your trades from experts
+              Copy the experts, grow your dollars
             </Typography>
             <Box>
-              <Image src="/ip2p.svg" height={100} width={180} alt="" />
+              <Image src="/trade.svg" height={100} width={180} alt="" />
             </Box>
           </Box>
           <BlueButton
@@ -85,4 +86,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default withAuth(index);

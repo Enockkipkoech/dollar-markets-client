@@ -79,6 +79,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
     skip: activeRateCategoryId === null,
   });
+  console.log("first",rateProvidersFiltered)
 
   const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
     GET_RATE_PROVIDERS,
@@ -108,11 +109,11 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   }, [rateCategories]);
 
-  useEffect(() => {
-    if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
-      setRates(rateProvidersFiltered.rateProvidersFiltered);
-    }
-  }, [rateProvidersFiltered]);
+  // useEffect(() => {
+  //   if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
+  //     setRates(rateProvidersFiltered.rateProvidersFiltered);
+  //   }
+  // }, [rateProvidersFiltered]);
 
   useEffect(() => {
     if (activeRateCategoryId !== null) {
@@ -340,6 +341,7 @@ const TableContent: React.FC<TableContentProps> = ({
     return () => clearInterval(interval);
   }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
+  // console.log("categories",  activeCountry,data  )
   const getCountryCode = (countryName: any) => {
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
@@ -348,7 +350,7 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
-  const filteredData = data?.rateProvidersFiltered?.filter((row: any) => {
+  const filteredData = data?.rateProviders?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
     return !isSubscribed
@@ -359,7 +361,7 @@ const TableContent: React.FC<TableContentProps> = ({
             row.name === "National Bank of Rwanda")
       : hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
   });
-
+console.log("rateproviders",data?.rateProviders)
   const handleSubscribe = () => {
     router.push("/subscription");
   };

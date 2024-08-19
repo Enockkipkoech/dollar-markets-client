@@ -19,8 +19,8 @@ export const MasterclassCard = styled(Box)(() => ({
   },
   ".start":{
     fontWeight: 500,
-    fontSize: '12px',
-    color: '#0564F1',
+    fontSize: '14px',
+    color: '#D6FC3E',
     cursor:"pointer"
   }
 }))

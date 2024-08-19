@@ -8,29 +8,34 @@ import { User } from "@/types/auth";
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
 
   const {
     loading: currentUserLoading,
-    data: currentUserData,
-    refetch: refetchCurrentUser,
+    data,
+    refetch,
   } = useQuery(GET_CURRENT_USER_QUERY, {
     variables: {},
   });
 
   useEffect(() => {
-    if (currentUserData) {
-      // console.log("currentUserData: ", currentUserData);
-      setUser(currentUserData.currentUser);
+    if (data) {
+      console.log("User Info: ", data?.currentUser);
+      setUser(data.currentUser);
+      setIsAuthenticated(true);
     } else {
       setUser(null);
+      setIsAuthenticated(false);
     }
-  }, [currentUserData, router]);
+  }, [data, router]);
 
   return currentUserLoading ? (
     <LoadingOverlay />
   ) : (
-    <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, isAuthenticated }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
 

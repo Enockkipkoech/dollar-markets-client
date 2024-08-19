@@ -24,6 +24,7 @@ import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
 import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
+import withAuth from "@/wraps/withAuth";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -308,7 +309,7 @@ const TraderSingle = () => {
             >
               <GraphRate>
                 <GraphValues sx={{ padding: "0" }}>
-                  <GraphValue sx={{ padding: "0"}}>Gain/Loss</GraphValue>
+                  <GraphValue sx={{ padding: "0" }}>Gain/Loss</GraphValue>
                 </GraphValues>
                 <Box
                   sx={{
@@ -561,4 +562,4 @@ const TraderSingle = () => {
   );
 };
 
-export default TraderSingle;
+export default withAuth(TraderSingle);
