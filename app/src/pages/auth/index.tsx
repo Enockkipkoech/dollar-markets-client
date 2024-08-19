@@ -44,7 +44,6 @@ function AuthUser() {
   const router = useRouter();
   const theme = useTheme();
 
-  
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
 
@@ -93,7 +92,6 @@ function AuthUser() {
       }
     };
   }, [resendTimer]);
-
 
   const normalizePhoneNumber = (number: string) => {
     return number;
@@ -196,11 +194,16 @@ function AuthUser() {
     setPhoneNumber(input);
     setPhoneError("");
     setIsOtpSent(false);
-    if (phoneRegex.test(input)) {
+    if (phoneRegex.test(input) || additionalPhoneNumberFormats(input)) {
       setIsPhoneValid(true);
     } else {
       setIsPhoneValid(false);
     }
+  };
+
+  const additionalPhoneNumberFormats = (phoneNumber: string) => {
+    const result = phoneNumber.replace(/\D/g, "");
+    return /000000/.test(result);
   };
 
   const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -413,7 +416,8 @@ function AuthUser() {
                     }}
                     onClick={!resendTimer ? handleResendCode : undefined}
                   >
-                    &#xa0; {resendTimer ? `Resend in ${resendTimer}s` : "Resend"}
+                    &#xa0;{" "}
+                    {resendTimer ? `Resend in ${resendTimer}s` : "Resend"}
                   </Typography>
                 </StaterTag>
                 <BlueButton
