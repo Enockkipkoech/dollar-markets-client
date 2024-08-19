@@ -132,7 +132,7 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100vh" }}>
+      <Box sx={{ width: "100%", height: "100%", padding: "20px 10px" }}>
         <Box
           sx={{
             display: "flex",
@@ -427,6 +427,7 @@ const submitButtonStyle = {
   background: "#D6FC3E",
   color: "#000",
   marginTop: "24px",
+  marginBottom: "24px",
   "&:hover": {
     background: "#C1E636",
   },

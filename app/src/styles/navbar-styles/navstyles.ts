@@ -20,6 +20,7 @@ export const CurvedHome = styled(Box)(({ theme }) => ({
   justifyContent: "center",
   // boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.25)",
   cursor: "pointer",
+  zIndex: 99999,
 }));
 
 export const BottomNavbarWrapper = styled(BottomNavigation)(({ theme }) => ({
@@ -33,10 +34,17 @@ export const BottomNavbarWrapper = styled(BottomNavigation)(({ theme }) => ({
   padding: "0 10px",
   background: theme.palette.cardBg.main,
   boxShadow: "8px 0px 16px 0px #00000026",
-  // position: "fixed",
+  position: "fixed",
   bottom: 0,
-  left: 0,
-  zIndex: 999,
+  left: "50%",
+  transform: "translateX(-50%)",
+  zIndex: 99999,
+  "@media (min-width: 600px)": {
+    width: "395.5px",
+  },
+  "@media (max-width: 599px)": {
+    width: "100vw",
+  },
 }));
 
 export const IconAndTextWrapper = styled(Box)(({ theme }) => ({

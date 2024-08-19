@@ -29,16 +29,22 @@ import { setCookie } from "@/utils/auth-lib";
 import { getCountryCountryCode } from "@/utils/ip-info";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
+const phoneRegex =
+  /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$/;
+
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [resendTimer, setResendTimer] = useState<number | null>(null);
+  const [isPhoneValid, setIsPhoneValid] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
 
+  
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
 
@@ -70,6 +76,24 @@ function AuthUser() {
         console.error("Error getting user IP info: ", error);
       });
   }, [router]);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout | null = null;
+    if (resendTimer !== null && resendTimer > 0) {
+      timer = setTimeout(
+        () => setResendTimer((prev) => (prev !== null ? prev - 1 : null)),
+        1000
+      );
+    } else if (resendTimer === 0) {
+      setResendTimer(null);
+    }
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [resendTimer]);
+
 
   const normalizePhoneNumber = (number: string) => {
     return number;
@@ -108,6 +132,7 @@ function AuthUser() {
           );
         notify();
         setIsOtpSent(true);
+        setResendTimer(60);
       }
     } catch (error) {
       console.log("Error: ", error);
@@ -132,6 +157,7 @@ function AuthUser() {
             "An OTP has been sent again. Please check your phone."
         );
       notify();
+      setResendTimer(60);
     } catch (error) {
       toast.error("Failed to resend OTP. Please try again later.");
     }
@@ -166,11 +192,18 @@ function AuthUser() {
   };
 
   const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value);
+    const input = e.target.value;
+    setPhoneNumber(input);
     setPhoneError("");
+    setIsOtpSent(false);
+    if (phoneRegex.test(input)) {
+      setIsPhoneValid(true);
+    } else {
+      setIsPhoneValid(false);
+    }
   };
 
-  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
       handleAuthUser();
     }
@@ -261,8 +294,14 @@ function AuthUser() {
                           fontFamily: "DM Sans",
                           height: "36px",
                           padding: "0 1.76rem",
+
+                          ":disabled": {
+                            background: "#706F6F",
+                            color: "#131316",
+                          },
                         }}
                         onClick={handleAuthUser}
+                        disabled={!isPhoneValid || isOtpSent}
                       >
                         Enter
                       </Button>
@@ -270,7 +309,9 @@ function AuthUser() {
                   ),
                 }}
                 onChange={handlePhoneNumberChange}
-                onKeyPress={handlePhoneNumberKeyPress}
+                onKeyPress={(event) => {
+                  isOtpSent ? "" : handlePhoneNumberKeyPress(event);
+                }}
                 onWheel={(e: any) => e.target.blur()}
                 type="number"
                 sx={{
@@ -362,17 +403,17 @@ function AuthUser() {
                     sx={{
                       color: "#D6FC3E",
                       fontFamily: "DM Sans",
-                      cursor: "pointer",
+                      cusrsor: resendTimer ? "not-allowed" : "pointer",
                       fontWeight: 400,
                       fontSize: "14px",
 
                       "&:hover": {
-                        color: "#0063F5",
+                        color: resendTimer ? "#706F6F" : "#D6FC3E",
                       },
                     }}
-                    onClick={handleResendCode}
+                    onClick={!resendTimer ? handleResendCode : undefined}
                   >
-                    &#xa0; Resend
+                    &#xa0; {resendTimer ? `Resend in ${resendTimer}s` : "Resend"}
                   </Typography>
                 </StaterTag>
                 <BlueButton
