@@ -18,6 +18,7 @@ import {
   CompSub,
   CompTitle,
 } from "@/styles/sapp-styles/miniApp-styles";
+import withAuth from "@/wraps/withAuth";
 
 const faqData = [
   {
@@ -460,4 +461,4 @@ const Detailed = () => {
   );
 };
 
-export default Detailed;
+export default withAuth(Detailed);

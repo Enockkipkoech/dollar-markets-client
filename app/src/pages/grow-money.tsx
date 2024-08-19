@@ -1,6 +1,7 @@
 import React from "react";
 import MoneyCards from "@/components/growMoney/moneyCards";
 import { Box } from "@mui/material";
+import withAuth from "@/wraps/withAuth";
 
 const GM = () => {
   return (
@@ -10,4 +11,4 @@ const GM = () => {
   );
 };
 
-export default GM;
+export default withAuth(GM);

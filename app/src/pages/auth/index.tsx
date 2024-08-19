@@ -29,12 +29,16 @@ import { setCookie } from "@/utils/auth-lib";
 import { getCountryCountryCode } from "@/utils/ip-info";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 
+const phoneRegex =
+  /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$/;
+
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const inputRefs: any = useRef<(HTMLInputElement | null)[]>([]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [isPhoneValid, setIsPhoneValid] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
@@ -143,6 +147,7 @@ function AuthUser() {
         variables: {
           where: {
             token: OtpValue,
+            phone: phoneNumber,
           },
         },
       });
@@ -165,11 +170,18 @@ function AuthUser() {
   };
 
   const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value);
+    const input = e.target.value;
+    setPhoneNumber(input);
     setPhoneError("");
+    setIsOtpSent(false);
+    if (phoneRegex.test(input)) {
+      setIsPhoneValid(true);
+    } else {
+      setIsPhoneValid(false);
+    }
   };
 
-  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
       handleAuthUser();
     }
@@ -260,8 +272,14 @@ function AuthUser() {
                           fontFamily: "DM Sans",
                           height: "36px",
                           padding: "0 1.76rem",
+
+                          ":disabled": {
+                            background: "#706F6F",
+                            color: "#131316",
+                          },
                         }}
                         onClick={handleAuthUser}
+                        disabled={!isPhoneValid || isOtpSent}
                       >
                         Enter
                       </Button>
@@ -269,7 +287,9 @@ function AuthUser() {
                   ),
                 }}
                 onChange={handlePhoneNumberChange}
-                onKeyPress={handlePhoneNumberKeyPress}
+                onKeyPress={(event) => {
+                  isOtpSent ? "" : handlePhoneNumberKeyPress(event);
+                }}
                 onWheel={(e: any) => e.target.blur()}
                 type="number"
                 sx={{

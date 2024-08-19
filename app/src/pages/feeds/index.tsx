@@ -3,6 +3,7 @@ import DefaultLayout from "@/components/layouts";
 import { Box, styled, Typography } from "@mui/material";
 import Image from "next/image";
 import FeedCardComponent from "./feedCardComponent";
+import withAuth from "@/wraps/withAuth";
 
 const DollarFeeds = styled(Box)(() => ({
   display: "flex",
@@ -64,4 +65,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default withAuth(index);

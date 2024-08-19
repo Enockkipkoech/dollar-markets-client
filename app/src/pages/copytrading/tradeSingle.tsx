@@ -24,6 +24,7 @@ import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
 import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
+import withAuth from "@/wraps/withAuth";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -564,4 +565,4 @@ const TraderSingle = () => {
   );
 };
 
-export default TraderSingle;
+export default withAuth(TraderSingle);

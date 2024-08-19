@@ -21,6 +21,7 @@ import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import withAuth from "@/wraps/withAuth";
 
 const PushPayPage = () => {
   const theme = useTheme();
@@ -131,266 +132,264 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <AuthRequireWrapper>
-        <Box sx={{ width: "100%", height: "100vh" }}>
+      <Box sx={{ width: "100%", height: "100vh" }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.5rem",
+          }}
+        >
           <Box
             sx={{
+              m: 1,
               display: "flex",
+              width: "100%",
               justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: "1.5rem",
             }}
           >
-            <Box
+            <ArrowBackIcon
               sx={{
-                m: 1,
-                display: "flex",
-                width: "100%",
-                justifyContent: "space-between",
+                color: theme.palette.secondary.main,
+                cursor: "pointer",
               }}
-            >
-              <ArrowBackIcon
-                sx={{
-                  color: theme.palette.secondary.main,
-                  cursor: "pointer",
-                }}
-                onClick={() => router.push("/transfer")}
-              />
-              <Typography
-                variant="subtitle1"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#FFFFFF",
-                }}
-              >
-                Pull/Request
-              </Typography>
-            </Box>
-          </Box>
-          {/* describe pushing  */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              paddingLeft: "4px",
-            }}
-          >
+              onClick={() => router.push("/transfer")}
+            />
             <Typography
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 700,
-                fontSize: "28px",
-                lineHeight: "36.46px",
-              }}
-            >
-              Transfer Money,
-              <br /> <span style={{ color: "#D6FC3E" }}>
-                Anywhere
-              </span> Anytime{" "}
-            </Typography>
-            <Typography
+              variant="subtitle1"
               sx={{
                 fontFamily: "DM Sans",
                 fontWeight: 400,
-                fontSize: "14px",
+                color: "#FFFFFF",
               }}
             >
-              Request money from anyone, anywhere in the world. All you need is
-              a phone number
+              Pull/Request
             </Typography>
           </Box>
-
-          <Box sx={{ mt: 3 }} />
-
-          <Box
+        </Box>
+        {/* describe pushing  */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+            paddingLeft: "4px",
+          }}
+        >
+          <Typography
             sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
+              fontFamily: "DM Sans",
+              fontWeight: 700,
+              fontSize: "28px",
+              lineHeight: "36.46px",
             }}
           >
-            {/* Name Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Name
-              </Typography>
-              <TextField
-                placeholder="e.g Jane Doe"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                error={error.name}
-                sx={{
-                  width: "100%",
-                  background: error.name ? "#1E1E24" : "#1E1E24",
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#1E1E24",
-                  },
-                }}
-              />
-            </Box>
+            Transfer Money,
+            <br /> <span style={{ color: "#D6FC3E" }}>
+              Anywhere
+            </span> Anytime{" "}
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: "DM Sans",
+              fontWeight: 400,
+              fontSize: "14px",
+            }}
+          >
+            Request money from anyone, anywhere in the world. All you need is a
+            phone number
+          </Typography>
+        </Box>
 
-            {/* Phone Number Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Receiver Phone Number
-              </Typography>
-              <TextField
-                placeholder="e.g 0712345678"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                error={error.phone}
-                sx={{
-                  width: "100%",
-                  background: error.phone
-                    ? "#1E1E24"
-                    : theme.palette.background.default,
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#888888",
-                  },
-                }}
-              />
-            </Box>
+        <Box sx={{ mt: 3 }} />
 
-            {/* Amount Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+          }}
+        >
+          {/* Name Field */}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "8px",
+              }}
+            >
+              Name
+            </Typography>
+            <TextField
+              placeholder="e.g Jane Doe"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              error={error.name}
+              sx={{
+                width: "100%",
+                background: error.name ? "#1E1E24" : "#1E1E24",
+                borderRadius: "3px",
+                "& .MuiInputBase-root": {
+                  color: "#FFFFFF",
                   fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Amount (KES)
-              </Typography>
-              <TextField
-                placeholder="0.00"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                type="number"
-                error={error.amount}
-                sx={{
-                  width: "100%",
-                  background: error.amount
-                    ? "#1E1E24"
-                    : theme.palette.background.default,
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#888888",
-                  },
-                }}
-              />
-            </Box>
-
-            {/* Email Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Email
-              </Typography>
-              <TextField
-                placeholder="e.g email@gmail.com"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value)}
-                error={error.currency}
-                sx={{
-                  width: "100%",
-                  background: error.currency ? "#1E1E24" : "#1E1E24",
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#1E1E24",
-                  },
-                }}
-              />
-            </Box>
-
-            {/* Email Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Description
-              </Typography>
-              <TextField
-                placeholder="e.g Description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                error={error.description}
-                sx={{
-                  width: "100%",
-                  background: error.description ? "#1E1E24" : "#1E1E24",
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#1E1E24",
-                  },
-                }}
-              />
-            </Box>
+                },
+                "& .MuiInputBase-root::placeholder": {
+                  color: "#1E1E24",
+                },
+              }}
+            />
           </Box>
 
-          <Button
-            variant="contained"
-            onClick={handleSubmit}
-            sx={submitButtonStyle}
-          >
-            Submit
-          </Button>
+          {/* Phone Number Field */}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "8px",
+              }}
+            >
+              Receiver Phone Number
+            </Typography>
+            <TextField
+              placeholder="e.g 0712345678"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              error={error.phone}
+              sx={{
+                width: "100%",
+                background: error.phone
+                  ? "#1E1E24"
+                  : theme.palette.background.default,
+                borderRadius: "3px",
+                "& .MuiInputBase-root": {
+                  color: "#FFFFFF",
+                  fontFamily: "DM Sans",
+                },
+                "& .MuiInputBase-root::placeholder": {
+                  color: "#888888",
+                },
+              }}
+            />
+          </Box>
+
+          {/* Amount Field */}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "8px",
+              }}
+            >
+              Amount (KES)
+            </Typography>
+            <TextField
+              placeholder="0.00"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              type="number"
+              error={error.amount}
+              sx={{
+                width: "100%",
+                background: error.amount
+                  ? "#1E1E24"
+                  : theme.palette.background.default,
+                borderRadius: "3px",
+                "& .MuiInputBase-root": {
+                  color: "#FFFFFF",
+                  fontFamily: "DM Sans",
+                },
+                "& .MuiInputBase-root::placeholder": {
+                  color: "#888888",
+                },
+              }}
+            />
+          </Box>
+
+          {/* Email Field */}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "8px",
+              }}
+            >
+              Email
+            </Typography>
+            <TextField
+              placeholder="e.g email@gmail.com"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              error={error.currency}
+              sx={{
+                width: "100%",
+                background: error.currency ? "#1E1E24" : "#1E1E24",
+                borderRadius: "3px",
+                "& .MuiInputBase-root": {
+                  color: "#FFFFFF",
+                  fontFamily: "DM Sans",
+                },
+                "& .MuiInputBase-root::placeholder": {
+                  color: "#1E1E24",
+                },
+              }}
+            />
+          </Box>
+
+          {/* Email Field */}
+          <Box>
+            <Typography
+              variant="body2"
+              sx={{
+                fontFamily: "DM Sans",
+                fontWeight: 400,
+                color: "#575B66",
+                marginBottom: "8px",
+              }}
+            >
+              Description
+            </Typography>
+            <TextField
+              placeholder="e.g Description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              error={error.description}
+              sx={{
+                width: "100%",
+                background: error.description ? "#1E1E24" : "#1E1E24",
+                borderRadius: "3px",
+                "& .MuiInputBase-root": {
+                  color: "#FFFFFF",
+                  fontFamily: "DM Sans",
+                },
+                "& .MuiInputBase-root::placeholder": {
+                  color: "#1E1E24",
+                },
+              }}
+            />
+          </Box>
         </Box>
-      </AuthRequireWrapper>
+
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          sx={submitButtonStyle}
+        >
+          Submit
+        </Button>
+      </Box>
     </DefaultLayout>
   );
 };
@@ -464,4 +463,4 @@ const tokenSelectStyle = {
   },
 };
 
-export default PushPayPage;
+export default withAuth(PushPayPage);

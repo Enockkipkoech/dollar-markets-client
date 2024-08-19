@@ -5,6 +5,7 @@ import { Box, Tab, Tabs, Tooltip } from "@mui/material";
 import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
 import DollarWallet from "./dollarWallet";
+import withAuth from "@/wraps/withAuth";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(0);
@@ -38,64 +39,62 @@ const Wallets = () => {
 
   return (
     <DefaultLayout pageTitle="Wallet">
-      <AuthRequireWrapper>
-        <Box sx={{ width: "100%",  mb: 4 }}>
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            aria-label="wallet tabs"
-            TabIndicatorProps={{
-              style: {
-                backgroundColor: "#D6FC3E",
-                borderRadius: "15px",
-                height: "3px",
-              },
-            }}
-          >
-            {tabInfo.map((tab, index) => (
-              <Tab
-                key={index}
-                icon={
-                  <Tooltip
-                    title={tab.tooltip}
-                    arrow
-                    onClick={() => {
-                      setCurrency(tab.label);
+      <Box sx={{ width: "100%", mb: 4 }}>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label="wallet tabs"
+          TabIndicatorProps={{
+            style: {
+              backgroundColor: "#D6FC3E",
+              borderRadius: "15px",
+              height: "3px",
+            },
+          }}
+        >
+          {tabInfo.map((tab, index) => (
+            <Tab
+              key={index}
+              icon={
+                <Tooltip
+                  title={tab.tooltip}
+                  arrow
+                  onClick={() => {
+                    setCurrency(tab.label);
+                  }}
+                >
+                  <img
+                    src="/TI.svg"
+                    alt={`${tab.label} info`}
+                    style={{
+                      width: 9,
+                      height: 9,
+                      position: "absolute",
+                      right: index === 0 ? -4 : 1,
+                      top: 25,
+                      cursor: "help",
                     }}
-                  >
-                    <img
-                      src="/TI.svg"
-                      alt={`${tab.label} info`}
-                      style={{
-                        width: 9,
-                        height: 9,
-                        position: "absolute",
-                        right: index === 0 ? -4 : 1,
-                        top: 25,
-                        cursor: "help",
-                      }}
-                    />
-                  </Tooltip>
-                }
-                iconPosition="start"
-                sx={{
-                  textTransform: "none",
-                  fontFamily: "DM Sans, Montserrat",
-                  fontSize: "14px",
-                  fontWeight: "400",
-                }}
-                label={tab.label}
-              />
-            ))}
-          </Tabs>
+                  />
+                </Tooltip>
+              }
+              iconPosition="start"
+              sx={{
+                textTransform: "none",
+                fontFamily: "DM Sans, Montserrat",
+                fontSize: "14px",
+                fontWeight: "400",
+              }}
+              label={tab.label}
+            />
+          ))}
+        </Tabs>
 
-          {value === 0 && <FiatWallet />}
-          {value === 1 && <CryptoWallet />}
-          {value === 2 && <DollarWallet />}
-        </Box>
-      </AuthRequireWrapper>
+        {value === 0 && <FiatWallet />}
+        {value === 1 && <CryptoWallet />}
+        {value === 2 && <DollarWallet />}
+      </Box>
     </DefaultLayout>
   );
 };
 
-export default Wallets;
+export default withAuth(Wallets);
