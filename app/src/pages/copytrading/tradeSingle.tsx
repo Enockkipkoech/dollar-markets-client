@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -6,7 +6,7 @@ import {
   ProTraderCard,
   TraderSinglePermance,
 } from "@/styles/traders-styles";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -25,6 +25,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
 import withAuth from "@/wraps/withAuth";
+import { LoadingContext } from "@/context/LoadingProvider";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -49,6 +50,8 @@ const TraderSingle = () => {
   const shapeStyles = { bgcolor: "primary.main", width: 40, height: 40 };
   const shapeCircleStyles = { borderRadius: "50%" };
   const rectangle = <Box component="span" sx={shapeStyles} />;
+
+  const { setLoading, loading } = useContext(LoadingContext);
 
   const [inputValue, setInputValue] = useState("");
 
@@ -87,6 +90,7 @@ const TraderSingle = () => {
   };
 
   const handleCopyButtonClick = async () => {
+    setLoading(true);
     setIsClicked(true);
     if (!selectedItem) {
       toast.error("Please select an item to copy.");
@@ -140,6 +144,8 @@ const TraderSingle = () => {
       )}&selectLock=${encodeURIComponent(selectLock)}`;
       setIsClicked(false);
       router.push(`/copytrading/receiptTrade${queryString}`);
+
+      toast.success("Successfully copied the trader");
     } catch (error) {
       toast.error(
         copyTheTraderError?.message
@@ -149,6 +155,8 @@ const TraderSingle = () => {
 
       setIsClicked(false);
     }
+
+    setLoading(false);
   };
 
   return (
@@ -518,7 +526,7 @@ const TraderSingle = () => {
               </FlexColumnItems>
             </FlexRowItems>
             <Box sx={{}}>
-              {isClicked ? (
+              {loading ? (
                 <BlueButton
                   sx={{
                     position: "fixed",
@@ -528,12 +536,24 @@ const TraderSingle = () => {
                     background: "#D6FC3E",
                     color: "#000",
                     fontFamily: "DM Sans",
+                    marginBottom: "3rem",
                     maxWidth: "350px",
                   }}
                   onClick={handleCopyButtonClick}
+                  disabled={loading}
                   // disabled={!amount || parseFloat(amount) <= 0}
                 >
-                  {isTraderCopied ? "Copying Trade ...." : "Copy Now"}
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "5px",
+                    }}
+                  >
+                    <CircularProgress sx={{ color: "#fff" }} />
+                    <b>Copying the trader .... </b>
+                  </span>
                 </BlueButton>
               ) : (
                 <BlueButton
