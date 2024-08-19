@@ -242,13 +242,21 @@ const FeedCardComponent = () => {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              paddingTop: "1rem",
+              // paddingTop: "1rem",
+              // border: "1px solid red",
             }}
           >
             <StatsCard>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <AddReactionIcon
-                  sx={{ height: 19, width: 20, cursor: "pointer" }}
+                  sx={{
+                    height: 19,
+                    width: 20,
+                    cursor: "pointer",
+                    background: "grey",
+                    borderRadius: "50%",
+                    padding: "2px",
+                  }}
                   onClick={(
                     event: React.MouseEvent<SVGSVGElement, MouseEvent>
                   ) => {
@@ -296,19 +304,6 @@ const FeedCardComponent = () => {
                 />
                 <TypeNum>12</TypeNum>
               </Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: "3px",
-                }}
-                onClick={handleShareClick}
-              >
-                <Image src="/ShareIcon.svg" height={17} width={17} alt="" />
-                <TypeNum>3</TypeNum>
-              </Box>
-
               <CustomDialog
                 open={openShareDialog}
                 onClose={handleShareDialogClose}
