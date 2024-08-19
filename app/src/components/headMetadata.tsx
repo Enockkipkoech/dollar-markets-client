@@ -12,7 +12,7 @@ const LOGO_URL = "/logo.svg";
 
 const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
   const router = useRouter();
-  const title = pageTitle ? `Dollars App | ${pageTitle} ` : DEFAULT_TITLE;
+  const title = pageTitle ? `${pageTitle} ` : DEFAULT_TITLE;
   const ogUrl = router.pathname ? router.pathname : "";
 
   return (
