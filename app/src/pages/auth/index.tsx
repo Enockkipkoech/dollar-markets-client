@@ -28,20 +28,9 @@ import { BlueButton } from "@/styles/Buttons";
 import { setCookie } from "@/utils/auth-lib";
 import { getCountryCountryCode } from "@/utils/ip-info";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { PhoneInput } from "react-international-phone";
-import "react-international-phone/style.css";
 
-import { PhoneNumberUtil } from "google-libphonenumber";
-
-const phoneUtil = PhoneNumberUtil.getInstance();
-
-const isPhoneValid = (phone: string) => {
-  try {
-    return phoneUtil.isValidNumber(phoneUtil.parseAndKeepRawInput(phone));
-  } catch (error) {
-    return false;
-  }
-};
+const phoneRegex =
+  /^(?:\+254|254|0)(?:(7[0-9]{8})|(11[0-9]{7})|(3[0-9]{8})|(5[0-6][0-9]{7})|(8[0-9]{8})|(6[34][0-9]{7})|(7[0-6][0-9]{7}))$/;
 
 function AuthUser() {
   const [isOtpSent, setIsOtpSent] = useState(false);
@@ -49,18 +38,13 @@ function AuthUser() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const [phoneError, setPhoneError] = useState("");
-
-  const isValid = isPhoneValid(phoneNumber);
-
-  console.log("isValid: ", isValid);
+  const [isPhoneValid, setIsPhoneValid] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
 
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
-
-  console.log("isOtpSent: ", isOtpSent);
 
   const [
     authVerifyOtp,
@@ -186,9 +170,15 @@ function AuthUser() {
   };
 
   const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value);
+    const input = e.target.value;
+    setPhoneNumber(input);
     setPhoneError("");
     setIsOtpSent(false);
+    if (phoneRegex.test(input)) {
+      setIsPhoneValid(true);
+    } else {
+      setIsPhoneValid(false);
+    }
   };
 
   const handlePhoneNumberKeyPress = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -289,7 +279,7 @@ function AuthUser() {
                           },
                         }}
                         onClick={handleAuthUser}
-                        disabled={isOtpSent ? true : false}
+                        disabled={!isPhoneValid || isOtpSent}
                       >
                         Enter
                       </Button>
