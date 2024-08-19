@@ -25,7 +25,6 @@ import {
   SUBSCRIPTION_PLAN,
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
-import Skeletone from "./skeletone";
 import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthProvider";
@@ -64,6 +63,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
+
   const {
     data: rateCategories,
     loading: loadingCategories,
@@ -79,15 +79,14 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
     skip: activeRateCategoryId === null,
   });
-  console.log("first",rateProvidersFiltered)
 
-  const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
-    GET_RATE_PROVIDERS,
-    {
-      variables: { rateCategoryId: activeRateCategoryId },
-      skip: activeRateCategoryId === null,
-    }
-  );
+  // const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
+  //   GET_RATE_PROVIDERS,
+  //   {
+  //     variables: { rateCategoryId: activeRateCategoryId },
+  //     skip: activeRateCategoryId === null,
+  //   }
+  // );
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -109,18 +108,19 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   }, [rateCategories]);
 
-  // useEffect(() => {
-  //   if (rateProvidersFiltered && rateProvidersFiltered.rateProvidersFiltered) {
-  //     setRates(rateProvidersFiltered.rateProvidersFiltered);
-  //   }
-  // }, [rateProvidersFiltered]);
+  useEffect(() => {
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
+      const rates=rateProvidersFiltered.rateProviders
+      setRates(rates);
+    }
+  }, [rateProvidersFiltered]);
 
   useEffect(() => {
     if (activeRateCategoryId !== null) {
       refetchRates();
-      refetchRateProviders();
+      // refetchRateProviders();
     }
-  }, [activeRateCategoryId, refetchRates, refetchRateProviders]);
+  }, [activeRateCategoryId, refetchRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
@@ -309,13 +309,9 @@ const TableContent: React.FC<TableContentProps> = ({
   const theme = useTheme();
   const router = useRouter();
 
-  const {
-    data: subsPlan,
-    error: error,
-    refetch: refetchingPlan,
-  } = useQuery(SUBSCRIPTION_PLAN);
+ 
   const formatTimestamp = (timestamp: any) => {
-    const date = new Date(parseInt(timestamp));
+    const date = new Date(timestamp);
     return date.toLocaleDateString();
   };
 
@@ -326,7 +322,6 @@ const TableContent: React.FC<TableContentProps> = ({
   } = useQuery(GET_CURRENT_USER_QUERY, {
     variables: {},
   });
-  const user = useAuth();
 
   function findActivePlan() {
     let data = currentUserData?.currentUser?.Subscription;
@@ -350,6 +345,7 @@ const TableContent: React.FC<TableContentProps> = ({
     };
     return countryCodes[countryName] || null;
   };
+
   const filteredData = data?.rateProviders?.filter((row: any) => {
     const hasCurrencyCode =
       row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
@@ -361,7 +357,6 @@ const TableContent: React.FC<TableContentProps> = ({
             row.name === "National Bank of Rwanda")
       : hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
   });
-console.log("rateproviders",data?.rateProviders)
   const handleSubscribe = () => {
     router.push("/subscription");
   };
@@ -500,13 +495,27 @@ console.log("rateproviders",data?.rateProviders)
                     {row.rates[0] && row.rates[0].monthlyChange}%
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Image
-                      src="/traders/graphs.svg"
-                      alt="icon"
-                      style={{ color: "#647082" }}
-                      height={30}
-                      width={70}
-                    />
+                    {/* make the grapghs to be shown when the monthly change is positive
+                     and shown different when the monthly change is negative */}
+                   {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
+                       <Image
+                       src="/traders/graphs.svg"
+                       alt="icon"
+                       style={{ color: "#647082" }}
+                       height={30}
+                       width={70}
+                      />
+                    ) : (
+                      <Image
+                        src="/traders/loss.svg"
+                        alt="icon"
+                        style={{ color: "#647082" }}
+                        height={30}
+                        width={70}
+                      />
+                    )}
+                  
+                
                   </TableCell>
                   <TableCell
                     align="left"
