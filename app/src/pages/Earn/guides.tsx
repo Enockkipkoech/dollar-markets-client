@@ -154,8 +154,8 @@ const Guides = () => {
   const router = useRouter();
   const guidesData = [
     {
-      icon: "/guides/flash.png",
-      link: "https://docs.google.com/document/d/1nPU1hgTmEWaDFIeUa_ajlCNMzOXiDA8GlsbYH68xtHk/edit?usp=sharing",
+      icon: "/guides/icon.svg",
+      link: "https://medium.com/@dollars_App/transcription-ebe1b734bf7b",
       title: "Transcription",
     },
     {
@@ -164,12 +164,12 @@ const Guides = () => {
       title: "Translation",
     },
     {
-      icon: "/guides/video.svg",
+      icon: "/guides/podcast.svg",
       link: "https://docs.google.com/document/d/1ZVR_5SdYj55axSqt5mWQ_AXLaDE2-8ZGHtMV-AntzvI/edit?usp=sharing",
       title: "Podcast",
     },
     {
-      icon: "/guides/wallet.svg",
+      icon: "/guides/writing.svg",
       link: "https://docs.google.com/document/d/1t6aZ4pHl0tI70LF5T6dGAi9lGLfokdPC3GIlU2Biv8g/edit?usp=sharing",
       title: "Online Writing",
     },

@@ -9,6 +9,7 @@ export const BlogsCardContainer = styled(Box)(() => ({
   gap: '10px',
   padding: '10px 9px',
   background: '#18181C',
+  cursor: 'pointer',
   '.author': {
     fontSize: '12px',
     fontWeight: '400',
