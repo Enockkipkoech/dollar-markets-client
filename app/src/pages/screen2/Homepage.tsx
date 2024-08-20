@@ -161,13 +161,13 @@ const SectionHeading = styled(Box)({
   "& h1": {
     fontFamily: "DM Sans",
     fontWeight: 700,
-    fontSize: "24px",
+    fontSize: "32px",
     color: "#FFFFFF",
   },
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px",
+    fontSize: "14px",
     color: "#A3A3A4",
   },
 });
