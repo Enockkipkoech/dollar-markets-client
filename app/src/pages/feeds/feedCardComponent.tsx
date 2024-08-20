@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Box, Popover } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Popover, Skeleton } from "@mui/material";
 import Image from "next/image";
 import AddReactionIcon from "@mui/icons-material/AddReaction";
 import { StatsCard } from "@/styles/sapp-styles/miniApp-styles";
@@ -13,64 +13,49 @@ interface Emoji {
   reactionType: string;
 }
 
-const emojiList: Emoji[] = [
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44d/512.gif",
-    alt: "👍",
-    reactionType: "Like",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44e/512.gif",
-    alt: "👎",
-    reactionType: "Dislike",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif",
-    alt: "😍",
-    reactionType: "Love",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f604/512.gif",
-    alt: "😄",
-    reactionType: "Haha",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif",
-    alt: "🥳",
-    reactionType: "Wow",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f614/512.gif",
-    alt: "😢",
-    reactionType: "Sad",
-  },
-  {
-    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f621/512.gif",
-    alt: "😡",
-    reactionType: "Angry",
-  },
+const defaultEmojiList: Emoji[] = [
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44d/512.gif", alt: "👍", reactionType: "Like" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44e/512.gif", alt: "👎", reactionType: "Dislike" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif", alt: "😍", reactionType: "Love" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f604/512.gif", alt: "😄", reactionType: "Haha" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif", alt: "🥳", reactionType: "Wow" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f614/512.gif", alt: "😢", reactionType: "Sad" },
+  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f621/512.gif", alt: "😡", reactionType: "Angry" },
 ];
 
 const FeedCardComponent = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [userReactions, setUserReactions] = useState<Record<number, Emoji[]>>(
-    {}
-  );
+  const [userReactions, setUserReactions] = useState<Record<number, Emoji[]>>({});
+  const [emojiList, setEmojiList] = useState<Emoji[]>([]);
   const router = useRouter();
 
   // Fetch all feeds data
-  const { data: feedData } = useQuery(FETCH_FEED);
-
-  console.log("feedData", feedData);
+  const { data: feedData, loading } = useQuery(FETCH_FEED, {
+    fetchPolicy: "cache-first",
+  });
 
   const [feedsReaction] = useMutation(FEEDS_REACTION);
-
   const feedsData = feedData?.feeds;
 
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
+  useEffect(() => {
+    const storedEmojiList = localStorage.getItem("emojiList");
+    if (storedEmojiList) {
+      setEmojiList(JSON.parse(storedEmojiList));
+    } else {
+      setEmojiList(defaultEmojiList);
+      localStorage.setItem("emojiList", JSON.stringify(defaultEmojiList));
+    }
+  }, []);
+
+  useEffect(() => {
+    const storedReactions = localStorage.getItem("userReactions");
+    if (storedReactions) {
+      setUserReactions(JSON.parse(storedReactions));
+    }
+  }, []);
+
+  const handleClose = () => setAnchorEl(null);
 
   const handleEmojiSelect = async (emoji: Emoji) => {
     if (selectedIndex === null || !feedsData) return;
@@ -92,12 +77,18 @@ const FeedCardComponent = () => {
           },
         });
 
-        setUserReactions((prevReactions) => ({
-          ...prevReactions,
-          [selectedIndex]: currentReactions.filter(
-            (reaction) => reaction.reactionType !== emoji.reactionType
-          ),
-        }));
+        const updatedReactions = currentReactions.filter(
+          (reaction) => reaction.reactionType !== emoji.reactionType
+        );
+
+        setUserReactions((prevReactions) => {
+          const newReactions = {
+            ...prevReactions,
+            [selectedIndex]: updatedReactions,
+          };
+          localStorage.setItem("userReactions", JSON.stringify(newReactions));
+          return newReactions;
+        });
       } else {
         await feedsReaction({
           variables: {
@@ -108,10 +99,16 @@ const FeedCardComponent = () => {
           },
         });
 
-        setUserReactions((prevReactions) => ({
-          ...prevReactions,
-          [selectedIndex]: [...currentReactions, emoji],
-        }));
+        const updatedReactions = [...currentReactions, emoji];
+
+        setUserReactions((prevReactions) => {
+          const newReactions = {
+            ...prevReactions,
+            [selectedIndex]: updatedReactions,
+          };
+          localStorage.setItem("userReactions", JSON.stringify(newReactions));
+          return newReactions;
+        });
       }
 
       handleClose();
@@ -126,176 +123,184 @@ const FeedCardComponent = () => {
 
   return (
     <Box sx={{ display: "flex", gap: "2rem", flexDirection: "column" }}>
-      {feedsData?.map((card, index) => (
-        <Box
-          key={index}
-          sx={{
-            padding: "10px 9px",
-            background: "#18181C",
-            borderRadius: "10px",
-          }}
-        >
-          <Box
-            style={{ textDecoration: "none" }}
-            onClick={() => handleCardClick(card.id)}
-          >
+      {loading
+        ? Array.from(new Array(3)).map((_, index) => (
             <Box
+              key={index}
               sx={{
-                position: "relative",
-                width: "100%",
-                paddingBottom: "55.25%",
+                padding: "10px 9px",
+                background: "#18181C",
+                borderRadius: "10px",
               }}
             >
-              <Image
-                src={card?.photo}
-                alt={card?.owner}
-                layout="fill"
-                objectFit="cover"
-                style={{ borderRadius: "4px" }}
+              {/* Skeleton for Image */}
+              <Skeleton
+                variant="rectangular"
+                sx={{ width: "100%", height: "250px", marginBottom: "1rem" }}
               />
-            </Box>
-            <Box
-              sx={{
-                fontWeight: 700,
-                fontSize: "1rem",
-                fontFamily: "DM Sans",
-                color: "#fff",
-                paddingTop: "1rem",
-              }}
-            >
-              {card?.owner}
-            </Box>
-            <Box
-              sx={{
-                fontWeight: 400,
-                fontSize: "14px",
-                fontFamily: "DM Sans",
-                color: "#fff",
-                padding: "10px 2px 1rem 0",
-              }}
-            >
-              {card?.title}
-            </Box>
-          </Box>
 
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-            }}
-          >
+              {/* Skeleton for Owner Name */}
+              <Skeleton
+                variant="text"
+                sx={{ fontSize: "1rem", width: "50%", marginBottom: "0.5rem" }}
+              />
+
+              {/* Skeleton for Title */}
+              <Skeleton
+                variant="text"
+                sx={{ fontSize: "14px", width: "80%", marginBottom: "1rem" }}
+              />
+            </Box>
+          ))
+        : feedsData?.map((card, index) => (
             <Box
+              key={index}
               sx={{
-                display: "flex",
-                alignItems: "center",
-                backgroundColor: "#212126",
-                borderRadius: "20px",
-                padding: "5px",
+                padding: "10px 9px",
+                background: "#18181C",
+                borderRadius: "10px",
               }}
             >
-              <AddReactionIcon
-                sx={{
-                  height: 23,
-                  width: 24,
-                  cursor: "pointer",
-                  background: "#212126",
-                  borderRadius: "50%",
-                  padding: "3px",
-                }}
-                onClick={(
-                  event: React.MouseEvent<SVGSVGElement, MouseEvent>
-                ) => {
-                  const target = event.currentTarget as unknown as HTMLElement;
-                  setSelectedIndex(index);
-                  setAnchorEl(target);
-                }}
-              />
-              {userReactions[index]?.length > 0 && (
+              <Box
+                style={{ textDecoration: "none" }}
+                onClick={() => handleCardClick(card.id)}
+              >
+                <Box
+                  sx={{
+                    position: "relative",
+                    width: "100%",
+                    paddingBottom: "55.25%",
+                  }}
+                >
+                  <Image
+                    src={card?.photo}
+                    alt={card?.owner}
+                    layout="fill"
+                    objectFit="cover"
+                    style={{ borderRadius: "4px" }}
+                  />
+                </Box>
+                <Box
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: "1rem",
+                    fontFamily: "DM Sans",
+                    color: "#fff",
+                    paddingTop: "1rem",
+                  }}
+                >
+                  {card?.owner}
+                </Box>
+                <Box
+                  sx={{
+                    fontWeight: 400,
+                    fontSize: "14px",
+                    fontFamily: "DM Sans",
+                    color: "#fff",
+                    padding: "10px 2px 1rem 0",
+                  }}
+                >
+                  {card?.title}
+                </Box>
+              </Box>
+
+              <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Box
                   sx={{
                     display: "flex",
                     alignItems: "center",
-                    ml: 1,
-                    gap: "5px",
+                    backgroundColor: "#212126",
+                    borderRadius: "20px",
+                    padding: "5px",
                   }}
                 >
-                  {userReactions[index].map((reaction, idx) => (
-                    <Image
-                      key={idx}
-                      src={reaction.src}
-                      alt={reaction.alt}
-                      width={22}
-                      height={22}
-                      style={{
-                        background: "#212126",
-                        padding: "3px",
-                        borderRadius: "50%",
+                  <AddReactionIcon
+                    sx={{
+                      height: 23,
+                      width: 24,
+                      cursor: "pointer",
+                      background: "#212126",
+                      borderRadius: "50%",
+                      padding: "3px",
+                    }}
+                    onClick={(
+                      event: React.MouseEvent<SVGSVGElement, MouseEvent>
+                    ) => {
+                      const target = event.currentTarget as unknown as HTMLElement;
+                      setSelectedIndex(index);
+                      setAnchorEl(target);
+                    }}
+                  />
+                  {userReactions[index]?.length > 0 && (
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        ml: 1,
+                        gap: "5px",
                       }}
-                    />
-                  ))}
+                    >
+                      {userReactions[index].map((reaction, idx) => (
+                        <Image
+                          key={idx}
+                          src={reaction.src}
+                          alt={reaction.alt}
+                          width={22}
+                          height={22}
+                          style={{
+                            background: "#212126",
+                            padding: "3px",
+                            borderRadius: "50%",
+                          }}
+                        />
+                      ))}
+                    </Box>
+                  )}
                 </Box>
-              )}
-            </Box>
 
-            <StatsCard>
-              <Popover
-                open={Boolean(anchorEl)}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                  vertical: "top",
-                  horizontal: "center",
-                }}
-                transformOrigin={{
-                  vertical: "bottom",
-                  horizontal: "center",
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: "10px",
-                    padding: "10px",
-                    background: "#212126",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {emojiList.map((emoji, index) => (
-                    <Image
-                      key={index}
-                      src={emoji.src}
-                      alt={emoji.alt}
-                      width={30}
-                      height={30}
-                      style={{
-                        cursor: "pointer",
+                <StatsCard>
+                  <Popover
+                    open={Boolean(anchorEl)}
+                    anchorEl={anchorEl}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                      vertical: "top",
+                      horizontal: "center",
+                    }}
+                    transformOrigin={{
+                      vertical: "bottom",
+                      horizontal: "center",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: "10px",
+                        padding: "10px",
                         background: "#212126",
-                        padding: "3px",
-                        borderRadius: "50%",
+                        borderRadius: "5px",
                       }}
-                      onClick={() => handleEmojiSelect(emoji)}
-                    />
-                  ))}
-                </Box>
-              </Popover>
-            </StatsCard>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "flex-end",
-              fontStyle: "italic",
-              color: "gray",
-              textAlign: "right",
-              paddingTop: "5px",
-            }}
-          >
-            <a href={card?.creator} style={{ color: "gray" }}>
-              Source
-            </a>
-          </Box>
-        </Box>
-      ))}
+                    >
+                      {emojiList.map((emoji, idx) => (
+                        <Image
+                          key={idx}
+                          src={emoji.src}
+                          alt={emoji.alt}
+                          width={34}
+                          height={34}
+                          style={{
+                            cursor: "pointer",
+                            borderRadius: "50%",
+                          }}
+                          onClick={() => handleEmojiSelect(emoji)}
+                        />
+                      ))}
+                    </Box>
+                  </Popover>
+                </StatsCard>
+              </Box>
+            </Box>
+          ))}
     </Box>
   );
 };

@@ -133,7 +133,6 @@ const ProTraders = () => {
   const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
   const [copyTradingAmount, setCopyTradingAmount] = useState<string>(""); // Changed to string
   const [isTraderCopied, setIsTraderCopied] = useState(false);
-  const [selectLeverage, setLeverage] = useState("");
   const [open, setOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
@@ -324,6 +323,8 @@ const ProTraders = () => {
                   margin: "10px",
                   borderRadius: "10px",
                 }}
+                onClick={() => handleExpandClick(index)}
+
               >
                 <CardActions
                   disableSpacing
@@ -345,7 +346,6 @@ const ProTraders = () => {
                   </Typography>
                   <ExpandMore
                     expand={expanded[index]}
-                    onClick={() => handleExpandClick(index)}
                     aria-expanded={expanded[index]}
                   >
                     <ExpandMoreIcon />

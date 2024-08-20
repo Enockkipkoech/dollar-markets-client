@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { GetServerSideProps } from "next";
-import { Box, Typography, TextField, Button } from "@mui/material";
+import { Box, Typography, TextField, Button, Skeleton } from "@mui/material";
 import Image from "next/image";
 import DefaultLayout from "@/components/layouts";
 import { FETCH_FEED, MESSAGE_FEEDBACK } from "@/queries/feeds";
@@ -15,12 +15,35 @@ const FeedContent = ({ feedId }: { feedId: string }) => {
   const [comment, setComment] = useState("");
   const [messageFeedback] = useMutation(MESSAGE_FEEDBACK);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) {
+    return (
+      <DefaultLayout>
+        <Box>
+          <Skeleton variant="text" sx={{ fontSize: "1.4rem", width: "60%" }} />
+
+          <Skeleton
+            variant="rectangular"
+            sx={{ width: "100%", height: "300px", margin: "2rem 0" }}
+          />
+
+          <Skeleton variant="text" sx={{ fontSize: "1rem", width: "90%" }} />
+          <Skeleton variant="text" sx={{ fontSize: "1rem", width: "90%" }} />
+          <Skeleton variant="text" sx={{ fontSize: "1rem", width: "90%" }} />
+        </Box>
+      </DefaultLayout>
+    );
+  }
+
   if (error) return <p>Error: {error.message}</p>;
 
   const feed = data?.feeds.find((feed: any) => feed.id === feedId);
 
-  if (!feed) return <p>No feeds found</p>;
+  if (!feed)
+    return (
+      <p>
+        No feeds found. <a href="">Reload</a>
+      </p>
+    );
 
   const handleCommentSubmit = async () => {
     try {
@@ -32,7 +55,7 @@ const FeedContent = ({ feedId }: { feedId: string }) => {
           },
         },
       });
-      setComment(""); 
+      setComment("");
     } catch (error) {
       console.error("Error submitting comment:", error);
     }
