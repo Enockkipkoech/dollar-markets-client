@@ -63,7 +63,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
-
+console.log("activeTab",activeTab)
+console.log("activeCountry",activeCountry)
   const {
     data: rateCategories,
     loading: loadingCategories,
