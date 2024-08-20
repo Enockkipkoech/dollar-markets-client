@@ -27,7 +27,7 @@ const PushPayPage = () => {
   const theme = useTheme();
   const [name, setName] = useState("");
   const [claimLink, setClaimLink] = useState(
-    "https://app.dollarapp.me/pushpay/claim?sender=11100000021&receiver=254743806016&senderInvoiceId=DOLL/PUSH/USER/-000000017"
+    "https://app.dollarapp.me/transfer/claim?sender=11100000021&receiver=254743806016&senderInvoiceId=DOLL/PUSH/USER/-000000017"
   );
   const [amount, setAmount] = useState("");
   const [email, setEmail] = useState("");
@@ -188,6 +188,16 @@ const PushPayPage = () => {
     }
   };
 
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setName(text);
+      getQueryParams(text);
+    } catch (error) {
+      console.error("Failed to read clipboard contents: ", error);
+    }
+  };
+
   return (
     <DefaultLayout pageTitle="Transfer Claim">
       <Box sx={{ width: "100%", height: "100vh" }}>
@@ -314,12 +324,17 @@ const PushPayPage = () => {
                 }}
               />
               <Button
+              onClick={handlePaste}
                 variant="contained"
                 sx={{
                   backgroundColor: "#1E1E24",
                   color: "#D6FC3E",
                   borderRadius: "3px",
                   height: "56px",
+                  "&:hover": {
+                    backgroundColor: "#1E1E24",
+                    color: "#D6FC3E",
+                  },
                 }}
               >
                 PASTE
