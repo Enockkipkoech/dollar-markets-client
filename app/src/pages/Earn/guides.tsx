@@ -155,7 +155,7 @@ const Guides = () => {
   const guidesData = [
     {
       icon: "/guides/icon.svg",
-      link: "https://docs.google.com/document/d/1nPU1hgTmEWaDFIeUa_ajlCNMzOXiDA8GlsbYH68xtHk/edit?usp=sharing",
+      link: "https://medium.com/@dollars_App/transcription-ebe1b734bf7b",
       title: "Transcription",
     },
     {
