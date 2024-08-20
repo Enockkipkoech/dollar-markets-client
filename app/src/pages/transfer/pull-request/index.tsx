@@ -105,7 +105,7 @@ const PushPayPage = () => {
     // Validate fields
     const fields = [
       "name",
-      "phome",
+      "phone",
       "currency",
       "description",
       "amount",
