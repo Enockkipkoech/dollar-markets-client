@@ -53,17 +53,25 @@ function AuthUser() {
   ] = useMutation(AUTH_VERIFY_QUERY);
 
   const handleChange = async (index: number, newValue: string) => {
-    if (newValue.length > 1) return;
-
     const newValueArray = [...OtpValue.split("")];
-    newValueArray[index] = newValue;
+
+    if (newValue === "") {
+      newValueArray[index] = newValue;
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus();
+      }
+    } else if (newValue.length === 1) {
+      newValueArray[index] = newValue;
+      if (index < inputRefs.current.length - 1) {
+        inputRefs.current[index + 1]?.focus();
+      }
+    } else if (index < inputRefs.current.length - 1) {
+      inputRefs.current[index + 1]?.focus();
+      newValueArray[index] = newValue;
+    }
 
     const updatedOtpValue = newValueArray.join("");
     setOtpValue(updatedOtpValue);
-
-    if (newValue && index < inputRefs.current.length - 1) {
-      inputRefs.current[index + 1]?.focus();
-    }
   };
 
   useEffect(() => {
@@ -406,7 +414,7 @@ function AuthUser() {
                     sx={{
                       color: "#D6FC3E",
                       fontFamily: "DM Sans",
-                      cusrsor: resendTimer ? "not-allowed" : "pointer",
+                      cursor: resendTimer ? "not-allowed" : "pointer",
                       fontWeight: 400,
                       fontSize: "14px",
 
