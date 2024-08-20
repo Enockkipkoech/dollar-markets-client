@@ -129,10 +129,7 @@ const TraderSingle = () => {
           },
         },
       });
-      response.data;
-      const notify = () =>
-        toast.success(response.data.authVerify.msg || "Successfully copied");
-      notify();
+      
 
       setIsTraderCopied(true);
       const queryString = `?trader=${encodeURIComponent(
@@ -143,10 +140,16 @@ const TraderSingle = () => {
         selectLeverage
       )}&selectLock=${encodeURIComponent(selectLock)}`;
       setIsClicked(false);
+      const notify = () =>
+        toast.success(
+          response.data.copyTheTrader?.message ||
+            "Successfully copied, the trader"
+        );
+      notify();
       router.push(`/copytrading/receiptTrade${queryString}`);
-
-      toast.success("Successfully copied the trader");
     } catch (error) {
+      console.log("Error: ", error);
+      console.log("Error -> : ", copyTheTraderError);
       toast.error(
         copyTheTraderError?.message
           ? copyTheTraderError?.message
