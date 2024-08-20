@@ -161,13 +161,13 @@ const SectionHeading = styled(Box)({
   "& h1": {
     fontFamily: "DM Sans",
     fontWeight: 700,
-    fontSize: "24px",
+    fontSize: "32px",
     color: "#FFFFFF",
   },
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px",
+    fontSize: "14px",
     color: "#A3A3A4",
   },
 });
@@ -260,20 +260,20 @@ const TurnTradeContainer = styled(Box)({
   justifyContent: "flex-start",
   alignItems: "flex-start",
   marginTop: "40px",
-  padding: "5px 20px",
+  padding: "5px 0px",
   ".trade-moves": {
     color: "#A3A3A4",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "12px",
+    fontSize: "13px",
     marginTop: "10px",
   },
   ".reward-text": {
     color: "#A3A3A4",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "15.5px",
-    marginTop: "30px",
+    fontSize: "15px",
+    marginTop: "20px",
   },
 });
 
@@ -833,10 +833,9 @@ const Homepage = () => {
 
         <TurnTradeContainer id="gifts">
           <h1>
-            Get Rewarded
+            Get <span style={{color:"#D6FC3E"}}>Rewarded</span> for
             <br />
-            for using Dollars
-            <br />
+             using  Dollars
             App
             <br />
           </h1>

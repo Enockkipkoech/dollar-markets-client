@@ -135,9 +135,14 @@ const TraderSingle = () => {
           },
         },
       });
+<<<<<<< HEAD
   
       // Show success message
       toast.success(response.data.authVerify.msg || "Successfully copied");
+=======
+      
+
+>>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
       setIsTraderCopied(true);
   
       // Build the query string for the receiptTrade page
@@ -148,13 +153,26 @@ const TraderSingle = () => {
       )}&selectLeverage=${encodeURIComponent(
         selectLeverage
       )}&selectLock=${encodeURIComponent(selectLock)}`;
+<<<<<<< HEAD
   
       // Navigate to the receiptTrade page
+=======
+      setIsClicked(false);
+      const notify = () =>
+        toast.success(
+          response.data.copyTheTrader?.message ||
+            "Successfully copied, the trader"
+        );
+      notify();
+>>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
       router.push(`/copytrading/receiptTrade${queryString}`);
-
-      toast.success("Successfully copied the trader");
     } catch (error) {
+<<<<<<< HEAD
       // Show error message
+=======
+      console.log("Error: ", error);
+      console.log("Error -> : ", copyTheTraderError);
+>>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
       toast.error(
         copyTheTraderError?.message || "Insufficient balance. Please try again later"
       );

@@ -49,8 +49,8 @@ const newsData: NewsProps[] = [
     icon: "https://download.logo.wine/logo/Shopify/Shopify-Logo.wine.png",
     category: "Usdc",
     time: "Jun 12, 2024",
-    text: "How To Be Successful: Essential Tips for Success in Life",
-    link: "https://www.shopify.com/blog/how-to-become-successful"
+    text: "How to Farm Airdrops: An Essential Guide",
+    link: "https://medium.com/@dollars_App/how-to-farm-airdrops-an-essential-guide-9a91af32e3fe"
   }
 ];
 const products = [

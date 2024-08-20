@@ -22,7 +22,7 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   alignItems: "center",
   position: "relative",
   width: "350px",
-  height: "215px",
+  height: "315px",
   backgroundColor:
     theme.palette.mode === "dark"
       ? theme.palette.background.default
@@ -87,14 +87,24 @@ const PaymentOption = ({
       <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
         <Box>
           <Image
-            src={paymentMethod === "mpesa" ? "/mpesa.png" : "/card.svg"}
+            src={
+              paymentMethod === "mpesa"
+                ? "/mpesa.png"
+                : paymentMethod == "wallet"
+                ? "/Wallet.svg"
+                : "/card.svg"
+            }
             width={53}
             height={21}
             alt=""
           />
         </Box>
         <BlackTypo>
-          {paymentMethod === "mpesa" ? "Pay with M-Pesa" : "Pay with Card"}
+          {paymentMethod === "mpesa"
+            ? "Pay with M-Pesa"
+            : paymentMethod === "card"
+            ? "Pay with card"
+            : "Pay with Wallet"}
         </BlackTypo>
       </Box>
       {isRecommended && (
@@ -125,6 +135,11 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
   //check if payment methods include card
   const hasCard = paymentMethods?.some((method) =>
     method.name.toLowerCase().includes("card")
+  );
+
+  //check if the payment method include wallet
+  const hasWallet = paymentMethods?.some((method) =>
+    method.name.toLowerCase().includes("wallet")
   );
 
   return (
@@ -182,6 +197,19 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
               paymentMethodId={
                 paymentMethods?.find((method) =>
                   method.name.toLowerCase().includes("card")
+                )?.id
+              }
+              setPaymentMethodId={setPaymentMethodId}
+            />
+          )}
+          {hasWallet && (
+            <PaymentOption
+              paymentMethod="wallet"
+              onClick={handlePaymentChange}
+              isRecommended={false}
+              paymentMethodId={
+                paymentMethods?.find((method) =>
+                  method.name.toLowerCase().includes("wallet")
                 )?.id
               }
               setPaymentMethodId={setPaymentMethodId}
