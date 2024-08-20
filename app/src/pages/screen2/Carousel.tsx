@@ -107,8 +107,8 @@ const Carousel = () => {
                 <Box
                   sx={{
                     display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    justifyContent: "flex-start",
                     width: "100%"
                   }}
                 >
