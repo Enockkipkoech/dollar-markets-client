@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -6,7 +6,7 @@ import {
   ProTraderCard,
   TraderSinglePermance,
 } from "@/styles/traders-styles";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -25,6 +25,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
 import withAuth from "@/wraps/withAuth";
+import { LoadingContext } from "@/context/LoadingProvider";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -49,6 +50,8 @@ const TraderSingle = () => {
   const shapeStyles = { bgcolor: "primary.main", width: 40, height: 40 };
   const shapeCircleStyles = { borderRadius: "50%" };
   const rectangle = <Box component="span" sx={shapeStyles} />;
+
+  const { setLoading, loading } = useContext(LoadingContext);
 
   const [inputValue, setInputValue] = useState("");
 
@@ -98,6 +101,7 @@ const TraderSingle = () => {
   };
 
   const handleCopyButtonClick = async () => {
+<<<<<<< HEAD
     const value = parseFloat(amount);
     
     if (isNaN(value) || value < 35) {
@@ -105,6 +109,9 @@ const TraderSingle = () => {
       return;
     }
   
+=======
+    setLoading(true);
+>>>>>>> 98c30308542d894f8189a56510566e6afdcdfcc8
     setIsClicked(true);
   
     // Check if all required fields are filled
@@ -144,6 +151,8 @@ const TraderSingle = () => {
   
       // Navigate to the receiptTrade page
       router.push(`/copytrading/receiptTrade${queryString}`);
+
+      toast.success("Successfully copied the trader");
     } catch (error) {
       // Show error message
       toast.error(
@@ -151,6 +160,8 @@ const TraderSingle = () => {
       );
       setIsClicked(false);
     }
+
+    setLoading(false);
   };
   
 
@@ -520,8 +531,13 @@ const TraderSingle = () => {
         />
       </FlexColumnItems>
             </FlexRowItems>
+<<<<<<< HEAD
             <Box sx={{ marginTop: "7rem" }}>
               {isClicked ? (
+=======
+            <Box sx={{}}>
+              {loading ? (
+>>>>>>> 98c30308542d894f8189a56510566e6afdcdfcc8
                 <BlueButton
                   sx={{
                     // position: "fixed",
@@ -531,12 +547,24 @@ const TraderSingle = () => {
                     background: "#D6FC3E",
                     color: "#000",
                     fontFamily: "DM Sans",
+                    marginBottom: "3rem",
                     maxWidth: "350px",
                   }}
                   onClick={handleCopyButtonClick}
+                  disabled={loading}
                   // disabled={!amount || parseFloat(amount) <= 0}
                 >
-                  {isTraderCopied ? "Copying Trade ...." : "Copy Now"}
+                  <span
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "5px",
+                    }}
+                  >
+                    <CircularProgress sx={{ color: "#fff" }} />
+                    <b>Copying the trader .... </b>
+                  </span>
                 </BlueButton>
               ) : (
                 <BlueButton

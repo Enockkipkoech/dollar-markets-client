@@ -23,6 +23,7 @@ import {
   CardContent,
   Collapse,
   IconButton,
+  Skeleton,
   styled,
   Typography,
 } from "@mui/material";
@@ -43,6 +44,8 @@ import Image from "next/image";
 import TopContent from "./topContent";
 import Detailed from "./detailed";
 import withAuth from "@/wraps/withAuth";
+import { fetcher } from "@/utils/proTradersFetcher";
+import useSWR from 'swr';
 
 interface TraderData {
   name: string;
@@ -129,65 +132,37 @@ const ExpandMore = styled((props: ExpandMoreProps) => {
 }));
 
 const ProTraders = () => {
-  const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
-  const [copyTradingAmount, setCopyTradingAmount] = useState<string>(""); // Changed to string
-  const [isTraderCopied, setIsTraderCopied] = useState(false);
   const [open, setOpen] = useState(false);
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [OtpValue, setOtpValue] = useState("");
   const [traderToCopy, setTraderToCopy] = useState(null);
+  const [expanded, setExpanded] = useState<boolean[]>(
+    new Array(traderData.length).fill(false)
+  );
 
   const {
-    loading: tradesLoading,
-    error: tradesError,
     data: tradesData,
-    refetch: refetchTrades,
-  } = useQuery<{ shillers: IShiller[] }>(SHILLER_QUERY, {
-    variables: {},
-  });
+    error: tradesError,
+    isLoading: tradesLoading,
+  } = useSWR<{ shillers: IShiller[] }>(SHILLER_QUERY, fetcher);
 
-  useEffect(() => {
-    if (tradesLoading) {
-      console.log("Loading trades...");
-    } else if (tradesError) {
-      console.error("Error fetching trades:", tradesError);
-    } else if (tradesData) {
-      console.log("Fetched trades data:", tradesData.shillers);
-    }
-  }, [tradesLoading, tradesError, tradesData]);
+  // useEffect(() => {
+  //   if (tradesLoading) {
+  //     console.log("Loading trades...");
+  //   } else if (tradesError) {
+  //     console.error("Error fetching trades:", tradesError);
+  //   } else if (tradesData) {
+  //     console.log("Fetched trades data:", tradesData.shillers);
+  //   }
+  // }, [tradesLoading, tradesError, tradesData]);
 
   const router = useRouter();
 
   const user_id = Cookies.get("token");
 
-  const [expanded, setExpanded] = useState<boolean[]>(
-    new Array(traderData.length).fill(false)
-  );
-
   const handleExpandClick = (index: number) => {
     const newExpanded = [...expanded];
     newExpanded[index] = !newExpanded[index];
     setExpanded(newExpanded);
-  };
-
-  const {
-    loading: walletLoading,
-    error,
-    data: wallet,
-    refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY, {
-    variables: {},
-  });
-
-  useEffect(() => {
-    if (wallet && wallet.fiatWallet) {
-      setWalletBalance(wallet.fiatWallet.balance);
-    }
-  }, [wallet]);
-
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
   };
 
   const handleCopyClick = (trader) => {
@@ -217,6 +192,27 @@ const ProTraders = () => {
     //   } as any);
     // }
   };
+
+  if (tradesLoading) {
+    return (
+      <DefaultLayout>
+        <ProContainer>
+          <ProWrapper sx={{ marginTop: "2rem" }}>
+            <ProTitle>Our Pro Traders</ProTitle>
+            {[...Array(4)].map((_, index) => (
+              <ProBox key={index}>
+                <Skeleton variant="rectangular" height={200} />
+              </ProBox>
+            ))}
+          </ProWrapper>
+        </ProContainer>
+      </DefaultLayout>
+    );
+  }
+
+  if (tradesError) {
+    return <div>Error loading data</div>;
+  }
 
   return (
     <DefaultLayout>
@@ -324,7 +320,6 @@ const ProTraders = () => {
                   borderRadius: "10px",
                 }}
                 onClick={() => handleExpandClick(index)}
-
               >
                 <CardActions
                   disableSpacing
@@ -674,129 +669,14 @@ const ProTraders = () => {
             </ProBox>
           ))}
         </ProWrapper>
+        {/* {isCopyTraderModalOpen && (
+          <CopyTraderModal
+            trader={traderToCopy}
+            open={isCopyTraderModalOpen}
+            onClose={() => setIsCopyTraderModalOpen(false)}
+          />
+        )} */}
       </ProContainer>
-      <CopyTraderModal
-        isCopyTraderModalOpen={isCopyTraderModalOpen}
-        onClose={() => setIsCopyTraderModalOpen(false)}
-        onOpen={() => setIsCopyTraderModalOpen(true)}
-        copyTradingAmount={copyTradingAmount}
-        setCopyTradingAmount={setCopyTradingAmount}
-        setIsTraderCopied={setIsTraderCopied}
-      />
-      <OtpModal
-        isOtpModalOpen={open}
-        onClose={toggleDrawer(false)}
-        onOpen={toggleDrawer(true)}
-        phoneNumber={phoneNumber}
-        setPhoneNumber={setPhoneNumber}
-        OtpValue={OtpValue}
-        setOtpValue={setOtpValue}
-        ButtonTitle="Continue"
-        // onSubmit={handleOtpSubmit}
-      />
-      <Box>
-        {/* <Box sx={{ display: "flex", flexDirection: "column", gap: "13px" }}>
-          <Typography
-            sx={{ fontWeight: 700, fontFamily: "DM Sans", fontSize: "1rem" }}
-          >
-            More Traders
-          </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "1rem",
-              marginBottom: "2.2rem",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Low Risk
-              </Typography>
-            </Box>
-          </Box>
-        </Box> */}
-        <Detailed />
-      </Box>
     </DefaultLayout>
   );
 };
