@@ -252,9 +252,9 @@ export const CustomDialogActions = styled(DialogActions)(() => ({
 
 export const StatsCard = styled(Box)(() => ({
   display: "flex",
-  gap: "14px",
-  justifyContent: "center",
-  alignItems: "center",
+  // gap: "14px",
+  // justifyContent: "center",
+  // alignItems: "center",
 }));
 
 export const SelectedEmoji = styled(Box)(() => ({

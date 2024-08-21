@@ -144,7 +144,7 @@ function AuthUser() {
       console.log("Error: ", error);
       const notify = () =>
         toast.error(
-          authUserError?.message! || "An error occured, Please try again later"
+          authUserError?.message! || "An error occurred, Please try again later"
         );
       setIsOtpSent(false);
       notify();
@@ -192,7 +192,7 @@ function AuthUser() {
       router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
     } catch (error) {
       toast.error(
-        authVerifyError?.message! || "An error occured, Please try again later"
+        authVerifyError?.message! || "An error occurred, Please try again later"
       );
     }
   };

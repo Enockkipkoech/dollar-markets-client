@@ -37,8 +37,8 @@ export const MoneyBox = styled(Box)((theme) => ({
 export const IconWrapper = styled(Box)(() => ({
   borderRadius: "10px",
   background: "#37415133",
-  height: "48px",
-  width: "48px",
+  height: "55px",
+  width: "55px",
   padding: "12px",
 }));
 
@@ -173,9 +173,27 @@ export const CryptoCard = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   padding: "47px 50px 40px 28px",
-  background: "url(/crypto.png)",
+  background: "url(/hangout.jpg)",
   backgroundSize: "cover",
-  borderRadius: "8px",
+  borderRadius: "15px",
+  gap: "10px",
+  ".title": {
+    fontFamily: "DM Sans",
+    fontWeight: 700,
+    fontSize: "24px",
+    color: "#FFFFFF",
+  },
+}));
+
+export const ClassCard = styled(Box)(() => ({
+  width: "100%",
+  height: "236px",
+  display: "flex",
+  flexDirection: "column",
+  padding: "47px 50px 40px 28px",
+  background: "url(/class.jpg)",
+  backgroundSize: "cover",
+  borderRadius: "15px",
   gap: "10px",
   ".title": {
     fontFamily: "DM Sans",
