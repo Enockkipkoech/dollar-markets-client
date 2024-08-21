@@ -23,11 +23,11 @@ import {
   CardContent,
   Collapse,
   IconButton,
+  Skeleton,
   styled,
   Typography,
 } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
-import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@apollo/client";
 import CopyTraderModal from "@/components/modals/copyTraderModal";
@@ -40,7 +40,6 @@ import { RandomAvatar } from "react-random-avatars";
 import { IShiller } from "@/queries/copy-trade";
 import { formattedNumber } from "@/utils";
 import Image from "next/image";
-import TopContent from "./topContent";
 import Detailed from "./detailed";
 import withAuth from "@/wraps/withAuth";
 
@@ -131,9 +130,8 @@ const ExpandMore = styled((props: ExpandMoreProps) => {
 const ProTraders = () => {
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [isCopyTraderModalOpen, setIsCopyTraderModalOpen] = useState(false);
-  const [copyTradingAmount, setCopyTradingAmount] = useState<string>(""); // Changed to string
+  const [copyTradingAmount, setCopyTradingAmount] = useState<string>("");
   const [isTraderCopied, setIsTraderCopied] = useState(false);
-  const [selectLeverage, setLeverage] = useState("");
   const [open, setOpen] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
@@ -172,21 +170,6 @@ const ProTraders = () => {
     setExpanded(newExpanded);
   };
 
-  const {
-    loading: walletLoading,
-    error,
-    data: wallet,
-    refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY, {
-    variables: {},
-  });
-
-  useEffect(() => {
-    if (wallet && wallet.fiatWallet) {
-      setWalletBalance(wallet.fiatWallet.balance);
-    }
-  }, [wallet]);
-
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
@@ -205,19 +188,17 @@ const ProTraders = () => {
         maxDrawdown30days: trader.maxDrawdown30days,
       },
     } as any);
-    // if (walletBalance !== null && walletBalance <= 0) {
-    //   toast.error("Insufficient Balance. Please Top up");
-    //   router.push("/wallet");
-    // } else {
-    //   router.push({
-    //     pathname: "/copytrading/tradeSingle",
-    //     query: {
-    //       trader: JSON.stringify(trader),
-    //       maxDrawdown30days: trader.maxDrawdown30days,
-    //     },
-    //   } as any);
-    // }
   };
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <DefaultLayout>
@@ -225,80 +206,121 @@ const ProTraders = () => {
         {/* <TopContent /> */}
         <ProWrapper sx={{ marginTop: "2rem" }}>
           <ProTitle>Our Pro Traders</ProTitle>
-          {tradesData?.shillers?.map((trader, index) => (
-            <ProBox key={index}>
-              <ProCard>
-                <TopCard>
+          {loading
+            ? Array.from(new Array(4)).map((_, index) => (
+                <Box
+                  key={index}
+                  sx={{
+                    borderRadius: "10px",
+                    padding: "10px 16px",
+                    backgroundColor: "#1f1f1f",
+                    marginBottom: "1rem",
+                  }}
+                >
                   <Box
                     sx={{
                       display: "flex",
                       gap: "10px",
+                      width: "100%",
                       alignItems: "center",
                     }}
                   >
-                    <CardProfile>
-                      <RandomAvatar size={60} name={trader.name!} />
-                    </CardProfile>
-                    <CardSubSection>
-                      <ProSubTitle sx={{ textTransform: "capitalize" }}>
-                        {trader.name}
-                      </ProSubTitle>
-                      <CardValue>
-                        <Box sx={{ color: "#575B66", fontFamily: "DM Sans" }}>
-                          {trader.tradeCount!}&#xa0;Followers
-                        </Box>{" "}
-                      </CardValue>
-                    </CardSubSection>
-                  </Box>
-                  <ProBtn
-                    onClick={() => handleCopyClick(trader)}
-                    sx={{
-                      color: "#000",
-                      background: "#D6FC3E",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Copy
-                  </ProBtn>
-                </TopCard>
-
-                <RateCard>
-                  <GraphData>
-                    <GraphRate
+                    <Skeleton variant="circular" width={80} height={60} />
+                    <Box
                       sx={{
                         display: "flex",
-                        fontWeight: 700,
-                        fontSize: "16px",
-                        padding: "2px 3px",
-                        color: "#28A470",
-                        fontFamily: "DM Sans",
-                        alignItems: "flex-start",
+                        width: "100%",
+                        justifyContent: "space-between",
                       }}
                     >
-                      <GraphValues>
-                        <GraphValue>Win Rate</GraphValue>
-                      </GraphValues>
                       <Box
                         sx={{
-                          color: "#28A470",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          padding: "2px 3px",
-                          fontFamily: "DM Sans",
+                          display: "flex",
+                          width: "100%",
+                          gap: "1px",
+                          justifyContent: "center",
+                          flexDirection: "column",
                         }}
                       >
-                        {formattedNumber(Number(trader.winPercentage! || 0))}%
+                        <Skeleton variant="text" width="70px" height={20} />
+                        <Skeleton variant="text" width="70px" height={15} />
                       </Box>
-                    </GraphRate>
-                    <Box>
-                      <Image src="/Graph.png" height={31} width={97} alt="" />
+                      <Skeleton variant="text" width="200px" height={70} />
                     </Box>
-                    <Box>
-                      <GraphRate>
-                        <GraphValues>
-                          <GraphValue>Total Vol. Traded</GraphValue>
-                        </GraphValues>
-                        <Box
+                  </Box>
+                  <Box
+                    sx={{ display: "flex", justifyContent: "space-between" }}
+                  >
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                  </Box>
+
+                  <Skeleton
+                    variant="rectangular"
+                    width="100%"
+                    height={40}
+                    sx={{ borderRadius: "8px", marginBottom: "10px" }}
+                  />
+                </Box>
+              ))
+            : tradesData?.shillers?.map((trader, index) => (
+                <ProBox key={index}>
+                  <ProCard>
+                    <TopCard>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          gap: "10px",
+                          alignItems: "center",
+                        }}
+                      >
+                        <CardProfile>
+                          <RandomAvatar size={60} name={trader.name!} />
+                        </CardProfile>
+                        <CardSubSection>
+                          <ProSubTitle sx={{ textTransform: "capitalize" }}>
+                            {trader.name}
+                          </ProSubTitle>
+                          <CardValue>
+                            <Box
+                              sx={{ color: "#575B66", fontFamily: "DM Sans" }}
+                            >
+                              {trader.tradeCount!}&#xa0;Followers
+                            </Box>{" "}
+                          </CardValue>
+                        </CardSubSection>
+                      </Box>
+                      <ProBtn
+                        onClick={() => handleCopyClick(trader)}
+                        sx={{
+                          color: "#000",
+                          background: "#D6FC3E",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Copy
+                      </ProBtn>
+                    </TopCard>
+
+                    <RateCard>
+                      <GraphData>
+                        <GraphRate
                           sx={{
                             display: "flex",
                             fontWeight: 700,
@@ -306,373 +328,410 @@ const ProTraders = () => {
                             padding: "2px 3px",
                             color: "#28A470",
                             fontFamily: "DM Sans",
-                            textAlign: "right",
-                            alignItems: "flex-end",
+                            alignItems: "flex-start",
                           }}
                         >
-                          {formattedNumber(Number(trader.avgVolume! || 0))}
-                        </Box>
-                      </GraphRate>
-                    </Box>
-                  </GraphData>
-                </RateCard>
-              </ProCard>
-              <Box
-                sx={{
-                  color: "#575B66",
-                  background: "#232329",
-                  margin: "10px",
-                  borderRadius: "10px",
-                }}
-              >
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    padding: "2px 4px 0 14px",
-                    backgroundColor: expanded[index] ? "#2C2D33" : "#23242A",
-                    transition: "background-color 0.6s ease-in-out",
-                    borderRadius: "10px",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontWeight: 400,
-                      fontSize: "12px",
-                    }}
-                  >
-                    See More
-                  </Typography>
-                  <ExpandMore
-                    expand={expanded[index]}
-                    onClick={() => handleExpandClick(index)}
-                    aria-expanded={expanded[index]}
-                  >
-                    <ExpandMoreIcon />
-                  </ExpandMore>
-                </CardActions>
-                <Collapse in={expanded[index]} timeout="auto" unmountOnExit>
-                  <CardContent
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "1rem",
-                    }}
-                  >
-                    <GraphData>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>No. of Trades</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#fff",
-                            fontWeight: 700,
-                            fontSize: "16px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {trader.tradeCount!}
-                        </Box>
-                      </GraphRate>
-                      <Box>
-                        <GraphRate>
                           <GraphValues>
-                            <GraphValue>Average Vol.</GraphValue>
+                            <GraphValue>Win Rate</GraphValue>
                           </GraphValues>
                           <Box
+                            sx={{
+                              color: "#28A470",
+                              fontWeight: 700,
+                              fontSize: "16px",
+                              padding: "2px 3px",
+                              fontFamily: "DM Sans",
+                            }}
+                          >
+                            {formattedNumber(
+                              Number(trader.winPercentage! || 0)
+                            )}
+                            %
+                          </Box>
+                        </GraphRate>
+                        <Box>
+                          <Image
+                            src="/Graph.png"
+                            height={31}
+                            width={97}
+                            alt=""
+                          />
+                        </Box>
+                        <Box>
+                          <GraphRate>
+                            <GraphValues>
+                              <GraphValue>Total Vol. Traded</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                fontWeight: 700,
+                                fontSize: "16px",
+                                padding: "2px 3px",
+                                color: "#28A470",
+                                fontFamily: "DM Sans",
+                                textAlign: "right",
+                                alignItems: "flex-end",
+                              }}
+                            >
+                              {formattedNumber(Number(trader.avgVolume! || 0))}
+                            </Box>
+                          </GraphRate>
+                        </Box>
+                      </GraphData>
+                    </RateCard>
+                  </ProCard>
+                  <Box
+                    sx={{
+                      color: "#575B66",
+                      background: "#232329",
+                      margin: "10px",
+                      borderRadius: "10px",
+                    }}
+                    onClick={() => handleExpandClick(index)}
+                  >
+                    <CardActions
+                      disableSpacing
+                      sx={{
+                        padding: "2px 4px 0 14px",
+                        backgroundColor: expanded[index]
+                          ? "#2C2D33"
+                          : "#23242A",
+                        transition: "background-color 0.6s ease-in-out",
+                        borderRadius: "10px",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: "DM Sans",
+                          fontWeight: 400,
+                          fontSize: "12px",
+                        }}
+                      >
+                        See More
+                      </Typography>
+                      <ExpandMore
+                        expand={expanded[index]}
+                        aria-expanded={expanded[index]}
+                      >
+                        <ExpandMoreIcon />
+                      </ExpandMore>
+                    </CardActions>
+                    <Collapse in={expanded[index]} timeout="auto" unmountOnExit>
+                      <CardContent
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "1rem",
+                        }}
+                      >
+                        <GraphData>
+                          <GraphRate
                             sx={{
                               display: "flex",
                               fontWeight: 700,
                               fontSize: "16px",
-                              padding: "2px 3px",
-                              color: "#fff",
-                              fontFamily: "DM Sans",
-                              alignItems: "flex-end",
-                            }}
-                          >
-                            {formattedNumber(Number(trader.avgVolume! || 0))}
-                          </Box>
-                        </GraphRate>
-                      </Box>
-                    </GraphData>
-                    <GraphData>
-                      <Box>
-                        <GraphRate>
-                          <GraphValues>
-                            <GraphValue>PNL Wins</GraphValue>
-                          </GraphValues>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              fontWeight: 700,
-                              fontSize: "12px",
-                              padding: "2px",
                               color: "#28A470",
                               fontFamily: "DM Sans",
-                              alignItems: "flex-end",
+                              alignItems: "flex-start",
                             }}
                           >
-                            {formattedNumber(Number(trader.pnlWin! || 0))}
+                            <GraphValues>
+                              <GraphValue>No. of Trades</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                color: "#fff",
+                                fontWeight: 700,
+                                fontSize: "16px",
+                                fontFamily: "DM Sans",
+                              }}
+                            >
+                              {trader.tradeCount!}
+                            </Box>
+                          </GraphRate>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>Average Vol.</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "16px",
+                                  padding: "2px 3px",
+                                  color: "#fff",
+                                  fontFamily: "DM Sans",
+                                  alignItems: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(
+                                  Number(trader.avgVolume! || 0)
+                                )}
+                              </Box>
+                            </GraphRate>
                           </Box>
-                        </GraphRate>
-                      </Box>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          padding: "0 2px",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>PNL Loss</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#E73F3F",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                            padding: "0",
-                          }}
-                        >
-                          {formattedNumber(Number(trader.pnlLoss! || 0))}
-                        </Box>
-                      </GraphRate>
-                    </GraphData>
-                    <GraphData>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>Average Profit</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#28A470",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {formattedNumber(Number(trader.avgProfit! || 0))}
-                        </Box>
-                      </GraphRate>
-                      <Box>
-                        <GraphRate>
-                          <GraphValues>
-                            <GraphValue>Average Loss</GraphValue>
-                          </GraphValues>
-                          <Box
+                        </GraphData>
+                        <GraphData>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>PNL Wins</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  padding: "2px",
+                                  color: "#28A470",
+                                  fontFamily: "DM Sans",
+                                  alignItems: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.pnlWin! || 0))}
+                              </Box>
+                            </GraphRate>
+                          </Box>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>PNL Loss</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  color: "#E73F3F",
+                                  fontFamily: "DM Sans",
+                                  justifyContent: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.pnlLoss! || 0))}
+                              </Box>
+                            </GraphRate>
+                          </Box>
+                        </GraphData>
+                        <GraphData>
+                          <GraphRate
                             sx={{
                               display: "flex",
                               fontWeight: 700,
-                              fontSize: "12px",
-                              padding: "2px 3px",
-                              color: "#E73F3F",
-                              fontFamily: "DM Sans",
-                              alignItems: "flex-end",
-                            }}
-                          >
-                            {formattedNumber(Number(trader.avgLoss! || 0))}
-                          </Box>
-                        </GraphRate>
-                      </Box>
-                    </GraphData>
-                    <GraphData>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>Max Profit</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#28A470",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {formattedNumber(Number(trader.maxProfit! || 0))}
-                        </Box>
-                      </GraphRate>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>Max Loss</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#E73F3F",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {formattedNumber(Number(trader.maxLoss! || 0))}
-                        </Box>
-                      </GraphRate>
-                    </GraphData>
-                    <GraphData>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>No. of Wins</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#28A470",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {Number(trader.winCount! || 0)}
-                        </Box>
-                      </GraphRate>
-                      <Box>
-                        <GraphRate>
-                          <GraphValues>
-                            <GraphValue>No. of Loss</GraphValue>
-                          </GraphValues>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              fontWeight: 700,
-                              fontSize: "12px",
-                              padding: "2px 3px",
-                              color: "#E73F3F",
-                              fontFamily: "DM Sans",
-                            }}
-                          >
-                            {Number(trader.lossCount! || 0)}
-                          </Box>
-                        </GraphRate>
-                      </Box>
-                    </GraphData>
-
-                    <GraphData>
-                      <GraphRate
-                        sx={{
-                          display: "flex",
-                          fontWeight: 700,
-                          fontSize: "16px",
-                          color: "#28A470",
-                          fontFamily: "DM Sans",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <GraphValues>
-                          <GraphValue>Percentage Win</GraphValue>
-                        </GraphValues>
-                        <Box
-                          sx={{
-                            color: "#28A470",
-                            fontWeight: 700,
-                            fontSize: "12px",
-                            fontFamily: "DM Sans",
-                          }}
-                        >
-                          {formattedNumber(Number(trader.winPercentage! || 0))}%
-                        </Box>
-                      </GraphRate>
-                      <Box>
-                        <GraphRate
-                          sx={{
-                            display: "flex",
-                            color: "#28A470",
-                            fontFamily: "DM Sans",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            textAlign: "center",
-                          }}
-                        >
-                          <GraphValues>
-                            <GraphValue>Gross PNL</GraphValue>
-                          </GraphValues>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              fontWeight: 700,
-                              fontSize: "12px",
-                              padding: "2px 3px",
+                              fontSize: "16px",
                               color: "#28A470",
                               fontFamily: "DM Sans",
-                              alignItems: "flex-end",
+                              alignItems: "flex-start",
                             }}
                           >
-                            {formattedNumber(Number(trader.gross! || 0))}
+                            <GraphValues>
+                              <GraphValue>Average Profit</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                color: "#28A470",
+                                fontWeight: 700,
+                                fontSize: "12px",
+                                fontFamily: "DM Sans",
+                              }}
+                            >
+                              {formattedNumber(Number(trader.avgProfit! || 0))}
+                            </Box>
+                          </GraphRate>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>Average Loss</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  color: "#E73F3F",
+                                  fontFamily: "DM Sans",
+                                  justifyContent: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.avgLoss! || 0))}
+                              </Box>
+                            </GraphRate>
                           </Box>
-                        </GraphRate>
-                      </Box>
-                      <Box>
-                        <GraphRate>
-                          <GraphValues>
-                            <GraphValue>Win/Loss Ratio</GraphValue>
-                          </GraphValues>
-                          <Box
+                        </GraphData>
+                        <GraphData>
+                          <GraphRate
                             sx={{
                               display: "flex",
                               fontWeight: 700,
-                              fontSize: "12px",
-                              padding: "2px 3px",
+                              fontSize: "16px",
                               color: "#28A470",
                               fontFamily: "DM Sans",
-                              alignItems: "flex-end",
+                              alignItems: "flex-start",
                             }}
                           >
-                            {formattedNumber(Number(trader.winRate! || 0))}
+                            <GraphValues>
+                              <GraphValue>Max Profit</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                color: "#28A470",
+                                fontWeight: 700,
+                                fontSize: "12px",
+                                fontFamily: "DM Sans",
+                              }}
+                            >
+                              {formattedNumber(Number(trader.maxProfit! || 0))}
+                            </Box>
+                          </GraphRate>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>Max Loss</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  color: "#E73F3F",
+                                  fontFamily: "DM Sans",
+                                  justifyContent: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.maxLoss! || 0))}
+                              </Box>
+                            </GraphRate>
                           </Box>
-                        </GraphRate>
-                      </Box>
-                    </GraphData>
-                  </CardContent>
-                </Collapse>
-              </Box>
-            </ProBox>
-          ))}
+                        </GraphData>
+                        <GraphData>
+                          <GraphRate
+                            sx={{
+                              display: "flex",
+                              fontWeight: 700,
+                              fontSize: "16px",
+                              color: "#28A470",
+                              fontFamily: "DM Sans",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <GraphValues>
+                              <GraphValue>No. of Wins</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                color: "#28A470",
+                                fontWeight: 700,
+                                fontSize: "12px",
+                                fontFamily: "DM Sans",
+                              }}
+                            >
+                              {Number(trader.winCount! || 0)}
+                            </Box>
+                          </GraphRate>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>No. of Loss</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  color: "#E73F3F",
+                                  fontFamily: "DM Sans",
+                                  justifyContent: "flex-end",
+                                }}
+                              >
+                                {Number(trader.lossCount! || 0)}
+                              </Box>
+                            </GraphRate>
+                          </Box>
+                        </GraphData>
+                        <GraphData>
+                          <GraphRate
+                            sx={{
+                              display: "flex",
+                              fontWeight: 700,
+                              fontSize: "16px",
+                              color: "#28A470",
+                              fontFamily: "DM Sans",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <GraphValues>
+                              <GraphValue>Percentage Win</GraphValue>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                color: "#28A470",
+                                fontWeight: 700,
+                                fontSize: "12px",
+                                fontFamily: "DM Sans",
+                              }}
+                            >
+                              {formattedNumber(
+                                Number(trader.winPercentage! || 0)
+                              )}
+                              %
+                            </Box>
+                          </GraphRate>
+                          <Box>
+                            <GraphRate
+                              sx={{
+                                display: "flex",
+                                color: "#28A470",
+                                fontFamily: "DM Sans",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                textAlign: "center",
+                              }}
+                            >
+                              <GraphValues>
+                                <GraphValue>Gross PNL</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  padding: "2px 3px",
+                                  color: "#28A470",
+                                  fontFamily: "DM Sans",
+                                  alignItems: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.gross! || 0))}
+                              </Box>
+                            </GraphRate>
+                          </Box>
+                          <Box>
+                            <GraphRate>
+                              <GraphValues>
+                                <GraphValue>Win/Loss Ratio</GraphValue>
+                              </GraphValues>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  fontWeight: 700,
+                                  fontSize: "12px",
+                                  padding: "2px 3px",
+                                  color: "#28A470",
+                                  fontFamily: "DM Sans",
+                                  justifyContent: "flex-end",
+                                }}
+                              >
+                                {formattedNumber(Number(trader.winRate! || 0))}
+                              </Box>
+                            </GraphRate>
+                          </Box>
+                        </GraphData>
+                      </CardContent>
+                    </Collapse>
+                  </Box>
+                </ProBox>
+              ))}
         </ProWrapper>
       </ProContainer>
       <CopyTraderModal
@@ -692,109 +751,8 @@ const ProTraders = () => {
         OtpValue={OtpValue}
         setOtpValue={setOtpValue}
         ButtonTitle="Continue"
-        // onSubmit={handleOtpSubmit}
       />
       <Box>
-        {/* <Box sx={{ display: "flex", flexDirection: "column", gap: "13px" }}>
-          <Typography
-            sx={{ fontWeight: 700, fontFamily: "DM Sans", fontSize: "1rem" }}
-          >
-            More Traders
-          </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "1rem",
-              marginBottom: "2.2rem",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Medium Risk
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                background: "#18181C",
-                padding: "12px",
-                borderRadius: "8px",
-              }}
-            >
-              <Image src="/Risk1.svg" height={20} width={20} alt="" />
-              <Typography
-                sx={{
-                  fontWeight: 700,
-                  fontFamily: "DM Sans",
-                  fontSize: "14px",
-                }}
-              >
-                Low Risk
-              </Typography>
-            </Box>
-          </Box>
-        </Box> */}
         <Detailed />
       </Box>
     </DefaultLayout>
