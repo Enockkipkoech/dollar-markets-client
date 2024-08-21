@@ -245,6 +245,28 @@ function AuthUser() {
     }
   };
 
+  useEffect(() => {
+    if ("OTPCredential" in window) {
+      const ac = new AbortController();
+      (navigator.credentials as any)
+        .get({
+          otp: { transport: ["sms"] },
+          signal: ac.signal,
+        })
+        .then((otpCredential: any) => {
+          if (otpCredential && otpCredential.code) {
+            setOtpValue(otpCredential.code);
+            toast.success("OTP received from SMS: " + otpCredential.code);
+          }
+        })
+        .catch((err) => {
+          console.error("Error getting OTP:", err);
+        });
+
+      return () => ac.abort();
+    }
+  }, []);
+
   return (
     <AuthRequireWrapper>
       <AuthLayout pageTitle="Auth | Dollar App Access">
