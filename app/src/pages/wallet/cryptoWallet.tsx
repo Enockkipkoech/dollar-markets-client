@@ -143,8 +143,6 @@ const CryptoWallet = () => {
     },
   });
 
-  //
-
   const renderWalletContent = () => {
     if (walletLoading) {
       return <SkeletonLoader numberOfSkeletons={5} variant="largeCard" />;

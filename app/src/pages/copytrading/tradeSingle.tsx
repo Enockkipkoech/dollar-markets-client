@@ -6,7 +6,18 @@ import {
   ProTraderCard,
   TraderSinglePermance,
 } from "@/styles/traders-styles";
-import { Box, CircularProgress } from "@mui/material";
+import {
+  Box,
+  Button,
+  Checkbox,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  FormControlLabel,
+  Typography,
+} from "@mui/material";
 import { BlueButton } from "@/styles/Buttons";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -26,6 +37,7 @@ import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
 import withAuth from "@/wraps/withAuth";
 import { LoadingContext } from "@/context/LoadingProvider";
+import Link from "next/link";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -36,6 +48,12 @@ const TraderSingle = () => {
   const [selectLeverage, setLeverage] = useState("1");
   const [selectLock, setLock] = useState("2");
   const [isClicked, setIsClicked] = useState(false);
+  const [openDisclaimerModal, setOpenDisclaimerModal] = useState(false);
+  const [openSuccessModal, setOpenSuccessModal] = useState(false);
+  const [termsChecked, setTermsChecked] = useState(false);
+  const [copyTradingChecked, setCopyTradingChecked] = useState(false);
+  const [showBlur, setShowBlur] = useState(false);
+  const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -90,39 +108,61 @@ const TraderSingle = () => {
   };
 
   const getInputBorderColor = () => {
-    const value = parseFloat(amount);
-    if (amount === "") {
-      return "transparent";
-    } else if (isNaN(value) || value < 35) {
-      return "red";
-    } else {
-      return "yellow";
+    const value: number = parseFloat(amount);
+    if (amount === "") return "transparent";
+    else isNaN(value) || value > 0;
+    return "yellow";
+  };
+
+  const handleOpenDisclaimerModal = () => {
+    setOpenDisclaimerModal(true);
+  };
+
+  const handleCloseDisclaimerModal = () => {
+    setOpenDisclaimerModal(false);
+  };
+  const handleCloseSuccessModal = () => {
+    setOpenSuccessModal(false);
+    setShowBlur(false);
+    if (redirectToReceiptTrade) {
+      redirectToReceiptTradePage(); // Redirect if flag is set
     }
   };
 
-  const handleCopyButtonClick = async () => {
-<<<<<<< HEAD
-    const value = parseFloat(amount);
-    
-    if (isNaN(value) || value < 35) {
-      toast.error("Please enter an amount greater than or equal to 35.");
-      return;
-    }
-  
-=======
-    setLoading(true);
->>>>>>> 98c30308542d894f8189a56510566e6afdcdfcc8
+  const isFormValid = () => {
+    const amountValue = parseFloat(amount);
+    return (
+      selectedItem &&
+      selectLeverage &&
+      selectLock &&
+      amountValue > 0 &&
+      termsChecked &&
+      copyTradingChecked
+    );
+  };
+
+  const redirectToReceiptTradePage = () => {
+    const queryString = `?trader=${encodeURIComponent(
+      JSON.stringify(traderData)
+    )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
+      selectedItem
+    )}&selectLeverage=${encodeURIComponent(
+      selectLeverage
+    )}&selectLock=${encodeURIComponent(selectLock)}`;
+    router.push(`/copytrading/receiptTrade${queryString}`);
+  };
+
+  const handleConfirmDisclaimer = async () => {
     setIsClicked(true);
-  
-    // Check if all required fields are filled
-    if (!selectedItem || !selectLeverage || !selectLock || !amount || value <= 0) {
+    if (!isFormValid()) {
       toast.error("Please fill all fields correctly.");
       setIsClicked(false);
       return;
     }
-  
+
+    setShowBlur(true);
+
     try {
-      // Perform the mutation to copy the trader
       const response = await copyTheTrader({
         variables: {
           data: {
@@ -135,64 +175,51 @@ const TraderSingle = () => {
           },
         },
       });
-<<<<<<< HEAD
-  
-      // Show success message
-      toast.success(response.data.authVerify.msg || "Successfully copied");
-=======
-      
 
->>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
-      setIsTraderCopied(true);
-  
-      // Build the query string for the receiptTrade page
-      const queryString = `?trader=${encodeURIComponent(
-        JSON.stringify(traderData)
-      )}&amount=${encodeURIComponent(amount)}&selectedItem=${encodeURIComponent(
-        selectedItem
-      )}&selectLeverage=${encodeURIComponent(
-        selectLeverage
-      )}&selectLock=${encodeURIComponent(selectLock)}`;
-<<<<<<< HEAD
-  
-      // Navigate to the receiptTrade page
-=======
-      setIsClicked(false);
-      const notify = () =>
-        toast.success(
-          response.data.copyTheTrader?.message ||
-            "Successfully copied, the trader"
-        );
-      notify();
->>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
-      router.push(`/copytrading/receiptTrade${queryString}`);
-    } catch (error) {
-<<<<<<< HEAD
-      // Show error message
-=======
-      console.log("Error: ", error);
-      console.log("Error -> : ", copyTheTraderError);
->>>>>>> d18e5a033ff45b3a3d746631484850e5da7cb290
-      toast.error(
-        copyTheTraderError?.message || "Insufficient balance. Please try again later"
+      // Show success toast
+      toast.success(
+        response.data.copyTheTrader?.message || "Successfully copied the trader"
       );
-      setIsClicked(false);
-    }
 
-    setLoading(false);
+      setIsTraderCopied(true);
+      setOpenSuccessModal(true);
+      setRedirectToReceiptTrade(true);
+    } catch (error) {
+      console.log("Error: ", error);
+      toast.error(
+        copyTheTraderError?.message ||
+          "Insufficient balance. Please try again later"
+      );
+      router.back();
+    } finally {
+      setIsClicked(false);
+      setLoading(false);
+    }
   };
-  
 
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
       <OurProTradersWrapper
         sx={{
           padding: "10px 25x",
-          // position: "relative",
           width: "100%",
           height: "auto",
         }}
       >
+        {showBlur && (
+          <Box
+            sx={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              backdropFilter: "blur(8px)",
+              zIndex: 1000,
+            }}
+          />
+        )}
         <Box
           sx={{
             display: "flex",
@@ -218,13 +245,6 @@ const TraderSingle = () => {
             <FlexRowItems>
               <CardProfile>
                 <RandomAvatar size={60} name={traderData.name!} />
-                {/* <Image
-                  src={traderData?.photo}
-                  height={100}
-                  width={100}
-                  alt="profile"
-                  loading="lazy"
-                /> */}
               </CardProfile>
               <FlexColumnItems sx={{ gap: "3px", ml: "10px" }}>
                 <FlexRowItems>
@@ -286,7 +306,7 @@ const TraderSingle = () => {
             >
               <FlexColumnItems sx={{ width: "100%" }}>
                 <label
-                  htmlFor="select-items"
+                  htmlFor="crypto-input"
                   style={{
                     fontSize: "12px",
                     padding: "3px",
@@ -296,16 +316,12 @@ const TraderSingle = () => {
                     fontWeight: "400",
                     fontFamily: "DM Sans",
                   }}
-                >
-                  {/* Select want to trade with */}
-                </label>
-                <select
-                  id="type-select"
+                ></label>
+                <input
+                  id="crypto-input"
+                  type="text"
                   value={type}
-                  onChange={(e) => {
-                    console.log("type: ", e.target.value);
-                    setType(e.target.value);
-                  }}
+                  readOnly
                   style={{
                     fontSize: "12px",
                     borderRadius: "4px",
@@ -318,36 +334,26 @@ const TraderSingle = () => {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "flex-start",
-                    appearance: "none",
-                    paddingRight: "30px",
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23575B66'%3E%3Cpath d='M6 8l4 4 4-4z'/%3E%3C/svg%3E")`, // Custom arrow icon
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "right 8px top 50%",
                     backgroundColor: "#1E1E24",
                     fontFamily: "DM Sans",
                   }}
-                >
-                  {/* <option>Select what to trade</option> */}
-                  <option value="crypto">Crypto</option>
-                </select>
+                />
               </FlexColumnItems>
             </FlexRowItems>
             <FlexRowItems
               sx={{
                 justifyContent: "space-between",
                 mt: "2rem",
-                alignItems: "center",
               }}
             >
               <GraphRate>
-                <GraphValues sx={{ padding: "0" }}>
+                <GraphValues>
                   <GraphValue sx={{ padding: "0" }}>Gain/Loss</GraphValue>
                 </GraphValues>
                 <Box
                   sx={{
                     fontWeight: 700,
                     fontSize: "16px",
-                    padding: "2px 3px",
                     color: "#28A470",
                     fontFamily: "DM Sans",
                   }}
@@ -369,16 +375,16 @@ const TraderSingle = () => {
                     Win Rate
                   </Box>{" "}
                 </CardValue>
-                <span
-                  style={{
+                <Box
+                  sx={{
                     fontWeight: 700,
-                    fontSize: "12px",
+                    fontSize: "16px",
                     color: "#28A470",
                     fontFamily: "DM Sans",
                   }}
                 >
                   {formattedNumber(traderData?.winPercentage)}%
-                </span>
+                </Box>
               </FlexColumnItems>
             </FlexRowItems>
 
@@ -486,6 +492,14 @@ const TraderSingle = () => {
                   <option
                     value="1"
                     className="coming-soon"
+                    // disabled={true}
+                    style={{ position: "relative" }}
+                  >
+                    1 minute
+                  </option>
+                  <option
+                    value="1"
+                    className="coming-soon"
                     disabled={true}
                     style={{ position: "relative" }}
                   >
@@ -511,101 +525,300 @@ const TraderSingle = () => {
                 </select>
               </FlexColumnItems>
               <FlexColumnItems>
-        <label
-          htmlFor="input-items"
-          style={{
-            fontSize: "12px",
-            padding: "3px",
-            color: "#575B66",
-            display: "flex",
-            lineHeight: "21px",
-            fontWeight: "400",
-            fontFamily: "DM Sans",
-          }}
-        >
-          Max. 300,000 USDT
-        </label>
-        <input
-          id="input-items"
-          type="text"
-          value={amount}
-          onChange={handleAmountChange}
-          placeholder="0.00"
-          style={{
-            fontSize: "12px",
-            borderRadius: "4px",
-            border: `2px solid ${getInputBorderColor()}`,
-            padding: "12px",
-            marginTop: "2px",
-            background: "#1E1E24",
-            color: "#585858",
-            lineHeight: "14px",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-start",
-            width: "100%",
-            fontFamily: "DM Sans",
-          }}
-        />
-      </FlexColumnItems>
+                <label
+                  htmlFor="input-items"
+                  style={{
+                    fontSize: "12px",
+                    padding: "3px",
+                    color: "#575B66",
+                    display: "flex",
+                    lineHeight: "21px",
+                    fontWeight: "400",
+                    fontFamily: "DM Sans",
+                  }}
+                >
+                  Min. 35 USD
+                </label>
+                <input
+                  id="input-items"
+                  type="text"
+                  value={amount}
+                  onChange={handleAmountChange}
+                  placeholder="0.00"
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "4px",
+                    border: `2px solid ${getInputBorderColor()}`,
+                    padding: "12px",
+                    marginTop: "2px",
+                    background: "#1E1E24",
+                    color: "#585858",
+                    lineHeight: "14px",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    width: "100%",
+                    fontFamily: "DM Sans",
+                  }}
+                />
+              </FlexColumnItems>
             </FlexRowItems>
-<<<<<<< HEAD
-            <Box sx={{ marginTop: "7rem" }}>
-              {isClicked ? (
-=======
-            <Box sx={{}}>
-              {loading ? (
->>>>>>> 98c30308542d894f8189a56510566e6afdcdfcc8
-                <BlueButton
-                  sx={{
-                    // position: "fixed",
-                    bottom: "calc(57px + 10px)",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    background: "#D6FC3E",
-                    color: "#000",
-                    fontFamily: "DM Sans",
-                    marginBottom: "3rem",
-                    maxWidth: "350px",
-                  }}
-                  onClick={handleCopyButtonClick}
-                  disabled={loading}
-                  // disabled={!amount || parseFloat(amount) <= 0}
-                >
-                  <span
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <CircularProgress sx={{ color: "#fff" }} />
-                    <b>Copying the trader .... </b>
-                  </span>
-                </BlueButton>
-              ) : (
-                <BlueButton
-                  sx={{
-                    // position: "fixed",
-                    bottom: "calc(57px + 10px)",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    background: "#D6FC3E",
-                    color: "#000",
-                    fontFamily: "DM Sans",
-                    marginBottom: "3rem",
-                    maxWidth: "350px",
-                  }}
-                  onClick={handleCopyButtonClick}
-                  // disabled={!amount || parseFloat(amount) <= 0}
-                >
-                  {isTraderCopied ? "Copied Trade" : "Copy Now"}
-                </BlueButton>
-              )}
+          </Box>
+          <Box
+            sx={{
+              margin: "1rem 0 3rem 0",
+              // position: "fixed",
+            }}
+          >
+            <Box sx={{ padding: "10px 0 10px 10px" }}>
+              <FlexColumnItems>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={copyTradingChecked}
+                      onChange={(e) => setCopyTradingChecked(e.target.checked)}
+                      sx={{
+                        "& .MuiSvgIcon-root": {
+                          fontSize: 20,
+                          color: "#D6FC3E",
+                        },
+                        "&.Mui-checked": {
+                          color: "primary.main",
+                        },
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography
+                      sx={{
+                        fontSize: "12px",
+                        color: "#575B66",
+                        fontFamily: "DM Sans",
+                      }}
+                    >
+                      I agree to the DollarsApp profit sharing of 10%
+                    </Typography>
+                  }
+                />
+
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={termsChecked}
+                      onChange={(e) => setTermsChecked(e.target.checked)}
+                      sx={{
+                        "& .MuiSvgIcon-root": {
+                          fontSize: 20,
+                          color: "#D6FC3E",
+                        },
+                        "&.Mui-checked": {
+                          color: "primary.main",
+                        },
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography
+                      sx={{
+                        fontSize: "12px",
+                        color: "#575B66",
+                        fontFamily: "DM Sans",
+                      }}
+                    >
+                      I have read and agree to the DollarsApp{" "}
+                      <Link href="/terms" passHref>
+                        <span
+                          style={{
+                            color: "#1E90FF",
+                            textDecoration: "underline",
+                          }}
+                        >
+                          Terms and Conditions
+                        </span>
+                      </Link>
+                    </Typography>
+                  }
+                />
+              </FlexColumnItems>
+            </Box>
+
+            <Box
+              sx={{
+                color: "#FFFFFF",
+                fontWeight: 700,
+                fontSize: "14px",
+                fontFamily: "DM Sans",
+              }}
+            >
+              <BlueButton
+                onClick={handleConfirmDisclaimer}
+                disabled={!isFormValid()}
+                sx={{
+                  width: "100%",
+                  marginTop: "20px",
+                  backgroundColor: "#D6FC3E",
+                  color: "#000",
+                  "&:disabled": {
+                    backgroundColor: "#D6FC3E",
+                    color: "gray",
+                  },
+                  "&:hover": {
+                    backgroundColor: "#1C86EE",
+                  },
+                  fontFamily: "DM Sans",
+                }}
+              >
+                Confirm
+              </BlueButton>
             </Box>
           </Box>
         </TraderSinglePermance>
+
+        {/* Success Modal */}
+        {openSuccessModal && (
+          <Box
+            sx={{
+              position: "fixed",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: "90%",
+              maxWidth: "500px",
+              padding: "20px",
+              backgroundColor: "#1E1E24",
+              borderRadius: "8px",
+              boxShadow: "0 4px 8px rgba(0, 0, 0, 0.3)",
+              zIndex: 1300,
+            }}
+          >
+            <Typography>Summary</Typography>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                marginTop: "2rem",
+                gap: "2rem",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Box>
+                  <GraphValues>
+                    <GraphValue>Amount Utilized</GraphValue>
+                  </GraphValues>
+                  <Typography
+                    sx={{
+                      color: "#28A470",
+                      fontWeight: 700,
+                      fontSize: "16px",
+                      padding: "2px 3px",
+                      fontFamily: "DM Sans",
+                    }}
+                  >
+                    $200
+                  </Typography>
+                </Box>
+                <Box>
+                  <GraphValues>
+                    <GraphValue>Profit Sharing</GraphValue>
+                  </GraphValues>
+                  <Typography
+                    sx={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      color: "#28A470",
+                      fontWeight: 700,
+                      fontSize: "16px",
+                      padding: "2px 3px",
+                      fontFamily: "DM Sans",
+                    }}
+                  >
+                    10%
+                  </Typography>
+                </Box>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Box>
+                  <GraphValues>
+                    <GraphValue>Lock Days</GraphValue>
+                  </GraphValues>
+                  <Typography
+                    sx={{
+                      color: "#28A470",
+                      fontWeight: 700,
+                      fontSize: "16px",
+                      padding: "2px 3px",
+                      fontFamily: "DM Sans",
+                    }}
+                  >
+                    14
+                  </Typography>
+                </Box>
+                <Box>
+                  <GraphValues>
+                    <GraphValue>Leverage</GraphValue>
+                  </GraphValues>
+                  <Typography
+                    sx={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      color: "#28A470",
+                      fontWeight: 700,
+                      fontSize: "16px",
+                      padding: "2px 3px",
+                      fontFamily: "DM Sans",
+                    }}
+                  >
+                    3x
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: "20px",
+                flexDirection: "column",
+              }}
+            >
+              <BlueButton
+                disabled={!isFormValid()}
+                sx={{
+                  width: "100%",
+                  marginTop: "20px",
+                  backgroundColor: "#D6FC3E",
+                  color: "#000",
+                  fontFamily: "DM Sans",
+                }}
+              >
+                Finish
+              </BlueButton>
+
+              <BlueButton
+                onClick={handleCloseSuccessModal}
+                sx={{
+                  width: "100%",
+                  marginTop: "20px",
+                  backgroundColor: "#1018280D",
+                  color: "#575B66",
+                  fontFamily: "DM Sans",
+                }}
+              >
+                Cancel
+              </BlueButton>
+            </Box>
+          </Box>
+        )}
       </OurProTradersWrapper>
     </DefaultLayout>
   );

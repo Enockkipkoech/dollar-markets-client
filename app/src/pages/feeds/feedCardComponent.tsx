@@ -14,20 +14,51 @@ interface Emoji {
 }
 
 const defaultEmojiList: Emoji[] = [
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44d/512.gif", alt: "👍", reactionType: "Like" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44e/512.gif", alt: "👎", reactionType: "Dislike" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif", alt: "😍", reactionType: "Love" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f604/512.gif", alt: "😄", reactionType: "Haha" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif", alt: "🥳", reactionType: "Wow" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f614/512.gif", alt: "😢", reactionType: "Sad" },
-  { src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f621/512.gif", alt: "😡", reactionType: "Angry" },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44d/512.gif",
+    alt: "👍",
+    reactionType: "Like",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f44e/512.gif",
+    alt: "👎",
+    reactionType: "Dislike",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif",
+    alt: "😍",
+    reactionType: "Love",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f604/512.gif",
+    alt: "😄",
+    reactionType: "Haha",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif",
+    alt: "🥳",
+    reactionType: "Wow",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f614/512.gif",
+    alt: "😢",
+    reactionType: "Sad",
+  },
+  {
+    src: "https://fonts.gstatic.com/s/e/notoemoji/latest/1f621/512.gif",
+    alt: "😡",
+    reactionType: "Angry",
+  },
 ];
 
 const FeedCardComponent = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [userReactions, setUserReactions] = useState<Record<number, Emoji[]>>({});
+  const [userReactions, setUserReactions] = useState<Record<number, Emoji[]>>(
+    {}
+  );
   const [emojiList, setEmojiList] = useState<Emoji[]>([]);
+  const [showLoader, setShowLoader] = useState(true);
   const router = useRouter();
 
   // Fetch all feeds data
@@ -53,6 +84,15 @@ const FeedCardComponent = () => {
     if (storedReactions) {
       setUserReactions(JSON.parse(storedReactions));
     }
+  }, []);
+
+  // Timeout to simulate loading
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowLoader(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleClose = () => setAnchorEl(null);
@@ -117,13 +157,15 @@ const FeedCardComponent = () => {
     }
   };
 
-  const handleCardClick = (feedId: string) => {
-    router.push(`/feeds/${feedId}`);
-  };
+  //To be uncommented once redirect URLs to medium are provided from backend
+
+  // const handleCardClick = (feedId: string) => {
+  //   router.push(`/feeds/${feedId}`);
+  // };
 
   return (
     <Box sx={{ display: "flex", gap: "2rem", flexDirection: "column" }}>
-      {loading
+      {loading || showLoader
         ? Array.from(new Array(3)).map((_, index) => (
             <Box
               key={index}
@@ -133,22 +175,44 @@ const FeedCardComponent = () => {
                 borderRadius: "10px",
               }}
             >
-              {/* Skeleton for Image */}
               <Skeleton
                 variant="rectangular"
-                sx={{ width: "100%", height: "250px", marginBottom: "1rem" }}
+                sx={{
+                  width: "100%",
+                  height: "150px",
+                  marginBottom: "1px",
+                  borderRadius: "10px",
+                }}
               />
 
-              {/* Skeleton for Owner Name */}
               <Skeleton
                 variant="text"
-                sx={{ fontSize: "1rem", width: "50%", marginBottom: "0.5rem" }}
+                sx={{
+                  fontSize: "1rem",
+                  width: "30%",
+                  marginBottom: "1px",
+                  height: "40px",
+                }}
               />
 
-              {/* Skeleton for Title */}
               <Skeleton
                 variant="text"
-                sx={{ fontSize: "14px", width: "80%", marginBottom: "1rem" }}
+                sx={{
+                  fontSize: "14px",
+                  width: "95%",
+                  marginBottom: "1px",
+                  height: "40px",
+                }}
+              />
+
+              <Skeleton
+                variant="text"
+                sx={{
+                  fontSize: "14px",
+                  width: "40%",
+                  marginBottom: "1px",
+                  height: "40px",
+                }}
               />
             </Box>
           ))
@@ -163,7 +227,7 @@ const FeedCardComponent = () => {
             >
               <Box
                 style={{ textDecoration: "none" }}
-                onClick={() => handleCardClick(card.id)}
+                // onClick={() => handleCardClick(card.id)}
               >
                 <Box
                   sx={{
@@ -226,7 +290,8 @@ const FeedCardComponent = () => {
                     onClick={(
                       event: React.MouseEvent<SVGSVGElement, MouseEvent>
                     ) => {
-                      const target = event.currentTarget as unknown as HTMLElement;
+                      const target =
+                        event.currentTarget as unknown as HTMLElement;
                       setSelectedIndex(index);
                       setAnchorEl(target);
                     }}
