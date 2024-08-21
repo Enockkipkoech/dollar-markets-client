@@ -212,7 +212,7 @@ const ProTraders = () => {
                   key={index}
                   sx={{
                     borderRadius: "10px",
-                    padding: "16px",
+                    padding: "10px 16px",
                     backgroundColor: "#1f1f1f",
                     marginBottom: "1rem",
                   }}
@@ -220,31 +220,57 @@ const ProTraders = () => {
                   <Box
                     sx={{
                       display: "flex",
-                      gap: "14px",
+                      gap: "10px",
                       width: "100%",
                       alignItems: "center",
                     }}
                   >
-                    <Skeleton variant="circular" width={70} height={60} />
+                    <Skeleton variant="circular" width={80} height={60} />
                     <Box
                       sx={{
                         display: "flex",
                         width: "100%",
-                        gap: "1rem",
                         justifyContent: "space-between",
                       }}
                     >
-                      <Skeleton variant="text" width="70px" height={50} />
-                      <Skeleton variant="text" width="100px" height={50} />
+                      <Box
+                        sx={{
+                          display: "flex",
+                          width: "100%",
+                          gap: "1px",
+                          justifyContent: "center",
+                          flexDirection: "column",
+                        }}
+                      >
+                        <Skeleton variant="text" width="70px" height={20} />
+                        <Skeleton variant="text" width="70px" height={15} />
+                      </Box>
+                      <Skeleton variant="text" width="200px" height={70} />
                     </Box>
                   </Box>
+                  <Box
+                    sx={{ display: "flex", justifyContent: "space-between" }}
+                  >
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                    <Skeleton
+                      variant="rectangular"
+                      width="30%"
+                      height={60}
+                      sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
+                    />
+                  </Box>
 
-                  <Skeleton
-                    variant="rectangular"
-                    width="100%"
-                    height={60}
-                    sx={{ borderRadius: "8px", margin: "1rem 0 10px 0" }}
-                  />
                   <Skeleton
                     variant="rectangular"
                     width="100%"
