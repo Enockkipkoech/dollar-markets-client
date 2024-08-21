@@ -93,6 +93,7 @@ const PushPayPage = () => {
     method: string;
     token?: string;
   }) => {
+    console.log("dhdhdhdhdhdhdhdh", opts);
     try {
       const { data } = await payPush({
         variables: {
@@ -106,7 +107,6 @@ const PushPayPage = () => {
           },
         },
       });
-
       if (data?.payPush) {
         console.log("data", data);
 
@@ -454,9 +454,9 @@ const PushPayPage = () => {
                     Token
                   </Typography>
                   <TextField
-                    placeholder="e.g 0712345678"
-                    value={receiverPhone}
-                    onChange={(e) => setReceiverPhone(e.target.value)}
+                    placeholder="BTC"
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
                     disabled
                     sx={{
                       width: "100%",
