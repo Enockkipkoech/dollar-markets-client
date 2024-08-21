@@ -45,6 +45,7 @@ export const GuidesCard = styled(Box)(() => ({
   alignItems: 'center',
   flexDirection: 'column',
   gap: '10px',
+  cursor: 'pointer',
   // border:"1px solid red"
   '.title': {
     color: '#F9FAFB',
