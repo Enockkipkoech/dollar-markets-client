@@ -35,6 +35,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import { useAuth } from "@/context/AuthProvider";
 import withAuth from "@/wraps/withAuth";
+import { AdsClick } from "@mui/icons-material";
 
 const BtnStyles = {
   ":hover": { background: "#0063F5" },
@@ -273,6 +274,15 @@ const Topup = () => {
     }
   }, [transactionData, isCompleted]);
 
+  useEffect(() => {
+    if (selectedPaymentMethod) {
+      const targetElement = document.getElementById("scroll-target");
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [selectedPaymentMethod]);
+
   return (
     <DefaultLayout>
       {!orderCreated && (
@@ -421,6 +431,36 @@ const Topup = () => {
               <TermsContainer>
                 <TermsHeader>TERMS</TermsHeader>
                 <ul>
+                  <li>
+                    <b>Review Trade Terms</b> Read the seller&apos;s trade terms
+                    carefully. Accept only the payment methods specified in the
+                    options provided.
+                  </li>
+                  <br />
+                  <li>
+                    <b>No Hidden Fees</b> Extra fees are prohibited. The price
+                    listed is final and does not contain any hidden costs.
+                  </li>
+                  <br />
+                  <li>
+                    <b>Secure Transactions</b> Always release the cryptocurrency
+                    once the buyer&apos;s payment is verified in the
+                    seller&apos;s bank account. Beware of fraudsters.
+                  </li>
+                  <br />
+                  <li>
+                    <b>Authorized Transactions</b> DollarsApp agents will not
+                    perform transactions ahead of time, off the app or through
+                    third parties. Beware of scammers.
+                  </li>
+                  <br />
+                  <li>
+                    <b>Liability:</b> DollarsApp will not be held responsible
+                    for transactions conducted outside its app.
+                  </li>
+                </ul>
+                <TermsHeader>SELLER TRADE TERMS</TermsHeader>
+                <ul>
                   <li>{SingleAd?.ad?.terms}</li>
                 </ul>
                 {decoded?.id ? (
@@ -438,6 +478,7 @@ const Topup = () => {
                     }}
                     onClick={() => handleCreateTx()}
                     disabled={Number(depositAmount) <= 0}
+                    id="scroll-target"
                   >
                     {isLoading ? (
                       <CircularProgress
@@ -451,7 +492,11 @@ const Topup = () => {
                     )}
                   </BlueButton>
                 ) : (
-                  <BlueButton sx={BtnStyles} onClick={toggleOtpDrawer(true)}>
+                  <BlueButton
+                    id="scroll-target"
+                    sx={BtnStyles}
+                    onClick={toggleOtpDrawer(true)}
+                  >
                     Login to proceed
                   </BlueButton>
                 )}
@@ -531,7 +576,14 @@ const TermsHeader = styled(Typography)(({ theme }) => ({
 const TermsContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
+  paddingBottom: "40px",
+  b: {
+    display: "inline-block",
+    width: "100%",
+  },
   ul: {
+    listStyleType: "none",
+    paddingLeft: 0,
     fontFamily: "Inter",
     fontWeight: "300",
     fontSize: "12px",
