@@ -160,18 +160,18 @@ const Guides = () => {
     },
     {
       icon: "/guides/profile.svg",
-      link: "https://docs.google.com/document/d/1JkLlhkpDX31xNCbh45m21JlMRSfHxibE0apzSe4radU/edit?usp=sharing",
+      link: "https://medium.com/@dollars_App/how-to-earn-dollars-online-translation-guide-c3d0dc81f01c",
       title: "Translation",
     },
     {
       icon: "/guides/podcast.svg",
-      link: "https://docs.google.com/document/d/1ZVR_5SdYj55axSqt5mWQ_AXLaDE2-8ZGHtMV-AntzvI/edit?usp=sharing",
+      link: "https://medium.com/@dollars_App/earn-dollars-online-with-youtube-podcasts-7bcd5bde5cbf",
       title: "Podcast",
     },
     {
       icon: "/guides/writing.svg",
-      link: "https://docs.google.com/document/d/1t6aZ4pHl0tI70LF5T6dGAi9lGLfokdPC3GIlU2Biv8g/edit?usp=sharing",
-      title: "Online Writing",
+      link: "https://medium.com/@dollars_App/earn-dollars-with-online-academic-tutoring-64f10eed497a",
+      title: "Online Tutoring",
     },
   ];
 

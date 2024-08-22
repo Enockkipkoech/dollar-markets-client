@@ -3,15 +3,12 @@ import { Box, Button, keyframes, styled } from "@mui/material";
 const pulse = keyframes`
   0% {
     transform: scale(1);
-    box-shadow: #D6FC3E 0px 0px 10px;
   }
   50% {
     transform: scale(1.1);
-    box-shadow: #D6FC3E 0px 0px 15px;
   }
   100% {
     transform: scale(1);
-    box-shadow: #D6FC3E 0px 0px 10px;
   }
 `;
 

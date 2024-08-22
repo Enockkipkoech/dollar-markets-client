@@ -7,22 +7,12 @@ import {
   useState,
   ReactElement,
   ReactNode,
-  useContext,
 } from "react";
 import {
-  InstalledWrapperContext,
   useInstallWrapper,
 } from "@/components/hooks/useInstallWrapper";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
-import {
-  ApolloProvider,
-  ApolloClient,
-  InMemoryCache,
-  HttpLink,
-  ApolloLink,
-} from "@apollo/client";
-import Cookies from "js-cookie";
 import { Toaster } from "react-hot-toast";
 // import NoSSR from "react-no-ssr";
 import { Box } from "@mui/material";

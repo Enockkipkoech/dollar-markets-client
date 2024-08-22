@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
+  ClassCard,
   CoinsCard,
   CopyCard,
   CryptoCard,
@@ -40,13 +41,13 @@ interface revCardDataProps {
 }
 const cards = [
   {
-    imageUrl: "/SolanaLong.png",
-    text: "I just opened a trade! Solana is likely to pump after ETF announcement. Wanna copy me? #SolanaETF #LongSol",
-    name: "Sikolia",
-    username: "sikolia",
+    imageUrl: "/dollarApp.svg",
+    text: "We are launching a platform to help share insights, ideas and strategies of making money on and off Dollars App. Coming Soon. Stay tune #Dollars #WealthCreation",
+    name: "DollarsApp",
+    username: "dollarsapp",
     time: "2m",
     verifyImageUrl: "/Verify.svg",
-    chart: "/profilePic.png",
+    chart: "/dollarLg.svg",
   },
 ];
 
@@ -295,13 +296,13 @@ const MoneyCards = () => {
         <MoneyBoxCards>
           <MoneyBox onClick={handleCopyTradingClick}>
             <IconWrapper>
-              <Image src="/Copy.svg" height={24} width={24} alt="" />
+              <Image src="/Copy.svg" height={30} width={30} alt="" />
             </IconWrapper>
             <TextWrapper>Copy Trading</TextWrapper>
           </MoneyBox>
           <MoneyBox>
             <IconWrapper>
-              <Image src="/Save.svg" height={24} width={24} alt="" />
+              <Image src="/Save.svg" height={30} width={30} alt="" />
             </IconWrapper>
             <TextWrapper>
               <span
@@ -322,13 +323,13 @@ const MoneyCards = () => {
           </MoneyBox>
           <MoneyBox onClick={() => router.push("/instant-pay")}>
             <IconWrapper>
-              <Image src="/IP2P.svg" height={24} width={24} alt="" />
+              <Image src="/IP2P.svg" height={30} width={30} alt="" />
             </IconWrapper>
             <TextWrapper>IP2P</TextWrapper>
           </MoneyBox>
           <MoneyBox>
             <IconWrapper>
-              <Image src="/Wallet.svg" height={24} width={24} alt="" />
+              <Image src="/Wallet.svg" height={30} width={30} alt="" />
             </IconWrapper>
             <TextWrapper>
               <span
@@ -455,10 +456,18 @@ const MoneyCards = () => {
         <TraderNews cards={cards} />
         <CryptoCard sx={{ marginY: 3 }}>
           <span className="title">
-            Crypto Signals Super Flash Sale! 50% Off
+            User Induction <br /> Hangout
           </span>
-          <CountdownTimer initialTime={36000} />
+          <CountdownTimer />
         </CryptoCard>
+        <ClassCard sx={{ marginBottom: 3 }}>
+          <span className="title">
+            Copy Trading <br /> Masterclass Sale
+          </span>
+          <Typography sx={{ fontFamily: "DM Sans" }}>
+            Nairobi Street Kitchen
+          </Typography>
+        </ClassCard>
         {/* <ReturnsCard>
           <span className="saving">Saving made Easy</span>
           <span className="earn">Earn in Dollars. Save in Dollars.</span>
