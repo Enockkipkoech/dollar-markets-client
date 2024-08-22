@@ -84,7 +84,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                About Dollar App
+                About Dollars App
               </h1>
               <br />
               <span
@@ -95,7 +95,7 @@ const About = () => {
                   color: "#8E8E92",
                 }}
               >
-                Dollar Appwas founded in Nairobi, Kenya, in February 2023 by a
+                Dollars App was founded in Nairobi, Kenya, in February 2023 by a
                 group of passionate financial experts and tech innovators.
                 Today, we stand proud as a leading currency marketplace, trusted
                 by clients across East Africa and beyond.
@@ -183,7 +183,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                The Solution: Dollar App
+                The Solution: Dollars App
               </h1>
               <span
                 style={{
