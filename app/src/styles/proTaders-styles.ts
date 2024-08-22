@@ -114,8 +114,6 @@ export const RateCard = styled(Box)(() => ({
 export const GraphRate = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
-  gap: "8px",
-  alignItems: "flex-end"
 }));
 
 export const GraphData = styled(Box)(() => ({
@@ -129,8 +127,8 @@ export const GraphValues = styled(Box)(() => ({
   fontWeight: 400,
   gap: "5px",
   padding: "2px 0",
-  justifyContent: "center",
-  alignItems: "center",
+  // justifyContent: "center",
+  // alignItems: "center",
 }));
 
 export const GraphValue = styled(Box)(() => ({

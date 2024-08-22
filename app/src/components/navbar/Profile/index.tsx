@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
-  Avatar,
   Box,
   Button,
   CircularProgress,
