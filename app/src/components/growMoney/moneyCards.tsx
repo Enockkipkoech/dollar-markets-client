@@ -18,7 +18,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import DefaultLayout from "../layouts";
 import GiftCard from "./giftCardComponent";
-import { Box, Button, Modal, Typography } from "@mui/material";
+import { Box, Button, keyframes, Modal, Typography } from "@mui/material";
 import TraderNews from "../sapp/TraderNews";
 import { Container, FlexRow } from "../mmcCard/CommonCard";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
@@ -114,6 +114,18 @@ const revCardData: revCardDataProps[] = [
     rateCount: 33,
   },
 ];
+
+const pulse = keyframes`
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+`;
 
 const CopyTradingModal = ({ open, onClose }) => {
   const router = useRouter();
@@ -285,7 +297,7 @@ const MoneyCards = () => {
             justifyContent: "space-between",
             margin: "1rem 0",
             borderRadius: "10px",
-            background: "#18181C"
+            background: "#18181C",
           }}
         >
           <Box sx={{ fontFamily: "DM Sans", fontSize: "22px" }}>
@@ -484,31 +496,52 @@ const MoneyCards = () => {
           </span>
           <CountdownTimer />
         </CryptoCard>
-        <ClassCard sx={{ marginBottom: 3 }}>
+        <ReturnsCard>
+          <span className="saving">Saving made Easy</span>
+          <span className="earn">Earn in Dollars. Save in Dollars.</span>
+          <Box sx={{ paddingTop: "1rem" }}>
+            <span className="return">Weekly High Returns</span>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <span className="dollar">$1,328.87</span>
+              <span className="change">
+                <ArrowDropUpIcon /> +1.36%
+              </span>
+            </Box>
+          </Box>
+        </ReturnsCard>
+        <ClassCard sx={{ marginY: 3 }}>
           <span className="title">
             Copy Trading <br /> Masterclass Sale
           </span>
           <Typography sx={{ fontFamily: "DM Sans" }}>
             Nairobi Street Kitchen
           </Typography>
-        </ClassCard>
-        {/* <ReturnsCard>
-          <span className="saving">Saving made Easy</span>
-          <span className="earn">Earn in Dollars. Save in Dollars.</span>
-          <span className="return">Weekly High Returns</span>
           <Box
             sx={{
+              fontSize: "12px",
+              background: "#D6FC3E",
+              borderRadius: "14px",
+              color: "#000",
+              maxWidth: "110px",
+              fontWeight: 400,
+              padding: "6px 0",
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
+              justifyContent: "center",
+              animation: `${pulse} 1.5s ease infinite`,
+              margin: "1rem 0 0 7px",
             }}
           >
-            <span className="dollar">$1,328.87</span>
-            <span className="change">
-              <ArrowDropUpIcon /> +1.36%
-            </span>
-          </Box>
-        </ReturnsCard> */}
+            Coming soon
+          </Box>{" "}
+        </ClassCard>
+
         {/* <CopyCard sx={{ marginY: 3 }}>
           <span className="title">Copy Trading MasterclassSale</span>
           <span className="nairobi">Nairobi Street Kitchen</span>
