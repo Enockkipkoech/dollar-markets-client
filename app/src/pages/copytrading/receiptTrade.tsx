@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import OptOutModal from "@/components/modals/optOutModal";
 import { useAuth } from "@/context/AuthProvider";
-import { WALLET_BALANCE } from "@/queries/payment";
 import { RedButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import {
@@ -23,6 +22,7 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import withAuth from "@/wraps/withAuth";
+import { CRYPTO_WALLET } from "@/queries/explore";
 // import TextLoop from "react-text-loop";
 
 const ReceiptTrade = () => {
@@ -30,6 +30,7 @@ const ReceiptTrade = () => {
   const [selectLeverage, setLeverage] = useState("");
   const [showRedButton, setShowRedButton] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
+  const [balance, setBalance] = useState(0);
 
   const items = ["First item", "Second item"];
 
@@ -37,6 +38,8 @@ const ReceiptTrade = () => {
 
   const router = useRouter();
   const { trader, selectedItem, selectLock, amount } = router.query;
+
+  console.log("locktime", selectLock);
 
   const traderData = trader ? JSON.parse(trader as string) : null;
 
@@ -48,11 +51,20 @@ const ReceiptTrade = () => {
     typeof selectLock === "string" ? parseInt(selectLock) : 0;
   const lockPeriodInSeconds = lockPeriodInDays * 24 * 60 * 60;
 
-  const {
-    error: walletBalanceError,
-    data: walletBalance,
-    refetch: refetchWalletBalance,
-  } = useQuery(WALLET_BALANCE);
+  const { data: wallet } = useQuery(CRYPTO_WALLET);
+
+  useEffect(() => {
+    let balance = 0;
+    if (wallet) {
+      wallet.myCryptoWallet.forEach((item: any) => {
+        balance += Number(item.amountInUsd);
+      });
+
+      const truncatedBalance = Number(balance.toFixed(2));
+
+      setBalance(truncatedBalance);
+    }
+  }, [wallet]);
 
   const handleLeverageChange = (event) => {
     setLeverage(event.target.value);
@@ -85,7 +97,7 @@ const ReceiptTrade = () => {
 
       return () => clearInterval(timer);
     } else {
-      setShowRedButton(false); // Initially hide the button if there's no countdown
+      setShowRedButton(false);
     }
   }, [lockPeriodInSeconds]);
   const formatTime = (seconds) => {
@@ -108,7 +120,7 @@ const ReceiptTrade = () => {
   };
 
   const calculateAvailableBalance = () => {
-    const aum = walletBalance?.fiatWallet?.balance || 0;
+    const aum = balance || 0;
     const utilizedAmount = typeof amount === "string" ? parseFloat(amount) : 0;
     return aum - utilizedAmount;
   };
@@ -125,21 +137,28 @@ const ReceiptTrade = () => {
         <ProTraderCard>
           <Box
             className="trader"
-            sx={{ minHeight: "32px", padding: "0 10px 8px 10px !important" }}
+            sx={{
+              minHeight: "32px",
+              padding: "0 10px 8px 10px !important",
+            }}
           >
-            <FlexRowItems>
-              <CardProfile>
+            <FlexRowItems sx={{ display: "flex", gap: "10px" }}>
+              <CardProfile sx={{}}>
                 <Image
                   src="/profilePic.png"
-                  height={100}
-                  width={100}
+                  height={200}
+                  width={200}
                   alt="profile"
                   loading="lazy"
                 />
               </CardProfile>
-              <FlexColumnItems sx={{ gap: "5px", ml: "10px" }}>
+              <FlexColumnItems>
                 <FlexRowItems>
-                  <ProSubTitle>{user?.username || "Max"}</ProSubTitle>
+                  <ProSubTitle
+                    sx={{ textTransform: "capitalize", paddingTop: "5px" }}
+                  >
+                    {user?.username}
+                  </ProSubTitle>
                 </FlexRowItems>
               </FlexColumnItems>
             </FlexRowItems>
@@ -163,7 +182,7 @@ const ReceiptTrade = () => {
                   fontFamily: "DM Sans",
                 }}
               >
-                {walletBalance?.fiatWallet?.balance || 0.0} USD
+                {balance || 0.0} USD
               </Box>
             </FlexRowItems>
           </Box>
@@ -337,7 +356,7 @@ const ReceiptTrade = () => {
                       color: "#28A470",
                     }}
                   >
-                    {calculateAvailableBalance()} USD
+                   {calculateAvailableBalance()} USD
                   </span>
                 </FlexColumnItems>
 

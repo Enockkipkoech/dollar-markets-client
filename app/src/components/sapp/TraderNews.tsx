@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BtnJoin,
   SquadTitle,
@@ -11,15 +11,14 @@ import Image from "next/image";
 import { Box, Popover, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 import AddReactionIcon from "@mui/icons-material/AddReaction";
-import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
+import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
+import BookmarkIcon from "@mui/icons-material/Bookmark";
 import {
   CustomDialog,
   CustomDialogActions,
   CustomDialogContent,
   CustomDialogTitle,
-  SelectedEmoji,
   StatsCard,
-  TypeNum,
 } from "@/styles/sapp-styles/miniApp-styles";
 import {
   TwitterShareButton,
@@ -33,13 +32,11 @@ import AddIcon from "@mui/icons-material/Add";
 // import { Emoji, EmojiStyle } from 'emoji-picker-react';
 // import "react-emoji-picker/dist/index.css";
 import XIcon from "@mui/icons-material/X";
-
 interface Emoji {
   src: any;
   alt: string;
   count: number;
 }
-
 interface CardContent {
   imageUrl?: string;
   videoUrl?: string;
@@ -97,7 +94,6 @@ const emojiList = [
 ];
 
 const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedEmojis, setSelectedEmojis] = useState<Emoji[][]>(
     cards.map(() => [])
@@ -106,8 +102,17 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
   const twitterInviteUrl = "https://twitter.com/messages/compose?recipient_id="; // Replace with the actual Twitter invite URL
   const [openShareDialog, setOpenShareDialog] = useState(false);
   const [followed, setFollowed] = useState<boolean[]>(cards.map(() => false));
+  const [userReactions, setUserReactions] = useState<Record<number, Emoji[]>>(
+    {}
+  );
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isBookmarked, setIsBookmarked] = useState(false);
 
   const router = useRouter();
+
+  const handleClick = () => {
+    setIsBookmarked(!isBookmarked);
+  };
 
   const toggleFollow = (index: number) => {
     setFollowed((prevFollowed) => {
@@ -125,30 +130,51 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
     handleClose();
   };
 
-  const handleEmojiSelect = (emoji: Emoji) => {
-    if (selectedIndex === null) return;
+  useEffect(() => {
+    const storedReactions = localStorage.getItem("userReactions");
+    if (storedReactions) {
+      setUserReactions(JSON.parse(storedReactions));
+    }
+  }, []);
 
-    setSelectedEmojis((prevSelectedEmojis) => {
-      const cardEmojis = prevSelectedEmojis[selectedIndex];
-      const existingEmojiIndex = cardEmojis.findIndex(
-        (item) => item.alt === emoji.alt
-      );
+  const handleEmojiSelect = async (emoji: Emoji) => {
+    const currentReactions = userReactions[selectedIndex || 0] || [];
+    const alreadyReacted = currentReactions.some(
+      (reaction) => reaction.src === emoji.src
+    );
 
-      if (existingEmojiIndex !== -1) {
-        const updatedEmojis = [...cardEmojis];
-        updatedEmojis[existingEmojiIndex].count++;
-        return prevSelectedEmojis.map((emojis, index) =>
-          index === selectedIndex ? updatedEmojis : emojis
+    try {
+      if (alreadyReacted) {
+        const updatedReactions = currentReactions.filter(
+          (reaction) => reaction.src !== emoji.src
         );
+
+        setUserReactions((prevReactions) => {
+          const newReactions = {
+            ...prevReactions,
+            [selectedIndex || 0]: updatedReactions,
+          };
+          localStorage.setItem("userReactions", JSON.stringify(newReactions));
+          return newReactions;
+        });
       } else {
-        const updatedEmojis = [...cardEmojis, { ...emoji, count: 1 }];
-        return prevSelectedEmojis.map((emojis, index) =>
-          index === selectedIndex ? updatedEmojis : emojis
-        );
-      }
-    });
+        // Add the emoji to the current reactions
+        const updatedReactions = [...currentReactions, emoji];
 
-    setAnchorEl(null);
+        setUserReactions((prevReactions) => {
+          const newReactions = {
+            ...prevReactions,
+            [selectedIndex || 0]: updatedReactions,
+          };
+          localStorage.setItem("userReactions", JSON.stringify(newReactions));
+          return newReactions;
+        });
+      }
+
+      handleClose();
+    } catch (error) {
+      console.error("Error reacting to feed:", error);
+    }
   };
 
   const handleRemoveEmoji = (cardIndex: number, emojiIndex: number) => {
@@ -356,43 +382,61 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                       alignItems: "center",
                     }}
                   >
-                    <AddReactionIcon
-                      sx={{ height: 19, width: 20, cursor: "pointer" }}
-                      onClick={(
-                        event: React.MouseEvent<SVGSVGElement, MouseEvent>
-                      ) => {
-                        const target: HTMLElement =
-                          event.currentTarget as unknown as HTMLElement;
-                        setSelectedIndex(index);
-                        setAnchorEl(target);
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        backgroundColor: "#212126",
+                        borderRadius: "20px",
+                        padding: "5px",
                       }}
-                    />
-                  </Box>
-                  <SelectedEmoji>
-                    {selectedEmojis[index].map((emoji, idx) => (
-                      <Box
-                        key={idx}
+                    >
+                      <AddReactionIcon
                         sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "4px",
+                          height: 23,
+                          width: 24,
                           cursor: "pointer",
+                          background: "#212126",
+                          borderRadius: "50%",
                           padding: "3px",
                         }}
-                        onClick={() => handleRemoveEmoji(index, idx)}
-                      >
-                        <img
-                          src={emoji.src}
-                          height={16}
-                          width={16}
-                          alt={emoji.alt}
-                          style={{ borderRadius: "50%" }}
-                        />
-                        <TypeNum>{emoji.count}</TypeNum>
-                      </Box>
-                    ))}
-                  </SelectedEmoji>
-                  <Box
+                        onClick={(
+                          event: React.MouseEvent<SVGSVGElement, MouseEvent>
+                        ) => {
+                          const target =
+                            event.currentTarget as unknown as HTMLElement;
+                          setSelectedIndex(index);
+                          setAnchorEl(target);
+                        }}
+                      />
+                      {userReactions[index]?.length > 0 && (
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            ml: 1,
+                            gap: "5px",
+                          }}
+                        >
+                          {userReactions[index].map((reaction, idx) => (
+                            <Image
+                              key={idx}
+                              src={reaction.src}
+                              alt={reaction.alt}
+                              width={22}
+                              height={22}
+                              style={{
+                                background: "#212126",
+                                padding: "3px",
+                                borderRadius: "50%",
+                              }}
+                            />
+                          ))}
+                        </Box>
+                      )}
+                    </Box>
+                  </Box>
+                  {/* <Box
                     sx={{
                       display: "flex",
                       justifyContent: "center",
@@ -416,7 +460,7 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                   >
                     <Image src="/ShareIcon.svg" height={17} width={17} alt="" />
                     <TypeNum>3</TypeNum>
-                  </Box>
+                  </Box> */}
 
                   <CustomDialog
                     open={openShareDialog}
@@ -468,9 +512,17 @@ const TraderNews: React.FC<TraderNewsProps> = ({ title, cards }) => {
                   sx={{
                     display: "flex",
                     alignItems: "center",
+                    padding: "8px",
+                    borderRadius: "8px",
+                    cursor: "pointer",
                   }}
+                  onClick={handleClick}
                 >
-                  <Image src="/Notify.svg" height={20} width={20} alt="" />
+                  {isBookmarked ? (
+                    <BookmarkIcon sx={{ color: "#D6FC3E" }} />
+                  ) : (
+                    <BookmarkBorderIcon sx={{ color: "#9397A0" }} />
+                  )}
                 </Box>
               </Box>
             </Box>
