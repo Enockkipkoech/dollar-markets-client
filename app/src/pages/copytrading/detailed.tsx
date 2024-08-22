@@ -1,23 +1,7 @@
 import React, { useEffect, useState } from "react";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { TraderData } from "@/components/sapp/TradersData";
-import {
-  TraderCard,
-  TraderCards,
-  TraderHeader,
-  TraderInfo,
-  TraderTitle,
-} from "@/styles/sapp-styles/traderHeader-styles";
-import { Box, Collapse, IconButton, Typography } from "@mui/material";
-import Image from "next/image";
+import { Box, Collapse, IconButton, Skeleton, Typography } from "@mui/material";
 import { ExpandMore, ExpandLess } from "@mui/icons-material";
-import {
-  CompBtn,
-  CompeCard,
-  CompSub,
-  CompTitle,
-} from "@/styles/sapp-styles/miniApp-styles";
 import withAuth from "@/wraps/withAuth";
 
 const faqData = [
@@ -60,6 +44,7 @@ const faqData = [
 
 const Detailed = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -118,6 +103,14 @@ const Detailed = () => {
     },
   ];
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   const nextSlide = () => {
     setCurrentSlide((prevSlide) =>
       prevSlide === traderData.length - 1 ? 0 : prevSlide + 1
@@ -155,6 +148,7 @@ const Detailed = () => {
     }, 4500);
     return () => clearInterval(interval);
   }, []);
+
   return (
     <Box>
       {/* <TraderHeader>
@@ -383,53 +377,97 @@ const Detailed = () => {
         >
           FAQs
         </Typography>
-        {faqData.map((faq, index) => (
-          <Box key={index} mb={2}>
-            <Box
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
-              border={1}
-              borderColor="grey.300"
-              borderRadius="8px"
-              onClick={() => handleToggle(index)}
-              style={{
-                cursor: "pointer",
-                border: "none",
-                gap: "2rem",
-                background: "#18181C",
-                padding: "12px 10px",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans",
-                  color: "#575B66",
-                  fontWeight: 500,
-                  fontSize: "12px",
-                }}
-              >
-                {faq.question}
-              </Typography>
-              <IconButton edge="end">
-                {openIndex === index ? <ExpandLess /> : <ExpandMore />}
-              </IconButton>
-            </Box>
-            <Collapse in={openIndex === index}>
-              <Box borderTop={0} borderRadius="8px">
-                <Typography
+
+        {loading
+          ? Array.from(new Array(faqData.length)).map((_, index) => (
+              <Box key={index} mb={2}>
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  borderRadius="8px"
                   sx={{
-                    fontFamily: "DM Sans",
-                    fontSize: "14px",
-                    padding: "10px 15px",
+                    cursor: "pointer",
+                    background: "#18181C",
+                    padding: "12px 10px",
                   }}
                 >
-                  {faq.answer}
-                </Typography>
+                  <Skeleton
+                    variant="text"
+                    width="80%"
+                    sx={{
+                      fontFamily: "DM Sans",
+                      backgroundColor: "#28282B",
+                      height: "50px"
+                    }}
+                  />
+                  <Skeleton
+                    variant="circular"
+                    width={24}
+                    height={24}
+                    sx={{
+                      backgroundColor: "#28282B",
+                    }}
+                  />
+                </Box>
+                <Collapse in={false}>
+                  <Box borderRadius="8px">
+                    <Skeleton
+                      variant="text"
+                      sx={{
+                        fontFamily: "DM Sans",
+                        fontSize: "14px",
+                        padding: "10px 15px",
+                        backgroundColor: "#28282B",
+                      }}
+                    />
+                  </Box>
+                </Collapse>
               </Box>
-            </Collapse>
-          </Box>
-        ))}
+            ))
+          : faqData.map((faq, index) => (
+              <Box key={index} mb={2}>
+                <Box
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  borderRadius="8px"
+                  onClick={() => handleToggle(index)}
+                  sx={{
+                    cursor: "pointer",
+                    background: "#18181C",
+                    padding: "12px 10px",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: "DM Sans",
+                      color: "#575B66",
+                      fontWeight: 500,
+                      fontSize: "12px",
+                    }}
+                  >
+                    {faq.question}
+                  </Typography>
+                  <IconButton edge="end">
+                    {openIndex === index ? <ExpandLess /> : <ExpandMore />}
+                  </IconButton>
+                </Box>
+                <Collapse in={openIndex === index}>
+                  <Box borderRadius="8px">
+                    <Typography
+                      sx={{
+                        fontFamily: "DM Sans",
+                        fontSize: "14px",
+                        padding: "10px 15px",
+                      }}
+                    >
+                      {faq.answer}
+                    </Typography>
+                  </Box>
+                </Collapse>
+              </Box>
+            ))}
       </Box>
       {/* <Box sx={{ marginBottom: "2rem" }}>
         <CompeCard sx={{ padding: "30px 20px" }}>
