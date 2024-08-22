@@ -46,10 +46,10 @@ const Footer = forwardRef((props, ref) => {
           </Link>
         </FooterGrid>
         <FooterGrid>
-          <Link href="https://api.whatsapp.com/send?phone=254103828407">
+          <Link href="mailto:dollarapp99@gmail.com">
           <h2>Support</h2>
           </Link>
-          <Link href="https://api.whatsapp.com/send?phone=254103828407">
+          <Link href="mailto:dollarapp99@gmail.com">
           <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
