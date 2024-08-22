@@ -37,7 +37,6 @@ import { RandomAvatar } from "react-random-avatars";
 import { formattedNumber } from "@/utils";
 import withAuth from "@/wraps/withAuth";
 import { LoadingContext } from "@/context/LoadingProvider";
-import Link from "next/link";
 
 const TraderSingle = () => {
   const [amount, setAmount] = useState("");
@@ -54,6 +53,7 @@ const TraderSingle = () => {
   const [copyTradingChecked, setCopyTradingChecked] = useState(false);
   const [showBlur, setShowBlur] = useState(false);
   const [redirectToReceiptTrade, setRedirectToReceiptTrade] = useState(false);
+  const [openTermsModal, setOpenTermsModal] = useState(false);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -625,21 +625,80 @@ const TraderSingle = () => {
                         fontFamily: "DM Sans",
                       }}
                     >
-                      I have read and agree to the DollarsApp{" "}
-                      <Link href="/terms" passHref>
-                        <span
-                          style={{
-                            color: "#1E90FF",
-                            textDecoration: "underline",
-                          }}
-                        >
-                          Terms and Conditions
-                        </span>
-                      </Link>
+                      I have read and agree to the DollarsApp &nbsp;
+                      <span
+                        onClick={() => setOpenTermsModal(true)}
+                        style={{
+                          color: "#1E90FF",
+                          fontSize: "12px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Terms and Conditions
+                      </span>
                     </Typography>
                   }
                 />
               </FlexColumnItems>
+              <Dialog
+                open={openTermsModal}
+                onClose={() => setOpenTermsModal(false)}
+              >
+                <DialogTitle sx={{ fontFamily: "DM Sans", fontWeight: 900 }}>
+                  Copy Trading Terms of Use
+                </DialogTitle>
+                <DialogContent>
+                  <Typography
+                    sx={{ fontFamily: "DM Sans", paddingBottom: "1rem" }}
+                  >
+                    Investing in copy trading is highly risky and can result in
+                    significant profits or losses. Please be aware that in the
+                    event of extreme market volatility, there is a possibility
+                    that all the margin balance in your copy trading wallet
+                    could be liquidated.
+                  </Typography>
+                  <Typography
+                    sx={{ fontFamily: "DM Sans", paddingBottom: "1rem" }}
+                  >
+                    Please note the following:
+                  </Typography>
+                  <Box sx={{ padding: "10px 0 0 1rem" }}>
+                    <ol
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "1rem",
+                        fontFamily: "DM Sans",
+                      }}
+                    >
+                      <li>
+                        Once a portfolio is created, assets will be
+                        automatically transferred from your DollarsApp copy
+                        trading account to your Lead Trader's account.
+                      </li>
+                      <li>
+                        Assets cannot be transferred at any time while the
+                        portfolio is active. Once the portfolio has ended, the
+                        remaining assets will automatically return to your
+                        DollarsApp copy trading account.
+                      </li>
+                    </ol>
+                  </Box>
+                </DialogContent>
+                <DialogActions>
+                  <Button
+                    onClick={() => setOpenTermsModal(false)}
+                    sx={{
+                      fontFamily: "DM Sans",
+                      borderRadius: "14px",
+                      background: "#D6FC3E",
+                      color: "#000",
+                    }}
+                  >
+                    Close
+                  </Button>
+                </DialogActions>
+              </Dialog>
             </Box>
 
             <Box
@@ -662,9 +721,7 @@ const TraderSingle = () => {
                     backgroundColor: "#D6FC3E",
                     color: "gray",
                   },
-                  "&:hover": {
-                    backgroundColor: "#1C86EE",
-                  },
+                 
                   fontFamily: "DM Sans",
                 }}
               >
