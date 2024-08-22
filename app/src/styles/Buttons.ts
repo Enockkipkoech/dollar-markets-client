@@ -1,7 +1,7 @@
 import { Button, styled } from "@mui/material";
 
 export const BlueButton = styled(Button)(({ theme }) => ({
-  maxWidth: "370px",
+  // maxWidth: "370px", // Do we need this really make sure to take care of all buttons
   width: "100%",
   margin: "auto",
   marginTop: "20px",
