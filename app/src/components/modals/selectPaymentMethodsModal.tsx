@@ -163,6 +163,9 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
       hostLogoUrl: "https://app.dollarapp.me/logo.svg",
       hostApiKey: "your_host_api_key",
       enabledFlows: ["ONRAMP", "OFFRAMP"],
+      defaultAsset: "ETH",
+      fiatCurrency: "USD",
+      userAddress: user?.pkAddress!,
     });
 
     if (isClose) {
@@ -225,6 +228,7 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
                 baseCurrencyCode="USD"
                 baseCurrencyAmount={amount ? amount.toString() : "40"}
                 defaultCurrencyCode="ETH"
+                currencyCode="ETH"
                 visible={isMoonPayVisible}
                 walletAddress={user?.pkAddress!}
               />
