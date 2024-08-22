@@ -278,6 +278,30 @@ const MoneyCards = () => {
           to peer or copying trades in cryptocurrencies with our pro traders.
         </Typography>
         {/* <Carousel /> */}
+        <Box
+          sx={{
+            padding: "2rem",
+            display: "flex",
+            justifyContent: "space-between",
+            margin: "1rem 0",
+            borderRadius: "10px",
+            background: "#18181C"
+          }}
+        >
+          <Box sx={{ fontFamily: "DM Sans", fontSize: "22px" }}>
+            <span
+              style={{
+                color: "#D6FC3E",
+              }}
+            >
+              Airdrops
+              <br />
+            </span>
+            Sign Up bonuses
+            <br /> & More
+          </Box>
+          <Image src="/grow.svg" alt="Airdrop" width={100} height={100} />
+        </Box>
         <MoneyTopic sx={{ mt: 2, fontWeight: 700, fontSIie: "1.5rem" }}>
           Grow Your Money
           <picture>

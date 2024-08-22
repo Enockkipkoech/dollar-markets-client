@@ -10,17 +10,18 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
-  DialogTitle,
   IconButton,
+  Skeleton,
   Tooltip,
   Typography,
 } from "@mui/material";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
-import { useQuery } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import toast from "react-hot-toast";
+import { REFERRAL_LINK } from "@/queries/referral";
 
 interface GiftCardProps {
   title: string;
@@ -45,12 +46,34 @@ const GiftCard: React.FC<GiftCardProps> = ({
     GET_CURRENT_USER_QUERY
   );
 
-  const handleInviteClick = () => {
+  const [referralLink, { loading: referralLinkLoading }] =
+    useMutation(REFERRAL_LINK);
+
+  const handleInviteClick = async () => {
     if (currentUserData?.currentUser?.id) {
-      const userId = currentUserData.currentUser.id;
-      const generatedInviteLink = `https://dollarsapp.me`;
-      setInviteLink(generatedInviteLink);
-      setIsModalOpen(true); // Open the modal when the link is generated
+      try {
+        const userId = currentUserData.currentUser.id;
+
+        const { data } = await referralLink({
+          variables: {
+            data: {
+              link: null, 
+              userId: userId,
+            },
+          },
+        });
+
+        console.log("Referral Link Data: ", data);
+
+        if (data?.createReferral?.link) {
+          setInviteLink(data.createReferral.link);
+          setIsModalOpen(true);
+        } else {
+          console.error("Referral link generation failed");
+        }
+      } catch (error) {
+        console.error("Error generating referral link:", error);
+      }
     } else {
       console.error("User ID not found");
     }
@@ -74,39 +97,58 @@ const GiftCard: React.FC<GiftCardProps> = ({
     return link;
   };
 
-  if (currentUserLoading) return <p>Loading...</p>;
+  if (currentUserLoading || referralLinkLoading) return <p>Loading...</p>;
 
   return (
     <Box>
-      <CompeCard sx={{ display: "flex", alignItems: "center" }}>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-evenly",
-            flexDirection: "column",
-            gap: "1rem",
-            padding: "1rem 5px",
-          }}
-        >
+      <Box
+        sx={{
+          filter: isModalOpen ? "blur(5px)" : "none",
+          transition: "filter 0.3s ease",
+        }}
+      >
+        <CompeCard sx={{ display: "flex", alignItems: "center" }}>
           <Box
             sx={{
               display: "flex",
               justifyContent: "space-evenly",
               flexDirection: "column",
-              gap: "5px",
+              gap: "1rem",
+              padding: "1rem 5px",
             }}
           >
-            <CompTitle>{title}</CompTitle>
-            <CompSub>{subtitle}</CompSub>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-evenly",
+                flexDirection: "column",
+                gap: "5px",
+              }}
+            >
+              <CompTitle>{title}</CompTitle>
+              <CompSub>{subtitle}</CompSub>
+            </Box>
+            <CompBtn onClick={handleInviteClick}>{buttonText}</CompBtn>
           </Box>
-          <CompBtn onClick={handleInviteClick}>{buttonText}</CompBtn>
-        </Box>
-        <Box sx={{ paddingRight: "1rem" }}>
-          <Image src={imageUrl} height={100} width={110} alt={imageAlt} />
-        </Box>
-      </CompeCard>
+          <Box sx={{ paddingRight: "1rem" }}>
+            <Image src={imageUrl} height={100} width={110} alt={imageAlt} />
+          </Box>
+        </CompeCard>
+      </Box>
 
-      <Dialog open={isModalOpen} onClose={handleCloseModal}>
+      <Dialog
+        open={isModalOpen}
+        onClose={handleCloseModal}
+        fullWidth
+        maxWidth="xl"
+        PaperProps={{
+          sx: {
+            width: "100%",
+            margin: 0,
+            borderRadius: 0,
+          },
+        }}
+      >
         <DialogContent
           sx={{
             background: "#18181C",
@@ -132,14 +174,19 @@ const GiftCard: React.FC<GiftCardProps> = ({
               borderRadius: "14px",
               color: "#000",
               background: "#1C1C21",
+              justifyContent: "space-between",
             }}
           >
-            <Typography
-              variant="body2"
-              sx={{ mr: 1, fontFamily: "DM Sans", color: "#575B66" }}
-            >
-              {truncateLink(inviteLink || "", 30)}
-            </Typography>
+            {referralLinkLoading ? (
+              <Skeleton variant="text" width="80%" />
+            ) : (
+              <Typography
+                variant="body2"
+                sx={{ mr: 1, fontFamily: "DM Sans", color: "#575B66" }}
+              >
+                {truncateLink(inviteLink || "", 30)}
+              </Typography>
+            )}
             <Tooltip title="Copy to clipboard">
               <IconButton onClick={handleCopyClick}>
                 <ContentCopyIcon sx={{ color: "#22AB94" }} />
@@ -147,14 +194,6 @@ const GiftCard: React.FC<GiftCardProps> = ({
             </Tooltip>
           </Box>
         </DialogContent>
-        {/* <DialogActions>
-          <Button
-            onClick={handleCloseModal}
-            sx={{ fontFamily: "DM Sans", background: "#D6FC3E" }}
-          >
-            Close
-          </Button>
-        </DialogActions> */}
       </Dialog>
     </Box>
   );
