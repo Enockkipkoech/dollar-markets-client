@@ -54,11 +54,11 @@ const index = () => {
             sx={{
               background: "#212126",
               borderRadius: "10px",
-              padding: "30px 20px",
+              padding: "2rem 30px",
               display: "flex",
-              gap: "1rem",
               alignItems: "center",
               marginTop: "1.5rem",
+              justifyContent: "space-between",
             }}
           >
             <Typography
@@ -68,10 +68,10 @@ const index = () => {
                 fontWeight: "600",
               }}
             >
-              Copy the experts, grow your dollars
+              Copy the experts,<br /> grow your dollars
             </Typography>
             <Box>
-              <Image src="/trade.svg" height={100} width={180} alt="" />
+              <Image src="/trade.svg" height={80} width={80} alt="" />
             </Box>
           </Box>
           <BlueButton
