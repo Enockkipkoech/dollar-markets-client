@@ -69,6 +69,9 @@ const index = () => {
               gap: "7px",
               alignItems: "center",
               paddingRight: "5px",
+              background: "#212126",
+              padding: "8px 15px",
+              borderRadius: "20px",
             }}
             onClick={handleClick}
           >
@@ -108,7 +111,9 @@ const index = () => {
                 onClick={() => handleFlagSelect(flag.src)}
               >
                 <Image src={flag.src} width={22} height={21} alt={flag.name} />
-                <Typography sx={{ ml: 2, fontFamily: "DM Sans" }}>{flag.name}</Typography>
+                <Typography sx={{ ml: 2, fontFamily: "DM Sans" }}>
+                  {flag.name}
+                </Typography>
               </MenuItem>
             ))}
           </Menu>
