@@ -12,9 +12,8 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
-import { SWAP_TOKEN_INPUT } from "@/queries/swap";
-import Send from "../../../public/explorer/deposit.svg";
-import Receive from "../../../public/explorer/withdraw.svg";
+import Send from "../../../public/explorer/send.svg";
+import Receive from "../../../public/Receiv.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
@@ -54,7 +53,6 @@ const CryptoWallet = () => {
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
 
-  //useEffect to update dollar section states onselect
   useEffect(() => {
     if (activeRateType === "dollar") {
       setBaseCurrency(selectedDollar);
@@ -92,7 +90,6 @@ const CryptoWallet = () => {
     },
   ];
 
-  //switch rates function, using a callback to avoid infinite loop
   const handleSwitchDollarRates = useCallback(() => {
     if (activeRateType === "dollar") {
       setActiveRateType("africa");
@@ -113,6 +110,7 @@ const CryptoWallet = () => {
   } = useQuery(CRYPTO_WALLET);
 
   const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
+
 
   useEffect(() => {
     let balance = 0;
