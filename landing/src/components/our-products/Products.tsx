@@ -172,7 +172,7 @@ const Products = () => {
               <p>
                 Our multi-currency wallet feature allows users to manage various
                 currencies in one place, providing access to crypto, dollar, and
-                local currency wallets tailored to each user's country.
+                local currency wallets tailored to each user"&apos;s country.
               </p>
             </Grid2>
             <br />
