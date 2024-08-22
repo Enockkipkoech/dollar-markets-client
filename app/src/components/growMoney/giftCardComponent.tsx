@@ -29,6 +29,7 @@ interface GiftCardProps {
   buttonText: string;
   imageUrl: string;
   imageAlt: string;
+  timerDuration?: number;
 }
 
 const GiftCard: React.FC<GiftCardProps> = ({
@@ -37,10 +38,13 @@ const GiftCard: React.FC<GiftCardProps> = ({
   buttonText,
   imageUrl,
   imageAlt,
+  timerDuration,
 }) => {
   const router = useRouter();
   const [inviteLink, setInviteLink] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLinkVisible, setIsLinkVisible] = useState(false); // New state for link visibility
+  const [timer, setTimer] = useState<number | null>(null);
 
   const { loading: currentUserLoading, data: currentUserData } = useQuery(
     GET_CURRENT_USER_QUERY
@@ -57,17 +61,22 @@ const GiftCard: React.FC<GiftCardProps> = ({
         const { data } = await referralLink({
           variables: {
             data: {
-              link: null, 
+              link: null,
               userId: userId,
             },
           },
         });
 
-        console.log("Referral Link Data: ", data);
-
         if (data?.createReferral?.link) {
           setInviteLink(data.createReferral.link);
           setIsModalOpen(true);
+
+          if (timer) clearTimeout(timer); 
+          const newTimer = window.setTimeout(
+            () => setIsLinkVisible(true),
+            timerDuration
+          );
+          setTimer(newTimer);
         } else {
           console.error("Referral link generation failed");
         }
@@ -88,6 +97,8 @@ const GiftCard: React.FC<GiftCardProps> = ({
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
+    setIsLinkVisible(false); 
+    if (timer) clearTimeout(timer);
   };
 
   const truncateLink = (link: string, maxLength: number) => {
@@ -97,7 +108,6 @@ const GiftCard: React.FC<GiftCardProps> = ({
     return link;
   };
 
-  if (currentUserLoading || referralLinkLoading) return <p>Loading...</p>;
 
   return (
     <Box>
@@ -144,8 +154,8 @@ const GiftCard: React.FC<GiftCardProps> = ({
         PaperProps={{
           sx: {
             width: "100%",
-            margin: 0,
-            borderRadius: 0,
+            margin: 2,
+            borderRadius: 2,
           },
         }}
       >
@@ -177,8 +187,10 @@ const GiftCard: React.FC<GiftCardProps> = ({
               justifyContent: "space-between",
             }}
           >
-            {referralLinkLoading ? (
-              <Skeleton variant="text" width="80%" />
+            {currentUserLoading || referralLinkLoading || !isLinkVisible ? (
+              <Box>
+                <Skeleton variant="text" width="80%" />
+              </Box>
             ) : (
               <Typography
                 variant="body2"
