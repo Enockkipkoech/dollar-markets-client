@@ -8,7 +8,7 @@ const WestSection = () => {
     {
       title: "Wallet",
       content:
-        "Manage multiple currencies in one place. Access your crypto, Dollar and local currency",
+        "Manage multiple currencies in one place. Access your crypto, Dollar and local currency wallets tailored to your country",
     },
     {
       title: "Earn",
@@ -18,12 +18,12 @@ const WestSection = () => {
     {
       title: "Swap",
       content:
-        "Experience seamless trading with our Instant Peer-to-Peer Swap feature.",
+        "Effortlessly and Securely  exchange between different currencies at competitive rates.",
     },
     {
       title: "Trade",
       content:
-        "Unlock the power of professional stock trading with our copy trading feature.",
+        "Grow your Dollar balances through our IP2P and copy trading features.",
     },
   ];
   return (
