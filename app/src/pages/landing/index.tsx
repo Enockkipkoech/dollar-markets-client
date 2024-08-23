@@ -1,11 +1,9 @@
-import { LandingSection } from "@/components/landing-section";
-import RatesCardComponent from "@/components/rates-converter";
 import React from "react";
+import RatesCardComponent from "@/components/rates-converter";
 
 const LandingPage = () => {
   return (
     <div>
-      {/* <LandingSection /> */}
       <RatesCardComponent />
     </div>
   );

@@ -53,6 +53,8 @@ const GiftCard: React.FC<GiftCardProps> = ({
   const [referralLink, { loading: referralLinkLoading }] =
     useMutation(REFERRAL_LINK);
 
+  console.log("referralLink", referralLink);
+
   const handleInviteClick = async () => {
     if (currentUserData?.currentUser?.id) {
       try {
@@ -71,7 +73,7 @@ const GiftCard: React.FC<GiftCardProps> = ({
           setInviteLink(data.createReferral.link);
           setIsModalOpen(true);
 
-          if (timer) clearTimeout(timer); 
+          if (timer) clearTimeout(timer);
           const newTimer = window.setTimeout(
             () => setIsLinkVisible(true),
             timerDuration
@@ -97,7 +99,7 @@ const GiftCard: React.FC<GiftCardProps> = ({
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setIsLinkVisible(false); 
+    setIsLinkVisible(false);
     if (timer) clearTimeout(timer);
   };
 
@@ -107,7 +109,6 @@ const GiftCard: React.FC<GiftCardProps> = ({
     }
     return link;
   };
-
 
   return (
     <Box>
