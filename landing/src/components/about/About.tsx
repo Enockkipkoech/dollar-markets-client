@@ -84,7 +84,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                About Dollars App
+                About Us
               </h1>
               <br />
               <span
@@ -95,10 +95,12 @@ const About = () => {
                   color: "#8E8E92",
                 }}
               >
-                Dollars App was founded in Nairobi, Kenya, in February 2023 by a
-                group of passionate financial experts and tech innovators.
-                Today, we stand proud as a leading currency marketplace, trusted
-                by clients across East Africa and beyond.
+                Founded in Nairobi, Kenya, in February 2023, Dollars App is
+                revolutionizing how individuals across the globe interact with
+                their finances. Our team of passionate financial experts and
+                tech innovators came together with a singular vision: to
+                revolutionize how people across the globe interact with their
+                money.
               </span>
             </Box>
             <Box>
@@ -110,7 +112,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                Mission
+                Our Mission
               </h1>
               <span
                 style={{
@@ -121,9 +123,11 @@ const About = () => {
                 }}
               >
                 <br />
-                Provide real-time and accessible currency exchange solution,
-                enhancing trust and innovation for individuals and businesses
-                worldwide.
+                At Dollars App, we're on a mission to provide real-time,
+                accessible financial solutions that enhance trust and foster
+                innovation for individuals and businesses worldwide. We aim to
+                simplify complex financial activities and empower users to take
+                control of their money like never before.
               </span>
             </Box>
             <Box>
@@ -135,7 +139,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                Vision
+                Our Vision
               </h1>
               <span
                 style={{
@@ -146,8 +150,9 @@ const About = () => {
                 }}
               >
                 <br />
-                To empower global financial journeys and make currency exchange
-                seamless.
+                We envision a world where anyone with a smartphone and internet
+                access can participate in global financial markets, learn
+                valuable skills and create sustainable income streams.
               </span>
             </Box>
             <Box>
@@ -159,7 +164,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                Problem Statement
+                The Challenge We Address
               </h1>
               <span
                 style={{
@@ -170,8 +175,12 @@ const About = () => {
                 }}
               >
                 <br />
-                Getting up to the minute, countrywise, dealer-specific exchange
-                rates for most African currencies is difficult to impossible.
+                Imagine an individual with access to a smartphone and WiFi.
+                Despite having these tools, they face limited opportunities to
+                earn, learn and participate in global financial markets.
+                Traditional barriers such as lack of knowledge, limited access
+                to foreign currencies and absence of user-friendly platforms
+                restrict their financial growth potential.
               </span>
             </Box>
             <Box>
@@ -183,7 +192,7 @@ const About = () => {
                   color: "#F4F5F7",
                 }}
               >
-                The Solution: Dollars App
+                Our Innovative Solution
               </h1>
               <span
                 style={{
@@ -194,9 +203,12 @@ const About = () => {
                 }}
               >
                 <br />
-                Our data tools & API deliver up-to-the-minute, best-case
-                scenario, actionable exchange rates tailored to countries and
-                institutions, keeping you informed.
+                Dollars App empowers users to earn, learn and grow their wealth
+                through a single Mega platform. We offer P2P transactions,
+                financial education, copy trading and real-time currency
+                exchange at competitive rates. Our all-in-one solution makes
+                global financial opportunities accessible to anyone with a
+                smartphone helping you thrive in today's economy.
               </span>
             </Box>
             <Box>
@@ -219,10 +231,11 @@ const About = () => {
                 }}
               >
                 <br />
-                Unlike online sources, which typically provide indicative rates
-                that are often delayed by more than a day and applications that
-                offer worst-case scenario rates fixed by the remittance company
-                along with their margins.{" "}
+                Our all-in-one platform combines earning, learning, trading, and
+                saving features, accessible with just a smartphone and internet
+                connection. We empower users to make informed financial
+                decisions through education and guidance. While proudly African,
+                our global reach caters to diverse financial needs worldwide.
               </span>
             </Box>
             <Box>
@@ -245,9 +258,9 @@ const About = () => {
                 }}
               >
                 <br />
-                Dollar markets partner with banks, forex shops and other
-                licensed foreign exchange service providers, ensuring high data
-                efficiency.{" "}
+                Dollars App ensures reliability and compliance through trusted
+                partnerships with banks, forex shops and licensed financial
+                service providers.
               </span>
             </Box>
           </AboutWrapper>
