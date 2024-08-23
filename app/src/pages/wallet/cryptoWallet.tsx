@@ -111,7 +111,6 @@ const CryptoWallet = () => {
 
   const [sendTokens] = useMutation(WITHDRAW_CRYPTO);
 
-
   useEffect(() => {
     let balance = 0;
     if (wallet) {
@@ -403,8 +402,9 @@ const CryptoWallet = () => {
                     </Box>
                   </Box>
                 </Box>
+                {/* Requested to be removed since we cant track the trend for price graph */}
 
-                {item.info.percent_change_24h > 0 ? (
+                {/* {item.info.percent_change_24h > 0 ? (
                   <Image
                     src="/graph.svg"
                     width={84}
@@ -418,7 +418,7 @@ const CryptoWallet = () => {
                     height={35}
                     alt="Down Trend Graph"
                   />
-                )}
+                )} */}
                 <Box
                   sx={{
                     display: "flex",
@@ -491,6 +491,8 @@ const CryptoWallet = () => {
             { value: "USDT", label: "USDT" },
             { value: "USDC", label: "USDC" },
             { value: "BNB", label: "BNB" },
+            { value: "BTC", label: "BTC" },
+            { value: "ETH", label: "ETH" },
           ]}
         />
       )}
