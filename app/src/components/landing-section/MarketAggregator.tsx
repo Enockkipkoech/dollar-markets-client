@@ -22,6 +22,7 @@ import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
   GET_RATE_PROVIDERS,
+  Rates_Cat,
   SUBSCRIPTION_PLAN,
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
@@ -63,8 +64,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
-console.log("activeTab",activeTab)
-console.log("activeCountry",activeCountry)
+
   const {
     data: rateCategories,
     loading: loadingCategories,
@@ -80,6 +80,8 @@ console.log("activeCountry",activeCountry)
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
     skip: activeRateCategoryId === null,
   });
+const {data:myRatesProvider,refetch:refetchMyRates}=useQuery(Rates_Cat)
+console.log("myRatesProvider",myRatesProvider?.rateProviders.name)
 
   // const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
   //   GET_RATE_PROVIDERS,

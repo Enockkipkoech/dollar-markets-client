@@ -125,3 +125,28 @@ export const CRYPTO_RATES_CONVERTER = gql`
     }
   }
 `;
+
+
+export const Rates_Cat=gql`
+query GetRateProviders {
+  rateProviders {
+    id
+    name
+    country
+    rateCategory {
+      id
+      name
+    }
+    rates {
+      id
+      buy
+      sell
+      fiat {
+        name
+        symbol
+      }
+    }
+    icon
+  }
+}
+`
