@@ -154,8 +154,8 @@ const OtpModal: React.FC<OtpModalProps> = ({
 
   const { query } = router;
   useEffect(() => {
-    // console.log(query);
   }, [query]);
+  
   return (
     <>
       {isOtpModalOpen && (

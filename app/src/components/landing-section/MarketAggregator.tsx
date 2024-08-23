@@ -17,7 +17,7 @@ import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
@@ -27,11 +27,12 @@ import {
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
-import { useAuth } from "@/context/AuthProvider";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTheme } from "@mui/material/styles";
 import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
+import { BlueButton } from "@/styles/Buttons";
+
 interface RateCategory {
   id: number;
   name: string;
@@ -46,15 +47,16 @@ interface Rate {
 interface RateProvider {
   id: string;
   name: string;
-  icon?: string;
+  icon?: StaticImageData | string;
   rates: Rate[];
   monthly: number;
+  country: string;
 }
 
 interface MarketAggregatorProps {}
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
-  const [activeTab, setActiveTab] = useState("kenya");
+  const [activeTab, setActiveTab] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
   const [activeCountry, setActiveCountry] = useState("kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
@@ -63,8 +65,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
-console.log("activeTab",activeTab)
-console.log("activeCountry",activeCountry)
+  console.log("activeTab", activeTab);
+  console.log("activeCountry", activeCountry);
   const {
     data: rateCategories,
     loading: loadingCategories,
@@ -81,13 +83,34 @@ console.log("activeCountry",activeCountry)
     skip: activeRateCategoryId === null,
   });
 
-  // const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
-  //   GET_RATE_PROVIDERS,
-  //   {
-  //     variables: { rateCategoryId: activeRateCategoryId },
-  //     skip: activeRateCategoryId === null,
-  //   }
-  // );
+  console.log("rateProvidersFiltered", rateProvidersFiltered);
+
+  useEffect(() => {
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
+      const rates = rateProvidersFiltered.rateProviders;
+      setRates(rates);
+    }
+  }, [rateProvidersFiltered]);
+
+  const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
+    GET_RATE_PROVIDERS,
+    {
+      variables: { rateCategoryId: activeRateCategoryId },
+      skip: activeRateCategoryId === null,
+    }
+  );
+
+  const uniqueCountries = React.useMemo(() => {
+    if (rateProviders?.rateProviders) {
+      const countries = rateProviders.rateProviders.map(
+        (provider: RateProvider) => provider.country
+      );
+      return Array.from(new Set(countries));
+    }
+    return [];
+  }, [rateProviders]);
+
+  
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -96,12 +119,11 @@ console.log("activeCountry",activeCountry)
   ];
 
   useEffect(() => {
-    if (rateCategories && rateCategories.rateCategories) {
-      const categories = rateCategories.rateCategories;
-      setCategories(categories);
+    if (rateCategories?.rateCategories) {
+      setCategories(rateCategories.rateCategories);
 
-      const defaultCategory = categories.find(
-        (category: any) => category.name === "Bank"
+      const defaultCategory = rateCategories.rateCategories.find(
+        (category) => category.name === "Bank"
       );
       if (defaultCategory) {
         setActiveRateCategoryId(defaultCategory.id);
@@ -110,16 +132,8 @@ console.log("activeCountry",activeCountry)
   }, [rateCategories]);
 
   useEffect(() => {
-    if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
-      const rates=rateProvidersFiltered.rateProviders
-      setRates(rates);
-    }
-  }, [rateProvidersFiltered]);
-
-  useEffect(() => {
     if (activeRateCategoryId !== null) {
       refetchRates();
-      // refetchRateProviders();
     }
   }, [activeRateCategoryId, refetchRates]);
 
@@ -237,25 +251,30 @@ console.log("activeCountry",activeCountry)
               gap: "5px",
             }}
           >
-            {Data.map((item) => (
-              <CountryBtn
-                key={item.id}
-                className={activeTab === item.name ? "active" : ""}
-                onClick={() => {
-                  setActiveTab(item.name);
-                  setActiveCountry(item.name);
-                }}
-              >
-                <Image
-                  src={item.icon.toString()}
+            {rateProviders?.rateProviders
+              ?.filter(
+                (provider, index, self) =>
+                  self.findIndex((p) => p.country === provider.country) ===
+                  index
+              )
+              .map((item: RateProvider) => (
+                <CountryBtn
+                  key={item.id}
+                  className={activeTab === item.name ? "active" : ""}
+                  onClick={() => {
+                    setActiveTab(item.name);
+                    setActiveCountry(item.country);
+                  }}
+                >
+                  {/* <Image
+                  src={item?.icon}
                   alt="country"
                   width={11}
                   height={11}
-                />
-
-                {item.title}
-              </CountryBtn>
-            ))}
+                /> */}
+                  {item.country}
+                </CountryBtn>
+              ))}
           </Box>
           <Box sx={{ minWidth: 50, textAlign: "center" }}>
             <CategoryMenu
@@ -310,7 +329,6 @@ const TableContent: React.FC<TableContentProps> = ({
   const theme = useTheme();
   const router = useRouter();
 
- 
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(timestamp);
     return date.toLocaleDateString();
@@ -382,7 +400,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px", color:"#647082"}}>
+                <Box sx={{ width: "70px", color: "#647082" }}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -498,13 +516,13 @@ const TableContent: React.FC<TableContentProps> = ({
                   <TableCell component="th" scope="row">
                     {/* make the grapghs to be shown when the monthly change is positive
                      and shown different when the monthly change is negative */}
-                   {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
-                       <Image
-                       src="/traders/graphs.svg"
-                       alt="icon"
-                       style={{ color: "#647082" }}
-                       height={30}
-                       width={70}
+                    {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
+                      <Image
+                        src="/traders/graphs.svg"
+                        alt="icon"
+                        style={{ color: "#647082" }}
+                        height={30}
+                        width={70}
                       />
                     ) : (
                       <Image
@@ -515,8 +533,6 @@ const TableContent: React.FC<TableContentProps> = ({
                         width={70}
                       />
                     )}
-                  
-                
                   </TableCell>
                   <TableCell
                     align="left"
@@ -544,26 +560,27 @@ const TableContent: React.FC<TableContentProps> = ({
             height: "120px",
             background:
               "background: linear-gradient(179.59deg, rgba(9, 9, 12, 0.8) 0.35%, #0A0707 99.65%)",
-            borderRadius: "0px 0px 8px 8px"
+            borderRadius: "0px 0px 8px 8px",
           }}
         >
-          <Button
+          <BlueButton
             variant="contained"
             color="primary"
             onClick={handleSubscribe}
             sx={{
               width: "95%",
-              padding: "10px 20px",
+              padding: "7px 20px",
               backgroundColor: theme.palette.secondary.main,
               color: theme.palette.inputBackground.default,
               mt: "30px",
-              fontSize: "12px",
+              fontSize: "15px",
               fontWeight: "500",
               textDecoration: "none",
+              fontFamily: "DM Sans"
             }}
           >
             Subscribe to see more
-          </Button>
+          </BlueButton>
         </Box>
       )}
     </>
@@ -577,4 +594,3 @@ interface CategoryMenuProps {
 }
 
 export default MarketAggregator;
-

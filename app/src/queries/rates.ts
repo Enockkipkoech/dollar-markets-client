@@ -30,10 +30,25 @@ export const GET_RATES_BY_CATEGORY = gql`
 `;
 
 export const GET_RATE_PROVIDERS = gql`
-  query RatesProviders {
+  query GetRateProviders {
     rateProviders {
-      name
       id
+      name
+      country
+      rateCategory {
+        id
+        name
+      }
+      rates {
+        id
+        buy
+        sell
+        fiat {
+          name
+          symbol
+        }
+      }
+      icon
     }
   }
 `;
