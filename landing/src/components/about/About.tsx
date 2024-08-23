@@ -123,7 +123,7 @@ const About = () => {
                 }}
               >
                 <br />
-                At Dollars App, we're on a mission to provide real-time,
+                At Dollars App, we&apos;re on a mission to provide real-time,
                 accessible financial solutions that enhance trust and foster
                 innovation for individuals and businesses worldwide. We aim to
                 simplify complex financial activities and empower users to take
@@ -208,7 +208,7 @@ const About = () => {
                 financial education, copy trading and real-time currency
                 exchange at competitive rates. Our all-in-one solution makes
                 global financial opportunities accessible to anyone with a
-                smartphone helping you thrive in today's economy.
+                smartphone helping you thrive in today&apos;s economy.
               </span>
             </Box>
             <Box>
