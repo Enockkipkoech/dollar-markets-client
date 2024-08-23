@@ -11,6 +11,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
 import { FlexColumnItems } from "@/styles/account-styles";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { TextField } from "@mui/material";
 
 const PaymentQR = () => {
   const theme = useTheme();
@@ -21,14 +22,12 @@ const PaymentQR = () => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-
   const {
     loading: walletLoading,
     error,
     data: wallet,
     refetch: refetchWallet,
   } = useQuery(CRYPTO_WALLET);
-
 
   const {
     loading: currentUserLoading,
@@ -51,6 +50,15 @@ const PaymentQR = () => {
     console.log(event.target.value);
     setAsset(event.target.value);
   };
+
+  const formatPkAddress = (address: string) => {
+    if (!address) return "";
+    const firstPart = address.slice(0, 10);
+    const lastPart = address.slice(-10);
+    return `${firstPart}....${lastPart}`;
+  };
+
+  const shortenedPkAddress = formatPkAddress(pkAddress);
 
   useEffect(() => {
     if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
@@ -153,6 +161,22 @@ const PaymentQR = () => {
               </Typography>
             </Box>
             <QRCodeComponent value={pkAddress} />
+            <TextField
+              variant="outlined"
+              fullWidth
+              disabled
+              value={shortenedPkAddress}
+              InputProps={{
+                style: {
+                  color: "#FFFFFF",
+                  backgroundColor: "#232329",
+                  borderRadius: "8px",
+                  fontSize: "14px",
+                  fontFamily: "DM Sans",
+                  padding: "0px",
+                },
+              }}
+            />
             <Box
               sx={{
                 display: "flex",
@@ -228,7 +252,7 @@ const PaymentQR = () => {
               left: "50%",
               transform: "translate(-50%, -50%)",
               width: "100%",
-              bgcolor: "#1E1E24",
+              bgcolor: "inherit",
               boxShadow: 24,
               p: 4,
               display: "flex",
@@ -237,16 +261,17 @@ const PaymentQR = () => {
               borderRadius: "10px",
             }}
           >
-            <ShareSocial
-              url={pkAddress}
-              socialTypes={["facebook", "twitter", "whatsapp", "telegram"]}
-              onSocialButtonClicked={(data) => console.log(data)}
-            />
+              <ShareSocial
+                url={pkAddress}
+                socialTypes={["facebook", "twitter", "whatsapp", "telegram"]}
+                onSocialButtonClicked={(data) => console.log(data)}
+              />
           </Box>
         </Modal>
       </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
+
 
 export default PaymentQR;
