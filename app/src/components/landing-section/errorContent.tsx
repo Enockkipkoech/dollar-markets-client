@@ -90,7 +90,7 @@ const ErrorContent = () => {
       </Table>
       <Typography
         sx={{
-          color: "#0063F5",
+          color: "#d6fc3e",
           fontSize: "12px",
           padding: "10px 0",
           textAlign: "center"
