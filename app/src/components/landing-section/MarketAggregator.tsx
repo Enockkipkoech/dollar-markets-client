@@ -4,7 +4,7 @@ import {
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo,
+  TimeTypo
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -22,7 +22,8 @@ import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
   GET_RATE_PROVIDERS,
-  SUBSCRIPTION_PLAN,
+  Rates_Cat,
+  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
@@ -56,7 +57,7 @@ interface RateProvider {
 interface MarketAggregatorProps {}
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
-  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<string>("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
   const [activeCountry, setActiveCountry] = useState("kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
@@ -65,57 +66,41 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
-  console.log("activeTab", activeTab);
-  console.log("activeCountry", activeCountry);
   const {
     data: rateCategories,
     loading: loadingCategories,
-    error: errorCategories,
+    error: errorCategories
   } = useQuery(GET_RATE_CATEGORIES);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates,
+    error: errorRates
   } = useQuery(GET_RATES_BY_CATEGORY, {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null,
+    skip: activeRateCategoryId === null
   });
 
-  console.log("rateProvidersFiltered", rateProvidersFiltered);
-
-  useEffect(() => {
-    if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
-      const rates = rateProvidersFiltered.rateProviders;
-      setRates(rates);
-    }
-  }, [rateProvidersFiltered]);
-
-  const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
-    GET_RATE_PROVIDERS,
+  // correct query
+  const { data: myRatesProvider, refetch: refetchMyRates } = useQuery(
+    Rates_Cat,
     {
-      variables: { rateCategoryId: activeRateCategoryId },
-      skip: activeRateCategoryId === null,
+      variables: {
+        rateCategoryId: activeRateCategoryId,
+        country: activeCountry
+      },
+      skip: activeRateCategoryId === null
     }
   );
-
-  const uniqueCountries = React.useMemo(() => {
-    if (rateProviders?.rateProviders) {
-      const countries = rateProviders.rateProviders.map(
-        (provider: RateProvider) => provider.country
-      );
-      return Array.from(new Set(countries));
-    }
-    return [];
-  }, [rateProviders]);
-
-  
+  const themData = myRatesProvider?.rateCategories[0];
+  console.log("selectedCategory", activeRateCategoryId);
+  console.log("myRatesProvider", themData);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
   useEffect(() => {
@@ -131,11 +116,49 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   }, [rateCategories]);
 
+  const renderdata = () => {
+    let mydata: any = [];
+  };
+  useEffect(() => {
+    if (myRatesProvider && myRatesProvider.rateCategories) {
+      // Filter categories to include only "Bank" and "Forex"
+      const filteredCategories = myRatesProvider.rateCategories.filter(
+        (category: any) => category.name === "Bank" || category.name === "Forex"
+      );
+
+      // Set the filtered categories in the state
+      setCategories(filteredCategories);
+
+      // Set the default category to "Bank"
+      const bankCategory = filteredCategories.find(
+        (category: any) => category.name === "Bank"
+      );
+
+      if (bankCategory) {
+        setActiveRateCategoryId(bankCategory.id);
+      }
+    }
+  }, [myRatesProvider]);
+
+  useEffect(() => {
+    if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
+      const rates = rateProvidersFiltered.rateProviders;
+      setRates(rates);
+    }
+  }, [rateProvidersFiltered]);
+  useEffect(() => {
+    if (myRatesProvider && myRatesProvider.rateCategories) {
+      const rates = myRatesProvider.rateCategories;
+      setRates(rates);
+    }
+  }, [myRatesProvider]);
   useEffect(() => {
     if (activeRateCategoryId !== null) {
       refetchRates();
+      refetchMyRates();
+      // refetchRateProviders();
     }
-  }, [activeRateCategoryId, refetchRates]);
+  }, [activeRateCategoryId, refetchRates, refetchMyRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
@@ -149,11 +172,11 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     const newCategory = event.target.value;
     setSelectedCategory(newCategory);
 
-    const selectedCategory: any = categories.find(
-      (category: any) => category.name === newCategory
+    const selectedCategory: any = categories.filter(
+      (category: any) => category.id === newCategory
     );
     if (selectedCategory) {
-      setActiveRateCategoryId(selectedCategory.id);
+      setActiveRateCategoryId(activeRateCategoryId);
     }
   };
 
@@ -168,10 +191,9 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const CategoryMenu: React.FC<CategoryMenuProps> = ({
     categories,
     selectedCategory,
-    handleCategoryChange,
+    handleCategoryChange
   }) => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
       setAnchorEl(event.currentTarget);
     };
@@ -182,7 +204,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
 
     const handleMenuItemClick = (category: string) => {
       handleCategoryChange({
-        target: { value: category },
+        target: { value: category }
       } as ChangeEvent<HTMLSelectElement>);
       handleClose();
     };
@@ -202,7 +224,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             color: "#6C6C6C",
             fontSize: "10px",
             border: "1px solid gray",
-            padding: "2px",
+            padding: "2px"
           }}
         >
           {selectedCategory}
@@ -222,7 +244,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
                 fontWeight: "500",
                 color: "#6C6C6C",
                 minHeight: "20px",
-                lineHeight: "24px",
+                lineHeight: "24px"
               }}
               key={category.id}
               onClick={() => handleMenuItemClick(category.name)}
@@ -248,33 +270,28 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px",
+              gap: "5px"
             }}
           >
-            {rateProviders?.rateProviders
-              ?.filter(
-                (provider, index, self) =>
-                  self.findIndex((p) => p.country === provider.country) ===
-                  index
-              )
-              .map((item: RateProvider) => (
-                <CountryBtn
-                  key={item.id}
-                  className={activeTab === item.name ? "active" : ""}
-                  onClick={() => {
-                    setActiveTab(item.name);
-                    setActiveCountry(item.country);
-                  }}
-                >
-                  {/* <Image
-                  src={item?.icon}
+          {Data.map((item) => (
+              <CountryBtn
+                key={item.id}
+                className={activeTab === item.name ? "active" : ""}
+                onClick={() => {
+                  setActiveTab(item.name);
+                  setActiveCountry(item.name);
+                }}
+              >
+                <Image
+                  src={item.icon.toString()}
                   alt="country"
                   width={11}
                   height={11}
-                /> */}
-                  {item.country}
-                </CountryBtn>
-              ))}
+                />
+
+                {item.title}
+              </CountryBtn>
+            ))}
           </Box>
           <Box sx={{ minWidth: 50, textAlign: "center" }}>
             <CategoryMenu
@@ -289,8 +306,8 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none",
-            },
+              display: "none"
+            }
           }}
         >
           {activeTab && (
@@ -317,13 +334,13 @@ export const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px",
+  gap: "2px"
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry,
+  activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const theme = useTheme();
@@ -337,9 +354,9 @@ const TableContent: React.FC<TableContentProps> = ({
   const {
     loading: currentUserLoading,
     refetch: refetchCurrentUser,
-    data: currentUserData,
+    data: currentUserData
   } = useQuery(GET_CURRENT_USER_QUERY, {
-    variables: {},
+    variables: {}
   });
 
   function findActivePlan() {
@@ -360,7 +377,7 @@ const TableContent: React.FC<TableContentProps> = ({
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF",
+      rwanda: "RWF"
     };
     return countryCodes[countryName] || null;
   };
@@ -380,7 +397,7 @@ const TableContent: React.FC<TableContentProps> = ({
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
-
+  console.log("data", data);
   return (
     <>
       <TableContainer component={Paper}>
@@ -477,7 +494,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px",
+                        width: "100px"
                       }}
                     >
                       {row.name}
@@ -488,7 +505,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -498,7 +515,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -508,7 +525,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].monthlyChange}%
@@ -539,7 +556,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
@@ -575,8 +592,7 @@ const TableContent: React.FC<TableContentProps> = ({
               mt: "30px",
               fontSize: "15px",
               fontWeight: "500",
-              textDecoration: "none",
-              fontFamily: "DM Sans"
+              textDecoration: "none"
             }}
           >
             Subscribe to see more
