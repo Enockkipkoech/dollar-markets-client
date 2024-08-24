@@ -12,9 +12,8 @@ import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
 import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
-import { SWAP_TOKEN_INPUT } from "@/queries/swap";
-import Send from "../../../public/explorer/deposit.svg";
-import Receive from "../../../public/explorer/withdraw.svg";
+import Send from "../../../public/explorer/send.svg";
+import Receive from "../../../public/Receiv.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
@@ -54,7 +53,6 @@ const CryptoWallet = () => {
   const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
   const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
 
-  //useEffect to update dollar section states onselect
   useEffect(() => {
     if (activeRateType === "dollar") {
       setBaseCurrency(selectedDollar);
@@ -92,7 +90,6 @@ const CryptoWallet = () => {
     },
   ];
 
-  //switch rates function, using a callback to avoid infinite loop
   const handleSwitchDollarRates = useCallback(() => {
     if (activeRateType === "dollar") {
       setActiveRateType("africa");
@@ -405,8 +402,9 @@ const CryptoWallet = () => {
                     </Box>
                   </Box>
                 </Box>
+                {/* Requested to be removed since we cant track the trend for price graph */}
 
-                {item.info.percent_change_24h > 0 ? (
+                {/* {item.info.percent_change_24h > 0 ? (
                   <Image
                     src="/graph.svg"
                     width={84}
@@ -420,7 +418,7 @@ const CryptoWallet = () => {
                     height={35}
                     alt="Down Trend Graph"
                   />
-                )}
+                )} */}
                 <Box
                   sx={{
                     display: "flex",
@@ -493,6 +491,8 @@ const CryptoWallet = () => {
             { value: "USDT", label: "USDT" },
             { value: "USDC", label: "USDC" },
             { value: "BNB", label: "BNB" },
+            { value: "BTC", label: "BTC" },
+            { value: "ETH", label: "ETH" },
           ]}
         />
       )}

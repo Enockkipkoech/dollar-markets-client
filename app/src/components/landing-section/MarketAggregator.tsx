@@ -17,7 +17,7 @@ import Paper from "@mui/material/Paper";
 import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import {
   GET_RATES_BY_CATEGORY,
   GET_RATE_CATEGORIES,
@@ -28,11 +28,12 @@ import {
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
 import { useRouter } from "next/router";
-import { useAuth } from "@/context/AuthProvider";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useTheme } from "@mui/material/styles";
 import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
+import { BlueButton } from "@/styles/Buttons";
+
 interface RateCategory {
   id: number;
   name: string;
@@ -47,15 +48,16 @@ interface Rate {
 interface RateProvider {
   id: string;
   name: string;
-  icon?: string;
+  icon?: StaticImageData | string;
   rates: Rate[];
   monthly: number;
+  country: string;
 }
 
 interface MarketAggregatorProps {}
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
-  const [activeTab, setActiveTab] = useState("kenya");
+  const [activeTab, setActiveTab] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
   const [activeCountry, setActiveCountry] = useState("kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
@@ -102,12 +104,11 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   ];
 
   useEffect(() => {
-    if (rateCategories && rateCategories.rateCategories) {
-      const categories = rateCategories.rateCategories;
-      setCategories(categories);
+    if (rateCategories?.rateCategories) {
+      setCategories(rateCategories.rateCategories);
 
-      const defaultCategory = categories.find(
-        (category: any) => category.name === "Bank"
+      const defaultCategory = rateCategories.rateCategories.find(
+        (category) => category.name === "Bank"
       );
       if (defaultCategory) {
         setActiveRateCategoryId(defaultCategory.id);
@@ -172,10 +173,10 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     setSelectedCategory(newCategory);
 
     const selectedCategory: any = categories.filter(
-      (category: any) => category.name === newCategory
+      (category: any) => category.id === newCategory
     );
     if (selectedCategory) {
-      setActiveRateCategoryId(selectedCategory.id);
+      setActiveRateCategoryId(activeRateCategoryId);
     }
   };
 
@@ -272,7 +273,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               gap: "5px"
             }}
           >
-            {Data.map((item) => (
+          {Data.map((item) => (
               <CountryBtn
                 key={item.id}
                 className={activeTab === item.name ? "active" : ""}
@@ -576,26 +577,26 @@ const TableContent: React.FC<TableContentProps> = ({
             height: "120px",
             background:
               "background: linear-gradient(179.59deg, rgba(9, 9, 12, 0.8) 0.35%, #0A0707 99.65%)",
-            borderRadius: "0px 0px 8px 8px"
+            borderRadius: "0px 0px 8px 8px",
           }}
         >
-          <Button
+          <BlueButton
             variant="contained"
             color="primary"
             onClick={handleSubscribe}
             sx={{
               width: "95%",
-              padding: "10px 20px",
+              padding: "7px 20px",
               backgroundColor: theme.palette.secondary.main,
               color: theme.palette.inputBackground.default,
               mt: "30px",
-              fontSize: "12px",
+              fontSize: "15px",
               fontWeight: "500",
               textDecoration: "none"
             }}
           >
             Subscribe to see more
-          </Button>
+          </BlueButton>
         </Box>
       )}
     </>

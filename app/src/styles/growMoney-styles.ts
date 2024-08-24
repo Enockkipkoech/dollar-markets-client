@@ -90,7 +90,7 @@ export const CoinsCard = styled(Box)(() => ({
 
 export const ReturnsCard = styled(Box)(() => ({
   width: "100%",
-  height: "170px",
+  // height: "170px",
   display: "flex",
   flexDirection: "column",
   gap: "10px",
@@ -127,13 +127,11 @@ export const ReturnsCard = styled(Box)(() => ({
     color: "#FFFFFF",
   },
   ".change": {
-    width: "90px",
-    // heigth:"39px",
+    padding: "2px 8px 2px 4px",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    Padding: "8px",
-    borderRadius: "8px",
+    borderRadius: "20px",
     background: "#212126",
     fontFamily: "DM Sans",
     fontWeight: 400,
