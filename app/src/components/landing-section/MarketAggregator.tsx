@@ -81,7 +81,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     skip: activeRateCategoryId === null,
   });
 const {data:myRatesProvider,refetch:refetchMyRates}=useQuery(Rates_Cat)
-console.log("myRatesProvider",myRatesProvider?.rateProviders.name)
+console.log("myRatesProvider",myRatesProvider?.rateProviders)
 
   // const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
   //   GET_RATE_PROVIDERS,
