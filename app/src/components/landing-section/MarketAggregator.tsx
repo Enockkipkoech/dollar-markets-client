@@ -57,7 +57,7 @@ interface RateProvider {
 interface MarketAggregatorProps {}
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
-  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<string>("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
   const [activeCountry, setActiveCountry] = useState("kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
