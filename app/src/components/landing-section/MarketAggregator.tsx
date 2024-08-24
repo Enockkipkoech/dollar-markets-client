@@ -4,7 +4,7 @@ import {
   FlexRow,
   MarketAggText,
   TableWrapper,
-  TimeTypo,
+  TimeTypo
 } from "@/styles/landing-styles";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
@@ -23,7 +23,7 @@ import {
   GET_RATE_CATEGORIES,
   GET_RATE_PROVIDERS,
   Rates_Cat,
-  SUBSCRIPTION_PLAN,
+  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
@@ -64,37 +64,41 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [categories, setCategories] = useState<RateCategory[]>([]);
   const [rates, setRates] = useState([]);
 
-
   const {
     data: rateCategories,
     loading: loadingCategories,
-    error: errorCategories,
+    error: errorCategories
   } = useQuery(GET_RATE_CATEGORIES);
 
   const {
     data: rateProvidersFiltered,
     refetch: refetchRates,
     loading: loadingRates,
-    error: errorRates,
+    error: errorRates
   } = useQuery(GET_RATES_BY_CATEGORY, {
     variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null,
+    skip: activeRateCategoryId === null
   });
-const {data:myRatesProvider,refetch:refetchMyRates}=useQuery(Rates_Cat)
-console.log("myRatesProvider",myRatesProvider?.rateProviders)
 
-  // const { data: rateProviders, refetch: refetchRateProviders } = useQuery(
-  //   GET_RATE_PROVIDERS,
-  //   {
-  //     variables: { rateCategoryId: activeRateCategoryId },
-  //     skip: activeRateCategoryId === null,
-  //   }
-  // );
+  // correct query
+  const { data: myRatesProvider, refetch: refetchMyRates } = useQuery(
+    Rates_Cat,
+    {
+      variables: {
+        rateCategoryId: activeRateCategoryId,
+        country: activeCountry
+      },
+      skip: activeRateCategoryId === null
+    }
+  );
+  const themData = myRatesProvider?.rateCategories[0];
+  console.log("selectedCategory", activeRateCategoryId);
+  console.log("myRatesProvider", themData);
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
-    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" },
+    { id: 3, name: "rwanda", title: "Rwanda", icon: "/landing/rwanda.svg" }
   ];
 
   useEffect(() => {
@@ -111,19 +115,49 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
     }
   }, [rateCategories]);
 
+  const renderdata = () => {
+    let mydata: any = [];
+  };
+  useEffect(() => {
+    if (myRatesProvider && myRatesProvider.rateCategories) {
+      // Filter categories to include only "Bank" and "Forex"
+      const filteredCategories = myRatesProvider.rateCategories.filter(
+        (category: any) => category.name === "Bank" || category.name === "Forex"
+      );
+
+      // Set the filtered categories in the state
+      setCategories(filteredCategories);
+
+      // Set the default category to "Bank"
+      const bankCategory = filteredCategories.find(
+        (category: any) => category.name === "Bank"
+      );
+
+      if (bankCategory) {
+        setActiveRateCategoryId(bankCategory.id);
+      }
+    }
+  }, [myRatesProvider]);
+
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
-      const rates=rateProvidersFiltered.rateProviders
+      const rates = rateProvidersFiltered.rateProviders;
       setRates(rates);
     }
   }, [rateProvidersFiltered]);
-
+  useEffect(() => {
+    if (myRatesProvider && myRatesProvider.rateCategories) {
+      const rates = myRatesProvider.rateCategories;
+      setRates(rates);
+    }
+  }, [myRatesProvider]);
   useEffect(() => {
     if (activeRateCategoryId !== null) {
       refetchRates();
+      refetchMyRates();
       // refetchRateProviders();
     }
-  }, [activeRateCategoryId, refetchRates]);
+  }, [activeRateCategoryId, refetchRates, refetchMyRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
@@ -137,7 +171,7 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
     const newCategory = event.target.value;
     setSelectedCategory(newCategory);
 
-    const selectedCategory: any = categories.find(
+    const selectedCategory: any = categories.filter(
       (category: any) => category.name === newCategory
     );
     if (selectedCategory) {
@@ -156,10 +190,9 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
   const CategoryMenu: React.FC<CategoryMenuProps> = ({
     categories,
     selectedCategory,
-    handleCategoryChange,
+    handleCategoryChange
   }) => {
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
       setAnchorEl(event.currentTarget);
     };
@@ -170,7 +203,7 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
 
     const handleMenuItemClick = (category: string) => {
       handleCategoryChange({
-        target: { value: category },
+        target: { value: category }
       } as ChangeEvent<HTMLSelectElement>);
       handleClose();
     };
@@ -190,7 +223,7 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
             color: "#6C6C6C",
             fontSize: "10px",
             border: "1px solid gray",
-            padding: "2px",
+            padding: "2px"
           }}
         >
           {selectedCategory}
@@ -210,7 +243,7 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
                 fontWeight: "500",
                 color: "#6C6C6C",
                 minHeight: "20px",
-                lineHeight: "24px",
+                lineHeight: "24px"
               }}
               key={category.id}
               onClick={() => handleMenuItemClick(category.name)}
@@ -236,7 +269,7 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
               width: "220px",
               display: "flex",
               alignItems: "center",
-              gap: "5px",
+              gap: "5px"
             }}
           >
             {Data.map((item) => (
@@ -272,8 +305,8 @@ console.log("myRatesProvider",myRatesProvider?.rateProviders)
             overflowX: "auto",
             width: "100%",
             "&::-webkit-scrollbar": {
-              display: "none",
-            },
+              display: "none"
+            }
           }}
         >
           {activeTab && (
@@ -300,19 +333,18 @@ export const commonCellStyle = {
   fontSize: "12px",
   fontWeight: "500",
   fontFamily: "Inter",
-  gap: "2px",
+  gap: "2px"
 };
 
 const TableContent: React.FC<TableContentProps> = ({
   data,
   category,
-  activeCountry,
+  activeCountry
 }) => {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const theme = useTheme();
   const router = useRouter();
 
- 
   const formatTimestamp = (timestamp: any) => {
     const date = new Date(timestamp);
     return date.toLocaleDateString();
@@ -321,9 +353,9 @@ const TableContent: React.FC<TableContentProps> = ({
   const {
     loading: currentUserLoading,
     refetch: refetchCurrentUser,
-    data: currentUserData,
+    data: currentUserData
   } = useQuery(GET_CURRENT_USER_QUERY, {
-    variables: {},
+    variables: {}
   });
 
   function findActivePlan() {
@@ -344,7 +376,7 @@ const TableContent: React.FC<TableContentProps> = ({
     const countryCodes: { [key: string]: string } = {
       kenya: "KES",
       uganda: "UGX",
-      rwanda: "RWF",
+      rwanda: "RWF"
     };
     return countryCodes[countryName] || null;
   };
@@ -364,7 +396,7 @@ const TableContent: React.FC<TableContentProps> = ({
     router.push("/subscription");
   };
   const limitedData = filteredData?.slice(0, 1);
-
+  console.log("data", data);
   return (
     <>
       <TableContainer component={Paper}>
@@ -384,7 +416,7 @@ const TableContent: React.FC<TableContentProps> = ({
                 </Box>
               </TableCell>
               <TableCell align="left" scope="row" sx={commonCellStyle}>
-                <Box sx={{ width: "70px", color:"#647082"}}>
+                <Box sx={{ width: "70px", color: "#647082" }}>
                   Sell($){" "}
                   <Image
                     src="/landing/arrows.svg"
@@ -461,7 +493,7 @@ const TableContent: React.FC<TableContentProps> = ({
                       sx={{
                         ...commonCellStyle,
                         color: "#647082",
-                        width: "100px",
+                        width: "100px"
                       }}
                     >
                       {row.name}
@@ -472,7 +504,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].sell}
@@ -482,7 +514,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].buy}
@@ -492,7 +524,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && row.rates[0].monthlyChange}%
@@ -500,13 +532,13 @@ const TableContent: React.FC<TableContentProps> = ({
                   <TableCell component="th" scope="row">
                     {/* make the grapghs to be shown when the monthly change is positive
                      and shown different when the monthly change is negative */}
-                   {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
-                       <Image
-                       src="/traders/graphs.svg"
-                       alt="icon"
-                       style={{ color: "#647082" }}
-                       height={30}
-                       width={70}
+                    {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
+                      <Image
+                        src="/traders/graphs.svg"
+                        alt="icon"
+                        style={{ color: "#647082" }}
+                        height={30}
+                        width={70}
                       />
                     ) : (
                       <Image
@@ -517,15 +549,13 @@ const TableContent: React.FC<TableContentProps> = ({
                         width={70}
                       />
                     )}
-                  
-                
                   </TableCell>
                   <TableCell
                     align="left"
                     sx={{
                       ...commonCellStyle,
                       color: "#647082",
-                      width: "100px",
+                      width: "100px"
                     }}
                   >
                     {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
@@ -561,7 +591,7 @@ const TableContent: React.FC<TableContentProps> = ({
               mt: "30px",
               fontSize: "12px",
               fontWeight: "500",
-              textDecoration: "none",
+              textDecoration: "none"
             }}
           >
             Subscribe to see more
@@ -579,4 +609,3 @@ interface CategoryMenuProps {
 }
 
 export default MarketAggregator;
-

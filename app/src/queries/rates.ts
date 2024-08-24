@@ -15,6 +15,7 @@ export const GET_RATES_BY_CATEGORY = gql`
       id
       icon
       name
+      country
       rates {
         buy
         sell
@@ -128,25 +129,27 @@ export const CRYPTO_RATES_CONVERTER = gql`
 
 
 export const Rates_Cat=gql`
-query GetRateProviders {
-  rateProviders {
-    id
+query rateCategories($where: RateCategoryWhereInput) {
+  rateCategories(where: $where) {
     name
-    country
-    rateCategory {
+    id
+    rateProviders {
+      country
+      icon
       id
       name
-    }
-    rates {
-      id
-      buy
-      sell
-      fiat {
-        name
-        symbol
+      updatedAt
+      rates {
+        buy
+        monthlyChange
+        sell
+        updatedAt
+        fiat {
+          id
+          symbol
+        }
       }
     }
-    icon
   }
 }
 `
