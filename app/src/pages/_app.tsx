@@ -2,15 +2,8 @@
 
 import "@/styles/globals.css";
 import { AppProps } from "next/app";
-import {
-  useEffect,
-  useState,
-  ReactElement,
-  ReactNode,
-} from "react";
-import {
-  useInstallWrapper,
-} from "@/components/hooks/useInstallWrapper";
+import { useEffect, useState, ReactElement, ReactNode } from "react";
+import { useInstallWrapper } from "@/components/hooks/useInstallWrapper";
 import { ThemeProvider } from "@/context/ThemeContext";
 import CssBaseline from "@mui/material/CssBaseline";
 import { Toaster } from "react-hot-toast";
@@ -25,6 +18,12 @@ import { useRouter } from "next/router";
 import { ApolloWrapper } from "@/apollo/ApolloWrapper";
 import { LoadingProvider } from "@/context/LoadingProvider";
 import Loading from "@/components/Loading/Loader";
+import dynamic from "next/dynamic";
+
+const MoonPayProvider = dynamic(
+  () => import("@moonpay/moonpay-react").then((mod) => mod.MoonPayProvider),
+  { ssr: false }
+);
 
 // Define Apollo Client setup
 // // const httpLink = new HttpLink({ uri: "http://localhost:4000/graphql" });
@@ -195,27 +194,29 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
       setIsInstalled={setIsInstalled}
     >
       <PasswordWrapperProvider>
-        <ThemeProvider>
-          <CssBaseline />
-          <ApolloWrapper>
-            <LoadingProvider>
-              <Loading />
-              <AuthProvider>
-                <Box>
-                  <Toaster />
-                  {/* <NoSSR> */}
-                  {getLayout(
-                    <ProtectedComponent
-                      Component={Component}
-                      pageProps={pageProps}
-                    />
-                  )}
-                  {/* </NoSSR> */}
-                </Box>
-              </AuthProvider>
-            </LoadingProvider>
-          </ApolloWrapper>
-        </ThemeProvider>
+        <MoonPayProvider apiKey="pk_test_7Ycbc7J9gLs10CFBJA8MMxn0YxgRjh1e">
+          <ThemeProvider>
+            <CssBaseline />
+            <ApolloWrapper>
+              <LoadingProvider>
+                <Loading />
+                <AuthProvider>
+                  <Box>
+                    <Toaster />
+                    {/* <NoSSR> */}
+                    {getLayout(
+                      <ProtectedComponent
+                        Component={Component}
+                        pageProps={pageProps}
+                      />
+                    )}
+                    {/* </NoSSR> */}
+                  </Box>
+                </AuthProvider>
+              </LoadingProvider>
+            </ApolloWrapper>
+          </ThemeProvider>
+        </MoonPayProvider>
       </PasswordWrapperProvider>
     </InstallPwaWrapperProvider>
   );
