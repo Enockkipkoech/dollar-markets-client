@@ -44,8 +44,6 @@ const ReceiptTrade = () => {
 
   const { user } = useAuth();
 
-  console.log("user", user?.photo);
-
   const router = useRouter();
   const { trader, selectedItem, selectLock, amount } = router.query;
 
