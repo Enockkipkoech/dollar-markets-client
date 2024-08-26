@@ -227,7 +227,7 @@ const FeedCardComponent = () => {
             >
               <Box
                 style={{ textDecoration: "none" }}
-                onClick={() => handleCardClick(card.id)}
+                onClick={() => handleCardClick(card.id)} 
               >
                 <Box
                   sx={{

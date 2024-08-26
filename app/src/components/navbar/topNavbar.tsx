@@ -66,7 +66,6 @@ const TopNavbar = () => {
   });
 
   useEffect(() => {
-    //refecth every 60 seconds
     const interval = setInterval(() => {
       refetchCurrencyRates();
     }, 1000 * 60 * 60);
@@ -85,7 +84,6 @@ const TopNavbar = () => {
   useEffect(() => {
     getCountryCountryCode()
       .then((data) => {
-        console.log("User IP: -> ", data);
         setCountryInfo(data);
       })
       .catch((error) => {
@@ -216,7 +214,6 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            // onClick={() => router.push("/instant-pay/ip2p")}
             onClick={() => router.push("/transfer")}
           />
 
