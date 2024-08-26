@@ -6,6 +6,8 @@ interface DefaultLayoutProps {
 }
 const AuthRequireWrapper: React.FC<DefaultLayoutProps> = ({ children }) => {
   const { user } = useAuth();
+
+
   const router = useRouter();
   useEffect(() => {
     // GEt the authenticated user
