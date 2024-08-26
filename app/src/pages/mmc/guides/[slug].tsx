@@ -40,73 +40,58 @@ function Guide() {
   const router = useRouter();
   const { slug } = router.query;
 
-  const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
-
-  const getPostBySlug = async (slug: string) => {
-    butter.post
-      .retrieve(slug)
-      .then((res) => {
-        if (res && res.data) {
-          setPost(res.data);
-        }
-      })
-      .catch((err) => {
-        toast.error("Error fetching post");
-      });
-  };
-
-  useEffect(() => {
-    if (slug) {
-      getPostBySlug(slug as string);
-    }
-  }, [slug]);
-
   if (!post) {
     return null;
   }
 
   return (
-    <>
-      <DefaultLayout pageTitle="Articles">
-        <GuideWrapper>
-          <Box sx={{ width: "98%", m: "auto" }}>
-            <Box
-              sx={{
-                width: "100%",
-                "*": {
-                  img: { maxWidth: "80vw", height: "auto" },
-                  ul: { paddingLeft: "20px" },
-                  h1: { fontSize: "30px", fontWeight: "500", color: "#0063F5" },
-                  h2: {
-                    fontSize: "25px",
-                    fontWeight: "500",
-                    marginTop: "25px",
-                    marginBottom: "10px",
+    post && (
+      <>
+        <DefaultLayout pageTitle="Articles">
+          <GuideWrapper>
+            <Box sx={{ width: "98%", m: "auto" }}>
+              <Box
+                sx={{
+                  width: "100%",
+                  "*": {
+                    img: { maxWidth: "80vw", height: "auto" },
+                    ul: { paddingLeft: "20px" },
+                    h1: {
+                      fontSize: "30px",
+                      fontWeight: "500",
+                      color: "#0063F5",
+                    },
+                    h2: {
+                      fontSize: "25px",
+                      fontWeight: "500",
+                      marginTop: "25px",
+                      marginBottom: "10px",
+                    },
+                    h3: {
+                      fontSize: "20px",
+                      fontWeight: "500",
+                      marginTop: "20px",
+                      marginBottom: "10px",
+                    },
                   },
-                  h3: {
-                    fontSize: "20px",
-                    fontWeight: "500",
-                    marginTop: "20px",
-                    marginBottom: "10px",
-                  },
-                },
-              }}
-            >
-              <br />
-              <CategoryTitle>{post.title}</CategoryTitle>
-              <br />
-              <hr />
-              <br />
-              <br />
-              <ArticleCategoryDescription>
-                <div dangerouslySetInnerHTML={{ __html: post.body }}></div>
-              </ArticleCategoryDescription>
-              <br />
+                }}
+              >
+                <br />
+                <CategoryTitle>{post.title}</CategoryTitle>
+                <br />
+                <hr />
+                <br />
+                <br />
+                <ArticleCategoryDescription>
+                  <div dangerouslySetInnerHTML={{ __html: post.body }}></div>
+                </ArticleCategoryDescription>
+                <br />
+              </Box>
             </Box>
-          </Box>
-        </GuideWrapper>
-      </DefaultLayout>
-    </>
+          </GuideWrapper>
+        </DefaultLayout>
+      </>
+    )
   );
 }
 
