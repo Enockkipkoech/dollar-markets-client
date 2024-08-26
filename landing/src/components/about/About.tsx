@@ -175,7 +175,7 @@ const About = () => {
                 }}
               >
                 <br />
-                Imagine an individual with access to a smartphone and WiFi.
+                Imagine an individual with access to a smartphone and Internet.
                 Despite having these tools, they face limited opportunities to
                 earn, learn and participate in global financial markets.
                 Traditional barriers such as lack of knowledge, limited access
