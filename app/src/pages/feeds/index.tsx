@@ -20,7 +20,6 @@ const DollarFeeds = styled(Box)(() => ({
 
 const flags = [
   { name: "Kenya", src: Kenya },
-  { name: "Uganda", src: Uganda },
   { name: "Burundi", src: Burundi },
   { name: "Rwanda", src: Rwanda },
   { name: "Tanzania", src: Tanzania },
@@ -28,7 +27,7 @@ const flags = [
 
 const index = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedFlag, setSelectedFlag] = useState<string>(Kenya.src);
+  const [selectedCountry, setSelectedCountry] = useState<string>("Kenya");
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -38,8 +37,8 @@ const index = () => {
     setAnchorEl(null);
   };
 
-  const handleFlagSelect = (flagSrc: string) => {
-    setSelectedFlag(flagSrc);
+  const handleFlagSelect = (country: string) => {
+    setSelectedCountry(country);
     handleClose();
   };
 
@@ -82,7 +81,10 @@ const index = () => {
               alt="dropDown"
             />
             <Image
-              src={selectedFlag}
+              src={
+                flags.find((flag) => flag.name === selectedCountry)?.src ||
+                Kenya.src
+              }
               width={25}
               height={25}
               alt="Selected flag"
@@ -108,7 +110,7 @@ const index = () => {
             {flags.map((flag) => (
               <MenuItem
                 key={flag.name}
-                onClick={() => handleFlagSelect(flag.src)}
+                onClick={() => handleFlagSelect(flag.name)}
               >
                 <Image src={flag.src} width={22} height={21} alt={flag.name} />
                 <Typography sx={{ ml: 2, fontFamily: "DM Sans" }}>
@@ -118,7 +120,7 @@ const index = () => {
             ))}
           </Menu>
         </Box>
-        <FeedCardComponent />
+        <FeedCardComponent selectedCountry={selectedCountry} />
         <Box
           sx={{
             background: "inherit",
