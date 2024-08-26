@@ -4,6 +4,9 @@ import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CloseSharpIcon from "@mui/icons-material/CloseSharp";
+import dynamic from "next/dynamic";
+import { useAuth } from "@/context/AuthProvider";
+import { RampInstantSDK } from "@ramp-network/ramp-instant-sdk";
 
 export interface PaymentMethodProps {
   id: string;
@@ -51,7 +54,13 @@ interface SelectPaymentMethodModalProps {
   handlePaymentChange: (paymentMethod: string) => void;
   paymentMethods?: PaymentMethodProps[];
   setPaymentMethodId: React.Dispatch<React.SetStateAction<string>>;
+  amount?: number;
 }
+// MoonPayBuyWidget is a dynamic import
+const MoonPayBuyWidget = dynamic(
+  () => import("@moonpay/moonpay-react").then((mod) => mod.MoonPayBuyWidget),
+  { ssr: false }
+);
 
 const PaymentOption = ({
   paymentMethod,
@@ -59,12 +68,14 @@ const PaymentOption = ({
   onClick,
   isRecommended,
   setPaymentMethodId,
+  label,
 }: {
   paymentMethod: string;
   paymentMethodId?: string;
   onClick: (paymentMethod: string) => void;
   isRecommended: boolean;
   setPaymentMethodId: React.Dispatch<React.SetStateAction<string>>;
+  label?: string;
 }) => {
   const theme = useTheme();
   return (
@@ -101,10 +112,10 @@ const PaymentOption = ({
         </Box>
         <BlackTypo>
           {paymentMethod === "mpesa"
-            ? "Pay with M-Pesa"
+            ? "Buy with M-Pesa"
             : paymentMethod === "card"
-            ? "Pay with card"
-            : "Pay with Wallet"}
+            ? label
+            : "Buy with Wallet"}
         </BlackTypo>
       </Box>
       {isRecommended && (
@@ -124,8 +135,12 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
   handlePaymentChange,
   paymentMethods,
   setPaymentMethodId,
+  amount,
 }) => {
   const theme = useTheme();
+  const [isMoonPayVisible, setIsMoonPayVisible] = useState(false);
+
+  const { user } = useAuth();
 
   //check if payment methods include mpesa
   const hasMpesa = paymentMethods?.some((method) =>
@@ -141,6 +156,23 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
   const hasWallet = paymentMethods?.some((method) =>
     method.name.toLowerCase().includes("wallet")
   );
+
+  const openRamp = async (isClose = false) => {
+    const instant = new RampInstantSDK({
+      hostAppName: "Dollars App",
+      hostLogoUrl: "https://app.dollarapp.me/logo.svg",
+      hostApiKey: "your_host_api_key",
+      enabledFlows: ["ONRAMP", "OFFRAMP"],
+      defaultAsset: "ETH",
+      fiatCurrency: "USD",
+      userAddress: user?.pkAddress!,
+    });
+
+    if (isClose) {
+      instant.close();
+    }
+    instant.show();
+  };
 
   return (
     <Box
@@ -190,17 +222,42 @@ const SelectPaymentMethodModal: React.FC<SelectPaymentMethodModalProps> = ({
             />
           )}
           {hasCard && (
-            <PaymentOption
-              paymentMethod="card"
-              onClick={handlePaymentChange}
-              isRecommended={false}
-              paymentMethodId={
-                paymentMethods?.find((method) =>
-                  method.name.toLowerCase().includes("card")
-                )?.id
-              }
-              setPaymentMethodId={setPaymentMethodId}
-            />
+            <>
+              <MoonPayBuyWidget
+                variant="overlay"
+                baseCurrencyCode="USD"
+                baseCurrencyAmount={amount ? amount.toString() : "40"}
+                defaultCurrencyCode="ETH"
+                currencyCode="ETH"
+                visible={isMoonPayVisible}
+                walletAddress={user?.pkAddress!}
+              />
+              <PaymentOption
+                paymentMethod="card"
+                label="Buy with MoonPay"
+                onClick={() => setIsMoonPayVisible(true)}
+                isRecommended={false}
+                paymentMethodId={
+                  paymentMethods?.find((method) =>
+                    method.name.toLowerCase().includes("card")
+                  )?.id
+                }
+                setPaymentMethodId={setPaymentMethodId}
+              />
+              {/*  */}
+              <PaymentOption
+                paymentMethod="card"
+                label="Buy with Ramp"
+                onClick={() => openRamp(false)}
+                isRecommended={false}
+                paymentMethodId={
+                  paymentMethods?.find((method) =>
+                    method.name.toLowerCase().includes("card")
+                  )?.id
+                }
+                setPaymentMethodId={setPaymentMethodId}
+              />
+            </>
           )}
           {hasWallet && (
             <PaymentOption
