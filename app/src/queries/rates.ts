@@ -15,6 +15,7 @@ export const GET_RATES_BY_CATEGORY = gql`
       id
       icon
       name
+      country
       rates {
         buy
         sell
@@ -30,10 +31,25 @@ export const GET_RATES_BY_CATEGORY = gql`
 `;
 
 export const GET_RATE_PROVIDERS = gql`
-  query RatesProviders {
+  query GetRateProviders {
     rateProviders {
-      name
       id
+      name
+      country
+      rateCategory {
+        id
+        name
+      }
+      rates {
+        id
+        buy
+        sell
+        fiat {
+          name
+          symbol
+        }
+      }
+      icon
     }
   }
 `;
@@ -125,3 +141,30 @@ export const CRYPTO_RATES_CONVERTER = gql`
     }
   }
 `;
+
+
+export const Rates_Cat=gql`
+query rateCategories($where: RateCategoryWhereInput) {
+  rateCategories(where: $where) {
+    name
+    id
+    rateProviders {
+      country
+      icon
+      id
+      name
+      updatedAt
+      rates {
+        buy
+        monthlyChange
+        sell
+        updatedAt
+        fiat {
+          id
+          symbol
+        }
+      }
+    }
+  }
+}
+`

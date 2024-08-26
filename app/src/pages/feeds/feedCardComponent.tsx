@@ -159,9 +159,9 @@ const FeedCardComponent = () => {
 
   //To be uncommented once redirect URLs to medium are provided from backend
 
-  // const handleCardClick = (feedId: string) => {
-  //   router.push(`/feeds/${feedId}`);
-  // };
+  const handleCardClick = (feedId: string) => {
+    router.push(`/feeds/${feedId}`);
+  };
 
   return (
     <Box sx={{ display: "flex", gap: "2rem", flexDirection: "column" }}>
@@ -227,7 +227,7 @@ const FeedCardComponent = () => {
             >
               <Box
                 style={{ textDecoration: "none" }}
-                // onClick={() => handleCardClick(card.id)}
+                onClick={() => handleCardClick(card.id)}
               >
                 <Box
                   sx={{

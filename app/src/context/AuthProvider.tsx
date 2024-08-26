@@ -19,6 +19,7 @@ export const AuthProvider = ({ children }) => {
     variables: {},
   });
 
+
   useEffect(() => {
     if (data) {
       console.log("User Info: ", data?.currentUser);

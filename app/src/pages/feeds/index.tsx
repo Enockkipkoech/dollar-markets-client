@@ -1,9 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import { Box, styled, Typography } from "@mui/material";
+import { Box, Menu, MenuItem, styled, Typography } from "@mui/material";
 import Image from "next/image";
 import FeedCardComponent from "./feedCardComponent";
 import withAuth from "@/wraps/withAuth";
+import Kenya from "../../../public/nav/flag.svg";
+import Uganda from "../../../public/uganda.webp";
+import Burundi from "../../../public/burundi.webp";
+import Rwanda from "../../../public/rwanda.webp";
+import Tanzania from "../../../public/tanzania.webp";
 
 const DollarFeeds = styled(Box)(() => ({
   display: "flex",
@@ -13,11 +18,42 @@ const DollarFeeds = styled(Box)(() => ({
   margin: "2rem 0",
 }));
 
+const flags = [
+  { name: "Kenya", src: Kenya },
+  { name: "Uganda", src: Uganda },
+  { name: "Burundi", src: Burundi },
+  { name: "Rwanda", src: Rwanda },
+  { name: "Tanzania", src: Tanzania },
+];
+
 const index = () => {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [selectedFlag, setSelectedFlag] = useState<string>(Kenya.src);
+
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const handleFlagSelect = (flagSrc: string) => {
+    setSelectedFlag(flagSrc);
+    handleClose();
+  };
+
+  const open = Boolean(anchorEl);
   return (
     <DefaultLayout>
       <DollarFeeds>
-        <Box>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <Typography
             sx={{
               fontFamily: "DM Sans",
@@ -25,8 +61,62 @@ const index = () => {
               fontSize: "32px",
             }}
           >
-            <span style={{ color: "#D6FC3E" }}>Trending</span> Insights
+            <span style={{ color: "#D6FC3E" }}>Dollar</span> Insights
           </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "7px",
+              alignItems: "center",
+              paddingRight: "5px",
+              background: "#212126",
+              padding: "8px 15px",
+              borderRadius: "20px",
+            }}
+            onClick={handleClick}
+          >
+            <Image
+              src="/nav/dropDown.svg"
+              height={10}
+              width={10}
+              alt="dropDown"
+            />
+            <Image
+              src={selectedFlag}
+              width={25}
+              height={25}
+              alt="Selected flag"
+              quality={100}
+              layout="fixed"
+              objectFit="contain"
+            />
+          </Box>
+
+          <Menu
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            sx={{
+              zIndex: 1300,
+              "& .MuiPaper-root": {
+                backgroundColor: "#2E3B55",
+                borderRadius: "8px",
+                boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.25)",
+              },
+            }}
+          >
+            {flags.map((flag) => (
+              <MenuItem
+                key={flag.name}
+                onClick={() => handleFlagSelect(flag.src)}
+              >
+                <Image src={flag.src} width={22} height={21} alt={flag.name} />
+                <Typography sx={{ ml: 2, fontFamily: "DM Sans" }}>
+                  {flag.name}
+                </Typography>
+              </MenuItem>
+            ))}
+          </Menu>
         </Box>
         <FeedCardComponent />
         <Box

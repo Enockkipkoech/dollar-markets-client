@@ -126,18 +126,6 @@ const TopNavbar = () => {
               zIndex: 2,
               padding: "0 20px",
               height: "100%",
-
-              // "&::before": {
-              //   content: '""',
-              //   position: "absolute",
-              //   top: 0,
-              //   left: "-20px",
-              //   width: "calc(100% + 40px)",
-              //   height: "100%",
-              //   zIndex: -1,
-              //   background: "#131316",
-              //   clipPath: "path('M0 0 C50 10, 170 -5, 325 10 C400 85, 400 60, 450 20 V100 H0 Z')",
-              // },
             }}
           >
             <Box

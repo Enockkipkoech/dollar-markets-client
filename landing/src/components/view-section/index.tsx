@@ -26,7 +26,7 @@ interface ViewSectionProps {
  */
 
 const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
-  console.log("Info: ", info);
+  // console.log("Info: ", info);
   const [countryCode, setCountryCode] = React.useState<string>("KES");
   const [countryCodeUSD, setCountryCodeUSD] = React.useState<string>("USD");
   const [exchangeRate, setExchangeRate] = React.useState<number>(129.34);

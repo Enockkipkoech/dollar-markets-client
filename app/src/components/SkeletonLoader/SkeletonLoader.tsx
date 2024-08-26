@@ -1,5 +1,5 @@
 import React from "react";
-import { Stack, Skeleton } from "@mui/material";
+import { Stack, Skeleton, Box } from "@mui/material";
 
 interface TransactionsSkeletonProps {
   numberOfSkeletons: number;
@@ -20,7 +20,9 @@ const SkeletonLoader = ({
   return (
     <Stack spacing={1}>
       {variant === "largeCard" ? (
-        <Skeleton variant="rounded" height={100} />
+        <Box>
+          <Skeleton variant="rounded" height={100} sx={{ marginY: 3, width: "98%"}} />
+        </Box>
       ) : (
         renderSkeletons()
       )}
