@@ -28,7 +28,7 @@ const PushPayPage = () => {
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [phone, setPhone] = useState("");
-  const [currency, setCurrency] = useState("");
+  const [email, setEmail] = useState("");
   const [description, setDescription] = useState("");
 
   const router = useRouter();
@@ -41,7 +41,7 @@ const PushPayPage = () => {
   //  actions
   const handlePullRequest = async (opts: {
     amount: string;
-    currency: string;
+    email: string;
     name?: string;
     phone: string;
     description: string;
@@ -51,10 +51,11 @@ const PushPayPage = () => {
         variables: {
           data: {
             amount: opts.amount,
-            currency: opts.currency,
+            email: opts.email,
             name: opts.name,
             phone: opts.phone,
             description: opts.description,
+            currency: "KES",
           },
         },
       });
@@ -94,7 +95,7 @@ const PushPayPage = () => {
     name: false,
     phone: false,
     amount: false,
-    currency: false,
+    email: false,
     token: false,
     description: false,
   });
@@ -103,13 +104,7 @@ const PushPayPage = () => {
     let hasError = false;
 
     // Validate fields
-    const fields = [
-      "name",
-      "phone",
-      "currency",
-      "description",
-      "amount",
-    ] as const;
+    const fields = ["name", "phone", "email", "description", "amount"] as const;
     fields.forEach((field) => {
       if (!eval(field)) {
         setError((prev) => ({ ...prev, [field]: true }));
@@ -124,7 +119,7 @@ const PushPayPage = () => {
         amount: amount!,
         name,
         phone: phone,
-        currency: currency,
+        email: email,
         description,
       });
     }
@@ -330,12 +325,12 @@ const PushPayPage = () => {
             </Typography>
             <TextField
               placeholder="e.g email@gmail.com"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              error={error.currency}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={error.email}
               sx={{
                 width: "100%",
-                background: error.currency ? "#1E1E24" : "#1E1E24",
+                background: error.email ? "#1E1E24" : "#1E1E24",
                 borderRadius: "3px",
                 "& .MuiInputBase-root": {
                   color: "#FFFFFF",
