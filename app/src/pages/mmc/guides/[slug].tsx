@@ -3,7 +3,7 @@ import { Box, Typography, styled } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { GuideWrapper } from "@/styles/guides";
-// import Butter from "buttercms";
+import Butter from "buttercms";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 
@@ -40,30 +40,30 @@ function Guide() {
   const router = useRouter();
   const { slug } = router.query;
 
-  // const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
+  const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
 
-  // const getPostBySlug = async (slug: string) => {
-  //   butter.post
-  //     .retrieve(slug)
-  //     .then((res) => {
-  //       if (res && res.data) {
-  //         setPost(res.data);
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       toast.error("Error fetching post");
-  //     });
-  // };
+  const getPostBySlug = async (slug: string) => {
+    butter.post
+      .retrieve(slug)
+      .then((res) => {
+        if (res && res.data) {
+          setPost(res.data);
+        }
+      })
+      .catch((err) => {
+        toast.error("Error fetching post");
+      });
+  };
 
-  // useEffect(() => {
-  //   if (slug) {
-  //     getPostBySlug(slug as string);
-  //   }
-  // }, [slug]);
+  useEffect(() => {
+    if (slug) {
+      getPostBySlug(slug as string);
+    }
+  }, [slug]);
 
-  // if (!post) {
-  //   return null;
-  // }
+  if (!post) {
+    return null;
+  }
 
   return (
     <>
