@@ -3,24 +3,24 @@ import { WhiteButton } from "@/styles/Buttons";
 import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 import withAuth from "@/wraps/withAuth";
 import { Box, Typography, Button, Grid, Link, Avatar } from "@mui/material";
-import Butter from "buttercms";
+// import Butter from "buttercms";
 import React, { useEffect, useState } from "react";
 
 function All() {
   const [posts, setPosts] = useState<any>([]);
 
-  const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
-  const getPosts = async () => {
-    butter.post.list({ page: 1, page_size: 10 }).then((res) => {
-      if (res && res.data) {
-        setPosts(res.data);
-      }
-    });
-  };
+  // const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
+  // const getPosts = async () => {
+  //   butter.post.list({ page: 1, page_size: 10 }).then((res) => {
+  //     if (res && res.data) {
+  //       setPosts(res.data);
+  //     }
+  //   });
+  // };
 
-  useEffect(() => {
-    getPosts();
-  }, [posts.length]);
+  // useEffect(() => {
+  //   getPosts();
+  // }, [posts.length]);
 
   return (
     <>

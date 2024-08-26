@@ -4,7 +4,7 @@ import DefaultLayout from "@/components/layouts";
 import { CardWhiteTypo, BigWhiteTypo } from "@/styles/Typos";
 import { Avatar, Box, Button, Grid, Link, Typography } from "@mui/material";
 import Image from "next/image";
-import Butter from "buttercms";
+// import Butter from "buttercms";
 import { useRouter } from "next/router";
 import AuthCard from "@/components/AuthCard";
 import withAuth from "@/wraps/withAuth";
@@ -13,18 +13,18 @@ function MMC() {
   const [posts, setPosts] = useState<any>([]);
   const router = useRouter();
 
-  const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
-  const getPosts = async () => {
-    butter.post.list({ page: 1, page_size: 10 }).then((res) => {
-      if (res && res.data) {
-        setPosts(res.data);
-      }
-    });
-  };
+  // const butter = Butter(process.env.NEXT_PUBLIC_BUTTER_CMS_API_KEY!);
+  // const getPosts = async () => {
+  //   butter.post.list({ page: 1, page_size: 10 }).then((res) => {
+  //     if (res && res.data) {
+  //       setPosts(res.data);
+  //     }
+  //   });
+  // };
 
-  useEffect(() => {
-    getPosts();
-  }, [posts.length]);
+  // useEffect(() => {
+  //   getPosts();
+  // }, [posts.length]);
 
   return (
     <>
