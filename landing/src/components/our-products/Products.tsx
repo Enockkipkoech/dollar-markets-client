@@ -171,7 +171,7 @@ const Products = () => {
               <h1>Dollar Wallet</h1>
               <p>
                 Our multi-currency wallet feature allows users to manage various
-                currencies in one place, providing access to crypto, dollar, and
+                currencies in one place, providing access to crypto, dollars, and
                 local currency wallets tailored to each user&apos;s country.
               </p>
             </Grid2>
@@ -202,7 +202,7 @@ const Products = () => {
               />
               <h1>ip2p</h1>
               <p>
-                Our IP2P (Instant Peer-to-Peer) eature facilitates direct,
+                Our IP2P (Instant Peer-to-Peer) feature facilitates direct,
                 real-time cryptocurrency trading between users, offering a
                 convenient and efficient method for buying and selling digital
                 assets.
