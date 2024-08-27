@@ -1,10 +1,9 @@
 import { Box, Button, Checkbox, keyframes, styled } from "@mui/material";
-import { text } from "stream/consumers";
 
 export const CardContainer = styled(Box)(() => ({
   background: "#EDF1F7",
   borderRadius: "12px",
-  padding: "5%",
+  padding: "3%",
   marginTop: "10px",
 
   ".balance": {

@@ -1,4 +1,12 @@
-export const COUNTRIES_DATA = [
+export type CountryType = {
+  code: string;
+  name: string;
+  country: string;
+  country_code: string;
+  url: string;
+};
+
+export const COUNTRIES_DATA: CountryType[] = [
   {
     code: "AED",
     name: "UAE Dirham",
@@ -293,12 +301,12 @@ export const COUNTRIES_DATA = [
     country_code: "ET",
     url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAOuSURBVHja7Jc9bBxFFMd/M7t754/78Eds4wCCGCMikFGKiI+CBlEAAYFEFCkSQgIhJTUSDUgUlLQgJGgoUyCEJUAgCgorFCRFhCNCCoSDsQ3+uDv7fHt3uzszj+LOvnN0lzPNucmTRrujmTfzf2/evP8bJSIcpWiOWO4CUIAHpJvffooFIh/Inf36w6KnVZ9dr7n0yvtjPpDXSvHMfXN9BfB7YRkg7wNpK47IJuxEIUjb4UCr335o0uH/9jl0n5dPDxNbA5D2Aaxz1E1MZJK+WF+3MUkDAD6AcZZ6ElOzMUjLgD30Ii0jlLrN6PaxPUPVwfG9dZQ0uoHnk4htAbBiCU2dWhId7upoAS2IU429tIBTiDtcIPtaY51rAQgT2KpFhEncUzmdMthSmmQlh90ZAMAbqRM8UMYbjohiv+cakdXsxG0e+OmFBdDTINWeyoXiEG989CK14hAnZzcwieaPq+Nkbnl88c4PjI9VD+HCIWAHfy8TihiQXZCwY/O8HZCQ5VWfV989Q3nbEWSKTI6tMza6wXCuQGlLce6959kqgJcu7et5Xnlfv9V2EZu0PAAJIrsgUce7ZhLwB0I+nX+SY/lNhnN1po9VyAxWGc0mJCZiqzTEViHLZ9/M8sGFBUQSDl6qqC1UE8C0AzDgKs2BDllLC1GouXIjS0rVeWpmiUotzc+LE6QCw6MPFpgY2eTH1Ye58tsIEtVQKES6BKXEoLyDHkDCrgCUCOI8KtUqfy5NUArv4a0zvzK/MEFmwPHsqRU++eo0aysDnJrbBNkGUY3WUQJQuRYAcQaFBVxn1nDge4bHTvxLcX2YYjng6s1Jzj93HWs1v9yYoh4pRrMhcw+tY+1eApCuPCQuadGxONOc7O7Y3j57jbXtLCP5KlPjZb67PMO3l2c4cbyAThnWqoO8+dq1nuuANAK/GRGP1P65/6bvGaB3HlhcneTli+fYiHPkMyG12Ce2PtOqwvznX/L4vRuHSEUpjA0YnF4+6QMsnR4iEEHiuEfxIEynt/lYvufSwBx/2RwiMFsp8Xq0yPGXtrkVZxG5A1EBKpUi0botBkhQgd847B4SmoAnWOHp8G8qYQoUZCTCoKkQgHb0SsgqANeeB5y4JoEcrkKuN4snDwsCIUEX7u5eh8kBMnIWpRT/t0DvbWuX/ZXaJyPd8IA0eLZvlajCtbOhNAHoTKZvGJyTfQBWBErl8lFU5VYBU8AcMNHnzTeB66r5Jsg2v/2UCNhVdx+nRw3gvwEAvgXJ97EK1AgAAAAASUVORK5CYII=",
   },
-  {
-    code: "EUR",
-    name: "Euro",
-    country: "European Union",
-    country_code: "eu",
-  },
+  // {
+  //   code: "EUR",
+  //   name: "Euro",
+  //   country: "European Union",
+  //   country_code: "eu",
+  // },
   {
     code: "FJD",
     name: "Fiji Dollar",
@@ -642,12 +650,12 @@ export const COUNTRIES_DATA = [
     country_code: "MN",
     url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAMKSURBVHja7Je/qxxVFMc/Z2b2zUuy+16QhBgrG8tAwEJELYR0qQORtCmTQkgf0lmK+h+I+B8Igo3Fs7GIYKOmCZiQYIJvs9mdX/fec1LM7L7ZJG/nIvhekwvDHXbnnPu553zPnTNiZhznSDjm8QZAgBTIu/koRwDqDNh5eOWzfyUdDsY3N+9Eeb7x9e2IrSe88/23b2XAriTC9scfDdpcPDOJAojx1fzxJ8BuBuQWAjQN+mzGsixFBIB+me7Xrsua9TL4ahnrk6drtiKy5ifZ3YGmBsgzALxiZYVVdWuQGyRghaw5dmovLfj6M2Tp59CnqhpcACADsODRqkSrEoAT73sAyr1s3S5oVAqWfg4dWxnm3AEA3mNFgZWtYf2bIrlh5Xph1D4OYOnn0P+zFA2+BxACOpujiwUAO9cbAKZfbv23CMwXA4RA3RwAqPPoYo4VLbn+06ANYA4rD3RQxkagKDYDYljTA8AcVi3QskJywz9ymEKYjSAIiIEXqhA6dYNIO7cqZ+13XRS9rUpv7p4PivUjYLXn7FePwWoeXxsj2w22AHu+xdvfteF8dHVM5e21Zbq8X+3wsAh0hOI9+J4IzQfM5mCOrfeM7LxDp5BfGGFWdmEVSh8iUzCgAddAmvarwIGfAo7iF0/2rsM/TCh+Tjh9q3UWpp55EwcQptPND4xGpJPJugjbd4OyfdFz6nJNuZfi7o+ATniqaOxrRm3jQUUIqPf9FPhWaKYkpz3Vr8LJSw3+nvQAjOjuSTejihrmXgbAAKX4MQVRtEyZ/5Cw+3kvArHd2wAAZpjrVYH3vlWoKfkHDacutwrd/gSw1pmpEru+RQD4TtAJsMoHGNVeSvMX1HeF8qesi4y11JEXQ5cIoa8BVeXBpxOsbBfc/yJfAf394Xh1H90/R2hFtReBoOGVw+R/7QNF0C5NbQqWZ+jREawAslXnIkIyHm+0O5HFNdFDftoU2AogqMH+bDZoNBs64ZatW4SvTiVBgHPABeDsEbflT4DfpfsmmHTzUY4aeC5vPk6PG+DFAKlY79hjl1d8AAAAAElFTkSuQmCC",
   },
-  {
-    code: "MOP",
-    name: "Macanese Pataca",
-    country: "Macau",
-    country_code: "mi",
-  },
+  // {
+  //   code: "MOP",
+  //   name: "Macanese Pataca",
+  //   country: "Macau",
+  //   country_code: "mi",
+  // },
   {
     code: "MRU",
     name: "Mauritanian Ouguiya",
