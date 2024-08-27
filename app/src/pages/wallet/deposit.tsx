@@ -178,7 +178,7 @@ const LoadWallet = () => {
             style={{
               color: "#fff",
               marginTop: "30px",
-              fontFamily: "Inter",
+              fontFamily: "DM Sans",
               fontWeight: "500",
               fontSize: "14px",
             }}
@@ -208,7 +208,7 @@ const LoadWallet = () => {
               height: "calc(100vh - 470px)",
               "*": {
                 color: "#415156",
-                fontFamily: "Inter",
+                fontFamily: "DM Sans",
               },
               input: {
                 border: "none",
@@ -238,7 +238,7 @@ const LoadWallet = () => {
           >
             <input
               type="text"
-              placeholder="0.00"
+              placeholder="0"
               value={numberWithCommas(depositAmount)}
               onChange={handleInputChange}
             />
