@@ -25,6 +25,7 @@ import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 interface ExploreProps {
   title: string;
@@ -33,6 +34,7 @@ interface ExploreProps {
 }
 
 const DollarWallet = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
   const theme = useTheme();
@@ -253,7 +255,7 @@ const DollarWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : "USD"}
+                {hideAmounts ? "***" : selectedCurrency || "USD"}
               </span>
               <span
                 className="currency"
@@ -266,10 +268,10 @@ const DollarWallet = () => {
               >
                 {hideAmounts
                   ? "********"
-                  : formattedNumber(
+                  : convertPrice(parseFloat(formattedNumber(
                       wallet?.fiatWallet?.balance /
                         currencyRates?.currencyRate?.data?.value!
-                    )}
+                    )))}
               </span>
             </ItemsRow>
           </ItemsColumn>
