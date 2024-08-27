@@ -33,6 +33,7 @@ const TransactionsTable = ({
   symbol
 }: TransactionsTableProps) => {
   const theme = useTheme();
+  
   const getStatusColor = (status) => {
     switch (status) {
       case "Pending":
@@ -92,7 +93,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}
@@ -102,7 +103,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}
@@ -112,7 +113,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 display: "flex",
                 alignItems: "center",
@@ -124,7 +125,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}
