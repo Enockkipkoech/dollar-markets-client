@@ -20,6 +20,7 @@ import { LoadingProvider } from "@/context/LoadingProvider";
 import Loading from "@/components/Loading/Loader";
 import dynamic from "next/dynamic";
 import { PriceProvider } from "@/context/PriceContext";
+import Script from "next/script";
 
 const MoonPayProvider = dynamic(
   () => import("@moonpay/moonpay-react").then((mod) => mod.MoonPayProvider),
@@ -93,7 +94,6 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   let pwaInstance = null;
 
   if (typeof window !== "undefined") {
-    // Check if localStorage is available in the browser environment
     const storedInstance = localStorage.getItem("PWA_INSTANCE");
     if (storedInstance) {
       try {
@@ -106,6 +106,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
   const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+
 
   useEffect(() => {
     // Function to check if service worker is controlling the page
@@ -181,11 +182,9 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
 
       if (outcome === "accepted") {
         setIsInstalled(true);
-        // localStorage.setItem("PWA_INSTANCE", JSON.stringify(true));
       }
       setDeferredPrompt(null);
       setIsInstalled(false);
-      // localStorage.setItem("PWA_INSTANCE", JSON.stringify(false));
     }
   };
 

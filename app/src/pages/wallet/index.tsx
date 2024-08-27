@@ -20,24 +20,23 @@ const Wallets = () => {
   };
 
   const tabInfo = [
-    {
-      label: "Local Currency",
-      currency: "LOCAL",
-      tooltip:
-        "A wallet used to store and manage physical or digital currency issued by a country's government.",
-    },
-
-    {
-      label: "Crypto",
-      currency: "USD",
-      tooltip:
-        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
-    },
+    // {
+    //   label: "Local Currency",
+    //   currency: "LOCAL",
+    //   tooltip:
+    //     "A wallet used to store and manage physical or digital currency issued by a country's government.",
+    // },
     {
       label: "Dollars",
       currency: "USD",
       tooltip:
         "A specific type of local currency wallet designed to hold US dollars.",
+    },
+    {
+      label: "Crypto",
+      currency: "USD",
+      tooltip:
+        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
     },
   ];
 
@@ -93,9 +92,9 @@ const Wallets = () => {
           ))}
         </Tabs>
 
-        {value === 0 && <FiatWallet />}
+        {/* {value === 0 && <FiatWallet />} */}
+        {value === 0 && <DollarWallet />}
         {value === 1 && <CryptoWallet />}
-        {value === 2 && <DollarWallet />}
       </Box>
     </DefaultLayout>
   );

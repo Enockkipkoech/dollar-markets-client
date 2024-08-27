@@ -166,6 +166,15 @@ const FeedData = {
       owner:
         "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
     },
+    {
+      photo:
+        "https://i0.wp.com/disruptafrica.com/wp-content/uploads/2024/07/NALA.jpg?resize=768%2C419&ssl=1",
+      title:
+        "Tanzania-founded fintech NALA raises $40m to build cross-border payments for emerging markets",
+      link: "https://disruptafrica.com/2024/07/11/tanzania-founded-fintech-nala-raises-40m-to-build-cross-border-payments-for-emerging-markets/",
+      owner:
+        "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
+    },
   ],
   Tanzania: [
     {
@@ -181,7 +190,32 @@ const FeedData = {
       photo:
         "https://www.ippmedia.com/storage/post-feature-images/01J5XJQZ4F9ZTW7EFWFKA723SN.webp",
       title: "China, Tanzania experts scanning blue economy",
-      link: "https://www.thecitizen.co.tz/tanzania/news/business/tanzania-investment-centre-registers-409-investment-projects-eyes-8-5-billion-in-2024-4729966",
+      link: "https://www.ippmedia.com/the-guardian/news/local-news/read/china-tanzania-experts-scanning-blue-economy-2024-08-22-203926",
+      owner:
+        "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J5R4K60NG20HC5F6D1A1HMWG.webp",
+      title: "Bank in drive to raise saving culture amongst Tanzanians",
+      link: "https://www.ippmedia.com/the-guardian/business/read/bank-in-drive-to-raise-saving-culture-amongst-tanzanians-2024-08-20-175557",
+      owner:
+        "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J5MW89C34SQVXWZ71SY0FESS.webp",
+      title: "Tanzania's current account deficit shrinks by 49.5pc",
+      link: "https://www.ippmedia.com/the-guardian/business/read/tanzanias-current-account-deficit-shrinks-by-495pc-2024-08-19-113228",
+      owner:
+        "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J4K36X29AM9H7JNDM1GAPWZC.webp",
+      title:
+        "Bridging the gaps: Role of digital technology in strengthening healthcare provision in Tanzania",
+      link: "https://www.ippmedia.com/the-guardian/features/read/bridging-the-gaps-role-of-digital-technology-in-strengthening-healthcare-provision-in-tanzania-2024-08-06-083952",
       owner:
         "https://1000logos.net/wp-content/uploads/2017/06/Reuters-Logo.png",
     },
@@ -239,6 +273,7 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
   const router = useRouter();
 
   const [feedsReaction] = useMutation(FEEDS_REACTION);
+  console.log("reactions", feedsReaction);
 
   useEffect(() => {
     const storedEmojiList = localStorage.getItem("emojiList");
@@ -272,7 +307,13 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
     if (selectedIndex === null || !FeedData[selectedCountry]) return;
 
     const selectedCard = FeedData[selectedCountry][selectedIndex];
+
+    console.log("selectedCard", selectedCard);
+
     const currentReactions = userReactions[selectedIndex] || [];
+
+    console.log("currentReactions", currentReactions);
+
     const alreadyReacted = currentReactions.some(
       (reaction) => reaction.reactionType === emoji.reactionType
     );
@@ -417,14 +458,14 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
                 </Box>
                 {/* <Box
                   sx={{
-                    paddingTop: "1rem",
+                    paddingTop: "10px",
                   }}
                 >
                   <Image
                     src={card?.owner}
                     alt={card?.owner}
-                    height={20}
-                    width={120}
+                    height={30}
+                    width={70}
                     style={{ borderRadius: "4px" }}
                   />
                 </Box> */}
@@ -441,7 +482,7 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
                 </Box>
               </Box>
 
-              <Box sx={{ display: "flex", alignItems: "center" }}>
+              {/* <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -536,7 +577,7 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
                     </Box>
                   </Popover>
                 </StatsCard>
-              </Box>
+              </Box> */}
             </Box>
           ))}
     </Box>

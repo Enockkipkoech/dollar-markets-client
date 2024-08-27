@@ -14,7 +14,6 @@ import {
   FIAT_TRANSACTION_QUERY,
   FIAT_WALLET_SEND_MONEY,
 } from "../../queries/payment";
-import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
@@ -255,7 +254,7 @@ const DollarWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : selectedCurrency || "USD"}
+                {selectedCurrency || "USD"}
               </span>
               <span
                 className="currency"
@@ -287,7 +286,6 @@ const DollarWallet = () => {
       <Box
         sx={{
           background: theme.palette.background.default,
-          p: "2%",
           fontFamily: "Montserrat",
         }}
       >
