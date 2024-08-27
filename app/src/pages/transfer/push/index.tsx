@@ -172,7 +172,7 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100%",padding: "20px 10px" }}>
+      <Box sx={{ width: "100%", height: "100%", padding: "20px 10px" }}>
         <Box
           sx={{
             display: "flex",
@@ -454,6 +454,22 @@ const PushPayPage = () => {
                     </Box>
                   );
                 }}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200, 
+                      width: "auto",
+                    },
+                  },
+                  MenuListProps: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        fontFamily: "DM Sans",
+                        color: "#FFFFFF",
+                      },
+                    },
+                  },
+                }}
               >
                 {tokens.map((crypto) => (
                   <MenuItem key={crypto.symbol} value={crypto.address}>
@@ -500,6 +516,22 @@ const PushPayPage = () => {
                 value={method}
                 onChange={(e) => setMethod(e.target.value as string)}
                 sx={selectStyle}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200, 
+                      width: "auto",
+                    },
+                  },
+                  MenuListProps: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        fontFamily: "DM Sans",
+                        color: "#FFFFFF",
+                      },
+                    },
+                  },
+                }}
               >
                 {methods.map((method) => (
                   <MenuItem value={method.value}>{method.label}</MenuItem>
