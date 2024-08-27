@@ -52,7 +52,7 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
-  borderRadius: "8px",
+  borderRadius: "50%",
   overflow: "hidden",
 }));
 

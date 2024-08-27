@@ -121,11 +121,12 @@ const TraderSingle = () => {
   const handleCloseDisclaimerModal = () => {
     setOpenDisclaimerModal(false);
   };
+  
   const handleCloseSuccessModal = () => {
     setOpenSuccessModal(false);
     setShowBlur(false);
     if (redirectToReceiptTrade) {
-      redirectToReceiptTradePage(); // Redirect if flag is set
+      redirectToReceiptTradePage();
     }
   };
 
@@ -567,7 +568,6 @@ const TraderSingle = () => {
           <Box
             sx={{
               margin: "1rem 0 3rem 0",
-              // position: "fixed",
             }}
           >
             <Box sx={{ padding: "10px 0 10px 10px" }}>
@@ -721,7 +721,7 @@ const TraderSingle = () => {
                     backgroundColor: "#D6FC3E",
                     color: "gray",
                   },
-                 
+
                   fontFamily: "DM Sans",
                 }}
               >
@@ -776,7 +776,7 @@ const TraderSingle = () => {
                       fontFamily: "DM Sans",
                     }}
                   >
-                    $200
+                    {amount}
                   </Typography>
                 </Box>
                 <Box>
@@ -817,7 +817,7 @@ const TraderSingle = () => {
                       fontFamily: "DM Sans",
                     }}
                   >
-                    14
+                    {selectLock}
                   </Typography>
                 </Box>
                 <Box>
@@ -835,7 +835,7 @@ const TraderSingle = () => {
                       fontFamily: "DM Sans",
                     }}
                   >
-                    3x
+                    {selectLeverage}x
                   </Typography>
                 </Box>
               </Box>
@@ -850,6 +850,7 @@ const TraderSingle = () => {
             >
               <BlueButton
                 disabled={!isFormValid()}
+                onClick={redirectToReceiptTradePage}
                 sx={{
                   width: "100%",
                   marginTop: "20px",

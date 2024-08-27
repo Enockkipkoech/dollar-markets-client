@@ -25,6 +25,14 @@ import withAuth from "@/wraps/withAuth";
 import { CRYPTO_WALLET } from "@/queries/explore";
 // import TextLoop from "react-text-loop";
 
+// Import avatar images
+import Avatar1 from "./../../../public/nav/Avatar1.svg";
+import Avatar2 from "./../../../public/nav/Avatar2.svg";
+import Avatar3 from "./../../../public/nav/Avatar3.svg";
+import Avatar4 from "./../../../public/nav/Avatar4.svg";
+import Avatar5 from "./../../../public/nav/Avatar5.svg";
+
+
 const ReceiptTrade = () => {
   const [openOptOutModal, setOpenOptOutModal] = useState(false);
   const [selectLeverage, setLeverage] = useState("");
@@ -38,8 +46,6 @@ const ReceiptTrade = () => {
 
   const router = useRouter();
   const { trader, selectedItem, selectLock, amount } = router.query;
-
-  console.log("locktime", selectLock);
 
   const traderData = trader ? JSON.parse(trader as string) : null;
 
@@ -99,7 +105,8 @@ const ReceiptTrade = () => {
     } else {
       setShowRedButton(false);
     }
-  }, [lockPeriodInSeconds]);
+  }, [timeRemaining, lockPeriodInSeconds]);
+
   const formatTime = (seconds) => {
     if (seconds <= 0) {
       return "Expired";
@@ -125,6 +132,30 @@ const ReceiptTrade = () => {
     return aum - utilizedAmount;
   };
 
+  // Map user photo value to the correct avatar
+  const getAvatarImage = (val) => {
+    switch (val) {
+      case 1:
+        return Avatar1;
+      case 2:
+        return Avatar2;
+      case 3:
+        return Avatar3;
+      case 4:
+        return Avatar4;
+      case 5:
+        return Avatar5;
+      default:
+        return Avatar1;
+    }
+  };
+
+  // Determine the profile image source
+  const imageSrc =
+    user?.photo && !user.photo.includes("avatar")
+      ? getAvatarImage(Number(user.photo))
+      : Avatar1;
+
   return (
     <DefaultLayout pageTitle="Dollar App Pro | trader ">
       <OurProTradersWrapper
@@ -143,15 +174,16 @@ const ReceiptTrade = () => {
             }}
           >
             <FlexRowItems sx={{ display: "flex", gap: "10px" }}>
-              <CardProfile sx={{}}>
+              {/* <CardProfile > */}
                 <Image
-                  src="/profilePic.png"
-                  height={200}
-                  width={200}
+                  src={imageSrc}
+                  height={300}
+                  width={250}
                   alt="profile"
                   loading="lazy"
+                  style={{ border: "1px solid #D6FC3E"}}
                 />
-              </CardProfile>
+              {/* </CardProfile> */}
               <FlexColumnItems>
                 <FlexRowItems>
                   <ProSubTitle
@@ -356,7 +388,7 @@ const ReceiptTrade = () => {
                       color: "#28A470",
                     }}
                   >
-                   {calculateAvailableBalance()} USD
+                    {calculateAvailableBalance()} USD
                   </span>
                 </FlexColumnItems>
 
@@ -413,6 +445,7 @@ const ReceiptTrade = () => {
                       Ends In
                     </Box>{" "}
                   </CardValue>
+
                   <span
                     style={{
                       fontWeight: "400",
