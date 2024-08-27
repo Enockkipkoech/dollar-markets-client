@@ -66,7 +66,6 @@ const TopNavbar = () => {
   });
 
   useEffect(() => {
-    //refecth every 60 seconds
     const interval = setInterval(() => {
       refetchCurrencyRates();
     }, 1000 * 60 * 60);
@@ -85,7 +84,6 @@ const TopNavbar = () => {
   useEffect(() => {
     getCountryCountryCode()
       .then((data) => {
-        console.log("User IP: -> ", data);
         setCountryInfo(data);
       })
       .catch((error) => {
@@ -126,18 +124,6 @@ const TopNavbar = () => {
               zIndex: 2,
               padding: "0 20px",
               height: "100%",
-
-              // "&::before": {
-              //   content: '""',
-              //   position: "absolute",
-              //   top: 0,
-              //   left: "-20px",
-              //   width: "calc(100% + 40px)",
-              //   height: "100%",
-              //   zIndex: -1,
-              //   background: "#131316",
-              //   clipPath: "path('M0 0 C50 10, 170 -5, 325 10 C400 85, 400 60, 450 20 V100 H0 Z')",
-              // },
             }}
           >
             <Box
@@ -228,7 +214,6 @@ const TopNavbar = () => {
             width={20}
             height={20}
             style={{ cursor: "pointer" }}
-            // onClick={() => router.push("/instant-pay/ip2p")}
             onClick={() => router.push("/transfer")}
           />
 

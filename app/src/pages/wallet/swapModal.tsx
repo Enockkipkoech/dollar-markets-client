@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { FlexColumnItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
@@ -42,8 +42,10 @@ const SwapModal: React.FC<SwapModalProps> = ({
   const handleAssetInChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setAssetIn(event.target.value);
   };
-  
-  const handleAssetOutChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+
+  const handleAssetOutChange = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ) => {
     setAssetOut(event.target.value);
   };
 
@@ -52,6 +54,19 @@ const SwapModal: React.FC<SwapModalProps> = ({
       onSubmit(selectAssetIn, selectAssetOut, Amount || "");
     }
   };
+
+  useEffect(() => {
+    if (selectAssetIn === selectAssetOut) {
+      const newOut = assetOptions.find(
+        (option) => option.value !== selectAssetIn
+      );
+      setAssetOut(newOut ? newOut.value : "");
+    }
+  }, [selectAssetIn]);
+
+  const filteredAssetOutOptions = assetOptions.filter(
+    (option) => option.value !== selectAssetIn
+  );
 
   return (
     <>
@@ -164,7 +179,7 @@ const SwapModal: React.FC<SwapModalProps> = ({
                   >
                     <GraphValue>Select Token Out</GraphValue>
                     <FlexColumnItems sx={{ width: "100%" }}>
-                      {assetOptions.length > 0 && (
+                      {filteredAssetOutOptions.length > 0 && (
                         <select
                           id="select-asset-out"
                           value={selectAssetOut}
@@ -185,7 +200,7 @@ const SwapModal: React.FC<SwapModalProps> = ({
                             padding: "15px",
                           }}
                         >
-                          {assetOptions.map((option) => (
+                          {filteredAssetOutOptions.map((option) => (
                             <option key={option.value} value={option.value}>
                               {option.label}
                             </option>
@@ -224,7 +239,7 @@ const SwapModal: React.FC<SwapModalProps> = ({
                       sx={{
                         ".MuiInputBase-root": {
                           height: "calc(100% + 1px) !important",
-                          borderRadius: "10px"
+                          borderRadius: "10px",
                         },
                         "& input::placeholder": {
                           fontFamily: "DM Sans",
@@ -241,7 +256,7 @@ const SwapModal: React.FC<SwapModalProps> = ({
               </Box>
 
               <BlueButton
-                 onClick={handleSubmit}
+                onClick={handleSubmit}
                 sx={{
                   margin: "30px 0 5px 0",
                   color: "#000",

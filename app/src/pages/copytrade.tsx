@@ -17,6 +17,7 @@ const index = () => {
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
+            height: "100vh"
           }}
         >
           <Typography
@@ -54,24 +55,25 @@ const index = () => {
             sx={{
               background: "#212126",
               borderRadius: "10px",
-              padding: "30px 20px",
+              padding: "3rem 20px",
               display: "flex",
-              gap: "1rem",
               alignItems: "center",
               marginTop: "1.5rem",
+              justifyContent: "space-between",
             }}
           >
             <Typography
               sx={{
                 fontFamily: "DM Sans",
                 fontSize: "1.2rem",
-                fontWeight: "600",
+                fontWeight: "500",
+                maxWidth: "190px",
               }}
             >
-              Copy the experts, grow your dollars
+             Copy winning trades and multiply your profits effortlessly
             </Typography>
             <Box>
-              <Image src="/trade.svg" height={100} width={180} alt="" />
+              <Image src="/trade.svg" height={80} width={80} alt="" />
             </Box>
           </Box>
           <BlueButton

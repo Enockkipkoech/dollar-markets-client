@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   Box,
-  Button,
   CircularProgress,
   Popover,
   useTheme,
@@ -18,6 +17,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
 import toast from "react-hot-toast";
+
 import Avatar1 from "../../../../public/nav/Avatar1.svg";
 import Avatar2 from "../../../../public/nav/Avatar2.svg";
 import Avatar3 from "../../../../public/nav/Avatar3.svg";

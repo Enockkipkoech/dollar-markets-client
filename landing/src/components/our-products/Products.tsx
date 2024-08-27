@@ -153,9 +153,12 @@ const Products = () => {
                 <span>Products</span>
               </Grid>
               <p>
-                A digital wallet securely stores your assets, while swapping
-                digital currencies enables instant exchanges, enhancing
-                flexibility and global transactions
+                Dollars App is a Mega app designed to revolutionize currency
+                exchange, money transfer, Learning , Saving and Earnings for
+                users across the globe. It simplifies financial activities and
+                empowers users to take control of their money by combining iP2P
+                transactions, Copy trading, online learning opportunities,
+                Social Finance, Save and Earn in a single platform.
               </p>
             </Grid1>
             <Grid2>
@@ -167,8 +170,9 @@ const Products = () => {
               />
               <h1>Dollar Wallet</h1>
               <p>
-                Manage multiple currencies in one place. Access your crypto,
-                Dollar and local currency wallets tailored to your country.
+                Our multi-currency wallet feature allows users to manage various
+                currencies in one place, providing access to crypto, dollars, and
+                local currency wallets tailored to each user&apos;s country.
               </p>
             </Grid2>
             <br />
@@ -181,10 +185,10 @@ const Products = () => {
               />
               <h1>Dollar Swap</h1>
               <p>
-                Swap in DollarsApp allows users to instantly exchange dollars
-                and digital assets peer to peer. It offers secure, real-time
-                transactions for efficient trading. Users can directly swap
-                assets with each other on the platform.
+                The Swap Feature allows users to instantly and effortlessly
+                exchange between different currencies at competitive rates. It
+                offers secure, real-time transactions for efficient trading.
+                Users can directly swap assets with each other on the platform.
               </p>
             </Grid2>
             <br />
@@ -198,9 +202,26 @@ const Products = () => {
               />
               <h1>ip2p</h1>
               <p>
-                IP2P (Instant Peer-to-Peer) feature allows you to directly trade
-                cryptocurrencies with other users in real-time,providing a
-                convenient and efficient way to buy and sell digital assets.
+                Our IP2P (Instant Peer-to-Peer) feature facilitates direct,
+                real-time cryptocurrency trading between users, offering a
+                convenient and efficient method for buying and selling digital
+                assets.
+              </p>
+            </Grid2>
+            <br />
+
+            <Grid2>
+              <Image
+                src="/copy.svg"
+                alt="Dollar Wallet"
+                width={270}
+                height={109}
+              />
+              <h1>Copy trading </h1>
+              <p>
+                This innovative feature allows users to automatically replicate
+                the trades of experienced traders, benefiting from their
+                expertise without the need to make individual trading decisions.
               </p>
             </Grid2>
             <br />
