@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-
+import Script from 'next/script';
 type HeadMetaDataProps = {
   pageTitle?: string;
 };
@@ -35,6 +35,18 @@ const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={DESCRIPTION} />
       <meta name="twitter:image" content={LOGO_URL} />
+               {/* Google Analytics */}
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-3HZNT1GGPH"></Script>
+        <Script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-3HZNT1GGPH');
+            `,
+          }}
+        />
     </Head>
   );
 };
