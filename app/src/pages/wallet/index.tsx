@@ -5,13 +5,14 @@ import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
 import DollarWallet from "./dollarWallet";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(() => {
     const savedTab = localStorage.getItem("currentTab");
     return savedTab ? parseInt(savedTab, 10) : 0;
   });
-  const [currency, setCurrency] = React.useState("local");
+  const { currency } = usePriceContext();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -61,9 +62,9 @@ const Wallets = () => {
                 <Tooltip
                   title={tab.tooltip}
                   arrow
-                  onClick={() => {
-                    setCurrency(tab.label);
-                  }}
+                  // onClick={() => {
+                  //   setCurrency(tab.label);
+                  // }}
                 >
                   <img
                     src="/TI.svg"
