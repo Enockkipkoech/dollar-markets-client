@@ -252,7 +252,7 @@ const FiatWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
+                {wallet?.fiatWallet?.fiat.symbol || "KES"}
               </span>
               <span
                 className="currency"
@@ -269,7 +269,6 @@ const FiatWallet = () => {
               </span>
             </ItemsRow>
           </ItemsColumn>
-          {/* graph */}
           <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" />
         </ItemsRow>
       </CardContainer>
@@ -324,7 +323,7 @@ const FiatWallet = () => {
                   background: theme.palette.cardBg.main,
                   height: "80px",
                   borderRadius: "5px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
+                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", 
                   width: "100%",
                   margin: "auto",
                   gap: "5px",

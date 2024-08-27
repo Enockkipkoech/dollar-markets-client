@@ -246,7 +246,6 @@ const CryptoWallet = () => {
       <Box
         sx={{
           background: theme.palette.background.default,
-          p: "2%",
           fontFamily: "Montserrat",
         }}
       >
