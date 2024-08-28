@@ -91,7 +91,7 @@ export const InnerDrawer = styled(Box)(() => ({
   color: "black",
   borderTopLeftRadius: "30px",
   borderTopRightRadius: "30px",
-  padding: "30px !important",
+  padding: "30px 20px 40px 20px !important",
   fontFamily: "Inter",
 
   // border:"1px solid red",
@@ -117,7 +117,7 @@ export const InnerDrawer = styled(Box)(() => ({
     display: "flex",
     fontSize: "12px",
     fontWeight: "400",
-    fontFamily: "Roboto",
+    fontFamily: "DM Sans",
     marginTop: "40px",
     marginBottom: "10px",
   },

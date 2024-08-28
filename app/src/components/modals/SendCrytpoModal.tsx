@@ -1,0 +1,219 @@
+import React, { useRef } from "react";
+import { cryptoData, CustomAutocompelete } from "@/pages/wallet/paymentQR";
+import { FlexRowItems } from "@/styles/account-styles";
+import { BlueButton } from "@/styles/Buttons";
+import { InnerDrawer } from "@/styles/common-styles";
+import { isAddress } from "ethers";
+import {
+  Box,
+  Button,
+  ClickAwayListener,
+  IconButton,
+  useTheme,
+} from "@mui/material";
+import QrCodeScannerTwoToneIcon from "@mui/icons-material/QrCodeScannerTwoTone";
+import ContentPasteIcon from "@mui/icons-material/ContentPaste";
+
+interface SendCrytpoModalProps {
+  onClose: () => any;
+  onSendCrypto: () => any;
+  selectedAsset: string;
+  // setSelectedAsset: React.Dispatch<React.SetStateAction<string>>;
+  withdrawalAddress: string;
+  setWithdrawalAddress: React.Dispatch<React.SetStateAction<string>>;
+  inputWithdrawAmt: number;
+  // setInputWithdrawAmt: React.Dispatch<React.SetStateAction<number>>;
+  isLoading?: boolean;
+}
+
+const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
+  onClose,
+  onSendCrypto,
+  selectedAsset,
+  withdrawalAddress,
+  setWithdrawalAddress,
+  inputWithdrawAmt,
+  isLoading,
+}) => {
+  //hooks
+  const theme = useTheme();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  //styles
+  const boxStyles = {
+    background: theme.palette.growMoneyBg.default,
+    borderTopLeftRadius: "28px",
+    borderTopRightRadius: "28px",
+    position: "fixed !important",
+    bottom: "0",
+    zIndex: 1000,
+    left: "50%",
+    transform: "translateX(-50%)",
+
+    "@media (min-width: 600px)": {
+      width: "396px",
+      left: "50%",
+      transform: "translateX(-50%)",
+    },
+    "@media (max-width: 599px)": {
+      width: "100vw",
+      left: "0",
+      transform: "none",
+    },
+  };
+
+  const inputContainerStyles = {
+    border: "0.5px solid #575B66",
+    height: "52px",
+    width: "100%",
+    borderRadius: "5px",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "0 5px 0 2px",
+    input: {
+      padding: "0 5px",
+      outline: "none",
+      border: "none",
+      fontFamily: "DM Sans",
+      color: "#575B66",
+      background: "none",
+      width: "85%",
+      height: "90%",
+    },
+  };
+
+  const buttonStyles = {
+    background: "transparent",
+    fontWeight: 400,
+    fontFamily: "DM Sans",
+    backgroundColor: theme.palette.secondary.main,
+    color: theme.palette.inputBackground.default,
+    ":disabled": {
+      color: "#575B66",
+      fontWeight: 300,
+    },
+  };
+
+  //functions
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setWithdrawalAddress(text);
+    } catch (error) {
+      console.error("Failed to paste content: ", error);
+    }
+  };
+
+  const isWalletAddressValid =
+    withdrawalAddress?.trim() === "" || isAddress(withdrawalAddress);
+
+  //qr-code-scanner
+
+  //check asset and Amoutn values
+  const isSendDisabled =
+    !selectedAsset?.trim() || isNaN(inputWithdrawAmt) || inputWithdrawAmt <= 0;
+
+  return (
+    <ClickAwayListener onClickAway={onClose}>
+      <Box sx={boxStyles}>
+        <InnerDrawer
+          sx={{
+            paddingBottom: "100px !important",
+            width: "100%",
+            header: {
+              color: "#6C757D",
+              fontSize: "14px",
+            },
+            label: {
+              color: "#6C757D",
+              fontSize: "14px",
+            },
+            span: {
+              color: "#6C757D",
+              fontSize: "14px",
+              fontWeight: "400",
+              fontFamily: "DM Sans",
+              mt: "10px",
+            },
+          }}
+        >
+          <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+          <header>Send Crypto</header>
+          <label>Select Asset</label>
+          <CustomAutocompelete
+            data={cryptoData}
+            label=""
+            styles={{
+              mt: 0,
+              mb: 5,
+              label: {
+                mt: 0,
+              },
+            }}
+          />
+
+          <label
+            style={{
+              color: isWalletAddressValid ? "" : "red",
+            }}
+          >
+            {isWalletAddressValid
+              ? "Withdrawal Address"
+              : "Invalid Wallet Address"}
+          </label>
+          <FlexRowItems sx={inputContainerStyles}>
+            <input
+              type="text"
+              value={withdrawalAddress}
+              onChange={(e) => setWithdrawalAddress(e.target.value)}
+            />
+            <IconButton
+              sx={{ padding: "2px !important" }}
+              onClick={handlePaste}
+            >
+              <ContentPasteIcon sx={{ width: "25px", color: "#575B66" }} />
+            </IconButton>
+            <IconButton sx={{ padding: "2px !important" }}>
+              <QrCodeScannerTwoToneIcon
+                sx={{ width: "25px", color: "#575B66" }}
+              />
+            </IconButton>
+          </FlexRowItems>
+          <label
+            style={{
+              margin: "25px 0 0 0 !important",
+            }}
+          >
+            Amount
+          </label>
+          <FlexRowItems
+            sx={{
+              ...inputContainerStyles,
+              // mt: "5px",
+              ".max_btn": {
+                display: "flex",
+                color: "#D6FC3E",
+                mr: "10px",
+                padding: "0px !important",
+                minWidth: "20px",
+                textTransform: "none",
+              },
+            }}
+          >
+            <input type="number" style={{}} />
+            <Button className="max_btn">Max</Button>
+          </FlexRowItems>
+          <BlueButton
+            sx={buttonStyles}
+            onClick={onSendCrypto}
+            disabled={isSendDisabled}
+          >
+            Send
+          </BlueButton>
+        </InnerDrawer>
+      </Box>
+    </ClickAwayListener>
+  );
+};
+
+export default SendCrytpoModal;
