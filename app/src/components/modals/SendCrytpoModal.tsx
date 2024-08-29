@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cryptoData, CustomAutocompelete } from "@/pages/wallet/paymentQR";
 import { FlexRowItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import QrCodeScannerTwoToneIcon from "@mui/icons-material/QrCodeScannerTwoTone";
 import ContentPasteIcon from "@mui/icons-material/ContentPaste";
+import { Html5QrcodeScanner } from "html5-qrcode";
 
 interface SendCrytpoModalProps {
   onClose: () => any;
@@ -38,9 +39,12 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
   //hooks
   const theme = useTheme();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [scanResult, setScanResult] = useState<string | null>(null);
+  const [isScanModalOpen, setIsScanModalOpen] = useState(false);
 
   //styles
   const boxStyles = {
+    postion: "relative",
     background: theme.palette.growMoneyBg.default,
     borderTopLeftRadius: "28px",
     borderTopRightRadius: "28px",
@@ -109,6 +113,38 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
 
   //qr-code-scanner
 
+  useEffect(() => {
+    if (isScanModalOpen) {
+      const scanner = new Html5QrcodeScanner(
+        "reader",
+        {
+          qrbox: {
+            width: 250,
+            height: 250,
+          },
+          fps: 10,
+        },
+        isScanModalOpen // or true, depending on your use case
+      );
+      // };
+
+      scanner.render(success, error);
+
+      function success(result: string) {
+        // handle the scanned code as you like
+        console.log(result);
+        setWithdrawalAddress(result);
+        setScanResult(result);
+        setIsScanModalOpen(false);
+      }
+
+      function error(error: string) {
+        // handle errors
+        console.error(error);
+      }
+    }
+  }, [scanResult, isScanModalOpen, setWithdrawalAddress]);
+
   //check asset and Amoutn values
   const isSendDisabled =
     !selectedAsset?.trim() || isNaN(inputWithdrawAmt) || inputWithdrawAmt <= 0;
@@ -137,79 +173,107 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
             },
           }}
         >
-          <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
-          <header>Send Crypto</header>
-          <label>Select Asset</label>
-          <CustomAutocompelete
-            data={cryptoData}
-            label=""
-            styles={{
-              mt: 0,
-              mb: 5,
-              label: {
-                mt: 0,
-              },
-            }}
-          />
-
-          <label
-            style={{
-              color: isWalletAddressValid ? "" : "red",
-            }}
-          >
-            {isWalletAddressValid
-              ? "Withdrawal Address"
-              : "Invalid Wallet Address"}
-          </label>
-          <FlexRowItems sx={inputContainerStyles}>
-            <input
-              type="text"
-              value={withdrawalAddress}
-              onChange={(e) => setWithdrawalAddress(e.target.value)}
-            />
-            <IconButton
-              sx={{ padding: "2px !important" }}
-              onClick={handlePaste}
-            >
-              <ContentPasteIcon sx={{ width: "25px", color: "#575B66" }} />
-            </IconButton>
-            <IconButton sx={{ padding: "2px !important" }}>
-              <QrCodeScannerTwoToneIcon
-                sx={{ width: "25px", color: "#575B66" }}
+          {!isScanModalOpen && (
+            <>
+              <img src="/CloseIcon.svg" alt="close icon" onClick={onClose} />
+              <header>Send Crypto</header>
+              <label>Select Asset</label>
+              <CustomAutocompelete
+                data={cryptoData}
+                label=""
+                styles={{
+                  mt: 0,
+                  mb: 5,
+                  label: {
+                    mt: 0,
+                  },
+                }}
               />
-            </IconButton>
-          </FlexRowItems>
-          <label
-            style={{
-              margin: "25px 0 0 0 !important",
-            }}
-          >
-            Amount
-          </label>
-          <FlexRowItems
-            sx={{
-              ...inputContainerStyles,
-              // mt: "5px",
-              ".max_btn": {
+              <label
+                style={{
+                  color: isWalletAddressValid ? "" : "red",
+                }}
+              >
+                {isWalletAddressValid
+                  ? "Withdrawal Address"
+                  : "Invalid Wallet Address"}
+              </label>
+              <FlexRowItems sx={inputContainerStyles}>
+                <input
+                  type="text"
+                  value={withdrawalAddress}
+                  onChange={(e) => setWithdrawalAddress(e.target.value)}
+                />
+                <IconButton
+                  sx={{ padding: "2px !important" }}
+                  onClick={handlePaste}
+                >
+                  <ContentPasteIcon sx={{ width: "25px", color: "#575B66" }} />
+                </IconButton>
+                <IconButton
+                  sx={{ padding: "2px !important" }}
+                  onClick={() => {
+                    setIsScanModalOpen(true);
+                  }}
+                >
+                  <QrCodeScannerTwoToneIcon
+                    sx={{ width: "25px", color: "#575B66" }}
+                  />
+                </IconButton>
+              </FlexRowItems>
+              <label
+                style={{
+                  margin: "25px 0 0 0 !important",
+                }}
+              >
+                Amount
+              </label>
+              <FlexRowItems
+                sx={{
+                  ...inputContainerStyles,
+                  // mt: "5px",
+                  ".max_btn": {
+                    display: "flex",
+                    color: "#D6FC3E",
+                    mr: "10px",
+                    padding: "0px !important",
+                    minWidth: "20px",
+                    textTransform: "none",
+                  },
+                }}
+              >
+                <input type="number" />
+                <Button className="max_btn">Max</Button>
+              </FlexRowItems>
+              <BlueButton
+                sx={buttonStyles}
+                onClick={onSendCrypto}
+                disabled={isSendDisabled}
+              >
+                Send
+              </BlueButton>
+            </>
+          )}
+          {isScanModalOpen && (
+            <Box
+              id="reader"
+              sx={{
                 display: "flex",
-                color: "#D6FC3E",
-                mr: "10px",
-                padding: "0px !important",
-                minWidth: "20px",
-                textTransform: "none",
-              },
-            }}
-          >
-            <input type="number" style={{}} />
-            <Button className="max_btn">Max</Button>
-          </FlexRowItems>
-          <BlueButton
-            sx={buttonStyles}
-            onClick={onSendCrypto}
-            disabled={isSendDisabled}
-          >
-            Send
-          </BlueButton>
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "20px",
+                width: "100%",
+                height: "360px",
+                position: "absolute",
+                top: 0,
+                left: 0,
+                zIndex: 100,
+                // background: "red",
+                borderRadius: "15px",
+              }}
+            />
+          )}
         </InnerDrawer>
       </Box>
     </ClickAwayListener>
