@@ -19,6 +19,7 @@ import { ApolloWrapper } from "@/apollo/ApolloWrapper";
 import { LoadingProvider } from "@/context/LoadingProvider";
 import Loading from "@/components/Loading/Loader";
 import dynamic from "next/dynamic";
+import { PriceProvider } from "@/context/PriceContext";
 import Script from "next/script";
 
 const MoonPayProvider = dynamic(
@@ -192,6 +193,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
       isInstalled={isInstalled}
       setIsInstalled={setIsInstalled}
     >
+      <PriceProvider>
       <PasswordWrapperProvider>
         <MoonPayProvider apiKey="pk_test_7Ycbc7J9gLs10CFBJA8MMxn0YxgRjh1e">
           <ThemeProvider>
@@ -217,6 +219,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
           </ThemeProvider>
         </MoonPayProvider>
       </PasswordWrapperProvider>
+      </PriceProvider>
     </InstallPwaWrapperProvider>
   );
 }
