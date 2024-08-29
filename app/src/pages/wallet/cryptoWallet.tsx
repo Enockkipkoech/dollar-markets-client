@@ -323,7 +323,9 @@ const CryptoWallet = () => {
             width: "100%",
           }}
         >
-          <Typography>Assets</Typography>
+          <Typography
+          
+          >Assets</Typography>
           {tokens.map((item, index) => {
             return (
               <Box
@@ -452,7 +454,7 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    ${formattedNumber(item.amountInUsd)}{" "}
+                    {formattedNumber(item.amountInUsd)}{" "}
                     {selectedCurrency || "USD"}
                   </Typography>
                 </Box>
