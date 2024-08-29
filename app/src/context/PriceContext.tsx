@@ -47,7 +47,8 @@ export const PriceProvider: React.FC<LayoutProps> = ({ children }) => {
 
   const convertPrice = (price: number, fromCurrency: Currency = "USD"): number => {
     if (!conversionRates[fromCurrency] || !conversionRates[currency]) return price;
-    return (price / conversionRates[fromCurrency]) * conversionRates[currency];
+    const convertedPrice = (price / conversionRates[fromCurrency]) * conversionRates[currency];
+    return parseFloat(convertedPrice.toFixed(3));
   };
 
   return (
