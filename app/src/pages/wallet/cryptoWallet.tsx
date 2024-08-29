@@ -182,6 +182,16 @@ const CryptoWallet = () => {
             <ItemsRow
               style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
+                <span
+                style={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontSize: "1rem",
+                  alignItems: "bottom",
+                  fontWeight: "400",
+                }}
+              >
+                {"USD"}
+              </span>
               <span
                 className="currency"
                 style={{
@@ -191,7 +201,7 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "******" : formattedNumber(Number(balance))} USD
+                {hideAmounts ? "******" : formattedNumber(Number(balance))}
               </span>
             </ItemsRow>
           </ItemsColumn>

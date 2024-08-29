@@ -183,7 +183,7 @@ const LoadWallet = () => {
               fontSize: "14px",
             }}
           >
-            Load Wallet
+            Load Dollars
           </h2>
           {/* <img
             src="/right.svg"
@@ -337,7 +337,7 @@ const LoadWallet = () => {
                       fontWeight: "400",
                     }}
                   >
-                    {`KES ${depositAmount} `}
+                    {`USD ${depositAmount} `}
                   </h1>
                 </Box>
                 <BlueButton
@@ -435,7 +435,7 @@ const LoadWallet = () => {
                       fontWeight: "400",
                     }}
                   >
-                    {`KES ${depositAmount} `}
+                    {`USD ${depositAmount} `}
                   </h1>
                 </Box>
               </>

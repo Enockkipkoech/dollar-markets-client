@@ -117,12 +117,12 @@ const DollarWallet = () => {
     },
     {
       title: "Deposit",
-      icon: Deposit,
+      icon: WithDraw,
       link: "/wallet/deposit",
     },
     {
       title: "Withdraw",
-      icon: WithDraw,
+      icon: Deposit,
       link: "",
     },
     {
@@ -264,7 +264,7 @@ const DollarWallet = () => {
                 }}
               >
                 {hideAmounts
-                  ? "********"
+                  ? "******"
                   : formattedNumber(
                       wallet?.fiatWallet?.balance /
                         currencyRates?.currencyRate?.data?.value!

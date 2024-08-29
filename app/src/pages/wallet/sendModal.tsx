@@ -3,10 +3,17 @@ import Success from "@/components/notifications/success";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
-import { Box, ClickAwayListener, Modal, styled, useTheme } from "@mui/material";
+import {
+  Box,
+  ClickAwayListener,
+  Modal,
+  styled,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import React, { useState } from "react";
-import PhoneInput from "react-phone-input-2";
-import "react-phone-input-2/lib/style.css";
+import PhoneInput from "react-phone-input-international";
+import "react-phone-input-international/lib/style.css";
 
 interface SendModalProps {
   isOpen: boolean;
@@ -21,6 +28,42 @@ interface SendModalProps {
   AddressLabel?: string;
   cancelText?: string;
 }
+
+// Styled component for the flag dropdown
+const StyledPhoneInput = styled(PhoneInput)`
+  .react-tel-input .selected-flag {
+    background-color: gray !important;
+    border: none;
+  }
+  .flag-dropdown {
+    background-color: red !important;
+    border-radius: 10px;
+  }
+
+  .flag-dropdown .flag-container {
+    border-bottom: 1px solid #ddd; /* Bottom border for separation */
+  }
+
+  .flag-dropdown .flag-container img {
+    border-radius: 50%; /* Rounded flags */
+  }
+
+  .flag-dropdown .flag-container .country-name {
+    color: #333; /* Text color */
+    font-family: "DM Sans", sans-serif; /* Font family */
+  }
+
+  .flag-dropdown .search-input {
+    border: 1px solid #ccc; /* Border color */
+    border-radius: 5px;
+    padding: 5px; /* Padding */
+  }
+
+  .errorText {
+    color: red;
+    font-family: "DM Sans";
+  }
+`;
 
 const SendModal: React.FC<SendModalProps> = ({
   isOpen,
@@ -38,14 +81,21 @@ const SendModal: React.FC<SendModalProps> = ({
 
   const [successOpen, setSuccessOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = () => {
+    // Perform validation on submit
+    const phoneError: any = validatePhoneNumber(number || "", { iso2: "ke" }); // Adjust country code as needed
+    if (phoneError) {
+      setError(phoneError);
+      return; // Prevent form submission if there's an error
+    }
+
     if (onSubmit) {
       onSubmit();
     }
     setSuccessOpen(true);
   };
-
   const handleSuccessClose = () => {
     setSuccessOpen(false);
     onClose();
@@ -58,6 +108,40 @@ const SendModal: React.FC<SendModalProps> = ({
   const handleCancelClose = () => {
     setCancelOpen(false);
     onClose();
+  };
+
+  const validatePhoneNumber = (
+    value: string,
+    country: any
+  ): string | null => {
+    if (!value) {
+      return "Please enter a valid phone number.";
+    }
+
+    if (country.iso2 === "ke") {
+      const kenyanNumber = value.replace(/^254/, "");
+      const isValidKenyan = /^([07|01][0-9]{8})$/.test(kenyanNumber);
+      return isValidKenyan ? null : "Invalid Kenyan phone number.";
+    } else if (country.iso2 === "ug") {
+      const ugandanNumber = value.replace(/^256/, "");
+      const isValidUgandan = /^([039|041|070|077|078][0-9]{7})$/.test(
+        ugandanNumber
+      );
+      return isValidUgandan ? null : "Invalid Ugandan phone number.";
+    } else if (country.iso2 === "tz") {
+      const tanzanianNumber = value.replace(/^255/, "");
+      const isValidTanzanian = /^([068|078|071|065|067][0-9]{7})$/.test(
+        tanzanianNumber
+      );
+      return isValidTanzanian ? null : "Invalid Tanzanian phone number.";
+    } else if (country.iso2 === "rw") {
+      const rwandanNumber = value.replace(/^250/, "");
+      const isValidRwandan = /^([072|073|078|079][0-9]{7})$/.test(
+        rwandanNumber
+      );
+      return isValidRwandan ? null : "Invalid Rwandan phone number.";
+    }
+    return "Invalid phone number.";
   };
 
   return (
@@ -112,7 +196,7 @@ const SendModal: React.FC<SendModalProps> = ({
                   <label
                     style={{
                       margin: "2rem 0",
-                      color: theme.palette.subTextColor.default,
+                      color: "#848884",
                       fontFamily: "DM Sans",
                       paddingLeft: "3px",
                     }}
@@ -127,30 +211,47 @@ const SendModal: React.FC<SendModalProps> = ({
                       borderRadius: "14px",
                     }}
                   >
-                      <PhoneInput
-                        country="ke"
-                        value={number}
-                        onChange={(phone) => setNumber(phone)}
-                        inputProps={{
-                          style: {
-                            height: "55px",
-                            fontFamily: "DM Sans",
-                            width: "100%",
-                            border: "none",
-                            backgroundColor:
-                              theme.palette.inputFieldBackground.default,
-                            borderRadius: "14px",
-                            color: "#b4a0a0",
-                          },
-                        }}
-                      />
+                  <StyledPhoneInput
+                      country={"ke"}
+                      value={number}
+                      onChange={(phone, country) => {
+                        setNumber(phone);
+                        const errorMsg = validatePhoneNumber(phone, country);
+                        setError(errorMsg);
+                      }}
+                      regions={"africa"}
+                      onlyCountries={["ke", "ug", "tz", "rw"]}
+                      areaCodes={{
+                        ke: ["254", "07", "01"], // Kenya area codes
+                        ug: ["256", "039", "041", "070", "077", "078"], // Uganda area codes
+                        tz: ["255", "068", "078", "071", "065", "067"], // Tanzania area codes
+                        rw: ["250", "072", "073", "078", "079"], // Rwanda area codes
+                      }}
+                      inputProps={{
+                        style: {
+                          height: "55px",
+                          fontFamily: "DM Sans",
+                          width: "100%",
+                          border: "none",
+                          backgroundColor:
+                            theme.palette.inputFieldBackground.default,
+                          borderRadius: "14px",
+                          color: "#b4a0a0",
+                        },
+                      }}
+                    />
                   </Box>
+                  {error && (
+                    <Typography sx={{ fontFamily: "DM Sans", color: "red" }}>
+                      {error}
+                    </Typography>
+                  )}
                 </Box>
                 <Box>
                   <label
                     style={{
                       margin: "2rem 0",
-                      color: theme.palette.subTextColor.default,
+                      color: "#848884",
                       fontFamily: "DM Sans",
                       paddingLeft: "3px",
                     }}
@@ -176,12 +277,14 @@ const SendModal: React.FC<SendModalProps> = ({
                         },
                         "& input::placeholder": {
                           fontFamily: "DM Sans",
+                          color: "#b4a0a0",
                         },
                         "& input": {
                           fontFamily: "DM Sans",
                         },
                         fontFamily: "DM Sans",
                         width: "100%",
+                        color: "#b4a0a0",
                       }}
                     />
                   </Box>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Table,
   TableHead,
@@ -8,7 +8,7 @@ import {
   TableContainer,
   Paper,
   Typography,
-  useTheme
+  useTheme,
 } from "@mui/material";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
@@ -26,14 +26,29 @@ interface TransactionsTableProps {
 }
 
 const TransactionsTable = ({
-  isLoading,
+  isLoading: propIsLoading,
   isError,
   transactions,
   rate,
-  symbol
+  symbol,
 }: TransactionsTableProps) => {
   const theme = useTheme();
-  
+
+  // Local state to manage loading
+  const [isLoading, setIsLoading] = useState(propIsLoading);
+
+  useEffect(() => {
+    if (propIsLoading) {
+      const timer = setTimeout(() => {
+        setIsLoading(false); // Set to false after the desired delay
+      }, 30000000); // Customize this delay in milliseconds
+
+      return () => clearTimeout(timer); // Cleanup the timer if the component unmounts
+    } else {
+      setIsLoading(false); // Immediately stop loading if propIsLoading is false
+    }
+  }, [propIsLoading]);
+
   const getStatusColor = (status) => {
     switch (status) {
       case "Pending":
@@ -82,7 +97,7 @@ const TransactionsTable = ({
   return (
     <TableContainer
       sx={{
-        background: theme.palette.cardBg.main
+        background: theme.palette.cardBg.main,
       }}
       component={Paper}
       style={{ overflowX: "auto" }}
@@ -95,7 +110,7 @@ const TransactionsTable = ({
                 fontFamily: "DM Sans",
                 fontSize: "12px",
                 color: "#575B66",
-                borderBottom: "none"
+                borderBottom: "none",
               }}
             >
               ID
@@ -105,7 +120,7 @@ const TransactionsTable = ({
                 fontFamily: "DM Sans",
                 fontSize: "12px",
                 color: "#575B66",
-                borderBottom: "none"
+                borderBottom: "none",
               }}
             >
               Type
@@ -117,7 +132,7 @@ const TransactionsTable = ({
                 color: "#575B66",
                 display: "flex",
                 alignItems: "center",
-                borderBottom: "none"
+                borderBottom: "none",
               }}
             >
               Amount ({symbol ? symbol : "KES"})
@@ -127,7 +142,7 @@ const TransactionsTable = ({
                 fontFamily: "DM Sans",
                 fontSize: "12px",
                 color: "#575B66",
-                borderBottom: "none"
+                borderBottom: "none",
               }}
             >
               Status
@@ -137,7 +152,7 @@ const TransactionsTable = ({
         <TableBody>
           {isLoading ? (
             <TableRow>
-              <SkeletonLoader numberOfSkeletons={5} variant="table" />{" "}
+              <SkeletonLoader numberOfSkeletons={5} variant="table" delay={87000000} />{" "}
             </TableRow>
           ) : isError ? (
             <TableRow>
@@ -164,8 +179,8 @@ const TransactionsTable = ({
                   sx={{
                     fontFamily: "DM Sans",
                     color: "#575B66",
-                    fontSize: "10px",
-                    borderBottom: "none"
+                    fontSize: "12px",
+                    borderBottom: "none",
                   }}
                 >
                   {index + 1}
@@ -176,7 +191,7 @@ const TransactionsTable = ({
                     fontSize: "12px",
                     alignItems: "center",
                     width: "95px",
-                    borderBottom: "none"
+                    borderBottom: "none",
                   }}
                 >
                   {transaction.type}{" "}
@@ -189,10 +204,12 @@ const TransactionsTable = ({
                 </TableCell>
                 <TableCell
                   sx={{
+                    display: "flex",
+                    justifyContent: "center",
                     fontFamily: "DM Sans",
                     fontSize: "12px",
                     color: "#575B66",
-                    borderBottom: "none"
+                    borderBottom: "none",
                   }}
                 >{` ${formattedNumber(
                   symbol == "USD"
@@ -201,7 +218,7 @@ const TransactionsTable = ({
                 )} `}</TableCell>
                 <TableCell
                   sx={{
-                    borderBottom: "none"
+                    borderBottom: "none",
                   }}
                 >
                   <Typography
@@ -212,15 +229,17 @@ const TransactionsTable = ({
                       borderRadius: "5px",
                       textAlign: "center",
                       fontFamily: "Montserrat",
-                      fontSize: "12px"
+                      fontSize: "12px",
                     }}
                   >
                     <span>{transaction.status}</span>
                   </Typography>
                 </TableCell>
               </TableRow>
-            ))
-          )}
+            )
+          )
+          )
+          }
         </TableBody>
       </Table>
     </TableContainer>
