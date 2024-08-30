@@ -1,10 +1,45 @@
 import { gql } from "@apollo/client";
 
 export const GET_RATE_CATEGORIES = gql`
-  query rateCategories {
+  query RateCategories {
     rateCategories {
-      id
       name
+      description
+      id
+      updatedAt
+      isActive
+    }
+  }
+`;
+
+export const GET_RATES_BY_COUNTRY_CATEGORY = gql`
+  query RateProviders($where: RateProviderWhereInput) {
+    rateProviders(where: $where) {
+      country
+      createdAt
+      icon
+      id
+      isActive
+      name
+      updatedAt
+      rateCategory {
+        name
+        updatedAt
+        isActive
+        id
+        icon
+        description
+        createdAt
+      }
+      rates {
+        buy
+        sell
+        updatedAt
+        monthlyChange
+        id
+        datePosted
+        createdAt
+      }
     }
   }
 `;
@@ -142,29 +177,28 @@ export const CRYPTO_RATES_CONVERTER = gql`
   }
 `;
 
-
-export const Rates_Cat=gql`
-query rateCategories($where: RateCategoryWhereInput) {
-  rateCategories(where: $where) {
-    name
-    id
-    rateProviders {
-      country
-      icon
-      id
+export const Rates_Cat = gql`
+  query rateCategories($where: RateCategoryWhereInput) {
+    rateCategories(where: $where) {
       name
-      updatedAt
-      rates {
-        buy
-        monthlyChange
-        sell
+      id
+      rateProviders {
+        country
+        icon
+        id
+        name
         updatedAt
-        fiat {
-          id
-          symbol
+        rates {
+          buy
+          monthlyChange
+          sell
+          updatedAt
+          fiat {
+            id
+            symbol
+          }
         }
       }
     }
   }
-}
-`
+`;
