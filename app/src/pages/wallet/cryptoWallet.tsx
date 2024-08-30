@@ -17,6 +17,7 @@ import Receive from "../../../public/Receiv.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 interface ExploreProps {
   title: string;
@@ -26,6 +27,7 @@ interface ExploreProps {
 }
 
 const CryptoWallet = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
@@ -191,7 +193,11 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "******" : formattedNumber(Number(balance))} USD
+                {hideAmounts
+                  ? "******"
+                  : `${formattedNumber(Number(balance))} ${
+                      selectedCurrency || "USD"
+                    }`}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -246,7 +252,6 @@ const CryptoWallet = () => {
       <Box
         sx={{
           background: theme.palette.background.default,
-          p: "2%",
           fontFamily: "Montserrat",
         }}
       >
@@ -318,7 +323,9 @@ const CryptoWallet = () => {
             width: "100%",
           }}
         >
-          <Typography>Assets</Typography>
+          <Typography
+          
+          >Assets</Typography>
           {tokens.map((item, index) => {
             return (
               <Box
@@ -372,7 +379,7 @@ const CryptoWallet = () => {
                           fontWeight: "400",
                         }}
                       >
-                        ${formattedNumber(item.info.price)}&nbsp;
+                        {formattedNumber(convertPrice(item.info.price))}&nbsp;{" "}
                         {item.info.percent_change_24h > 0 ? (
                           <span
                             style={{
@@ -436,7 +443,7 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    {formattedNumber(item.balance)}
+                    {formattedNumber(item.balance)} {selectedCurrency || "USD"}
                   </Typography>
                   <Typography
                     sx={{
@@ -447,7 +454,8 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    ${formattedNumber(item.amountInUsd)}
+                    {formattedNumber(item.amountInUsd)}{" "}
+                    {selectedCurrency || "USD"}
                   </Typography>
                 </Box>
               </Box>

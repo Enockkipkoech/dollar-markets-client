@@ -31,6 +31,8 @@ import { BlueButton } from "@/styles/Buttons";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import { numberWithCommas } from "../rates-converter";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 interface revCardDataProps {
   imageUrl: string;
@@ -203,6 +205,7 @@ const CopyTradingModal = ({ open, onClose }) => {
 };
 
 const MoneyCards = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [modalOpen, setModalOpen] = useState(false);
   const router = useRouter();
 
@@ -237,7 +240,7 @@ const MoneyCards = () => {
       variables: {
         input: {
           base_currency: coin.title,
-          currency: "USD",
+          currency: selectedCurrency || "USD",
           value: "1",
         },
       },
@@ -417,7 +420,7 @@ const MoneyCards = () => {
                   sx={{ display: "flex", alignItems: "center", gap: "16px" }}
                 >
                   <span className="dollar">
-                    $
+                    
                     {numberWithCommas({
                       x: coin.rate,
                       decimal: 2,

@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
-import { Box, ClickAwayListener, useTheme } from "@mui/material";
+import { Box, ClickAwayListener, Typography, useTheme } from "@mui/material";
+import { ValidateAmount } from "@/utils/validators";
 
 interface WIthdrawFiatModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface WIthdrawFiatModalProps {
   modalTitle?: string;
   amount?: string;
   setAmount: React.Dispatch<React.SetStateAction<string>>;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   ButtonTitle?: string;
   cancelText?: string;
 }
@@ -21,12 +23,22 @@ const WIthdrawFiatModal: React.FC<WIthdrawFiatModalProps> = ({
   onSubmit,
   modalTitle,
   amount,
+  onChange,
   setAmount,
   ButtonTitle = "Withdraw",
   cancelText = "Cancel",
 }) => {
   const theme = useTheme();
-  
+
+  const [error, setError] = useState<string | null>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    const validationError = ValidateAmount(newValue);
+    setError(validationError);
+    setAmount(newValue);
+  };
+
   return (
     <>
       {isOpen && (
@@ -88,21 +100,22 @@ const WIthdrawFiatModal: React.FC<WIthdrawFiatModalProps> = ({
                   <Box
                     sx={{
                       display: "flex",
-                      flexDirection: "row",
+                      flexDirection: "column",
                       height: "55px",
                       width: "100%",
                     }}
                   >
                     <CustomTextField
                       placeholder="87000.00"
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
+                      value={amount || ""}
+                      onChange={handleChange}
                       type="number"
                       sx={{
                         ".MuiInputBase-root": {
-                          borderTopRightRadius: "0px !important",
-                          borderBottomRightRadius: "0px !important",
                           height: "calc(100% + 1px) !important",
+                          borderColor: error ? "red" : "inherit",
+                          borderWidth: error ? "2px" : "1px",
+                          borderStyle: "solid",
                         },
                         "& input::placeholder": {
                           fontFamily: "DM Sans",
@@ -114,6 +127,11 @@ const WIthdrawFiatModal: React.FC<WIthdrawFiatModalProps> = ({
                         width: "100%",
                       }}
                     />
+                    {error && (
+                      <Typography sx={{ color: "red", fontFamily: "DM Sans" }}>
+                        {error}
+                      </Typography>
+                    )}
                   </Box>
                 </Box>
               </Box>

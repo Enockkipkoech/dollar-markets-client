@@ -22,8 +22,10 @@ import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 const PushPayPage = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
@@ -172,7 +174,7 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100%",padding: "20px 10px" }}>
+      <Box sx={{ width: "100%", height: "100%", padding: "20px 10px", overflowY: "auto",scrollBehavior: "smooth" }}>
         <Box
           sx={{
             display: "flex",
@@ -329,7 +331,7 @@ const PushPayPage = () => {
                 marginBottom: "8px",
               }}
             >
-              Amount (KES)
+              Amount ({selectedCurrency || "USD"})
             </Typography>
             <TextField
               placeholder="0.00"
@@ -454,6 +456,22 @@ const PushPayPage = () => {
                     </Box>
                   );
                 }}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      width: "auto",
+                    },
+                  },
+                  MenuListProps: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        fontFamily: "DM Sans",
+                        color: "#FFFFFF",
+                      },
+                    },
+                  },
+                }}
               >
                 {tokens.map((crypto) => (
                   <MenuItem key={crypto.symbol} value={crypto.address}>
@@ -500,6 +518,22 @@ const PushPayPage = () => {
                 value={method}
                 onChange={(e) => setMethod(e.target.value as string)}
                 sx={selectStyle}
+                MenuProps={{
+                  PaperProps: {
+                    style: {
+                      maxHeight: 200,
+                      width: "auto",
+                    },
+                  },
+                  MenuListProps: {
+                    sx: {
+                      "& .MuiMenuItem-root": {
+                        fontFamily: "DM Sans",
+                        color: "#FFFFFF",
+                      },
+                    },
+                  },
+                }}
               >
                 {methods.map((method) => (
                   <MenuItem value={method.value}>{method.label}</MenuItem>

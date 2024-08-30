@@ -19,11 +19,9 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Image, { StaticImageData } from "next/image";
 import {
-  GET_RATES_BY_CATEGORY,
+  GET_RATES_BY_COUNTRY_CATEGORY,
   GET_RATE_CATEGORIES,
-  GET_RATE_PROVIDERS,
   Rates_Cat,
-  SUBSCRIPTION_PLAN
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
@@ -54,12 +52,11 @@ interface RateProvider {
   country: string;
 }
 
-interface MarketAggregatorProps {}
+interface MarketAggregatorProps { }
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
-  const [activeTab, setActiveTab] = useState<string>("kenya");
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
-  const [activeCountry, setActiveCountry] = useState("kenya");
+  const [activeCountry, setActiveCountry] = useState("Kenya");
   const [activeRateCategoryId, setActiveRateCategoryId] = useState<
     string | null
   >(null);
@@ -72,30 +69,15 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     error: errorCategories
   } = useQuery(GET_RATE_CATEGORIES);
 
-  const {
-    data: rateProvidersFiltered,
-    refetch: refetchRates,
-    loading: loadingRates,
-    error: errorRates
-  } = useQuery(GET_RATES_BY_CATEGORY, {
-    variables: { rateCategoryId: activeRateCategoryId, country: activeCountry },
-    skip: activeRateCategoryId === null
-  });
-
-  // correct query
-  const { data: myRatesProvider, refetch: refetchMyRates } = useQuery(
-    Rates_Cat,
-    {
-      variables: {
+  const { data: rateProvidersFiltered, refetch: refetchRates, loading: loadingRates, error: errorRates } = useQuery(GET_RATES_BY_COUNTRY_CATEGORY, {
+    variables: {
+      where: {
+        country: activeCountry,
         rateCategoryId: activeRateCategoryId,
-        country: activeCountry
       },
-      skip: activeRateCategoryId === null
-    }
-  );
-  const themData = myRatesProvider?.rateCategories[0];
-  console.log("selectedCategory", activeRateCategoryId);
-  console.log("myRatesProvider", themData);
+    },
+    skip: activeRateCategoryId === null,
+  });
 
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
@@ -116,49 +98,12 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     }
   }, [rateCategories]);
 
-  const renderdata = () => {
-    let mydata: any = [];
-  };
-  useEffect(() => {
-    if (myRatesProvider && myRatesProvider.rateCategories) {
-      // Filter categories to include only "Bank" and "Forex"
-      const filteredCategories = myRatesProvider.rateCategories.filter(
-        (category: any) => category.name === "Bank" || category.name === "Forex"
-      );
-
-      // Set the filtered categories in the state
-      setCategories(filteredCategories);
-
-      // Set the default category to "Bank"
-      const bankCategory = filteredCategories.find(
-        (category: any) => category.name === "Bank"
-      );
-
-      if (bankCategory) {
-        setActiveRateCategoryId(bankCategory.id);
-      }
-    }
-  }, [myRatesProvider]);
-
   useEffect(() => {
     if (rateProvidersFiltered && rateProvidersFiltered.rateProviders) {
       const rates = rateProvidersFiltered.rateProviders;
       setRates(rates);
     }
   }, [rateProvidersFiltered]);
-  useEffect(() => {
-    if (myRatesProvider && myRatesProvider.rateCategories) {
-      const rates = myRatesProvider.rateCategories;
-      setRates(rates);
-    }
-  }, [myRatesProvider]);
-  useEffect(() => {
-    if (activeRateCategoryId !== null) {
-      refetchRates();
-      refetchMyRates();
-      // refetchRateProviders();
-    }
-  }, [activeRateCategoryId, refetchRates, refetchMyRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
@@ -172,11 +117,12 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     const newCategory = event.target.value;
     setSelectedCategory(newCategory);
 
-    const selectedCategory: any = categories.filter(
-      (category: any) => category.id === newCategory
+    const selectedCategoryObj = categories.find(
+      (category) => category.name === newCategory
     );
-    if (selectedCategory) {
-      setActiveRateCategoryId(activeRateCategoryId);
+
+    if (selectedCategoryObj) {
+      setActiveRateCategoryId(selectedCategoryObj.id.toString());
     }
   };
 
@@ -273,13 +219,12 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
               gap: "5px"
             }}
           >
-          {Data.map((item) => (
+            {Data.map((item) => (
               <CountryBtn
                 key={item.id}
-                className={activeTab === item.name ? "active" : ""}
+                className={activeCountry === item.title ? "active" : ""}
                 onClick={() => {
-                  setActiveTab(item.name);
-                  setActiveCountry(item.name);
+                  setActiveCountry(item.title);
                 }}
               >
                 <Image
@@ -310,7 +255,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
             }
           }}
         >
-          {activeTab && (
+          {activeCountry && (
             <TableContent
               data={rateProvidersFiltered}
               activeCountry={activeCountry}
@@ -372,32 +317,18 @@ const TableContent: React.FC<TableContentProps> = ({
     return () => clearInterval(interval);
   }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
-  // console.log("categories",  activeCountry,data  )
-  const getCountryCode = (countryName: any) => {
-    const countryCodes: { [key: string]: string } = {
-      kenya: "KES",
-      uganda: "UGX",
-      rwanda: "RWF"
-    };
-    return countryCodes[countryName] || null;
-  };
+  const filteredData = data?.rateProviders;
 
-  const filteredData = data?.rateProviders?.filter((row: any) => {
-    const hasCurrencyCode =
-      row.rates[0] && row.rates[0].fiat && row.rates[0].fiat.symbol;
-    return !isSubscribed
-      ? hasCurrencyCode &&
-          hasCurrencyCode === getCountryCode(activeCountry) &&
-          (row.name === "CBK" ||
-            row.name === "Bank of Uganda" ||
-            row.name === "National Bank of Rwanda")
-      : hasCurrencyCode && hasCurrencyCode === getCountryCode(activeCountry);
-  });
   const handleSubscribe = () => {
     router.push("/subscription");
   };
-  const limitedData = filteredData?.slice(0, 1);
-  console.log("data", data);
+
+  const preferredProvider = filteredData?.find((provider: any) =>
+    ["BANK OF UGANDA", "NATIONAL BANK OF RWANDA", "CBK"].includes(provider.name.toUpperCase())
+  );
+
+  const limitedData = preferredProvider ? [preferredProvider] : filteredData?.slice(0, 1);
+
   return (
     <>
       <TableContainer component={Paper}>

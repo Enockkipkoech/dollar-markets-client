@@ -15,6 +15,8 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "../../types/payment";
 import { formattedNumber } from "@/utils";
 import Image from "next/image";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 // create prop types for
 interface TransactionsTableProps {
@@ -32,7 +34,9 @@ const TransactionsTable = ({
   rate,
   symbol
 }: TransactionsTableProps) => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
+  
   const getStatusColor = (status) => {
     switch (status) {
       case "Pending":
@@ -92,7 +96,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}
@@ -102,7 +106,7 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}
@@ -112,19 +116,19 @@ const TransactionsTable = ({
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 display: "flex",
                 alignItems: "center",
                 borderBottom: "none"
               }}
             >
-              Amount ({symbol ? symbol : "KES"})
+              Amount ({symbol ? symbol : selectedCurrency || "USD"})
             </TableCell>
             <TableCell
               sx={{
                 fontFamily: "DM Sans",
-                fontSize: "10px",
+                fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none"
               }}

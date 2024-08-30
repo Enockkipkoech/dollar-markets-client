@@ -24,6 +24,7 @@ import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 interface ExploreProps {
   title: string;
@@ -32,6 +33,7 @@ interface ExploreProps {
 }
 
 const FiatWallet = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
   const theme = useTheme();
@@ -252,7 +254,7 @@ const FiatWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || "KES"}
+                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || {selectedCurrency} || "KES"}
               </span>
               <span
                 className="currency"
@@ -265,11 +267,10 @@ const FiatWallet = () => {
               >
                 {hideAmounts
                   ? "********"
-                  : formattedNumber(wallet?.fiatWallet?.balance)}
+                  : convertPrice(parseFloat(formattedNumber(wallet?.fiatWallet?.balance)))}
               </span>
             </ItemsRow>
           </ItemsColumn>
-          {/* graph */}
           <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" />
         </ItemsRow>
       </CardContainer>
@@ -324,7 +325,7 @@ const FiatWallet = () => {
                   background: theme.palette.cardBg.main,
                   height: "80px",
                   borderRadius: "5px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
+                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", 
                   width: "100%",
                   margin: "auto",
                   gap: "5px",
