@@ -1,15 +1,27 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Stack, Skeleton, Box } from "@mui/material";
 
 interface TransactionsSkeletonProps {
   numberOfSkeletons: number;
   variant: "largeCard" | "table";
+  delay?: number;
 }
 
 const SkeletonLoader = ({
   numberOfSkeletons,
   variant,
+  delay = 0,
 }: TransactionsSkeletonProps) => {
+  const [showSkeletons, setShowSkeletons] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSkeletons(true);
+    }, delay);
+
+    return () => clearTimeout(timer); // Clean up the timer on component unmount
+  }, [delay]);
+
   const renderSkeletons = () => {
     const skeletons: JSX.Element[] = []; 
     for (let i = 0; i < numberOfSkeletons; i++) {
@@ -17,6 +29,10 @@ const SkeletonLoader = ({
     }
     return skeletons;
   };
+
+  if (!showSkeletons) {
+    return null; 
+  }
 
   return (
     <Stack spacing={1}>

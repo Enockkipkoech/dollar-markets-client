@@ -31,7 +31,6 @@ const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
-  const [sortedTokens, setSortedTokens] = useState<any>([]);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");

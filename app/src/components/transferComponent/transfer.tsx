@@ -117,7 +117,7 @@ const Transfer = () => {
               display: "flex",
               flexDirection: "column",
               gap: "1rem",
-              paddingTop: "4rem",
+              paddingTop: "2rem",
               paddingLeft: "4px",
             }}
           >
