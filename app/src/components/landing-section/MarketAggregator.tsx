@@ -462,7 +462,7 @@ const TableContent: React.FC<TableContentProps> = ({
                     {row.rates[0] && row.rates[0].monthlyChange}%
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    {/* make the grapghs to be shown when the monthly change is positive
+                    {/* make the graphs to be shown when the monthly change is positive
                      and shown different when the monthly change is negative */}
                     {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
                       <Image
