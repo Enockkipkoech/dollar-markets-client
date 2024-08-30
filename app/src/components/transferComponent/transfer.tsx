@@ -224,7 +224,7 @@ const Transfer = () => {
             >
               My Transactions
             </Typography>
-            <Box
+            {/* <Box
               sx={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr 1fr 1fr",
@@ -274,7 +274,7 @@ const Transfer = () => {
               >
                 Status
               </Typography>
-            </Box>
+            </Box> */}
             <Box sx={{ mb: 8 }}>
               <TransactionsTable
                 isLoading={transactionsLoading}
