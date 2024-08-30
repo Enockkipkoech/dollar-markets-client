@@ -7,7 +7,7 @@ import SwapModal from "./wallet/swapModal";
 import { SWAP_TOKEN_INPUT } from "@/queries/swap";
 import { useMutation } from "@apollo/client";
 
-const swap = () => {
+const Swap = () => {
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [figure, setFigure] = useState("");
 
@@ -111,7 +111,7 @@ const swap = () => {
                 alignItems: "flex-start",
               }}
             >
-              Dollars' Assets
+              Dollars&#39; Assets
               <Image src="/coing.svg" height={50} width={100} alt="" />
             </Typography>
             <Box>
@@ -143,4 +143,4 @@ const swap = () => {
   );
 };
 
-export default swap;
+export default Swap;

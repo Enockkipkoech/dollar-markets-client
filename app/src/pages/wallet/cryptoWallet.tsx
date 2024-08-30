@@ -42,7 +42,7 @@ const CryptoWallet = () => {
   const [activeRateType, setActiveRateType] = useState("dollar");
   const [selectedAsset, setSelectedAsset] = useState("");
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
-  const [inputWithdrawAmt, setInputWithdrawAmt] = useState<number>(0);
+  const [inputWithdrawAmt, setInputWithdrawAmt] = useState<number | string>("");
 
   const router = useRouter();
   const theme = useTheme();
@@ -75,7 +75,8 @@ const CryptoWallet = () => {
       title: "Swap",
       icon: Swap,
       link: "",
-      onClick: () => handleOpenModal("swap", "Swap Crypto"),
+      // onClick: () => handleOpenModal("swap", "Swap Crypto"),
+      onClick: () => router.push("/swap"),
     },
     {
       title: "Buy",
@@ -190,7 +191,17 @@ const CryptoWallet = () => {
 
   const handleSend = async (withdrawAsset: string, amountIn: string) => {
     try {
-      console.log("Submitting swap with", { withdrawAsset, amountIn });
+      console.log("Submitting send with", { withdrawAsset, amountIn });
+
+      if (withdrawalAddress.trim() === "") {
+        return;
+      }
+      if (Number(inputWithdrawAmt) === 0 || !isNaN(Number(inputWithdrawAmt))) {
+        return;
+      }
+      if (selectedAsset.trim() === "") {
+        return;
+      }
 
       const { data } = await sendTokens({
         variables: {
@@ -288,10 +299,8 @@ const CryptoWallet = () => {
             width: "100%",
           }}
         >
-          <Typography
-          
-          >Assets</Typography>
-          {tokens.map((item, index) => {
+          <Typography>Assets</Typography>
+          {tokens.map((item: any, index: number) => {
             return (
               <Box
                 key={index}
@@ -431,14 +440,22 @@ const CryptoWallet = () => {
       {SentModalOpen && (
         <SendCrytpoModal
           onClose={handleCloseModal}
-          onSendCrypto={() => handleSend("1", "2")}
+          onSendCrypto={() => {
+            console.log({
+              inputWithdrawAmt,
+              withdrawalAddress,
+              selectedAsset,
+            });
+          }}
           inputWithdrawAmt={inputWithdrawAmt}
+          setInputWithdrawAmt={setInputWithdrawAmt}
           withdrawalAddress={withdrawalAddress}
           setWithdrawalAddress={setWithdrawalAddress}
           selectedAsset={selectedAsset}
+          setSelectedAsset={setSelectedAsset}
         />
       )}
-      {isSwapModalOpen && (
+      {/* {isSwapModalOpen && (
         <SwapModal
           isOpen={isSwapModalOpen}
           onClose={handleCloseModal}
@@ -457,7 +474,7 @@ const CryptoWallet = () => {
             { value: "ETH", label: "ETH" },
           ]}
         />
-      )}
+      )} */}
     </>
   );
 };

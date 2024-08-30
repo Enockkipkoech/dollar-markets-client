@@ -36,8 +36,10 @@ const PaymentQR = () => {
   const theme = useTheme();
   const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
-  const [selectAsset, setAsset] = useState("BTC");
+  const [selectAsset, setSelectedAsset] = useState("");
   const [canShare, setCanShare] = useState(true);
+
+  console.log(selectAsset);
 
   const {
     loading: walletLoading,
@@ -139,6 +141,7 @@ const PaymentQR = () => {
           <CustomAutocompelete
             data={cryptoData}
             label="Select asset to receive crypto"
+            setSelectedAsset={setSelectedAsset}
           />
           <QRCodeComponent value={userWalletAddress} />
           <FlexRowItems
@@ -204,10 +207,12 @@ export const CustomAutocompelete = ({
   data,
   label,
   styles,
+  setSelectedAsset,
 }: {
   data: CryptoDataProps[];
   label?: string;
   styles?: any;
+  setSelectedAsset: any;
 }) => {
   return (
     <Autocomplete
@@ -221,13 +226,17 @@ export const CustomAutocompelete = ({
         },
         ...styles,
       }}
-      // onChange={(e) => handleAssetChange(e)}
-      // value={selectAsset.label}
       options={data}
       autoHighlight={false}
       getOptionLabel={(option) => option.label}
+      onChange={(event, value) => {
+        // Correctly setting the selected asset when an option is selected
+        setSelectedAsset(value ? value.label : "");
+      }}
       renderOption={(props, option) => {
         const { key, ...optionProps } = props;
+        // setSelectedAsset(option.label)
+
         return (
           <Box
             key={key}

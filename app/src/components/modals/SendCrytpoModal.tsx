@@ -19,11 +19,11 @@ interface SendCrytpoModalProps {
   onClose: () => any;
   onSendCrypto: () => any;
   selectedAsset: string;
-  // setSelectedAsset: React.Dispatch<React.SetStateAction<string>>;
+  setSelectedAsset: any;
   withdrawalAddress: string;
   setWithdrawalAddress: React.Dispatch<React.SetStateAction<string>>;
-  inputWithdrawAmt: number;
-  // setInputWithdrawAmt: React.Dispatch<React.SetStateAction<number>>;
+  inputWithdrawAmt: number | string;
+  setInputWithdrawAmt: React.Dispatch<React.SetStateAction<number | string>>;
   isLoading?: boolean;
 }
 
@@ -31,9 +31,11 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
   onClose,
   onSendCrypto,
   selectedAsset,
+  setSelectedAsset,
   withdrawalAddress,
   setWithdrawalAddress,
   inputWithdrawAmt,
+  setInputWithdrawAmt,
   isLoading,
 }) => {
   //hooks
@@ -81,7 +83,7 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
       fontFamily: "DM Sans",
       color: "#575B66",
       background: "none",
-      width: "85%",
+      width: "100%",
       height: "90%",
     },
   };
@@ -147,7 +149,11 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
 
   //check asset and Amoutn values
   const isSendDisabled =
-    !selectedAsset?.trim() || isNaN(inputWithdrawAmt) || inputWithdrawAmt <= 0;
+    selectedAsset?.trim() === "" ||
+    isNaN(Number(inputWithdrawAmt)) ||
+    Number(inputWithdrawAmt) <= 0 ||
+    !isWalletAddressValid ||
+    withdrawalAddress?.trim() === "";
 
   return (
     <ClickAwayListener onClickAway={onClose}>
@@ -180,6 +186,7 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
               <label>Select Asset</label>
               <CustomAutocompelete
                 data={cryptoData}
+                setSelectedAsset={setSelectedAsset}
                 label=""
                 styles={{
                   mt: 0,
@@ -242,8 +249,12 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
                   },
                 }}
               >
-                <input type="number" />
-                <Button className="max_btn">Max</Button>
+                <input
+                  type="number"
+                  value={inputWithdrawAmt}
+                  onChange={(e) => setInputWithdrawAmt(e.target.value)}
+                />
+                {/* <Button className="max_btn">Max</Button> */}
               </FlexRowItems>
               <BlueButton
                 sx={buttonStyles}
@@ -255,24 +266,54 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
             </>
           )}
           {isScanModalOpen && (
-            <Box
-              id="reader"
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "20px",
-                width: "100%",
-                height: "360px",
-                position: "absolute",
-                top: 0,
-                left: 0,
-                zIndex: 100,
-                // background: "red",
-                borderRadius: "15px",
-              }}
-            />
+            <>
+              <Box
+                id="reader"
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "20px",
+                  width: "100%",
+                  height: "360px",
+                  position: "relative !important",
+                  borderRadius: "15px",
+                  border: "1px solid #575B66 !important",
+                  button: {
+                    borderRadius: "4px",
+                    fontSize: "DM Sans !important",
+                    height: "35px",
+                    padding: "0 15px",
+                    border: "none",
+                    color: "#000",
+                    background: "#D6FC3E",
+                    mt: "10px",
+                  },
+                  img: {
+                    display: "none",
+                  },
+                }}
+              ></Box>
+              <Box
+                sx={{
+                  position: "absolute",
+                  right: "30px",
+                  top: "40px",
+                  zIndex: 120,
+                  color: "#D6FC3E",
+                  height: "20px",
+                  width: "20px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  cursor: "pointer",
+                }}
+                onClick={() => setIsScanModalOpen(false)}
+              >
+                x
+              </Box>
+            </>
           )}
         </InnerDrawer>
       </Box>
