@@ -22,8 +22,11 @@ import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 const PushPayPage = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
@@ -285,7 +288,7 @@ const PushPayPage = () => {
                 marginBottom: "8px",
               }}
             >
-              Amount (KES)
+              Amount ({selectedCurrency || "USD"})
             </Typography>
             <TextField
               placeholder="0.00"

@@ -382,7 +382,7 @@ const DollarWallet = () => {
             isError={!!transactionsError}
             transactions={transactions?.fiatTransactions || []}
             rate={currencyRates?.currencyRate?.data?.value}
-            symbol="USD"
+            symbol={selectedCurrency || "USD"}
           />
         </Box>
       </Box>

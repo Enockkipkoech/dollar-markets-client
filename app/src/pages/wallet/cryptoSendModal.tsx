@@ -8,6 +8,9 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import { useQuery } from "@apollo/client";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { usePriceContext } from "@/context/PriceContext";
+
+
 
 interface WithdrawModalProps {
   isOpen: boolean;
@@ -43,6 +46,8 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   const theme = useTheme();
   const [tokens, setTokens] = useState<any>([]);
   const [withdrawAsset, setWithdrawAsset] = useState("");
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
+
 
   const [selectAsset, setAsset] = useState(
     assetOptions.length > 0 ? assetOptions[0].value : ""
@@ -230,7 +235,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                       paddingLeft: "3px",
                     }}
                   >
-                    Amount (KES)
+                    Amount ({selectedCurrency || "USD"})
                   </label>
                   <Box
                     sx={{

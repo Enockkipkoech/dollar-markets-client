@@ -15,6 +15,8 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "../../types/payment";
 import { formattedNumber } from "@/utils";
 import Image from "next/image";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 // create prop types for
 interface TransactionsTableProps {
@@ -32,6 +34,7 @@ const TransactionsTable = ({
   rate,
   symbol,
 }: TransactionsTableProps) => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
 
   // Local state to manage loading
@@ -135,7 +138,7 @@ const TransactionsTable = ({
                 borderBottom: "none",
               }}
             >
-              Amount ({symbol ? symbol : "KES"})
+              Amount ({symbol ? symbol : selectedCurrency || "USD"})
             </TableCell>
             <TableCell
               sx={{
