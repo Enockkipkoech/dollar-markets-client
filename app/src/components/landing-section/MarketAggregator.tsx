@@ -79,18 +79,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     skip: activeRateCategoryId === null,
   });
 
-  const { data: myRatesProvider, refetch: refetchMyRates } = useQuery(
-    Rates_Cat,
-    {
-      variables: {
-        rateCategoryId: activeRateCategoryId,
-        country: activeCountry
-      },
-      skip: activeRateCategoryId === null
-    }
-  );
-  const themData = myRatesProvider?.rateCategories[0];
-
   const Data = [
     { id: 1, name: "kenya", title: "Kenya", icon: "/landing/kenya.svg" },
     { id: 2, name: "uganda", title: "Uganda", icon: "/landing/uganda.svg" },
@@ -116,21 +104,6 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       setRates(rates);
     }
   }, [rateProvidersFiltered]);
-
-  useEffect(() => {
-    if (myRatesProvider && myRatesProvider.rateCategories) {
-      const rates = myRatesProvider.rateCategories;
-      setRates(rates);
-    }
-  }, [myRatesProvider]);
-
-  useEffect(() => {
-    if (activeRateCategoryId !== null) {
-      refetchRates();
-      refetchMyRates();
-      // refetchRateProviders();
-    }
-  }, [activeRateCategoryId, refetchRates, refetchMyRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;
@@ -344,22 +317,17 @@ const TableContent: React.FC<TableContentProps> = ({
     return () => clearInterval(interval);
   }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
 
-  const getCountryCode = (countryName: any) => {
-    const countryCodes: { [key: string]: string } = {
-      kenya: "KES",
-      uganda: "UGX",
-      rwanda: "RWF"
-    };
-    return countryCodes[countryName] || null;
-  };
-
-  const filteredData = data?.rateProviders
+  const filteredData = data?.rateProviders;
 
   const handleSubscribe = () => {
     router.push("/subscription");
   };
 
-  const limitedData = filteredData?.slice(0, 1);
+  const preferredProvider = filteredData?.find((provider: any) =>
+    ["BANK OF UGANDA", "NATIONAL BANK OF RWANDA", "CBK"].includes(provider.name.toUpperCase())
+  );
+
+  const limitedData = preferredProvider ? [preferredProvider] : filteredData?.slice(0, 1);
 
   return (
     <>
