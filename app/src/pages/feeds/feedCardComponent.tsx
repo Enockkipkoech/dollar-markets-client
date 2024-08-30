@@ -186,12 +186,37 @@ const FeedData = {
     },
     {
       photo:
-        "https://ocdn.eu/pulscms-transforms/1/Hu_k9kpTURBXy81MGZkYmVkZDk0NmJiYTBkMGNhOTgzOWVhZWNhOWU3My5wbmeSlQMAAM0DIM0BwpMFzQMWzQGu3gACoTAGoTEA",
-      title:
-        "Technical analysis modern methods and techniques in index trading",
-      link: "https://www.pulselive.co.ke/business/domestic/technical-analysis-modern-methods-and-techniques-in-index-trading/3q9pq6l",
+        "https://i0.wp.com/techtrendske.co.ke/wp-content/uploads/2024/08/Workpay-CEOs-Paul-Kimani-and-Jackson-Kibigo.jpg?w=1200&ssl=1",
+      title: "Workpay raises 5m funding to expand across africa",
+      link: "https://techtrendske.co.ke/2024/08/26/workpay-raises-5m-funding-to-expand-across-africa/",
       owner:
-        "https://ocdn.eu/pulscms-transforms/1/lBBk9kpTURBXy81ZjEzOTY1ODJkY2Q5YWViMTIyYjBiMDRhY2E3ODY3ZC5wbmeSlQMAAM0H0M0H0JMFzEbMRt4AAqEwBqExAA"
+        "https://techtrendske.co.ke/wp-content/uploads/2024/06/Asset-11mdpi.png"
+    },
+
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/811eea698b04dbf7.webp?v=1",
+      title:
+        "Kenyans remain confident repaying loans despite high cost of living",
+      link: "https://www.tuko.co.ke/business-economy/technology/560232-kenyans-remain-confident-repaying-loans-high-cost-living-h1-2024-report/",
+      owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
+    },
+
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/08/NCBA-Bank-750x375.webp",
+      title: "NCBA group post ksh 9.8 billion profit in 2024",
+      link: "https://kenyanwallstreet.com/ncba-group-posts-ksh9-8-billion-profit-in-h1-2024/",
+      owner:
+        "https://kenyanwallstreet.com/wp-content/uploads/2018/04/The-Kenyan-Wall-Street-01-3.png"
+    },
+
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2020/09/TikTok-1-750x375.png",
+      title: "Tiktok appoints kenyan to regional safety advisory council",
+      link: "https://kenyanwallstreet.com/tiktok-appoints-kenyan-to-regional-safety-advisory-council/",
+      owner:
+        "https://kenyanwallstreet.com/wp-content/uploads/2018/04/The-Kenyan-Wall-Street-01-3.png"
     },
     {
       photo:
