@@ -73,7 +73,6 @@ const PushPayPage = () => {
       });
 
       if (data?.payPush) {
-        console.log("data", data);
 
         setResponse({
           email: data.payPush.email,
@@ -174,13 +173,13 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100%", padding: "20px 10px", overflowY: "auto",scrollBehavior: "smooth" }}>
+      <Box sx={{ height: "100%", overflowY: "auto", scrollBehavior: "smooth" }}>
         <Box
           sx={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "1.5rem",
+            marginBottom: "1.2rem",
           }}
         >
           <Box

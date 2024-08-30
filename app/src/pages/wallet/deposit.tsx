@@ -15,7 +15,7 @@ import { FlexColumnItems } from "@/styles/account-styles";
 import { BlueButton } from "@/styles/Buttons";
 import SuccessModal from "@/components/modals/SuccessModal";
 import SelectModal from "@/components/modals/SelectModal";
-import { useMutation } from "@apollo/client";
+import { useMutation, useQuery } from "@apollo/client";
 import {
   LOAD_WALLET_WITH_CARD,
   LOAD_WALLET_WITH_MPESA,
@@ -26,10 +26,23 @@ import { useAuth } from "@/context/AuthProvider";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { CountryInfo } from "@/utils/ip-info";
 
 export const numberWithCommas = (x: string) => {
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
+
+function toOneDecimalPlaceWithoutRounding(number) {
+  let numStr = number.toString();
+  let decimalIndex = numStr.indexOf(".");
+  if (decimalIndex === -1) {
+    return number;
+  }
+  let truncatedStr = numStr.slice(0, decimalIndex + 2);
+  return Number(truncatedStr);
+}
 
 const LoadWallet = () => {
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
@@ -41,6 +54,7 @@ const LoadWallet = () => {
 
   const router = useRouter();
   const { user } = useAuth();
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const [
     loadWithMpesa,
@@ -160,6 +174,46 @@ const LoadWallet = () => {
     }
   }, [user]);
 
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
+        value: "1",
+      },
+    },
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchCurrencyRates();
+    }, 1000 * 60 * 60);
+
+    return () => clearInterval(interval);
+  }, [refetchCurrencyRates]);
+
+  let currencyRate = 0;
+
+  if (currencyRates && currencyRates.currencyRate) {
+    currencyRate = toOneDecimalPlaceWithoutRounding(
+      currencyRates.currencyRate.data.value
+    );
+  }
+
+  const rawAmount = parseFloat(depositAmount.replace(/,/g, "")) / currencyRate;
+
+  const convertedAmount = isNaN(rawAmount) ? 0 : rawAmount;
+  
+  const formattedAmount = convertedAmount.toFixed(2);
+
+
   return (
     <DefaultLayout>
       <Box>
@@ -183,7 +237,7 @@ const LoadWallet = () => {
               fontSize: "14px",
             }}
           >
-            Load Wallet
+            Load Dollars
           </h2>
           {/* <img
             src="/right.svg"
@@ -242,7 +296,7 @@ const LoadWallet = () => {
               value={numberWithCommas(depositAmount)}
               onChange={handleInputChange}
             />
-            <label>Amount(Kes)</label>
+            <label>Amount(KSH)</label>
           </Box>
 
           <FormControl
@@ -337,7 +391,7 @@ const LoadWallet = () => {
                       fontWeight: "400",
                     }}
                   >
-                    {`KES ${depositAmount} `}
+                    {`${formattedAmount || 0} Dollars `}
                   </h1>
                 </Box>
                 <BlueButton
@@ -384,7 +438,7 @@ const LoadWallet = () => {
                       fontWeight: "400",
                     }}
                   >
-                    {`KES ${depositAmount} `}
+                    {`${formattedAmount || 0} Dollars `}
                   </h1>
                 </Box>
 
@@ -435,7 +489,7 @@ const LoadWallet = () => {
                       fontWeight: "400",
                     }}
                   >
-                    {`KES ${depositAmount} `}
+                    {`${formattedAmount || 0} Dollars `}
                   </h1>
                 </Box>
               </>

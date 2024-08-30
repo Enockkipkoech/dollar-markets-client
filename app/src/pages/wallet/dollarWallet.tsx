@@ -119,12 +119,12 @@ const DollarWallet = () => {
     },
     {
       title: "Deposit",
-      icon: Deposit,
+      icon: WithDraw,
       link: "/wallet/deposit",
     },
     {
       title: "Withdraw",
-      icon: WithDraw,
+      icon: Deposit,
       link: "",
     },
     {
@@ -266,11 +266,11 @@ const DollarWallet = () => {
                 }}
               >
                 {hideAmounts
-                  ? "********"
-                  : convertPrice(parseFloat(formattedNumber(
+                  ? "******"
+                  : formattedNumber(
                       wallet?.fiatWallet?.balance /
                         currencyRates?.currencyRate?.data?.value!
-                    )))}
+                    )}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -287,6 +287,7 @@ const DollarWallet = () => {
         sx={{
           background: theme.palette.background.default,
           fontFamily: "Montserrat",
+          mb: "3rem"
         }}
       >
         {renderWalletContent()}

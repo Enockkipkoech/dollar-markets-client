@@ -49,7 +49,7 @@ const WIthdrawFiatModal: React.FC<WIthdrawFiatModalProps> = ({
               borderTopLeftRadius: "28px",
               borderTopRightRadius: "28px",
               position: "fixed !important",
-              bottom: "0",
+              bottom: "4rem",
               zIndex: 1000,
               left: "50%",
               transform: "translateX(-50%)",
@@ -95,7 +95,7 @@ const WIthdrawFiatModal: React.FC<WIthdrawFiatModalProps> = ({
                       paddingLeft: "3px",
                     }}
                   >
-                    Amount (KES)
+                    Amount (KSH)
                   </label>
                   <Box
                     sx={{
