@@ -70,14 +70,14 @@ const Footer = forwardRef((props, ref) => {
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://t.me/ngenilabs">
+        <Link href="http://t.me/dollars_app">
         <IconButton>
           <Box className="socials__icons">
             <img src="/telegram.svg" alt="twitter" />
           </Box>
         </IconButton>
         </Link>
-        <Link href="https://api.whatsapp.com/send?phone=254792284449">
+        <Link href="https://api.whatsapp.com/send?phone=254746056785">
         <IconButton>
           <Box className="socials__icons">
             <img src="/whatsapp.svg" alt="twitter" />
