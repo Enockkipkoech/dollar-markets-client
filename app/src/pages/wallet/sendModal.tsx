@@ -3,6 +3,7 @@ import Success from "@/components/notifications/success";
 import { CustomTextField } from "@/components/textFields/textFields";
 import { BlueButton } from "@/styles/Buttons";
 import { InnerDrawer } from "@/styles/common-styles";
+import { ValidateAmount } from "@/utils/validators";
 import {
   Box,
   ClickAwayListener,
@@ -81,14 +82,26 @@ const SendModal: React.FC<SendModalProps> = ({
 
   const [successOpen, setSuccessOpen] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [amountError, setAmountError] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setAmount(value);
+    const errorMsg = ValidateAmount(value);
+    setAmountError(errorMsg);
+  };
 
   const handleSubmit = () => {
-    // Perform validation on submit
-    const phoneError: any = validatePhoneNumber(number || "", { iso2: "ke" }); // Adjust country code as needed
+    const errorMsg = ValidateAmount(Amount || "");
+    setAmountError(errorMsg);
+
+    if (errorMsg) return;
+
+    const phoneError: any = validatePhoneNumber(number || "", { iso2: "ke" });
     if (phoneError) {
-      setError(phoneError);
-      return; // Prevent form submission if there's an error
+      setPhoneError(phoneError);
+      return;
     }
 
     if (onSubmit) {
@@ -96,6 +109,7 @@ const SendModal: React.FC<SendModalProps> = ({
     }
     setSuccessOpen(true);
   };
+
   const handleSuccessClose = () => {
     setSuccessOpen(false);
     onClose();
@@ -110,10 +124,7 @@ const SendModal: React.FC<SendModalProps> = ({
     onClose();
   };
 
-  const validatePhoneNumber = (
-    value: string,
-    country: any
-  ): string | null => {
+  const validatePhoneNumber = (value: string, country: any): string | null => {
     if (!value) {
       return "Please enter a valid phone number.";
     }
@@ -141,7 +152,7 @@ const SendModal: React.FC<SendModalProps> = ({
       );
       return isValidRwandan ? null : "Invalid Rwandan phone number.";
     }
-    return "Invalid phone number.";
+    return "";
   };
 
   return (
@@ -211,13 +222,13 @@ const SendModal: React.FC<SendModalProps> = ({
                       borderRadius: "14px",
                     }}
                   >
-                  <StyledPhoneInput
+                    <StyledPhoneInput
                       country={"ke"}
                       value={number}
                       onChange={(phone, country) => {
                         setNumber(phone);
                         const errorMsg = validatePhoneNumber(phone, country);
-                        setError(errorMsg);
+                        setPhoneError(errorMsg);
                       }}
                       regions={"africa"}
                       onlyCountries={["ke", "ug", "tz", "rw"]}
@@ -241,9 +252,9 @@ const SendModal: React.FC<SendModalProps> = ({
                       }}
                     />
                   </Box>
-                  {error && (
+                  {phoneError && (
                     <Typography sx={{ fontFamily: "DM Sans", color: "red" }}>
-                      {error}
+                      {phoneError}
                     </Typography>
                   )}
                 </Box>
@@ -267,9 +278,9 @@ const SendModal: React.FC<SendModalProps> = ({
                     }}
                   >
                     <CustomTextField
-                      placeholder="87,000"
+                      placeholder="Enter amount"
                       value={Amount}
-                      onChange={(e) => setAmount(e.target.value)}
+                      onChange={handleAmountChange}
                       type="number"
                       sx={{
                         ".MuiInputBase-root": {
@@ -288,6 +299,17 @@ const SendModal: React.FC<SendModalProps> = ({
                       }}
                     />
                   </Box>
+                  {amountError && (
+                    <Typography
+                      sx={{
+                        fontFamily: "DM Sans",
+                        color: "red",
+                        paddingTop: "5px",
+                      }}
+                    >
+                      {amountError}
+                    </Typography>
+                  )}
                 </Box>
               </Box>
 
@@ -321,7 +343,9 @@ const SendModal: React.FC<SendModalProps> = ({
         </ClickAwayListener>
       )}
 
-      <Modal open={successOpen} onClose={handleSuccessClose}>
+      {/* Success and Cancel Modal to be commented out on live testing */}
+
+      {/* <Modal open={successOpen} onClose={handleSuccessClose}>
         <Box
           sx={{
             position: "absolute",
@@ -365,7 +389,7 @@ const SendModal: React.FC<SendModalProps> = ({
         >
           <Cancel imageSrc="/Error.gif" message="Cancelled Transaction" />
         </Box>
-      </Modal>
+      </Modal> */}
     </>
   );
 };

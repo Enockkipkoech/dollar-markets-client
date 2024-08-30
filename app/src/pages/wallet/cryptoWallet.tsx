@@ -31,7 +31,6 @@ const CryptoWallet = () => {
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
-  const [sortedTokens, setSortedTokens] = useState<any>([]);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
@@ -184,16 +183,6 @@ const CryptoWallet = () => {
             <ItemsRow
               style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
-                <span
-                style={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontSize: "1rem",
-                  alignItems: "bottom",
-                  fontWeight: "400",
-                }}
-              >
-                {"USD"}
-              </span>
               <span
                 className="currency"
                 style={{
