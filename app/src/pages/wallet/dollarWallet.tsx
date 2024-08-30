@@ -287,6 +287,7 @@ const DollarWallet = () => {
         sx={{
           background: theme.palette.background.default,
           fontFamily: "Montserrat",
+          mb: "3rem"
         }}
       >
         {renderWalletContent()}

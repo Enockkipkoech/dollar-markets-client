@@ -93,7 +93,6 @@ const PushPayPage = () => {
     method: string;
     token?: string;
   }) => {
-    console.log("dhdhdhdhdhdhdhdh", opts);
     try {
       const { data } = await payPush({
         variables: {
@@ -108,7 +107,6 @@ const PushPayPage = () => {
         },
       });
       if (data?.payPush) {
-        console.log("data", data);
 
         setResponse({
           email: data.payPush.email,
@@ -206,7 +204,7 @@ const PushPayPage = () => {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "1.5rem",
+            marginBottom: "1.2rem",
           }}
         >
           <Box
@@ -278,7 +276,6 @@ const PushPayPage = () => {
             gap: "16px",
           }}
         >
-          {/* Name Field */}
           <Box
             sx={{
               display: "flex",
@@ -318,6 +315,8 @@ const PushPayPage = () => {
                   },
                   "& .MuiInputBase-root::placeholder": {
                     color: "#1E1E24",
+                    fontSize: "14px",
+
                   },
                   flexGrow: 1,
                   marginRight: "8px", // space between the TextField and the Button
@@ -331,6 +330,7 @@ const PushPayPage = () => {
                   color: "#D6FC3E",
                   borderRadius: "3px",
                   height: "56px",
+                  fontFamily: "DM Sans",
                   "&:hover": {
                     backgroundColor: "#1E1E24",
                     color: "#D6FC3E",
