@@ -24,7 +24,7 @@ import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import toast from "react-hot-toast";
 
-const cryptoData = [
+export const cryptoData = [
   { code: "BTC", label: "BTC", imageSrc: "/BTC1.png", minDeposit: "" },
   { code: "ETH", label: "ETH", imageSrc: "/ETH.png", minDeposit: "" },
   { code: "USDT", label: "USDT", imageSrc: "/USDT.webp", minDeposit: "" },
@@ -36,8 +36,10 @@ const PaymentQR = () => {
   const theme = useTheme();
   const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
-  const [selectAsset, setAsset] = useState("BTC");
+  const [selectAsset, setSelectedAsset] = useState("");
   const [canShare, setCanShare] = useState(true);
+
+  console.log(selectAsset);
 
   const {
     loading: walletLoading,
@@ -136,7 +138,11 @@ const PaymentQR = () => {
           >
             BSC
           </Box>
-          <Autocompelete data={cryptoData} />
+          <CustomAutocompelete
+            data={cryptoData}
+            label="Select asset to receive crypto"
+            setSelectedAsset={setSelectedAsset}
+          />
           <QRCodeComponent value={userWalletAddress} />
           <FlexRowItems
             sx={{
@@ -197,18 +203,40 @@ interface CryptoDataProps {
   minDeposit?: string;
 }
 
-const Autocompelete = ({ data }: { data: CryptoDataProps[] }) => {
+export const CustomAutocompelete = ({
+  data,
+  label,
+  styles,
+  setSelectedAsset,
+}: {
+  data: CryptoDataProps[];
+  label?: string;
+  styles?: any;
+  setSelectedAsset: any;
+}) => {
   return (
     <Autocomplete
       id="select-assets"
-      sx={{ width: "100%", mt: "25px", height: "38px !important" }}
-      // onChange={(e) => handleAssetChange(e)}
-      // value={selectAsset.label}
+      sx={{
+        width: "100%",
+        mt: "25px",
+        height: "38px !important",
+        label: {
+          margin: "0 !important",
+        },
+        ...styles,
+      }}
       options={data}
       autoHighlight={false}
       getOptionLabel={(option) => option.label}
+      onChange={(event, value) => {
+        // Correctly setting the selected asset when an option is selected
+        setSelectedAsset(value ? value.label : "");
+      }}
       renderOption={(props, option) => {
         const { key, ...optionProps } = props;
+        // setSelectedAsset(option.label)
+
         return (
           <Box
             key={key}
@@ -238,7 +266,7 @@ const Autocompelete = ({ data }: { data: CryptoDataProps[] }) => {
         );
       }}
       renderInput={(params) => (
-        <TextField {...params} label="Select asset to receive crypto" />
+        <TextField {...params} label={label ? label : ""} />
       )}
     />
   );
