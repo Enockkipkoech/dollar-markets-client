@@ -12,7 +12,6 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   alignItems: "center",
   position: "relative",
   width: "350px",
-  height: "215px",
   backgroundColor: "#FFFFFF",
   borderRadius: "16px",
   fontFamily: "Inter",
@@ -93,6 +92,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               width: "100%",
               border: "1px solid #00000013",
+              cursor: "pointer"
             }}
             onClick={() => handlePaymentChange("mpesa")}
           >
@@ -120,6 +120,8 @@ const SelectModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               width: "100%",
               border: "1px solid #00000013",
+              cursor: "pointer"
+
             }}
             onClick={() => handlePaymentChange("card")}
           >
@@ -146,6 +148,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               width: "100%",
               border: "1px solid #00000013",
+              cursor: "pointer"
             }}
             onClick={() => router.push("/instant-pay/ip2p")}
           >
