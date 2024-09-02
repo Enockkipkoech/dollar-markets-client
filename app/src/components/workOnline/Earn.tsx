@@ -39,7 +39,7 @@ function Earn() {
           display: "flex",
           flexDirection: "column",
           gap: "1rem",
-          marginBottom: "1.5rem"
+          marginBottom: "3rem",
         }}
       >
         <Typography
