@@ -17,6 +17,7 @@ import Receive from "../../../public/Receiv.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
+import toast from "react-hot-toast";
 
 interface ExploreProps {
   title: string;
@@ -232,11 +233,14 @@ const CryptoWallet = () => {
 
       if (data && data.swapTokens) {
         console.log("Send result:", data.swapTokens);
+        toast.success("Tokens sent successfully");
       } else {
         console.error("No data returned from the send token mutation.");
+        toast.error("Error sending tokens");
       }
     } catch (error) {
       console.error("Error send tokens:", error);
+      toast.error("Error sending tokens");
     }
     handleCloseModal();
   };

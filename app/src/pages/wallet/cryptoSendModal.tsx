@@ -12,7 +12,7 @@ import { CRYPTO_WALLET } from "@/queries/explore";
 interface WithdrawModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (withdrawAsset: string, amountIn: string) => void; // Adjust this type according to your actual submission logic
+  onSubmit: (withdrawAsset: string, amountIn: string, to: string) => void; // Adjust this type according to your actual submission logic
   modalTitle?: string;
   Address?: string;
   setAddress: React.Dispatch<React.SetStateAction<string>>;
@@ -43,13 +43,16 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
   const theme = useTheme();
   const [tokens, setTokens] = useState<any>([]);
   const [withdrawAsset, setWithdrawAsset] = useState("");
+  const [to, setTo] = useState("");
 
   const [selectAsset, setAsset] = useState(
     assetOptions.length > 0 ? assetOptions[0].value : ""
   ); // Default value or you can set it dynamically based on props or state
 
   const handleAssetChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setAsset(event.target.value);
+    if (event.target.value === "KES") {
+      setAddress(event.target.value);
+    }
   };
 
   // Fetch current user data including pkAddress
@@ -62,7 +65,7 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
 
   const SendAmount = async () => {
     console.log("Send amount to the address");
-    onSubmit(withdrawAsset, Amount!);
+    onSubmit(withdrawAsset, Amount!, to);
   };
 
   const {
@@ -200,8 +203,8 @@ const WithdrawModal: React.FC<WithdrawModalProps> = ({
                   >
                     <CustomTextField
                       placeholder={AddressLabel}
-                      value={withdrawAsset}
-                      onChange={(e) => setWithdrawAsset(e.target.value)}
+                      value={to}
+                      onChange={(e) => setTo(e.target.value)}
                       type="text"
                       sx={{
                         ".MuiInputBase-root": {
