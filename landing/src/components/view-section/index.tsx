@@ -53,7 +53,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
   }
 
   const scrollToIcons = () => {
-    const iconsSection = document.getElementById("icons-buttons");
+    const iconsSection = document.getElementById("cards-section");
     if (iconsSection) {
       iconsSection.scrollIntoView({ behavior: "smooth" });
     }
