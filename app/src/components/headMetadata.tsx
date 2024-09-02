@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-
+import Script from 'next/script';
 type HeadMetaDataProps = {
   pageTitle?: string;
 };
@@ -22,19 +22,29 @@ const HeadMetaData = ({ pageTitle }: HeadMetaDataProps) => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="icon" href={LOGO_URL} />
 
-      {/* Open Graph Protocol */}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={DESCRIPTION} />
       <meta property="og:url" content={ogUrl} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={LOGO_URL} />
 
-      {/* Twitter card protocol */}
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@DollarMarketsPro" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={DESCRIPTION} />
       <meta name="twitter:image" content={LOGO_URL} />
+               {/* Google Analytics */}
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-3HZNT1GGPH"></Script>
+        <Script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-3HZNT1GGPH');
+            `,
+          }}
+        />
     </Head>
   );
 };

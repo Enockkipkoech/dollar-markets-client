@@ -58,6 +58,7 @@ const HomepageContainer = styled(Box)({
   flexDirection: "column",
   marginBottom: "50px",
   marginTop: "30px",
+
   padding: "0 10px",
   h1: {
     fontFamily: "DM Sans, sans-serif",

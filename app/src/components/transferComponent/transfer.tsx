@@ -17,6 +17,8 @@ import { CRYPTO_WALLET } from "@/queries/explore";
 import { useRouter } from "next/navigation";
 import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
 import TransactionsTable from "../wallet/transactions";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 interface ExploreProps {
   title: string;
@@ -32,6 +34,7 @@ interface Transaction {
 }
 
 const Transfer = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [isPushModalOpen, setIsPushModalOpen] = useState(false);
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
@@ -114,7 +117,7 @@ const Transfer = () => {
               display: "flex",
               flexDirection: "column",
               gap: "1rem",
-              paddingTop: "4rem",
+              paddingTop: "2rem",
               paddingLeft: "4px",
             }}
           >
@@ -221,7 +224,7 @@ const Transfer = () => {
             >
               My Transactions
             </Typography>
-            <Box
+            {/* <Box
               sx={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr 1fr 1fr",
@@ -259,7 +262,7 @@ const Transfer = () => {
                   color: "#6C757D",
                 }}
               >
-                Amount (USD)
+                Amount ({selectedCurrency || "USD"})
               </Typography>
               <Typography
                 sx={{
@@ -271,7 +274,7 @@ const Transfer = () => {
               >
                 Status
               </Typography>
-            </Box>
+            </Box> */}
             <Box sx={{ mb: 8 }}>
               <TransactionsTable
                 isLoading={transactionsLoading}

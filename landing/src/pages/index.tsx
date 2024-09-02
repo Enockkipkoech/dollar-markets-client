@@ -13,6 +13,7 @@ import IconsButtons from "@/components/icons-buttons";
 import WestSection from "@/components/West-section";
 import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
 import { useRouter } from "next/router";
+import CardsSection from "@/components/cards-section";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -68,8 +69,9 @@ export default function Home() {
       <Navbar />
       <Wrapper>
         <ViewSection info={countrInfo} />
-        <IconsButtons />
-        <WestSection />
+        <CardsSection />
+        {/* <IconsButtons />
+        <WestSection /> */}
         {/* <HeroSection /> */}
         {/* <IconSection /> */}
         {/* <CurrenciesVsDollar /> */}

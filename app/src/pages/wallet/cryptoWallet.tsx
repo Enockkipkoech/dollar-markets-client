@@ -8,9 +8,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { formattedNumber } from "@/utils";
-import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CRYPTO_WALLET, WITHDRAW_CRYPTO } from "@/queries/explore";
-import WithdrawModal from "./cryptoSendModal";
 import SwapModal from "./swapModal";
 import Send from "../../../public/explorer/send.svg";
 import Receive from "../../../public/Receiv.svg";
@@ -18,6 +16,8 @@ import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
 import toast from "react-hot-toast";
+import { usePriceContext } from "@/context/PriceContext";
+import SendCrytpoModal from "@/components/modals/SendCrytpoModal";
 
 interface ExploreProps {
   title: string;
@@ -27,16 +27,26 @@ interface ExploreProps {
 }
 
 const CryptoWallet = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [hideAmounts, setHideAmounts] = useState(false);
   const [balance, setBalance] = useState(0);
   const [tokens, setTokens] = useState<any>([]);
   const [sortedTokens, setSortedTokens] = useState<any>([]);
+  const [SentModalOpen, setSentModalOpen] = useState(false);
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
+  const [to, setTo] = useState("");
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
   const [figure, setFigure] = useState("");
+
+  const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
+  const [activeRateType, setActiveRateType] = useState("dollar");
+  const [selectedAsset, setSelectedAsset] = useState("");
+  const [withdrawalAddress, setWithdrawalAddress] = useState("");
+  const [inputWithdrawAmt, setInputWithdrawAmt] = useState<number | string>("");
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
@@ -45,24 +55,12 @@ const CryptoWallet = () => {
     setHideAmounts(!hideAmounts);
   };
 
-  const [currencyInputAmount, setCurrencyInputAmount] = useState("1");
-  const [activeRateType, setActiveRateType] = useState("dollar");
-  const [selectedDollar, setSelectedDollar] = useState("USD");
-  const [selectedTransformedCurrencyItem, setSelectedTransformedCurrencyItem] =
-    useState("USD");
+  //get minimum amount depending on the selected asset
+  // if(){
 
-  const [baseCurrency, setBaseCurrency] = useState(selectedDollar);
-  const [currency, setCurrency] = useState(selectedTransformedCurrencyItem);
+  // }else if(){
 
-  useEffect(() => {
-    if (activeRateType === "dollar") {
-      setBaseCurrency(selectedDollar);
-      setCurrency(selectedTransformedCurrencyItem);
-    } else if (activeRateType === "africa") {
-      setBaseCurrency(selectedTransformedCurrencyItem);
-      setCurrency(selectedDollar);
-    }
-  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
+  // }
 
   const Menu: ExploreProps[] = [
     {
@@ -81,7 +79,8 @@ const CryptoWallet = () => {
       title: "Swap",
       icon: Swap,
       link: "",
-      onClick: () => handleOpenModal("swap", "Swap Crypto"),
+      // onClick: () => handleOpenModal("swap", "Swap Crypto"),
+      onClick: () => router.push("/swap"),
     },
     {
       title: "Buy",
@@ -90,18 +89,6 @@ const CryptoWallet = () => {
       onClick: () => router.push("/instant-pay/ip2p"),
     },
   ];
-
-  const handleSwitchDollarRates = useCallback(() => {
-    if (activeRateType === "dollar") {
-      setActiveRateType("africa");
-      setCurrency(selectedDollar);
-      setBaseCurrency(selectedTransformedCurrencyItem);
-    } else if (activeRateType === "africa") {
-      setBaseCurrency(selectedDollar);
-      setCurrency(selectedTransformedCurrencyItem);
-      setActiveRateType("dollar");
-    }
-  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
 
   const {
     loading: walletLoading,
@@ -124,22 +111,6 @@ const CryptoWallet = () => {
       setBalance(balance);
     }
   }, [wallet]);
-
-  //get currency rates for Dollars section
-  const {
-    data: currencyRates,
-    loading: isLoadingCurrencyRates,
-    error: currencyError,
-    refetch: refetchCurrencyRates,
-  } = useQuery(CURRENCY_RATES_CONVERTER, {
-    variables: {
-      input: {
-        base_currency: baseCurrency,
-        currency: currency,
-        value: currencyInputAmount,
-      },
-    },
-  });
 
   const renderWalletContent = () => {
     if (walletLoading) {
@@ -192,12 +163,16 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts ? "******" : formattedNumber(Number(balance))} USD
+                {hideAmounts
+                  ? "******"
+                  : `${formattedNumber(Number(balance))} ${
+                      selectedCurrency || "USD"
+                    }`}
               </span>
             </ItemsRow>
           </ItemsColumn>
           {/* graph */}
-          <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" />
+          {/* <Image src="/explorer/graph.svg" width={74} height={41} alt="Graph" /> */}
         </ItemsRow>
       </CardContainer>
     );
@@ -206,7 +181,7 @@ const CryptoWallet = () => {
   const handleOpenModal = (type: string, title: string) => {
     setModalTitle(title); // Set modal title
     if (type === "send") {
-      setIsWithdrawModalOpen(true); // Open WithdrawModal
+      setSentModalOpen(true); // Open WithdrawModal
     } else if (type === "swap") {
       setIsSwapModalOpen(true); // Open SwapModal
       setFigure(""); // Clear amount when opening swap modal
@@ -214,35 +189,68 @@ const CryptoWallet = () => {
   };
 
   const handleCloseModal = () => {
-    setIsWithdrawModalOpen(false); // Close WithdrawModal
+    setSentModalOpen(false); // Close WithdrawModal
     setIsSwapModalOpen(false); // Close SwapModal
   };
 
-  const handleSend = async (withdrawAsset: string, amountIn: string) => {
+  const handleSend = async (
+    withdrawAsset: string,
+    amountIn: string,
+    to: string
+  ) => {
+    setLoading(true);
     try {
-      console.log("Submitting swap with", { withdrawAsset, amountIn });
+      const toToken = tokens.find(
+        (token: any) => token.symbol === selectedAsset
+      );
+
+      console.log("Sending tokens", toToken);
+      if (!toToken) {
+        toast.error("Invalid asset selected");
+        return;
+      }
+
+      const body = {
+        to: withdrawAsset,
+        amount: amountIn,
+        token: toToken.address,
+      };
+      console.log("Submitting send with: ", body);
+
+      console.log("Amount:", body.amount);
+      if (body.amount) {
+        if (isNaN(Number(body.amount))) {
+          toast.error("Please enter a valid amount");
+          return;
+        }
+      }
+
+      if (!body.to.trim()) {
+        toast.error("Please Enter a valid withdrawal  to address");
+        return;
+      }
+
+      console.log("Sending tokens ......");
 
       const { data } = await sendTokens({
         variables: {
-          data: {
-            token: withdrawAsset,
-            amount: amountIn,
-          },
+          data: body,
         },
       });
 
-      if (data && data.swapTokens) {
-        console.log("Send result:", data.swapTokens);
+      if (data && data.withdrawCrypto) {
+        console.log("Send result:", data.withdrawCrypto);
         toast.success("Tokens sent successfully");
       } else {
         console.error("No data returned from the send token mutation.");
         toast.error("Error sending tokens");
       }
+      handleCloseModal();
     } catch (error) {
       console.error("Error send tokens:", error);
       toast.error("Error sending tokens");
     }
-    handleCloseModal();
+    setLoading(false);
   };
 
   return (
@@ -250,7 +258,6 @@ const CryptoWallet = () => {
       <Box
         sx={{
           background: theme.palette.background.default,
-          p: "2%",
           fontFamily: "Montserrat",
         }}
       >
@@ -323,7 +330,7 @@ const CryptoWallet = () => {
           }}
         >
           <Typography>Assets</Typography>
-          {tokens.map((item, index) => {
+          {tokens.map((item: any, index: number) => {
             return (
               <Box
                 key={index}
@@ -376,7 +383,7 @@ const CryptoWallet = () => {
                           fontWeight: "400",
                         }}
                       >
-                        ${formattedNumber(item.info.price)}&nbsp;
+                        {formattedNumber(convertPrice(item.info.price))}&nbsp;{" "}
                         {item.info.percent_change_24h > 0 ? (
                           <span
                             style={{
@@ -440,7 +447,7 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    {formattedNumber(item.balance)}
+                    {formattedNumber(item.balance)} {selectedCurrency || "USD"}
                   </Typography>
                   <Typography
                     sx={{
@@ -451,7 +458,8 @@ const CryptoWallet = () => {
                       textAlign: "right",
                     }}
                   >
-                    ${formattedNumber(item.amountInUsd)}
+                    {formattedNumber(item.amountInUsd)}{" "}
+                    {selectedCurrency || "USD"}
                   </Typography>
                 </Box>
               </Box>
@@ -459,28 +467,25 @@ const CryptoWallet = () => {
           })}
         </Box>
       </Box>
-      {isWithdrawModalOpen && (
-        <WithdrawModal
-          isOpen={isWithdrawModalOpen}
+      {SentModalOpen && (
+        <SendCrytpoModal
           onClose={handleCloseModal}
-          onSubmit={handleSend}
-          modalTitle={modalTitle}
-          Address={Address}
-          setAddress={setAddress}
-          Amount={Amount}
-          setAmount={setAmount}
-          ButtonTitle="Send"
-          AddressLabel="Withdrawal Address"
-          cancelText="Cancel"
-          selectAssetTitle="Select Asset"
-          assetOptions={[
-            { value: "USDT", label: "USDT" },
-            { value: "USDC", label: "USDC" },
-            { value: "BNB", label: "BNB" },
-          ]}
+          onSendCrypto={() => {
+            handleSend(withdrawalAddress, inputWithdrawAmt.toString(), to);
+          }}
+          inputWithdrawAmt={inputWithdrawAmt}
+          to={to}
+          setTo={setTo}
+          isLoading={loading}
+          setLoading={setLoading}
+          setInputWithdrawAmt={setInputWithdrawAmt}
+          withdrawalAddress={withdrawalAddress}
+          setWithdrawalAddress={setWithdrawalAddress}
+          selectedAsset={selectedAsset}
+          setSelectedAsset={setSelectedAsset}
         />
       )}
-      {isSwapModalOpen && (
+      {/* {isSwapModalOpen && (
         <SwapModal
           isOpen={isSwapModalOpen}
           onClose={handleCloseModal}
@@ -499,7 +504,7 @@ const CryptoWallet = () => {
             { value: "ETH", label: "ETH" },
           ]}
         />
-      )}
+      )} */}
     </>
   );
 };

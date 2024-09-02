@@ -22,8 +22,11 @@ import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
+
 
 const PushPayPage = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
@@ -61,7 +64,6 @@ const PushPayPage = () => {
       });
 
       if (data?.payPull) {
-        console.log("data", data);
 
         setResponse({
           email: data.payPull.email,
@@ -127,13 +129,13 @@ const PushPayPage = () => {
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
-      <Box sx={{ width: "100%", height: "100%", padding: "20px 10px" }}>
+      <Box sx={{ width: "100%", height: "100%" }}>
         <Box
           sx={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "1.5rem",
+            marginBottom: "1.2rem",
           }}
         >
           <Box
@@ -285,7 +287,7 @@ const PushPayPage = () => {
                 marginBottom: "8px",
               }}
             >
-              Amount (KES)
+              Amount ({selectedCurrency || "USD"})
             </Typography>
             <TextField
               placeholder="0.00"

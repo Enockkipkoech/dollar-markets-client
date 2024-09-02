@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import {
   Box,
-  Button,
   CircularProgress,
   Popover,
   useTheme,
@@ -18,6 +17,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
 import toast from "react-hot-toast";
+
 import Avatar1 from "../../../../public/nav/Avatar1.svg";
 import Avatar2 from "../../../../public/nav/Avatar2.svg";
 import Avatar3 from "../../../../public/nav/Avatar3.svg";
@@ -26,6 +26,7 @@ import Avatar5 from "../../../../public/nav/Avatar5.svg";
 import PinterestIcon from "@mui/icons-material/Pinterest";
 import Image from "next/image";
 import { BlueButton } from "@/styles/Buttons";
+import CurrencySelector from "@/components/modals/PriceDropdown";
 
 interface UserProfileProps {
   currentUser: User | null;
@@ -38,6 +39,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
   const [avatar, setAvatar] = useState<string>(Avatar1);
+  const [currency, setCurrency] = useState<string>("");
 
   const [
     updateProfile,
@@ -121,6 +123,10 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleCurrencyChange = (event: React.ChangeEvent<{ value: unknown }>) => {
+    setCurrency(event.target.value as string);
   };
 
   const open = Boolean(anchorEl);
@@ -215,6 +221,7 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
             ]}
           />
         </Box>
+        <CurrencySelector />
         <Box onClick={() => handleUpdateProfile()}>
           {profileLoading ? (
             <CircularProgress sx={{ color: "#fff" }} />

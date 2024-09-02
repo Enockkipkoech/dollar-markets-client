@@ -5,13 +5,14 @@ import FiatWallet from "./fiatWallet";
 import CryptoWallet from "./cryptoWallet";
 import DollarWallet from "./dollarWallet";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 const Wallets = () => {
   const [value, setValue] = React.useState(() => {
     const savedTab = localStorage.getItem("currentTab");
     return savedTab ? parseInt(savedTab, 10) : 0;
   });
-  const [currency, setCurrency] = React.useState("local");
+  const { currency } = usePriceContext();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -19,24 +20,23 @@ const Wallets = () => {
   };
 
   const tabInfo = [
-    {
-      label: "Local Currency",
-      currency: "LOCAL",
-      tooltip:
-        "A wallet used to store and manage physical or digital currency issued by a country's government.",
-    },
-
-    {
-      label: "Crypto",
-      currency: "USD",
-      tooltip:
-        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
-    },
+    // {
+    //   label: "Local Currency",
+    //   currency: "LOCAL",
+    //   tooltip:
+    //     "A wallet used to store and manage physical or digital currency issued by a country's government.",
+    // },
     {
       label: "Dollars",
       currency: "USD",
       tooltip:
         "A specific type of local currency wallet designed to hold US dollars.",
+    },
+    {
+      label: "Crypto",
+      currency: "USD",
+      tooltip:
+        "A software application or hardware device used to store, send, and receive cryptocurrencies.",
     },
   ];
 
@@ -62,9 +62,9 @@ const Wallets = () => {
                 <Tooltip
                   title={tab.tooltip}
                   arrow
-                  onClick={() => {
-                    setCurrency(tab.label);
-                  }}
+                  // onClick={() => {
+                  //   setCurrency(tab.label);
+                  // }}
                 >
                   <img
                     src="/TI.svg"
@@ -92,9 +92,9 @@ const Wallets = () => {
           ))}
         </Tabs>
 
-        {value === 0 && <FiatWallet />}
+        {/* {value === 0 && <FiatWallet />} */}
+        {value === 0 && <DollarWallet />}
         {value === 1 && <CryptoWallet />}
-        {value === 2 && <DollarWallet />}
       </Box>
     </DefaultLayout>
   );

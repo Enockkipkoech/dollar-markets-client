@@ -1,6 +1,13 @@
 import DefaultLayout from "@/components/layouts";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { Box, Button, Modal, Typography, useTheme } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Modal,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import QRCodeComponent from "./QRCodeComponent";
@@ -9,18 +16,30 @@ import { useQuery } from "@apollo/client";
 import { ShareSocial } from "react-share-social";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
-import { FlexColumnItems } from "@/styles/account-styles";
+import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { TextField } from "@mui/material";
 
+import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
+import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
+import toast from "react-hot-toast";
+
+export const cryptoData = [
+  { code: "BTC", label: "BTC", imageSrc: "/BTC1.png", minDeposit: "" },
+  { code: "ETH", label: "ETH", imageSrc: "/ETH.png", minDeposit: "" },
+  { code: "USDT", label: "USDT", imageSrc: "/USDT.webp", minDeposit: "" },
+  { code: "BNB", label: "BNB", imageSrc: "/BNB.svg", minDeposit: "" },
+  { code: "USDC", label: "USDC", imageSrc: "/USDC.webp", minDeposit: "" },
+];
+
 const PaymentQR = () => {
   const theme = useTheme();
-  const [open, setOpen] = useState(false);
   const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
+  const [selectAsset, setSelectedAsset] = useState("");
+  const [canShare, setCanShare] = useState(true);
 
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  console.log(selectAsset);
 
   const {
     loading: walletLoading,
@@ -37,28 +56,32 @@ const PaymentQR = () => {
     variables: {},
   });
 
-  const pkAddress = currentUserData?.currentUser?.pkAddress || "";
+  const userWalletAddress = currentUserData?.currentUser?.pkAddress || "";
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(pkAddress);
-    // alert("Address copied to clipboard!");
+    if (userWalletAddress.trim() !== "") {
+      navigator.clipboard.writeText(userWalletAddress);
+      toast.success("Address copied");
+    }
   };
 
-  const [selectAsset, setAsset] = useState("");
-
-  const handleAssetChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value);
-    setAsset(event.target.value);
+  const handleShare = async () => {
+    if (navigator.canShare && navigator.canShare({ text: userWalletAddress })) {
+      try {
+        await navigator.share({
+          text: `Here's my public key address: ${userWalletAddress}`,
+        });
+      } catch (error) {
+        console.error("Error sharing content", error);
+      }
+    }
   };
 
-  const formatPkAddress = (address: string) => {
-    if (!address) return "";
-    const firstPart = address.slice(0, 10);
-    const lastPart = address.slice(-10);
-    return `${firstPart}....${lastPart}`;
-  };
-
-  const shortenedPkAddress = formatPkAddress(pkAddress);
+  useEffect(() => {
+    if (!navigator.canShare) {
+      setCanShare(false);
+    }
+  }, []);
 
   useEffect(() => {
     if (!currentUserLoading && currentUserData?.currentUser?.pkAddress) {
@@ -72,206 +95,179 @@ const PaymentQR = () => {
   return (
     <DefaultLayout>
       <AuthRequireWrapper>
-        <Box sx={{ mt: 1 }}>
+        <Box
+          sx={{
+            mb: "20px",
+          }}
+        >
           <ArrowBackIcon
             sx={{
-              color: theme.palette.secondary.main,
-              marginRight: "90%",
+              color: "#D6FC3E",
               cursor: "pointer",
             }}
-            onClick={() => router.push("/wallet")}
+            onClick={() => router.back()}
           />
         </Box>
         <Box
           sx={{
             display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            minHeight: "70vh",
+            flexDirection: "column",
+            "*": {
+              fontFamily: "DM Sans",
+            },
+            header: {
+              fontSize: "14px",
+            },
           }}
         >
+          <header>Receiver Network</header>
           <Box
             sx={{
               display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
+              color: "#6C757D",
               width: "100%",
-              gap: "1.5rem",
-              margin: "auto",
+              height: "38px",
+              borderRadius: "4px",
+              background: "#212126",
+              // border:"1px solid #6C757D",
+              alignItems: "center",
+              padding: "0 15px",
+              fontSize: "14px",
+              mt: "10px",
             }}
           >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                gap: "10px",
-                alignItems: "center",
-                margin: "auto",
-              }}
-            >
-              {/* <Image
-                width={18}
-                height={18}
-                src="/currency/usdt_circle.png"
-                alt="QR Code"
-              /> */}
+            BSC
+          </Box>
+          <CustomAutocompelete
+            data={cryptoData}
+            label="Select asset to receive crypto"
+            setSelectedAsset={setSelectedAsset}
+          />
+          <QRCodeComponent value={userWalletAddress} />
+          <FlexRowItems
+            sx={{
+              width: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
 
-              <FlexColumnItems>
-                {tokens.length > 0 && (
-                  <select
-                    id="select-items"
-                    value={selectAsset}
-                    onChange={handleAssetChange}
-                    style={{
-                      fontSize: "12px",
-                      borderRadius: "4px",
-                      border: "none",
-                      marginTop: "2px",
-                      color: "#575B66",
-                      lineHeight: "14px",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "flex-start",
-                      background: "#232329",
-                      fontFamily: "DM Sans",
-                      width: "100%",
-                      padding: "10px 5rem",
-                    }}
-                  >
-                    {tokens.map((option) => (
-                      <option key={option.address} value={option.address}>
-                        {option.symbol}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </FlexColumnItems>
-              <Typography
-                sx={{
-                  fontSize: "9.8px",
-                  fontFamily: "DM Sans",
-                  padding: "5px 10px",
-                  background: "#212126",
-                  borderRadius: "4px",
-                  color: "#6C7293",
-                  fontWeight: 400,
-                }}
-              >
-                BSC
-              </Typography>
-            </Box>
-            <QRCodeComponent value={pkAddress} />
-            <TextField
-              variant="outlined"
-              fullWidth
-              disabled
-              value={shortenedPkAddress}
-              InputProps={{
-                style: {
-                  color: "#FFFFFF",
-                  backgroundColor: "#232329",
-                  borderRadius: "8px",
-                  fontSize: "14px",
-                  fontFamily: "DM Sans",
-                  padding: "0px",
-                },
-              }}
-            />
-            <Box
-              sx={{
+              ".share_btn": {
                 display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                width: "100%",
-                gap: "15px",
-              }}
-            >
-              <Button
-                onClick={handleCopy}
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "4px",
-                  background: theme.palette.cardBg.main,
-                  width: "100%",
-                  borderRadius: "8px",
-                }}
-              >
-                <Image width={33} height={33} src="/copy.svg" alt="Copy" />
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontSize: "10px",
-                    fontWeight: 400,
-                    color: "#575B66",
-                  }}
-                >
-                  Copy
-                </Typography>
-              </Button>
-              <Button
-                onClick={handleOpen}
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "10px",
-                  borderRadius: "8px",
-                  background: theme.palette.cardBg.main,
-                  width: "100%",
-                }}
-              >
-                <Image width={33} height={33} src="/share.svg" alt="Share" />
-                <Typography
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontSize: "10px",
-                    fontWeight: 400,
-                    color: "#575B66",
-                  }}
-                >
-                  Share
-                </Typography>
-              </Button>
-            </Box>
-          </Box>
-        </Box>
-        <Modal
-          open={open}
-          onClose={handleClose}
-          aria-labelledby="share-social-modal"
-          aria-describedby="share-social-modal-description"
-        >
-          <Box
-            sx={{
-              position: "absolute",
-              top: "50%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: "100%",
-              bgcolor: "inherit",
-              boxShadow: 24,
-              p: 4,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              borderRadius: "10px",
+                borderRadius: "50%",
+                minWidth: "32px",
+                minHeight: "32px",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#212126",
+                color: "#fff",
+              },
+
+              svg: {
+                width: "20px",
+              },
             }}
           >
-              <ShareSocial
-                url={pkAddress}
-                socialTypes={["facebook", "twitter", "whatsapp", "telegram"]}
-                onSocialButtonClicked={(data) => console.log(data)}
+            <Button
+              sx={{
+                textTransform: "none",
+                minWidth: "80px",
+                background: "#212126",
+                borderRadius: "15px",
+                color: "#fff !important",
+              }}
+              onClick={handleCopy}
+            >
+              <ContentCopyOutlinedIcon
+                sx={{ width: "15px !important", mr: "5px" }}
               />
-          </Box>
-        </Modal>
+              copy
+            </Button>
+            {canShare && (
+              <Button className="share_btn" onClick={handleShare}>
+                <FileUploadOutlinedIcon />
+              </Button>
+            )}
+          </FlexRowItems>
+        </Box>
       </AuthRequireWrapper>
     </DefaultLayout>
   );
 };
 
-
 export default PaymentQR;
+
+interface CryptoDataProps {
+  code: string;
+  label: string;
+  imageSrc: string;
+  minDeposit?: string;
+}
+
+export const CustomAutocompelete = ({
+  data,
+  label,
+  styles,
+  setSelectedAsset,
+}: {
+  data: CryptoDataProps[];
+  label?: string;
+  styles?: any;
+  setSelectedAsset: any;
+}) => {
+  return (
+    <Autocomplete
+      id="select-assets"
+      sx={{
+        width: "100%",
+        mt: "25px",
+        height: "38px !important",
+        label: {
+          margin: "0 !important",
+        },
+        ...styles,
+      }}
+      options={data}
+      autoHighlight={false}
+      getOptionLabel={(option) => option.label}
+      onChange={(event, value) => {
+        // Correctly setting the selected asset when an option is selected
+        setSelectedAsset(value ? value.label : "");
+      }}
+      renderOption={(props, option) => {
+        const { key, ...optionProps } = props;
+        // setSelectedAsset(option.label)
+
+        return (
+          <Box
+            key={key}
+            component="li"
+            sx={{
+              "& > img": { mr: 2, flexShrink: 0 },
+              span: {
+                color: "gray",
+                fontSize: "12px",
+                marginLeft: "30px",
+              },
+            }}
+            {...optionProps}
+          >
+            <img
+              loading="lazy"
+              width="20"
+              srcSet={option.imageSrc}
+              src={option.imageSrc}
+              alt=""
+            />
+            {option.label}{" "}
+            {option.minDeposit && (
+              <span>minimun deposit is {option.minDeposit}</span>
+            )}
+          </Box>
+        );
+      }}
+      renderInput={(params) => (
+        <TextField {...params} label={label ? label : ""} />
+      )}
+    />
+  );
+};

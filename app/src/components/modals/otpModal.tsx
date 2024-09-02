@@ -153,9 +153,8 @@ const OtpModal: React.FC<OtpModalProps> = ({
   const theme = useTheme();
 
   const { query } = router;
-  useEffect(() => {
-  }, [query]);
-  
+  useEffect(() => {}, [query]);
+
   return (
     <>
       {isOtpModalOpen && (

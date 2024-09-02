@@ -14,7 +14,6 @@ import {
   FIAT_TRANSACTION_QUERY,
   FIAT_WALLET_SEND_MONEY,
 } from "../../queries/payment";
-import DefaultLayout from "@/components/layouts";
 import TransactionsTable from "@/components/wallet/transactions";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
@@ -25,6 +24,7 @@ import SendModal from "./sendModal";
 import WIthdrawFiatModal from "./withdrawFiatModal";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
+import { usePriceContext } from "@/context/PriceContext";
 
 interface ExploreProps {
   title: string;
@@ -33,6 +33,7 @@ interface ExploreProps {
 }
 
 const DollarWallet = () => {
+  const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [hideAmounts, setHideAmounts] = useState(false);
   const router = useRouter();
   const theme = useTheme();
@@ -118,12 +119,12 @@ const DollarWallet = () => {
     },
     {
       title: "Deposit",
-      icon: Deposit,
+      icon: WithDraw,
       link: "/wallet/deposit",
     },
     {
       title: "Withdraw",
-      icon: WithDraw,
+      icon: Deposit,
       link: "",
     },
     {
@@ -253,7 +254,7 @@ const DollarWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : "USD"}
+                {selectedCurrency || "USD"}
               </span>
               <span
                 className="currency"
@@ -265,7 +266,7 @@ const DollarWallet = () => {
                 }}
               >
                 {hideAmounts
-                  ? "********"
+                  ? "******"
                   : formattedNumber(
                       wallet?.fiatWallet?.balance /
                         currencyRates?.currencyRate?.data?.value!
@@ -285,8 +286,8 @@ const DollarWallet = () => {
       <Box
         sx={{
           background: theme.palette.background.default,
-          p: "2%",
           fontFamily: "Montserrat",
+          mb: "3rem"
         }}
       >
         {renderWalletContent()}
@@ -382,7 +383,7 @@ const DollarWallet = () => {
             isError={!!transactionsError}
             transactions={transactions?.fiatTransactions || []}
             rate={currencyRates?.currencyRate?.data?.value}
-            symbol="USD"
+            symbol={selectedCurrency || "USD"}
           />
         </Box>
       </Box>

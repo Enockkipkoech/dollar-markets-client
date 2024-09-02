@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BlackTypo, GreyTypo } from "@/styles/Typos";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CloseSharpIcon from "@mui/icons-material/CloseSharp";
+import { useRouter } from "next/router";
 
 const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -11,7 +12,6 @@ const InnerBoxWrapper = styled(Box)(({ theme }) => ({
   alignItems: "center",
   position: "relative",
   width: "350px",
-  height: "215px",
   backgroundColor: "#FFFFFF",
   borderRadius: "16px",
   fontFamily: "Inter",
@@ -42,6 +42,8 @@ const SelectModal: React.FC<SelectModalProps> = ({
   handlePaymentChange,
 }) => {
   const theme = useTheme();
+
+  const router = useRouter();
   return (
     <Box
       sx={{
@@ -90,6 +92,7 @@ const SelectModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               width: "100%",
               border: "1px solid #00000013",
+              cursor: "pointer"
             }}
             onClick={() => handlePaymentChange("mpesa")}
           >
@@ -117,6 +120,8 @@ const SelectModal: React.FC<SelectModalProps> = ({
               justifyContent: "space-between",
               width: "100%",
               border: "1px solid #00000013",
+              cursor: "pointer"
+
             }}
             onClick={() => handlePaymentChange("card")}
           >
@@ -125,6 +130,33 @@ const SelectModal: React.FC<SelectModalProps> = ({
                 <Image src="/card.svg" width={53} height={21} alt="" />
               </Box>
               <BlackTypo>Pay with Card</BlackTypo>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              {" "}
+              <KeyboardArrowRightIcon
+                sx={{ color: "#6C757D", height: "14.07px", width: "14.9px" }}
+              />
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              p: "18px 10px 18px 10px",
+              background: theme.palette.cardBg.main,
+              mt: "20px",
+              display: "flex",
+              borderRadius: "5px",
+              justifyContent: "space-between",
+              width: "100%",
+              border: "1px solid #00000013",
+              cursor: "pointer"
+            }}
+            onClick={() => router.push("/instant-pay/ip2p")}
+          >
+            <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+              <Box>
+                <Image src="/card.svg" width={53} height={21} alt="" />
+              </Box>
+              <BlackTypo>Use iP2P</BlackTypo>
             </Box>
             <Box sx={{ display: "flex", alignItems: "center" }}>
               {" "}

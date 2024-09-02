@@ -52,7 +52,7 @@ export const TopCard = styled(Box)(() => ({
 
 export const CardProfile = styled(Box)(() => ({
   display: "flex",
-  borderRadius: "8px",
+  borderRadius: "50%",
   overflow: "hidden",
 }));
 
@@ -97,7 +97,7 @@ export const ProBtn = styled(Box)(() => ({
   color: "#fff",
   fontWeight: 500,
   background: "#232329",
-  padding: "10px 2.8rem",
+  padding: "10px 2.2rem",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
