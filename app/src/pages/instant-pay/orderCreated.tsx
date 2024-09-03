@@ -117,9 +117,9 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
 
   const [notifyTx, { data, loading, error }] = useMutation(NOTIFY_TRANSACTION);
 
-  const handleFundsSend = async() => {
+  const handleFundsSend = async () => {
     try {
-      const response =await notifyTx({
+      const response = await notifyTx({
         variables: { where: { invoiceNumber: orderData.orderId } },
       });
       // console.log(response);
@@ -177,10 +177,12 @@ const OrderCreatedModal: React.FC<orderCreatedProps> = ({
 
       <FlexRowItems sx={{ justifyContent: "space-between", mt: "20px" }}>
         <h2 className="orderTitle">Order Created</h2>
-        <FlexColumnItems>
-          <span className="payWithin">Pay Within</span>
-          <span className="timeLeft">{formatTime()}</span>
-        </FlexColumnItems>
+        {orderData?.paymentMethod !== "wallet" && (
+          <FlexColumnItems>
+            <span className="payWithin">Pay Within</span>
+            <span className="timeLeft">{formatTime()}</span>
+          </FlexColumnItems>
+        )}
       </FlexRowItems>
 
       <FlexRowItems sx={{ justifyContent: "space-between", mt: "20px" }}>
