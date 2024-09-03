@@ -23,9 +23,13 @@ import {
   CardContent,
   Collapse,
   IconButton,
+  ListItemText,
+  Menu,
+  MenuItem,
   Skeleton,
   styled,
   Typography,
+  useTheme,
 } from "@mui/material";
 import DefaultLayout from "@/components/layouts";
 import { useRouter } from "next/navigation";
@@ -136,6 +140,42 @@ const ProTraders = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [OtpValue, setOtpValue] = useState("");
   const [traderToCopy, setTraderToCopy] = useState(null);
+  const [selectedDay, setSelectedDay] = useState<string>("7 Days");
+  const [selectedMetric, setSelectedMetric] = useState<string>("ROI");
+  const theme = useTheme();
+
+  const daysOfWeek = ["7 Days", "14 Days", "30 Days", "90 Days"];
+  const metrics = [
+    "AUM",
+    "ROI",
+    "PNL",
+    "Copiers",
+    "Copier PNL",
+    "Sharpe Ratio",
+  ];
+
+  const [anchorElDays, setAnchorElDays] = useState<null | HTMLElement>(null);
+  const [anchorElMetrics, setAnchorElMetrics] = useState<null | HTMLElement>(
+    null
+  );
+
+  const handleDayClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorElDays(event.currentTarget);
+  };
+
+  const handleMetricClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorElMetrics(event.currentTarget);
+  };
+
+  const handleDaySelect = (day: string) => {
+    setSelectedDay(day);
+    setAnchorElDays(null);
+  };
+
+  const handleMetricSelect = (metric: string) => {
+    setSelectedMetric(metric);
+    setAnchorElMetrics(null);
+  };
 
   const {
     loading: tradesLoading,
@@ -204,8 +244,173 @@ const ProTraders = () => {
     <DefaultLayout>
       <ProContainer>
         {/* <TopContent /> */}
-        <ProWrapper sx={{ marginTop: "2rem" }}>
-          <ProTitle>Our Pro Traders</ProTitle>
+        <ProWrapper sx={{ marginTop: "1rem" }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              [theme.breakpoints.down("sm")]: {
+                flexDirection: "column",
+                gap: "12px",
+              },
+            }}
+          >
+            <ProTitle>Pro Traders</ProTitle>
+            <Box
+              sx={{
+                display: "flex",
+                gap: "1rem",
+                justifyContent: "center",
+                alignItems: "center",
+                [theme.breakpoints.down("sm")]: {
+                  justifyContent: "left",
+                  alignItems: "left",
+                  gap: "12px",
+                },
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  fontSize: "13px",
+                  color: "#575B66",
+                }}
+              >
+                Filters
+              </Typography>
+              <Box sx={{ display: "flex", gap: "12px" }}>
+                <Box
+                  onClick={handleDayClick}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    background: "#1C1C21",
+                    borderRadius: "6px",
+                    padding: "5px 10px",
+                    alignContent: "center",
+                    alignItems: "center",
+                    gap: "5px",
+                    width: "90px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Image src="/Filter.svg" height={8} width={12} alt="" />
+                  <Typography
+                    sx={{ color: "#575B66", fontWeight: 400, fontSize: "13px" }}
+                  >
+                    {selectedDay}
+                  </Typography>
+                </Box>
+                <Menu
+                  anchorEl={anchorElDays}
+                  open={Boolean(anchorElDays)}
+                  onClose={() => setAnchorElDays(null)}
+                  sx={{
+                    "& .MuiPaper-root": {
+                      backgroundColor: "#1C1C21",
+                      boxShadow: theme.shadows[3],
+                      borderRadius: "14px",
+                      padding: "5px 2rem 0 0",
+                    },
+                  }}
+                >
+                  {daysOfWeek.map((day) => (
+                    <MenuItem
+                      key={day}
+                      onClick={() => handleDaySelect(day)}
+                      sx={{
+                        padding: "5px 10px",
+                        [theme.breakpoints.down("sm")]: {
+                          padding: "2px 10px",
+                        },
+                      }}
+                    >
+                      <ListItemText>
+                        <Typography
+                          sx={{
+                            fontFamily: "DM Sans",
+                            color: "#575B66",
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            "&:hover": {
+                              color: "#fff",
+                            },
+                          }}
+                        >
+                          {day}
+                        </Typography>
+                      </ListItemText>
+                    </MenuItem>
+                  ))}
+                </Menu>
+                <Box
+                  onClick={handleMetricClick}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    background: "#1C1C21",
+                    borderRadius: "6px",
+                    padding: "5px 10px",
+                    alignContent: "center",
+                    alignItems: "center",
+                    gap: "5px",
+                    width: "80px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Image src="/Filter.svg" height={8} width={12} alt="" />
+                  <Typography
+                    sx={{ color: "#575B66", fontWeight: 400, fontSize: "13px" }}
+                  >
+                    {selectedMetric}
+                  </Typography>
+                </Box>
+                <Menu
+                  anchorEl={anchorElMetrics}
+                  open={Boolean(anchorElMetrics)}
+                  onClose={() => setAnchorElMetrics(null)}
+                  sx={{
+                    "& .MuiPaper-root": {
+                      backgroundColor: "#1C1C21",
+                      boxShadow: theme.shadows[3],
+                      borderRadius: "14px",
+                      padding: "5px 2rem 0 0",
+                    },
+                  }}
+                >
+                  {metrics.map((metric) => (
+                    <MenuItem
+                      key={metric}
+                      onClick={() => handleMetricSelect(metric)}
+                      sx={{
+                        padding: "5px 10px",
+                        [theme.breakpoints.down("sm")]: {
+                          padding: "2px 10px",
+                        },
+                      }}
+                    >
+                      <ListItemText>
+                        <Typography
+                          sx={{
+                            fontFamily: "DM Sans",
+                            color: "#575B66",
+                            fontWeight: 400,
+                            fontSize: "12px",
+                            "&:hover": {
+                              color: "#fff",
+                            },
+                          }}
+                        >
+                          {metric}
+                        </Typography>
+                      </ListItemText>
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </Box>
+            </Box>
+          </Box>
           {loading
             ? Array.from(new Array(4)).map((_, index) => (
                 <Box
@@ -242,10 +447,10 @@ const ProTraders = () => {
                           flexDirection: "column",
                         }}
                       >
-                        <Skeleton variant="text" width="70px" height={20} />
-                        <Skeleton variant="text" width="70px" height={15} />
+                        <Skeleton variant="text" width="40px" height={20} />
+                        <Skeleton variant="text" width="40px" height={15} />
                       </Box>
-                      <Skeleton variant="text" width="200px" height={70} />
+                      <Skeleton variant="text" width="170px" height={70} />
                     </Box>
                   </Box>
                   <Box

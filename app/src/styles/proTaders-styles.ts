@@ -97,7 +97,7 @@ export const ProBtn = styled(Box)(() => ({
   color: "#fff",
   fontWeight: 500,
   background: "#232329",
-  padding: "10px 2.8rem",
+  padding: "10px 2.2rem",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",

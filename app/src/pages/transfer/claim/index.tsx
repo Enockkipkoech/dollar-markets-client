@@ -107,7 +107,6 @@ const PushPayPage = () => {
         },
       });
       if (data?.payPush) {
-
         setResponse({
           email: data.payPush.email,
           link: data.payPush.link,
@@ -130,6 +129,7 @@ const PushPayPage = () => {
       if (pushError?.message) {
         toast.error(pushError.message);
       }
+      
       toast.error("An error occurred while processing your request");
     }
   };
@@ -316,10 +316,9 @@ const PushPayPage = () => {
                   "& .MuiInputBase-root::placeholder": {
                     color: "#1E1E24",
                     fontSize: "14px",
-
                   },
                   flexGrow: 1,
-                  marginRight: "8px", // space between the TextField and the Button
+                  marginRight: "8px", 
                 }}
               />
               <Button

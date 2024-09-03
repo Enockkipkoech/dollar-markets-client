@@ -15,6 +15,7 @@ import Receive from "../../../public/Receiv.svg";
 import Buy from "../../../public/explorer/buy.svg";
 import Swap from "../../../public/explorer/swap.svg";
 import withAuth from "@/wraps/withAuth";
+import toast from "react-hot-toast";
 import { usePriceContext } from "@/context/PriceContext";
 import SendCrytpoModal from "@/components/modals/SendCrytpoModal";
 
@@ -35,6 +36,7 @@ const CryptoWallet = () => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
+  const [to, setTo] = useState("");
   const [Address, setAddress] = useState("");
   const [Amount, setAmount] = useState("");
   const [figure, setFigure] = useState("");
@@ -44,6 +46,7 @@ const CryptoWallet = () => {
   const [selectedAsset, setSelectedAsset] = useState("");
   const [withdrawalAddress, setWithdrawalAddress] = useState("");
   const [inputWithdrawAmt, setInputWithdrawAmt] = useState<number | string>("");
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
   const theme = useTheme();
@@ -190,38 +193,64 @@ const CryptoWallet = () => {
     setIsSwapModalOpen(false); // Close SwapModal
   };
 
-  const handleSend = async (withdrawAsset: string, amountIn: string) => {
+  const handleSend = async (
+    withdrawAsset: string,
+    amountIn: string,
+    to: string
+  ) => {
+    setLoading(true);
     try {
-      console.log("Submitting send with", { withdrawAsset, amountIn });
+      const toToken = tokens.find(
+        (token: any) => token.symbol === selectedAsset
+      );
 
-      if (withdrawalAddress.trim() === "") {
+      console.log("Sending tokens", toToken);
+      if (!toToken) {
+        toast.error("Invalid asset selected");
         return;
       }
-      if (Number(inputWithdrawAmt) === 0 || !isNaN(Number(inputWithdrawAmt))) {
+
+      const body = {
+        to: withdrawAsset,
+        amount: amountIn,
+        token: toToken.address,
+      };
+      console.log("Submitting send with: ", body);
+
+      console.log("Amount:", body.amount);
+      if (body.amount) {
+        if (isNaN(Number(body.amount))) {
+          toast.error("Please enter a valid amount");
+          return;
+        }
+      }
+
+      if (!body.to.trim()) {
+        toast.error("Please Enter a valid withdrawal  to address");
         return;
       }
-      if (selectedAsset.trim() === "") {
-        return;
-      }
+
+      console.log("Sending tokens ......");
 
       const { data } = await sendTokens({
         variables: {
-          data: {
-            token: withdrawAsset,
-            amount: amountIn,
-          },
+          data: body,
         },
       });
 
-      if (data && data.swapTokens) {
-        console.log("Send result:", data.swapTokens);
+      if (data && data.withdrawCrypto) {
+        console.log("Send result:", data.withdrawCrypto);
+        toast.success("Tokens sent successfully");
       } else {
         console.error("No data returned from the send token mutation.");
+        toast.error("Error sending tokens");
       }
+      handleCloseModal();
     } catch (error) {
       console.error("Error send tokens:", error);
+      toast.error("Error sending tokens");
     }
-    handleCloseModal();
+    setLoading(false);
   };
 
   return (
@@ -442,13 +471,13 @@ const CryptoWallet = () => {
         <SendCrytpoModal
           onClose={handleCloseModal}
           onSendCrypto={() => {
-            console.log({
-              inputWithdrawAmt,
-              withdrawalAddress,
-              selectedAsset,
-            });
+            handleSend(withdrawalAddress, inputWithdrawAmt.toString(), to);
           }}
           inputWithdrawAmt={inputWithdrawAmt}
+          to={to}
+          setTo={setTo}
+          isLoading={loading}
+          setLoading={setLoading}
           setInputWithdrawAmt={setInputWithdrawAmt}
           withdrawalAddress={withdrawalAddress}
           setWithdrawalAddress={setWithdrawalAddress}

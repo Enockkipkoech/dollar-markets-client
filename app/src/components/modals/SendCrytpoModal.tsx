@@ -7,6 +7,7 @@ import { isAddress } from "ethers";
 import {
   Box,
   Button,
+  CircularProgress,
   ClickAwayListener,
   IconButton,
   useTheme,
@@ -19,12 +20,15 @@ interface SendCrytpoModalProps {
   onClose: () => any;
   onSendCrypto: () => any;
   selectedAsset: string;
+  to?: string;
+  setTo: React.Dispatch<React.SetStateAction<string>>;
   setSelectedAsset: any;
   withdrawalAddress: string;
   setWithdrawalAddress: React.Dispatch<React.SetStateAction<string>>;
   inputWithdrawAmt: number | string;
   setInputWithdrawAmt: React.Dispatch<React.SetStateAction<number | string>>;
   isLoading?: boolean;
+  setLoading?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
@@ -34,9 +38,12 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
   setSelectedAsset,
   withdrawalAddress,
   setWithdrawalAddress,
+  to,
+  setTo,
   inputWithdrawAmt,
   setInputWithdrawAmt,
   isLoading,
+  setLoading,
 }) => {
   //hooks
   const theme = useTheme();
@@ -153,7 +160,8 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
     isNaN(Number(inputWithdrawAmt)) ||
     Number(inputWithdrawAmt) <= 0 ||
     !isWalletAddressValid ||
-    withdrawalAddress?.trim() === "";
+    withdrawalAddress?.trim() === "" ||
+    isLoading;
 
   return (
     <ClickAwayListener onClickAway={onClose}>
@@ -261,7 +269,17 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
                 onClick={onSendCrypto}
                 disabled={isSendDisabled}
               >
-                Send
+                {isLoading ? (
+                  <CircularProgress
+                    size={20}
+                    style={{
+                      display: isLoading ? "block" : "none",
+                      color: "#575B66",
+                    }}
+                  />
+                ) : (
+                  "Send"
+                )}
               </BlueButton>
             </>
           )}

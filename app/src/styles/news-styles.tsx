@@ -11,7 +11,7 @@ export const NewsWrapper = styled(Box)(() => ({
   flexDirection: "column",
   gap: "1rem",
   width: "100%",
-  marginBottom: "1.5rem"
+  marginBottom: "2.7rem",
 }));
 export const NewsBox = styled(Box)(() => ({
   display: "flex",

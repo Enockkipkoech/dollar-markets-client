@@ -65,7 +65,7 @@ const products = [
     token: "Hamster Kombat",
     date: "Coming Soon",
     imageSrc:
-      "https://cdn4.cdn-telegram.org/file/XwKevK8mkgO88CogMw-3AsVWwnqMLhFbZfZTkSOsbo1r_uQ6J5HT79I7M0GRkVGuXzGXWhvKAHLkpfgeqj5pC9wDanJlSTo1SSZXTytTnsz7XqDZLcvif4L1bCgETw2CPfzqKX3owNFaFu4HR8TQyjdmM3RLMHdKrDOmFrhqO8_WIsoOHFmDqUlAY60RYENfMykmzhv4etlbZFvLiX4JVBefvFL2pPJdEZirp3-jpe24lGX7O-qr9cW5YJBsEWA5p5AgUSb7L0zSgMd_53p6AHHh1wYilz3gztJXJMXRwqCXH6qAcUprYLDhLjoj-NRZ8rIE42wbYmmGvxmDVWN3TQ.jpg",
+      "https://cdn4.cdn-telegram.org/file/CMRTtjgPGcsQK4MNAPE9H9cvMdLCTkaRDyBA7qYf9z0Rs4L12kvfIkzK1GyqC8zZd-_fW4r_0ACl6IO_GsGoPBC59yUzkEK_jALBD149ZaY-00xVk5TWCzRRdVmBilR1jD27R4FnOdpL5tK9KS6Mh3CfyF8hZsmb1_fXeTkp8Oe6vfQQLFLd8aUbsru_CyJ-l7j_X8xGvNZ_26ZcPYJYSDnK0zPSBUUW2M-V0Nk6g1_GSqouY-ZDJ32vPOFfil09IbaC4ttdlRwix43k7K_SRHSt8bFfcU1t4IWjSa8Q7qdiR8_whrZ6dwVScQ2gYvXxeFvwB6dMK4lqXqszMZrQbw.jpg",
     icon: ["/explore/eth.png", "/explore/binance.png", "/explore/ton.svg"],
     link: "https://stormgain.com/blog/hamster-kombat-coin-price-prediction#:~:text=Data%20from%20Bybit's%20pre%2Dmarket,of%20HMSTR%20tokens%20remains%20unknown."
   },
