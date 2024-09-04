@@ -14,36 +14,52 @@ const IconBox = styled(Box)({
   padding: "30px 16px",
   display: "flex",
   flexDirection: "column",
-  alignItems: "center",
+  alignItems: "start",
   justifyContent: "center",
   cursor: "pointer",
 });
 
 const IconInnerBox = styled(Box)({
-  backgroundColor: "rgba(55, 65, 81, 0.20)",
-  borderRadius: "10px",
+  backgroundColor: "#26262C",
+  borderRadius: "12px",
   padding: "12px",
   marginBottom: "8px",
+  // border: "1px solid red",
+});
+
+const IconInnerBox2 = styled(Box)({
+  gap: "8px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "start",
+  justifyContent: "center",
 });
 
 const IconText = styled(Typography)({
-  color: " var(--Color-Grey-50, #F9FAFB)",
-  fontSize: "12px",
+  color: "var(--white, #FFF)",
+  fontSize: "18px",
   fontFamily: "DM Sans",
   fontWeight: 700,
 });
 
+const IconText2 = styled(Typography)({
+  color: "var(--white, #FFF)",
+  fontSize: "12px",
+  fontFamily: "DM Sans",
+  fontWeight: 400,
+});
+
 const icons = [
-  { src: "/icon-buttons/earn.svg", alt: "Earn Icon", text: "Earn" },
-  { src: "/icon-buttons/wallet.svg", alt: "Wallet Icon", text: "Wallet" },
-  { src: "/icon-buttons/swap.svg", alt: "Swap Icon", text: "Swap" },
-  { src: "/icon-buttons/trade.svg", alt: "Trade Icon", text: "Trade" },
+  { src: "/icon-buttons/wallet.svg", alt: "Wallet Icon", text: "Wallet", text2: "Securely store assets, trade currencies, and manage transactions all in one place." },
+  { src: "/icon-buttons/earn.svg", alt: "Earn Icon", text: "Earn", text2: "Boost your earnings effortlessly with our simple, rewarding dollar earning feature." },
+  { src: "/icon-buttons/swap.svg", alt: "Swap Icon", text: "Swap", text2: "Quickly exchange currencies with ease using our seamless and efficient swap feature." },
+  { src: "/icon-buttons/trade.svg", alt: "Trade Icon", text: "Trade", text2: "Trade currencies easily with advanced tools and real-time updates for optimal results." },
 ];
 
 const IconsButtons = () => {
   return (
     <StyledBox id="icons-buttons">
-      <h1
+      {/* <h1
         style={{
           color: "#FFF",
           fontSize: "24px",
@@ -76,7 +92,7 @@ const IconsButtons = () => {
         </span>{" "}
         Today
       </h1>
-      <br />
+      <br /> */}
       <Grid container spacing={2}>
         {icons.map((icon, index) => (
           <Grid item xs={6} key={index}>
@@ -84,7 +100,11 @@ const IconsButtons = () => {
               <IconInnerBox>
                 <img src={icon.src} alt={icon.alt} width="24" height="24" />
               </IconInnerBox>
+              <IconInnerBox2>
               <IconText>{icon.text}</IconText>
+              <IconText2>{icon.text2}</IconText2>
+              </IconInnerBox2>
+              
             </IconBox>
           </Grid>
         ))}
