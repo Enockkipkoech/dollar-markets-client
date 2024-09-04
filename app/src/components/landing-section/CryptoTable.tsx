@@ -1,7 +1,5 @@
-import { TableWrapper } from "@/styles/landing-styles";
 import {
   Box,
-  Paper,
   Table,
   TableBody,
   TableCell,
@@ -9,9 +7,27 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useQuery } from "@apollo/client";
+import { GET_RATES_BY_CATEGORY } from "@/queries/rates";
+
+interface RateProvider {
+  updatedAt: string;
+  id: string;
+  createdAt: string;
+  icon: string;
+  name: string;
+  rates: {
+    buy: string;
+    sell: string;
+    updatedAt: string;
+    id: string;
+    datePosted: string;
+    createdAt: string;
+  }[];
+}
 
 const commonCellStyle = {
   color: "#FFFFFF",
@@ -20,41 +36,56 @@ const commonCellStyle = {
   fontFamily: "Montserrat",
   gap: "2px",
 };
+
 const CryptoTable = () => {
+  const [rates, setRates] = useState<RateProvider[]>([]);
+
+  const { data: ratesData, refetch: refetchRates, loading: ratesLoading, error: ratesError } = useQuery(GET_RATES_BY_CATEGORY, {
+    variables: {
+      where: {
+        name: "Digital App",
+      },
+    },
+  });
+
+  useEffect(() => {
+    if (ratesData && ratesData.rateCategories) {
+      setRates(ratesData.rateCategories[0].rateProviders);
+      console.log('Fetched Rates:', ratesData.rateCategories[0].rateProviders);
+    }
+  }, [ratesData]);
+
   const rows = [
     {
-      id: 1,
-      icon: "/landing/binance.svg",
-      name: "Binance",
-      buy: "130.57",
-      sell: "129.9",
+      name: "BINANCE",
       link: "https://www.binance.com/en/qr/dplk24330b77bcc64dda815ff32e5d807084",
     },
     {
-      id: 2,
-      icon: "/landing/okx.svg",
       name: "OKX",
-      buy: "130.92",
-      sell: "129.4",
       link: "https://www.okx.com/otc/transfer?shareCode=u9uFnDvGwfXqb",
     },
     {
-      id: 3,
-      icon: "/landing/noones.svg",
-      name: "Noones",
-      buy: "131.35",
-      sell: "129.4",
+      name: "NOONES",
       link: "https://noones.com/offer/Ab68mhDbZb1?r=DollarMarkets",
     },
     {
-      id: 4,
-      icon: "/landing/gate.svg",
-      name: "gate io",
-      buy: "137.95",
-      sell: "130.3",
+      name: "GATE IO",
       link: "https://www.gate.io/c2c/user/fLU79VyCveWLMPVhgHUHrKAZ3R92WX?from=merchant&is_night=1&is_phone=1&appLang=en&device_type=1",
     },
+    {
+      name: "BYBIT",
+      link: "https://www.bybit.com",
+    },
+    {
+      name: "BITGET",
+      link: "https://www.bitget.com",
+    },
+    {
+      name: "KUCOIN",
+      link: "https://www.kucoin.com",
+    },
   ];
+
   return (
     <TableContainer style={{ backgroundColor: "#18181C" }}>
       <Table aria-label="simple table">
@@ -74,63 +105,66 @@ const CryptoTable = () => {
           </TableRow>
         </TableHead>
         <TableBody sx={{ background: "#1E1E24" }}>
-          {/* map */}
-          {rows.map((row) => (
-            <TableRow key={row.id}>
-              <TableCell component="th" scope="row">
-                <Box
+          {rates.map((rate) => {
+            const matchingRow = rows.find((row) => row.name === rate.name);
+            const tradeLink = matchingRow?.link || "#"; // Fallback to "#" if no matching link is found
+
+            return (
+              <TableRow key={rate.id}>
+                <TableCell component="th" scope="row">
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "start",
+                      gap: "5px",
+                    }}
+                  >
+                    <Image
+                      src={rate.icon}
+                      alt="icon"
+                      height={20}
+                      width={20}
+                      style={{ borderRadius: "50%" }}
+                    />
+                    {rate.name}
+                  </Box>
+                </TableCell>
+
+                <TableCell
+                  align="left"
                   sx={{
-                    display: "flex",
-                    alignItems: "start",
-                    gap: "5px",
+                    ...commonCellStyle,
+                    color: "#5ED5A8",
                   }}
                 >
-                  <Image
-                    src={row.icon}
-                    alt="icon"
-                    height={20}
-                    width={20}
-                    style={{ borderRadius: "50%" }}
-                  />
-                  {row.name}
-                </Box>
-              </TableCell>
+                  {rate.rates[0].buy}
+                </TableCell>
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#E25C5C",
+                    width: "50px",
+                  }}
+                >
+                  {rate.rates[0].sell}
+                </TableCell>
 
-              <TableCell
-                align="left"
-                sx={{
-                  ...commonCellStyle,
-                  color: "#5ED5A8",
-                }}
-              >
-                {row.buy}
-              </TableCell>
-              <TableCell
-                align="left"
-                sx={{
-                  ...commonCellStyle,
-                  color: "#E25C5C",
-                  width: "50px",
-                }}
-              >
-                {row.sell}
-              </TableCell>
-
-              <TableCell
-                align="left"
-                sx={{
-                  ...commonCellStyle,
-                  color: "#D6FC3E",
-                  fontSize: "10px",
-                  // width: "100px"
-                }}
-              >
-                <Link href={row.link} target="_blank">
-                  Start Trading
-                </Link>
-              </TableCell>
-            </TableRow>
-          ))}
+                <TableCell
+                  align="left"
+                  sx={{
+                    ...commonCellStyle,
+                    color: "#D6FC3E",
+                    fontSize: "10px",
+                  }}
+                >
+                  <Link href={tradeLink} target="_blank">
+                    Start Trading
+                  </Link>
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>
