@@ -14,6 +14,7 @@ import WestSection from "@/components/West-section";
 import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
 import { useRouter } from "next/router";
 import CardsSection from "@/components/cards-section";
+import PhoneSection from "@/components/phone-section";
 
 export default function Home() {
   const [ref, inView] = useInView({
@@ -69,12 +70,13 @@ export default function Home() {
       <Navbar />
       <Wrapper>
         <ViewSection info={countrInfo} />
-        <CardsSection />
-        {/* <IconsButtons />
-        <WestSection /> */}
+        <IconsButtons />
+        <PhoneSection />
+        {/* <CardsSection /> */}
+        {/* <WestSection />  */}
         {/* <HeroSection /> */}
         {/* <IconSection /> */}
-        {/* <CurrenciesVsDollar /> */}
+        {/* <CurrenciesVsDollar />
         <CopySection />
         {/* <MakeSection />
         <IndustrySection />
