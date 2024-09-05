@@ -45,12 +45,12 @@ interface NewsProps {
 const newsData: NewsProps[] = [
   {
     bgImage:
-      "https://cdn2.ramseysolutions.net/dynamic-webp/media/blog/career/career-advice/where-do-you-see-yourself-in-5-years.jpg/640w.webp",
+      "https://miro.medium.com/v2/resize:fit:640/format:webp/1*UFcfQ68aAIDlBJJxWG_7KA.png",
     icon: "https://download.logo.wine/logo/Shopify/Shopify-Logo.wine.png",
     category: "Usdc",
-    time: "Jun 12, 2024",
+    time: "Coming Soon",
     text: "How to Farm Airdrops: An Essential Guide",
-    link: "https://medium.com/@dollars_App/how-to-farm-airdrops-an-essential-guide-9a91af32e3fe"
+    link: "https://medium.com/@dollars_App/why-you-should-invite-friends-to-dollarsapp-earn-together-grow-together-06557230761a"
   }
 ];
 const products = [
