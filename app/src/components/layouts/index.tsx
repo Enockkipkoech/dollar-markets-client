@@ -2,7 +2,7 @@ import React from "react";
 import HeadMetaData from "../headMetadata";
 import { BottomNavbar } from "../navbar";
 import { MainWrapper } from "@/styles/common-styles";
-import { Container } from "@mui/material";
+import { Box, Container } from "@mui/material";
 import TopNavbar from "../navbar/topNavbar";
 import { useRouter } from "next/router";
 import { PWAContainer } from "@/styles/pwaHome.styles";
@@ -29,11 +29,13 @@ const DefaultLayout: React.FC<DefaultLayoutProps> = ({
     <>
       <HeadMetaData pageTitle={pageTitle} />
       <Container maxWidth="xs" sx={{ padding: "0" }}>
-      {<TopNavbar />}
+        {<TopNavbar />}
         <MainWrapper>
           <PWAContainer noPadding={noPadding}>{children}</PWAContainer>
+          {/*Bottom Spacer for all screens*/}
+          <Box sx={{ width: "100%", height: "50px" }} />
         </MainWrapper>
-      {showBottomNav && <BottomNavbar />}
+        {showBottomNav && <BottomNavbar />}
       </Container>
     </>
   );

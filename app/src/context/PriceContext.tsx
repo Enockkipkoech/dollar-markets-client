@@ -10,7 +10,7 @@ export type Currency =
 
 type PriceContextType = {
   currency: Currency;
-  setCurrency: React.Dispatch<React.SetStateAction<Currency>>;
+  setCurrency: React.Dispatch<React.SetStateAction<Currency>>; 
   convertPrice: (price: number, fromCurrency?: Currency) => number;
   conversionRates: Record<Currency, number>;
   loading: boolean;
