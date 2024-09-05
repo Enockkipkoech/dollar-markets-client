@@ -80,10 +80,10 @@ const CryptoTable = () => {
       name: "BITGET",
       link: "https://www.bitget.com",
     },
-    // {
-    //   name: "KUCOIN",
-    //   link: "https://www.kucoin.com",
-    // },
+    {
+      name: "KUCOIN",
+      link: "https://www.kucoin.com",
+    },
   ];
 
   return (
