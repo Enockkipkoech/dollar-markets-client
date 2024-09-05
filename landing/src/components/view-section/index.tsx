@@ -7,6 +7,7 @@ import {
   LearnMoreButton,
   PriceBox,
   CurrencyBox,
+  BackgroundImage,
 } from "./styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
@@ -53,7 +54,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
   }
 
   const scrollToIcons = () => {
-    const iconsSection = document.getElementById("cards-section");
+    const iconsSection = document.getElementById("icons-buttons");
     if (iconsSection) {
       iconsSection.scrollIntoView({ behavior: "smooth" });
     }
@@ -150,6 +151,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
           <Image src="/ad.svg" height={47} width={47} alt="Arrow Down" />
         </LearnMoreButton>
       </VWrapper>
+      <BackgroundImage /> {/* Background image component */}
     </VContainer>
   );
 };
