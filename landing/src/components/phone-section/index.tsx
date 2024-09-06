@@ -16,22 +16,22 @@ import {
 const phoneData = [
   {
     title: "Wallet",
-    text: "Manage multiple currencies in one place. Access your crypto, Dollar and local currency wallets tailored to your country",
+    text: "Manage multiple currencies in one place.Access your crypto, Dollar and local currency",
     imgSrc: "/iphones.svg",
   },
   {
     title: "Earn",
-    text: "Unlock money-making opportunities.Learn from experts and access guides on how to earn Dollars.",
+    text: "Discover money-making opportunities. Learn from experts and access to guides on how to earn Dollars.",
     imgSrc: "/iphones.svg",
   },
   {
     title: "Swap",
-    text: "Experience seamless trading with our Instant Peer-to-Peer Swap feature.",
+    text: "Swap your dollars for a variety of digital assets instantly and securely.",
     imgSrc: "/iphones.svg",
   },
   {
     title: "Trade",
-    text: "Unlock the power of professional stock trading with our copy trading feature.",
+    text: "Don't just trade, copy trade! Profit from the pros",
     imgSrc: "/iphones.svg",
   },
 ];
