@@ -16,6 +16,7 @@ import {
   ProWrapper,
   RateCard,
   TopCard,
+  TraderValueTitle,
 } from "@/styles/proTaders-styles";
 import {
   Box,
@@ -46,6 +47,8 @@ import { formattedNumber } from "@/utils";
 import Image from "next/image";
 import Detailed from "./detailed";
 import withAuth from "@/wraps/withAuth";
+import HeaderContent from "./headerContent";
+import CopySteps from "./copySteps";
 
 interface TraderData {
   name: string;
@@ -244,6 +247,7 @@ const ProTraders = () => {
     <DefaultLayout>
       <ProContainer>
         {/* <TopContent /> */}
+        <HeaderContent />
         <ProWrapper sx={{ marginTop: "1rem" }}>
           <Box
             sx={{
@@ -543,9 +547,10 @@ const ProTraders = () => {
                             sx={{
                               color: "#28A470",
                               fontWeight: 700,
-                              fontSize: "16px",
+                              fontSize: "25px",
                               padding: "2px 3px",
                               fontFamily: "DM Sans",
+                              lineHeight: "36px"
                             }}
                           >
                             {formattedNumber(
@@ -557,33 +562,95 @@ const ProTraders = () => {
                         <Box>
                           <Image
                             src="/Graph.png"
-                            height={31}
-                            width={97}
+                            height={46}
+                            width={147}
                             alt=""
                           />
                         </Box>
+                      </GraphData>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          padding: "10px 0 14px 0",
+                        }}
+                      >
                         <Box>
                           <GraphRate>
                             <GraphValues>
-                              <GraphValue>Total Vol. Traded</GraphValue>
+                              <TraderValueTitle>
+                                Total Vol. Traded
+                              </TraderValueTitle>
                             </GraphValues>
                             <Box
                               sx={{
                                 display: "flex",
                                 fontWeight: 700,
-                                fontSize: "16px",
+                                fontSize: "14px",
                                 padding: "2px 3px",
                                 color: "#28A470",
                                 fontFamily: "DM Sans",
-                                textAlign: "right",
-                                alignItems: "flex-end",
                               }}
                             >
                               {formattedNumber(Number(trader.avgVolume! || 0))}
                             </Box>
                           </GraphRate>
                         </Box>
-                      </GraphData>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <GraphRate>
+                            <GraphValues>
+                              <TraderValueTitle>
+                                Total Copiers PNL
+                              </TraderValueTitle>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                fontWeight: 700,
+                                fontSize: "14px",
+                                padding: "2px 0",
+                                color: "#28A470",
+                                fontFamily: "DM Sans",
+                                alignItems: "center",
+                                textAlign: "center",
+                                justifyContent: "center",
+                              }}
+                            >
+                              23,400 USD
+                            </Box>
+                          </GraphRate>
+                        </Box>
+                        <Box>
+                          <GraphRate
+                            sx={{
+                              display: "flex",
+                              alignItems: "flex-end",
+                            }}
+                          >
+                            <GraphValues>
+                              <TraderValueTitle>Max Drawdown</TraderValueTitle>
+                            </GraphValues>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                fontWeight: 700,
+                                fontSize: "14px",
+                                padding: "2px",
+                                color: "#D91F26",
+                                fontFamily: "DM Sans",
+                                alignItems: "flex-end",
+                              }}
+                            >
+                              3%
+                            </Box>
+                          </GraphRate>
+                        </Box>
+                      </Box>
                     </RateCard>
                   </ProCard>
                   <Box
@@ -958,6 +1025,7 @@ const ProTraders = () => {
         ButtonTitle="Continue"
       />
       <Box>
+        <CopySteps />
         <Detailed />
       </Box>
     </DefaultLayout>
