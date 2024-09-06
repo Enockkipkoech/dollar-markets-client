@@ -126,14 +126,14 @@ const FeedData = {
   ],
   Kenya: [
     //Brian UPdated this content
-    // {
-    //   photo:
-    //     "https://lh3.googleusercontent.com/ZW0lOI_7vtIaD6FjzG7BSHiQqdibuK-68mQLZRwhwFBwrkksoQSQLaUCrzWY2xjARbbopWUQSK09xduQK17mnkfbPlsV=s512",
-    //   title:
-    //     "Gen Z protests eroded Sh53 billion at NSE in three months – report",
-    //   link: "https://www.the-star.co.ke/business/kenya/2024-08-22-gen-z-protests-eroded-sh53-billion-at-nse-in-three-months-report/",
-    //   owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
-    // },
+    {
+      photo:
+        "https://lh3.googleusercontent.com/ZW0lOI_7vtIaD6FjzG7BSHiQqdibuK-68mQLZRwhwFBwrkksoQSQLaUCrzWY2xjARbbopWUQSK09xduQK17mnkfbPlsV=s512",
+      title:
+        "Gen Z protests eroded Sh53 billion at NSE in three months – report",
+      link: "https://www.the-star.co.ke/business/kenya/2024-08-22-gen-z-protests-eroded-sh53-billion-at-nse-in-three-months-report/",
+      owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
+    },
     {
       photo: "https://cdn.tuko.co.ke/images/720/79a98c80d1923552.webp?v=1",
       title:
