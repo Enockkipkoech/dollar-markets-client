@@ -500,7 +500,7 @@ const ProTraders = () => {
                         }}
                       >
                         <CardProfile>
-                          <RandomAvatar size={60} name={trader.name!} />
+                          <RandomAvatar size={45} name={trader.name!} />
                         </CardProfile>
                         <CardSubSection>
                           <ProSubTitle sx={{ textTransform: "capitalize" }}>
@@ -521,6 +521,7 @@ const ProTraders = () => {
                           color: "#000",
                           background: "#D6FC3E",
                           cursor: "pointer",
+                          padding: "8px 2rem",
                         }}
                       >
                         Copy
@@ -547,7 +548,7 @@ const ProTraders = () => {
                             sx={{
                               color: "#28A470",
                               fontWeight: 700,
-                              fontSize: "25px",
+                              fontSize: "22px",
                               padding: "2px 3px",
                               fontFamily: "DM Sans",
                               lineHeight: "36px"

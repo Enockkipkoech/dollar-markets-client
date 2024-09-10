@@ -19,8 +19,7 @@ const HeaderContent = () => {
           Trading
         </HeaderContentTitle>
         <HeaderContentSubtitle>
-          Follow and Imitate Pro Traders to Grow your Dollars with the Dollars
-          App
+          Maximize your earning with expert moves
         </HeaderContentSubtitle>
         <HeaderContentNumbers>
           <Box
