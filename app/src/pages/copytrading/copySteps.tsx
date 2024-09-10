@@ -22,24 +22,24 @@ const CopyStepsData: CopyStep[] = [
   {
     image: Trader,
     title: "Select Pro Trader",
-    text: "Head over to the Copy Trading section and register as a trader",
+    text: "Review and Choose from our elite traders with transparent trading records. You can filter them  by profit and Loss(Pnl), Return on Investment(ROI), Win rate and more",
   },
   {
     image: Params,
     title: "Set Parameters",
-    text: "Customize your trading strategy",
+    text: "Select your trader, Set your desired leverage and specify your investment amount",
   },
   {
     image: Trade,
     title: "Start Copy Trading",
-    text: "Let the experts trade for you",
+    text: "Once you are all set up, confirm your parameters and let the experts trade for you.",
   },
 ];
 
 const CopySteps = () => {
   return (
     <CopyStepsContainer>
-      <CopyStepsTitle>Start Trading in 3 Simple Steps</CopyStepsTitle>
+      <CopyStepsTitle>Copy Trade in 3 Simple Steps</CopyStepsTitle>
       <Box
         sx={{
           marginBottom: "2rem",
