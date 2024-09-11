@@ -70,9 +70,9 @@ export const PhoneWc = styled(Box)(({}) => ({
 }));
 
 export const PhoneCard = styled(Box)(({}) => ({
-    height: "433px",
+    height: "auto",
     width: "100%",
-    padding: "1px",
+    padding: "4px 1px",
     borderRadius: "20px",
     display: "flex",
     flexDirection: "column",
@@ -99,6 +99,7 @@ export const PhoneGrid2 = styled(Box)(({}) => ({
     justifyContent: "center",
     gap: "20px",
     textAlign: "left",
+    marginTop:"20px",
 
     h1: {
         color: "#FFF",

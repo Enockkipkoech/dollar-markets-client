@@ -10,30 +10,30 @@ import {
   PhoneGrid2,
   PhoneTitle,
   PhoneTitle2,
-  PhoneWrapper,
+  PhoneWrapper
 } from "./styles";
 
 const phoneData = [
   {
     title: "Wallet",
     text: "Manage multiple currencies in one place. Access your crypto, Dollar and local currency wallets tailored to your country",
-    imgSrc: "/iphones.svg",
+    imgSrc: "/iphones.svg"
   },
   {
     title: "Earn",
     text: "Unlock money-making opportunities.Learn from experts and access guides on how to earn Dollars.",
-    imgSrc: "/iphones.svg",
+    imgSrc: "/iphones.svg"
   },
   {
     title: "Swap",
     text: "Experience seamless trading with our Instant Peer-to-Peer Swap feature.",
-    imgSrc: "/iphones.svg",
+    imgSrc: "/iphones.svg"
   },
   {
     title: "Trade",
     text: "Unlock the power of professional stock trading with our copy trading feature.",
-    imgSrc: "/iphones.svg",
-  },
+    imgSrc: "/iphones.svg"
+  }
 ];
 
 const PhoneSection = () => {
@@ -56,16 +56,25 @@ const PhoneSection = () => {
             </PhoneTitle2>
           </PhoneGrid>
           <br />
-          <br />
-          <br />
+          {/* <br /> */}
 
           <PhoneCard>
             <PhoneCardWrapper>
               <PhoneGrid2>
-                <h1>Wallet</h1>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "14px" }}
+                >
+                  <Image
+                    src="/icon-buttons/wallet.svg"
+                    alt="Wallet Icon"
+                    width={30}
+                    height={30}
+                  />
+                  <h1>Wallet</h1>
+                </Box>
                 <p>
-                  Manage multiple currencies in one place. Access your crypto,
-                  Dollar and local currency{" "}
+                  Securely store assets, trade currencies, and manage
+                  transactions all in one place.{" "}
                 </p>
               </PhoneGrid2>
               <br />
@@ -75,18 +84,24 @@ const PhoneSection = () => {
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
-          <br />
-          <br />
-          <br />
-          <br />
 
           <PhoneCard>
             <PhoneCardWrapper>
               <PhoneGrid2>
-                <h1>Earn</h1>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "14px" }}
+                >
+                  <Image
+                    src="/icon-buttons/earn.svg"
+                    alt="Wallet Icon"
+                    width={30}
+                    height={30}
+                  />
+                  <h1>Earn</h1>
+                </Box>
                 <p>
-                  Unlock money-making opportunities. Learn from experts and
-                  access guides on how to earn Dollars.
+                  Boost your earnings effortlessly with our simple, rewarding
+                  dollar earning feature.
                 </p>
               </PhoneGrid2>
               <br />
@@ -96,18 +111,23 @@ const PhoneSection = () => {
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
-          <br />
-          <br />
-          <br />
-          <br />
-
           <PhoneCard>
             <PhoneCardWrapper>
               <PhoneGrid2>
-                <h1>Swap</h1>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "14px" }}
+                >
+                  <Image
+                    src="/icon-buttons/swap.svg"
+                    alt="Wallet Icon"
+                    width={30}
+                    height={30}
+                  />
+                  <h1>Swap</h1>
+                </Box>
                 <p>
-                  Experience seamless trading with our Instant Peer-to-Peer Swap
-                  feature.
+                  Quickly exchange currencies with ease using our seamless and
+                  efficient swap feature.
                 </p>
               </PhoneGrid2>
               <br />
@@ -117,17 +137,18 @@ const PhoneSection = () => {
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
-          <br />
-          <br />
-          <br />
 
           <PhoneCard>
             <PhoneCardWrapper>
               <PhoneGrid2>
-                <h1>Trade</h1>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "14px" }}
+                >
+                  <h1>Trade</h1>
+                </Box>
                 <p>
-                  Unlock the power of professional stock trading with our copy
-                  trading feature.
+                  Trade currencies easily with advanced tools and real-time
+                  updates for optimal results.
                 </p>
               </PhoneGrid2>
               <br />
