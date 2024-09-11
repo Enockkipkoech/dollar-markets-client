@@ -60,7 +60,7 @@ export const CopyStepsTitle = styled(Box)(() => ({
 
 export const CopyStepsCard = styled(Box)(() => ({
   width: "100%",
-  height: "102px",
+  height: "152px",
   display: "flex",
   alignItems: "center",
   padding: "10px",
