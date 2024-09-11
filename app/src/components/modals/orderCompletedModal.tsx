@@ -33,7 +33,7 @@ const OrderCompletedModal: React.FC<OrderCompletedModalProps> = ({
           <CheckCircleSharpIcon sx={{ color: "#60D669", fontSize: "64px" }} />
           <header>Order Completed!</header>
           <span>{orderMessage}</span>
-          <BlueButton sx={{ borderRadius: "4px" }} onClick={onClose}>
+          <BlueButton sx={{ borderRadius: "8px" }} onClick={onClose}>
             CLOSE
           </BlueButton>
         </InnerBoxWrapper>
@@ -52,9 +52,9 @@ const InnerBoxWrapper = styled(Box)(() => ({
   position: "relative",
   width: "330px",
   minHeight: "215px",
-  backgroundColor: "#000",
+  backgroundColor: "#18181C",
   borderRadius: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   padding: "15px 30px",
   img: {
     position: "absolute",
@@ -67,12 +67,14 @@ const InnerBoxWrapper = styled(Box)(() => ({
     fontWeight: "500",
     color: "#fff",
     marginTop: "15px",
+    fontFamily: "DM Sans",
   },
   span: {
     fontSize: "10px",
     fontWeight: "400",
-    color: "#fff",
+    color: "#575B66",
     marginTop: "5px",
     textAlign: "center",
+    fontFamily: "DM Sans",
   },
 }));
