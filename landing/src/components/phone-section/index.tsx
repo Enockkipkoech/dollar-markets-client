@@ -144,6 +144,12 @@ const PhoneSection = () => {
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "14px" }}
                 >
+                  <Image
+                    src="/icon-buttons/trade.svg"
+                    alt="Wallet Icon"
+                    width={30}
+                    height={30}
+                  />
                   <h1>Trade</h1>
                 </Box>
                 <p>
