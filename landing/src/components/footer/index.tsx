@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { forwardRef } from "react";import {
+import React, { forwardRef } from "react";
+import {
   FooterContainer,
   FooterGrid,
   FooterGrid2,
   FooterPages,
-  WebCard,
+  WebCard
 } from "./styles";
 import { Box, IconButton } from "@mui/material";
 import Image from "next/image";
@@ -18,25 +19,44 @@ const Footer = forwardRef((props, ref) => {
           display: "flex",
           flexDirection: "row",
           justifyContent: "space-between",
-          width: "100%",
+          alignItems: "center",
+          width: "100%"
         }}
       >
-        <img src="/logo1.svg" alt="logo" />
-      </Box>
-      <br />
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          gap: "12px",
-        }}
-      >
-        <h1>Your First Mega app</h1>
-        <WebCard>Powered By Web3</WebCard>
-      </Box>
-      <FooterPages>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center"
+            // width: "100%"
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between"
+              // width: "100%",
+            }}
+          >
+            <img src="/logo1.svg" alt="logo" />
+          </Box>
+          <br />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              width: "100%",
+              gap: "12px"
+            }}
+          >
+            <h1>Your First Mega app</h1>
+            <WebCard>Powered By Web3</WebCard>
+          </Box>
+        </Box>
+        <Box>
+        <FooterPages>
         <FooterGrid>
           <Link href="/about-us">
             <h2>About</h2>
@@ -47,60 +67,65 @@ const Footer = forwardRef((props, ref) => {
         </FooterGrid>
         <FooterGrid>
           <Link href="mailto:dollarapp99@gmail.com">
-          <h2>Support</h2>
+            <h2>Support</h2>
           </Link>
           <Link href="mailto:dollarapp99@gmail.com">
-          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
+            <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
         <FooterGrid>
           <Link href="/our-products">
-          <h2>Our Products</h2>
+            <h2>Our Products</h2>
           </Link>
           <Link href="/our-products">
-          <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
+            <Image src="/UR.svg" alt="arrow" width={9.33} height={9.55} />
           </Link>
         </FooterGrid>
       </FooterPages>
+        </Box>
+      </Box>
+
+
+   
       <Box className="socials">
-        <Link href="https://x.com/dollars_App">
-        <IconButton>
-          <Box className="socials__icons">
-            <img src="/twitter.svg" alt="twitter" />
-          </Box>
-        </IconButton>
+        <Link href="https://x.com/dollars_App" target="_blank" >
+          <IconButton>
+            <Box className="socials__icons">
+              <img src="/twitter.svg" alt="twitter" />
+            </Box>
+          </IconButton>
         </Link>
-        <Link href="http://t.me/dollars_app">
-        <IconButton>
-          <Box className="socials__icons">
-            <img src="/telegram.svg" alt="twitter" />
-          </Box>
-        </IconButton>
+        <Link href="http://t.me/dollars_app" target="_blank">
+          <IconButton>
+            <Box className="socials__icons">
+              <img src="/telegram.svg" alt="twitter" />
+            </Box>
+          </IconButton>
         </Link>
-        <Link href="https://api.whatsapp.com/send?phone=254746056785">
-        <IconButton>
-          <Box className="socials__icons">
-            <img src="/whatsapp.svg" alt="twitter" />
-          </Box>
-        </IconButton>
+        <Link href="https://api.whatsapp.com/send?phone=254746056785" target="_blank">
+          <IconButton>
+            <Box className="socials__icons">
+              <img src="/whatsapp.svg" alt="twitter" />
+            </Box>
+          </IconButton>
         </Link>
       </Box>
       <FooterGrid2>
         <h1>© 2024 Dollar App</h1>
         <Link href="/privacy">
-        <h1>Privacy</h1>
+          <h1>Privacy</h1>
         </Link>
         <Link href="/policy">
-        <h1>Cookies</h1>
+          <h1>Cookies</h1>
         </Link>
         <Link href="/terms">
-        <h1>Terms</h1>
+          <h1>Terms</h1>
         </Link>
       </FooterGrid2>
     </FooterContainer>
   );
 });
 
-Footer.displayName = 'Footer';
+Footer.displayName = "Footer";
 
 export default Footer;
