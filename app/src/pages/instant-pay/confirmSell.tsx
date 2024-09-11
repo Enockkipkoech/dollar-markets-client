@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import {
   ConfirmOrderBtn,
   InputField,
-  SelectPaymentMethods,
+  SelectItems,
   SellCrypotContainer,
   USDTMaxBox,
 } from "./sellCrypto";
@@ -122,7 +122,7 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
           </label>
           <InputField>
             <input
-              type="text"
+              type="number"
               placeholder="0.00"
               value={cryptoAmount}
               onChange={(e) => setCryptoAmount(e.target.value)}
@@ -133,7 +133,7 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
             <div className="divider"></div>
             <span className="max">Max</span>
           </USDTMaxBox>
-          <SelectPaymentMethods
+          <SelectItems
             sx={{
               ".select_box": {
                 padding: "8px",
@@ -149,7 +149,7 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
                 <span>Selected {">"}</span>
               </CheckBoxesContainer>
             </Box>
-          </SelectPaymentMethods>
+          </SelectItems>
           <YouWillReceive localCurrency={1000} Symbol="KES" />
 
           <AvailableContainer>
@@ -192,6 +192,7 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
             disabled={
               cryptoAmount.trim() === "" ||
               Number(cryptoAmount) <= 0 ||
+              isNaN(Number(cryptoAmount)) ||
               !paymentMethod
             }
           >
