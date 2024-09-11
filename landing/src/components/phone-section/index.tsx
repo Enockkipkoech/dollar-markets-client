@@ -13,28 +13,28 @@ import {
   PhoneWrapper
 } from "./styles";
 
-const phoneData = [
-  {
-    title: "Wallet",
-    text: "Manage multiple currencies in one place. Access your crypto, Dollar and local currency wallets tailored to your country",
-    imgSrc: "/iphones.svg"
-  },
-  {
-    title: "Earn",
-    text: "Unlock money-making opportunities.Learn from experts and access guides on how to earn Dollars.",
-    imgSrc: "/iphones.svg"
-  },
-  {
-    title: "Swap",
-    text: "Experience seamless trading with our Instant Peer-to-Peer Swap feature.",
-    imgSrc: "/iphones.svg"
-  },
-  {
-    title: "Trade",
-    text: "Unlock the power of professional stock trading with our copy trading feature.",
-    imgSrc: "/iphones.svg"
-  }
-];
+// const phoneData = [
+//   {
+//     title: "Wallet",
+//     text: "Manage multiple currencies in one place. Access your crypto, Dollar and local currency wallets tailored to your country",
+//     imgSrc: "/iphones.svg"
+//   },
+//   {
+//     title: "Earn",
+//     text: "Unlock money-making opportunities.Learn from experts and access guides on how to earn Dollars.",
+//     imgSrc: "/iphones.svg"
+//   },
+//   {
+//     title: "Swap",
+//     text: "Experience seamless trading with our Instant Peer-to-Peer Swap feature.",
+//     imgSrc: "/iphones.svg"
+//   },
+//   {
+//     title: "Trade",
+//     text: "Unlock the power of professional stock trading with our copy trading feature.",
+//     imgSrc: "/iphones.svg"
+//   }
+// ];
 
 const PhoneSection = () => {
   return (
