@@ -172,7 +172,7 @@ export const BuySellTab = styled(Button)(() => ({
   minWidth: "88px",
   height: "36px",
   textTransform: "none",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontSize: "16px",
   fontWeight: "400",
 
@@ -208,7 +208,7 @@ export const AdContainer = styled(Box)(() => ({
   padding: "10px 0",
   // background:"blue",
   h2: {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "10px",
     fontWeight: "400",
     color: "#2752E7",
@@ -251,7 +251,7 @@ export const AdCard = styled(Box)(() => ({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     color: "#707070",
     fontSize: "10px",
     fontWeight: "400",
@@ -282,13 +282,13 @@ export const AdCard = styled(Box)(() => ({
   },
 
   ".amount": {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "14px",
     fontWeight: "600",
     color: "#FFFFFF", //"#242424",
   },
   ".grayFade": {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "10px",
     fontWeight: "400",
     color: "#707070",
@@ -327,14 +327,14 @@ export const OrderCreatedContainer = styled(Box)(({ theme }) => ({
     marginTop: "40px",
     gap: "10px",
     h1: {
-      fontFamily: "Montserrat",
+      fontFamily: "DM Sans",
       fontSize: "14px",
       fontWeight: "400",
       color:
         theme.palette.mode === "dark" ? theme.palette.primary.main : "#000E08",
     },
     h6: {
-      fontFamily: "Montserrat",
+      fontFamily: "DM Sans",
       fontSize: "10px",
       fontWeight: "400",
       color:
@@ -342,7 +342,7 @@ export const OrderCreatedContainer = styled(Box)(({ theme }) => ({
     },
   },
   ".orderTitle": {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "14px",
     fontWeight: "600",
     color:
@@ -365,14 +365,14 @@ export const OrderCreatedContainer = styled(Box)(({ theme }) => ({
     marginTop: "5px",
   },
   ".text": {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "12px",
-    fontWeight: "600",
+    fontWeight: "400",
     color:
       theme.palette.mode === "dark" ? theme.palette.primary.main : "#242424",
   },
   ".desc": {
-    fontFamily: "Montserrat",
+    fontFamily: "DM Sans",
     fontSize: "12px",
     fontWeight: "400",
     color: "#707070",
@@ -392,7 +392,7 @@ const shake = keyframes`
 export const ViewSellerBtn = styled(Button)(() => ({
   textTransform: "none",
   color: "#000E08",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   fontWeight: "400",
   fontSize: "12px",
   background: "#F2F7FB",
@@ -513,6 +513,7 @@ export const CheckBoxesContainer = styled(Box)(() => ({
   justifyContent: "space-between",
   alignItems: "center",
   height: "48px",
+  width: "100%",
   background: "#1C1C21",
   padding: "10px",
   borderRadius: "3px",

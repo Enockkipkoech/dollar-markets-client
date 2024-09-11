@@ -277,9 +277,13 @@ const Ip2p = () => {
                           background: isBuy ? "#2EBD85" : "#EF454A",
                         },
                       }}
-                      onClick={() =>
-                        router.push(`/instant-pay/topup?adId=${ad.id}`)
-                      }
+                      onClick={() => {
+                        isBuy
+                          ? router.push(`/instant-pay/topup?adId=${ad.id}`)
+                          : router.push(
+                              `/instant-pay/sellCrypto?adId=${ad.id}`
+                            );
+                      }}
                     >
                       {isBuy ? "Buy" : "Sell"}
                     </BuySellBtn>

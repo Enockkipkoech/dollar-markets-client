@@ -28,7 +28,7 @@ import {
 } from "@/queries/ip2p";
 import Cookies from "js-cookie";
 import { jwtDecode } from "jwt-decode";
-import OrderCreatedModal, { orderDataProps } from "./orderCreated";
+import OrderCreatedModal, { orderDataProps } from "./buyOrderCreated";
 import { isAddress } from "ethers";
 import OtpModal from "@/components/modals/otpModal";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -49,7 +49,7 @@ export const numberWithCommas = (x: string) => {
   return parts.join(".");
 };
 
-const YouWillReceive = ({ usdt }: { usdt: number }) => {
+export const YouWillReceive = ({ usdt }: { usdt: number }) => {
   const theme = useTheme();
   return (
     <Box
