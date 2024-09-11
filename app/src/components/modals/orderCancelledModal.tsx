@@ -31,17 +31,17 @@ const OrderCancelledModal: React.FC<OrderCancelledModalProps> = ({
       }}
     >
       {/* <ClickAwayListener onClickAway={onClose}> */}
-        <InnerBoxWrapper>
-          <ReportSharpIcon sx={{ color: "#0063F5", fontSize: "64px" }} />
-          <header>Order Completed!</header>
-          <span>{cancelOrderMessage}</span>
-          <BlueButton
-            sx={{ borderRadius: "4px" }}
-            onClick={() => router.push("/instant-pay/ip2p")}
-          >
-            UNDERSTOOD
-          </BlueButton>
-        </InnerBoxWrapper>
+      <InnerBoxWrapper>
+        <ReportSharpIcon sx={{ color: "red", fontSize: "64px" }} />
+        <header>Order Completed!</header>
+        <span>{cancelOrderMessage}</span>
+        <BlueButton
+          sx={{ borderRadius: "6px", color: "#131316", fontFamily: "DM Sans" }}
+          onClick={() => router.push("/instant-pay/ip2p")}
+        >
+          UNDERSTOOD
+        </BlueButton>
+      </InnerBoxWrapper>
       {/* </ClickAwayListener> */}
     </Box>
   );
@@ -57,9 +57,9 @@ const InnerBoxWrapper = styled(Box)(() => ({
   position: "relative",
   width: "330px",
   minHeight: "215px",
-  backgroundColor: "#FFFFFF",
+  backgroundColor: "#1C1C21",
   borderRadius: "12px",
-  fontFamily: "Montserrat",
+  fontFamily: "DM Sans",
   padding: "15px 30px",
   img: {
     position: "absolute",
@@ -70,13 +70,13 @@ const InnerBoxWrapper = styled(Box)(() => ({
   header: {
     fontSize: "14px",
     fontWeight: "500",
-    color: "#343A40",
+    color: "#575B66",
     marginTop: "15px",
   },
   span: {
     fontSize: "10px",
     fontWeight: "400",
-    color: "#6C757D",
+    color: "#575B66",
     marginTop: "5px",
     textAlign: "center",
   },
