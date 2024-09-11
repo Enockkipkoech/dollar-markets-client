@@ -67,7 +67,7 @@ const SellCrypto = () => {
 
         <InputField>
           <input
-            type="text"
+            type="number"
             placeholder="0.00"
             value={cryptoAmount}
             onChange={(e) => setCryptoAmount(e.target.value)}
@@ -80,7 +80,7 @@ const SellCrypto = () => {
           <span className="max">Max</span>
         </USDTMaxBox>
 
-        <SelectPaymentMethods>
+        <SelectItems>
           <label>Select Payment Method</label>
           <Box className="select_box">
             {paymentMethods.map((methodObj, index) => (
@@ -99,13 +99,14 @@ const SellCrypto = () => {
               </CheckBoxesContainer>
             ))}
           </Box>
-        </SelectPaymentMethods>
+        </SelectItems>
 
         <ConfirmOrderBtn
           onClick={handleConfirmOrderModal}
           disabled={
-            !cryptoAmount.trim() ||
+            cryptoAmount.trim() === "" ||
             Number(cryptoAmount) <= 0 ||
+            isNaN(Number(cryptoAmount)) ||
             !selectedPaymentMethod
           }
         >
@@ -194,7 +195,7 @@ export const USDTMaxBox = styled(Box)(() => ({
   },
 }));
 
-export const SelectPaymentMethods = styled(Box)(() => ({
+export const SelectItems = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
