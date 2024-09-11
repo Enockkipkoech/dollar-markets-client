@@ -19,7 +19,7 @@ import CircleIcon from "@mui/icons-material/Circle";
 interface ConfirmSellProps {
   cryptoAmount: string;
   setCryptoAmount: React.Dispatch<React.SetStateAction<string>>;
-  paymentMethod: { label: string; image: string }; // Specific type instead of any
+  paymentMethod: any; // Specific type instead of any
   onClose: () => void;
 }
 
