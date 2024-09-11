@@ -95,7 +95,7 @@ const About = () => {
                   color: "#8E8E92",
                 }}
               >
-                Founded in Nairobi, Kenya, in February 2023, Dollars App is
+                Founded in Nairobi, Kenya, Dollars App is
                 revolutionizing how individuals across the globe interact with
                 their finances. Our team of passionate financial experts and
                 tech innovators came together with a singular vision: to
