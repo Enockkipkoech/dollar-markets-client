@@ -1,29 +1,19 @@
-import {
-  Box,
-  Button,
-  TextField,
-  Typography,
-  useTheme,
-  MenuItem,
-  Select,
-  FormControl,
-  InputLabel,
-} from "@mui/material";
-import React, { useEffect, useState } from "react";
-import CloseIcon from "@mui/icons-material/Close";
-import { InnerDrawer } from "@/styles/common-styles";
+import { Box, Button, TextField, Typography, useTheme } from "@mui/material";
+import React, { useState } from "react";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
-import { PAY_PUSH_MUTATION, PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
+import { PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
 import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
 import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
-
+import FormTextInput from "@/components/inputComponents/textInput";
+import PhoneNumber from "@/components/phoneNumber";
+import AmountInput from "@/components/inputComponents/amountInput";
+import EmailInput from "@/components/inputComponents/emailInput";
 
 const PushPayPage = () => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
@@ -64,7 +54,6 @@ const PushPayPage = () => {
       });
 
       if (data?.payPull) {
-
         setResponse({
           email: data.payPull.email,
           link: data.payPull.link,
@@ -74,7 +63,6 @@ const PushPayPage = () => {
         toast.success("Sucessfull request for a payment");
       }
     } catch (error) {
-      console.error("error", error);
       if (pushError?.message) {
         toast.error(pushError.message);
       }
@@ -125,6 +113,14 @@ const PushPayPage = () => {
         description,
       });
     }
+  };
+
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
+  };
+
+  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value);
   };
 
   return (
@@ -209,34 +205,13 @@ const PushPayPage = () => {
         >
           {/* Name Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Name
-            </Typography>
-            <TextField
-              placeholder="Kelvin Kinuthia"
+            <FormTextInput
+              label="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
               error={error.name}
-              sx={{
-                width: "100%",
-                background: error.name ? "#1E1E24" : "#1E1E24",
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#1E1E24",
-                },
-              }}
+              sx={{}}
             />
           </Box>
 
@@ -253,94 +228,36 @@ const PushPayPage = () => {
             >
               Receiver Phone Number
             </Typography>
-            <TextField
-              placeholder="+254-712-345-678"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              error={error.phone}
-              sx={{
-                width: "100%",
-                background: error.phone
-                  ? "#1E1E24"
-                  : theme.palette.background.default,
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#888888",
-                },
-              }}
-            />
+
+            <Box sx={{ width: "100%" }}>
+              <PhoneNumber
+                value={phone}
+                onChange={(phone) => setPhone(phone)}
+                placeholder="Enter your phone number"
+              />
+            </Box>
           </Box>
 
           {/* Amount Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Amount ({selectedCurrency || "USD"})
-            </Typography>
-            <TextField
-              placeholder="0.00"
+            <AmountInput
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              type="number"
+              onChange={handleAmountChange}
+              placeholder="0.00"
               error={error.amount}
-              sx={{
-                width: "100%",
-                background: error.amount
-                  ? "#1E1E24"
-                  : theme.palette.background.default,
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#888888",
-                },
-              }}
+              selectedCurrency={selectedCurrency}
+              sx={{ background: "#1E1E24" }}
             />
           </Box>
 
           {/* Email Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Email
-            </Typography>
-            <TextField
-              placeholder="example@gmail.com"
+            <EmailInput
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={handleEmailChange}
+              placeholder="example@gmail.com"
               error={error.email}
-              sx={{
-                width: "100%",
-                background: error.email ? "#1E1E24" : "#1E1E24",
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#1E1E24",
-                },
-              }}
+              sx={{}}
             />
           </Box>
 
@@ -370,8 +287,20 @@ const PushPayPage = () => {
                   color: "#FFFFFF",
                   fontFamily: "DM Sans",
                 },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#1E1E24",
+                "& .MuiInputBase-input::placeholder": {
+                  color: "#575B66",
+                },
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: error ? "#ff0000" : "#575B66",
+                    border: "none",
+                  },
+                  "&:hover fieldset": {
+                    borderColor: error ? "#ff0000" : "#888888",
+                  },
+                  "&.Mui-focused fieldset": {
+                    border: "1px solid #D6FC3E",
+                  },
                 },
               }}
             />
@@ -424,6 +353,7 @@ const submitButtonStyle = {
   color: "#000",
   marginTop: "24px",
   marginBottom: "24px",
+  padding: "12px 0",
   "&:hover": {
     background: "#C1E636",
   },

@@ -22,6 +22,8 @@ import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
+import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
+import PhoneNumber from "@/components/phoneNumber";
 
 const PushPayPage = () => {
   const theme = useTheme();
@@ -84,6 +86,24 @@ const PushPayPage = () => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
+  const {
+    loading: walletLoading,
+    error: walletError,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+  useEffect(() => {
+    if (wallet) {
+      setTokens(wallet.myCryptoWallet);
+      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
+      setToken(defaultToken?.address || "");
+    }
+
+    const defaultmethod = methods.find((method) => method.value === "crypto");
+    setMethod(defaultmethod?.value || "");
+  }, [wallet]);
+
   //  actions
   const handlePush = async (opts: {
     amount: string;
@@ -129,7 +149,7 @@ const PushPayPage = () => {
       if (pushError?.message) {
         toast.error(pushError.message);
       }
-      
+
       toast.error("An error occurred while processing your request");
     }
   };
@@ -194,6 +214,10 @@ const PushPayPage = () => {
     } catch (error) {
       console.error("Failed to read clipboard contents: ", error);
     }
+  };
+
+  const handleTokenChange = (token: string) => {
+    setSelectedToken(token);
   };
 
   return (
@@ -291,6 +315,7 @@ const PushPayPage = () => {
                 color: "#575B66",
                 marginBottom: "2px",
                 width: "100%",
+                paddingBottom: "3px",
               }}
             >
               Enter Claim Link
@@ -307,22 +332,33 @@ const PushPayPage = () => {
                 onChange={(e) => getQueryParams(e.target.value)}
                 error={error.name}
                 sx={{
-                  background: error.name ? "#1E1E24" : "#1E1E24",
+                  backgroundColor: "#1E1E24",
                   borderRadius: "3px",
                   "& .MuiInputBase-root": {
                     color: "#FFFFFF",
                     fontFamily: "DM Sans",
                   },
-                  "& .MuiInputBase-root::placeholder": {
-                    color: "#1E1E24",
-                    fontSize: "14px",
+                  "& .MuiInputBase-input::placeholder": {
+                    color: "#575B66",
+                  },
+                  "& .MuiOutlinedInput-root": {
+                    "& fieldset": {
+                      borderColor: error ? "#ff0000" : "#575B66",
+                      border: "none",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: error ? "#ff0000" : "#888888",
+                    },
+                    "&.Mui-focused fieldset": {
+                      border: "1px solid #D6FC3E",
+                    },
                   },
                   flexGrow: 1,
-                  marginRight: "8px", 
+                  marginRight: "8px",
                 }}
               />
               <Button
-              onClick={handlePaste}
+                onClick={handlePaste}
                 variant="contained"
                 sx={{
                   backgroundColor: "#1E1E24",
@@ -344,36 +380,26 @@ const PushPayPage = () => {
           <Box>
             {isDataReady && (
               <Box sx={{}}>
-                <Typography
-                  variant="body2"
-                  sx={{
-                    fontFamily: "DM Sans",
-                    fontWeight: 400,
-                    color: "#575B66",
-                    marginBottom: "10px",
-                  }}
-                >
-                  Sender Phone
-                </Typography>
-                <TextField
-                  placeholder="+254-712-345-678"
-                  value={senderPhone}
-                  onChange={(e) => setSenderPhone(e.target.value)}
-                  type="number"
-                  disabled
-                  sx={{
-                    width: "100%",
-                    background: theme.palette.background.default,
-                    borderRadius: "3px",
-                    "& .MuiInputBase-root": {
-                      color: "#FFFFFF",
+                <Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
                       fontFamily: "DM Sans",
-                    },
-                    "& .MuiInputBase-root::placeholder": {
-                      color: "#888888",
-                    },
-                  }}
-                />
+                      fontWeight: 400,
+                      color: "#575B66",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Sender Phone Number
+                  </Typography>
+                  <Box sx={{ width: "100%", marginBottom: "20px" }}>
+                    <PhoneNumber
+                      value={phoneNumber}
+                      onChange={(phone) => setPhoneNumber(phone)}
+                      placeholder="Enter your phone number"
+                    />
+                  </Box>
+                </Box>
 
                 {/* Sender Invoice Number */}
                 <Box>
@@ -395,114 +421,42 @@ const PushPayPage = () => {
                     disabled
                     sx={{
                       width: "100%",
-                      background: "#1E1E24",
+                      backgroundColor: "#1E1E24",
                       borderRadius: "3px",
+                      marginBottom: "18px",
                       "& .MuiInputBase-root": {
                         color: "#FFFFFF",
                         fontFamily: "DM Sans",
                       },
-                      "& .MuiInputBase-root::placeholder": {
-                        color: "#1E1E24",
+                      "& .MuiInputBase-input::placeholder": {
+                        color: "#575B66",
+                      },
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          borderColor: error ? "#ff0000" : "#575B66",
+                          borderWidth: "1px",
+                          border: "none",
+                        },
+                        "&:hover fieldset": {
+                          borderColor: error ? "#ff0000" : "#888888",
+                        },
+                        "&.Mui-focused fieldset": {
+                          border: "1px solid #D6FC3E",
+                        },
                       },
                     }}
                   />
                 </Box>
 
-                {/* <Box>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontFamily: "DM Sans",
-                        fontWeight: 400,
-                        color: "#575B66",
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Receiver Invoice Number
-                    </Typography>
-                    <TextField
-                      placeholder="e.g Receiver Invoice Number"
-                      value={email}
-                      onChange={(e) => setReceiverInvoiceId(e.target.value)}
-                      sx={{
-                        width: "100%",
-                        background: "#1E1E24",
-                        borderRadius: "3px",
-                        "& .MuiInputBase-root": {
-                          color: "#FFFFFF",
-                          fontFamily: "DM Sans",
-                        },
-                        "& .MuiInputBase-root::placeholder": {
-                          color: "#1E1E24",
-                        },
-                      }}
-                    />
-                  </Box> */}
-
-                {/* Sender Invoice Number */}
                 <Box>
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontWeight: 400,
-                      color: "#575B66",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    Token
-                  </Typography>
-                  <TextField
-                    placeholder="BTC"
-                    value={token}
-                    onChange={(e) => setToken(e.target.value)}
-                    disabled
-                    sx={{
-                      width: "100%",
-                      background: error.email ? "#1E1E24" : "#1E1E24",
-                      borderRadius: "3px",
-                      "& .MuiInputBase-root": {
-                        color: "#FFFFFF",
-                        fontFamily: "DM Sans",
-                      },
-                      "& .MuiInputBase-root::placeholder": {
-                        color: "#1E1E24",
-                      },
-                    }}
+                  <TokenSelectInput
+                    token={selectedToken}
+                    tokens={tokens}
+                    onTokenChange={handleTokenChange}
+                    error={error.token}
+                    sx={{}}
                   />
                 </Box>
-
-                {/* Sender Invoice Number */}
-                {/* <Box>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontFamily: "DM Sans",
-                        fontWeight: 400,
-                        color: "#575B66",
-                        marginBottom: "10px",
-                      }}
-                    >
-                      Payment Method
-                    </Typography>
-                    <TextField
-                      placeholder="e.g crypto"
-                      value={method}
-                      onChange={(e) => setMethod(e.target.value)}
-                      sx={{
-                        width: "100%",
-                        background: "#1E1E24",
-                        borderRadius: "3px",
-                        "& .MuiInputBase-root": {
-                          color: "#FFFFFF",
-                          fontFamily: "DM Sans",
-                        },
-                        "& .MuiInputBase-root::placeholder": {
-                          color: "#1E1E24",
-                        },
-                      }}
-                    />
-                  </Box> */}
               </Box>
             )}
           </Box>
@@ -553,6 +507,7 @@ const submitButtonStyle = {
   background: "#D6FC3E",
   color: "#000",
   marginTop: "3rem",
+  padding: "12px 0",
   "&:hover": {
     background: "#C1E636",
   },

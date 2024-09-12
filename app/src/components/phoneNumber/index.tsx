@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, styled } from "@mui/material";
+import { Box, styled, SxProps, Theme } from "@mui/material";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 
@@ -7,26 +7,44 @@ interface PhoneNumberProps {
   value: string;
   onChange: (phone: string) => void;
   placeholder?: string;
-  error?: boolean; // error is optional
+  error?: boolean;
+  sx?: SxProps<Theme>;
 }
 
 const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
   ({ error }) => ({
     width: "100%",
-    background: error ? "#ff0000" : "#1e1e24 !important", // Ensure the background color is applied
     borderRadius: "3px",
-    padding: "10px",
-    "& input": {
-      color: "#000 !important", // Ensure text color is applied
-      fontFamily: "DM Sans, sans-serif !important",
+    "& .react-international-phone-input": {
+      backgroundColor: "#1E1E24 !important",
+      color: "#fff",
+      width: "100%",
+      padding: "27px 10px",
+      border: "none"
     },
-    "& input::placeholder": {
-      color: "#888888 !important", // Ensure placeholder color is applied
+    "& .react-international-phone-input-container": {
+      backgroundColor: "#1E1E24 !important",
+      borderRadius: "3px",
+      padding: "5px",
+      border: error ? "2px solid red" : "none",
     },
-    "& .react-international-phone__input": {
-      backgroundColor: "#000 !important", // Inherit the custom background color
+    "& .react-international-phone-country-selector-button": {
+      backgroundColor: "#1E1E24 !important",
+      padding: "27px 10px",
+      border: "none"
     },
-    border: "1px solid red",
+    "& .react-international-phone-country-selector": {
+      backgroundColor: "#333 !important",
+      color: "#fff !important",
+    },
+    "& .react-international-phone-country-selector-dropdown": {
+      backgroundColor: "#333 !important",
+      color: "#fff !important",
+      border: "none"
+    },
+    "& .react-international-phone-input-container:focus-within": {
+      border: "1px solid #D6FC3E", 
+    },
   })
 );
 
@@ -34,10 +52,11 @@ const PhoneNumber: React.FC<PhoneNumberProps> = ({
   value,
   onChange,
   placeholder,
-  error = false, // Default value if error is not provided
+  error = false,
+  sx={},
 }) => {
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "100%", ...sx }}>
       <StyledPhoneInput
         defaultCountry="ke"
         value={value}

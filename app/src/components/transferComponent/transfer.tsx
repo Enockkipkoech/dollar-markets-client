@@ -224,57 +224,6 @@ const Transfer = () => {
             >
               My Transactions
             </Typography>
-            {/* <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr 1fr 1fr",
-                gap: "0.5rem",
-                padding: "1rem",
-                borderRadius: "10px",
-                boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                  color: "#6C757D",
-                }}
-              >
-                ID
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                  color: "#6C757D",
-                }}
-              >
-                Type
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                  color: "#6C757D",
-                }}
-              >
-                Amount ({selectedCurrency || "USD"})
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: "DM Sans, Montserrat",
-                  fontWeight: 400,
-                  fontSize: "14px",
-                  color: "#6C757D",
-                }}
-              >
-                Status
-              </Typography>
-            </Box> */}
             <Box sx={{ mb: 8 }}>
               <TransactionsTable
                 isLoading={transactionsLoading}

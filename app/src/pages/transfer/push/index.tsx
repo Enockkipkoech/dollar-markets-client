@@ -1,17 +1,10 @@
 import {
   Box,
   Button,
-  TextField,
   Typography,
   useTheme,
-  MenuItem,
-  Select,
-  FormControl,
-  InputLabel,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import CloseIcon from "@mui/icons-material/Close";
-import { InnerDrawer } from "@/styles/common-styles";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
@@ -24,6 +17,11 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
 import PhoneNumber from "@/components/phoneNumber";
+import FormTextInput from "@/components/inputComponents/textInput";
+import AmountInput from "@/components/inputComponents/amountInput";
+import EmailInput from "@/components/inputComponents/emailInput";
+import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
+import MethodInput from "@/components/inputComponents/methodInput";
 
 const PushPayPage = () => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
@@ -163,13 +161,30 @@ const PushPayPage = () => {
     if (wallet) {
       setTokens(wallet.myCryptoWallet);
       const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
-      console.log("M wallet Crypto ", wallet.myCryptoWallet);
       setToken(defaultToken?.address || "");
     }
 
     const defaultmethod = methods.find((method) => method.value === "crypto");
     setMethod(defaultmethod?.value || "");
   }, [wallet]);
+
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
+  };
+
+  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value);
+  };
+
+  const handleTokenChange = (token: string) => {
+    setSelectedToken(token);
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<string>('crypto');
+
+  const handleMethodChange = (method: string) => {
+    setSelectedMethod(method);
+  };
 
   return (
     <DefaultLayout pageTitle="Transfer | Push">
@@ -253,34 +268,13 @@ const PushPayPage = () => {
         >
           {/* Name Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Name
-            </Typography>
-            <TextField
-              placeholder="Kelvin Kamande"
+            <FormTextInput
+              label="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
               error={error.name}
-              sx={{
-                width: "100%",
-                background: error.name ? "#1E1E24" : "#1E1E24",
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#1E1E24",
-                },
-              }}
+              sx={{}}
             />
           </Box>
 
@@ -297,268 +291,58 @@ const PushPayPage = () => {
             >
               Phone Number
             </Typography>
-            {/* <TextField
-              placeholder="+254-712-345-678"
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              error={error.phoneNumber}
-              sx={{
-                width: "100%",
-                background: error.phoneNumber
-                  ? "#1E1E24"
-                  : theme.palette.background.default,
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#888888",
-                },
-              }}
-            /> */}
             <Box sx={{ width: "100%" }}>
               <PhoneNumber
                 value={phoneNumber}
                 onChange={(phone) => setPhoneNumber(phone)}
                 placeholder="Enter your phone number"
-                // The error prop is optional, so you can omit it if there's no error
               />
             </Box>
           </Box>
 
           {/* Amount Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Amount ({selectedCurrency || "USD"})
-            </Typography>
-            <TextField
-              placeholder="0.00"
+            <AmountInput
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              type="number"
+              onChange={handleAmountChange}
+              placeholder="0.00"
               error={error.amount}
-              sx={{
-                width: "100%",
-                background: error.amount
-                  ? "#1E1E24"
-                  : theme.palette.background.default,
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#888888",
-                },
-              }}
+              selectedCurrency={selectedCurrency}
+              sx={{ background: "#1E1E24" }}
             />
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                {`Equivalent to ${"0.00"} ${selectedCurrency}`}
-              </Typography>
-            </Box>
           </Box>
 
           {/* Email Field */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Email
-            </Typography>
-            <TextField
-              placeholder="example@gmail.com"
+            <EmailInput
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={handleEmailChange}
+              placeholder="example@gmail.com"
               error={error.email}
-              sx={{
-                width: "100%",
-                background: error.email ? "#1E1E24" : "#1E1E24",
-                borderRadius: "3px",
-                "& .MuiInputBase-root": {
-                  color: "#FFFFFF",
-                  fontFamily: "DM Sans",
-                },
-                "& .MuiInputBase-root::placeholder": {
-                  color: "#1E1E24",
-                },
-              }}
+              sx={{}}
             />
           </Box>
 
           {/* Select Token */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Select Token
-            </Typography>
-            <FormControl fullWidth error={error.token}>
-              <Select
-                value={token || (tokens.length > 0 ? tokens[0].address : "")}
-                onChange={(e) => {
-                  const selectedToken = e.target.value as string;
-                  setToken(selectedToken);
-                  setSelectedToken(
-                    tokens.find((crypto) => crypto.address === selectedToken)
-                      ?.symbol || ""
-                  );
-                }}
-                sx={tokenSelectStyle}
-                displayEmpty
-                IconComponent={KeyboardArrowDownIcon}
-                renderValue={(value) => {
-                  console.log("Value ", value);
-                  let symbol = tokens.find(
-                    (crypto) => crypto.address === value
-                  )?.symbol;
-
-                  let tokenImage = `/currency/${symbol}.svg`;
-
-                  return (
-                    <Box
-                      sx={{
-                        position: "relative",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                      }}
-                    >
-                      {tokenImage && (
-                        <img
-                          src={tokenImage}
-                          alt={value}
-                          style={{
-                            width: "20px",
-                            height: "20px",
-                            position: "absolute",
-                            top: "4px",
-                            right: "5px",
-                          }}
-                        />
-                      )}
-                      <Typography
-                        variant="body2"
-                        sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
-                      >
-                        {symbol || "Select Token"}
-                      </Typography>
-                    </Box>
-                  );
-                }}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      width: "auto",
-                    },
-                  },
-                  MenuListProps: {
-                    sx: {
-                      "& .MuiMenuItem-root": {
-                        fontFamily: "DM Sans",
-                        color: "#FFFFFF",
-                      },
-                    },
-                  },
-                }}
-              >
-                {tokens.map((crypto) => (
-                  <MenuItem key={crypto.symbol} value={crypto.address}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                      }}
-                    >
-                      <img
-                        src={`/currency/${crypto.symbol}.svg`}
-                        alt={crypto.symbol}
-                        style={{ width: "20px", height: "20px" }}
-                      />
-                      <Typography
-                        variant="body2"
-                        sx={{ fontFamily: "DM Sans", color: "#FFFFFF" }}
-                      >
-                        {crypto.symbol}
-                      </Typography>
-                    </Box>
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+            <TokenSelectInput
+              token={selectedToken}
+              tokens={tokens}
+              onTokenChange={handleTokenChange}
+              error={error.token}
+              sx={{}}
+            />
           </Box>
 
           {/* Select Method */}
           <Box>
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "8px",
-              }}
-            >
-              Select Method
-            </Typography>
-            <FormControl fullWidth error={error.method}>
-              <Select
-                value={method}
-                onChange={(e) => setMethod(e.target.value as string)}
-                sx={selectStyle}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 200,
-                      width: "auto",
-                    },
-                  },
-                  MenuListProps: {
-                    sx: {
-                      "& .MuiMenuItem-root": {
-                        fontFamily: "DM Sans",
-                        color: "#FFFFFF",
-                      },
-                    },
-                  },
-                }}
-              >
-                {methods.map((method) => (
-                  <MenuItem value={method.value}>{method.label}</MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+            <MethodInput
+              method={selectedMethod}
+              methods={methods}
+              onMethodChange={handleMethodChange}
+              error={error.method}
+              sx={{ }}
+            />
           </Box>
         </Box>
 
@@ -608,6 +392,7 @@ const submitButtonStyle = {
   color: "#000",
   marginTop: "24px",
   marginBottom: "24px",
+  padding: "12px 0",
   "&:hover": {
     background: "#C1E636",
   },
