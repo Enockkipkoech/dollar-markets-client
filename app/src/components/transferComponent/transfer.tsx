@@ -80,17 +80,17 @@ const Transfer = () => {
 
   const Menu: ExploreProps[] = [
     {
-      title: "Push",
+      title: "Push (Send)",
       icon: Send,
       link: "/transfer/push",
     },
     {
-      title: "Pull",
+      title: "Pull (Receive)",
       icon: Deposit,
       link: "/transfer/pull-request",
     },
     {
-      title: "Claim",
+      title: "Claim (Withdraw)",
       icon: Claim,
       link: "/transfer/claim",
     },
@@ -141,7 +141,7 @@ const Transfer = () => {
                 fontSize: "14px",
               }}
             >
-              "Top up, send, receive, and withdraw money across borders
+              "Send, receive, and withdraw money across borders
               seamlessly with just a click!"
             </Typography>
           </Box>

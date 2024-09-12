@@ -161,7 +161,7 @@ const PushPayPage = () => {
                 color: "#FFFFFF",
               }}
             >
-              Pull/Request
+              Pull
             </Typography>
           </Box>
         </Box>
@@ -182,7 +182,7 @@ const PushPayPage = () => {
               lineHeight: "36.46px",
             }}
           >
-            Transfer Money,
+            Request Money,
             <br /> <span style={{ color: "#D6FC3E" }}>
               Anywhere
             </span> Anytime{" "}
@@ -194,8 +194,7 @@ const PushPayPage = () => {
               fontSize: "14px",
             }}
           >
-            Request money from anyone, anywhere in the world. All you need is a
-            phone number
+            All you need is phone number.
           </Typography>
         </Box>
 
@@ -222,7 +221,7 @@ const PushPayPage = () => {
               Name
             </Typography>
             <TextField
-              placeholder="e.g Jane Doe"
+              placeholder="Kelvin Kinuthia"
               value={name}
               onChange={(e) => setName(e.target.value)}
               error={error.name}
@@ -255,7 +254,7 @@ const PushPayPage = () => {
               Receiver Phone Number
             </Typography>
             <TextField
-              placeholder="e.g 0712345678"
+              placeholder="+254-712-345-678"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               error={error.phone}
@@ -326,7 +325,7 @@ const PushPayPage = () => {
               Email
             </Typography>
             <TextField
-              placeholder="e.g email@gmail.com"
+              placeholder="example@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               error={error.email}
@@ -359,7 +358,7 @@ const PushPayPage = () => {
               Description
             </Typography>
             <TextField
-              placeholder="e.g Description"
+              placeholder="Type here ..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               error={error.description}

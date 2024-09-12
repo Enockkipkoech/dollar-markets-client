@@ -23,6 +23,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
+import PhoneNumber from "@/components/phoneNumber";
 
 const PushPayPage = () => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
@@ -73,7 +74,6 @@ const PushPayPage = () => {
       });
 
       if (data?.payPush) {
-
         setResponse({
           email: data.payPush.email,
           link: data.payPush.link,
@@ -226,7 +226,7 @@ const PushPayPage = () => {
               lineHeight: "36.46px",
             }}
           >
-            Transfer Money,
+            Send Money,
             <br /> <span style={{ color: "#D6FC3E" }}>
               Anywhere
             </span> Anytime{" "}
@@ -238,7 +238,7 @@ const PushPayPage = () => {
               fontSize: "14px",
             }}
           >
-            Send money to anyone, anywhere, anytime. It's that simple
+            It's that simple.
           </Typography>
         </Box>
 
@@ -265,7 +265,7 @@ const PushPayPage = () => {
               Name
             </Typography>
             <TextField
-              placeholder="e.g Jane Doe"
+              placeholder="Kelvin Kamande"
               value={name}
               onChange={(e) => setName(e.target.value)}
               error={error.name}
@@ -297,8 +297,8 @@ const PushPayPage = () => {
             >
               Phone Number
             </Typography>
-            <TextField
-              placeholder="e.g 0712345678"
+            {/* <TextField
+              placeholder="+254-712-345-678"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               error={error.phoneNumber}
@@ -316,7 +316,15 @@ const PushPayPage = () => {
                   color: "#888888",
                 },
               }}
-            />
+            /> */}
+            <Box sx={{ width: "100%" }}>
+              <PhoneNumber
+                value={phoneNumber}
+                onChange={(phone) => setPhoneNumber(phone)}
+                placeholder="Enter your phone number"
+                // The error prop is optional, so you can omit it if there's no error
+              />
+            </Box>
           </Box>
 
           {/* Amount Field */}
@@ -353,6 +361,19 @@ const PushPayPage = () => {
                 },
               }}
             />
+            <Box>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                {`Equivalent to ${"0.00"} ${selectedCurrency}`}
+              </Typography>
+            </Box>
           </Box>
 
           {/* Email Field */}
@@ -369,7 +390,7 @@ const PushPayPage = () => {
               Email
             </Typography>
             <TextField
-              placeholder="e.g email@gmail.com"
+              placeholder="example@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               error={error.email}
@@ -423,7 +444,6 @@ const PushPayPage = () => {
 
                   let tokenImage = `/currency/${symbol}.svg`;
 
-                  console.log("Token Image ", tokenImage);
                   return (
                     <Box
                       sx={{

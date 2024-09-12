@@ -230,7 +230,7 @@ const PushPayPage = () => {
                 color: "#FFFFFF",
               }}
             >
-              Claim Transfer
+              Claim
             </Typography>
           </Box>
         </Box>
@@ -251,7 +251,7 @@ const PushPayPage = () => {
               lineHeight: "36.46px",
             }}
           >
-            Transfer Money,
+            Withdraw Money,
             <br /> <span style={{ color: "#D6FC3E" }}>
               Anywhere
             </span> Anytime{" "}
@@ -263,7 +263,7 @@ const PushPayPage = () => {
               fontSize: "14px",
             }}
           >
-            Send money to anyone, anywhere, anytime. It's that simple
+            Withdraw with ease.
           </Typography>
         </Box>
 
@@ -302,7 +302,7 @@ const PushPayPage = () => {
               }}
             >
               <TextField
-                placeholder="e.g Claim Link"
+                placeholder="Claim Link"
                 value={name}
                 onChange={(e) => getQueryParams(e.target.value)}
                 error={error.name}
@@ -356,7 +356,7 @@ const PushPayPage = () => {
                   Sender Phone
                 </Typography>
                 <TextField
-                  placeholder="e.g 0712345678"
+                  placeholder="+254-712-345-678"
                   value={senderPhone}
                   onChange={(e) => setSenderPhone(e.target.value)}
                   type="number"
@@ -389,7 +389,7 @@ const PushPayPage = () => {
                     Sender Invoice Number
                   </Typography>
                   <TextField
-                    placeholder="e.g  123456"
+                    placeholder="5X3I789"
                     value={senderInvoiceId}
                     onChange={(e) => setSenderInvoiceId(e.target.value)}
                     disabled
