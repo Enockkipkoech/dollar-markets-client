@@ -65,7 +65,6 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
     unitPrice: "",
     quantity: "",
     paymentMethod: "",
-    paymentUrl: "",
   });
 
   const handleConfirmOrder = () => {
@@ -88,7 +87,6 @@ const ConfirmSell: React.FC<ConfirmSellProps> = ({
       unitPrice: "130",
       quantity: "10000",
       paymentMethod: paymentMethod.label,
-      paymentUrl: "https://example.com",
     });
     setOrderCreated(true);
   };
