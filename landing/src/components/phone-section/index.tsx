@@ -81,7 +81,7 @@ const PhoneSection = () => {
               <br />
               <br />
 
-              <img src="/iphones.svg" alt="iphones" />
+              <img src="dollar.svg" alt="iphones" />
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -108,7 +108,7 @@ const PhoneSection = () => {
               <br />
               <br />
 
-              <img src="/iphoneE.svg" alt="iphones" />
+              <img src="/graphic.svg" alt="iphones" />
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -134,7 +134,7 @@ const PhoneSection = () => {
               <br />
               <br />
 
-              <img src="/iphoneS.svg" alt="iphones" />
+              <img src="/swap2.svg" alt="iphones" />
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -161,7 +161,7 @@ const PhoneSection = () => {
               <br />
               <br />
 
-              <img src="/iphonesT.svg" alt="iphones" />
+              <img src="/trade.svg" alt="iphones" />
             </PhoneCardWrapper>
           </PhoneCard>
         </PhoneWrapper>
