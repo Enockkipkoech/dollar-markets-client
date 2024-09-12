@@ -1,548 +1,257 @@
-import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  FormControl,
-  styled,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import React, { useState } from "react";
 import DefaultLayout from "@/components/layouts";
-import InputLabel from "@mui/material/InputLabel";
-import { FieldBoxWithAButton, SubPagesWrapper } from "@/styles/common-styles";
-import { FlexColumnItems } from "@/styles/account-styles";
-import { BlueButton } from "@/styles/Buttons";
-import SuccessModal from "@/components/modals/SuccessModal";
-import SelectModal from "@/components/modals/SelectModal";
-import { useMutation, useQuery } from "@apollo/client";
-import {
-  LOAD_WALLET_WITH_CARD,
-  LOAD_WALLET_WITH_MPESA,
-} from "@/queries/payment";
-import toast from "react-hot-toast";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import { useAuth } from "@/context/AuthProvider";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import { useRouter } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
-import { usePriceContext } from "@/context/PriceContext";
-import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
-import { CountryInfo } from "@/utils/ip-info";
+import { Box, ClickAwayListener, styled } from "@mui/material";
+import { SelectItems } from "../instant-pay/sellCrypto";
+import { CheckBoxesContainer } from "@/styles/instant-styles";
+import { BlueButton } from "@/styles/Buttons";
+import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 
-export const numberWithCommas = (x: string) => {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-};
+const countriesData = [
+  { name: "Kenya", image: "/kenya.png", code: "KE", CountryCode: "+254" },
+  { name: "Rwanda", image: "/rwanda.png", code: "RW", CountryCode: "+250" },
+  { name: "Uganda", image: "/uganda.png", code: "UG", CountryCode: "+256" },
+  { name: "Tanzania", image: "/tanzania.png", code: "TZ", CountryCode: "+255" },
+];
 
-function toOneDecimalPlaceWithoutRounding(number) {
-  let numStr = number.toString();
-  let decimalIndex = numStr.indexOf(".");
-  if (decimalIndex === -1) {
-    return number;
-  }
-  let truncatedStr = numStr.slice(0, decimalIndex + 2);
-  return Number(truncatedStr);
-}
-
-const LoadWallet = () => {
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
-  const [depositAmount, setDepositAmount] = useState("");
-  const [phone, setPhone] = useState("");
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("");
-  const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
-  const theme = useTheme();
-
-  const router = useRouter();
-  const { user } = useAuth();
-  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
-
-  const [
-    loadWithMpesa,
-    {
-      data: loadWithMpesaData,
-      loading: loadWithMpesaLoading,
-      error: loadWithMpesaError,
-    },
-  ] = useMutation(LOAD_WALLET_WITH_MPESA);
-
-  const loadWithMpesaHandler = async () => {
-    try {
-      const response = await loadWithMpesa({
-        variables: {
-          data: {
-            amount: depositAmount,
-            phone: phone,
+// Helper component for the selected country display
+const SelectedCountry = ({
+  selectedCountry,
+  onClick,
+}: {
+  selectedCountry: { name: string; image: string } | null;
+  onClick: () => void;
+}) => (
+  <Box className="select_box">
+    <CheckBoxesContainer onClick={onClick}>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: "5px",
+          color: "#fff",
+          fontSize: "14px",
+          fontWeight: "bold",
+          img: {
+            width: "30px",
+            maxHeight: "30px",
+            borderRadius: "50%",
           },
-        },
-      });
+        }}
+      >
+        <img src={selectedCountry?.image} alt={selectedCountry?.name} />
+        {selectedCountry?.name}
+      </Box>
+      <span>Change {">"}</span>
+    </CheckBoxesContainer>
+  </Box>
+);
 
-      toast.success(response?.data?.loadFiatWalletWithMpesa.msg);
-      router.back();
-    } catch (error) {
-      let notify = () => toast.error("Error loading to your wallet. Try again");
-      notify();
-    }
-  };
-
-  const [
-    loadWithCard,
-    {
-      data: loadWithCardData,
-      loading: loadingWithCardLoading,
-      error: loadWithCardError,
-    },
-  ] = useMutation(LOAD_WALLET_WITH_CARD);
-
-  const loadWithCardHandler = async () => {
-    try {
-      const response = await loadWithCard({
-        variables: {
-          data: {
-            amount: depositAmount,
+// Helper component for the country selection modal
+const CountrySelectionModal = ({
+  onClose,
+  setSelectedCountry,
+}: {
+  onClose: () => void;
+  setSelectedCountry: any;
+}) => (
+  <Box
+    sx={{
+      position: "absolute",
+      width: "100%",
+      height: "100vh",
+      padding: "20px 22px 0 22px",
+      top: "0",
+      left: "50%",
+      transform: "translateX(-50%)",
+      background: "#131316E5", //rgba
+      zIndex: 999,
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+    }}
+  >
+    <ClickAwayListener onClickAway={onClose}>
+      <SelectItems
+        sx={{
+          ".select_box": {
+            padding: "8px",
           },
-        },
-      });
+        }}
+      >
+        <Box className="select_box">
+          {countriesData.map((country, index) => (
+            <CheckBoxesContainer
+              key={index}
+              onClick={() => {
+                setSelectedCountry({
+                  name: country.name,
+                  image: country.image,
+                  CountryCode: country.CountryCode,
+                });
+                onClose();
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                  color: "#fff",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                  img: {
+                    width: "30px",
+                    maxHeight: "30px",
+                    borderRadius: "50%",
+                  },
+                }}
+              >
+                <img src={country.image} alt={country.name} />
+                {country.name}
+              </Box>
+            </CheckBoxesContainer>
+          ))}
+        </Box>
+      </SelectItems>
+    </ClickAwayListener>
+  </Box>
+);
 
-      toast.success(response?.data?.loadFiatWalletWithCard.msg);
-
-      if (response?.data?.loadFiatWalletWithCard.token) {
-        router.push(response?.data?.loadFiatWalletWithCard.token);
-      }
-    } catch (error) {
-      toast.error("Error loading to your wallet. Try again");
-    }
-  };
-
-  const toggleSuccessModal = () => {
-    setIsSuccessModalOpen((prev) => !prev);
-  };
-
-  const toggleSelectModal = () => {
-    setIsSelectModalOpen((prev) => !prev);
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let input = e.target.value.replace(/[^\d.]/g, "");
-    const parts = input.split(".");
-    if (parts.length > 2) {
-      input = parts[0] + "." + parts[1];
-    }
-
-    setDepositAmount(numberWithCommas(input));
-  };
-
-  const handlePaymentChange = (paymentMethod: any) => {
-    setSelectedPaymentMethod(paymentMethod);
-    setIsSelectModalOpen(false);
-  };
-
-  const validateInputs = () => {
-    let valid = true;
-
-    if (!depositAmount || parseFloat(depositAmount.replace(/,/g, "")) <= 0) {
-      toast.error("Amount must be more than 0");
-      valid = false;
-    }
-
-    if (selectedPaymentMethod === "mpesa" && !phone) {
-      toast.error("Phone number is required for M-Pesa");
-      valid = false;
-    }
-
-    return valid;
-  };
-
-  const handleDeposit = () => {
-    if (validateInputs()) {
-      if (selectedPaymentMethod === "mpesa") {
-        loadWithMpesaHandler();
-      } else if (selectedPaymentMethod === "card") {
-        loadWithCardHandler();
-      }
-    }
-  };
-
-  const resetForm = () => {
-    setDepositAmount("");
-    setSelectedPaymentMethod("");
-    setIsSelectModalOpen(false);
-  };
-
-  useEffect(() => {
-    if (user) {
-      setPhone(user?.phone);
-    }
-  }, [user]);
-
-  const {
-    data: currencyRates,
-    loading: isLoadingCurrencyRates,
-    error: currencyError,
-    refetch: refetchCurrencyRates,
-  } = useQuery(CURRENCY_RATES_CONVERTER, {
-    variables: {
-      input: {
-        base_currency: "USD",
-        currency: countrInfo?.info
-          ? countrInfo?.country?.code?.toLocaleUpperCase()
-          : "KES",
-        value: "1",
-      },
-    },
-  });
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      refetchCurrencyRates();
-    }, 1000 * 60 * 60);
-
-    return () => clearInterval(interval);
-  }, [refetchCurrencyRates]);
-
-  let currencyRate = 0;
-
-  if (currencyRates && currencyRates.currencyRate) {
-    currencyRate = toOneDecimalPlaceWithoutRounding(
-      currencyRates.currencyRate.data.value
-    );
-  }
-
-  const rawAmount = parseFloat(depositAmount.replace(/,/g, "")) / currencyRate;
-
-  const convertedAmount = isNaN(rawAmount) ? 0 : rawAmount;
-  
-  const formattedAmount = convertedAmount.toFixed(2);
-
+//Parent component
+const Deposit = () => {
+  const [selectedCountry, setSelectedCountry] = useState<{
+    name: string;
+    image: string;
+    CountryCode: string;
+  } | null>({ name: "Kenya", image: "/kenya.png", CountryCode: "+254" });
+  const [selectCountryModal, setSelectCountryModal] = useState(false);
 
   return (
     <DefaultLayout>
-      <Box>
-        <ArrowBackIcon
-          sx={{
-            color: theme.palette.secondary.main,
-            marginRight: "90%",
-            cursor: "pointer",
-          }}
-          onClick={() => router.push("/wallet")}
-        />
-      </Box>
-      <AuthRequireWrapper>
-        <SubPagesWrapper style={{ height: "75vh" }}>
-          <h2
-            style={{
-              color: "#fff",
-              marginTop: "30px",
-              fontFamily: "DM Sans",
-              fontWeight: "500",
-              fontSize: "14px",
-            }}
-          >
-            Load Dollars
-          </h2>
-          {/* <img
-            src="/right.svg"
-            alt="topup"
-            width="14px"
-            height="14px"
-            style={{
-              color: "transparent",
-              marginRight: "90%",
-              marginTop: "-4%",
-              cursor: "pointer",
-            }}
-            onClick={() => router.push("/wallet")}
-          /> */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "10px",
-              height: "calc(100vh - 470px)",
-              "*": {
-                color: "#415156",
-                fontFamily: "DM Sans",
-              },
-              input: {
-                border: "none",
-                width: "100%",
-                textAlign: "center",
-                background: "inherit",
-                outline: "none",
-                fontSize: "22px",
-                fontWeight: "700",
-                color: "#fff",
-                "::placeholder": {
-                  color: "#d3d3d3",
-                  opacity: 1,
-                },
-                ":-ms-input-placeholder": {
-                  color: "#d3d3d3",
-                },
-                "::-ms-input-placeholder": {
-                  color: "#d3d3d3",
-                },
-              },
-              label: {
-                fontSize: "10px",
-                fontWeight: "400",
-              },
-            }}
-          >
-            <input
-              type="text"
-              placeholder="0"
-              value={numberWithCommas(depositAmount)}
-              onChange={handleInputChange}
-            />
-            <label>Amount(KSH)</label>
-          </Box>
-
-          <FormControl
-            style={{
-              width: "100%",
-              padding: "18px 10px 18px 10px",
-              justifyContent: "space-between",
-              display: "flex",
-              alignItems: "center",
-              border: "1px solid #d3d3d3b5",
-              marginBottom: "0px",
-              boxShadow: "0px 2px 4px 0px #00000013",
-              borderRadius: "5px",
-            }}
-            onClick={toggleSelectModal}
-          >
-            <Box sx={{ display: "flex", alignItems: "center" }}>
-              <InputLabel
-                style={{
-                  marginTop: "0px",
-                  fontFamily: "Montserrat",
-                  fontSize: "16px",
-                  fontWeight: "400",
-                  color: "#fff",
-                }}
-              >
-                {selectedPaymentMethod === ""
-                  ? "Payment Method"
-                  : selectedPaymentMethod === "mpesa"
-                  ? "Pay with M-Pesa"
-                  : "Pay with Card"}
-              </InputLabel>
-            </Box>
-            <Box sx={{ display: "flex", marginLeft: "90%" }}>
-              <img src="/arrow.svg" alt="mpesa" width="15px" height="15px" />
-            </Box>
-          </FormControl>
-
-          {isSelectModalOpen && (
-            <SelectModal
-              onClose={() => setIsSelectModalOpen(false)}
-              handlePaymentChange={handlePaymentChange}
-            />
-          )}
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              width: "100%",
-              mt: "30px",
-            }}
-          >
-            {selectedPaymentMethod === "mpesa" && (
-              <>
-                <FieldBoxWithAButton>
-                  <FlexColumnItems sx={{ gap: "5px" }}>
-                    <h1>Phone Number</h1>
-                    <input
-                      type="text"
-                      value={phone}
-                      onChange={(e) => {
-                        setPhone(e.target.value);
-                      }}
-                      placeholder="073323..."
-                    />
-                  </FlexColumnItems>
-                </FieldBoxWithAButton>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "95%",
-                    justifyContent: "space-between",
-                    marginTop: "8px",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                      color: "#fff",
-                    }}
-                  >
-                    You&apos;ll receive
-                  </h1>
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                    }}
-                  >
-                    {`${formattedAmount || 0} Dollars `}
-                  </h1>
-                </Box>
-                <BlueButton
-                  sx={{
-                    color: "#3e3838",
-                    fontWeight: "600",
-                  }}
-                  onClick={handleDeposit}
-                  disabled={loadWithMpesaLoading}
-                >
-                  {loadWithMpesaLoading ? (
-                    <CircularProgress sx={{ color: "#fff" }} />
-                  ) : (
-                    "Deposit"
-                  )}
-                </BlueButton>
-              </>
-            )}
-            {selectedPaymentMethod === "card" && (
-              <>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "95%",
-                    justifyContent: "space-between",
-                    marginTop: "8px",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                      color: "#ffff",
-                    }}
-                  >
-                    You&apos;ll receive
-                  </h1>
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                    }}
-                  >
-                    {`${formattedAmount || 0} Dollars `}
-                  </h1>
-                </Box>
-
-                <BlueButton
-                  sx={{
-                    color: "#3e3838",
-                    fontWeight: "600",
-                  }}
-                  onClick={handleDeposit}
-                  disabled={loadingWithCardLoading}
-                >
-                  {loadingWithCardLoading ? (
-                    <CircularProgress sx={{ color: "#fff" }} />
-                  ) : (
-                    "Deposit"
-                  )}
-                </BlueButton>
-              </>
-            )}
-
-            {!selectedPaymentMethod && (
-              <>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    width: "95%",
-                    mb: "60%",
-                    justifyContent: "space-between",
-                    gap: "50px",
-                    marginTop: "8px",
-                  }}
-                >
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                      color: "#fff",
-                    }}
-                  >
-                    You&apos;ll receive
-                  </h1>
-                  <h1
-                    style={{
-                      fontSize: "12px",
-                      fontFamily: "Inter",
-                      fontWeight: "400",
-                    }}
-                  >
-                    {`${formattedAmount || 0} Dollars `}
-                  </h1>
-                </Box>
-              </>
-            )}
-          </Box>
-        </SubPagesWrapper>
-
-        {isSuccessModalOpen && (
-          <SuccessModal
-            onClose={() => setIsSuccessModalOpen(false)}
-            TxId={"48isojdj4tr8"}
-            successMessage={
-              "Deposit Kes. " +
-              numberWithCommas(depositAmount) +
-              " to your wallet account success."
-            }
+      <DepositContainer>
+        <SelectItems sx={{ ".select_box": { padding: "8px" } }}>
+          <SelectedCountry
+            selectedCountry={selectedCountry}
+            onClick={() => setSelectCountryModal(true)}
           />
-        )}
-      </AuthRequireWrapper>
+        </SelectItems>
+        <Box className="Sub_box" sx={{ marginTop: "75px !important" }}>
+          <label>Phone Number</label>
+          <InputField>
+            <input placeholder={selectedCountry?.CountryCode || ""} />
+          </InputField>
+          <label>Amount</label>
+          <InputField>
+            <input type="number" placeholder="Enter Amount" />
+          </InputField>
+        </Box>
+
+        <Box className="Sub_box" sx={{ marginTop: "50px !important" }}>
+          <FlexColumnItems>
+            <FlexRowItems sx={{ justifyContent: "space-between" }}>
+              <FlexColumnItems>
+                <label>1USD : 129.34 KES</label>
+                <label>You'll receive: 200 USDT</label>
+              </FlexColumnItems>
+              <TimerBox>
+                <AccessTimeIcon />
+                <span>00:00</span>
+              </TimerBox>
+            </FlexRowItems>
+            <label style={{ marginTop: "30px" }}>Buyer pays in 15 Min</label>
+          </FlexColumnItems>
+        </Box>
+
+        <ConfirmBtn>Proceed</ConfirmBtn>
+        <CancelBtn>Cancel</CancelBtn>
+      </DepositContainer>
+      {selectCountryModal && (
+        <CountrySelectionModal
+          onClose={() => setSelectCountryModal(false)}
+          setSelectedCountry={setSelectedCountry}
+        />
+      )}
     </DefaultLayout>
   );
 };
 
-export default withAuth(LoadWallet);
+export default withAuth(Deposit);
 
-const CopyButton = styled(Button)(() => ({
-  textTransform: "none",
+// Styled container
+const DepositContainer = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+
+  ".Sub_box": {
+    display: "flex",
+    flexDirection: "column",
+    // justifyContent: "center",
+    // alignItems: "center",
+    background: "#18181C",
+    width: "100%",
+    padding: "20px",
+    margin: "20px auto",
+    borderRadius: "10px",
+    label: {
+      fontSize: "12px",
+      // textAlign: "center",
+      fontWeight: "400",
+      color: "#575B66",
+    },
+  },
+}));
+
+export const InputField = styled(Box)({
+  display: "flex",
+  flexDirection: "row",
+  background: "#1E1E24",
+  width: "100%",
+  height: "45px",
+  marginTop: "10px",
+  borderRadius: "5px",
+  input: {
+    outline: "none",
+    border: "none",
+    height: "100%",
+    width: "100%",
+    background: "transparent",
+    padding: "0 10px",
+    color: "#fff",
+    "::placeholder": { color: "#575B66" },
+  },
+});
+
+const TimerBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "center",
+  alignItems: "center",
+  gap: "5px",
+  borderRadius: "25px",
+  background: "#1C1C21",
+  padding: "10px",
+  color: "#575B66",
+  svg: {
+    color: "#575B66",
+    width: "22px",
+    height: "22px",
+  },
+}));
+
+const ConfirmBtn = styled(BlueButton)({
+  fontSize: "14px",
+});
+
+const CancelBtn = styled(BlueButton)({
+  fontSize: "14px",
   background: "transparent",
-  color: "#6C6C6C",
-  fontWeight: "300",
-  fontFamily: "Inter",
-  border: "none",
-  borderRadius: "0px",
-  borderLeft: "0.5px solid #DCD9CE",
-  height: "24px",
-
+  color: "#575B66",
+  marginTop: "20px",
   ":hover": {
     background: "transparent",
+    color: "#575B66",
   },
-
-  svg: {
-    marginLeft: "10px",
-    width: "15px",
-    height: "16px",
-    color: "#C9C9C9",
-  },
-}));
-
-const ListHeader = styled(Box)(() => ({
-  fontSize: "16px",
-  fontFamily: "Inter",
-  fontWeight: "500",
-  marginTop: "20px",
-  marginBottom: "10px",
-  gap: "30px",
-}));
+});
