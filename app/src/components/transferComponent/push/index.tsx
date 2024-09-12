@@ -1,0 +1,329 @@
+import { Box, Button, Modal, Typography, useTheme } from "@mui/material";
+import React, { ReactElement, useEffect, useState } from "react";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { CRYPTO_WALLET } from "@/queries/explore";
+import { useMutation, useQuery } from "@apollo/client";
+import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { usePriceContext } from "@/context/PriceContext";
+import PhoneNumber from "@/components/phoneNumber";
+import FormTextInput from "@/components/inputComponents/textInput";
+import AmountInput from "@/components/inputComponents/amountInput";
+import EmailInput from "@/components/inputComponents/emailInput";
+import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
+import MethodInput from "@/components/inputComponents/methodInput";
+import { InnerDrawer } from "@/styles/common-styles";
+
+interface ModalProps {
+  children?: ReactElement;
+}
+
+interface PushModalProps extends ModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
+  const { currency: selectedCurrency } = usePriceContext();
+  const theme = useTheme();
+  const [name, setName] = useState("");
+  const [amount, setAmount] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [tokens, setTokens] = useState<Array<any>>([]);
+  const [token, setToken] = useState("");
+  const [method, setMethod] = useState<string>("");
+  const [selectedToken, setSelectedToken] = useState<string>("");
+  const router = useRouter();
+
+  const [methods, setMethods] = useState<
+    Array<{ label: string; value: string }>
+  >([
+    { label: "Crypto", value: "crypto" },
+    { label: "Wallet", value: "wallet" },
+  ]);
+
+  const [payPush, { loading: pushLoading, error: pushError }] =
+    useMutation(PAY_PUSH_MUTATION);
+
+  const handlePush = async (opts: {
+    amount: string;
+    email: string;
+    name?: string;
+    phone: string;
+    method: string;
+    token?: string;
+  }) => {
+    try {
+      const { data } = await payPush({
+        variables: {
+          data: opts,
+        },
+      });
+
+      if (data?.payPush) {
+        toast.success("Payment link generated successfully");
+        const query = new URLSearchParams({
+          email: data.payPush.email,
+          link: data.payPush.link,
+          message: data.payPush.message,
+          token: data.payPush.token,
+        });
+        router.push(`/transfer/push/details?${query}`);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error(
+        pushError?.message || "An error occurred while processing your request"
+      );
+    }
+  };
+
+  const [response, setResponse] = useState<{
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  }>({
+    email: "",
+    link: "",
+    message: "",
+    token: "",
+  });
+  const [error, setError] = useState({
+    name: false,
+    phoneNumber: false,
+    amount: false,
+    email: false,
+    token: false,
+    method: false,
+  });
+
+  const handleSubmit = () => {
+    const errors = {
+      name: !name,
+      phoneNumber: !phoneNumber,
+      amount: !amount,
+      email: !email,
+      token: !selectedToken,
+      method: !selectedMethod,
+    };
+
+    if (Object.values(errors).includes(true)) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    handlePush({
+      amount,
+      name,
+      phone: phoneNumber,
+      email,
+      token: selectedToken,
+      method: selectedMethod,
+    });
+  };
+
+  const {
+    loading: walletLoading,
+    error: walletError,
+    data: wallet,
+    refetch: refetchWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+  useEffect(() => {
+    if (wallet) {
+      setTokens(wallet.myCryptoWallet);
+      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
+      setToken(defaultToken?.address || "");
+    }
+
+    const defaultmethod = methods.find((method) => method.value === "crypto");
+    setMethod(defaultmethod?.value || "");
+  }, [wallet]);
+
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
+  };
+
+  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value);
+  };
+
+  const handleTokenChange = (token: string) => {
+    setSelectedToken(token);
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
+
+  const handleMethodChange = (method: string) => {
+    setSelectedMethod(method);
+  };
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      sx={{
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "center",
+        overflow: "auto",
+      }}
+    >
+      <Box
+        sx={{
+          width: "100%",
+          maxWidth: "600px",
+          height: "80vh",
+          bgcolor: theme.palette.background.paper,
+          borderRadius: "16px 16px 0 0",
+          boxShadow: theme.shadows[5],
+          p: 3,
+          overflowY: "auto",
+          overflow: "scroll",
+          paddingBottom: "7rem",
+        }}
+      >
+        <Box sx={{ width: "100%" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            {/* Name Field */}
+            <Box>
+              <FormTextInput
+                label="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                error={error.name}
+                sx={{}}
+              />
+            </Box>
+
+            {/* Phone Number Field */}
+            <Box>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Phone Number
+              </Typography>
+              <Box sx={{}}>
+                <PhoneNumber
+                  value={phoneNumber}
+                  onChange={(phone) => setPhoneNumber(phone)}
+                  placeholder="Enter your phone number"
+                />
+              </Box>
+            </Box>
+
+            {/* Amount Field */}
+            <Box>
+              <AmountInput
+                value={amount}
+                onChange={handleAmountChange}
+                placeholder="0.00"
+                error={error.amount}
+                selectedCurrency={selectedCurrency}
+                sx={{ background: "#1E1E24" }}
+              />
+            </Box>
+
+            {/* Email Field */}
+            <Box>
+              <EmailInput
+                value={email}
+                onChange={handleEmailChange}
+                placeholder="example@gmail.com"
+                error={error.email}
+                sx={{}}
+              />
+            </Box>
+
+            {/* Select Token */}
+            <Box>
+              <TokenSelectInput
+                token={selectedToken}
+                tokens={tokens}
+                onTokenChange={handleTokenChange}
+                error={error.token}
+                sx={{}}
+              />
+            </Box>
+
+            {/* Select Method */}
+            <Box>
+              <MethodInput
+                method={selectedMethod}
+                methods={methods}
+                onMethodChange={handleMethodChange}
+                error={error.method}
+                sx={{}}
+              />
+            </Box>
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexDirection: "column",
+              gap: "12px",
+              marginTop: "1.5rem",
+            }}
+          >
+            <Button
+              variant="contained"
+              onClick={handleSubmit}
+              sx={submitButtonStyle}
+            >
+              Submit
+            </Button>
+            <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
+              Cancel
+            </Button>
+          </Box>
+        </Box>
+      </Box>
+    </Modal>
+  );
+};
+
+const submitButtonStyle = {
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  textTransform: "none",
+  height: "50px",
+  width: "100%",
+  borderRadius: "8px",
+  background: "#D6FC3E",
+  color: "#000",
+  "&:hover": {
+    backgroundColor: "#b4d831",
+  },
+};
+
+const cancelButtonStyle = {
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  textTransform: "none",
+  width: "100%",
+  borderRadius: "8px",
+  color: "#575B66",
+  borderColor: "#1018280D",
+};
+
+export default PushTransferModal;
