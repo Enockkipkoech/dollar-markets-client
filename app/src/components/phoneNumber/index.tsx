@@ -13,7 +13,7 @@ interface PhoneNumberProps {
 
 const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
   ({ error }) => ({
-    width: "100%",
+    width: "auto",
     borderRadius: "3px",
     "& .react-international-phone-input": {
       backgroundColor: "#1E1E24 !important",

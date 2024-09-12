@@ -7,39 +7,30 @@ import ld from "../../../public/explorer/ld.svg";
 import pd from "../../../public/explorer/pd.svg";
 import Deposit from "../../../public/explorer/deposit.svg";
 import Claim from "../../../public/explorer/claim.svg";
-import PushModal from "../modals/PushModal";
 import DefaultLayout from "../layouts";
-import PushPaymentQR from "../modals/PushPaymentQR";
 import { useMutation, useQuery } from "@apollo/client";
 import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
-import { CRYPTO_WALLET } from "@/queries/explore";
 import { useRouter } from "next/navigation";
 import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
 import TransactionsTable from "../wallet/transactions";
 import { usePriceContext } from "@/context/PriceContext";
-
+import PushTransferModal from "./push";
+import PullTransferModal from "./pull";
 
 interface ExploreProps {
   title: string;
   icon: StaticImageData;
-  link: string;
-}
-
-interface Transaction {
-  id: number;
-  type: string;
-  amount: number;
-  status: string;
+  link?: string;
 }
 
 const Transfer = () => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [isPushModalOpen, setIsPushModalOpen] = useState(false);
+  const [isPullModalOpen, setIsPullModalOpen] = useState(false);
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
   const [amount, setAmount] = useState("");
-  const [walletAddress, setWalletAddress] = useState("");
   const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
   const [response, setResponse] = useState<{
@@ -56,12 +47,6 @@ const Transfer = () => {
 
   const theme = useTheme();
 
-  const handleOpenModal = (title: string) => {
-    if (title === "Push") {
-      setModalTitle("Details");
-      setIsPushModalOpen(true);
-    }  
-  };
   // use hooks
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
@@ -80,21 +65,37 @@ const Transfer = () => {
 
   const Menu: ExploreProps[] = [
     {
-      title: "Push (Send)",
+      title: "Push",
       icon: Send,
-      link: "/transfer/push",
     },
     {
-      title: "Pull (Receive)",
+      title: "Pull",
       icon: Deposit,
-      link: "/transfer/pull-request",
     },
     {
-      title: "Claim (Withdraw)",
+      title: "Claim",
       icon: Claim,
-      link: "/transfer/claim",
     },
   ];
+
+  const handleOpenModal = (title: string) => {
+    if (title === "Push") {
+      setIsPushModalOpen(true);
+    } else if (title === "Pull") {
+      setIsPullModalOpen(true); 
+    }
+  };
+
+  const handleClosePushModal = () => {
+    setIsPushModalOpen(false);
+  };
+
+  const handleClosePullModal = () => {
+    setIsPullModalOpen(false); 
+  };
+
+  console.log('Is Push Modal Open:', isPushModalOpen);
+  console.log('Is Pull Modal Open:', isPullModalOpen);
 
   return (
     <>
@@ -107,9 +108,11 @@ const Transfer = () => {
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            height: "100dvh",
+            height: "100vh",
+            overflow: "hidden",
+            position: "fixed",
             transition: "filter 0.3s ease",
-            filter: isPushModalOpen || isQRModalOpen ? "blur(3px)" : "none",
+            filter: isPushModalOpen || isPullModalOpen ? "blur(3px)" : "none", // Apply blur effect when modals are open
           }}
         >
           <Box
@@ -141,8 +144,8 @@ const Transfer = () => {
                 fontSize: "14px",
               }}
             >
-              "Send, receive, and withdraw money across borders
-              seamlessly with just a click!"
+              "Send, receive, and withdraw money across borders seamlessly with
+              just a click!"
             </Typography>
           </Box>
           <Grid
@@ -166,7 +169,11 @@ const Transfer = () => {
                   gap: "18px",
                 }}
                 onClick={() => {
-                  router.push(item.link);
+                  if (item.title === "Push") {
+                    handleOpenModal(item.title);
+                  }else if (item.title === "Pull") {
+                    handleOpenModal(item.title);
+                  }
                 }}
               >
                 <Box
@@ -205,6 +212,7 @@ const Transfer = () => {
               </Grid>
             ))}
           </Grid>
+
           <Box
             sx={{
               display: "flex",
@@ -232,6 +240,14 @@ const Transfer = () => {
               />
             </Box>
           </Box>
+          <PushTransferModal
+            open={isPushModalOpen}
+            onClose={handleClosePushModal}
+          />
+          <PullTransferModal
+            open={isPullModalOpen}
+            onClose={handleClosePullModal}
+          />
         </Box>
       </DefaultLayout>
     </>
