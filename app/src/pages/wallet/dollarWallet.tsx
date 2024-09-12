@@ -190,7 +190,7 @@ const DollarWallet = () => {
     const interval = setInterval(() => {
       refetchWallet();
       refetchTransactions();
-    }, 1000 * 60);
+    }, 1000 * 15);
     return () => clearInterval(interval);
   }, [refetchTransactions, refetchWallet]);
 
