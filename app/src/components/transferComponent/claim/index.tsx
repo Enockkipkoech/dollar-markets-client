@@ -8,6 +8,7 @@ import {
   Select,
   FormControl,
   InputLabel,
+  Modal,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
@@ -25,7 +26,12 @@ import withAuth from "@/wraps/withAuth";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import PhoneNumber from "@/components/phoneNumber";
 
-const PushPayPage = () => {
+interface ClaimTransferModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose })=> {
   const theme = useTheme();
   const [name, setName] = useState("");
   const [claimLink, setClaimLink] = useState(
@@ -221,256 +227,210 @@ const PushPayPage = () => {
   };
 
   return (
-    <DefaultLayout pageTitle="Transfer Claim">
-      <Box sx={{ width: "100%", height: "100vh" }}>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "1.2rem",
-          }}
-        >
-          <Box
-            sx={{
-              m: 1,
-              display: "flex",
-              width: "100%",
-              justifyContent: "space-between",
-            }}
-          >
-            <ArrowBackIcon
-              sx={{
-                color: theme.palette.secondary.main,
-                cursor: "pointer",
-              }}
-              onClick={() => router.push("/transfer")}
-            />
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#FFFFFF",
-              }}
-            >
-              Claim
-            </Typography>
-          </Box>
-        </Box>
-        {/* describe pushing  */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-            paddingLeft: "4px",
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: "DM Sans",
-              fontWeight: 700,
-              fontSize: "28px",
-              lineHeight: "36.46px",
-            }}
-          >
-            Withdraw Money,
-            <br /> <span style={{ color: "#D6FC3E" }}>
-              Anywhere
-            </span> Anytime{" "}
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: "DM Sans",
-              fontWeight: 400,
-              fontSize: "14px",
-            }}
-          >
-            Withdraw with ease.
-          </Typography>
-        </Box>
-
-        <Box sx={{ mt: 3 }} />
-
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "16px",
-          }}
-        >
+    <Modal
+      open={open}
+      onClose={onClose}
+      sx={{
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "center",
+        overflow: "auto",
+      }}
+    >
+      <Box
+        sx={{
+          width: "100%",
+          maxWidth: "600px",
+          height: "80vh",
+          bgcolor: theme.palette.background.paper,
+          borderRadius: "16px 16px 0 0",
+          boxShadow: theme.shadows[5],
+          p: 3,
+          overflowY: "auto",
+          overflow: "scroll",
+          paddingBottom: "7rem",
+        }}
+      >
+        <Box sx={{ width: "100%", height: "100%" }}>
           <Box
             sx={{
               display: "flex",
               flexDirection: "column",
-              width: "100%",
+              gap: "16px",
             }}
           >
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: "DM Sans",
-                fontWeight: 400,
-                color: "#575B66",
-                marginBottom: "2px",
-                width: "100%",
-                paddingBottom: "3px",
-              }}
-            >
-              Enter Claim Link
-            </Typography>
             <Box
               sx={{
                 display: "flex",
+                flexDirection: "column",
                 width: "100%",
               }}
             >
-              <TextField
-                placeholder="Claim Link"
-                value={name}
-                onChange={(e) => getQueryParams(e.target.value)}
-                error={error.name}
+              <Typography
+                variant="body2"
                 sx={{
-                  backgroundColor: "#1E1E24",
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-input::placeholder": {
-                    color: "#575B66",
-                  },
-                  "& .MuiOutlinedInput-root": {
-                    "& fieldset": {
-                      borderColor: error ? "#ff0000" : "#575B66",
-                      border: "none",
-                    },
-                    "&:hover fieldset": {
-                      borderColor: error ? "#ff0000" : "#888888",
-                    },
-                    "&.Mui-focused fieldset": {
-                      border: "1px solid #D6FC3E",
-                    },
-                  },
-                  flexGrow: 1,
-                  marginRight: "8px",
-                }}
-              />
-              <Button
-                onClick={handlePaste}
-                variant="contained"
-                sx={{
-                  backgroundColor: "#1E1E24",
-                  color: "#D6FC3E",
-                  borderRadius: "3px",
-                  height: "56px",
                   fontFamily: "DM Sans",
-                  "&:hover": {
-                    backgroundColor: "#1E1E24",
-                    color: "#D6FC3E",
-                  },
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "2px",
+                  width: "100%",
+                  paddingBottom: "3px",
                 }}
               >
-                PASTE
-              </Button>
-            </Box>
-          </Box>
-
-          <Box>
-            {isDataReady && (
-              <Box sx={{}}>
-                <Box>
-                  <Typography
-                    variant="body2"
-                    sx={{
+                Enter Claim Link
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  width: "100%",
+                }}
+              >
+                <TextField
+                  placeholder="Claim Link"
+                  value={name}
+                  onChange={(e) => getQueryParams(e.target.value)}
+                  error={error.name}
+                  sx={{
+                    backgroundColor: "#1E1E24",
+                    borderRadius: "3px",
+                    "& .MuiInputBase-root": {
+                      color: "#FFFFFF",
                       fontFamily: "DM Sans",
-                      fontWeight: 400,
+                    },
+                    "& .MuiInputBase-input::placeholder": {
                       color: "#575B66",
-                      marginBottom: "8px",
-                    }}
-                  >
-                    Sender Phone Number
-                  </Typography>
-                  <Box sx={{ width: "100%", marginBottom: "20px" }}>
-                    <PhoneNumber
-                      value={phoneNumber}
-                      onChange={(phone) => setPhoneNumber(phone)}
-                      placeholder="Enter your phone number"
+                    },
+                    "& .MuiOutlinedInput-root": {
+                      "& fieldset": {
+                        borderColor: error ? "#ff0000" : "#575B66",
+                        border: "none",
+                      },
+                      "&:hover fieldset": {
+                        borderColor: error ? "#ff0000" : "#888888",
+                      },
+                      "&.Mui-focused fieldset": {
+                        border: "1px solid #D6FC3E",
+                      },
+                    },
+                    flexGrow: 1,
+                    marginRight: "8px",
+                  }}
+                />
+                <Button
+                  onClick={handlePaste}
+                  variant="contained"
+                  sx={{
+                    backgroundColor: "#1E1E24",
+                    color: "#D6FC3E",
+                    borderRadius: "3px",
+                    height: "56px",
+                    fontFamily: "DM Sans",
+                    "&:hover": {
+                      backgroundColor: "#1E1E24",
+                      color: "#D6FC3E",
+                    },
+                  }}
+                >
+                  PASTE
+                </Button>
+              </Box>
+            </Box>
+
+            <Box>
+              {isDataReady && (
+                <Box sx={{}}>
+                  <Box>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontFamily: "DM Sans",
+                        fontWeight: 400,
+                        color: "#575B66",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      Sender Phone Number
+                    </Typography>
+                    <Box sx={{ width: "100%", marginBottom: "20px" }}>
+                      <PhoneNumber
+                        value={phoneNumber}
+                        onChange={(phone) => setPhoneNumber(phone)}
+                        placeholder="Enter your phone number"
+                      />
+                    </Box>
+                  </Box>
+
+                  {/* Sender Invoice Number */}
+                  <Box>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontFamily: "DM Sans",
+                        fontWeight: 400,
+                        color: "#575B66",
+                        marginBottom: "10px",
+                      }}
+                    >
+                      Sender Invoice Number
+                    </Typography>
+                    <TextField
+                      placeholder="5X3I789"
+                      value={senderInvoiceId}
+                      onChange={(e) => setSenderInvoiceId(e.target.value)}
+                      disabled
+                      sx={{
+                        width: "100%",
+                        backgroundColor: "#1E1E24",
+                        borderRadius: "3px",
+                        marginBottom: "18px",
+                        "& .MuiInputBase-root": {
+                          color: "#FFFFFF",
+                          fontFamily: "DM Sans",
+                        },
+                        "& .MuiInputBase-input::placeholder": {
+                          color: "#575B66",
+                        },
+                        "& .MuiOutlinedInput-root": {
+                          "& fieldset": {
+                            borderColor: error ? "#ff0000" : "#575B66",
+                            borderWidth: "1px",
+                            border: "none",
+                          },
+                          "&:hover fieldset": {
+                            borderColor: error ? "#ff0000" : "#888888",
+                          },
+                          "&.Mui-focused fieldset": {
+                            border: "1px solid #D6FC3E",
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+
+                  <Box>
+                    <TokenSelectInput
+                      token={selectedToken}
+                      tokens={tokens}
+                      onTokenChange={handleTokenChange}
+                      error={error.token}
+                      sx={{}}
                     />
                   </Box>
                 </Box>
-
-                {/* Sender Invoice Number */}
-                <Box>
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontWeight: 400,
-                      color: "#575B66",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    Sender Invoice Number
-                  </Typography>
-                  <TextField
-                    placeholder="5X3I789"
-                    value={senderInvoiceId}
-                    onChange={(e) => setSenderInvoiceId(e.target.value)}
-                    disabled
-                    sx={{
-                      width: "100%",
-                      backgroundColor: "#1E1E24",
-                      borderRadius: "3px",
-                      marginBottom: "18px",
-                      "& .MuiInputBase-root": {
-                        color: "#FFFFFF",
-                        fontFamily: "DM Sans",
-                      },
-                      "& .MuiInputBase-input::placeholder": {
-                        color: "#575B66",
-                      },
-                      "& .MuiOutlinedInput-root": {
-                        "& fieldset": {
-                          borderColor: error ? "#ff0000" : "#575B66",
-                          borderWidth: "1px",
-                          border: "none",
-                        },
-                        "&:hover fieldset": {
-                          borderColor: error ? "#ff0000" : "#888888",
-                        },
-                        "&.Mui-focused fieldset": {
-                          border: "1px solid #D6FC3E",
-                        },
-                      },
-                    }}
-                  />
-                </Box>
-
-                <Box>
-                  <TokenSelectInput
-                    token={selectedToken}
-                    tokens={tokens}
-                    onTokenChange={handleTokenChange}
-                    error={error.token}
-                    sx={{}}
-                  />
-                </Box>
-              </Box>
-            )}
+              )}
+            </Box>
           </Box>
-        </Box>
 
-        <Button
-          variant="contained"
-          onClick={handleSubmit}
-          sx={submitButtonStyle}
-        >
-          Claim
-        </Button>
+          <Button
+            variant="contained"
+            onClick={handleSubmit}
+            sx={submitButtonStyle}
+          >
+            Claim
+          </Button>
+        </Box>
       </Box>
-    </DefaultLayout>
+    </Modal>
   );
 };
 
@@ -544,4 +504,4 @@ const tokenSelectStyle = {
   },
 };
 
-export default withAuth(PushPayPage);
+export default withAuth(ClaimTransferModal);

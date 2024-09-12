@@ -17,6 +17,7 @@ import TransactionsTable from "../wallet/transactions";
 import { usePriceContext } from "@/context/PriceContext";
 import PushTransferModal from "./push";
 import PullTransferModal from "./pull";
+import ClaimTransferModal from "./claim";
 
 interface ExploreProps {
   title: string;
@@ -28,6 +29,7 @@ const Transfer = () => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const [isPushModalOpen, setIsPushModalOpen] = useState(false);
   const [isPullModalOpen, setIsPullModalOpen] = useState(false);
+  const [isClaimModalOpen, setIsClaimModalOpen] = useState(false);
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
   const [amount, setAmount] = useState("");
@@ -83,19 +85,14 @@ const Transfer = () => {
       setIsPushModalOpen(true);
     } else if (title === "Pull") {
       setIsPullModalOpen(true); 
+    } else if (title === "Claim") { 
+      setIsClaimModalOpen(true);
     }
   };
 
-  const handleClosePushModal = () => {
-    setIsPushModalOpen(false);
-  };
-
-  const handleClosePullModal = () => {
-    setIsPullModalOpen(false); 
-  };
-
-  console.log('Is Push Modal Open:', isPushModalOpen);
-  console.log('Is Pull Modal Open:', isPullModalOpen);
+  const handleClosePushModal = () => setIsPushModalOpen(false);
+  const handleClosePullModal = () => setIsPullModalOpen(false);
+  const handleCloseClaimModal = () => setIsClaimModalOpen(false); 
 
   return (
     <>
@@ -112,7 +109,7 @@ const Transfer = () => {
             overflow: "hidden",
             position: "fixed",
             transition: "filter 0.3s ease",
-            filter: isPushModalOpen || isPullModalOpen ? "blur(3px)" : "none", // Apply blur effect when modals are open
+            filter: isPushModalOpen || isPullModalOpen || isClaimModalOpen ? "blur(3px)" : "none", // Apply blur effect when any modal is open
           }}
         >
           <Box
@@ -172,6 +169,8 @@ const Transfer = () => {
                   if (item.title === "Push") {
                     handleOpenModal(item.title);
                   }else if (item.title === "Pull") {
+                    handleOpenModal(item.title);
+                  }else if (item.title === "Claim") {
                     handleOpenModal(item.title);
                   }
                 }}
@@ -247,6 +246,10 @@ const Transfer = () => {
           <PullTransferModal
             open={isPullModalOpen}
             onClose={handleClosePullModal}
+          />
+          <ClaimTransferModal
+            open={isClaimModalOpen}
+            onClose={handleCloseClaimModal}
           />
         </Box>
       </DefaultLayout>
