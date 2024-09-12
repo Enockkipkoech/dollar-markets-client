@@ -16,7 +16,27 @@ import { SelectItems } from "../instant-pay/sellCrypto";
 import toast from "react-hot-toast";
 import DepositWithdrawConfirmationModal from "@/components/modals/deposit-withdraw";
 
-const WithdrawFiat = () => {
+interface WithdrawFiatProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: () => void;
+  modalTitle: string;
+  amount: string;
+  setAmount: React.Dispatch<React.SetStateAction<string>>;
+  ButtonTitle: string;
+  cancelText: string;
+}
+
+const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  modalTitle,
+  amount,
+  setAmount,
+  ButtonTitle,
+  cancelText,
+}) => {
   const [selectedCountry, setSelectedCountry] = useState<{
     name: string;
     image: string;
@@ -34,7 +54,6 @@ const WithdrawFiat = () => {
     quantity: "",
   });
   const [phone, setPhone] = useState("");
-  const [amount, setAmount] = useState("");
 
   //handleConfirmOrder
   const handleConfirmOrder = () => {
@@ -73,6 +92,8 @@ const WithdrawFiat = () => {
       console.log(error);
     }
   };
+
+  if (!isOpen) return null;
 
   return (
     <DefaultLayout>

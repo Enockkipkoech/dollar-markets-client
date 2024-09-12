@@ -121,7 +121,7 @@ const TraderSingle = () => {
   const handleCloseDisclaimerModal = () => {
     setOpenDisclaimerModal(false);
   };
-  
+
   const handleCloseSuccessModal = () => {
     setOpenSuccessModal(false);
     setShowBlur(false);
@@ -450,6 +450,7 @@ const TraderSingle = () => {
                 </select>
               </FlexColumnItems>
 
+              {/* Lock time period suggested to be removed
               <FlexColumnItems sx={{}}>
                 <label
                   htmlFor="select-items"
@@ -524,7 +525,7 @@ const TraderSingle = () => {
                     30 Days Coming Soon
                   </option>
                 </select>
-              </FlexColumnItems>
+              </FlexColumnItems> */}
               <FlexColumnItems>
                 <label
                   htmlFor="input-items"
@@ -640,9 +641,16 @@ const TraderSingle = () => {
                   }
                 />
               </FlexColumnItems>
+
               <Dialog
                 open={openTermsModal}
                 onClose={() => setOpenTermsModal(false)}
+                sx={{
+                  maxWidth: "400px",
+                  mx: "auto",
+                  overflowY: "auto",
+                  my: "4rem",
+                }}
               >
                 <DialogTitle sx={{ fontFamily: "DM Sans", fontWeight: 900 }}>
                   Copy Trading Terms of Use
@@ -682,6 +690,7 @@ const TraderSingle = () => {
                         remaining assets will automatically return to your
                         DollarsApp copy trading account.
                       </li>
+                      <li>I agree to the DollarsApp profit sharing of 10%</li>
                     </ol>
                   </Box>
                 </DialogContent>
