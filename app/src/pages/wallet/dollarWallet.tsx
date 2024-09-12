@@ -21,7 +21,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
-import WIthdrawFiatModal from "./withdrawFiatModal";
+import WIthdrawFiatModal from "./withdraw-fiat";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
@@ -58,7 +58,7 @@ const DollarWallet = () => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState("");
 
-  const [sendMoney, { loading: sendLoading, error: sendError }] = useMutation(
+  const [sendMoney, { loading: isSending, error: sendError }] = useMutation(
     FIAT_WALLET_SEND_MONEY
   );
 
@@ -82,17 +82,21 @@ const DollarWallet = () => {
       });
 
       console.log("Response: ", response);
-      const notify = () =>
+
+      if (response.data.fiatWalletSendMoney.status == "success") {
         toast.success("Successful sent money. Redirecting...");
-      notify();
-      setIsModalOpen(false);
+        //refetch wallet bl & tx after sending money
+        refetchWallet();
+        refetchTransactions();
+
+        //reset modal
+        setIsModalOpen(false);
+      }
     } catch (error) {
       console.log("Error: ", sendError);
-      const notify = () =>
-        toast.error(
-          sendError?.message! || "Error sending money. Please try again."
-        );
-      notify();
+      toast.error(
+        sendError?.message! || "Error sending money. Please try again."
+      );
     }
   };
 
@@ -133,19 +137,6 @@ const DollarWallet = () => {
       link: "/wallet",
     },
   ];
-
-  //switch rates function, using a callback to avoid infinite loop
-  const handleSwitchDollarRates = useCallback(() => {
-    if (activeRateType === "dollar") {
-      setActiveRateType("africa");
-      setCurrency(selectedDollar);
-      setBaseCurrency(selectedTransformedCurrencyItem);
-    } else if (activeRateType === "africa") {
-      setBaseCurrency(selectedDollar);
-      setCurrency(selectedTransformedCurrencyItem);
-      setActiveRateType("dollar");
-    }
-  }, [activeRateType, selectedDollar, selectedTransformedCurrencyItem]);
 
   const {
     loading: walletLoading,
@@ -287,7 +278,7 @@ const DollarWallet = () => {
         sx={{
           background: theme.palette.background.default,
           fontFamily: "Montserrat",
-          mb: "3rem"
+          mb: "3rem",
         }}
       >
         {renderWalletContent()}
@@ -314,7 +305,7 @@ const DollarWallet = () => {
                 if (item.title === "Send") {
                   handleOpenModal(item.title); // Opens the Send modal
                 } else if (item.title === "Withdraw") {
-                  setIsWithdrawModalOpen(true); // Opens the Withdraw modal
+                  router.push("/wallet/withdraw-fiat"); // Navigates to the Withdraw page
                 } else {
                   router.push(item.link); // Navigates to the link for other menu items
                 }
@@ -399,17 +390,7 @@ const DollarWallet = () => {
         setAmount={setAmount}
         ButtonTitle="Send"
         cancelText="Cancel"
-      />
-
-      <WIthdrawFiatModal
-        isOpen={isWithdrawModalOpen}
-        onClose={() => setIsWithdrawModalOpen(false)}
-        onSubmit={handleWithdraw}
-        modalTitle="Withdraw"
-        amount={withdrawAmount}
-        setAmount={setWithdrawAmount}
-        ButtonTitle="Withdraw"
-        cancelText="Cancel"
+        isLoading={isSending}
       />
     </>
   );

@@ -28,6 +28,7 @@ interface SendModalProps {
   ButtonTitle?: string;
   AddressLabel?: string;
   cancelText?: string;
+  isLoading?: boolean;
 }
 
 // Styled component for the flag dropdown
@@ -77,6 +78,7 @@ const SendModal: React.FC<SendModalProps> = ({
   setAmount,
   ButtonTitle = "Continue",
   cancelText = "Cancel",
+  isLoading,
 }) => {
   const theme = useTheme();
 
@@ -325,7 +327,8 @@ const SendModal: React.FC<SendModalProps> = ({
                   fontFamily: "DM Sans",
                 }}
               >
-                {ButtonTitle}
+                {isLoading ? "Sending..." : ButtonTitle}
+                {/* {ButtonTitle} */}
               </BlueButton>
               <BlueButton
                 onClick={handleCancelClick}

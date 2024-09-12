@@ -21,7 +21,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
-import WIthdrawFiatModal from "./withdrawFiatModal";
+import WIthdrawFiatModal from "./withdraw-fiat";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
@@ -254,7 +254,10 @@ const FiatWallet = () => {
                   fontWeight: "400",
                 }}
               >
-                {hideAmounts ? "***" : wallet?.fiatWallet?.fiat.symbol || {selectedCurrency} || "KES"}
+                {hideAmounts
+                  ? "***"
+                  : wallet?.fiatWallet?.fiat.symbol || { selectedCurrency } ||
+                    "KES"}
               </span>
               <span
                 className="currency"
@@ -267,7 +270,9 @@ const FiatWallet = () => {
               >
                 {hideAmounts
                   ? "********"
-                  : convertPrice(parseFloat(formattedNumber(wallet?.fiatWallet?.balance)))}
+                  : convertPrice(
+                      parseFloat(formattedNumber(wallet?.fiatWallet?.balance))
+                    )}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -325,7 +330,7 @@ const FiatWallet = () => {
                   background: theme.palette.cardBg.main,
                   height: "80px",
                   borderRadius: "5px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", 
+                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
                   width: "100%",
                   margin: "auto",
                   gap: "5px",
