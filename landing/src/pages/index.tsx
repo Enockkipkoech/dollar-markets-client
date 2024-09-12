@@ -70,7 +70,7 @@ export default function Home() {
       <Navbar />
       <Wrapper>
         <ViewSection info={countrInfo} />
-        <IconsButtons />
+        {/* <IconsButtons /> */}
         <PhoneSection />
         {/* <CardsSection /> */}
         {/* <WestSection />  */}

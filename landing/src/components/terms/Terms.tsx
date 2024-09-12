@@ -100,7 +100,7 @@ const Terms = () => {
                 Limited. &apos;Party&apos;, &apos;Parties&apos;, or
                 &apos;Us&apos; refers to both the Client and ourselves.
                 &apos;Service&apos; refers to the currency exchange and digital
-                asset services provided by Dollar Markets Africa.
+                asset services provided by Dollars App.
                 &apos;User&apos;, &apos;You&apos;, and &apos;Your&apos; refers
                 to the individual accessing our Service.
               </span>

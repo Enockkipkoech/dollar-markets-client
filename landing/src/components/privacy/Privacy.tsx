@@ -97,7 +97,7 @@ const Privacy = () => {
                   color: "#8E8E92",
                 }}
               >
-                This Privacy Policy outlines how Dollar App (&apos;we&apos;,
+                This Privacy Policy outlines how Dollars App (&apos;we&apos;,
                 &apos;us&apos;, &apos;our&apos;) collects, uses, stores, and
                 protects your information when you use our services through the
                 website [Website URL] and its related services
