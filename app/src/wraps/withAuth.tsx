@@ -1,16 +1,14 @@
+import React, { ComponentType } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { LoadingContext } from "@/context/LoadingProvider";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect, useState } from "react";
 
-const withAuth = (WrappedComponent: React.ComponentType) => {
-  const ComponentWithAuth = (props: any) => {
+const withAuth = <P extends object>(WrappedComponent: ComponentType<P>) => {
+  const ComponentWithAuth: React.FC<P> = (props: P) => {
     const { isAuthenticated, user } = useAuth();
     const { setLoading } = useContext(LoadingContext);
     const router = useRouter();
-
-    console.log("isAuthenticated: ", isAuthenticated);
-    console.log("App User: ", user);
 
     const [hasMounted, setHasMounted] = useState(false);
     useEffect(() => {
