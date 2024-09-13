@@ -45,20 +45,24 @@ export const GET_RATES_BY_COUNTRY_CATEGORY = gql`
 `;
 
 export const GET_RATES_BY_CATEGORY = gql`
-  query rateProviders($where: RateProviderWhereInput) {
-    rateProviders(where: $where) {
-      id
-      icon
+  query RateCategories($where: RateCategoryWhereInput) {
+    rateCategories(where: $where) {
       name
-      country
-      rates {
-        buy
-        sell
-        monthlyChange
-        fiat {
-          name
-          symbol
+      rateProviders {
+        name
+        icon
+        country
+        rates {
+          buy
+          sell
+          updatedAt
+          id
+          datePosted
+          createdAt
         }
+        createdAt
+        id
+        isActive
         updatedAt
       }
     }

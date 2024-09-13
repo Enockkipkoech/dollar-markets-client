@@ -101,7 +101,7 @@ const Cookie = () => {
                 }}
               >
                 This Cookie Policy explains how Eqam Capital Limited
-                (&apos;Dollar Markets Africa&apos;, &apos;we&apos;,
+                (&apos;Dollars App&apos;, &apos;we&apos;,
                 &apos;us&apos;, or &apos;our&apos;) uses cookies and similar
                 technologies to recognize you when you visit our website at
                 [Website URL]. It explains what these technologies are and why

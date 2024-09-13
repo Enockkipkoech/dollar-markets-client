@@ -127,14 +127,20 @@ export const GraphValues = styled(Box)(() => ({
   fontWeight: 400,
   gap: "5px",
   padding: "2px 0",
-  // justifyContent: "center",
-  // alignItems: "center",
 }));
 
 export const GraphValue = styled(Box)(() => ({
   color: "#6C6C6C",
   fontFamily: "DM Sans",
   fontSize: "13px"
+}));
+
+export const TraderValueTitle = styled(GraphValue)(() => ({
+  color: "#575B66",
+  fontFamily: "DM Sans",
+  fontSize: "12px",
+  fontWeight: 400,
+  lineHeight: "21px",
 }));
 
 export const TraderStats = styled(Box)(() => ({

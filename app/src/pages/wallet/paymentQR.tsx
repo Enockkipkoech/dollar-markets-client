@@ -69,7 +69,7 @@ const PaymentQR = () => {
     if (navigator.canShare && navigator.canShare({ text: userWalletAddress })) {
       try {
         await navigator.share({
-          text: `Here's my public key address: ${userWalletAddress}`,
+          text: `${userWalletAddress}`,
         });
       } catch (error) {
         console.error("Error sharing content", error);

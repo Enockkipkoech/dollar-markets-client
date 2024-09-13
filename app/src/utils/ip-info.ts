@@ -1,6 +1,32 @@
 import axios from "axios";
 import { COUNTRIES_DATA } from "./countries";
 
+interface PaymentPhone {
+  number: string;
+  isActive: boolean;
+  name: string;
+}
+
+interface PaymentPaybill {
+  number: string;
+  accountNumber: string;
+  isActive: boolean;
+}
+
+interface Payment {
+  phone: PaymentPhone;
+  paybil: PaymentPaybill;
+}
+
+export interface PaymentCountry {
+  name: string;
+  image: string;
+  code: string;
+  currency: string;
+  CountryCode: string;
+  payment: Payment;
+}
+
 export interface IpInfo {
   ip: string;
   city: string;
@@ -67,3 +93,63 @@ export const getCountryCountryCode = async (): Promise<CountryInfo> => {
     info: info,
   };
 };
+
+export const countriesData: PaymentCountry[] = [
+  {
+    name: "Kenya",
+    image: "/kenya.png",
+    code: "KE",
+    CountryCode: "+254",
+    currency: "KES",
+    payment: {
+      phone: {
+        number: "+254715799220",
+        isActive: true,
+        name: "Otis Johnson",
+      },
+      paybil: {
+        number: "123456",
+        accountNumber: "#Your Name",
+        isActive: false,
+      },
+    },
+  },
+  {
+    name: "Rwanda",
+    image: "/rwanda.png",
+    code: "RW",
+    CountryCode: "+250",
+    currency: "RWF",
+    payment: {
+      phone: {
+        number: "+250798689897",
+        isActive: true,
+        name: "Taylor",
+      },
+      paybil: {
+        number: "123456",
+        accountNumber: "#Your Name",
+        isActive: false,
+      },
+    },
+  },
+  {
+    name: "Uganda",
+    image: "/uganda.png",
+    code: "UG",
+    CountryCode: "+256",
+    currency: "UGX",
+    payment: {
+      phone: {
+        number: "+256755015397",
+        isActive: true,
+        name: "Loyce Ayabere",
+      },
+      paybil: {
+        number: "123456",
+        accountNumber: "#Your Name",
+        isActive: false,
+      },
+    },
+  },
+];

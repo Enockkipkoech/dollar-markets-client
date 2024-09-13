@@ -1,7 +1,7 @@
 import { Box, styled } from "@mui/material";
 
 export const VContainer = styled(Box)({
-    position: "relative",
+  position: "relative",
   display: "flex",
   width: "100%",
   height: "100vh",
@@ -17,6 +17,7 @@ export const VWrapper = styled(Box)({
   justifyContent: "space-evenly",
   width: "auto",
   height: "100vh",
+  zIndex: 2,
 });
 
 export const VLogo = styled(Box)({
@@ -28,6 +29,7 @@ export const VLogo = styled(Box)({
   backgroundPosition: "center",
   backgroundRepeat: "no-repeat",
   marginBottom: "20px",
+  zIndex: 3,
 });
 
 export const VContent = styled(Box)({
@@ -36,7 +38,6 @@ export const VContent = styled(Box)({
   alignItems: "center",
   justifyContent: "center",
   width: "100%",
-  
 });
 
 export const CurrencyBox = styled(Box)({
@@ -61,8 +62,23 @@ export const LearnMoreButton = styled(Box)({
   justifyContent: "center",
   cursor: "pointer",
   gap: "10px",
-  marginTop : "30px",
+  marginTop: "30px",
+  zIndex: 3,
+
   "&:hover": {
     opacity: 0.8,
   },
+});
+
+export const BackgroundImage = styled(Box)({
+  position: "fixed",
+  top: "27%",
+  left: 0,
+  width: "100%",
+  height: "460px",
+  backgroundImage: "url('/bg1.svg')",
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  zIndex: 1,
 });
