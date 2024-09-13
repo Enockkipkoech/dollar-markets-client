@@ -84,15 +84,15 @@ const Transfer = () => {
     if (title === "Push") {
       setIsPushModalOpen(true);
     } else if (title === "Pull") {
-      setIsPullModalOpen(true); 
-    } else if (title === "Claim") { 
+      setIsPullModalOpen(true);
+    } else if (title === "Claim") {
       setIsClaimModalOpen(true);
     }
   };
 
   const handleClosePushModal = () => setIsPushModalOpen(false);
   const handleClosePullModal = () => setIsPullModalOpen(false);
-  const handleCloseClaimModal = () => setIsClaimModalOpen(false); 
+  const handleCloseClaimModal = () => setIsClaimModalOpen(false);
 
   return (
     <>
@@ -101,15 +101,17 @@ const Transfer = () => {
           sx={{
             background: theme.palette.background.default,
             p: "2%",
-            fontFamily: "Montserrat",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            height: "100vh",
+            height: "100vh", 
             overflow: "hidden",
-            position: "fixed",
             transition: "filter 0.3s ease",
-            filter: isPushModalOpen || isPullModalOpen || isClaimModalOpen ? "blur(3px)" : "none", // Apply blur effect when any modal is open
+            filter:
+              isPushModalOpen || isPullModalOpen || isClaimModalOpen
+                ? "blur(3px)"
+                : "none",
+            width: "auto",
           }}
         >
           <Box
@@ -168,9 +170,9 @@ const Transfer = () => {
                 onClick={() => {
                   if (item.title === "Push") {
                     handleOpenModal(item.title);
-                  }else if (item.title === "Pull") {
+                  } else if (item.title === "Pull") {
                     handleOpenModal(item.title);
-                  }else if (item.title === "Claim") {
+                  } else if (item.title === "Claim") {
                     handleOpenModal(item.title);
                   }
                 }}
