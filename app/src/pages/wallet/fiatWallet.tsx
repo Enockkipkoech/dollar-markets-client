@@ -21,7 +21,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { formattedNumber } from "@/utils";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import SendModal from "./sendModal";
-import WIthdrawFiatModal from "./withdraw-fiat";
+// import WIthdrawFiatModal from "./withdraw-fiat";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
@@ -400,7 +400,7 @@ const FiatWallet = () => {
         cancelText="Cancel"
       />
 
-      <WIthdrawFiatModal
+      {/* <WIthdrawFiatModal
         isOpen={isWithdrawModalOpen}
         onClose={() => setIsWithdrawModalOpen(false)}
         onSubmit={handleWithdraw}
@@ -409,7 +409,7 @@ const FiatWallet = () => {
         setAmount={setWithdrawAmount}
         ButtonTitle="Withdraw"
         cancelText="Cancel"
-      />
+      /> */}
     </>
   );
 };
