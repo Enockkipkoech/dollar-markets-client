@@ -23,8 +23,8 @@ const WorkOnline = () => {
         <AroundWeb />
         <br/>
         <NewsCollection /> */}
-      <Earn />
-      {/* <Tiktok /> */}
+      {/* <Earn /> */}
+      <Tiktok />
       {/* <TrendingNews /> */}
       {/* <MakeMoney /> */}
       {/* <NewsCollection /> */}
