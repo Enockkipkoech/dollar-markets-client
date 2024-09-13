@@ -35,9 +35,7 @@ import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import GiftCard from "../growMoney/giftCardComponent";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 interface NewsProps {
-  icon: string;
   category: string;
-  time: string;
   text: string;
   bgImage: string;
   link: string;
@@ -46,12 +44,29 @@ const newsData: NewsProps[] = [
   {
     bgImage:
       "https://miro.medium.com/v2/resize:fit:640/format:webp/1*UFcfQ68aAIDlBJJxWG_7KA.png",
-    icon: "https://download.logo.wine/logo/Shopify/Shopify-Logo.wine.png",
-    category: "Usdc",
-    time: "Coming Soon",
+    category: "Dollars App",
     text: "How to Farm Airdrops: An Essential Guide",
     link: "https://medium.com/@dollars_App/why-you-should-invite-friends-to-dollarsapp-earn-together-grow-together-06557230761a"
+  },
+  {
+    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/0*DCMxMhGZvMFbsZEq",
+    category: "Dollars App",
+    text: "The Advantages of Using IP2P Transactions in Dollars App",
+    link: "https://medium.com/@dollars_App/the-advantages-of-using-ip2p-transactions-in-dollars-app-479fd13bf3be"
+  },
+  {
+    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/1*pJWBlRBXXwcLGSsiowBfhQ.jpeg",
+    category: "Dollars App",
+    text: "The Benefits of Copy Trading in Dollars App.",
+    link: "https://medium.com/@dollars_App/the-benefits-of-copy-trading-in-dollars-app-0cd2070b74ea"
+  },
+  {
+    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/1*oMUc8kTA4R2hU25gg03ZVQ.jpeg",
+    category: "Dollars App",
+    text: "Why Using Cryptocurrency is Better Than Traditional Banking",
+    link: "https://medium.com/@dollars_App/why-using-cryptocurrency-is-better-than-traditional-banking-78f376218fcb"
   }
+  
 ];
 const products = [
   {
@@ -423,15 +438,15 @@ const NewsFeed = () => {
             }}
           >
             <CategoryTitle>
-              <Image
+              {/* <Image
                 src={news.icon}
                 height={15}
                 width={15}
                 alt="moreIcon"
                 style={{ borderRadius: "50%" }}
-              />
+              /> */}
               <span className="author">
-                {news.category} {news.time}
+                {news.category} 
               </span>
             </CategoryTitle>
             <CardImg>
