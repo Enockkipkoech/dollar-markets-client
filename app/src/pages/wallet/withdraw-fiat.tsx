@@ -17,25 +17,15 @@ import toast from "react-hot-toast";
 import DepositWithdrawConfirmationModal from "@/components/modals/deposit-withdraw";
 
 interface WithdrawFiatProps {
-  isOpen: boolean;
   onClose: () => void;
-  onSubmit: () => void;
-  modalTitle: string;
   amount: string;
   setAmount: React.Dispatch<React.SetStateAction<string>>;
-  ButtonTitle: string;
-  cancelText: string;
 }
 
 const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
-  isOpen,
   onClose,
-  onSubmit,
-  modalTitle,
   amount,
   setAmount,
-  ButtonTitle,
-  cancelText,
 }) => {
   const [selectedCountry, setSelectedCountry] = useState<{
     name: string;
@@ -92,8 +82,6 @@ const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
       console.log(error);
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <DefaultLayout>
