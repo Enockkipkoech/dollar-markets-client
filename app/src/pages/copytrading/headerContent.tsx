@@ -1,3 +1,4 @@
+import React from "react";
 import {
   HeaderContentCard,
   HeaderContentContainer,
@@ -8,7 +9,7 @@ import {
 } from "@/styles/headerContent-styles";
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
-import React from "react";
+import CountUp from "react-countup";
 
 const HeaderContent = () => {
   return (
@@ -38,7 +39,7 @@ const HeaderContent = () => {
                 fontSize: "20px",
               }}
             >
-              4
+              <CountUp end={4} duration={2} />
             </span>
             <Typography
               sx={{
@@ -68,7 +69,7 @@ const HeaderContent = () => {
                 fontSize: "20px",
               }}
             >
-              21
+              <CountUp end={21} duration={2} />
             </span>
             <Typography
               sx={{
@@ -79,7 +80,7 @@ const HeaderContent = () => {
                 lineHeight: "21px",
               }}
             >
-              Traders
+              Copiers
             </Typography>
           </Box>
           <Box
@@ -98,7 +99,17 @@ const HeaderContent = () => {
                 fontSize: "20px",
               }}
             >
-              1.2M USD
+              <CountUp
+                start={0}
+                end={1.2}
+                duration={3}
+                decimals={1}
+                decimal="."
+                prefix=""
+                suffix="M USD"
+                formattingFn={(value) => value.toFixed(1)}
+              />
+              M&nbsp; USD
             </span>
             <Typography
               sx={{
@@ -135,7 +146,7 @@ const HeaderContent = () => {
                 lineHeight: "52px",
               }}
             >
-              $231K
+              $<CountUp start={0} end={231} duration={3} separator="," />K
             </Typography>
           </Box>
           <Box>

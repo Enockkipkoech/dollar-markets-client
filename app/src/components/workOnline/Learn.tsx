@@ -218,7 +218,6 @@ const Learn = () => {
             ))}
           </Box>
         </Container>
-        {/* <Box>Hekl</Box> */}
       </OnlineWorkWrapper>
     </OnlineWorkContainer>
   );
