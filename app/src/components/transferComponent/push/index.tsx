@@ -1,6 +1,5 @@
-import { Box, Button, Modal, Typography, useTheme } from "@mui/material";
+import { Box, Button, Drawer, Typography, useTheme } from "@mui/material";
 import React, { ReactElement, useEffect, useState } from "react";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
 import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
@@ -13,7 +12,6 @@ import AmountInput from "@/components/inputComponents/amountInput";
 import EmailInput from "@/components/inputComponents/emailInput";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import MethodInput from "@/components/inputComponents/methodInput";
-import { InnerDrawer } from "@/styles/common-styles";
 
 interface ModalProps {
   children?: ReactElement;
@@ -162,28 +160,29 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   };
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
+    <Box
       sx={{
         display: "flex",
-        alignItems: "flex-end",
         justifyContent: "center",
-        overflow: "auto",
+        alignItems: "center",
       }}
     >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: "600px",
-          height: "80vh",
-          bgcolor: theme.palette.background.paper,
-          borderRadius: "16px 16px 0 0",
-          boxShadow: theme.shadows[5],
-          p: 3,
-          overflowY: "auto",
-          overflow: "scroll",
-          paddingBottom: "7rem",
+      <Drawer
+        anchor="bottom"
+        open={open}
+        onClose={onClose}
+        PaperProps={{
+          sx: {
+            borderRadius: "16px 16px 0 0",
+            width: "100vw",
+            maxHeight: "80vh",
+            height: "auto",
+            background: "#18181C",
+            boxShadow: theme.shadows[5],
+            overflowY: "auto",
+            padding: 3,
+            paddingBottom: "6rem",
+          },
         }}
       >
         <Box sx={{ width: "100%" }}>
@@ -277,10 +276,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
           <Box
             sx={{
               display: "flex",
-              justifyContent: "space-between",
               flexDirection: "column",
-              gap: "12px",
-              marginTop: "1.5rem",
+              gap: "1rem",
+              marginTop: "2rem",
             }}
           >
             <Button
@@ -295,8 +293,8 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
             </Button>
           </Box>
         </Box>
-      </Box>
-    </Modal>
+      </Drawer>
+    </Box>
   );
 };
 
