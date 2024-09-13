@@ -79,7 +79,7 @@ const HeaderContent = () => {
                 lineHeight: "21px",
               }}
             >
-              Traders
+              Copiers
             </Typography>
           </Box>
           <Box
