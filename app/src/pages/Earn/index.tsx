@@ -7,6 +7,7 @@ import Mentors from "@/components/workOnline/Mentors";
 import MoneyBlogs from "@/components/workOnline/MoneyBlogs";
 import NewsCollection from "@/components/workOnline/newsCollection";
 import OnlineWork from "@/components/workOnline/OnlineWork";
+import Tiktok from "@/components/workOnline/Tiktok";
 import TrendingSingle from "@/components/workOnline/trendingSingle";
 import withAuth from "@/wraps/withAuth";
 import React from "react";
@@ -23,7 +24,7 @@ const WorkOnline = () => {
         <br/>
         <NewsCollection /> */}
       <Earn />
-
+      {/* <Tiktok /> */}
       {/* <TrendingNews /> */}
       {/* <MakeMoney /> */}
       {/* <NewsCollection /> */}
