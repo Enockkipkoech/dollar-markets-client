@@ -6,17 +6,7 @@ import { useRouter } from "next/router";
 
 const TikTokPlayer: React.FC = () => {
   const router = useRouter();
-  // const [isPlaying, setIsPlaying] = useState(false);
 
-  // // Thumbnail image of the TikTok video
-  // const thumbnailUrl =
-  //   "https://www.tiktok.com/player/v1/6718335390845095173?&music_info=1&description=1"; // Example thumbnail URL
-
-  // // https://www.tiktok.com/@officialbiglinda/video/7376716858164071712?q=hand%20work%20skills%20to%20earn%20money&t=1726143333508
-  // // Function to handle play button click
-  // const handlePlay = () => {
-  //   setIsPlaying(true);
-  // };
   const handleClick = () => {
     router.push('/Earn/home'); 
   };
