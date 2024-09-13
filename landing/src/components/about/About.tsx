@@ -99,7 +99,7 @@ const About = () => {
                 Welcome to Dollars App, where we believe financial freedom
                 should be for everyone, not just the few. Founded by a
                 passionate group of innovators and crypto enthusiasts in
-                Nairobi, Dollars App is built with you in mind—whether you're
+                Nairobi, Dollars App is built with you in mind—whether you&apos;re
                 just starting your financial journey or looking for new ways to
                 grow.
               </span>
@@ -115,7 +115,7 @@ const About = () => {
               >
                 We are more than just another crypto platform. Dollars App is
                 your gateway to earning, learning, and trading—all in one place,
-                with no need to juggle multiple apps. It's designed to be
+                with no need to juggle multiple apps. It&apos;s designed to be
                 simple, accessible, and empowering, so you can focus on what
                 matters most: building wealth, one step at a time.
               </span>
@@ -142,7 +142,7 @@ const About = () => {
                 <br />
                 We envision a world where anyone, anywhere, can participate in
                 the global financial markets, regardless of experience or
-                capital. With as little as $15 and a smartphone, you're eligible
+                capital. With as little as $15 and a smartphone, you&apos;re eligible
                 to join the world of crypto—Dollars App makes it that easy.
               </span>
             </Box>
@@ -169,7 +169,7 @@ const About = () => {
                 Our mission is to provide an all-in-one platform that merges the
                 power of crypto with the needs of everyday users. We&apos;re
                 here to simplify complex financial processes, making them
-                accessible to everyone. Whether you're looking to trade, earn
+                accessible to everyone. Whether you&apos;re looking to trade, earn
                 through copy trading, or make instant peer-to-peer (iP2P)
                 transactions, Dollars App puts it all at your fingertips—no
                 delays, no hassle.
@@ -212,7 +212,7 @@ const About = () => {
                 We know that crypto can be intimidating for many. But at Dollars
                 App, we&apos;ve created a platform that demystifies the complex
                 processes, offering a user-friendly experience that empowers you
-                to make informed financial decisions. Whether you're an
+                to make informed financial decisions. Whether you&apos;re an
                 experienced trader or just starting out, we&apos;ve built a
                 Dollars App to be your partner every step of the way.
               </span>
@@ -283,7 +283,7 @@ const About = () => {
                 <br />
                 We exist to help you thrive in the new financial world, by
                 giving you the tools, knowledge, and opportunities to grow your
-                wealth. Whether you're making your first trade, sending your
+                wealth. Whether you&apos;re making your first trade, sending your
                 first peer-to-peer payment, or diversifying your portfolio
                 through copy trading, Dollars App is here to help you succeed.
                 <br />

@@ -94,7 +94,7 @@ const ViewSection: React.FC<ViewSectionProps> = ({ info }) => {
   }
 
   return (
-    <VContainer>
+    <VContainer id="top">
       <VWrapper>
         <VLogo />
         <VContent>
