@@ -16,25 +16,7 @@ import Avatar4 from "./../../../public/nav/Avatar4.svg";
 import Avatar5 from "./../../../public/nav/Avatar5.svg";
 import { useAuth } from "@/context/AuthProvider";
 import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
-
-function toOneDecimalPlaceWithoutRounding(number) {
-  // Convert the number to a string
-  let numStr = number.toString();
-
-  // Find the position of the decimal point
-  let decimalIndex = numStr.indexOf(".");
-
-  // If there's no decimal point, return the number as is
-  if (decimalIndex === -1) {
-    return number;
-  }
-
-  // Extract the portion of the string up to one digit after the decimal point
-  let truncatedStr = numStr.slice(0, decimalIndex + 2);
-
-  // Convert the truncated string back to a number
-  return Number(truncatedStr);
-}
+import { toOneDecimalPlaceWithoutRounding } from "@/utils/common";
 
 const TopNavbar = () => {
   const router = useRouter();
@@ -43,10 +25,10 @@ const TopNavbar = () => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
-  const [avatar, setAvatar] = useState<string>(Avatar1);
-  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
-
   const { user } = useAuth();
+  const [avatar, setAvatar] = useState<string>(Avatar1);
+
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const {
     data: currencyRates,

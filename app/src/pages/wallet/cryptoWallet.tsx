@@ -229,7 +229,6 @@ const CryptoWallet = () => {
         toast.error("Please Enter a valid withdrawal  to address");
         return;
       }
-
       console.log("Sending tokens ......");
 
       const { data } = await sendTokens({
