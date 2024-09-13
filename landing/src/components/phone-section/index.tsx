@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Button, Grid, Typography } from "@mui/material";
 import { styled } from "@mui/system";
 import Image from "next/image";
 import {
@@ -12,6 +12,7 @@ import {
   PhoneTitle2,
   PhoneWrapper
 } from "./styles";
+import { useRouter } from "next/router";
 
 // const phoneData = [
 //   {
@@ -38,6 +39,8 @@ import {
 
 
 const PhoneSection = () => {
+
+  const router = useRouter();
   return (
     <>
       <PhoneContainer>
@@ -165,9 +168,48 @@ const PhoneSection = () => {
             </PhoneCardWrapper>
           </PhoneCard>
         </PhoneWrapper>
+
+             <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: "50px",
+            }}
+          >
+            <StartButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>
+              Get Started
+            </StartButton>
+          </Box>
       </PhoneContainer>
     </>
   );
 };
 
 export default PhoneSection;
+
+
+const StartButton = styled(Button)({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "#D6FC3E",
+  // not capitalaizing texts
+  textTransform: "none",
+  width: "305px",
+  height: "50px",
+  borderRadius: "8px",
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  color: "#131316",
+  cursor: "pointer",
+  // hover
+  "&:hover": {
+    background: "#D6FC3E",
+    // color: "#fff",
+  },
+});
+
+
