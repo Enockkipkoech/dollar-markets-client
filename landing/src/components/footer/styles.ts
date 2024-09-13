@@ -15,8 +15,8 @@ export const FooterContainer = styled(Box)(() => ({
   },
   ".socials": {
     display: "flex",
-    flexDirection: "row",
     alignItems: "flex-start",
+    justifyContent: "space-between",
     gap: "15px",
     width: "100%",
     marginTop: "40px",
@@ -44,7 +44,6 @@ export const FooterPages = styled(Box)(() => ({
   marginTop: "40px",
   gap: "10px",
 
-
   h2: {
     color: "#8E8E92",
     fontWeight: "400",
@@ -57,7 +56,6 @@ export const FooterGrid = styled(Box)(() => ({
   display: "flex",
   width: "100%",
   height: "auto",
-  // justifyContent: "space-between",
   alignItems: "center",
   gap: "8px",
 }));
@@ -70,12 +68,12 @@ export const FooterRights = styled(Box)(() => ({
 }));
 
 export const FooterGrid2 = styled(Box)(() => ({
-display: "flex",
-width: "100%",
-height: "auto",
-alignItems: "flex-start",
-gap:"25px",
-marginTop: "20px",
+  display: "flex",
+  width: "100%",
+  height: "auto",
+  alignItems: "flex-start",
+  gap: "25px",
+  marginTop: "20px",
 }));
 
 export const WebCard = styled(Box)(() => ({
@@ -91,4 +89,4 @@ export const WebCard = styled(Box)(() => ({
   fontFamily: "DM Sans",
   borderRadius: "4px",
   background: "#2B2B31",
-  }));
+}));
