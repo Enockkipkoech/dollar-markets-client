@@ -37,13 +37,11 @@ import { useRouter } from "next/router";
 //   }
 // ];
 
-
 const PhoneSection = () => {
-
   const router = useRouter();
   return (
     <>
-      <PhoneContainer>
+      <PhoneContainer id="icons-buttons">
         <PhoneWrapper>
           <PhoneGrid>
             <PhoneTitle>
@@ -77,14 +75,16 @@ const PhoneSection = () => {
                   <h1>Wallet</h1>
                 </Box>
                 <p>
-                  Securely store assets, trade currencies, and manage
-                  transactions all in one place.{" "}
+                  Manage multiple currencies in one place. Access your crypto,
+                  Dollar and local currency.
                 </p>
               </PhoneGrid2>
               <br />
               <br />
 
-              <img src="dollar.svg" alt="iphones" />
+              {/* <img src="dollar.svg" alt="iphones" /> */}
+              <Image src="/dollar.svg" alt="dollars" width={301} height={356} />
+
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -104,14 +104,16 @@ const PhoneSection = () => {
                   <h1>Earn</h1>
                 </Box>
                 <p>
-                  Boost your earnings effortlessly with our simple, rewarding
-                  dollar earning feature.
+                  Discover money-making opportunities. Learn from experts and
+                  access to guides on how to earn Dollars.
                 </p>
               </PhoneGrid2>
               <br />
               <br />
 
-              <img src="/graphic.svg" alt="iphones" />
+              {/* <img src="/graphic.svg" alt="iphones" /> */}
+              <Image src="/graphic.svg" alt="graphic" width={301} height={332} />
+
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -130,14 +132,16 @@ const PhoneSection = () => {
                   <h1>Swap</h1>
                 </Box>
                 <p>
-                  Quickly exchange currencies with ease using our seamless and
-                  efficient swap feature.
+                  Swap your dollars for a variety of digital assets instantly
+                  and securely.
                 </p>
               </PhoneGrid2>
               <br />
               <br />
 
-              <img src="/swap2.svg" alt="iphones" />
+              {/* <img src="/swap2.svg" alt="iphones" /> */}
+              <Image src="/swap2.svg" alt="swap" width={243} height={324} />
+
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -156,39 +160,41 @@ const PhoneSection = () => {
                   />
                   <h1>Trade</h1>
                 </Box>
-                <p>
-                  Trade currencies easily with advanced tools and real-time
-                  updates for optimal results.
-                </p>
+                <p>Don&apos;t just trade, copy trade! Profit from the pros.</p>
               </PhoneGrid2>
               <br />
               <br />
 
-              <img src="/trade.svg" alt="iphones" />
+              {/* <img src="/trade.svg" alt="iphones" /> */}
+              <Image src="/trade.svg" alt="trade" width={243} height={339} />
+
             </PhoneCardWrapper>
           </PhoneCard>
         </PhoneWrapper>
 
-             <Box
-            sx={{
-              width: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              marginTop: "50px",
-            }}
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            marginTop: "50px"
+          }}
+        >
+          <StartButton
+            onClick={() =>
+              router.push("https://app.dollarapp.me/?action=login")
+            }
           >
-            <StartButton onClick={() => router.push("https://app.dollarapp.me/?action=login")}>
-              Get Started
-            </StartButton>
-          </Box>
+            Get Started
+          </StartButton>
+        </Box>
       </PhoneContainer>
     </>
   );
 };
 
 export default PhoneSection;
-
 
 const StartButton = styled(Button)({
   display: "flex",
@@ -207,9 +213,7 @@ const StartButton = styled(Button)({
   cursor: "pointer",
   // hover
   "&:hover": {
-    background: "#D6FC3E",
+    background: "#D6FC3E"
     // color: "#fff",
-  },
+  }
 });
-
-
