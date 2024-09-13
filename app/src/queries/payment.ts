@@ -184,3 +184,121 @@ export const SHILLER_QUERY = gql`
     }
   }
 `;
+
+// V1 version of loading the wallet with mobile money
+export const USER_REQUEST_ON_FIAT_WALLET = gql`
+  mutation UserRequestOnFiatWallet($data: WalletLoadWhereInput!) {
+    userRequestOnFiatWallet(data: $data) {
+      id
+      invoiceNumber
+      user {
+        id
+        firstName
+        lastName
+        phone
+        phoneVerified
+      }
+      userId
+      fiat {
+        id
+        symbol
+        name
+      }
+      amount
+      fiatId
+      status
+      type
+      narations
+      isActive
+      paymentSecureId
+      paymentLines {
+        id
+        paidOn
+        amount
+        fiatTransactionId
+        photo
+      }
+      phone
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const CASHEIR_MARK_AS_COMPLETED = gql`
+  mutation AdminMarkFiatWalletRequestAsCompleted($data: WalletLoadWhereInput!) {
+    adminMarkFiatWalletRequestAsCompleted(data: $data) {
+      id
+      invoiceNumber
+      user {
+        id
+        firstName
+        lastName
+        phone
+        phoneVerified
+      }
+      userId
+      fiat {
+        id
+        symbol
+        name
+      }
+      amount
+      fiatId
+      status
+      type
+      narations
+      isActive
+      paymentSecureId
+      paymentLines {
+        id
+        paidOn
+        amount
+        fiatTransactionId
+        photo
+      }
+      phone
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const GET_FIAT_TRANSACTION = gql`
+  query QueryFiatTransaction($data: GetFiatTransaction!) {
+    getFiatTransaction(data: $data) {
+      id
+      invoiceNumber
+      user {
+        id
+        firstName
+        lastName
+        phone
+        phoneVerified
+      }
+      userId
+      fiat {
+        id
+        symbol
+        name
+      }
+      amount
+      fiatId
+      status
+      type
+      narations
+      isActive
+      paymentSecureId
+      paymentLines {
+        id
+        paidOn
+        amount
+        fiatTransactionId
+        photo
+      }
+      phone
+      createdAt
+      updatedAt
+    }
+  }
+`;

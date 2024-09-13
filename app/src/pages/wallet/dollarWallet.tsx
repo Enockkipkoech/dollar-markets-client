@@ -129,7 +129,7 @@ const DollarWallet = () => {
     {
       title: "Withdraw",
       icon: Deposit,
-      link: "",
+      link: "/withraw",
     },
     {
       title: "History",
@@ -305,7 +305,12 @@ const DollarWallet = () => {
                 if (item.title === "Send") {
                   handleOpenModal(item.title); // Opens the Send modal
                 } else if (item.title === "Withdraw") {
-                  router.push("/wallet/withdraw-fiat"); // Navigates to the Withdraw page
+                  router.push("/wallet/withdraw"); // Navigates to the Withdraw page
+                } else if (
+                  item.title === "History" &&
+                  user?.userType?.toLocaleLowerCase()
+                ) {
+                  router.push("/wallet/cashier");
                 } else {
                   router.push(item.link); // Navigates to the link for other menu items
                 }
@@ -341,7 +346,10 @@ const DollarWallet = () => {
                     fontSize: "12px",
                   }}
                 >
-                  {item.title}
+                  {item.title === "History" &&
+                  user?.userType?.toLocaleLowerCase() === "cashier"
+                    ? "Cashier"
+                    : item.title}
                 </Box>
               </Box>
             </Grid>
