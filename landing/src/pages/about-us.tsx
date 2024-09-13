@@ -1,8 +1,7 @@
 import React from "react";
 import { About } from "@/components/about";
 
-
-const aboutUs = () => {
+const AboutUs = () => {
   return (
     <div>
       <About />
@@ -10,4 +9,4 @@ const aboutUs = () => {
   );
 };
 
-export default aboutUs;
+export default AboutUs;

@@ -503,7 +503,15 @@ const ProTraders = () => {
                           <RandomAvatar size={45} name={trader.name!} />
                         </CardProfile>
                         <CardSubSection>
-                          <ProSubTitle sx={{ textTransform: "capitalize" }}>
+                          <ProSubTitle
+                            sx={{
+                              textTransform: "capitalize",
+                              maxWidth: "120px",
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
                             {trader.name}
                           </ProSubTitle>
                           <CardValue>
@@ -551,7 +559,7 @@ const ProTraders = () => {
                               fontSize: "22px",
                               padding: "2px 3px",
                               fontFamily: "DM Sans",
-                              lineHeight: "36px"
+                              lineHeight: "36px",
                             }}
                           >
                             {formattedNumber(
@@ -576,7 +584,7 @@ const ProTraders = () => {
                           padding: "10px 0 14px 0",
                         }}
                       >
-                        <Box>
+                        <Box sx={{ width: "100px" }}>
                           <GraphRate>
                             <GraphValues>
                               <TraderValueTitle>
@@ -593,6 +601,7 @@ const ProTraders = () => {
                                 fontFamily: "DM Sans",
                               }}
                             >
+                              $&nbsp;
                               {formattedNumber(Number(trader.avgVolume! || 0))}
                             </Box>
                           </GraphRate>
@@ -601,6 +610,9 @@ const ProTraders = () => {
                           sx={{
                             display: "flex",
                             justifyContent: "center",
+                            maxWidth: "130px",
+                            alignItems: "center",
+                            textAlign: "center",
                           }}
                         >
                           <GraphRate>
@@ -622,7 +634,7 @@ const ProTraders = () => {
                                 justifyContent: "center",
                               }}
                             >
-                              23,400 USD
+                              $&nbsp;23,400
                             </Box>
                           </GraphRate>
                         </Box>
@@ -631,6 +643,8 @@ const ProTraders = () => {
                             sx={{
                               display: "flex",
                               alignItems: "flex-end",
+                              width: "100px",
+                              textAlign: "center",
                             }}
                           >
                             <GraphValues>
@@ -739,6 +753,7 @@ const ProTraders = () => {
                                   alignItems: "flex-end",
                                 }}
                               >
+                                $
                                 {formattedNumber(
                                   Number(trader.avgVolume! || 0)
                                 )}
@@ -763,7 +778,7 @@ const ProTraders = () => {
                                   alignItems: "flex-end",
                                 }}
                               >
-                                {formattedNumber(Number(trader.pnlWin! || 0))}
+                                ${formattedNumber(Number(trader.pnlWin! || 0))}
                               </Box>
                             </GraphRate>
                           </Box>
@@ -809,7 +824,7 @@ const ProTraders = () => {
                                 fontFamily: "DM Sans",
                               }}
                             >
-                              {formattedNumber(Number(trader.avgProfit! || 0))}
+                              ${formattedNumber(Number(trader.avgProfit! || 0))}
                             </Box>
                           </GraphRate>
                           <Box>
@@ -854,7 +869,7 @@ const ProTraders = () => {
                                 fontFamily: "DM Sans",
                               }}
                             >
-                              {formattedNumber(Number(trader.maxProfit! || 0))}
+                              ${formattedNumber(Number(trader.maxProfit! || 0))}
                             </Box>
                           </GraphRate>
                           <Box>
