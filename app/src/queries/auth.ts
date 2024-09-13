@@ -46,6 +46,7 @@ export const AUTH_VERIFY_QUERY = gql`
         emailVerified
         emailVerified
         firstName
+        userType
         lastName
         email
         createdAt

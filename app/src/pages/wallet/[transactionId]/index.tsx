@@ -3,8 +3,8 @@ import DefaultLayout from "@/components/layouts";
 import withAuth from "@/wraps/withAuth";
 import {
   Box,
+  CircularProgress,
   ClickAwayListener,
-  IconButton,
   styled,
   Typography,
 } from "@mui/material";
@@ -17,25 +17,18 @@ import {
 import CircleIcon from "@mui/icons-material/Circle";
 import { BlueButton } from "@/styles/Buttons";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { useRouter } from "next/router";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import toast from "react-hot-toast";
-import DepositWithdrawConfirmationModal, {
-  CopyIcon,
-} from "@/components/modals/deposit-withdraw";
-import { useMutation, useQuery } from "@apollo/client";
+import { CopyIcon } from "@/components/modals/deposit-withdraw";
+import { useQuery } from "@apollo/client";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { toOneDecimalPlaceWithoutRounding } from "@/utils/common";
 import { countriesData, CountryInfo, PaymentCountry } from "@/utils/ip-info";
 import { formattedNumber } from "@/utils";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import {
-  GET_FIAT_TRANSACTION,
-  USER_REQUEST_ON_FIAT_WALLET,
-} from "@/queries/payment";
+import { GET_FIAT_TRANSACTION } from "@/queries/payment";
 import Link from "next/link";
-import OrderCompletedModal from "@/components/modals/orderCompletedModal";
+import { FaSpinner } from "react-icons/fa";
 
 // Helper component for the selected country display
 export const SelectedCountry = ({
@@ -158,7 +151,6 @@ const Confirm = () => {
   const [selectedCountry, setSelectedCountry] = useState<PaymentCountry | null>(
     null
   );
-  const [selectCountryModal, setSelectCountryModal] = useState(false);
   const [confirmationModal, setConfirmationModal] = useState(false);
   const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
@@ -168,23 +160,12 @@ const Confirm = () => {
 
   const transactionId = router.query.transactionId as string;
 
-  const orderData = router.query.orderData as any;
-
   const initialMinutes = 15;
 
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
   const [notifyTime, setNotifyTime] = useState(0);
-  const [isOrderCancelledModalOpen, setIsOrderCancelledModalOpen] =
-    useState(false);
-  const [isOrderCompletedModalOpen, setIsOrderCompletedModalOpen] =
-    useState(false);
 
   useEffect(() => {
-    if (!timeLeft) {
-      setIsOrderCancelledModalOpen(true);
-      return;
-    }
-
     const intervalId = setInterval(() => setTimeLeft(timeLeft - 1), 1000);
     return () => clearInterval(intervalId);
   }, [timeLeft]);
@@ -270,15 +251,6 @@ const Confirm = () => {
     );
   }
 
-  const [
-    userRequestOnFiatWallet,
-    {
-      loading: userRequestOnFiatWalletLoading,
-      error: userRequestOnFiatWalletError,
-    },
-  ] = useMutation(USER_REQUEST_ON_FIAT_WALLET);
-
-  //
   const handleCopy = (text: string) => {
     if (text) {
       navigator.clipboard.writeText(text);
@@ -368,6 +340,10 @@ const Confirm = () => {
               )}`}
             />
             <OrderDetailRow label="Payment Method" value="Mobile Money" />
+            <OrderDetailRow
+              label="Transaction Type"
+              value={transaction?.getFiatTransaction?.type}
+            />
 
             <Box sx={{ mt: "20px" }}>
               <BlueButton
@@ -377,12 +353,26 @@ const Confirm = () => {
                   fontWeight: 400,
                   borderRadius: "5px",
                 }}
-                disabled={notifyTime > 0}
-                onClick={() => {
-                  setIsOrderCompletedModalOpen(true);
-                }}
+                disabled={
+                  notifyTime > 0 ||
+                  transaction?.getFiatTransaction?.status === "Completed" ||
+                  new Date(
+                    transaction?.getFiatTransaction?.expiryDate
+                  ).getTime() < new Date().getTime()
+                }
               >
-                Funds received?, Confirm
+                {transaction?.getFiatTransaction?.status === "Pending" ? (
+                  <Box sx={{ display: "flex", gap: "10px" }}>
+                    <CircularProgress
+                      size={24}
+                      sx={{ borderColor: "red" }}
+                      color="inherit"
+                    />
+                    <Typography>Processing ......</Typography>
+                  </Box>
+                ) : (
+                  "Completed"
+                )}
               </BlueButton>
             </Box>
           </OrderCreatedContainer>

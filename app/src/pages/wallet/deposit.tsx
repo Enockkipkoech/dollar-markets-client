@@ -300,8 +300,7 @@ const Deposit = () => {
         <DepositWithdrawContainer>
           <Box
             sx={{
-              mb: "10px",
-              mt: "10px",
+              m: "6px",
               display: "flex",
               justifyContent: "space-between",
             }}
@@ -403,12 +402,6 @@ const Deposit = () => {
         <CountrySelectionModal
           onClose={() => setSelectCountryModal(false)}
           setSelectedCountry={setSelectedCountry}
-        />
-      )}
-      {confirmationModal && (
-        <DepositWithdrawConfirmationModal
-          onClose={() => setConfirmationModal(false)}
-          orderData={orderData}
         />
       )}
     </DefaultLayout>

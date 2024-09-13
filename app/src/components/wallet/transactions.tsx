@@ -9,6 +9,7 @@ import {
   Paper,
   Typography,
   useTheme,
+  Box,
 } from "@mui/material";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
@@ -16,7 +17,7 @@ import { Transaction } from "../../types/payment";
 import { formattedNumber } from "@/utils";
 import Image from "next/image";
 import { usePriceContext } from "@/context/PriceContext";
-
+import { useAuth } from "@/context/AuthProvider";
 
 // create prop types for
 interface TransactionsTableProps {
@@ -39,6 +40,8 @@ const TransactionsTable = ({
 
   // Local state to manage loading
   const [isLoading, setIsLoading] = useState(propIsLoading);
+
+  const { user } = useAuth();
 
   useEffect(() => {
     if (propIsLoading) {
@@ -83,14 +86,14 @@ const TransactionsTable = ({
   };
 
   const getIconSrc = (status) => {
+    console.log("status", status);
     switch (status) {
-      case "Deposit":
+      case "deposit":
         return "/up.svg";
-      case "Withdraw":
+      case "Withdrawal":
         return "/withdraw.svg";
       case "Transfer":
         return "/snd.svg";
-
       default:
         return "/up.svg";
     }
@@ -146,6 +149,7 @@ const TransactionsTable = ({
                 fontSize: "12px",
                 color: "#575B66",
                 borderBottom: "none",
+                textAlign: "center",
               }}
             >
               Status
@@ -155,7 +159,11 @@ const TransactionsTable = ({
         <TableBody>
           {isLoading ? (
             <TableRow>
-              <SkeletonLoader numberOfSkeletons={5} variant="table" delay={87000000} />{" "}
+              <SkeletonLoader
+                numberOfSkeletons={5}
+                variant="table"
+                delay={87000000}
+              />{" "}
             </TableRow>
           ) : isError ? (
             <TableRow>
@@ -197,13 +205,25 @@ const TransactionsTable = ({
                     borderBottom: "none",
                   }}
                 >
-                  {transaction.type}{" "}
-                  <Image
-                    src={getIconSrc(transaction.type)}
-                    height={10}
-                    width={10}
-                    alt="statusIcon"
-                  />
+                  <Box sx={{ display: "flex", gap: "4px" }}>
+                    <span>{transaction.type} </span>
+
+                    {transaction.type.toLowerCase() === "deposit" ? (
+                      <Image
+                        src={getIconSrc(transaction.type)}
+                        height={10}
+                        width={10}
+                        alt="statusIcon"
+                      />
+                    ) : (
+                      <Image
+                        src={getIconSrc(transaction.type)}
+                        height={10}
+                        width={10}
+                        alt="statusIcon"
+                      />
+                    )}
+                  </Box>
                 </TableCell>
                 <TableCell
                   sx={{
@@ -224,25 +244,43 @@ const TransactionsTable = ({
                     borderBottom: "none",
                   }}
                 >
-                  <Typography
-                    sx={{
-                      border: `1px solid ${getStatusColor(transaction.status)}`,
-                      padding: "2px 4px",
-                      color: getTextColor(transaction.status),
-                      borderRadius: "5px",
-                      textAlign: "center",
-                      fontFamily: "Montserrat",
-                      fontSize: "12px",
-                    }}
-                  >
-                    <span>{transaction.status}</span>
-                  </Typography>
+                  <Box sx={{ display: "flex", gap: "5px" }}>
+                    {transaction.status.toLowerCase() !== "completed" ? (
+                      <Typography
+                        sx={{
+                          border: `1px solid #fff`,
+                          padding: "2px 4px",
+                          color: "#fff",
+                          borderRadius: "5px",
+                          textAlign: "center",
+                          fontFamily: "Montserrat",
+                          fontSize: "12px",
+                        }}
+                      >
+                        <span>Update</span>
+                      </Typography>
+                    ) : null}
+
+                    <Typography
+                      sx={{
+                        border: `1px solid ${getStatusColor(
+                          transaction.status
+                        )}`,
+                        padding: "2px 4px",
+                        color: getTextColor(transaction.status),
+                        borderRadius: "5px",
+                        textAlign: "center",
+                        fontFamily: "Montserrat",
+                        fontSize: "12px",
+                      }}
+                    >
+                      <span>{transaction.status}</span>
+                    </Typography>
+                  </Box>
                 </TableCell>
               </TableRow>
-            )
-          )
-          )
-          }
+            ))
+          )}
         </TableBody>
       </Table>
     </TableContainer>

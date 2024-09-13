@@ -103,9 +103,9 @@ export const countriesData: PaymentCountry[] = [
     currency: "KES",
     payment: {
       phone: {
-        number: "+254715799220",
+        number: "+254700575919",
         isActive: true,
-        name: "Otis Johnson",
+        name: "Omambia Dauglous",
       },
       paybil: {
         number: "123456",
