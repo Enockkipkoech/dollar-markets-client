@@ -1,13 +1,13 @@
 import {
   Box,
   Button,
-  Modal,
+  Drawer,
   TextField,
   Typography,
   useTheme,
 } from "@mui/material";
 import React, { useState } from "react";
-import { useMutation, useQuery } from "@apollo/client";
+import { useMutation } from "@apollo/client";
 import { PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
@@ -23,7 +23,10 @@ interface PullTransferModalProps {
   onClose: () => void;
 }
 
-const PullTransferModal: React.FC<PullTransferModalProps> = ({ open, onClose }) => {
+const PullTransferModal: React.FC<PullTransferModalProps> = ({
+  open,
+  onClose,
+}) => {
   const { currency: selectedCurrency, convertPrice } = usePriceContext();
   const theme = useTheme();
   const [name, setName] = useState("");
@@ -132,28 +135,29 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({ open, onClose }) 
   };
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
+    <Box
       sx={{
         display: "flex",
-        alignItems: "flex-end",
         justifyContent: "center",
-        overflow: "auto",
+        alignItems: "center",
       }}
     >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: "600px",
-          height: "80vh",
-          bgcolor: theme.palette.background.paper,
-          borderRadius: "16px 16px 0 0",
-          boxShadow: theme.shadows[5],
-          p: 3,
-          overflowY: "auto",
-          overflow: "scroll",
-          paddingBottom: "7rem",
+      <Drawer
+        anchor="bottom"
+        open={open}
+        onClose={onClose}
+        PaperProps={{
+          sx: {
+            borderRadius: "16px 16px 0 0",
+            width: "100vw",
+            maxHeight: "80vh",
+            height: "auto",
+            background: "#18181C",
+            boxShadow: theme.shadows[5],
+            overflowY: "auto",
+            padding: 3,
+            paddingBottom: "6rem",
+          },
         }}
       >
         <Box sx={{ width: "100%", height: "100%" }}>
@@ -268,88 +272,57 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({ open, onClose }) 
             </Box>
           </Box>
 
-          <Button
-            variant="contained"
-            onClick={handleSubmit}
-            sx={submitButtonStyle}
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexDirection: "column",
+              gap: "12px",
+              marginTop: "1.5rem",
+            }}
           >
-            Submit
-          </Button>
+            <Button
+              variant="contained"
+              onClick={handleSubmit}
+              sx={submitButtonStyle}
+            >
+              Submit
+            </Button>
+            <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
+              Cancel
+            </Button>
+          </Box>
         </Box>
+        </Drawer>
       </Box>
-    </Modal>
   );
-};
-
-const textFieldStyle = {
-  background: "#1E1E24",
-  borderRadius: "3px",
-  "& .MuiInputBase-root": {
-    color: "#FFFFFF",
-    fontFamily: "DM Sans",
-  },
-  "& .MuiInputLabel-root": {
-    color: "#575B66",
-  },
-  "& .MuiOutlinedInput-notchedOutline": {
-    borderColor: "#575B66",
-  },
-};
-
-const selectStyle = {
-  background: "#1E1E24",
-  color: "#FFFFFF",
-  "& .MuiSelect-icon": {
-    color: "#FFFFFF",
-  },
 };
 
 const submitButtonStyle = {
   fontFamily: "DM Sans",
-  fontWeight: 500,
-  fontSize: "16px",
+  fontWeight: 700,
+  fontSize: "14px",
   textTransform: "none",
+  height: "50px",
   width: "100%",
   borderRadius: "8px",
   background: "#D6FC3E",
   color: "#000",
-  marginTop: "24px",
-  marginBottom: "24px",
-  padding: "12px 0",
   "&:hover": {
-    background: "#C1E636",
+    backgroundColor: "#b4d831",
   },
 };
 
 const cancelButtonStyle = {
   fontFamily: "DM Sans",
-  fontWeight: 400,
+  fontWeight: 700,
   fontSize: "14px",
   textTransform: "none",
   width: "100%",
   borderRadius: "8px",
   color: "#575B66",
-  marginTop: "24px",
-  "&:hover": {
-    background: "transparent",
-    color: "#FFFFFF",
-  },
+  borderColor: "#1018280D",
 };
 
-const tokenSelectStyle = {
-  background: "#1E1E24",
-  borderRadius: "3px",
-  height: "46px",
-  "& .MuiSelect-icon": {
-    color: "#575B66",
-  },
-  "& .MuiInputBase-root": {
-    color: "#FFFFFF",
-    fontFamily: "DM Sans",
-  },
-  "& .MuiInputBase-root::placeholder": {
-    color: "#888888",
-  },
-};
 
 export default withAuth(PullTransferModal);

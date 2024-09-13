@@ -4,23 +4,14 @@ import {
   TextField,
   Typography,
   useTheme,
-  MenuItem,
-  Select,
-  FormControl,
-  InputLabel,
   Modal,
+  Drawer,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import CloseIcon from "@mui/icons-material/Close";
-import { InnerDrawer } from "@/styles/common-styles";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
 import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
-import AuthRequireWrapper from "@/components/layouts/AuthRequireWrapper";
-import DefaultLayout from "@/components/layouts";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
@@ -31,7 +22,10 @@ interface ClaimTransferModalProps {
   onClose: () => void;
 }
 
-const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose })=> {
+const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
+  open,
+  onClose,
+}) => {
   const theme = useTheme();
   const [name, setName] = useState("");
   const [claimLink, setClaimLink] = useState(
@@ -43,8 +37,6 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose }
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [isDataReady, setIsDataReady] = useState(true);
   const [senderPhone, setSenderPhone] = useState("");
   const [senderInvoiceId, setSenderInvoiceId] = useState("");
@@ -81,7 +73,6 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose }
       params[key] = value;
     }
 
-    console.log("params", params);
     setSenderPhone(params["sender"]);
     setReceiverPhone(params["receiver"]);
     setSenderInvoiceId(params["senderInvoiceId"]);
@@ -227,30 +218,31 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose }
   };
 
   return (
-    <Modal
+    <Box
+    sx={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+    }}
+  >
+    <Drawer
+      anchor="bottom"
       open={open}
       onClose={onClose}
-      sx={{
-        display: "flex",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        overflow: "auto",
+      PaperProps={{
+        sx: {
+          borderRadius: "16px 16px 0 0",
+          width: "100vw",
+          maxHeight: "80vh",
+          height: "auto",
+          background: "#18181C",
+          boxShadow: theme.shadows[5],
+          overflowY: "auto",
+          padding: 3,
+          paddingBottom: "6rem",
+        },
       }}
     >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: "600px",
-          height: "80vh",
-          bgcolor: theme.palette.background.paper,
-          borderRadius: "16px 16px 0 0",
-          boxShadow: theme.shadows[5],
-          p: 3,
-          overflowY: "auto",
-          overflow: "scroll",
-          paddingBottom: "7rem",
-        }}
-      >
         <Box sx={{ width: "100%", height: "100%" }}>
           <Box
             sx={{
@@ -421,87 +413,57 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose }
             </Box>
           </Box>
 
-          <Button
-            variant="contained"
-            onClick={handleSubmit}
-            sx={submitButtonStyle}
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexDirection: "column",
+              gap: "12px",
+              marginTop: "1.5rem",
+            }}
           >
-            Claim
-          </Button>
+            <Button
+              variant="contained"
+              onClick={handleSubmit}
+              sx={submitButtonStyle}
+            >
+              Claim
+            </Button>
+            <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
+              Cancel
+            </Button>
+          </Box>
         </Box>
+        </Drawer>
       </Box>
-    </Modal>
   );
-};
-
-const textFieldStyle = {
-  background: "#1E1E24",
-  borderRadius: "3px",
-  "& .MuiInputBase-root": {
-    color: "#FFFFFF",
-    fontFamily: "DM Sans",
-  },
-  "& .MuiInputLabel-root": {
-    color: "#575B66",
-  },
-  "& .MuiOutlinedInput-notchedOutline": {
-    borderColor: "#575B66",
-  },
-};
-
-const selectStyle = {
-  background: "#1E1E24",
-  color: "#FFFFFF",
-  "& .MuiSelect-icon": {
-    color: "#FFFFFF",
-  },
 };
 
 const submitButtonStyle = {
   fontFamily: "DM Sans",
-  fontWeight: 500,
-  fontSize: "16px",
+  fontWeight: 700,
+  fontSize: "14px",
   textTransform: "none",
+  height: "50px",
   width: "100%",
   borderRadius: "8px",
   background: "#D6FC3E",
   color: "#000",
-  marginTop: "3rem",
-  padding: "12px 0",
   "&:hover": {
-    background: "#C1E636",
+    backgroundColor: "#b4d831",
   },
 };
 
 const cancelButtonStyle = {
   fontFamily: "DM Sans",
-  fontWeight: 400,
+  fontWeight: 700,
   fontSize: "14px",
   textTransform: "none",
   width: "100%",
   borderRadius: "8px",
   color: "#575B66",
-  marginTop: "24px",
-  "&:hover": {
-    background: "transparent",
-    color: "#FFFFFF",
-  },
-};
-
-const tokenSelectStyle = {
-  background: "#1E1E24",
-  borderRadius: "3px",
-  height: "46px",
-  "& .MuiSelect-icon": {
-    color: "#575B66",
-  },
-  "& .MuiInputBase-root": {
-    color: "#FFFFFF",
-    fontFamily: "DM Sans",
-  },
-  "& .MuiInputBase-root::placeholder": {
-    color: "#888888",
-  },
+  borderColor: "#1018280D",
 };
 
 export default withAuth(ClaimTransferModal);
+
