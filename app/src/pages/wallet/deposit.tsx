@@ -321,7 +321,7 @@ const Deposit = () => {
               onClick={() => setSelectCountryModal(true)}
             />
           </SelectItems>
-          <Box className="Sub_box" sx={{ marginTop: "75px !important" }}>
+          <Box className="Sub_box" sx={{ marginTop: "20px !important" }}>
             <label>Phone Number</label>
             <InputField sx={{ mb: "20px", outlineWidth: "0", border: "none" }}>
               <input
@@ -358,7 +358,7 @@ const Deposit = () => {
             </InputField>
           </Box>
 
-          <Box className="Sub_box" sx={{ marginTop: "50px !important" }}>
+          <Box className="Sub_box" sx={{ marginTop: "20px !important" }}>
             <FlexColumnItems>
               <FlexRowItems sx={{ justifyContent: "space-between" }}>
                 <FlexColumnItems>
@@ -381,7 +381,7 @@ const Deposit = () => {
                   <span>15:00</span>
                 </TimerBox>
               </FlexRowItems>
-              <label style={{ marginTop: "30px" }}>
+              <label style={{ marginTop: "20px" }}>
                 Your transaction will be processed in 15 Minutes
               </label>
             </FlexColumnItems>
