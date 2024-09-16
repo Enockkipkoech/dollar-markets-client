@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import {
   CancelBtn,
   ConfirmBtn,
-  countriesData,
   CountrySelectionModal,
   DepositWithdrawContainer,
   InputField,
@@ -15,6 +14,7 @@ import { Box } from "@mui/material";
 import { SelectItems } from "../instant-pay/sellCrypto";
 import toast from "react-hot-toast";
 import DepositWithdrawConfirmationModal from "@/components/modals/deposit-withdraw";
+import { countriesData, PaymentCountry } from "@/utils/ip-info";
 
 interface WithdrawFiatProps {
   onClose: () => void;
@@ -27,11 +27,9 @@ const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
   amount,
   setAmount,
 }) => {
-  const [selectedCountry, setSelectedCountry] = useState<{
-    name: string;
-    image: string;
-    CountryCode: string;
-  } | null>(countriesData[0]);
+  const [selectedCountry, setSelectedCountry] = useState<PaymentCountry | null>(
+    countriesData[0]
+  );
   const [selectCountryModal, setSelectCountryModal] = useState(false);
   const [confirmationModal, setConfirmationModal] = useState(false);
   const [orderData, setOrderData] = useState<any>({

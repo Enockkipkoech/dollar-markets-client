@@ -245,7 +245,8 @@ const TransactionsTable = ({
                   }}
                 >
                   <Box sx={{ display: "flex", gap: "5px" }}>
-                    {transaction.status.toLowerCase() !== "completed" ? (
+                    {transaction.status.toLowerCase() !== "completed" &&
+                    user?.userType?.toLowerCase() === "cashier" ? (
                       <Typography
                         sx={{
                           border: `1px solid #fff`,
