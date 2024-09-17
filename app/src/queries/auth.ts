@@ -78,6 +78,7 @@ export const UPDATE_USER_QUERY = gql`
       firstName
       lastName
       email
+      userType
       createdAt
       photo
       updatedAt
@@ -106,6 +107,7 @@ export const GET_CURRENT_USER_QUERY = gql`
       firstName
       lastName
       email
+      userType
       createdAt
       photo
       updatedAt
