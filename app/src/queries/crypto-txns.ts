@@ -25,4 +25,30 @@ export const CRYPTO_TRANSACTIONS_QUERY = gql`
       userId
     }
   }
-`
+`;
+
+export const CRYPTO_RECEIPT_QUERY = gql`
+  query CryptoTransaction($where: CryptoTransactionWhereUniqueInput!) {
+    cryptoTransaction(where: $where) {
+      from
+      id
+      to
+      userId
+      confirmations
+      blockNumber
+      createdAt
+      fee
+      hash
+      methodId
+      status
+      timeStamp
+      tokenAddress
+      tokenSymbol
+      transactionIndex
+      txreceipt_status
+      type
+      updatedAt
+      value
+    }
+  }
+`;
