@@ -31,10 +31,11 @@ const CryptoTxns = () => {
 
   const transactions = data?.cryptoTransactions || [];
 
-  // const handleTransactionClick = (id: string) => {
-  //   router.push(`wallet/transactionReceipt/${id}`);
-  // };
+  const handleTransactionClick = (hash: string) => {
+    router.push(`wallet/transactionReceipt/${hash}`);
+  };
 
+  console.log("transactions", transactions);
 
   return (
     <Box
@@ -59,7 +60,7 @@ const CryptoTxns = () => {
               borderRadius: "10px",
               alignItems: "center",
             }}
-            // onClick={() => handleTransactionClick(transaction.id)}
+            onClick={() => handleTransactionClick(transaction.hash)}
           >
             <Box sx={{ display: "flex", gap: "10px" }}>
               <Box
