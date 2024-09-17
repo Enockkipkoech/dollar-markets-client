@@ -226,7 +226,9 @@ export const USER_REQUEST_ON_FIAT_WALLET = gql`
 `;
 
 export const CASHEIR_MARK_AS_COMPLETED = gql`
-  mutation AdminMarkFiatWalletRequestAsCompleted($data: WalletLoadWhereInput!) {
+  mutation AdminMarkFiatWalletRequestAsCompleted(
+    $data: CompleteWalletLoadWhereInput!
+  ) {
     adminMarkFiatWalletRequestAsCompleted(data: $data) {
       id
       invoiceNumber
