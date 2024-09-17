@@ -52,8 +52,8 @@ const PhoneSection = () => {
               </span>
             </PhoneTitle>{" "}
             <PhoneTitle2>
-              The power to create wealth is in your hands. Make, grow & securely
-              store assets, while trading currencies enables instant, efficient
+              The power to create wealth is in your hands. Make, grow & Securely
+              store assets while trading currencies instantly with efficient
               transactions.
             </PhoneTitle2>
           </PhoneGrid>
@@ -84,7 +84,6 @@ const PhoneSection = () => {
 
               {/* <img src="dollar.svg" alt="iphones" /> */}
               <Image src="/dollar.svg" alt="dollars" width={301} height={356} />
-
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -112,8 +111,12 @@ const PhoneSection = () => {
               <br />
 
               {/* <img src="/graphic.svg" alt="iphones" /> */}
-              <Image src="/graphic.svg" alt="graphic" width={301} height={332} />
-
+              <Image
+                src="/graphic.svg"
+                alt="graphic"
+                width={301}
+                height={332}
+              />
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -141,7 +144,6 @@ const PhoneSection = () => {
 
               {/* <img src="/swap2.svg" alt="iphones" /> */}
               <Image src="/swap2.svg" alt="swap" width={243} height={324} />
-
             </PhoneCardWrapper>
           </PhoneCard>
           <br />
@@ -160,14 +162,16 @@ const PhoneSection = () => {
                   />
                   <h1>Trade</h1>
                 </Box>
-                <p>Don&apos;t just trade, copy trade! Profit from the pros.</p>
+                <p>
+                  Go beyond solo trading and profit from the pros Don&apos;t
+                  just trade, copy trade with the Experts!
+                </p>
               </PhoneGrid2>
               <br />
               <br />
 
               {/* <img src="/trade.svg" alt="iphones" /> */}
               <Image src="/trade.svg" alt="trade" width={243} height={339} />
-
             </PhoneCardWrapper>
           </PhoneCard>
         </PhoneWrapper>
