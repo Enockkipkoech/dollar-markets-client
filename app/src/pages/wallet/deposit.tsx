@@ -275,7 +275,7 @@ const Deposit = () => {
         });
         setConfirmationModal(true);
 
-        console.log("Order Data: ", orderData);
+        console.log("Order Data: ", data);
 
         router.push({
           pathname: `/wallet/${data.id}`,

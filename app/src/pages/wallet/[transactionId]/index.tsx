@@ -160,6 +160,8 @@ const Confirm = () => {
 
   const transactionId = router.query.transactionId as string;
 
+  console.log("transactionId", transactionId);
+
   const initialMinutes = 15;
 
   const [timeLeft, setTimeLeft] = useState(initialMinutes * 60);
@@ -218,7 +220,7 @@ const Confirm = () => {
     },
   });
 
-  console.log(transaction);
+  console.log("Transaction :::: ", transaction);
 
   const {
     data: currencyRates,

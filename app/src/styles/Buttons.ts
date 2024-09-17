@@ -11,6 +11,7 @@ export const BlueButton = styled(Button)(({ theme }) => ({
   textTransform: "capitalize",
   fontSize: "14px",
   fontWeight: "600",
+  cursor: "pointer",
   height: "45px",
   ":hover": {
     backgroundColor: theme.palette.secondary.main,

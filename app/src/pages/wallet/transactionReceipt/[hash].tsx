@@ -2,28 +2,28 @@ import React from "react";
 import { useRouter } from "next/router";
 import { useQuery } from "@apollo/client";
 import { Box, Typography } from "@mui/material";
-import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
+import { CRYPTO_RECEIPT_QUERY } from "@/queries/crypto-txns";
 import DefaultLayout from "@/components/layouts";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
+const truncateAddress = (address: string) => {
+  return `${address.slice(0, 5)}...${address.slice(-5)}`;
+};
+
 const TxnsDetails = () => {
   const router = useRouter();
-  const { id } = router.query;
+  const { hash } = router.query;
 
-  console.log("id", id);
-
-  const { data, loading, error } = useQuery(CRYPTO_TRANSACTIONS_QUERY, {
+  const { data, loading, error } = useQuery(CRYPTO_RECEIPT_QUERY, {
     variables: {
-      where: { id: id },
+      where: { hash: hash },
     },
   });
-
-  console.log("dataBYiD", data);
 
   if (loading) return <Typography>Loading transaction details...</Typography>;
   if (error) return <Typography>Error loading transaction details.</Typography>;
 
-  const transaction = data?.cryptoTransactions[0];
+  const transaction = data?.cryptoTransaction;
 
   if (!transaction) return <Typography>Transaction not found.</Typography>;
 
@@ -119,11 +119,11 @@ const TxnsDetails = () => {
               fontWeight: 500,
               fontSize: "12px",
               color:
-                transaction.status === "completed"
+                transaction.status === "Completed"
                   ? "#00FF00"
-                  : transaction.status === "pending"
+                  : transaction.status === "Pending"
                   ? "#FFFF00"
-                  : transaction.status === "cancelled"
+                  : transaction.status === "Cancelled"
                   ? "#FF0000"
                   : "#FFFFFF",
             }}
@@ -151,7 +151,7 @@ const TxnsDetails = () => {
               fontSize: "12px",
             }}
           >
-            {`${transaction.from.slice(0, 5)}...${transaction.from.slice(-5)}`}
+            {truncateAddress(`${transaction.from}`)}
           </Typography>
         </Box>
 
@@ -174,7 +174,7 @@ const TxnsDetails = () => {
               fontSize: "12px",
             }}
           >
-            {`${transaction.to.slice(0, 5)}...${transaction.to.slice(-5)}`}
+            {truncateAddress(`${transaction.to}`)}
           </Typography>
         </Box>
       </Box>
@@ -208,7 +208,7 @@ const TxnsDetails = () => {
               fontSize: "12px",
             }}
           >
-            {`${transaction.gas}`}
+            {`${transaction.fee}`}
           </Typography>
         </Box>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
@@ -220,7 +220,7 @@ const TxnsDetails = () => {
               fontFamily: "DM Sans",
             }}
           >
-            Ref NO.
+            Transaction ID
           </Typography>
           <Typography
             sx={{
@@ -230,7 +230,7 @@ const TxnsDetails = () => {
               fontSize: "12px",
             }}
           >
-            {`${transaction.id.slice(0, 5)}...${transaction.id.slice(-5)}`}
+            {truncateAddress(`${transaction.id}`)}
           </Typography>
         </Box>
       </Box>
