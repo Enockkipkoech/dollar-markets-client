@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useRef } from "react";
 import {
   FooterContainer,
   FooterGrid,
@@ -13,6 +13,23 @@ import Link from "next/link";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 
 const Footer = forwardRef((props, ref) => {
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  // DON'T DELETE THIS CODE
+  // useEffect(() => {
+  //   const playAudio = async () => {
+  //     try {
+  //       if (audioRef.current) {
+  //         await audioRef.current.play();
+  //       }
+  //     } catch (error) {
+  //       console.error("Autoplay blocked or failed:", error);
+  //     }
+  //   };
+
+  //   playAudio();
+  // }, []);
+
   const scrollToTop = () => {
     document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -135,6 +152,12 @@ const Footer = forwardRef((props, ref) => {
           <ArrowUpwardIcon sx={{ color: "#D6FC3E", height: "20px" }} />
         </IconButton>
       </Box>
+
+      {/* Background Music */}
+      <audio ref={audioRef} loop>
+        <source src="/perfect-beauty.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
 
       <FooterGrid2>
         <h1>© 2024 Dollar App</h1>

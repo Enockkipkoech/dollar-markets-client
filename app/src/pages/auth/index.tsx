@@ -47,10 +47,13 @@ function AuthUser() {
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
 
+  console.log("authUserError: ", authUser);
+
   const [
     authVerifyOtp,
     { loading: authVerifyOtpLoading, error: authVerifyError },
   ] = useMutation(AUTH_VERIFY_QUERY);
+
 
   const handleChange = async (index: number, newValue: string) => {
     const newValueArray = [...OtpValue.split("")];
