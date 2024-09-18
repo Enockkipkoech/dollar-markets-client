@@ -9,6 +9,7 @@ interface PaymentPhone {
 
 interface PaymentPaybill {
   number: string;
+  name?: string;
   accountNumber: string;
   isActive: boolean;
 }
@@ -108,9 +109,10 @@ export const countriesData: PaymentCountry[] = [
         name: "Omambia Dauglous",
       },
       paybil: {
-        number: "123456",
-        accountNumber: "#Your Name",
-        isActive: false,
+        number: "542542",
+        accountNumber: "254400",
+        name: "NGENI IO LTD",
+        isActive: true,
       },
     },
   },

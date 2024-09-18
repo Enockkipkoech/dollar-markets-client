@@ -253,6 +253,11 @@ const Deposit = () => {
       if (amount.trim() === "" || Number(amount) === 0) {
         toast.error("Please enter amount to withdraw");
       }
+
+      if (!selectedCountry) {
+        toast.error("Please select a country above");
+        return;
+      }
       try {
         const response = await userRequestOnFiatWallet({
           variables: {
@@ -260,7 +265,7 @@ const Deposit = () => {
               amount: (
                 Number(amount) * Number(currencyRate ? currencyRate : 1)
               ).toString(),
-              phone: phone,
+              phone: selectedCountry.payment.phone.number,
               requestAction: "withdraw",
             },
           },
