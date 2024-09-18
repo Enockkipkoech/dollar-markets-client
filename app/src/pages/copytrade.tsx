@@ -17,7 +17,7 @@ const index = () => {
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            height: "100vh"
+            height: "100vh",
           }}
         >
           <Typography
@@ -47,9 +47,8 @@ const index = () => {
             </span>{" "}
           </Typography>
           <Typography sx={{ fontFamily: "DM Sans" }}>
-            Copying enables users to track highly successful traders and emulate
-            their trades with the goal of making profits from similar
-            transactions
+            Watch the experts, copy their trading strategies and turn their wins
+            into your profits.
           </Typography>
           <Box
             sx={{
@@ -70,7 +69,7 @@ const index = () => {
                 maxWidth: "190px",
               }}
             >
-             Copy winning trades and multiply your profits effortlessly
+              Copy winning trades and multiply your profits effortlessly
             </Typography>
             <Box>
               <Image src="/trade.svg" height={80} width={80} alt="" />

@@ -20,7 +20,8 @@ const HeaderContent = () => {
           Trading
         </HeaderContentTitle>
         <HeaderContentSubtitle>
-          Maximize your earning with expert moves
+          Go beyond solo trading and profit from the pros. Don't just trade,
+          copy trade with the Experts!
         </HeaderContentSubtitle>
         <HeaderContentNumbers>
           <Box
