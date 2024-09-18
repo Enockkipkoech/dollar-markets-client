@@ -100,7 +100,7 @@ const PhoneSection = () => {
                 </Box>
                 <p>
                   Discover money-making opportunities. Learn from experts and
-                  access to guides on how to earn Dollars.
+                  get access to guides on how to earn Dollars.
                 </p>
               </PhoneGrid2>
               <br />
@@ -159,7 +159,7 @@ const PhoneSection = () => {
                   <h1>Trade</h1>
                 </Box>
                 <p>
-                  Go beyond solo trading and profit from the pros Don&apos;t
+                  Go beyond solo trading and profit from the pros. Don&apos;t
                   just trade, copy trade with the Experts!
                 </p>
               </PhoneGrid2>
