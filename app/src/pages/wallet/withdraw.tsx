@@ -24,6 +24,8 @@ import { countriesData, CountryInfo, PaymentCountry } from "@/utils/ip-info";
 import { formattedNumber } from "@/utils";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { USER_REQUEST_ON_FIAT_WALLET } from "@/queries/payment";
+import { useAuth } from "@/context/AuthProvider";
+import { useWallet } from "@/context/WalletContext";
 
 // Helper component for the selected country display
 export const SelectedCountry = ({
@@ -149,11 +151,16 @@ const Deposit = () => {
   const [phone, setPhone] = useState("+254712345789");
   const [amount, setAmount] = useState("100");
   const [countryCode, setCountryCode] = useState("KE");
+
+  const [balance, setBalance] = useState(0);
   const [currentCountry, setCurrentCountry] = useState<PaymentCountry | null>(
     null
   );
 
   let currencyRate = 0;
+
+  const { user } = useAuth();
+  const { wallet } = useWallet();
 
   useEffect(() => {
     //get country info
@@ -174,8 +181,12 @@ const Deposit = () => {
     if (currentC) {
       setSelectedCountry(currentC);
     }
+
+    if (wallet) {
+      setBalance(wallet.balance / Number(currencyRate ? currencyRate : 1));
+    }
     //get current country
-  }, [countrInfo, countryCode, setCountryCode]);
+  }, [countrInfo, countryCode, setCountryCode, wallet]);
 
   const {
     data: currencyRates,
@@ -242,6 +253,11 @@ const Deposit = () => {
       if (amount.trim() === "" || Number(amount) === 0) {
         toast.error("Please enter amount to withdraw");
       }
+
+      if (!selectedCountry) {
+        toast.error("Please select a country above");
+        return;
+      }
       try {
         const response = await userRequestOnFiatWallet({
           variables: {
@@ -249,7 +265,7 @@ const Deposit = () => {
               amount: (
                 Number(amount) * Number(currencyRate ? currencyRate : 1)
               ).toString(),
-              phone: phone,
+              phone: selectedCountry.payment.phone.number,
               requestAction: "withdraw",
             },
           },
@@ -328,7 +344,7 @@ const Deposit = () => {
               <input
                 placeholder={selectedCountry?.CountryCode || ""}
                 type="phone"
-                value={selectedCountry?.payment?.phone?.number}
+                value={user?.phone ? user.phone : ""}
                 //disable editing
                 disabled
               />
@@ -338,13 +354,17 @@ const Deposit = () => {
             </InputField>
 
             <div style={{ marginBottom: "20px", outlineWidth: "0" }}>
-              <label>Name: </label>
-              <label>{selectedCountry?.payment?.phone?.name}</label>
+              <label>Mobile Money Name: </label>
+              <label>
+                {user?.firstName && user?.lastName
+                  ? `${user?.firstName} ${user?.lastName}`
+                  : ""}
+              </label>
             </div>
 
             <FlexRowItems sx={{ justifyContent: "space-between" }}>
               <label>Amount (USD)</label>
-              <label>Bal: USD{` ${formattedNumber(100000)}`}</label>
+              <label>Bal: USD{` ${formattedNumber(balance)}`}</label>
             </FlexRowItems>
             <InputField sx={{ outlineWidth: "0" }}>
               <input
@@ -371,7 +391,9 @@ const Deposit = () => {
                     {formattedNumber(
                       Number(amount) * Number(currencyRate ? currencyRate : 1)
                     )}{" "}
-                    USDT
+                    {selectedCountry
+                      ? selectedCountry?.currency?.toLocaleUpperCase()
+                      : "KES"}
                   </label>
                 </FlexColumnItems>
                 <TimerBox>

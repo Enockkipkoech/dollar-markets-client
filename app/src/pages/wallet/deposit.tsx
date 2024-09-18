@@ -340,6 +340,31 @@ const Deposit = () => {
               <label>{selectedCountry?.payment?.phone?.name}</label>
             </div>
 
+            {selectedCountry?.payment?.paybil?.isActive && (
+              <>
+                <label>Pay Bill</label>
+                <InputField
+                  sx={{ mb: "20px", outlineWidth: "0", border: "none" }}
+                >
+                  <input
+                    placeholder={selectedCountry?.CountryCode || ""}
+                    type="phone"
+                    value={selectedCountry?.payment.paybil.accountNumber}
+                    //disable editing
+                    disabled
+                  />
+                  <IconButton>
+                    <ContentCopyIcon onClick={handleCopy} />
+                  </IconButton>
+                </InputField>
+
+                <div style={{ marginBottom: "20px", outlineWidth: "0" }}>
+                  <label>Name: </label>
+                  <label>{selectedCountry?.payment?.phone?.name}</label>
+                </div>
+              </>
+            )}
+
             <label>
               Amount (
               {selectedCountry
