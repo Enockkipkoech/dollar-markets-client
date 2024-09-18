@@ -10,7 +10,7 @@ import {
   PhoneGrid2,
   PhoneTitle,
   PhoneTitle2,
-  PhoneWrapper
+  PhoneWrapper,
 } from "./styles";
 import { useRouter } from "next/router";
 
@@ -45,17 +45,13 @@ const PhoneSection = () => {
         <PhoneWrapper>
           <PhoneGrid>
             <PhoneTitle>
-              Earn, Trade & Grow
+              {/* Earn, Trade & Grow */}
               <br />
               <span>
-                Your <h1>Dollars</h1>
+              <h1>Dollars In, Dollars Out.</h1>
               </span>
             </PhoneTitle>{" "}
-            <PhoneTitle2>
-              The power to create wealth is in your hands. Make, grow & Securely
-              store assets while trading currencies instantly with efficient
-              transactions.
-            </PhoneTitle2>
+            <PhoneTitle2>Earn, grow and trade dollars.</PhoneTitle2>
           </PhoneGrid>
           <br />
           {/* <br /> */}
@@ -182,7 +178,7 @@ const PhoneSection = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            marginTop: "50px"
+            marginTop: "50px",
           }}
         >
           <StartButton
@@ -217,7 +213,7 @@ const StartButton = styled(Button)({
   cursor: "pointer",
   // hover
   "&:hover": {
-    background: "#D6FC3E"
+    background: "#D6FC3E",
     // color: "#fff",
-  }
+  },
 });
