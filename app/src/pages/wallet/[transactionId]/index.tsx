@@ -242,6 +242,7 @@ const Confirm = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       refetchCurrencyRates();
+      refetchTransaction();
     }, 1000 * 60 * 60);
 
     return () => clearInterval(interval);
