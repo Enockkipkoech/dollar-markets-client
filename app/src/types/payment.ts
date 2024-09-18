@@ -30,3 +30,24 @@ export interface Transaction {
   };
   user: User;
 }
+
+export interface FiatWallet {
+  id: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    phoneVerified: boolean;
+  };
+  userId: string;
+  fiat: {
+    id: string;
+    symbol: string;
+    name: string;
+  };
+  fiatId: string;
+  balance: number;
+  createdAt: string;
+  updatedAt: string;
+}

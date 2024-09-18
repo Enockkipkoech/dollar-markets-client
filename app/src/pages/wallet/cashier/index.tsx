@@ -174,6 +174,12 @@ const Deposit = () => {
     variables: {
       take: 10,
       skip: 0,
+      orderBy: {
+        createdAt: "desc",
+      },
+      where: {
+        status: "Pending",
+      },
     },
   });
 
@@ -308,6 +314,7 @@ const Deposit = () => {
               transactions={transactions?.fiatTransactions || []}
               rate={currencyRates?.currencyRate?.data?.value}
               symbol={"USD"}
+              refetch={refetchTransactions}
             />
           </Box>
         </DepositWithdrawContainer>
