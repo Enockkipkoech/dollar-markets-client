@@ -16,7 +16,9 @@ interface OrderCreatedProps {
   orderData: OrderDataProps;
 }
 
-const CopyIcon: React.FC<{ handleCopy: () => void }> = ({ handleCopy }) => (
+export const CopyIcon: React.FC<{ handleCopy: () => void }> = ({
+  handleCopy,
+}) => (
   <div onClick={handleCopy}>
     <svg
       width="9"

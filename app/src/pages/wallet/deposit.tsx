@@ -1,7 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DefaultLayout from "@/components/layouts";
 import withAuth from "@/wraps/withAuth";
-import { Box, ClickAwayListener, IconButton, styled } from "@mui/material";
+import {
+  Box,
+  ClickAwayListener,
+  IconButton,
+  styled,
+  Typography,
+} from "@mui/material";
 import { SelectItems } from "../instant-pay/sellCrypto";
 import { CheckBoxesContainer } from "@/styles/instant-styles";
 import { BlueButton } from "@/styles/Buttons";
@@ -11,20 +17,20 @@ import { useRouter } from "next/router";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import toast from "react-hot-toast";
 import DepositWithdrawConfirmationModal from "@/components/modals/deposit-withdraw";
-
-export const countriesData = [
-  { name: "Kenya", image: "/kenya.png", code: "KE", CountryCode: "+254" },
-  { name: "Rwanda", image: "/rwanda.png", code: "RW", CountryCode: "+250" },
-  { name: "Uganda", image: "/uganda.png", code: "UG", CountryCode: "+256" },
-  { name: "Tanzania", image: "/tanzania.png", code: "TZ", CountryCode: "+255" },
-];
+import { useMutation, useQuery } from "@apollo/client";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { toOneDecimalPlaceWithoutRounding } from "@/utils/common";
+import { countriesData, CountryInfo, PaymentCountry } from "@/utils/ip-info";
+import { formattedNumber } from "@/utils";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { USER_REQUEST_ON_FIAT_WALLET } from "@/queries/payment";
 
 // Helper component for the selected country display
 export const SelectedCountry = ({
   selectedCountry,
   onClick,
 }: {
-  selectedCountry: { name: string; image: string } | null;
+  selectedCountry: PaymentCountry | null;
   onClick: () => void;
 }) => (
   <Box className="select_box">
@@ -90,11 +96,7 @@ export const CountrySelectionModal = ({
             <CheckBoxesContainer
               key={index}
               onClick={() => {
-                setSelectedCountry({
-                  name: country.name,
-                  image: country.image,
-                  CountryCode: country.CountryCode,
-                });
+                setSelectedCountry(country);
                 onClose();
               }}
             >
@@ -128,13 +130,13 @@ export const CountrySelectionModal = ({
 const Deposit = () => {
   const router = useRouter();
   //local state
-  const [selectedCountry, setSelectedCountry] = useState<{
-    name: string;
-    image: string;
-    CountryCode: string;
-  } | null>(countriesData[0]);
+  const [selectedCountry, setSelectedCountry] = useState<PaymentCountry | null>(
+    null
+  );
   const [selectCountryModal, setSelectCountryModal] = useState(false);
   const [confirmationModal, setConfirmationModal] = useState(false);
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
+
   const [orderData, setOrderData] = useState<any>({
     advertiserPhoneNumber: "",
     orderId: "",
@@ -145,7 +147,66 @@ const Deposit = () => {
     quantity: "",
   });
   const [phone, setPhone] = useState("+254712345789");
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState("100");
+  const [countryCode, setCountryCode] = useState("KE");
+  const [currentCountry, setCurrentCountry] = useState<PaymentCountry | null>(
+    null
+  );
+
+  let currencyRate = 0;
+
+  useEffect(() => {
+    //get country info
+    countrInfo?.country?.code
+      ? setCountryCode(countrInfo?.country?.code)
+      : "KE";
+
+    const currentC =
+      countriesData.find(
+        (country) =>
+          country.code.toLocaleLowerCase() === countryCode.toLocaleLowerCase()
+      ) ||
+      countriesData.find(
+        (country) =>
+          country.code.toLocaleLowerCase() === "KE".toLocaleLowerCase()
+      );
+
+    if (currentC) {
+      setSelectedCountry(currentC);
+    }
+    //get current country
+  }, [countrInfo, countryCode, setCountryCode]);
+
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: selectedCountry
+          ? selectedCountry?.currency?.toLocaleUpperCase()
+          : "KES",
+        value: "1",
+      },
+    },
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      refetchCurrencyRates();
+    }, 1000 * 60 * 60);
+
+    return () => clearInterval(interval);
+  }, [refetchCurrencyRates]);
+
+  if (currencyRates && currencyRates.currencyRate) {
+    currencyRate = toOneDecimalPlaceWithoutRounding(
+      currencyRates.currencyRate.data.value
+    );
+  }
 
   //handleCopy
   const handleCopy = () => {
@@ -155,8 +216,16 @@ const Deposit = () => {
     }
   };
 
+  const [
+    userRequestOnFiatWallet,
+    {
+      loading: userRequestOnFiatWalletLoading,
+      error: userRequestOnFiatWalletError,
+    },
+  ] = useMutation(USER_REQUEST_ON_FIAT_WALLET);
+
   //handleConfirmOrder
-  const handleConfirmOrder = () => {
+  const handleConfirmOrder = async () => {
     try {
       if (phone.trim() === "") {
         toast.error("Please enter phone number");
@@ -173,20 +242,53 @@ const Deposit = () => {
       if (amount.trim() === "" || Number(amount) === 0) {
         toast.error("Please enter amount to withdraw");
       }
+      try {
+        const response = await userRequestOnFiatWallet({
+          variables: {
+            data: {
+              amount: amount,
+              phone: phone,
+              requestAction: "deposit",
+            },
+          },
+        });
+        console.log("Response: ", response);
 
-      //TODO: Implement order creation
-      setOrderData({
-        advertiserPhoneNumber: phone,
-        orderId: "123456",
-        advertiser: "John Doe",
-        advertiserIsActive: true,
-        orderAmount: "200",
-        unitPrice: "1",
-        quantity: "200",
-      });
+        const data = response?.data?.userRequestOnFiatWallet;
+
+        const user = data?.user?.firstName;
+
+        setOrderData({
+          advertiserPhoneNumber: data?.phone!,
+          orderId: data.invoiceNumber,
+          advertiser: user
+            ? data.user?.firstName + " " + data.user?.lastName
+            : data.user?.phone,
+          advertiserIsActive: true,
+          orderAmount: `${formattedNumber(
+            Number(data.amount) / Number(currencyRate ? currencyRate : 1)
+          )}`,
+          unitPrice: currencyRate ? currencyRate : 1,
+          quantity: `${formattedNumber(
+            Number(data.amount) / Number(currencyRate ? currencyRate : 1)
+          )}`,
+        });
+        setConfirmationModal(true);
+
+        console.log("Order Data: ", data);
+
+        router.push({
+          pathname: `/wallet/${data.id}`,
+        });
+        toast.success("Successfully place order  to load your dollar wallet");
+      } catch (error) {
+        toast.error(
+          userRequestOnFiatWalletError?.message ||
+            "Error requesting to load wallet"
+        );
+      }
 
       //open confirmation modal
-      setConfirmationModal(true);
     } catch (error) {
       console.log(error);
     }
@@ -196,19 +298,35 @@ const Deposit = () => {
     <DefaultLayout>
       {!confirmationModal && (
         <DepositWithdrawContainer>
+          <Box
+            sx={{
+              m: "6px",
+              display: "flex",
+              justifyContent: "space-between",
+            }}
+          >
+            <ArrowBackIcon
+              sx={{
+                color: "#D6FC3E",
+                cursor: "pointer",
+              }}
+              onClick={() => router.back()}
+            />
+            <Typography>Load Wallet</Typography>
+          </Box>
           <SelectItems sx={{ ".select_box": { padding: "8px" } }}>
             <SelectedCountry
               selectedCountry={selectedCountry}
               onClick={() => setSelectCountryModal(true)}
             />
           </SelectItems>
-          <Box className="Sub_box" sx={{ marginTop: "75px !important" }}>
+          <Box className="Sub_box" sx={{ marginTop: "20px !important" }}>
             <label>Phone Number</label>
-            <InputField sx={{ mb: "20px" }}>
+            <InputField sx={{ mb: "20px", outlineWidth: "0", border: "none" }}>
               <input
                 placeholder={selectedCountry?.CountryCode || ""}
                 type="phone"
-                value={phone}
+                value={selectedCountry?.payment?.phone?.number}
                 //disable editing
                 disabled
               />
@@ -216,8 +334,20 @@ const Deposit = () => {
                 <ContentCopyIcon onClick={handleCopy} />
               </IconButton>
             </InputField>
-            <label>Amount</label>
-            <InputField>
+
+            <div style={{ marginBottom: "20px", outlineWidth: "0" }}>
+              <label>Name: </label>
+              <label>{selectedCountry?.payment?.phone?.name}</label>
+            </div>
+
+            <label>
+              Amount (
+              {selectedCountry
+                ? selectedCountry?.currency?.toLocaleUpperCase()
+                : "KES"}
+              )
+            </label>
+            <InputField sx={{ outlineWidth: "0" }}>
               <input
                 type="number"
                 placeholder="Enter Amount"
@@ -227,19 +357,32 @@ const Deposit = () => {
             </InputField>
           </Box>
 
-          <Box className="Sub_box" sx={{ marginTop: "50px !important" }}>
+          <Box className="Sub_box" sx={{ marginTop: "20px !important" }}>
             <FlexColumnItems>
               <FlexRowItems sx={{ justifyContent: "space-between" }}>
                 <FlexColumnItems>
-                  <label>1USD : 129.34 KES</label>
-                  <label>You'll receive: 200 USDT</label>
+                  <label>
+                    1 USD = {formattedNumber(Number(currencyRate))}{" "}
+                    {selectedCountry
+                      ? selectedCountry?.currency?.toLocaleUpperCase()
+                      : "KES"}
+                  </label>
+                  <label>
+                    You'll receive:{" "}
+                    {formattedNumber(
+                      Number(amount) / Number(currencyRate ? currencyRate : 1)
+                    )}{" "}
+                    USDT
+                  </label>
                 </FlexColumnItems>
                 <TimerBox>
                   <AccessTimeIcon />
-                  <span>00:00</span>
+                  <span>15:00</span>
                 </TimerBox>
               </FlexRowItems>
-              <label style={{ marginTop: "30px" }}>Buyer pays in 15 Min</label>
+              <label style={{ marginTop: "20px" }}>
+                Your transaction will be processed in 15 Minutes
+              </label>
             </FlexColumnItems>
           </Box>
 
@@ -251,7 +394,7 @@ const Deposit = () => {
           >
             Proceed
           </ConfirmBtn>
-          <CancelBtn onClick={() => router.back()}>Cancel</CancelBtn>
+          {/* <CancelBtn onClick={() => router.back()}>Cancel</CancelBtn> */}
         </DepositWithdrawContainer>
       )}
 
@@ -259,12 +402,6 @@ const Deposit = () => {
         <CountrySelectionModal
           onClose={() => setSelectCountryModal(false)}
           setSelectedCountry={setSelectedCountry}
-        />
-      )}
-      {confirmationModal && (
-        <DepositWithdrawConfirmationModal
-          onClose={() => setConfirmationModal(false)}
-          orderData={orderData}
         />
       )}
     </DefaultLayout>

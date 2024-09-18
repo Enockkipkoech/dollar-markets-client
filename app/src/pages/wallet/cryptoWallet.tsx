@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Box, Grid, Typography, useTheme } from "@mui/material";
+import { Box, Grid, Tab, Tabs, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
@@ -18,6 +18,8 @@ import withAuth from "@/wraps/withAuth";
 import toast from "react-hot-toast";
 import { usePriceContext } from "@/context/PriceContext";
 import SendCrytpoModal from "@/components/modals/SendCrytpoModal";
+import AssetsData from "./assets";
+import CryptoTxns from "./cryptoTxns";
 
 interface ExploreProps {
   title: string;
@@ -229,7 +231,6 @@ const CryptoWallet = () => {
         toast.error("Please Enter a valid withdrawal  to address");
         return;
       }
-
       console.log("Sending tokens ......");
 
       const { data } = await sendTokens({
@@ -251,6 +252,12 @@ const CryptoWallet = () => {
       toast.error("Error sending tokens");
     }
     setLoading(false);
+  };
+
+  const [activeTab, setActiveTab] = useState(0);
+
+  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+    setActiveTab(newValue);
   };
 
   return (
@@ -293,7 +300,7 @@ const CryptoWallet = () => {
                   background: theme.palette.cardBg.main,
                   height: "80px",
                   borderRadius: "5px",
-                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)", // Adjust the box shadow
+                  boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
                   width: "100%",
                   margin: "auto",
                   gap: "5px",
@@ -329,142 +336,40 @@ const CryptoWallet = () => {
             width: "100%",
           }}
         >
-          <Typography>Assets</Typography>
-          {tokens.map((item: any, index: number) => {
-            return (
-              <Box
-                key={index}
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  background: theme.palette.cardBg.main,
-                  padding: "13px",
-                  borderRadius: "10px",
-                  alignItems: "center",
-                }}
-              >
-                <Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: "10px",
-                    }}
-                  >
-                    <Image
-                      src={`/currency/${item.symbol}.svg`}
-                      width={45}
-                      height={44}
-                      alt="Graph"
-                    />
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontFamily: "DM Sans",
-                          fontSize: "14px",
-                          color: "#FFFFFF",
-                          fontWeight: "400",
-                        }}
-                      >
-                        {item.symbol}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontFamily: "DM Sans",
-                          fontSize: "10px",
-                          color: "#575B66",
-                          fontWeight: "400",
-                        }}
-                      >
-                        {formattedNumber(convertPrice(item.info.price))}&nbsp;{" "}
-                        {item.info.percent_change_24h > 0 ? (
-                          <span
-                            style={{
-                              fontFamily: "DM Sans",
-                              fontSize: "10px",
-                              color: "#40BF6A",
-                              fontWeight: "400",
-                            }}
-                          >
-                            &nbsp;(
-                            {formattedNumber(item.info.percent_change_24h)}%)
-                          </span>
-                        ) : (
-                          <span
-                            style={{
-                              fontFamily: "DM Sans",
-                              fontSize: "10px",
-                              color: "#FC424A",
-                              fontWeight: "400",
-                            }}
-                          >
-                            &nbsp;(
-                            {formattedNumber(item.info.percent_change_24h)}%)
-                          </span>
-                        )}
-                      </Typography>
-                    </Box>
-                  </Box>
-                </Box>
-                {/* Requested to be removed since we cant track the trend for price graph */}
+          <Box sx={{ display: "flex", gap: "20px" }}>
+            <Typography
+              onClick={() => setActiveTab(0)}
+              sx={{
+                cursor: "pointer",
+                color: activeTab === 0 ? "#ffffff" : "#575B66",
+                fontWeight: activeTab === 0 ? "500" : "400",
+                fontFamily: "DM Sans",
+                fontSize: "14px",
+              }}
+            >
+              Assets
+            </Typography>
+            <Typography
+              onClick={() => setActiveTab(1)}
+              sx={{
+                cursor: "pointer",
+                color: activeTab === 1 ? "#ffffff" : "#575B66",
+                fontWeight: activeTab === 1 ? "500" : "400",
+                fontFamily: "DM Sans",
+                fontSize: "14px",
+              }}
+            >
+              Transactions
+            </Typography>
+          </Box>
 
-                {/* {item.info.percent_change_24h > 0 ? (
-                  <Image
-                    src="/graph.svg"
-                    width={84}
-                    height={35}
-                    alt="Up Trend Graph"
-                  />
-                ) : (
-                  <Image
-                    src="/downtrend.svg"
-                    width={84}
-                    height={35}
-                    alt="Down Trend Graph"
-                  />
-                )} */}
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "5px",
-                    alignItems: "right",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontSize: "16px",
-                      color: "#ffff",
-                      fontWeight: "400",
-                      textAlign: "right",
-                    }}
-                  >
-                    {formattedNumber(item.balance)} {selectedCurrency || "USD"}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: "DM Sans",
-                      fontSize: "12px",
-                      color: "#575B66",
-                      fontWeight: "400",
-                      textAlign: "right",
-                    }}
-                  >
-                    {formattedNumber(item.amountInUsd)}{" "}
-                    {selectedCurrency || "USD"}
-                  </Typography>
-                </Box>
-              </Box>
-            );
-          })}
+          <Box sx={{ marginTop: "20px" }}>
+            {/* Conditionally render Assets or Transactions */}
+            {activeTab === 0 && (
+              <AssetsData tokens={tokens} selectedCurrency={selectedCurrency} />
+            )}
+            {activeTab === 1 && <CryptoTxns />}
+          </Box>
         </Box>
       </Box>
       {SentModalOpen && (

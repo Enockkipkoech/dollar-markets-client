@@ -5,6 +5,7 @@ interface CurrencySelectProps {
   id: string;
   selectedCurrencyItem: any;
   setSelectedCurrencyItem: any;
+  styles?: any;
 }
 
 const CurrencySelect: React.FC<CurrencySelectProps> = ({
@@ -12,13 +13,14 @@ const CurrencySelect: React.FC<CurrencySelectProps> = ({
   id,
   selectedCurrencyItem,
   setSelectedCurrencyItem,
+  styles,
 }) => {
   const handleChange = (event) => {
     setSelectedCurrencyItem(event.target.value);
   };
 
   return (
-    <SelectItems id={id} value={selectedCurrencyItem} onChange={handleChange}>
+    <SelectItems id={id} value={selectedCurrencyItem} onChange={handleChange} style={styles}>
       {selectData.map((option, index) => (
         <MenuItem key={option.index} value={option.code}>
           <img

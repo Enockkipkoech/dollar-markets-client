@@ -5,6 +5,7 @@ export interface User {
   emailVerified: boolean;
   firstName: string;
   lastName: string;
+  userType: string;
   email: string;
   createdAt: string;
   photo: string;

@@ -1,4 +1,4 @@
-import { Box, Grid, Typography, useTheme } from "@mui/material";
+import { Box, Grid, styled, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
@@ -18,6 +18,36 @@ import { usePriceContext } from "@/context/PriceContext";
 import PushTransferModal from "./push";
 import PullTransferModal from "./pull";
 import ClaimTransferModal from "./claim";
+import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import { fontFamily, width } from "@mui/system";
+import CurrencyComponent from "./currencyRates";
+
+const SupportedCountriesData = [
+  {
+    name: "Kenya",
+    image: "/kenya.png",
+  },
+  {
+    name: "Uganda",
+    image: "/uganda.png",
+  },
+  {
+    name: "Nigeria",
+    image: "/nigeria.png",
+  },
+  {
+    name: "Tanzania",
+    image: "/tanzania.png",
+  },
+  {
+    name: "Rwanda",
+    image: "/rwanda.png",
+  },
+  {
+    name: "Ghana",
+    image: "/ghana.png",
+  },
+];
 
 interface ExploreProps {
   title: string;
@@ -65,21 +95,6 @@ const Transfer = () => {
     },
   });
 
-  const Menu: ExploreProps[] = [
-    {
-      title: "Push",
-      icon: Send,
-    },
-    {
-      title: "Pull",
-      icon: Deposit,
-    },
-    {
-      title: "Claim",
-      icon: Claim,
-    },
-  ];
-
   const handleOpenModal = (title: string) => {
     if (title === "Push") {
       setIsPushModalOpen(true);
@@ -94,17 +109,39 @@ const Transfer = () => {
   const handleClosePullModal = () => setIsPullModalOpen(false);
   const handleCloseClaimModal = () => setIsClaimModalOpen(false);
 
+  const Menu = [
+    {
+      title: "Push",
+      icon: "/explorer/send.svg",
+      link: "",
+    },
+    {
+      title: "Pull",
+      icon: "/explorer/withdraw.svg",
+      link: "/wallet/deposit",
+    },
+    {
+      title: "Claim",
+      icon: "/explorer/deposit.svg",
+      link: "",
+    },
+    {
+      title: "Transactions",
+      icon: "/explorer/history.svg",
+      link: "/wallet",
+    },
+  ];
+
   return (
     <>
       <DefaultLayout pageTitle="Transfer" noPadding>
         <Box
           sx={{
             background: theme.palette.background.default,
-            p: "2%",
+            padding: "20px",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
-            height: "100vh", 
             overflow: "hidden",
             transition: "filter 0.3s ease",
             filter:
@@ -120,52 +157,46 @@ const Transfer = () => {
               flexDirection: "column",
               gap: "1rem",
               paddingTop: "2rem",
-              paddingLeft: "4px",
+              // paddingLeft: "4px",
             }}
           >
             <Typography
               sx={{
                 fontFamily: "DM Sans",
                 fontWeight: 700,
-                fontSize: "28px",
-                lineHeight: "36.46px",
+                fontSize: "32px",
+                lineHeight: "48px",
               }}
             >
-              Transfer Money,
-              <br /> <span style={{ color: "#D6FC3E" }}>
-                Anywhere
-              </span> Anytime{" "}
+              Transfer {""}
+              <span style={{ color: "#D6FC3E" }}>Money</span> to <br /> Anyone,
+              Anywhere
+              <br />
+              Anytime
             </Typography>
             <Typography
               sx={{
                 fontFamily: "DM Sans",
                 fontWeight: 400,
-                fontSize: "14px",
+                fontSize: "16px",
+                lineHeight: "28px",
+                mt: "20px",
+                mb: "20px",
               }}
             >
-              "Send, receive, and withdraw money across borders seamlessly with
-              just a click!"
+              Send, Receive and Withdraw money across borders seamlessly and
+              securely the way you want. The smart way to pay and get paid
             </Typography>
           </Box>
-          <Grid
-            container
-            spacing={2}
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: "1rem",
-            }}
-          >
+
+          <FlexRowItems sx={{ mt: "10px" }}>
             {Menu.map((item, index) => (
-              <Grid
-                item
-                xs={5}
+              <Box
                 key={index}
                 sx={{
                   display: "flex",
-                  justifyContent: "center",
-                  gap: "18px",
+                  justifyContent: "space-between",
+                  width: "100%",
                 }}
                 onClick={() => {
                   if (item.title === "Push") {
@@ -184,10 +215,10 @@ const Transfer = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     background: theme.palette.cardBg.main,
-                    height: "107px",
-                    borderRadius: "10px",
-                    boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
-                    width: "100%",
+                    borderRadius: "8px",
+                    padding: "10px",
+                    width: "78.75px",
+                    height: "72px",
                     margin: "auto",
                     gap: "5px",
                     cursor: "pointer",
@@ -210,11 +241,87 @@ const Transfer = () => {
                     {item.title}
                   </Box>
                 </Box>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </FlexRowItems>
 
-          <Box
+          <FlexRowItems
+            sx={{
+              background: "#1C1C21",
+              borderRadius: "8px",
+              width: "100%",
+              height: "166px",
+              alignItems: "center",
+              marginTop: "35px",
+              justifyContent: "space-between",
+              padding: "20px",
+              p: {
+                fontFamily: "DM Sans",
+                fontSize: "18px",
+                fontWeight: 700,
+                color: "#fff",
+              },
+            }}
+          >
+            <p>
+              Seamless,
+              <br />
+              Secure
+              <br />
+              Transfer
+            </p>
+            <Image src="/seamless.png" height={70} width={178} alt="" />
+          </FlexRowItems>
+
+          <ComponentWithImage>
+            <header>
+              Requesting &<br /> Accepting &nbsp;<span>Payments</span>&nbsp;
+              <br />
+              Shouldn’t Be Hard
+            </header>
+            <img src="/requestingAccepting.png" alt="requestingAccepting" />
+          </ComponentWithImage>
+
+          <ComponentWithImage>
+            <header>
+              Currency &nbsp;<span>Rates</span>&nbsp; at the Palm of your Hands
+            </header>
+            <p>Access live rates of the currencies you care about</p>
+            <CurrencyComponent />
+          </ComponentWithImage>
+
+          <ComponentWithImage>
+            <header>
+              Global &nbsp;<span>Money Transfer</span>
+            </header>
+            <p>
+              Request, send, receive money from anywhere in the world, However
+              you want.
+            </p>
+            <img src="/map.png" alt="requestingAccepting" />
+          </ComponentWithImage>
+          <ComponentWithImage>
+            <header>
+              Supported &nbsp;<span>Countries</span>
+            </header>
+            <p>
+              You can now send and receive money in 6 African countries. More
+              coming soon
+            </p>
+            <FlexColumnItems>
+              {SupportedCountriesData.map((country, index) => (
+                <CountryListBox key={index}>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <img src={country.image} alt={country.name} />
+                    <span className="name">{country.name}</span>
+                  </Box>
+                  <span className="arrow">{">"}</span>
+                </CountryListBox>
+              ))}
+            </FlexColumnItems>
+          </ComponentWithImage>
+
+          {/* <Box
             sx={{
               display: "flex",
               flexDirection: "column",
@@ -240,7 +347,8 @@ const Transfer = () => {
                 transactions={transactions?.fiatTransactions || []}
               />
             </Box>
-          </Box>
+          </Box> */}
+
           <PushTransferModal
             open={isPushModalOpen}
             onClose={handleClosePushModal}
@@ -260,3 +368,65 @@ const Transfer = () => {
 };
 
 export default Transfer;
+
+const ComponentWithImage = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  // alignItems: "center",
+
+  header: {
+    fontFamily: "DM Sans",
+    fontSize: "32px",
+    fontWeight: 700,
+    color: "#fff",
+    lineHeight: "48px",
+    marginTop: "30px",
+  },
+  p: {
+    fontFamily: "DM Sans",
+    fontSize: "16px",
+    fontWeight: 400,
+    color: "#fff",
+    marginTop: "10px",
+  },
+  img: {
+    width: "100%",
+    height: "auto",
+    marginTop: "20px",
+  },
+  span: {
+    color: "#D8FB49",
+  },
+}));
+
+const CountryListBox = styled(Box)(() => ({
+  display: "flex",
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  padding: "10px",
+  background: "#1C1C21",
+  borderRadius: "8px",
+  marginTop: "18px",
+
+  img: {
+    width: "40px !important",
+    height: "40px !important",
+    borderRadius: "50%",
+    margin: "0 !important",
+  },
+
+  ".name": {
+    display: "flex",
+    fontFamily: "Montserrat",
+    fontSize: "14px",
+    fontWeight: 400,
+    color: "#fff",
+    marginLeft: "10px",
+  },
+
+  ".arrow": {
+    color: "#575B66",
+  },
+}));

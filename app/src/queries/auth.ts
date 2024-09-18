@@ -46,6 +46,7 @@ export const AUTH_VERIFY_QUERY = gql`
         emailVerified
         emailVerified
         firstName
+        userType
         lastName
         email
         createdAt
@@ -77,6 +78,7 @@ export const UPDATE_USER_QUERY = gql`
       firstName
       lastName
       email
+      userType
       createdAt
       photo
       updatedAt
@@ -105,6 +107,7 @@ export const GET_CURRENT_USER_QUERY = gql`
       firstName
       lastName
       email
+      userType
       createdAt
       photo
       updatedAt

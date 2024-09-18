@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import {
   CancelBtn,
   ConfirmBtn,
-  countriesData,
   CountrySelectionModal,
   DepositWithdrawContainer,
   InputField,
@@ -15,33 +14,22 @@ import { Box } from "@mui/material";
 import { SelectItems } from "../instant-pay/sellCrypto";
 import toast from "react-hot-toast";
 import DepositWithdrawConfirmationModal from "@/components/modals/deposit-withdraw";
+import { countriesData, PaymentCountry } from "@/utils/ip-info";
 
 interface WithdrawFiatProps {
-  isOpen: boolean;
   onClose: () => void;
-  onSubmit: () => void;
-  modalTitle: string;
   amount: string;
   setAmount: React.Dispatch<React.SetStateAction<string>>;
-  ButtonTitle: string;
-  cancelText: string;
 }
 
 const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
-  isOpen,
   onClose,
-  onSubmit,
-  modalTitle,
   amount,
   setAmount,
-  ButtonTitle,
-  cancelText,
 }) => {
-  const [selectedCountry, setSelectedCountry] = useState<{
-    name: string;
-    image: string;
-    CountryCode: string;
-  } | null>(countriesData[0]);
+  const [selectedCountry, setSelectedCountry] = useState<PaymentCountry | null>(
+    countriesData[0]
+  );
   const [selectCountryModal, setSelectCountryModal] = useState(false);
   const [confirmationModal, setConfirmationModal] = useState(false);
   const [orderData, setOrderData] = useState<any>({
@@ -92,8 +80,6 @@ const WithdrawFiat: React.FC<WithdrawFiatProps> = ({
       console.log(error);
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <DefaultLayout>
