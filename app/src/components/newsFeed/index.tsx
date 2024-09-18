@@ -34,7 +34,6 @@ import { CardImg } from "@/styles/guides/guides-styles";
 import { CategoryTitle } from "@/styles/workOnline/trendingNews-styles";
 import GiftCard from "../growMoney/giftCardComponent";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import Countries from "../Countries";
 interface NewsProps {
   category: string;
   text: string;
@@ -486,7 +485,6 @@ const NewsFeed = () => {
           </Link>
         ))} */}
 
-        <Countries/>
       </NewsWrapper>
     </NewsContainer>
   );

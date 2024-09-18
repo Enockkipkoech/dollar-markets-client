@@ -313,9 +313,9 @@ const TableContent: React.FC<TableContentProps> = ({
   useEffect(() => {
     const interval = setInterval(() => {
       setIsSubscribed(findActivePlan()?.isActive === true);
-    }, 1000);
+    }, 2000);
     return () => clearInterval(interval);
-  }, [currentUserData?.currentUser?.Subscription, findActivePlan()]);
+  }, [currentUserData?.currentUser?.Subscription, findActivePlan(),refetchCurrentUser]);
 
   const filteredData = data?.rateProviders;
 
@@ -464,7 +464,7 @@ const TableContent: React.FC<TableContentProps> = ({
                   <TableCell component="th" scope="row">
                     {/* make the graphs to be shown when the monthly change is positive
                      and shown different when the monthly change is negative */}
-                    {row.rates[0] && row.rates[0].monthlyChange > 0 ? (
+                    {row.rates[0] && row.rates[0].monthlyChange > -1 ? (
                       <Image
                         src="/traders/graphs.svg"
                         alt="icon"
