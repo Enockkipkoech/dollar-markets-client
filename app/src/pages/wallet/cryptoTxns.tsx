@@ -7,6 +7,7 @@ import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import Image from "next/image";
 import ReceiveIcon from "../../../public/receiveIcon.svg";
 import SendIcon from "../../../public/sendIcon.svg";
+import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 
 const CryptoTxns = () => {
   const router = useRouter();
@@ -26,16 +27,11 @@ const CryptoTxns = () => {
     skip: !userId,
   });
 
-  if (loading) return <Typography>Loading transactions...</Typography>;
-  if (error) return <Typography>Error loading transactions.</Typography>;
-
   const transactions = data?.cryptoTransactions || [];
 
   const handleTransactionClick = (hash: string) => {
     router.push(`wallet/transactionReceipt/${hash}`);
   };
-
-  console.log("transactions", transactions);
 
   return (
     <Box
@@ -48,7 +44,15 @@ const CryptoTxns = () => {
         borderRadius: "8px",
       }}
     >
-      {transactions.length > 0 ? (
+      {loading ? (
+        <Box sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}>
+          <SkeletonLoader numberOfSkeletons={4} variant={"table"} />
+        </Box>
+      ) : error ? (
+        <Box sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}>
+          <Typography color="error">Error loading transactions.</Typography>
+        </Box>
+      ) : transactions.length > 0 ? (
         transactions.map((transaction: any, index: number) => (
           <Box
             key={transaction.id || index}
@@ -59,6 +63,12 @@ const CryptoTxns = () => {
               padding: "13px",
               borderRadius: "10px",
               alignItems: "center",
+              cursor: "pointer",
+              transition: "transform 0.3s ease, box-shadow 0.3s ease",
+              "&:hover": {
+                transform: "scale(1.05)",
+                boxShadow: "0 4px 20px rgba(0, 0, 0, 0.2)",
+              },
             }}
             onClick={() => handleTransactionClick(transaction.hash)}
           >
@@ -146,10 +156,10 @@ const CryptoTxns = () => {
                     transaction.status === "Completed"
                       ? "#00FF00"
                       : transaction.status === "Pending"
-                      ? "#FFFF00"
-                      : transaction.status === "Cancelled"
-                      ? "#FF0000"
-                      : "#FFFFFF",
+                        ? "#FFFF00"
+                        : transaction.status === "Cancelled"
+                          ? "#FF0000"
+                          : "#FFFFFF",
                   fontWeight: "400",
                   textAlign: "right",
                 }}
