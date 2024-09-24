@@ -240,6 +240,16 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
           overflowY: "auto",
           padding: 3,
           paddingBottom: "6rem",
+          "@media (min-width: 600px)": {
+            width: "396px",
+            left: "40%",
+            transform: "translateX(-50%)",
+          },
+          "@media (max-width: 599px)": {
+            width: "100vw",
+            left: "0",
+            transform: "none",
+          },
         },
       }}
     >

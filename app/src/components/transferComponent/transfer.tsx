@@ -1,4 +1,4 @@
-import { Box, Grid, styled, Typography, useTheme } from "@mui/material";
+import { Box, Button, Grid, styled, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
@@ -21,6 +21,27 @@ import ClaimTransferModal from "./claim";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { fontFamily, width } from "@mui/system";
 import CurrencyComponent from "./currencyRates";
+
+const TButton = styled(Button)({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "#D6FC3E",
+  // not capitalaizing texts
+  textTransform: "none",
+  width: "315px",
+  height: "50px",
+  borderRadius: "8px",
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  color: "#131316",
+  cursor: "pointer",
+  // hover
+  "&:hover": {
+    background: "#D6FC3E",
+  },
+});
 
 const SupportedCountriesData = [
   {
@@ -189,7 +210,7 @@ const Transfer = () => {
             </Typography>
           </Box>
 
-          <FlexRowItems sx={{ mt: "10px" }}>
+          {/* <FlexRowItems sx={{ mt: "10px" }}>
             {Menu.map((item, index) => (
               <Box
                 key={index}
@@ -243,7 +264,8 @@ const Transfer = () => {
                 </Box>
               </Box>
             ))}
-          </FlexRowItems>
+          </FlexRowItems> */}
+          <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton>
 
           <FlexRowItems
             sx={{
