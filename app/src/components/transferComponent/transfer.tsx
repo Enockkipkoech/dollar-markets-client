@@ -371,7 +371,7 @@ const Transfer = () => {
             </Box>
           </Box> */}
 
-          <PushTransferModal
+          {/* <PushTransferModal
             open={isPushModalOpen}
             onClose={handleClosePushModal}
           />
@@ -382,7 +382,7 @@ const Transfer = () => {
           <ClaimTransferModal
             open={isClaimModalOpen}
             onClose={handleCloseClaimModal}
-          />
+          /> */}
         </Box>
       </DefaultLayout>
     </>

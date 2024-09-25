@@ -20,9 +20,6 @@ import PullTransferModal from "./pull";
 import ClaimTransferModal from "./claim";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 
-
-
-
 interface ExploreProps {
   title: string;
   icon: StaticImageData;
@@ -39,7 +36,9 @@ const Transfer2 = () => {
   const [amount, setAmount] = useState("");
   const [tokens, setTokens] = useState<any>([]);
   const router = useRouter();
-  const [response, setResponse] = useState<{
+
+  //claim data
+  const [claimData, setClaimData] = useState<{
     email?: string;
     link: string;
     message: string;
@@ -109,7 +108,6 @@ const Transfer2 = () => {
   return (
     <>
       <DefaultLayout pageTitle="Transfer" noPadding>
-        
         <Box
           sx={{
             background: theme.palette.background.default,
@@ -168,7 +166,15 @@ const Transfer2 = () => {
             </Typography> */}
           </Box>
 
-          <FlexRowItems sx={{ mt: "20px", alignItems: "center", justifyContent: "center", display: "flex",gap: "5px" }}>
+          <FlexRowItems
+            sx={{
+              mt: "20px",
+              alignItems: "center",
+              justifyContent: "center",
+              display: "flex",
+              gap: "5px",
+            }}
+          >
             {Menu.map((item, index) => (
               <Box
                 key={index}
@@ -255,6 +261,9 @@ const Transfer2 = () => {
           <PushTransferModal
             open={isPushModalOpen}
             onClose={handleClosePushModal}
+            setIsPushModalOpen={setIsPushModalOpen}
+            setIsClaimModalOpen={setIsClaimModalOpen}
+            setClaimData={setClaimData}
           />
           <PullTransferModal
             open={isPullModalOpen}
@@ -263,6 +272,7 @@ const Transfer2 = () => {
           <ClaimTransferModal
             open={isClaimModalOpen}
             onClose={handleCloseClaimModal}
+            claimData={claimData}
           />
         </Box>
       </DefaultLayout>
@@ -271,4 +281,3 @@ const Transfer2 = () => {
 };
 
 export default Transfer2;
-
