@@ -56,6 +56,17 @@ const Transfer2 = () => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
+
+   // Check query params for isClaimModal
+   useEffect(() => {
+    const queryParams = new URLSearchParams(window.location.search);
+    const isClaimModal = queryParams.get("isClaimModal");
+
+    if (isClaimModal === "true") {
+      setIsClaimModalOpen(true); // Open the Claim modal if the parameter is true
+    }
+  }, [router]);
+
   const {
     loading: transactionsLoading,
     error: transactionsError,
