@@ -261,9 +261,6 @@ const Transfer2 = () => {
           <PushTransferModal
             open={isPushModalOpen}
             onClose={handleClosePushModal}
-            setIsPushModalOpen={setIsPushModalOpen}
-            setIsClaimModalOpen={setIsClaimModalOpen}
-            setClaimData={setClaimData}
           />
           <PullTransferModal
             open={isPullModalOpen}
@@ -272,7 +269,6 @@ const Transfer2 = () => {
           <ClaimTransferModal
             open={isClaimModalOpen}
             onClose={handleCloseClaimModal}
-            claimData={claimData}
           />
         </Box>
       </DefaultLayout>
