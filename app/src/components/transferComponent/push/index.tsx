@@ -20,19 +20,9 @@ interface ModalProps {
 interface PushModalProps extends ModalProps {
   open: boolean;
   onClose: () => void;
-  //onSubmit set claim modal to open
-  setIsClaimModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setIsPushModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setClaimData: React.Dispatch<React.SetStateAction<any>>;
 }
 
-const PushTransferModal: React.FC<PushModalProps> = ({
-  open,
-  onClose,
-  setIsPushModalOpen,
-  setIsClaimModalOpen,
-  setClaimData,
-}) => {
+const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const { currency: selectedCurrency } = usePriceContext();
   const theme = useTheme();
   const [name, setName] = useState("");
@@ -72,27 +62,13 @@ const PushTransferModal: React.FC<PushModalProps> = ({
 
       if (data?.payPush) {
         toast.success("Payment link generated successfully");
-        // const query = new URLSearchParams({
-        //   email: data.payPush.email,
-        //   link: data.payPush.link,
-        //   message: data.payPush.message,
-        //   token: data.payPush.token,
-        // });
-        // console.log("query", query);
-
-        setClaimData({
+        const query = new URLSearchParams({
           email: data.payPush.email,
           link: data.payPush.link,
           message: data.payPush.message,
           token: data.payPush.token,
         });
-        //close push modal and open claim modal
-        setIsPushModalOpen(false);
-        setIsPushModalOpen;
-
-        setIsClaimModalOpen(true);
-
-        // router.push(`/transfer/push/details?${query}`);
+        router.push(`/transfer/push/details?${query}`);
       }
     } catch (error) {
       console.error("Error:", error);
@@ -189,7 +165,6 @@ const PushTransferModal: React.FC<PushModalProps> = ({
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        border: "1px solid blue",
       }}
     >
       <Drawer

@@ -20,18 +20,11 @@ import PhoneNumber from "@/components/phoneNumber";
 interface ClaimTransferModalProps {
   open: boolean;
   onClose: () => void;
-  claimData: {
-    email?: string;
-    link: string;
-    message: string;
-    token?: string;
-  };
 }
 
 const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   open,
   onClose,
-  claimData,
 }) => {
   const theme = useTheme();
   const [name, setName] = useState("");
@@ -69,8 +62,6 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     setReceiverInvoiceId(query.get("receiverInvoiceId")!);
     setToken(query.get("token")!);
   };
-
-  console.log("Claim Link", claimData);
 
   const getQueryParams = (url: string) => {
     const params = {};
@@ -214,13 +205,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
   const handlePaste = async () => {
     try {
-      // const text = await navigator.clipboard.readText();
-
-      if (!claimData.link) {
-        toast.error("No link found");
-        return;
-      }
-      const text = claimData.link;
+      const text = await navigator.clipboard.readText();
       setName(text);
       getQueryParams(text);
     } catch (error) {
@@ -234,40 +219,40 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
   return (
     <Box
-      sx={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
+    sx={{
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+    }}
+  >
+    <Drawer
+      anchor="bottom"
+      open={open}
+      onClose={onClose}
+      PaperProps={{
+        sx: {
+          borderRadius: "16px 16px 0 0",
+          width: "100vw",
+          maxHeight: "80vh",
+          height: "auto",
+          background: "#18181C",
+          boxShadow: theme.shadows[5],
+          overflowY: "auto",
+          padding: 3,
+          paddingBottom: "6rem",
+          "@media (min-width: 600px)": {
+            width: "396px",
+            left: "40%",
+            transform: "translateX(-50%)",
+          },
+          "@media (max-width: 599px)": {
+            width: "100vw",
+            left: "0",
+            transform: "none",
+          },
+        },
       }}
     >
-      <Drawer
-        anchor="bottom"
-        open={open}
-        onClose={onClose}
-        PaperProps={{
-          sx: {
-            borderRadius: "16px 16px 0 0",
-            width: "100vw",
-            maxHeight: "80vh",
-            height: "auto",
-            background: "#18181C",
-            boxShadow: theme.shadows[5],
-            overflowY: "auto",
-            padding: 3,
-            paddingBottom: "6rem",
-            "@media (min-width: 600px)": {
-              width: "396px",
-              left: "40%",
-              transform: "translateX(-50%)",
-            },
-            "@media (max-width: 599px)": {
-              width: "100vw",
-              left: "0",
-              transform: "none",
-            },
-          },
-        }}
-      >
         <Box sx={{ width: "100%", height: "100%" }}>
           <Box
             sx={{
@@ -459,8 +444,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             </Button>
           </Box>
         </Box>
-      </Drawer>
-    </Box>
+        </Drawer>
+      </Box>
   );
 };
 
