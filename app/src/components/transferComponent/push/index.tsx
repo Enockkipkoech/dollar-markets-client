@@ -45,16 +45,16 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
-    useEffect(() => {
-      // Check if `isClaimModal` is present in the query parameters
-      const queryParams = new URLSearchParams(window.location.search);
-      const isClaimModal = queryParams.get("isClaimModal");
+    // useEffect(() => {
+    //   // Check if `isClaimModal` is present in the query parameters
+    //   const queryParams = new URLSearchParams(window.location.search);
+    //   const isClaimModal = queryParams.get("isClaimModal");
   
-      if (isClaimModal === "true") {
-        // If isClaimModal is true, open the modal
-        onClose();
-      }
-    }, []);
+    //   if (isClaimModal === "true") {
+    //     // If isClaimModal is true, open the modal
+    //     onClose();
+    //   }
+    // }, []);
 
   const handlePush = async (opts: {
     amount: string;
@@ -79,9 +79,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
           link: data.payPush.link,
           message: data.payPush.message,
           token: data.payPush.token,
-          isClaimModal: "true", // Append this to ensure the modal opens when the link is followed
+          // isClaimModal: "true", // Append this to ensure the modal opens when the link is followed
         });
-        router.push(`/transfer2/push/details?${query}`);
+        // router.push(`/transfer2/push/details?${query}`);
       }
     } catch (error) {
       console.error("Error:", error);
