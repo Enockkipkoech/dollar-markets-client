@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import DefaultLayout from "../layouts";
 import { Box, styled } from "@mui/material";
 import { useRouter } from "next/router";
 
 const TikTokPlayer: React.FC = () => {
   const [shuffledVideoIds, setShuffledVideoIds] = useState([]);
-
+  const [visibleVideos, setVisibleVideos] = useState<string[]>([]);
+  const videoRefs = useRef<(HTMLIFrameElement | null)[]>([]);
   const router = useRouter();
 
   const videoIds = [
@@ -60,6 +61,9 @@ const TikTokPlayer: React.FC = () => {
   useEffect(() => {
     setShuffledVideoIds(shuffleArray([...videoIds]));
   }, []);
+
+
+  
 
   const handleClick = () => {
     router.push("/Earn/home");
