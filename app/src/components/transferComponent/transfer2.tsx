@@ -56,9 +56,8 @@ const Transfer2 = () => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
-
-   // Check query params for isClaimModal
-   useEffect(() => {
+  // Check query params for isClaimModal
+  useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const isClaimModal = queryParams.get("isClaimModal");
     console.log(isClaimModal);
@@ -98,11 +97,14 @@ const Transfer2 = () => {
     {
       title: "Push",
       icon: "/explorer/send.svg",
+      text2: "(send)",
       link: "",
     },
     {
       title: "Pull",
       icon: "/explorer/withdraw.svg",
+      text2: "(Receive)",
+
       link: "/wallet/deposit",
     },
     {
@@ -194,6 +196,7 @@ const Transfer2 = () => {
                   display: "flex",
                   justifyContent: "space-between",
                   width: "100%",
+                  // border: "1px solid red",
                 }}
                 onClick={() => {
                   if (item.title === "Push") {
@@ -233,9 +236,13 @@ const Transfer2 = () => {
                       fontFamily: "DM Sans, Montserrat",
                       fontWeight: "400",
                       fontSize: "12px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap:0,
                     }}
                   >
                     {item.title}
+                    <span>{item.text2}</span>
                   </Box>
                 </Box>
               </Box>
