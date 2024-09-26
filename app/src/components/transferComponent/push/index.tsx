@@ -219,10 +219,10 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
             {/* Name Field */}
             <Box>
               <FormTextInput
-                label="Name"
+                label="Enter Receiver's Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Enter your name"
+                placeholder="Enter name"
                 error={error.name}
                 sx={{}}
               />
