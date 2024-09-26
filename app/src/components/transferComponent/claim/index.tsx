@@ -220,6 +220,12 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     setSelectedToken(token);
   };
 
+  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
+
+  const handleMethodChange = (method: string) => {
+    setSelectedMethod(method);
+  };
+
   return (
     <Box
     sx={{
@@ -421,6 +427,15 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                       sx={{}}
                     />
                   </Box>
+                  <Box>
+              <MethodInput
+                method={selectedMethod}
+                methods={methods}
+                onMethodChange={handleMethodChange}
+                error={error.method}
+                sx={{}}
+              />
+            </Box>
                 </Box>
               )}
             </Box>
