@@ -794,6 +794,91 @@ const FeedData = {
       owner:
         "https://www.theeastafrican.co.ke/resource/blob/1368528/6a8841bcd9d2131a600bad69b7db123d/citizen-data.jpg"
     }
+  ],
+  Uganda: [
+    {
+      photo:
+        "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ4ak-gZNkG1i5teAUdgwAp7KrpVjhXtZd2B4POn3oNvrWxnvCl",
+      title:
+        "Govt turns to domestic financiers to close gaps created by reduced external borrowing",
+      link: "https://www.monitor.co.ug/uganda/business/finance/govt-turns-to-domestic-financiers-to-close-gaps-created-by-reduced-external-borrowing--4767482",
+      owner:
+        "https://www.nationmedia.com/wp-content/uploads/2017/02/Daily-Monitor.png"
+    },
+    {
+      photo:
+        "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRgezCBQUEjH_3bqK_PMdHVmIsprGVDAC1FKo2wjhBPjpHqdRE7",
+      title:
+        "Digital marks will be key in fighting supply of fake products – UNBS",
+      link: "https://www.monitor.co.ug/uganda/business/markets/digital-marks-will-be-key-in-fighting-supply-of-fake-products-unbs--4765804",
+      owner:
+        "https://www.nationmedia.com/wp-content/uploads/2017/02/Daily-Monitor.png"
+    },
+    {
+      photo:
+        "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRjISQH2aJfryOyjIsS_XPOAO4-H5kfvKpczKHahKJcRFrVTcyo",
+      title: "Govt’s rising need for cash excites securities investors",
+      link: "https://www.monitor.co.ug/uganda/business/markets/govt-s-rising-need-for-cash-excites-securities-investors-4764424",
+      owner:
+        "https://www.nationmedia.com/wp-content/uploads/2017/02/Daily-Monitor.png"
+    },
+    {
+      photo:
+        "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/IMG-20240917-WA0063.jpg?w=1008&ssl=1",
+      title: "Flex Money Group enters Ugandan market",
+      link: "https://www.pmldaily.com/business/2024/09/flex-money-group-enters-ugandan-market.html",
+      owner:
+        "https://www.pmldaily.com/wp-content/uploads/2020/07/pmldaily-big-2.png"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/zh5k9kpTURBXy80ODljZGYwNTI4ZWYxZjUxYmYyM2RiNjI4YWFjMGY4MC5qcGeSlQMAzEfNAujNAaOTBc0DFs0Brt4AAqEwBqExAA",
+      title:
+        "Joe Wavamuno Kayima, son of Ugandan billionaire, dies in Thailand",
+      link: "https://www.pulse.ug/news/local/gordon-wavamunos-son-dies-in-bathroom-accident/4t0jjy4",
+      owner: "https://radp.ocdn.eu/logo/UG-WHITE.svg"
+    },
+    {
+      photo:
+        "https://dims.apnews.com/dims4/default/dd431b7/2147483647/strip/true/crop/5064x3376+0+0/resize/1440x960!/format/webp/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F45%2Fae%2F375dc197e7ca133db8b6aacaeb51%2F7114036e66914b62871d96def0fde7cc",
+      title:
+        "Accelerating Domestic Investment can lessen Uganda’s Investment Deficit",
+      link: "https://apnews.com/article/uganda-oil-pipeline-abuses-china-8205be8e2ad8364d7aabcb6efab9fc5c",
+      owner:
+        "https://assets.apnews.com/fa/ba/9258a7114f5ba5c7202aaa1bdd66/aplogo.svg"
+    },
+    {
+      photo:
+        "https://images.livemint.com/img/2018/12/28/600x338/Companies_-_News_1545993790355.jpg",
+      title: "IMF’s $1 Billion Program Expires, Denying Uganda Final Payout",
+      link: "https://www.livemint.com/companies/news/imfs-1-billion-program-expires-denying-uganda-final-payout-11725555769389.html",
+      owner: "https://www.livemint.com/lm-img/livemint-logo-v2.svg"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2021/03/SMEs.jpg",
+      title:
+        "International Trade Center Launches MSME Financing Gateway in Kenya, Uganda",
+      link: "https://kenyanwallstreet.com/international-trade-center-launches-msme-financing-gateway-in-kenya-uganda/",
+      owner:
+        "https://kenyanwallstreet.com/wp-content/uploads/2018/04/The-Kenyan-Wall-Street-01-3.png"
+    },
+    {
+      photo:
+        "https://cdn.ugbusiness.com/wp-content/uploads/MSME-financing-gateway-launch.webp",
+      title:
+        "Micro, Small and Medium Enterprises (MSME) financing gateway platform launched in Uganda",
+      link: "https://ugbusiness.com/2024/09/company-releases/micro-small-and-medium-enterprises-msme-financing-gateway-platform-launched-in-uganda",
+      owner:
+        "https://mediaobserver.co.ke/wp-content/uploads/2024/05/ugbusiness.png"
+    },
+    {
+      photo:
+        "https://i0.wp.com/techtrendske.co.ke/wp-content/uploads/2021/10/Liquid-Intelligent-Technologies.jpeg?w=1000&ssl=1",
+      title: "Liquid upgrades its 1300km fibre route between Kenya and Uganda",
+      link: "https://techtrendske.co.ke/2024/09/12/liquid-upgrades-its-1300km-fibre-route-between-kenya-and-uganda/",
+      owner:
+        "https://techtrendske.co.ke/wp-content/uploads/2024/06/Asset-11mdpi.png"
+    }
   ]
 };
 
