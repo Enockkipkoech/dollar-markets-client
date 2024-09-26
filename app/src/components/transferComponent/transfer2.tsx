@@ -61,6 +61,7 @@ const Transfer2 = () => {
    useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const isClaimModal = queryParams.get("isClaimModal");
+    console.log(isClaimModal);
 
     if (isClaimModal === "true") {
       setIsClaimModalOpen(true); // Open the Claim modal if the parameter is true
