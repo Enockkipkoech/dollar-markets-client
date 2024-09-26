@@ -15,7 +15,7 @@ const data = [
     icon: "/copied.svg",
     title: "Copy Trading",
     content:
-      "Follow top performers and replicate their success. Choose expert traders, set your investment, and automatically copy their moves. ",
+      "Easily trade your favourite digital asset with less hassle, simply follow an expert trader whose strategies align with your goals, set your investment, and automatically copy their moves—all in just a few clicks. ",
     link: "/copytrading/proTraders",
     linkContent: "Start Copying Now"
   },
@@ -23,7 +23,7 @@ const data = [
     icon: "/homepage2/ip2p.svg",
     title: "iP2P (Instant Peer-to-Peer)",
     content:
-      "Trade crypto directly with others, instantly. Use Mpesa, cards, bank transfers, or e-wallets for fast, safe, and simple transactions. ",
+      "Buy and sell digital assets securely with no wait times. Settle payments in real-time using Mpesa, Airtel Money, MoMo, cards, bank transfers, or e-wallets to enjoy fast, simple, and seamless transactions. ",
     link: "/instant-pay",
     linkContent: "Trade iP2P Today"
   },
@@ -176,7 +176,7 @@ const CarouselCard = styled(Box)(({}) => ({
   gap: "5px",
   borderRadius: "10px",
   width: "100%",
-  height: "390px",
+  height: "400px",
   alignItems: "flex-start",
   justifyContent: "flex-start",
   textAlign: "start",
