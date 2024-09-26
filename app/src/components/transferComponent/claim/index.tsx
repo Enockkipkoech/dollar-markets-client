@@ -16,6 +16,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import PhoneNumber from "@/components/phoneNumber";
+import MethodInput from "@/components/inputComponents/methodInput";
+
 
 interface ClaimTransferModalProps {
   open: boolean;
@@ -212,6 +214,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
       console.error("Failed to read clipboard contents: ", error);
     }
   };
+  
 
   const handleTokenChange = (token: string) => {
     setSelectedToken(token);
