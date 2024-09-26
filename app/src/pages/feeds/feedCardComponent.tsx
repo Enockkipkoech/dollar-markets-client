@@ -214,7 +214,7 @@ const FeedData = {
   Kenya: [
     {
       photo:
-        "https://ocdn.eu/pulscms-transforms/1/lBBk9kpTURBXy81ZjEzOTY1ODJkY2Q5YWViMTIyYjBiMDRhY2E3ODY3ZC5wbmeSlQMAAM0H0M0H0JMFzEbMRt4AAqEwBqExAA",
+        "https://ocdn.eu/pulscms-transforms/1/ofEk9kpTURBXy84YTkxMjYwNDExM2FkMzA1ZjMxNGJkMzc4NzUwZTIwYS5qcGeSlQMACc0Bucz4kwXNAxbNAa7eAAKhMAahMQA",
       title:
         "CBK introduces new rules for large bank transactions: How they’ll affect you",
       link: "https://www.pulselive.co.ke/business/domestic/cbk-introduces-new-rules-for-large-bank-transactions-how-theyll-affect-you/2n5e957",
@@ -435,7 +435,7 @@ const FeedData = {
   Burundi: [
     {
       photo:
-        "https://media.istockphoto.com/id/2101393696photosatellites-enabling-global-telecommunication-and-high-speed-internet.jpg?b=1&s=612x612&w=0&k=20&c=laWEsJF15GBwB2V0Q62DculxG3KQpJHlOyBa7ab0eR4=",
+        "https://media.istockphoto.com/id/2101393696/photo/satellites-enabling-global-telecommunication-and-high-speed-internet.jpg?b=1&s=612x612&w=0&k=20&c=laWEsJF15GBwB2V0Q62DculxG3KQpJHlOyBa7ab0eR4=",
       title: "Kenya: Starlink to Expand to Uganda, Keny, andBurundi",
       link: "https://allafrica.com/stories/20240905014.htl",
       owner: "Allafrica",
