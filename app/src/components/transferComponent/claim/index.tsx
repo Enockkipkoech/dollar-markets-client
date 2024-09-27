@@ -16,6 +16,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import PhoneNumber from "@/components/phoneNumber";
+import MethodInput from "@/components/inputComponents/methodInput";
+
 
 interface ClaimTransferModalProps {
   open: boolean;
@@ -139,7 +141,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
         query.set("message", data.payPush.message);
         query.set("token", data.payPush.token);
 
-        router.push(`/transfer/push/details?${query}`);
+        router.push(`/transfer2/push/details?${query}`);
       }
     } catch (error) {
       console.error("error", error);
@@ -212,9 +214,16 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
       console.error("Failed to read clipboard contents: ", error);
     }
   };
+  
 
   const handleTokenChange = (token: string) => {
     setSelectedToken(token);
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
+
+  const handleMethodChange = (method: string) => {
+    setSelectedMethod(method);
   };
 
   return (
@@ -418,6 +427,15 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                       sx={{}}
                     />
                   </Box>
+                  <Box>
+              <MethodInput
+                method={selectedMethod}
+                methods={methods}
+                onMethodChange={handleMethodChange}
+                error={error.method}
+                sx={{}}
+              />
+            </Box>
                 </Box>
               )}
             </Box>

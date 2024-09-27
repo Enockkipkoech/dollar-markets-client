@@ -54,7 +54,6 @@ function AuthUser() {
     { loading: authVerifyOtpLoading, error: authVerifyError },
   ] = useMutation(AUTH_VERIFY_QUERY);
 
-
   const handleChange = async (index: number, newValue: string) => {
     const newValueArray = [...OtpValue.split("")];
 
@@ -113,51 +112,69 @@ function AuthUser() {
     return "";
   };
 
-  const handleAuthUser = async () => {
-    const error = validatePhoneNumber(phoneNumber);
-    if (error) {
-      setPhoneError(error);
-      return;
+  const isEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const isPhone = (phone: string) => {
+    if (phoneRegex.test(phone) || additionalPhoneNumberFormats(phone)) {
+      setIsPhoneValid(true);
+      return true;
+    } else {
+      setIsPhoneValid(false);
+      return false;
     }
+  };
 
-    try {
-      const response = await authUser({
-        variables: { data: { phone: normalizePhoneNumber(phoneNumber) } },
-      });
+  const handleAuthUser = async () => {
+    console.log("IS Verified: ", isEmail(phoneNumber));
 
-      if (response.data.authUser.token) {
-        const notify = () => toast.success("Successful login. Redirecting...");
-        notify();
-        Cookies.set("token", response.data.authUser.token, { expires: 1 });
-        localStorage.setItem("token", response.data.authUser.token);
-        const urlWithoutQuery = router.asPath.split("?")[0];
-        console.log("Page: ", urlWithoutQuery === "/auth");
-        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-      } else {
+    if (isEmail(phoneNumber) || isPhone(phoneNumber)) {
+      try {
+        const response = await authUser({
+          variables: { data: { phone: phoneNumber } },
+        });
+
+        if (response.data.authUser.token) {
+          const notify = () =>
+            toast.success("Successful login. Redirecting...");
+          notify();
+          Cookies.set("token", response.data.authUser.token, { expires: 1 });
+          localStorage.setItem("token", response.data.authUser.token);
+          const urlWithoutQuery = router.asPath.split("?")[0];
+          console.log("Page: ", urlWithoutQuery === "/auth");
+          router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+        } else {
+          const notify = () =>
+            toast.success(
+              response.data.authUser.msg ||
+                "An OTP has been sent. Proceed to verify your account."
+            );
+          notify();
+          setIsOtpSent(true);
+          setResendTimer(60);
+        }
+      } catch (error) {
+        console.log("Error: ", error);
         const notify = () =>
-          toast.success(
-            response.data.authUser.msg ||
-              "An OTP has been sent. Proceed to verify your account."
+          toast.error(
+            authUserError?.message! ||
+              "An error occurred, Please try again later"
           );
+        setIsOtpSent(false);
         notify();
-        setIsOtpSent(true);
-        setResendTimer(60);
       }
-    } catch (error) {
-      console.log("Error: ", error);
-      const notify = () =>
-        toast.error(
-          authUserError?.message! || "An error occurred, Please try again later"
-        );
-      setIsOtpSent(false);
-      notify();
+    } else {
+      setPhoneError("Invalid email or phone number");
+      return;
     }
   };
 
   const handleResendCode = async () => {
     try {
       const response = await authUser({
-        variables: { data: { phone: normalizePhoneNumber(phoneNumber) } },
+        variables: { data: { phone: phoneNumber } },
       });
 
       const notify = () =>
@@ -173,30 +190,36 @@ function AuthUser() {
   };
 
   const handleAuthVerifyOTP = async () => {
-    try {
-      const response = await authVerifyOtp({
-        variables: {
-          where: {
-            token: OtpValue,
-            phone: phoneNumber,
+    if (isEmail(phoneNumber) || isPhone(phoneNumber)) {
+      try {
+        const response = await authVerifyOtp({
+          variables: {
+            where: {
+              token: OtpValue,
+              phone: phoneNumber,
+            },
           },
-        },
-      });
-      response.data;
-      const notify = () =>
-        toast.success(
-          response.data.authVerify.msg || "Otp Verified Successfully."
-        );
-      notify();
-      Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
-      localStorage.setItem("token", response.data.authVerify.token);
-      const urlWithoutQuery = router.asPath.split("?")[0];
+        });
+        response.data;
+        const notify = () =>
+          toast.success(
+            response.data.authVerify.msg || "Otp Verified Successfully."
+          );
+        notify();
+        Cookies.set("token", response.data.authVerify.token, { expires: 1 }); // Expires in 1 day
+        localStorage.setItem("token", response.data.authVerify.token);
+        const urlWithoutQuery = router.asPath.split("?")[0];
 
-      router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
-    } catch (error) {
-      toast.error(
-        authVerifyError?.message! || "An error occurred, Please try again later"
-      );
+        router.push(urlWithoutQuery === "/auth" ? "/" : urlWithoutQuery);
+      } catch (error) {
+        toast.error(
+          authVerifyError?.message! ||
+            "An error occurred, Please try again later"
+        );
+      }
+    } else {
+      setPhoneError("Invalid email or phone number");
+      return;
     }
   };
 
@@ -205,11 +228,6 @@ function AuthUser() {
     setPhoneNumber(input);
     setPhoneError("");
     setIsOtpSent(false);
-    if (phoneRegex.test(input) || additionalPhoneNumberFormats(input)) {
-      setIsPhoneValid(true);
-    } else {
-      setIsPhoneValid(false);
-    }
   };
 
   const additionalPhoneNumberFormats = (phoneNumber: string) => {
@@ -246,7 +264,7 @@ function AuthUser() {
     } catch (error) {
       toast.error("Failed to read clipboard content");
     }
-  }; 
+  };
 
   return (
     <AuthRequireWrapper>
@@ -280,7 +298,7 @@ function AuthUser() {
                 paddingBottom: "10px",
               }}
             >
-              Phone Number
+              Phone / Email
             </StaterTag>
             <Box
               sx={{
@@ -291,7 +309,7 @@ function AuthUser() {
               }}
             >
               <CustomTextField
-                placeholder="+254 725 123 456"
+                placeholder="Email or Phone number"
                 value={phoneNumber}
                 InputProps={{
                   inputProps: { min: 0 },
@@ -315,7 +333,7 @@ function AuthUser() {
                           },
                         }}
                         onClick={handleAuthUser}
-                        disabled={!isPhoneValid || isOtpSent}
+                        disabled={isOtpSent}
                       >
                         Enter
                       </Button>
@@ -327,7 +345,7 @@ function AuthUser() {
                   isOtpSent ? "" : handlePhoneNumberKeyPress(event);
                 }}
                 onWheel={(e: any) => e.target.blur()}
-                type="number"
+                type="text"
                 sx={{
                   ".MuiInputBase-root": {
                     height: "calc(100% + 1px) !important",
