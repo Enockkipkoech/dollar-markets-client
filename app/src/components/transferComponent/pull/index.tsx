@@ -43,12 +43,11 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [selectedToken, setSelectedToken] = useState<string>("");
 
   const [methods, setMethods] = useState<
-  Array<{ label: string; value: string }>
->([
-  { label: "Crypto", value: "crypto" },
-  { label: "Wallet", value: "wallet" },
-]);
-
+    Array<{ label: string; value: string }>
+  >([
+    { label: "Crypto", value: "crypto" },
+    { label: "Wallet", value: "wallet" },
+  ]);
 
   const router = useRouter();
 
@@ -119,14 +118,20 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     token: false,
     description: false,
     method: false,
-
   });
 
   const handleSubmit = () => {
     let hasError = false;
-
     // Validate fields
-    const fields = ["name", "phone", "email", "description", "amount", "method", "token"] as const;
+    const fields = [
+      "name",
+      "phone",
+      "email",
+      "description",
+      "amount",
+      "method",
+      "token",
+    ] as const;
     fields.forEach((field) => {
       if (!eval(field)) {
         setError((prev) => ({ ...prev, [field]: true }));
@@ -134,6 +139,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       } else {
         setError((prev) => ({ ...prev, [field]: false }));
       }
+      console.log(field, eval(field));
     });
 
     if (!hasError) {
@@ -143,7 +149,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         phone: phone,
         email: email,
         description,
-        method: "",
+        method: method!,
         token: token,
       });
     }
@@ -374,8 +380,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
             </Button>
           </Box>
         </Box>
-        </Drawer>
-      </Box>
+      </Drawer>
+    </Box>
   );
 };
 
@@ -404,6 +410,5 @@ const cancelButtonStyle = {
   color: "#575B66",
   borderColor: "#1018280D",
 };
-
 
 export default withAuth(PullTransferModal);
