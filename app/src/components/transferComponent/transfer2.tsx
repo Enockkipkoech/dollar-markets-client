@@ -60,10 +60,17 @@ const Transfer2 = () => {
   useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const isClaimModal = queryParams.get("isClaimModal");
-    console.log(isClaimModal);
+    const isPullModal = queryParams.get("isPullModal");
+    // console.log(isClaimModal);
+
+    
 
     if (isClaimModal === "true") {
       setIsClaimModalOpen(true); // Open the Claim modal if the parameter is true
+    }
+
+    if (isPullModal === "true") {
+      setIsPullModalOpen(true); // Open the Pull modal if the parameter is true
     }
   }, [router]);
 

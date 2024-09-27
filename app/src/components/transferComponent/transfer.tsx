@@ -29,7 +29,7 @@ const TButton = styled(Button)({
   background: "#D6FC3E",
   // not capitalaizing texts
   textTransform: "none",
-  width: "315px",
+  width: "100%",
   height: "50px",
   borderRadius: "8px",
   fontFamily: "DM Sans",
@@ -265,7 +265,7 @@ const Transfer = () => {
               </Box>
             ))}
           </FlexRowItems> */}
-          <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton>
+          {/* <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton> */}
 
           <FlexRowItems
             sx={{
@@ -295,6 +295,9 @@ const Transfer = () => {
             <Image src="/seamless.png" height={70} width={178} alt="" />
           </FlexRowItems>
 
+          <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton>
+
+{/* 
           <ComponentWithImage>
             <header>
               Requesting &<br /> Accepting &nbsp;<span>Payments</span>&nbsp;
@@ -302,7 +305,7 @@ const Transfer = () => {
               Shouldn’t Be Hard
             </header>
             <img src="/requestingAccepting.png" alt="requestingAccepting" />
-          </ComponentWithImage>
+          </ComponentWithImage> */}
 
           <ComponentWithImage>
             <header>
@@ -320,7 +323,7 @@ const Transfer = () => {
               Request, send, receive money from anywhere in the world, However
               you want.
             </p>
-            <img src="/map.png" alt="requestingAccepting" />
+            <img src="/map2.png" alt="requestingAccepting" />
           </ComponentWithImage>
           <ComponentWithImage>
             <header>
@@ -337,7 +340,7 @@ const Transfer = () => {
                     <img src={country.image} alt={country.name} />
                     <span className="name">{country.name}</span>
                   </Box>
-                  <span className="arrow">{">"}</span>
+                  {/* <span className="arrow">{">"}</span> */}
                 </CountryListBox>
               ))}
             </FlexColumnItems>
