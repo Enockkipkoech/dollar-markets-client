@@ -52,22 +52,22 @@ const SupportedCountriesData = [
     name: "Uganda",
     image: "/uganda.png",
   },
-  {
-    name: "Nigeria",
-    image: "/nigeria.png",
-  },
-  {
-    name: "Tanzania",
-    image: "/tanzania.png",
-  },
+  // {
+  //   name: "Nigeria",
+  //   image: "/nigeria.png",
+  // },
+  // {
+  //   name: "Tanzania",
+  //   image: "/tanzania.png",
+  // },
   {
     name: "Rwanda",
     image: "/rwanda.png",
   },
-  {
-    name: "Ghana",
-    image: "/ghana.png",
-  },
+  // {
+  //   name: "Ghana",
+  //   image: "/ghana.png",
+  // },
 ];
 
 interface ExploreProps {
