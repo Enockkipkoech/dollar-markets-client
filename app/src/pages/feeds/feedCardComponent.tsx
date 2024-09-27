@@ -797,6 +797,30 @@ const FeedData = {
   ],
   Uganda: [
     {
+      photo: "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/IMG-20240927-WA0076.jpg?w=1080&ssl=1",
+      title: "The Hidden Costs of China’s Cheap Renewable Energy for the Developing World",
+      link: "https://www.pmldaily.com/news/2024/09/the-hidden-costs-of-chinas-cheap-renewable-energy-for-the-developing-world.html",
+      owner: "https://www.pmldaily.com/wp-content/uploads/2020/07/pmldaily-big-2.png"
+    },
+    {
+      photo: "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/Screenshot_20240926-195940.jpg?w=1079&ssl=1",
+      title: "NSSF announces 11.5% interest rate for members",
+      link: "https://www.pmldaily.com/business/2024/09/nssf-announces-11-5-interest-rate-for-members.html",
+      owner: "https://www.pmldaily.com/wp-content/uploads/2020/07/pmldaily-big-2.png"
+    },
+    {
+      photo: "https://ocdn.eu/pulscms-transforms/1/-SPk9kpTURBXy85Y2Y1MTI3OGZjYTk1ZDcxZmJhNTQ5ODM3NDk3NmQ1My5qcGeSlQMAzHLNDkDNCASTBc0DFs0Brt4AAqEwBqExAA",
+      title: "Uganda Airlines expands reach to Zambia, Zimbabwe with new routes",
+      link: "https://www.pulse.ug/business/domestic/uganda-airlines-expands-reach-to-zambia-zimbabwe-with-new-routes/vmjbh5m",
+      owner: "https://radp.ocdn.eu/logo/UG-WHITE.svg"
+    },
+    {
+      photo: "https://ocdn.eu/pulscms-transforms/1/U6Fk9kpTURBXy81MmE0OWJhMzVjM2EwZjk2NGNmMjI1ZjE5Yzk1ODdiYy5qcGeSlQMAzLvNBgDNA2CTBc0DFs0Brt4AAqEwBqExAA",
+      title: "Gov't calls for establishment of 'Uganda Town' to compete with China Town",
+      link: "https://www.pulse.ug/business/domestic/minister-evelyn-wants-a-uganda-town-to-compete-with-china-town/s4gphp3",
+      owner: "https://radp.ocdn.eu/logo/UG-WHITE.svg"
+    },
+    {
       photo:
         "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ4ak-gZNkG1i5teAUdgwAp7KrpVjhXtZd2B4POn3oNvrWxnvCl",
       title:
