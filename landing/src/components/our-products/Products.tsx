@@ -16,14 +16,14 @@ const ProductsContainer = styled(Box)({
   position: "relative",
   flexDirection: "column",
   padding: "15% 0",
-  backgroundColor: "#131316",
+  backgroundColor: "#131316"
 });
 
 const ProductsWrapper = styled(Box)({
   display: "flex",
   flexDirection: "column",
   textAlign: "start",
-  width: "90%",
+  width: "90%"
 });
 
 const Grid = styled(Box)({
@@ -39,7 +39,7 @@ const Grid = styled(Box)({
     fontFamily: "DM Sans",
     textAlign: "start",
     width: "100%",
-    margin: 0,
+    margin: 0
   },
   "& span": {
     fontSize: "36px",
@@ -48,8 +48,8 @@ const Grid = styled(Box)({
     fontFamily: "DM Sans",
     textAlign: "start",
     width: "100%",
-    margin: 0,
-  },
+    margin: 0
+  }
 });
 
 const Grid1 = styled(Box)({
@@ -63,8 +63,8 @@ const Grid1 = styled(Box)({
     fontSize: "15.125px",
     fontWeight: "400",
     color: "var(--delta-app-chatelle, #BCB0C7)",
-    fontFamily: "DM Sans",
-  },
+    fontFamily: "DM Sans"
+  }
 });
 
 const Grid2 = styled(Box)({
@@ -84,7 +84,7 @@ const Grid2 = styled(Box)({
     color: "#FFF",
     fontFamily: "DM Sans",
     textAlign: "start",
-    width: "100%",
+    width: "100%"
   },
   p: {
     fontSize: "14px",
@@ -92,8 +92,8 @@ const Grid2 = styled(Box)({
     color: "#BCB0C7",
     fontFamily: "DM Sans",
     textAlign: "start",
-    width: "100%",
-  },
+    width: "100%"
+  }
 });
 
 const Products = () => {
@@ -113,13 +113,13 @@ const Products = () => {
           "@media (min-width: 600px)": {
             width: "396px",
             left: "50%",
-            transform: "translateX(-50%)",
+            transform: "translateX(-50%)"
           },
           "@media (max-width: 599px)": {
             width: "100vw",
             left: "0",
-            transform: "none",
-          },
+            transform: "none"
+          }
         }}
       >
         <ProductsContainer>
@@ -132,7 +132,7 @@ const Products = () => {
                 left: "10px",
                 color: "#F4F5F7",
                 display: "flex",
-                gap: "10px",
+                gap: "10px"
               }}
             >
               <IoArrowBackCircleOutline />
@@ -141,7 +141,7 @@ const Products = () => {
                   fontFamily: "DM Sans",
                   fontSize: "16px",
                   fontWeight: "500",
-                  color: "#D6FC3E",
+                  color: "#D6FC3E"
                 }}
               >
                 Back
@@ -150,15 +150,13 @@ const Products = () => {
             <Grid1>
               <Grid>
                 <h1>Dollars App</h1>
-                <span>Products</span>
+                <span>Ecosystem</span>
               </Grid>
               <p>
-                Dollars App is a Mega app designed to revolutionize currency
-                exchange, money transfer, Learning , Saving and Earnings for
-                users across the globe. It simplifies financial activities and
-                empowers users to take control of their money by combining iP2P
-                transactions, Copy trading, online learning opportunities,
-                Social Finance, Save and Earn in a single platform.
+                Dollars App simplifies financial activities through empowering
+                users to manage their money effortlessly by integrating iP2P
+                transactions, copy trading, educational resources, social
+                finance, and saving opportunities—all in one place.
               </p>
             </Grid1>
             <Grid2>
@@ -171,8 +169,8 @@ const Products = () => {
               <h1>Dollar Wallet</h1>
               <p>
                 Our multi-currency wallet feature allows users to manage various
-                currencies in one place, providing access to crypto, dollars, and
-                local currency wallets tailored to each user&apos;s country.
+                currencies in one place, providing access to crypto, dollars,
+                and local currency wallets tailored to each user&apos;s country.
               </p>
             </Grid2>
             <br />
@@ -219,9 +217,9 @@ const Products = () => {
               />
               <h1>Copy trading </h1>
               <p>
-                This innovative feature allows users to automatically replicate
-                the trades of experienced traders, benefiting from their
-                expertise without the need to make individual trading decisions.
+                This feature allows you to automatically replicate the trades of
+                top-performing traders, benefiting from their expertise without
+                having to make every decision yourself.
               </p>
             </Grid2>
             <br />
@@ -234,7 +232,11 @@ const Products = () => {
                 height={180}
               />
               <h1>Save & Earn</h1>
-              <p>coming soon</p>
+              <p>(Coming Soon) </p>
+              <p>
+                This feature will help you maximize your earnings effortlessly
+                by enabling you to save securely.
+              </p>
             </Grid2>
           </ProductsWrapper>
         </ProductsContainer>
