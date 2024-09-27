@@ -31,7 +31,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [token, setToken] = useState("");
-  const [method, setMethod] = useState<string>("");
+  const [method, setMethod] = useState<string>("crypto");
   const [selectedToken, setSelectedToken] = useState<string>("");
   const router = useRouter();
 
@@ -45,16 +45,16 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
-    // useEffect(() => {
-    //   // Check if `isClaimModal` is present in the query parameters
-    //   const queryParams = new URLSearchParams(window.location.search);
-    //   const isClaimModal = queryParams.get("isClaimModal");
-  
-    //   if (isClaimModal === "true") {
-    //     // If isClaimModal is true, open the modal
-    //     onClose();
-    //   }
-    // }, []);
+  // useEffect(() => {
+  //   // Check if `isClaimModal` is present in the query parameters
+  //   const queryParams = new URLSearchParams(window.location.search);
+  //   const isClaimModal = queryParams.get("isClaimModal");
+
+  //   if (isClaimModal === "true") {
+  //     // If isClaimModal is true, open the modal
+  //     onClose();
+  //   }
+  // }, []);
 
   const handlePush = async (opts: {
     amount: string;
@@ -145,14 +145,25 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
 
   useEffect(() => {
     if (wallet) {
-      setTokens(wallet.myCryptoWallet);
-      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
+      setTokens(wallet.myCryptoWallet); // Set tokens when wallet data is fetched
+      const defaultToken = wallet.myCryptoWallet.find(
+        (crypto) => crypto.symbol === "USDT"
+      );
       setToken(defaultToken?.address || "");
     }
-
-    const defaultmethod = methods.find((method) => method.value === "crypto");
-    setMethod(defaultmethod?.value || "");
   }, [wallet]);
+
+  // Method change handler
+  const handleMethodChange = (method: string) => {
+    setMethod(method); // Update selected method
+    if (method === "crypto") {
+      setTokens(wallet?.myCryptoWallet || []); // Set crypto tokens
+      setSelectedToken(wallet?.myCryptoWallet[0]?.address || "");
+    } else if (method === "wallet") {
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for wallet
+      setSelectedToken("USD");
+    }
+  };
 
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
@@ -168,9 +179,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
 
   const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
 
-  const handleMethodChange = (method: string) => {
-    setSelectedMethod(method);
-  };
+  // const handleMethodChange = (method: string) => {
+  //   setSelectedMethod(method);
+  // };
 
   return (
     <Box
@@ -273,8 +284,17 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
+            {/* Select Method */}
+            <MethodInput
+              method={method}
+              methods={methods}
+              onMethodChange={handleMethodChange}
+              error={error.method}
+              sx={{}}
+            />
+
             {/* Select Token */}
-            <Box>
+            {method === "crypto" && (
               <TokenSelectInput
                 token={selectedToken}
                 tokens={tokens}
@@ -282,19 +302,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
                 error={error.token}
                 sx={{}}
               />
-            </Box>
-
-            {/* Select Method */}
-            <Box>
-              <MethodInput
-                method={selectedMethod}
-                methods={methods}
-                onMethodChange={handleMethodChange}
-                error={error.method}
-                sx={{}}
-              />
-            </Box>
+            )}
           </Box>
+          {/* </Box> */}
 
           <Box
             sx={{
