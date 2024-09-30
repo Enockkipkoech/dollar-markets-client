@@ -147,6 +147,8 @@ const DollarWallet = () => {
     variables: {},
   });
 
+  console.log("Wallet dollar: ", wallet);
+
   const {
     loading: transactionsLoading,
     error: transactionsError,
