@@ -1,6 +1,7 @@
 import { Box, Button, Drawer, Typography, useTheme } from "@mui/material";
 import React, { ReactElement, useEffect, useState } from "react";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { useMutation, useQuery } from "@apollo/client";
 import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
@@ -31,7 +32,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [token, setToken] = useState("");
-  const [method, setMethod] = useState<string>("");
+  const [method, setMethod] = useState<string>("Crypto");
   const [selectedToken, setSelectedToken] = useState<string>("");
   const router = useRouter();
 
@@ -45,16 +46,16 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [payPush, { loading: pushLoading, error: pushError }] =
     useMutation(PAY_PUSH_MUTATION);
 
-    // useEffect(() => {
-    //   // Check if `isClaimModal` is present in the query parameters
-    //   const queryParams = new URLSearchParams(window.location.search);
-    //   const isClaimModal = queryParams.get("isClaimModal");
-  
-    //   if (isClaimModal === "true") {
-    //     // If isClaimModal is true, open the modal
-    //     onClose();
-    //   }
-    // }, []);
+  // useEffect(() => {
+  //   // Check if `isClaimModal` is present in the query parameters
+  //   const queryParams = new URLSearchParams(window.location.search);
+  //   const isClaimModal = queryParams.get("isClaimModal");
+
+  //   if (isClaimModal === "true") {
+  //     // If isClaimModal is true, open the modal
+  //     onClose();
+  //   }
+  // }, []);
 
   const handlePush = async (opts: {
     amount: string;
@@ -132,27 +133,51 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
       phone: phoneNumber,
       email,
       token: selectedToken,
-      method: selectedMethod,
+      method: method,
     });
   };
 
   const {
-    loading: walletLoading,
-    error: walletError,
-    data: wallet,
-    refetch: refetchWallet,
+    loading: cryptoLoading,
+    error: cryptoError,
+    data: cryptoWallet,
   } = useQuery(CRYPTO_WALLET);
 
-  useEffect(() => {
-    if (wallet) {
-      setTokens(wallet.myCryptoWallet);
-      const defaultToken = tokens.find((crypto) => crypto.symbol === "USDT");
-      setToken(defaultToken?.address || "");
-    }
+  const {
+    loading: walletLOading,
+    error: walletLError,
+    data: fiatWallet,
+    refetch: refetchWallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    skip: method !== "wallet",
+  });
 
-    const defaultmethod = methods.find((method) => method.value === "crypto");
-    setMethod(defaultmethod?.value || "");
-  }, [wallet]);
+  useEffect(() => {
+    if (method === "crypto" && cryptoWallet) {
+      setTokens(cryptoWallet.myCryptoWallet); // Set tokens for crypto wallet
+      const defaultToken = cryptoWallet.myCryptoWallet.find(
+        (crypto) => crypto.symbol === "USDT"
+      );
+      setToken(defaultToken?.address || "");
+    } else if (method === "wallet" && fiatWallet) {
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for fiat wallet
+      setSelectedToken("USD");
+    }
+  }, [method, cryptoWallet, fiatWallet]);
+
+  // Method change handler
+  const handleMethodChange = (method: string) => {
+    console.log("Method:", method);
+    setMethod(method); // Update selected method
+    if (method === "crypto") {
+      setTokens(cryptoWallet?.myCryptoWallet || []); // Set crypto tokens
+      setSelectedToken(cryptoWallet?.myCryptoWallet[0]?.address || "");
+    } else if (method === "wallet") {
+      refetchWallet(); // Refetch fiat wallet data
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for wallet
+      setSelectedToken("USD");
+    }
+  };
 
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
@@ -168,9 +193,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
 
   const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
 
-  const handleMethodChange = (method: string) => {
-    setSelectedMethod(method);
-  };
+  // const handleMethodChange = (method: string) => {
+  //   setSelectedMethod(method);
+  // };
 
   return (
     <Box
@@ -273,8 +298,17 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
+            {/* Select Method */}
+            <MethodInput
+              method={method}
+              methods={methods}
+              onMethodChange={handleMethodChange}
+              error={error.method}
+              sx={{}}
+            />
+
             {/* Select Token */}
-            <Box>
+            {method === "crypto" && (
               <TokenSelectInput
                 token={selectedToken}
                 tokens={tokens}
@@ -282,19 +316,9 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
                 error={error.token}
                 sx={{}}
               />
-            </Box>
-
-            {/* Select Method */}
-            <Box>
-              <MethodInput
-                method={selectedMethod}
-                methods={methods}
-                onMethodChange={handleMethodChange}
-                error={error.method}
-                sx={{}}
-              />
-            </Box>
+            )}
           </Box>
+          {/* </Box> */}
 
           <Box
             sx={{

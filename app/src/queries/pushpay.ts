@@ -7,6 +7,7 @@ export const PAY_PUSH_MUTATION = gql`
       link
       message
       token
+      name
     }
   }
 `;

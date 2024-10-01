@@ -136,6 +136,8 @@ function AuthUser() {
           variables: { data: { phone: phoneNumber } },
         });
 
+        console.log("Response: ", response);
+
         if (response.data.authUser.token) {
           const notify = () =>
             toast.success("Successful login. Redirecting...");
