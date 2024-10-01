@@ -134,6 +134,13 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
       email,
       token: selectedToken,
       method: method,
+    }).then(() => {
+      onClose();  // Close the modal after submission
+    }).catch((error) => {
+      console.error("Error:", error);
+      toast.error(
+        pushError?.message || "An error occurred while processing your request"
+      );
     });
   };
 
@@ -289,6 +296,17 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
 
             {/* Email Field */}
             <Box>
+            <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Receiver's Email
+              </Typography>
               <EmailInput
                 value={email}
                 onChange={handleEmailChange}

@@ -21,6 +21,7 @@ interface TokenSelectInputProps {
   onTokenChange: (token: string) => void;
   error?: boolean;
   sx?: SxProps<Theme>;
+  disabled?: boolean;
 }
 
 const TokenSelectInput: React.FC<TokenSelectInputProps> = ({
