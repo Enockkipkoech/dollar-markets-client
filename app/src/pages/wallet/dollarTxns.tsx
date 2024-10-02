@@ -53,9 +53,7 @@ const DollarTxns = () => {
     const amount = transaction.amount;
     const fromCurrency = transaction.fiat?.symbol || "KES";
     const toCurrency = "USD";
-    const convertedAmount = convertPrice
-      ? convertPrice(amount, fromCurrency, toCurrency)
-      : amount;
+    const convertedAmount = convertPrice? convertPrice(amount, fromCurrency, toCurrency) : amount; // convert ksh to USD
     return `${convertedAmount.toFixed(2)} USD`;
   };
 
