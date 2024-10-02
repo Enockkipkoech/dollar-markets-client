@@ -21,7 +21,7 @@ import Image, { StaticImageData } from "next/image";
 import {
   GET_RATES_BY_COUNTRY_CATEGORY,
   GET_RATE_CATEGORIES,
-  Rates_Cat,
+  Rates_Cat
 } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
 import ErrorContent from "./errorContent";
@@ -52,7 +52,7 @@ interface RateProvider {
   country: string;
 }
 
-interface MarketAggregatorProps { }
+interface MarketAggregatorProps {}
 
 const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Bank");
@@ -69,14 +69,19 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
     error: errorCategories
   } = useQuery(GET_RATE_CATEGORIES);
 
-  const { data: rateProvidersFiltered, refetch: refetchRates, loading: loadingRates, error: errorRates } = useQuery(GET_RATES_BY_COUNTRY_CATEGORY, {
+  const {
+    data: rateProvidersFiltered,
+    refetch: refetchRates,
+    loading: loadingRates,
+    error: errorRates
+  } = useQuery(GET_RATES_BY_COUNTRY_CATEGORY, {
     variables: {
       where: {
         country: activeCountry,
-        rateCategoryId: activeRateCategoryId,
-      },
+        rateCategoryId: activeRateCategoryId
+      }
     },
-    skip: activeRateCategoryId === null,
+    skip: activeRateCategoryId === null
   });
 
   const Data = [
@@ -315,19 +320,27 @@ const TableContent: React.FC<TableContentProps> = ({
       setIsSubscribed(findActivePlan()?.isActive === true);
     }, 2000);
     return () => clearInterval(interval);
-  }, [currentUserData?.currentUser?.Subscription, findActivePlan(),refetchCurrentUser]);
+  }, [
+    currentUserData?.currentUser?.Subscription,
+    findActivePlan(),
+    refetchCurrentUser
+  ]);
 
   const filteredData = data?.rateProviders;
-
+  console.log("filteredData", filteredData);
   const handleSubscribe = () => {
     router.push("/subscription");
   };
 
   const preferredProvider = filteredData?.find((provider: any) =>
-    ["BANK OF UGANDA", "NATIONAL BANK OF RWANDA", "CBK"].includes(provider.name.toUpperCase())
+    ["BANK OF UGANDA", "NATIONAL BANK OF RWANDA", "CBK"].includes(
+      provider.name.toUpperCase()
+    )
   );
 
-  const limitedData = preferredProvider ? [preferredProvider] : filteredData?.slice(0, 1);
+  const limitedData = preferredProvider
+    ? [preferredProvider]
+    : filteredData?.slice(0, 1);
 
   return (
     <>
@@ -439,7 +452,8 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].sell}
+                    {row.rates.length > 0 &&
+                      row.rates[row.rates.length - 1].sell}
                   </TableCell>
                   <TableCell
                     align="left"
@@ -449,7 +463,8 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].buy}
+                    {row.rates.length > 0 &&
+                      row.rates[row.rates.length - 1].buy}
                   </TableCell>
                   <TableCell
                     align="left"
@@ -459,7 +474,9 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && row.rates[0].monthlyChange}%
+                    {row.rates.length > 0 &&
+                      row.rates[row.rates.length - 1].monthlyChange}
+                    %
                   </TableCell>
                   <TableCell component="th" scope="row">
                     {/* make the graphs to be shown when the monthly change is positive
@@ -490,7 +507,13 @@ const TableContent: React.FC<TableContentProps> = ({
                       width: "100px"
                     }}
                   >
-                    {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
+                    {/* {row.rates[0] && formatTimestamp(row.rates[0].updatedAt)}
+                     */}
+                    {/*get last item from the item */}
+                    {formatTimestamp(
+                      row.rates.length > 0 &&
+                        row.rates[row.rates.length - 1].updatedAt
+                    )}
                   </TableCell>
                 </TableRow>
               )
@@ -508,7 +531,7 @@ const TableContent: React.FC<TableContentProps> = ({
             height: "120px",
             background:
               "background: linear-gradient(179.59deg, rgba(9, 9, 12, 0.8) 0.35%, #0A0707 99.65%)",
-            borderRadius: "0px 0px 8px 8px",
+            borderRadius: "0px 0px 8px 8px"
           }}
         >
           <BlueButton
