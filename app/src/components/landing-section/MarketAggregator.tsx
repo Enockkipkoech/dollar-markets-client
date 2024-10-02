@@ -108,7 +108,7 @@ const MarketAggregator: React.FC<MarketAggregatorProps> = () => {
       const rates = rateProvidersFiltered.rateProviders;
       setRates(rates);
     }
-  }, [rateProvidersFiltered]);
+  }, [rateProvidersFiltered,refetchRates]);
 
   if (loadingCategories || loadingRates) {
     return <SkeletonLoader numberOfSkeletons={4} variant={"table"} />;

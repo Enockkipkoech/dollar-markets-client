@@ -51,9 +51,9 @@ const CryptoTable = () => {
   useEffect(() => {
     if (ratesData && ratesData.rateCategories) {
       setRates(ratesData.rateCategories[0].rateProviders);
-      console.log('Fetched Rates:', ratesData.rateCategories[0].rateProviders);
+      // console.log('Fetched Rates:', ratesData.rateCategories[0].rateProviders);
     }
-  }, [ratesData]);
+  }, [ratesData,refetchRates]);
 
   const rows = [
     {
@@ -137,7 +137,7 @@ const CryptoTable = () => {
                     color: "#5ED5A8",
                   }}
                 >
-                  {rate.rates[0].buy}
+                  {rate.rates[rate.rates.length - 1].buy}
                 </TableCell>
                 <TableCell
                   align="left"
@@ -147,7 +147,7 @@ const CryptoTable = () => {
                     width: "50px",
                   }}
                 >
-                  {rate.rates[0].sell}
+                  {rate.rates[rate.rates.length - 1].sell}
                 </TableCell>
 
                 <TableCell
