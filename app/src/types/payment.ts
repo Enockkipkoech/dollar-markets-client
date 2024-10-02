@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export interface Currency {
   id: string;
   name: string;
@@ -16,6 +18,11 @@ export interface User {
 }
 
 export interface Transaction {
+  tokenSymbol: string;
+  phone: ReactNode; //sender
+  createdAt: string | number | Date;
+  receiverId: ReactNode;
+  senderId: ReactNode;
   id: string;
   amount: number;
   invoiceNumber: string;
