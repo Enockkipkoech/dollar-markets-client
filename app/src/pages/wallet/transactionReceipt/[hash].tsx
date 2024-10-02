@@ -25,6 +25,8 @@ const TxnsDetails = () => {
 
   const transaction = data?.cryptoTransaction;
 
+  console.log("dollarsdata", data);
+
   const handleTxHashCopy = () => {
     if (transaction.hash.trim() !== "") {
       navigator.clipboard.writeText(transaction.hash);
@@ -62,20 +64,30 @@ const TxnsDetails = () => {
         </Typography>
       </Box>
       {loading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}>
+        <Box
+          sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}
+        >
           <SkeletonLoader numberOfSkeletons={4} variant={"table"} />
         </Box>
       ) : error ? (
-        <Box sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}>
-          <Typography color="error">Error loading transaction details.</Typography>
+        <Box
+          sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}
+        >
+          <Typography color="error">
+            Error loading transaction details.
+          </Typography>
         </Box>
       ) : !transaction ? (
-        <Box sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}>
+        <Box
+          sx={{ display: "flex", justifyContent: "center", margin: "3rem 0" }}
+        >
           <Typography>Transaction not found.</Typography>
         </Box>
       ) : (
         <>
-          <Box sx={{ display: "flex", margin: "3rem 0", justifyContent: "center" }}>
+          <Box
+            sx={{ display: "flex", margin: "3rem 0", justifyContent: "center" }}
+          >
             <Typography
               sx={{
                 fontFamily: "DM Sans",
@@ -141,10 +153,10 @@ const TxnsDetails = () => {
                     transaction.status === "Completed"
                       ? "#00FF00"
                       : transaction.status === "Pending"
-                        ? "#FFFF00"
-                        : transaction.status === "Cancelled"
-                          ? "#FF0000"
-                          : "#FFFFFF",
+                      ? "#FFFF00"
+                      : transaction.status === "Cancelled"
+                      ? "#FF0000"
+                      : "#FFFFFF",
                 }}
               >
                 {`${transaction.status}`}
@@ -230,7 +242,13 @@ const TxnsDetails = () => {
                 {`${transaction.fee}`}
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
               <Typography
                 sx={{
                   color: "#575B66",
