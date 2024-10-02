@@ -170,7 +170,7 @@ const CryptoTxns = () => {
           </Box>
         ))
       ) : (
-        <Typography>No transactions found.1234</Typography>
+        <Typography>No transactions found.</Typography>
       )}
     </Box>
   );
