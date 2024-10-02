@@ -18,6 +18,7 @@ export interface User {
 }
 
 export interface Transaction {
+  direction: ReactNode;
   tokenSymbol: string;
   phone: ReactNode; //sender
   createdAt: string | number | Date;

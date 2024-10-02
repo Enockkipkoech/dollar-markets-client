@@ -155,7 +155,7 @@ const DollarWallet = () => {
     refetch: refetchTransactions,
   } = useQuery(FIAT_TRANSACTION_QUERY, { //used to fetch recent transactions.
     variables: {
-      take: 10,
+      take: 100,
       skip: 0,
     },
   });

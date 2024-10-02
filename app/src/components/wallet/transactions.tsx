@@ -22,6 +22,7 @@ import { usePriceContext } from "@/context/PriceContext";
 import { useAuth } from "@/context/AuthProvider";
 import UpdateTransactionCashier from "../modals/UpdateTransactionCashier";
 import { useRouter } from "next/router"; // Import useRouter
+import { transform } from "next/dist/build/swc";
 
 // Component props interface
 interface TransactionsTableProps {
@@ -161,8 +162,16 @@ const TransactionsTable = ({
             </TableCell>
             <TableCell sx={{ fontFamily: "DM Sans", fontSize: "12px", alignItems: "center", width: "95px", borderBottom: "none" }}>
               <Box sx={{ display: "flex", gap: "4px" }}>
-                <span>{transaction.type}</span>
-                <Image src={getIconSrc(transaction.type)} height={10} width={10} alt="statusIcon" />
+                <span>{transaction.direction}</span>
+                <Image src={
+
+                 ( transaction.direction as string).toLowerCase() === "incoming" ? "/snd.svg" :
+                   ( transaction.direction as string).toLowerCase() === "outgoing" ? "/withdraw.svg" :
+                     ( transaction.direction as string).toLowerCase() === "Transfer" ? "/snd.svg" : "/up.svg"
+                } height={10} width={10} alt="statusIcon"                 
+                style={{
+                  transform: `rotate(${(transaction.direction as string).toLowerCase() === "outgoing" ? "180deg" : "90deg"})`
+                }}/>
               </Box>
             </TableCell>
             <TableCell sx={{ display: "flex", justifyContent: "center", fontFamily: "DM Sans", fontSize: "12px", color: "#575B66", borderBottom: "none" }}>

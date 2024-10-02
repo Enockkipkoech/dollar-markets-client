@@ -53,6 +53,7 @@ export const FIAT_TRANSACTION_QUERY = gql`
     ) {
       id
       invoiceNumber
+      direction
       user {
         id
         firstName
