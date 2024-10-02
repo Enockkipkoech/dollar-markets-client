@@ -72,6 +72,8 @@ const DollarWallet = () => {
     }
   };
 
+
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
@@ -147,6 +149,8 @@ const DollarWallet = () => {
   } = useQuery(GET_FIAT_WALLET_QUERY, {
     variables: {},
   });
+
+  console.log("Wallet dollar: ", wallet);
 
   const {
     loading: transactionsLoading,

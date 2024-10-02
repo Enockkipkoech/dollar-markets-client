@@ -21,6 +21,43 @@ const FeedData = {
   Rwanda: [
     {
       photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/09/Export_products-700x375.jpg",
+      title: "Rwanda starts exporting goods through AfCFTA agreement",
+      link: "https://rwandadispatch.com/rwanda-starts-exporting-goods-through-afcfta-agreement/",
+      owner: "https://rwandadispatch.com/wp-content/uploads/2022/07/logo-02.png"
+    },
+    {
+      photo:
+        "https://taarifa.rw/wp-content/uploads/2024/09/IMG_0994-860x574.jpeg",
+      title: "Rwanda Leads African Efforts in Strengthening Data Governance",
+      link: "https://taarifa.rw/rwanda-leads-african-efforts-in-strengthening-data-governance/",
+      owner:
+        "https://fr.taarifa.rw/wp-content/uploads/2024/03/Taarifa_logo_retina.png"
+    },
+    {
+      photo:
+        "https://taarifa.rw/wp-content/uploads/2024/09/IMG_0896-860x574.jpeg",
+      title:
+        "Rwanda Showcases Investment Opportunities at Singapore Grand Prix Luncheon",
+      link: "https://taarifa.rw/rwanda-showcases-investment-opportunities-at-singapore-grand-prix-luncheon/",
+      owner: "https://rwandadispatch.com/wp-content/uploads/2022/07/logo-02.png"
+    },
+    {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/09/IMG_0980.jpeg",
+      title: "Rwanda Gears Up for 20th Edition of Kwita Izina Ceremony",
+      link: "https://taarifa.rw/rwanda-gears-up-for-20th-edition-of-kwita-izina-ceremony/",
+      owner:
+        "https://fr.taarifa.rw/wp-content/uploads/2024/03/Taarifa_logo_retina.png"
+    },
+    {
+      photo:
+        "https://taarifa.rw/wp-content/uploads/2024/09/Screen-Shot-2024-09-27-at-2.02.45-PM-860x510.png",
+      title: "AFDB Blacklists Rwanda’s Burhani Engineers Ltd. Over Fraud",
+      link: "https://taarifa.rw/afdb-blacklists-rwandas-burhani-engineers-ltd-over-fraud/",
+      owner: "https://rwandadispatch.com/wp-content/uploads/2022/07/logo-02.png"
+    },
+    {
+      photo:
         "https://rwandadispatch.com/wp-content/uploads/2024/09/Minecofin_on_-GDP-700x375.jpg",
       title: "Rwanda’s Economy Grows by 9.8% in Q2 2024",
       link: "https://rwandadispatch.com/rwandas-economy-grows-by-9-8-in-q2-2024/",
@@ -214,19 +251,56 @@ const FeedData = {
   Kenya: [
     {
       photo:
+        "https://ocdn.eu/pulscms-transforms/1/l6Jk9kpTURBXy85MjQ4YmRhNmMzYWU0YWI5N2I5NDI4ZmIzMzYyNDk3OC5qcGeSlQMAzLrNF6DNDUqTBc0DFs0Brt4AAqEwBqExAA",
+      title:
+        "Kenya sets sights on becoming Africa's leading meetings, conferences destination",
+      link: "https://www.pulselive.co.ke/business/domestic/kenya-sets-sights-on-becoming-africas-leading-mice-destination/v9l1pq1",
+      owner:
+        "https://ocdn.eu/pulscms-transforms/1/l6Jk9kpTURBXy85MjQ4YmRhNmMzYWU0YWI5N2I5NDI4ZmIzMzYyNDk3OC5qcGeSlQMAzLrNF6DNDUqTBc0DFs0Brt4AAqEwBqExAA"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/u-Dk9kqTURBXy8zNzkxNzcyOGE1ZDM5MTJjOWM5ZDdhMjBhYjZkZmNhOS5qcGVnkpUDAMyBzRAgzQkSkwXNAxbNAa7eAAKhMAahMQA",
+      title:
+        "Details of KICC, Kenya Airways partnership aimed at boosting tourism in Kenya",
+      link: "https://www.pulselive.co.ke/business/domestic/kicc-kenya-airways-enter-partnership-to-boost-tourism-in-kenya/cfse959",
+      owner:
+        "https://ocdn.eu/pulscms-transforms/1/u-Dk9kqTURBXy8zNzkxNzcyOGE1ZDM5MTJjOWM5ZDdhMjBhYjZkZmNhOS5qcGVnkpUDAMyBzRAgzQkSkwXNAxbNAa7eAAKhMAahMQA"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/09/Untitled-750-x-375-px.png",
+      title: "Safaricom Revives Talks with Starlink as Competition Heats Up",
+      link: "https://kenyanwallstreet.com/safaricom-revives-talks-with-starlink-as-competition-heats-up/",
+      owner:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/09/Untitled-750-x-375-px.png"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2023/06/BONDS.jpg",
+      title: "Gov’t Seeks KSh 30bn from Reopened Bonds in October Sale",
+      link: "https://kenyanwallstreet.com/gok-seeks-ksh-30bn-from-reopened-bonds-in-october-sale/",
+      owner: "https://kenyanwallstreet.com/wp-content/uploads/2023/06/BONDS.jpg"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/08/meta-750x375.jpg",
+      title:
+        "Meta, Facebook, Can Be Sued in Kenya, Court Rules in Moderator Controversy",
+      link: "https://kenyanwallstreet.com/meta-facebook-can-be-sued-in-kenya-court-rules-in-moderator-controversy/",
+      owner:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/08/meta-750x375.jpg"
+    },
+
+    {
+      photo:
         "https://ocdn.eu/pulscms-transforms/1/ofEk9kpTURBXy84YTkxMjYwNDExM2FkMzA1ZjMxNGJkMzc4NzUwZTIwYS5qcGeSlQMACc0Bucz4kwXNAxbNAa7eAAKhMAahMQA",
       title:
         "CBK introduces new rules for large bank transactions: How they’ll affect you",
       link: "https://www.pulselive.co.ke/business/domestic/cbk-introduces-new-rules-for-large-bank-transactions-how-theyll-affect-you/2n5e957",
       owner: "Pulse"
     },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/MR2BVkyMfgArgAjP_yBLMpioWMThbo0k0djtwOhwnb6WnE05-Cwjbyu1cTy2odWw8m5y7LhqGzioHZ8zK_RvCxUiQIaT9jTXC5kx37rRiAM=s750",
-      title: "Kenya draws e-Mobility policy to cut petrol use",
-      link: "https://www.the-star.co.ke/business/kenya/2024-09-19-kenya-draws-e-mobility-policy-to-cut-petrol-use/",
-      owner: "The Star"
-    },
+
     {
       photo:
         "https://citizentv.obs.af-south-1.myhuaweicloud.com/133450/conversions/JKIA%2C-og_image.webp",
@@ -278,20 +352,7 @@ const FeedData = {
       link: "https://kenyanwallstreet.com/kenya-seeks-ksh-30bn-in-september-bond-auction/",
       owner: "Kenyan Wallstreet"
     },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/IyRPJDysjo-CvhO5w9DnAS-7rrJ3F4Bzhup9tpnjyqNulk1oWZb6ssUIob0SimDhFzkf_1H7Jy3s6LEjZiKtJPU9cYeVUg_9yLBgKqe5=s750",
-      title: "The TikTok factor in GenZ’s financial planning",
-      link: "https://www.the-star.co.ke/business/kenya/2024-08-30-the-tiktok-factor-in-genzs-financial-planning/",
-      owner: "The Star"
-    },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/yP5a08Shy-qzF0BRcsx_jHC_oCHktKzSRBoVJc6WH8TjZ1e3WKeh9TnjWaPUj2JeqHoYZO7xOo1Hiz4UmdftnpCSW4ztIrgvPdcBIU2Y=s750",
-      title: "Internet of Things is the new world order",
-      link: "https://www.the-star.co.ke/business/kenya/2024-08-30-internet-of-things-is-the-new-world-order/",
-      owner: "The Star"
-    },
+
     {
       photo: "https://cdn.tuko.co.ke/images/720/28c1209b185de41a.webp?v=1",
       title:
@@ -305,14 +366,7 @@ const FeedData = {
       link: "https://www.tuko.co.ke/business-economy/technology/560881-elon-musk-takes-youtube-launching-x-tv-streaming/",
       owner: "Tuko News"
     },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/ZW0lOI_7vtIaD6FjzG7BSHiQqdibuK-68mQLZRwhwFBwrkksoQSQLaUCrzWY2xjARbbopWUQSK09xduQK17mnkfbPlsV=s512",
-      title:
-        "Gen Z protests eroded Sh53 billion at NSE in three months – report",
-      link: "https://www.the-star.co.ke/business/kenya/2024-08-22-gen-z-protests-eroded-sh53-billion-at-nse-in-three-months-report/",
-      owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
-    },
+
     {
       photo: "https://cdn.tuko.co.ke/images/720/79a98c80d1923552.webp?v=1",
       title:
@@ -334,13 +388,7 @@ const FeedData = {
       link: "https://www.tuko.co.ke/business-economy/capital-market/559584-ncba-bank-explains-how-ksh-98-billion-profit-economic-challenges/",
       owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
     },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/smQ9roSJBu59MDBgKvp8KdjI1SI6XMXG_blcF_pyKjZ7rqMqmxf0HU2Do9S1SIAdcL4md7BdFbTY0roZEtuyTBedle1Xhaff6XisNY_n=s750",
-      title: "Kenya drives Google search for AI meaning and use",
-      link: "https://www.the-star.co.ke/business/kenya/2024-08-22-kenya-drives-google-search-for-ai-meaning-and-use/",
-      owner: "https://static-tuko.akamaized.net/tuko/img/logo-header.svg"
-    },
+
     {
       photo:
         "https://ocdn.eu/pulscms-transforms/1/1dsk9kpTURBXy9mYWRlY2Y0Nzg0OWZkMDE5NjhiZTdmZjY3MjgxY2M1Ny5wbmeSlQM4AM0DeM0B9JMFzQMWzQGu3gACoTAGoTEA",
@@ -398,14 +446,7 @@ const FeedData = {
       owner:
         "https://kenyanwallstreet.com/wp-content/uploads/2018/04/The-Kenyan-Wall-Street-01-3.png"
     },
-    {
-      photo:
-        "https://lh3.googleusercontent.com/cv4mkfxL4W1Ed0TlCFe0PXlKEKJ4jVUxJiBODdyK0V_U1BjQPdrZQ9-hR5SXjhbFqfUNvgtOFzq5WaQBCzBIda82kH5tIOekRPHJ7PbXVXk=s750",
-      title:
-        "Kenya top African states reaping big from business process outsourcing",
-      link: "https://www.the-star.co.ke/business/kenya/2024-08-27-kenya-top-african-states-reaping-big-from-business-process-outsourcing/",
-      owner: "https://www.the-star.co.ke/publication/custom/static/logo.png"
-    },
+
     {
       photo: "https://cdn.tuko.co.ke/images/720/78973a686f21452f.webp?v=1",
       title:
@@ -600,6 +641,31 @@ const FeedData = {
   Tanzania: [
     {
       photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J8QWN7A6SHS462C66NCGZ816.webp",
+      title: "US slates $44.1m for democracy oversight",
+      link: "https://www.ippmedia.com/the-guardian/news/local-news/read/us-slates-441m-for-democracy-oversight-2024-09-26-222420",
+      owner:
+        "https://www.ippmedia.com/storage/post-feature-images/01J8QWN7A6SHS462C66NCGZ816.webp"
+    },
+    {
+      photo:
+        "https://s.yimg.com/ny/api/res/1.2/Wu9jEW5PPa1Dxcwb3ILKsA--/YXBwaWQ9aGlnaGxhbmRlcjt3PTcwNTtoPTQ3MTtjZj13ZWJw/https://media.zenfs.com/en/prnewswire.com/20e3b6d757505189fa5e3b28bc2788cb",
+      title: "Bank of Tanzania moves to rein in digital lenders",
+      link: "https://www.thecitizen.co.tz/tanzania/business/bank-of-tanzania-moves-to-rein-in-digital-lenders-4775828",
+      owner:
+        "https://cdn08.allafrica.com/download/pic/main/main/csiid/00360461:869b16e2be2df5917ea092739d15d21f:arc614x376:w735:us1.jpg"
+    },
+    {
+      photo:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/09/DCF-CITI-CRDB-Loan-Tanzania-SMEs.png",
+      title:
+        "DFC and Citi Announce $330 Million Loan for Tanzania’s SMEs via CRDB Bank",
+      link: "https://www.tanzaniainvest.com/finance/banking/dfc-citi-crdb-330-million-loan-smes",
+      owner:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/09/DCF-CITI-CRDB-Loan-Tanzania-SMEs.png"
+    },
+    {
+      photo:
         "https://www.ippmedia.com/storage/post-feature-images/01J7X896QT45Q5SERZD61E96VP.webp",
       title: "The future of digital assets in Tanzania",
       link: "https://www.ippmedia.com/the-guardian/business/read/the-future-of-digital-assets-in-tanzania-2024-09-16-140800",
@@ -752,13 +818,7 @@ const FeedData = {
       owner:
         "https://www.capitalfm.co.ke/business/files/2020/03/BUSINESS-Siteweb-LOGO.png"
     },
-    {
-      photo:
-        "https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs",
-      title: "Tanzanian (DSEI) Market Analysis & Valuation",
-      link: "https://simplywall.st/markets/tz",
-      owner: "https://simplywall.st/?view"
-    },
+  
     {
       photo:
         "https://www.tanzaniainvest.com/wp-content/uploads/2024/08/UDSM-Tanzania-Koea-Yulho-MOU.png",
@@ -768,14 +828,7 @@ const FeedData = {
       owner:
         "https://www.tanzaniainvest.com/wp-content/uploads/2023/02/TanzaniaInvest-logo-2023-white-600x80-1.png"
     },
-    {
-      photo:
-        "https://www.tanzaniainvest.com/agriculture/us-to-invest-83-million-in-agriculture-and-food-companies",
-      title: "US to Invest $83 Million in 9 Tanzanian Agriculture",
-      link: "https://www.tanzaniainvest.com/agriculture/us-to-invest-83-million-in-agriculture-and-food-companies",
-      owner:
-        "https://www.tanzaniainvest.com/wp-content/uploads/2023/02/TanzaniaInvest-logo-2023-white-600x80-1.png"
-    },
+ 
     {
       photo:
         "https://www.tanzaniainvest.com/wp-content/uploads/2024/08/Tanzania-Fintech-Sandbox-BOT.png",
@@ -796,6 +849,39 @@ const FeedData = {
     }
   ],
   Uganda: [
+    {
+      photo:
+        "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/IMG-20240927-WA0076.jpg?w=1080&ssl=1",
+      title:
+        "The Hidden Costs of China’s Cheap Renewable Energy for the Developing World",
+      link: "https://www.pmldaily.com/news/2024/09/the-hidden-costs-of-chinas-cheap-renewable-energy-for-the-developing-world.html",
+      owner:
+        "https://www.pmldaily.com/wp-content/uploads/2020/07/pmldaily-big-2.png"
+    },
+    {
+      photo:
+        "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/Screenshot_20240926-195940.jpg?w=1079&ssl=1",
+      title: "NSSF announces 11.5% interest rate for members",
+      link: "https://www.pmldaily.com/business/2024/09/nssf-announces-11-5-interest-rate-for-members.html",
+      owner:
+        "https://www.pmldaily.com/wp-content/uploads/2020/07/pmldaily-big-2.png"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/-SPk9kpTURBXy85Y2Y1MTI3OGZjYTk1ZDcxZmJhNTQ5ODM3NDk3NmQ1My5qcGeSlQMAzHLNDkDNCASTBc0DFs0Brt4AAqEwBqExAA",
+      title:
+        "Uganda Airlines expands reach to Zambia, Zimbabwe with new routes",
+      link: "https://www.pulse.ug/business/domestic/uganda-airlines-expands-reach-to-zambia-zimbabwe-with-new-routes/vmjbh5m",
+      owner: "https://radp.ocdn.eu/logo/UG-WHITE.svg"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/U6Fk9kpTURBXy81MmE0OWJhMzVjM2EwZjk2NGNmMjI1ZjE5Yzk1ODdiYy5qcGeSlQMAzLvNBgDNA2CTBc0DFs0Brt4AAqEwBqExAA",
+      title:
+        "Gov't calls for establishment of 'Uganda Town' to compete with China Town",
+      link: "https://www.pulse.ug/business/domestic/minister-evelyn-wants-a-uganda-town-to-compete-with-china-town/s4gphp3",
+      owner: "https://radp.ocdn.eu/logo/UG-WHITE.svg"
+    },
     {
       photo:
         "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ4ak-gZNkG1i5teAUdgwAp7KrpVjhXtZd2B4POn3oNvrWxnvCl",

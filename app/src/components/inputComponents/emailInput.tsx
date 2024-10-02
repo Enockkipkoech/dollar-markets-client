@@ -27,7 +27,7 @@ const EmailInput: React.FC<EmailInputProps> = ({
           marginBottom: "8px",
         }}
       >
-        Email
+        {/* Email */}
       </Typography>
       <TextField
         placeholder={placeholder}

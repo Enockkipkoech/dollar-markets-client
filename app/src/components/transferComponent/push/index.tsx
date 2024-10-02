@@ -1,6 +1,7 @@
 import { Box, Button, Drawer, Typography, useTheme } from "@mui/material";
 import React, { ReactElement, useEffect, useState } from "react";
 import { CRYPTO_WALLET } from "@/queries/explore";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import { useMutation, useQuery } from "@apollo/client";
 import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
@@ -31,7 +32,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [token, setToken] = useState("");
-  const [method, setMethod] = useState<string>("crypto");
+  const [method, setMethod] = useState<string>("Crypto");
   const [selectedToken, setSelectedToken] = useState<string>("");
   const router = useRouter();
 
@@ -132,34 +133,54 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
       phone: phoneNumber,
       email,
       token: selectedToken,
-      method: selectedMethod,
+      method: method,
+    }).then(() => {
+      onClose();  // Close the modal after submission
+    }).catch((error) => {
+      console.error("Error:", error);
+      toast.error(
+        pushError?.message || "An error occurred while processing your request"
+      );
     });
   };
 
   const {
-    loading: walletLoading,
-    error: walletError,
-    data: wallet,
-    refetch: refetchWallet,
+    loading: cryptoLoading,
+    error: cryptoError,
+    data: cryptoWallet,
   } = useQuery(CRYPTO_WALLET);
 
+  const {
+    loading: walletLOading,
+    error: walletLError,
+    data: fiatWallet,
+    refetch: refetchWallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    skip: method !== "wallet",
+  });
+
   useEffect(() => {
-    if (wallet) {
-      setTokens(wallet.myCryptoWallet); // Set tokens when wallet data is fetched
-      const defaultToken = wallet.myCryptoWallet.find(
+    if (method === "crypto" && cryptoWallet) {
+      setTokens(cryptoWallet.myCryptoWallet); // Set tokens for crypto wallet
+      const defaultToken = cryptoWallet.myCryptoWallet.find(
         (crypto) => crypto.symbol === "USDT"
       );
       setToken(defaultToken?.address || "");
+    } else if (method === "wallet" && fiatWallet) {
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for fiat wallet
+      setSelectedToken("USD");
     }
-  }, [wallet]);
+  }, [method, cryptoWallet, fiatWallet]);
 
   // Method change handler
   const handleMethodChange = (method: string) => {
+    console.log("Method:", method);
     setMethod(method); // Update selected method
     if (method === "crypto") {
-      setTokens(wallet?.myCryptoWallet || []); // Set crypto tokens
-      setSelectedToken(wallet?.myCryptoWallet[0]?.address || "");
+      setTokens(cryptoWallet?.myCryptoWallet || []); // Set crypto tokens
+      setSelectedToken(cryptoWallet?.myCryptoWallet[0]?.address || "");
     } else if (method === "wallet") {
+      refetchWallet(); // Refetch fiat wallet data
       setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for wallet
       setSelectedToken("USD");
     }
@@ -275,6 +296,17 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
 
             {/* Email Field */}
             <Box>
+            <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Receiver's Email
+              </Typography>
               <EmailInput
                 value={email}
                 onChange={handleEmailChange}
