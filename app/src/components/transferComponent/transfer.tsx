@@ -1,4 +1,4 @@
-import { Box, Grid, styled, Typography, useTheme } from "@mui/material";
+import { Box, Button, Grid, styled, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
@@ -22,6 +22,27 @@ import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
 import { fontFamily, width } from "@mui/system";
 import CurrencyComponent from "./currencyRates";
 
+const TButton = styled(Button)({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "#D6FC3E",
+  // not capitalaizing texts
+  textTransform: "none",
+  width: "100%",
+  height: "50px",
+  borderRadius: "8px",
+  fontFamily: "DM Sans",
+  fontWeight: 700,
+  fontSize: "14px",
+  color: "#131316",
+  cursor: "pointer",
+  // hover
+  "&:hover": {
+    background: "#D6FC3E",
+  },
+});
+
 const SupportedCountriesData = [
   {
     name: "Kenya",
@@ -31,22 +52,22 @@ const SupportedCountriesData = [
     name: "Uganda",
     image: "/uganda.png",
   },
-  {
-    name: "Nigeria",
-    image: "/nigeria.png",
-  },
-  {
-    name: "Tanzania",
-    image: "/tanzania.png",
-  },
+  // {
+  //   name: "Nigeria",
+  //   image: "/nigeria.png",
+  // },
+  // {
+  //   name: "Tanzania",
+  //   image: "/tanzania.png",
+  // },
   {
     name: "Rwanda",
     image: "/rwanda.png",
   },
-  {
-    name: "Ghana",
-    image: "/ghana.png",
-  },
+  // {
+  //   name: "Ghana",
+  //   image: "/ghana.png",
+  // },
 ];
 
 interface ExploreProps {
@@ -189,7 +210,7 @@ const Transfer = () => {
             </Typography>
           </Box>
 
-          <FlexRowItems sx={{ mt: "10px" }}>
+          {/* <FlexRowItems sx={{ mt: "10px" }}>
             {Menu.map((item, index) => (
               <Box
                 key={index}
@@ -243,7 +264,8 @@ const Transfer = () => {
                 </Box>
               </Box>
             ))}
-          </FlexRowItems>
+          </FlexRowItems> */}
+          {/* <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton> */}
 
           <FlexRowItems
             sx={{
@@ -273,6 +295,9 @@ const Transfer = () => {
             <Image src="/seamless.png" height={70} width={178} alt="" />
           </FlexRowItems>
 
+          <TButton onClick={() => router.push("/transfer2")}>Get Started</TButton>
+
+{/* 
           <ComponentWithImage>
             <header>
               Requesting &<br /> Accepting &nbsp;<span>Payments</span>&nbsp;
@@ -280,7 +305,7 @@ const Transfer = () => {
               Shouldn’t Be Hard
             </header>
             <img src="/requestingAccepting.png" alt="requestingAccepting" />
-          </ComponentWithImage>
+          </ComponentWithImage> */}
 
           <ComponentWithImage>
             <header>
@@ -298,7 +323,7 @@ const Transfer = () => {
               Request, send, receive money from anywhere in the world, However
               you want.
             </p>
-            <img src="/map.png" alt="requestingAccepting" />
+            <img src="/map2.png" alt="requestingAccepting" />
           </ComponentWithImage>
           <ComponentWithImage>
             <header>
@@ -315,7 +340,7 @@ const Transfer = () => {
                     <img src={country.image} alt={country.name} />
                     <span className="name">{country.name}</span>
                   </Box>
-                  <span className="arrow">{">"}</span>
+                  {/* <span className="arrow">{">"}</span> */}
                 </CountryListBox>
               ))}
             </FlexColumnItems>
@@ -349,7 +374,7 @@ const Transfer = () => {
             </Box>
           </Box> */}
 
-          <PushTransferModal
+          {/* <PushTransferModal
             open={isPushModalOpen}
             onClose={handleClosePushModal}
           />
@@ -360,7 +385,7 @@ const Transfer = () => {
           <ClaimTransferModal
             open={isClaimModalOpen}
             onClose={handleCloseClaimModal}
-          />
+          /> */}
         </Box>
       </DefaultLayout>
     </>

@@ -6,9 +6,11 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import React, { useState } from "react";
-import { useMutation } from "@apollo/client";
+import React, { useEffect, useState } from "react";
+import { useMutation, useQuery } from "@apollo/client";
+import { CRYPTO_WALLET } from "@/queries/explore";
 import { PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
+import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
@@ -17,6 +19,8 @@ import FormTextInput from "@/components/inputComponents/textInput";
 import PhoneNumber from "@/components/phoneNumber";
 import AmountInput from "@/components/inputComponents/amountInput";
 import EmailInput from "@/components/inputComponents/emailInput";
+import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
+import MethodInput from "@/components/inputComponents/methodInput";
 
 interface PullTransferModalProps {
   open: boolean;
@@ -34,6 +38,17 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [description, setDescription] = useState("");
+  const [tokens, setTokens] = useState<Array<any>>([]);
+  const [token, setToken] = useState("");
+  const [method, setMethod] = useState<string>("Crypto");
+  const [selectedToken, setSelectedToken] = useState<string>("");
+
+  const [methods, setMethods] = useState<
+    Array<{ label: string; value: string }>
+  >([
+    { label: "Crypto", value: "crypto" },
+    { label: "Wallet", value: "wallet" },
+  ]);
 
   const router = useRouter();
 
@@ -49,6 +64,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     name?: string;
     phone: string;
     description: string;
+    method: string;
+    token?: string;
   }) => {
     try {
       const { data } = await payPull({
@@ -60,6 +77,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
             phone: opts.phone,
             description: opts.description,
             currency: "KES",
+            method: opts.method,
+            token: opts.token,
           },
         },
       });
@@ -99,13 +118,21 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     email: false,
     token: false,
     description: false,
+    method: false,
   });
 
   const handleSubmit = () => {
     let hasError = false;
-
     // Validate fields
-    const fields = ["name", "phone", "email", "description", "amount"] as const;
+    const fields = [
+      "name",
+      "phone",
+      "email",
+      "description",
+      "amount",
+      "method",
+      "token",
+    ] as const;
     fields.forEach((field) => {
       if (!eval(field)) {
         setError((prev) => ({ ...prev, [field]: true }));
@@ -113,6 +140,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       } else {
         setError((prev) => ({ ...prev, [field]: false }));
       }
+      console.log(field, eval(field));
     });
 
     if (!hasError) {
@@ -122,9 +150,63 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         phone: phone,
         email: email,
         description,
+        method: method!,
+        token: token,
+      }).then(() => {
+        onClose();
       });
     }
   };
+
+  const {
+    loading: cryptoLoading,
+    error: cryptoError,
+    data: cryptoWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+  const {
+    loading: walletLOading,
+    error: walletLError,
+    data: fiatWallet,
+    refetch: refetchWallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    skip: method !== "wallet",
+  });
+
+  useEffect(() => {
+    if (method === "crypto" && cryptoWallet) {
+      setTokens(cryptoWallet.myCryptoWallet);
+      const defaultToken = cryptoWallet.myCryptoWallet.find(
+        (crypto) => crypto.symbol === "USDT"
+      );
+      setToken(defaultToken?.address || "");
+      setSelectedToken(defaultToken?.address || "");
+    } else if (method === "wallet") {
+      refetchWallet();
+      setTokens([{ symbol: "USD", address: "USD" }]);
+      setToken("USD");
+      setSelectedToken("USD");
+    }
+  }, [method, cryptoWallet, fiatWallet]);
+
+  // Method change handler
+  const handleMethodChange = (newMethod: string) => {
+    setMethod(newMethod);
+    // Reset token when changing methods
+    setToken("");
+    setSelectedToken("");
+  };
+
+  const handleTokenChange = (newToken: string) => {
+    setToken(newToken);
+    setSelectedToken(newToken);
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
+
+  // const handleMethodChange = (method: string) => {
+  //   setSelectedMethod(method);
+  // };
 
   const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setAmount(event.target.value);
@@ -157,6 +239,16 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
             overflowY: "auto",
             padding: 3,
             paddingBottom: "6rem",
+            "@media (min-width: 600px)": {
+              width: "396px",
+              left: "40%",
+              transform: "translateX(-50%)",
+            },
+            "@media (max-width: 599px)": {
+              width: "100vw",
+              left: "0",
+              transform: "none",
+            },
           },
         }}
       >
@@ -191,7 +283,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
                   marginBottom: "8px",
                 }}
               >
-                Receiver Phone Number
+                Sender Phone Number
               </Typography>
 
               <Box sx={{ width: "100%" }}>
@@ -217,6 +309,17 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
 
             {/* Email Field */}
             <Box>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Sender's Email
+              </Typography>
               <EmailInput
                 value={email}
                 onChange={handleEmailChange}
@@ -270,6 +373,24 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
                 }}
               />
             </Box>
+            <MethodInput
+              method={method}
+              methods={methods}
+              onMethodChange={handleMethodChange}
+              error={error.method}
+              sx={{}}
+            />
+
+            {/* Select Token */}
+            {method === "crypto" && (
+              <TokenSelectInput
+                token={selectedToken}
+                tokens={tokens}
+                onTokenChange={handleTokenChange}
+                error={error.token}
+                sx={{}}
+              />
+            )}
           </Box>
 
           <Box
@@ -293,8 +414,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
             </Button>
           </Box>
         </Box>
-        </Drawer>
-      </Box>
+      </Drawer>
+    </Box>
   );
 };
 
@@ -323,6 +444,5 @@ const cancelButtonStyle = {
   color: "#575B66",
   borderColor: "#1018280D",
 };
-
 
 export default withAuth(PullTransferModal);

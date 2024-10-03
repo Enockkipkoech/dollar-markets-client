@@ -9,12 +9,13 @@ import RemoveRedEyeOutlinedIcon from "@mui/icons-material/RemoveRedEyeOutlined";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { CardContainer, ItemsColumn, ItemsRow } from "@/styles/instant-styles";
 import { useMutation, useQuery } from "@apollo/client";
+
 import {
   GET_FIAT_WALLET_QUERY,
   FIAT_TRANSACTION_QUERY,
   FIAT_WALLET_SEND_MONEY,
 } from "../../queries/payment";
-import TransactionsTable from "@/components/wallet/transactions";
+import TransactionsTable from "@/components/wallet/transactions"; //the transactions table component
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthProvider";
@@ -71,6 +72,8 @@ const DollarWallet = () => {
     }
   };
 
+
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
@@ -85,7 +88,7 @@ const DollarWallet = () => {
 
       if (response.data.fiatWalletSendMoney.status == "success") {
         toast.success("Successful sent money. Redirecting...");
-        //refetch wallet bl & tx after sending money
+        //refetch wallet bl & transactions after sending money
         refetchWallet();
         refetchTransactions();
 
@@ -147,14 +150,16 @@ const DollarWallet = () => {
     variables: {},
   });
 
+  console.log("Wallet dollar: ", wallet);
+
   const {
     loading: transactionsLoading,
     error: transactionsError,
     data: transactions,
     refetch: refetchTransactions,
-  } = useQuery(FIAT_TRANSACTION_QUERY, {
+  } = useQuery(FIAT_TRANSACTION_QUERY, { //used to fetch recent transactions.
     variables: {
-      take: 10,
+      take: 100,
       skip: 0,
     },
   });
@@ -377,7 +382,7 @@ const DollarWallet = () => {
             My Transactions
           </Typography>
 
-          <TransactionsTable
+          <TransactionsTable // Transactions table component showing recent transactions using the current currency rate.
             isLoading={transactionsLoading}
             isError={!!transactionsError}
             transactions={transactions?.fiatTransactions || []}

@@ -23,6 +23,7 @@ const flags = [
   { name: "Burundi", src: Burundi },
   { name: "Rwanda", src: Rwanda },
   { name: "Tanzania", src: Tanzania },
+  {name: "Uganda", src: Uganda},
 ];
 
 const index = () => {

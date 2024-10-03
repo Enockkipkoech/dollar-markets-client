@@ -27,13 +27,13 @@ const Container = styled(Box)({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  textAlign: "center",
+  textAlign: "center"
 });
 const AnimationSection = styled(Box)({
   height: "2.5rem",
   overflow: "hidden",
   margin: "0 0.2rem",
-  display: "inline-block",
+  display: "inline-block"
 });
 
 const AnimatedText = styled(Box)({
@@ -49,8 +49,8 @@ const AnimatedText = styled(Box)({
     height: "2.5rem",
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-  },
+    justifyContent: "center"
+  }
 });
 
 const HomepageContainer = styled(Box)({
@@ -68,18 +68,18 @@ const HomepageContainer = styled(Box)({
     margin: 0,
     lineHeight: 1.5,
     "& .mega-app": {
-      color: "#D6FC3E",
+      color: "#D6FC3E"
     },
     "& .dollar-container": {
       display: "flex",
       alignItems: "center",
-      gap: "8px",
+      gap: "8px"
     },
     "& .dollar-sign": {
       width: "21px",
-      height: "21px",
-    },
-  },
+      height: "21px"
+    }
+  }
 });
 const PoweredText = styled(Box)({
   h6: {
@@ -90,9 +90,9 @@ const PoweredText = styled(Box)({
     margin: 0,
     lineHeight: 1.5,
     "& .powered": {
-      color: "#A8C538",
-    },
-  },
+      color: "#A8C538"
+    }
+  }
 });
 
 const CircleButtonsContainer = styled(Box)({
@@ -106,8 +106,8 @@ const CircleButtonsContainer = styled(Box)({
     fontSize: "12px",
     fontWeight: 400,
     color: "#FFFFFF",
-    textAlign: "center",
-  },
+    textAlign: "center"
+  }
 });
 
 const CircleBtn = styled(Box)({
@@ -124,8 +124,8 @@ const CircleBtn = styled(Box)({
 
   "& img": {
     width: "25px",
-    height: "25px",
-  },
+    height: "25px"
+  }
 });
 
 const TapToView = styled(Button)({
@@ -139,18 +139,18 @@ const TapToView = styled(Button)({
   height: "62px",
   borderRadius: "8px",
   "& img": {
-    marginRight: "5px",
+    marginRight: "5px"
   },
   "&:hover": {
     backgroundColor: "#D6FC3E",
-    color: "#000000",
-  },
+    color: "#000000"
+  }
 });
 
 const MoneySection = styled(Box)({
   display: "flex",
   flexDirection: "column",
-  marginTop: "30px",
+  marginTop: "30px"
 });
 
 const SectionHeading = styled(Box)({
@@ -163,14 +163,14 @@ const SectionHeading = styled(Box)({
     fontFamily: "DM Sans",
     fontWeight: 700,
     fontSize: "32px",
-    color: "#FFFFFF",
+    color: "#FFFFFF"
   },
   "& span": {
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "14px",
-    color: "#A3A3A4",
-  },
+    color: "#A3A3A4"
+  }
 });
 
 const StartButton = styled(Button)({
@@ -190,8 +190,8 @@ const StartButton = styled(Button)({
   cursor: "pointer",
   // hover
   "&:hover": {
-    background: "#D6FC3E",
-  },
+    background: "#D6FC3E"
+  }
 });
 
 const MoneyButtonsContainer = styled(Box)({
@@ -214,9 +214,9 @@ const MoneyButtonsContainer = styled(Box)({
       fontSize: "12px",
       fontWeight: 700,
       color: "#F9FAFB",
-      textAlign: "center",
-    },
-  },
+      textAlign: "center"
+    }
+  }
 });
 
 const MakeMoneyBtn = styled(Box)({
@@ -246,14 +246,14 @@ const Mcontainer = styled(Box)({
   "& img": {
     width: "10px",
     height: "5px",
-    fill: "#D6FC3E",
+    fill: "#D6FC3E"
   },
   "& h2": {
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "10px",
-    color: "#FFFFFF",
-  },
+    color: "#FFFFFF"
+  }
 });
 const TurnTradeContainer = styled(Box)({
   display: "flex",
@@ -267,15 +267,15 @@ const TurnTradeContainer = styled(Box)({
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "13px",
-    marginTop: "10px",
+    marginTop: "10px"
   },
   ".reward-text": {
     color: "#A3A3A4",
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "15px",
-    marginTop: "20px",
-  },
+    marginTop: "20px"
+  }
 });
 
 const SwapContainer = styled(Box)({
@@ -292,8 +292,8 @@ const SwapContainer = styled(Box)({
     color: "#A1A1A2",
     fontFamily: "DM Sans",
     fontWeight: 300,
-    fontSize: "16px",
-  },
+    fontSize: "16px"
+  }
 });
 
 const StepsContainer = styled(Box)({
@@ -309,20 +309,20 @@ const StepsContainer = styled(Box)({
     fontFamily: "DM Sans",
     fontWeight: 700,
     fontSize: "32px",
-    textAlign: "center",
+    textAlign: "center"
   },
   ".title": {
     color: "#FFFFFF",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "16.88px",
+    fontSize: "16.88px"
   },
   ".content": {
     color: "#A1A1A2",
     fontFamily: "DM Sans",
     fontWeight: 400,
-    fontSize: "13px",
-  },
+    fontSize: "13px"
+  }
 });
 
 const DollarContainer = styled(Box)({
@@ -338,43 +338,43 @@ const DollarContainer = styled(Box)({
   gap: "10px",
   "& img": {
     width: "292px",
-    height: "209px",
+    height: "209px"
   },
   ".content": {
     fontFamily: "DM Sans",
     fontWeight: 400,
     fontSize: "16px",
-    color: "#E2E3E7",
-  },
+    color: "#E2E3E7"
+  }
 });
 
 const circleButtonData = [
   { src: "/T1.svg", text: "Earn", link: "/#earn" },
   { src: "/E1.svg", text: "Trade", link: "/#trade" },
   { src: "/X1.svg", text: "Swap", link: "/#swap" },
-  { src: "/gift.svg", text: "Gifts", link: "/#gifts" },
+  { src: "/gift.svg", text: "Gifts", link: "/#gifts" }
 ];
 
 const moneyButtonData = [
   {
     src: "/Guide.svg",
     text: "Guides",
-    link: "/workOnline#make-money-guides",
+    link: "/workOnline#make-money-guides"
   },
   {
     src: "/Blogs.svg",
     text: "Blogs",
-    link: "/workOnline#make-money-blogs",
+    link: "/workOnline#make-money-blogs"
   },
   {
     src: "/trends.svg",
     text: "Trends",
-    link: "/workOnline#make-money-trends",
+    link: "/workOnline#make-money-trends"
   },
   {
     src: "/masterclass1.svg",
     text: "Masterclasses",
-    link: "/copytrading/proTraders",
+    link: "/copytrading/proTraders"
   },
   {
     src: "/Experts.svg",
@@ -391,22 +391,22 @@ const moneyButtonData = [
 const stepsData = [
   {
     image: "/homepage2/register.svg",
-    title: "Register as a copy trader",
+    title: "Fund your Account",
     content:
-      "Create your DollarsApp account, verify your identity, and fund it with at least $35 to start copy trading.",
+      "While logged in, navigate to the wallet section and top up a minimum of $35."
   },
   {
     image: "/homepage2/follow.svg",
-    title: "Follow  & Copy Top Traders",
+    title: "Follow & Copy Top Traders",
     content:
-      "Browse DollarsApp's top performers, select traders matching your goals, set your investment, and auto-copy their trades.",
+      "Browse the listed expert traders, select the one matching your goals, set your investment amount, and confirm to auto-copy their trades."
   },
   {
     image: "/homepage2/win.svg",
     title: "Win & Share with community",
     content:
-      "Monitor your profits, share insights, and learn from fellow traders in the DollarsApp community.",
-  },
+      "Monitor your profits, share insights, and learn from fellow traders in the Dollars App community."
+  }
 ];
 
 const Homepage = () => {
@@ -662,14 +662,14 @@ const Homepage = () => {
                 width: "396px",
                 height: "100%",
                 left: "50%",
-                transform: "translateX(-50%)",
+                transform: "translateX(-50%)"
               },
               "@media (max-width: 599px)": {
                 width: "100%",
                 height: "100%",
                 left: "50%",
-                transform: "translateX(-50%)",
-              },
+                transform: "translateX(-50%)"
+              }
             }}
           >
             <Box
@@ -677,7 +677,7 @@ const Homepage = () => {
                 display: "flex",
                 position: "relative",
                 width: "94%",
-                margin: "auto",
+                margin: "auto"
               }}
             >
               <RatesCardComponent toggleShow={handleTapToView} />
@@ -688,8 +688,8 @@ const Homepage = () => {
           <SectionHeading>
             <h1>Earn Dollars</h1>
             <span>
-              Explore Guides, participate in copy trading and follow financial
-              markets trends to start earning dollars.
+              Learn income generation tips through expert guides, educational
+              resources, and insights into financial markets trends.
             </span>
           </SectionHeading>
           <MoneyButtonsContainer>
@@ -712,7 +712,7 @@ const Homepage = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "50px",
+              marginTop: "50px"
             }}
           >
             <StartButton onClick={() => router.push("/Earn")}>
@@ -727,10 +727,10 @@ const Homepage = () => {
           </h1>
 
           <span className="trade-moves">
-            Explore smart trading opportunities. Copy successful traders'
-            strategies, engage in secure peer-to-peer transactions, and use
-            community insights to your advantage. From beginners to experts,
-            Dollars App offers tools and social connections for everyone.
+            Engage in secure peer-to-peer transactions and replicate top
+            traders' strategies, regardless of whether you're new or
+            experienced, through our advanced yet simplified DIY iP2P & copy
+            trading tools.
           </span>
         </TurnTradeContainer>
         <br />
@@ -741,7 +741,7 @@ const Homepage = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            marginTop: "20px",
+            marginTop: "20px"
           }}
         >
           <StartButton onClick={() => router.push("/grow-money")}>
@@ -756,7 +756,7 @@ const Homepage = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: "20px",
-                paddingTop: "1rem",
+                paddingTop: "1rem"
               }}
               key={index}
             >
@@ -778,7 +778,7 @@ const Homepage = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "25px",
+              marginTop: "25px"
             }}
           >
             <StartButton onClick={() => router.push("/copytrading/proTraders")}>
@@ -794,7 +794,7 @@ const Homepage = () => {
               alignItems: "center",
               width: "100%",
               justifyContent: "center",
-              padding: "1.7rem 0",
+              padding: "1.7rem 0"
             }}
           >
             <Image src="/Swap.svg" alt="swap" width={248} height={124} />
@@ -814,7 +814,8 @@ const Homepage = () => {
             <br />
           </h1>
           <span className="swap-dollars">
-            You’re One Step Away from Making your First Dollar with Dollars App
+            You’re A Click Away from Growing your Digital Assets portfolio with
+            Dollars App.
           </span>
 
           <Box
@@ -823,7 +824,7 @@ const Homepage = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "25px",
+              marginTop: "25px"
             }}
           >
             <StartButton onClick={() => router.push("/swap")}>
@@ -834,14 +835,13 @@ const Homepage = () => {
 
         <TurnTradeContainer id="gifts">
           <h1>
-            Get <span style={{color:"#D6FC3E"}}>Rewarded</span> for
+            Get <span style={{ color: "#D6FC3E" }}>Rewarded</span> for
             <br />
-             using  Dollars
-            App
+            using Dollars App
             <br />
           </h1>
           <span className="reward-text">
-            Join Dollars App today to earn dollars effortlessly! Unlock endless
+            Trade, learn and refer to earn dollars effortlessly! Unlock endless
             opportunities and cash rewards.
             <br />
             <br />
@@ -858,7 +858,7 @@ const Homepage = () => {
               alignItems: "center",
               marginTop: "20px",
               gap: "1rem",
-              cursor: "pointer",
+              cursor: "pointer"
             }}
             onClick={() => router.push("/news")}
           >
@@ -871,7 +871,7 @@ const Homepage = () => {
                 // paddingLeft: "20px",
                 display: "flex",
                 alignItems: "center",
-                gap: "1px",
+                gap: "1px"
               }}
             >
               Learn more
@@ -903,7 +903,7 @@ const Homepage = () => {
             sx={{
               display: "flex",
               alignItems: "center",
-              width: "100%",
+              width: "100%"
             }}
           >
             <img src="/homepage2/dollar.png" alt="GetDollars" />
@@ -915,8 +915,8 @@ const Homepage = () => {
             <br />
           </h1>
           <span className="content">
-            Get the latest dollar rates, convert and track your dollars with
-            ease.
+            Get the latest dollar rates, convert currencies, and track your
+            dollar transactions effortlessly.
           </span>
           <Box
             sx={{
@@ -924,7 +924,7 @@ const Homepage = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "25px",
+              marginTop: "25px"
             }}
           >
             <StartButton onClick={() => router.push("/landing/singleProduct")}>

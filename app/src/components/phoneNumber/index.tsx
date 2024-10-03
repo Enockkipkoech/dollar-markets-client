@@ -9,6 +9,7 @@ interface PhoneNumberProps {
   placeholder?: string;
   error?: boolean;
   sx?: SxProps<Theme>;
+  disabled?: boolean;
 }
 
 const StyledPhoneInput = styled(PhoneInput)<{ error?: boolean }>(
