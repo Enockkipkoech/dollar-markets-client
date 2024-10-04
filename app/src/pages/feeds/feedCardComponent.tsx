@@ -21,6 +21,57 @@ const FeedData = {
   Rwanda: [
     {
       photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/PM_World-Bank-700x375.jpg",
+      title: "World Bank Strengthens Development Partnership with Rwanda",
+      link: "https://rwandadispatch.com/world-bank-strengthens-development-partnership-with-rwanda/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo: "https://rwandadispatch.com/wp-content/uploads/2022/02/EU.jpg",
+      title:
+        "EU to Slash €2 Billion in Development Spending, Low-Income Nations Most Affected",
+      link: "https://rwandadispatch.com/eu-to-slash-e2-billion-in-development-spending-low-income-nations-most-affected/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Ambassdor-Thorpe-700x375.jpg",
+      title: "Rwanda-UK Relations Remain Strong Amid Migration Policy Shift",
+      link: "https://rwandadispatch.com/rwanda-uk-relations-remain-strong-amid-migration-policy-shift/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Kagame_Edgars-700x375.jpg",
+      title: "Presidents Kagame and Rinkēvičs Explore New Partnerships",
+      link: "https://rwandadispatch.com/presidents-kagame-and-rinkevics-explore-new-partnerships/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Lab-photo-700x375.jpg",
+      title:
+        "Rwanda to Launch Marburg Vaccine Trials as U.S. Sends Experts Amid Deadly Outbreak",
+      link: "https://rwandadispatch.com/rwanda-to-launch-marburg-vaccine-trials-as-u-s-sends-experts-amid-deadly-outbreak/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Bus_delivery-700x375.jpg",
+      title:
+        "Rwanda Receives Electric Buses, A Major Leap Towards Sustainable Urban Transport",
+      link: "https://rwandadispatch.com/rwanda-receives-electric-buses-a-major-leap-towards-sustainable-urban-transport/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Marburg-700x375.jpg",
+      title: "Rwanda Suspends School Visits Amid Marburg Outbreak",
+      link: "https://rwandadispatch.com/rwanda-suspends-school-visits-amid-marburg-outbreak/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
         "https://rwandadispatch.com/wp-content/uploads/2024/09/Export_products-700x375.jpg",
       title: "Rwanda starts exporting goods through AfCFTA agreement",
       link: "https://rwandadispatch.com/rwanda-starts-exporting-goods-through-afcfta-agreement/",
@@ -249,6 +300,56 @@ const FeedData = {
     }
   ],
   Kenya: [
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/03/CBKS.png",
+      title: "Markets Expect CBK to Cut Interest Rates Again",
+      link: "https://kenyanwallstreet.com/markets-expect-cbk-to-further-cut-interest-rates/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/10/AFC-Eurobond-announcement-750x375.jpg",
+      title:
+        "African Finance Corporation Issues US$500mn Eurobond Listed on LSE",
+      link: "https://kenyanwallstreet.com/african-finance-corporation-issues-us500mn-eurobond-listed-on-lse/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2022/02/grocery-food-kiosk.jpeg",
+      title: "Kenya’s Inflation Eases to 3.6% in September",
+      link: "https://kenyanwallstreet.com/kenyas-inflation-eases-to-3-6-in-september/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/10/Sky-Foods.jpeg",
+      title:
+        "Sky Foods Collapses, 7 years after Acquiring ‘Treetops’ Juice Brand",
+      link: "https://kenyanwallstreet.com/sky-foods-collapses-7-years-after-acquiring-treetops-juice-brand/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/21be65f35f6e443c.webp?v=1",
+      title:
+        "Green Card Application Officially Opens: Requirements and Eligibility for 2026 Diversity Visa",
+      link: "https://www.tuko.co.ke/business-economy/564391-green-card-application-officially-opens-requirements-eligibility-diversity-visa-program/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/ef36581120cd6701.webp?v=1",
+      title:
+        "NSE Beats African Peers in Returns for Foreign Investors on Strong Shilling",
+      link: "https://www.tuko.co.ke/business-economy/564412-nse-beats-african-peers-returns-foreign-investors-strong-shilling/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/d81194fcd3d8b9f3.webp?v=1",
+      title:
+        "Safaricom vs Starlink: Telco Explains Why It Didn't Cut Internet Prices",
+      link: "https://www.tuko.co.ke/business-economy/technology/564406-safaricom-starlink-telco-explains-didnt-cut-internet-prices/",
+      owner: "https://www.tuko.co.ke/"
+    },
     {
       photo:
         "https://ocdn.eu/pulscms-transforms/1/l6Jk9kpTURBXy85MjQ4YmRhNmMzYWU0YWI5N2I5NDI4ZmIzMzYyNDk3OC5qcGeSlQMAzLrNF6DNDUqTBc0DFs0Brt4AAqEwBqExAA",
@@ -641,6 +742,45 @@ const FeedData = {
   Tanzania: [
     {
       photo:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/07/DSE-Dar-es-Salaam-Stock-Exchange-TanzaniaInvest-logo-2024-2.png",
+      title:
+        "Dar es Salaam Stock Exchange Report – Week 39, 2024: Turnover Nearly Doubles, TCCL Rises by 10%",
+      link: "https://www.tanzaniainvest.com/finance/capitalmarkets/dse-report-week-39-2024",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/10/World-Tourism-Barometer-Report-Tanzania.webp",
+      title:
+        "Tanzania Leads in Tourist Arrivals Growth in Africa In January-July 2024 With +49%",
+      link: "https://www.tanzaniainvest.com/tourism/world-tourism-barometer-report-tourism-arrivals-january-july-2024",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/10/EAC-EU-digital-transformation-workshop-launch-group-photo-2.webp",
+      title:
+        "EAC and EU Launch Workshop to Propel Digital Transformation in East Africa and Tanzania",
+      link: "https://www.tanzaniainvest.com/economy/eac-eu-launch-digital-transformation-workshop",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo:
+        "https://www.tanzaniainvest.com/wp-content/uploads/2024/10/Press-conference-for-oil-and-gas-onshore-blocks-webp.webp",
+      title:
+        "Zanzibar Launches Two New Onshore Blocks for Oil And Gas Exploration",
+      link: "https://www.tanzaniainvest.com/energy/zanzibar-oil-gas-new-onshore-exploration-blocks",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo:
+        "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ49_jQYf4rzFJkR1PwPbytG57_MfymLvZT6qhjtT00PcTqiT2y",
+      title: "Chinese Centre to Boost Tanzanian Trade",
+      link: "https://www.thecitizen.co.tz/tanzania/business/tanzania-s-mahenge-graphite-project-secures-179-million-financing-boost-4764890",
+      owner: "https://www.thecitizen.co.tz/"
+    },
+    {
+      photo:
         "https://www.ippmedia.com/storage/post-feature-images/01J8QWN7A6SHS462C66NCGZ816.webp",
       title: "US slates $44.1m for democracy oversight",
       link: "https://www.ippmedia.com/the-guardian/news/local-news/read/us-slates-441m-for-democracy-oversight-2024-09-26-222420",
@@ -818,7 +958,7 @@ const FeedData = {
       owner:
         "https://www.capitalfm.co.ke/business/files/2020/03/BUSINESS-Siteweb-LOGO.png"
     },
-  
+
     {
       photo:
         "https://www.tanzaniainvest.com/wp-content/uploads/2024/08/UDSM-Tanzania-Koea-Yulho-MOU.png",
@@ -828,7 +968,7 @@ const FeedData = {
       owner:
         "https://www.tanzaniainvest.com/wp-content/uploads/2023/02/TanzaniaInvest-logo-2023-white-600x80-1.png"
     },
- 
+
     {
       photo:
         "https://www.tanzaniainvest.com/wp-content/uploads/2024/08/Tanzania-Fintech-Sandbox-BOT.png",
@@ -849,6 +989,36 @@ const FeedData = {
     }
   ],
   Uganda: [
+    {
+      photo:
+        "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/10/Safeguarding-Uganda1.jpeg?w=1080&ssl=1",
+      title:
+        "Protecting Uganda’s Financial Future: Money Lenders Respond to National Concerns",
+      link: "https://www.pmldaily.com/business/finance/2024/10/protecting-ugandas-financial-future-money-lenders-respond-to-national-concerns.html",
+      owner: "https://www.pmldaily.com/"
+    },
+    {
+      photo:
+        "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/10/Absa.jpg?w=1000&ssl=1",
+      title: "There is No Management Crisis in Uganda, Says UBA",
+      link: "https://www.pmldaily.com/business/2024/10/there-is-no-management-crisis-in-uganda-says-uba.html",
+      owner: "https://www.pmldaily.com/"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/ks-k9kpTURBXy9kMWIwYzU1YjU1Y2MwZTkwMmE4MGUxZDE0YTdkNjVkYi5qcGeSlQMAKM0FAM0C0JMFzQMWzQGu3gACoTAGoTEA",
+      title: "Museveni Vows to Crush Moneylenders",
+      link: "https://www.pulse.ug/business/domestic/museveni-vows-to-crash-money-lenders/k6fqclk",
+      owner: "https://www.pulse.ug/"
+    },
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/lj4k9kpTURBXy8yNDY5N2IwMWMzZDQ3Yjg0MjlhZTg5YjdmMGExYjJjNS5qcGeSlQMAL80F3M0DS5MFzQMWzQGu3gACoTAGoTEA",
+      title:
+        "Uganda's Oil Aspirations on Track as It Receives First Batch of Line Pipes",
+      link: "https://www.pulse.ug/business/domestic/uganda-receives-key-shipment-for-its-oil-project/c58pq3b",
+      owner: "https://www.pulse.ug/"
+    },
     {
       photo:
         "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/09/IMG-20240927-WA0076.jpg?w=1080&ssl=1",
