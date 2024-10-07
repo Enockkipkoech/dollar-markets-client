@@ -242,6 +242,7 @@ const Confirm = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       refetchCurrencyRates();
+      refetchTransaction();
     }, 1000 * 60 * 60);
 
     return () => clearInterval(interval);
@@ -349,11 +350,13 @@ const Confirm = () => {
 
             <Box sx={{ mt: "20px" }}>
               <BlueButton
+                color="primary"
                 sx={{
                   textTransform: "capitalize",
                   fontSize: "14px",
                   fontWeight: 400,
                   borderRadius: "5px",
+                  color: "#fff",
                 }}
                 disabled={
                   notifyTime > 0 ||
@@ -373,7 +376,15 @@ const Confirm = () => {
                     <Typography>Processing ......</Typography>
                   </Box>
                 ) : (
-                  "Completed"
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: "10px",
+                      color: "#000 !important",
+                    }}
+                  >
+                    <Typography>Completed</Typography>
+                  </Box>
                 )}
               </BlueButton>
             </Box>
