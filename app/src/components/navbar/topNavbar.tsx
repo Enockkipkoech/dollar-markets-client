@@ -29,6 +29,7 @@ const TopNavbar = () => {
   const [avatar, setAvatar] = useState<string>(Avatar1);
 
   const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
+  const [countryCode, setCountryCode] = React.useState<string>("KES");
 
   const {
     data: currencyRates,
@@ -147,7 +148,7 @@ const TopNavbar = () => {
                   lineHeight: "1.4rem",
                 }}
               >
-                KES
+                {countrInfo?.country?.code}
               </span>
               {currencyRate}
             </Typography>

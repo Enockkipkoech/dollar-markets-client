@@ -47,7 +47,7 @@ function AuthUser() {
   const [authUser, { loading: authUserLoading, error: authUserError }] =
     useMutation(AUTH_USER_QUERY);
 
-  console.log("authUserError: ", authUser);
+  // console.log("authUserError: ", authUser);
 
   const [
     authVerifyOtp,
@@ -135,6 +135,8 @@ function AuthUser() {
         const response = await authUser({
           variables: { data: { phone: phoneNumber } },
         });
+
+        console.log("Response: ", response);
 
         if (response.data.authUser.token) {
           const notify = () =>

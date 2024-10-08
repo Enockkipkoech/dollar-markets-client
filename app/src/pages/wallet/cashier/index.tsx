@@ -163,7 +163,7 @@ const Deposit = () => {
         value: "1",
       },
     },
-  });
+  });GET_FIAT_WALLET_QUERY
 
   const {
     loading: transactionsLoading,
