@@ -39,8 +39,8 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [methods, setMethods] = useState<
     Array<{ label: string; value: string }>
   >([
-    { label: "Crypto", value: "crypto" },
-    { label: "Wallet", value: "wallet" },
+    { label: "Crypto Wallet", value: "crypto" },
+    { label: "Dollar Wallet", value: "wallet" },
   ]);
 
   const [payPush, { loading: pushLoading, error: pushError }] =

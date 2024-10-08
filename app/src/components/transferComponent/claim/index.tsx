@@ -49,8 +49,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const [methods, setMethods] = useState<
     Array<{ label: string; value: string }>
   >([
-    { label: "Crypto", value: "crypto" },
-    { label: "Wallet", value: "wallet" },
+    { label: "Crypto Wallet", value: "crypto" },
+    { label: "Dollar Wallet", value: "wallet" },
   ]);
 
   /**
