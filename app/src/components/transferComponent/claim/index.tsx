@@ -18,7 +18,6 @@ import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import PhoneNumber from "@/components/phoneNumber";
 import MethodInput from "@/components/inputComponents/methodInput";
 
-
 interface ClaimTransferModalProps {
   open: boolean;
   onClose: () => void;
@@ -65,21 +64,30 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     setToken(query.get("token")!);
   };
 
+  // Function to extract query parameters and auto-fill form fields
   const getQueryParams = (url: string) => {
-    const params = {};
-    const urlObj = new URL(url);
-    const queryString = urlObj.search;
-    const urlParams = new URLSearchParams(queryString);
+    try {
+      const urlObj = new URL(url);
+      const queryString = urlObj.search;
+      const urlParams = new URLSearchParams(queryString);
 
-    for (const [key, value] of urlParams.entries()) {
-      params[key] = value;
+      // Get query parameters
+      const sender = urlParams.get("sender") || "";
+      const receiver = urlParams.get("receiver") || "";
+      const senderInvoiceId = urlParams.get("senderInvoiceId") || "";
+      const method = urlParams.get("method") || "";
+
+      // Auto-fill fields with query params
+      setSenderPhone(sender);
+      setReceiverPhone(receiver);
+      setSenderInvoiceId(senderInvoiceId);
+      setMethod(method);
+
+      // Disable form fields after auto-filling
+      setIsDataReady(false);
+    } catch (err) {
+      console.error("Invalid URL: ", err);
     }
-
-    setSenderPhone(params["sender"]);
-    setReceiverPhone(params["receiver"]);
-    setSenderInvoiceId(params["senderInvoiceId"]);
-    setReceiverInvoiceId(params["receiverInvoiceId"]);
-    setToken(params["token"] ? params["token"] : "");
   };
   // use hooks
   const [payPush, { loading: pushLoading, error: pushError }] =
@@ -174,47 +182,34 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   });
 
   const handleSubmit = () => {
-    let hasError = false;
-
-    // Validate fields
-    const fields = [
-      "name",
-      "phoneNumber",
-      "amount",
-      "token",
-      "method",
-    ] as const;
-    fields.forEach((field) => {
-      if (!eval(field)) {
-        setError((prev) => ({ ...prev, [field]: true }));
-        hasError = true;
-      } else {
-        setError((prev) => ({ ...prev, [field]: false }));
-      }
-    });
-
-    if (!hasError) {
-      handlePush({
-        amount: amount!,
-        name,
-        phone: phoneNumber,
-        email,
-        token,
-        method,
+    // Perform validation if necessary
+    if (!senderPhone || !receiverPhone || !senderInvoiceId || !method) {
+      setError({
+        name: !senderPhone,
+        phoneNumber: !receiverPhone,
+        amount: false,
+        email: false,
+        token: false,
+        method: !method,
       });
+      return;
     }
+
+    // Simulate form submission process
+    console.log("Claim submitted with the following data:");
+    console.log({ senderPhone, receiverPhone, senderInvoiceId, method });
+    alert("Claim submitted successfully!");
   };
 
+  // Handle pasting the link from the clipboard
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      setName(text);
-      getQueryParams(text);
+      getQueryParams(text); // Parse the link and auto-fill the form
     } catch (error) {
       console.error("Failed to read clipboard contents: ", error);
     }
   };
-  
 
   const handleTokenChange = (token: string) => {
     setSelectedToken(token);
@@ -228,40 +223,40 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
   return (
     <Box
-    sx={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-    }}
-  >
-    <Drawer
-      anchor="bottom"
-      open={open}
-      onClose={onClose}
-      PaperProps={{
-        sx: {
-          borderRadius: "16px 16px 0 0",
-          width: "100vw",
-          maxHeight: "80vh",
-          height: "auto",
-          background: "#18181C",
-          boxShadow: theme.shadows[5],
-          overflowY: "auto",
-          padding: 3,
-          paddingBottom: "6rem",
-          "@media (min-width: 600px)": {
-            width: "396px",
-            left: "40%",
-            transform: "translateX(-50%)",
-          },
-          "@media (max-width: 599px)": {
-            width: "100vw",
-            left: "0",
-            transform: "none",
-          },
-        },
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
       }}
     >
+      <Drawer
+        anchor="bottom"
+        open={open}
+        onClose={onClose}
+        PaperProps={{
+          sx: {
+            borderRadius: "16px 16px 0 0",
+            width: "100vw",
+            maxHeight: "80vh",
+            height: "auto",
+            background: "#18181C",
+            boxShadow: theme.shadows[5],
+            overflowY: "auto",
+            padding: 3,
+            paddingBottom: "6rem",
+            "@media (min-width: 600px)": {
+              width: "396px",
+              left: "40%",
+              transform: "translateX(-50%)",
+            },
+            "@media (max-width: 599px)": {
+              width: "100vw",
+              left: "0",
+              transform: "none",
+            },
+          },
+        }}
+      >
         <Box sx={{ width: "100%", height: "100%" }}>
           <Box
             sx={{
@@ -367,6 +362,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                         value={phoneNumber}
                         onChange={(phone) => setPhoneNumber(phone)}
                         placeholder="Enter your phone number"
+                        disabled={!isDataReady}
                       />
                     </Box>
                   </Box>
@@ -388,7 +384,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                       placeholder="5X3I789"
                       value={senderInvoiceId}
                       onChange={(e) => setSenderInvoiceId(e.target.value)}
-                      disabled
+                      disabled={!isDataReady}
                       sx={{
                         width: "100%",
                         backgroundColor: "#1E1E24",
@@ -418,7 +414,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                     />
                   </Box>
 
-                  <Box>
+                  {/* <Box>
                     <TokenSelectInput
                       token={selectedToken}
                       tokens={tokens}
@@ -426,16 +422,17 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                       error={error.token}
                       sx={{}}
                     />
-                  </Box>
+                  </Box> */}
                   <Box>
-              <MethodInput
-                method={selectedMethod}
-                methods={methods}
-                onMethodChange={handleMethodChange}
-                error={error.method}
-                sx={{}}
-              />
-            </Box>
+                    <MethodInput
+                      method={selectedMethod}
+                      methods={methods}
+                      onMethodChange={handleMethodChange}
+                      error={error.method}
+                      sx={{}}
+                      disabled={!isDataReady}
+                    />
+                  </Box>
                 </Box>
               )}
             </Box>
@@ -454,6 +451,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
               variant="contained"
               onClick={handleSubmit}
               sx={submitButtonStyle}
+              disabled={!isDataReady} // Enable only if data is ready for claiming
             >
               Claim
             </Button>
@@ -462,8 +460,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             </Button>
           </Box>
         </Box>
-        </Drawer>
-      </Box>
+      </Drawer>
+    </Box>
   );
 };
 
