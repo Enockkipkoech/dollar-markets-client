@@ -22,7 +22,7 @@ const BottomNavbar = () => {
   const [activeItem, setActiveItem] = useState("Home");
 
   const navItems = [
-    { Icon: FXDataIcon, label: "Explore", link: "/news" },
+    { Icon: FXDataIcon, label: "Explore", link: "/news/home" },
     { Icon: GmcIcon, label: "Trade", link: "/grow-money" },
     { Icon: HomeIcon, label: "Home", link: "/" },
     { Icon: MmcIcon, label: "Earn", link: "/Earn" },
