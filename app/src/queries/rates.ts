@@ -206,3 +206,19 @@ export const Rates_Cat = gql`
     }
   }
 `;
+
+export const GET_COUNTRIES = gql`
+  query GetCountries($where: CountryWhereInput, $orderBy: CountryOrderByInput) {
+    countries(where: $where, orderBy: $orderBy) {
+      id
+      name
+      code
+      dial
+      currency
+      flag
+      isActive
+      createdAt
+      updatedAt
+    }
+  }
+`;
