@@ -1,244 +1,365 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Box,
-  Button,
-  TextField,
-  Typography,
-  useTheme,
-  Drawer,
-} from "@mui/material";
-import { useMutation, useQuery } from "@apollo/client";
+import { Box, Button, Drawer, Typography, useTheme } from "@mui/material";
+import React, { ReactElement, useEffect, useState } from "react";
 import { CRYPTO_WALLET } from "@/queries/explore";
-import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
+import { useMutation, useQuery } from "@apollo/client";
+import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
 import toast from "react-hot-toast";
-import { useRouter } from "next/router";
-import withAuth from "@/wraps/withAuth";
-import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
+import { useRouter } from "next/navigation";
+import { usePriceContext } from "@/context/PriceContext";
 import PhoneNumber from "@/components/phoneNumber";
+import FormTextInput from "@/components/inputComponents/textInput";
+import AmountInput from "@/components/inputComponents/amountInput";
+import EmailInput from "@/components/inputComponents/emailInput";
+import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import MethodInput from "@/components/inputComponents/methodInput";
 
-interface ClaimTransferModalProps {
+interface ModalProps {
+  children?: ReactElement;
+}
+
+interface PushModalProps extends ModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({ open, onClose }) => {
+const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
+  const { currency: selectedCurrency } = usePriceContext();
   const theme = useTheme();
-  const router = useRouter();
-  const [claimLink, setClaimLink] = useState("");
-  const [senderPhone, setSenderPhone] = useState("");
-  const [receiverPhone, setReceiverPhone] = useState("");
-  const [senderInvoiceId, setSenderInvoiceId] = useState("");
-  const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
-  const [method, setMethod] = useState<string>("wallet");
-  const [selectedToken, setSelectedToken] = useState<string>("USD");
-
+  const [name, setName] = useState("");
+  const [amount, setAmount] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
-  const methods = [
+  const [token, setToken] = useState("");
+  const [method, setMethod] = useState<string>("Crypto");
+  const [selectedToken, setSelectedToken] = useState<string>("");
+  const router = useRouter();
+
+  const [methods, setMethods] = useState<
+    Array<{ label: string; value: string }>
+  >([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
-  ];
+  ]);
 
-  const [pushPayClaim] = useMutation(PAY_PUSH_MUTATION);
-  const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
-  const { data: fiatWallet, refetch: refetchWallet } = useQuery(GET_FIAT_WALLET_QUERY, {
-    skip: method !== "wallet"
+  const [payPush, { loading: pushLoading, error: pushError }] =
+    useMutation(PAY_PUSH_MUTATION);
+
+  // useEffect(() => {
+  //   // Check if `isClaimModal` is present in the query parameters
+  //   const queryParams = new URLSearchParams(window.location.search);
+  //   const isClaimModal = queryParams.get("isClaimModal");
+
+  //   if (isClaimModal === "true") {
+  //     // If isClaimModal is true, open the modal
+  //     onClose();
+  //   }
+  // }, []);
+
+  const handlePush = async (opts: {
+    amount: string;
+    email: string;
+    name?: string;
+    phone: string;
+    method: string;
+    token?: string;
+  }) => {
+    try {
+      const { data } = await payPush({
+        variables: {
+          data: opts,
+        },
+      });
+
+      if (data?.payPush) {
+        toast.success("Payment link generated successfully");
+        // Append the isClaimModal flag to the query parameters
+        const query = new URLSearchParams({
+          email: data.payPush.email,
+          link: data.payPush.link,
+          message: data.payPush.message,
+          token: data.payPush.token,
+          // isClaimModal: "true", // Append this to ensure the modal opens when the link is followed
+        });
+        // router.push(`/transfer2/push/details?${query}`);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error(
+        pushError?.message || "An error occurred while processing your request"
+      );
+    }
+  };
+
+  const [response, setResponse] = useState<{
+    email?: string;
+    link: string;
+    message: string;
+    token?: string;
+  }>({
+    email: "",
+    link: "",
+    message: "",
+    token: "",
+  });
+  const [error, setError] = useState({
+    name: false,
+    phoneNumber: false,
+    amount: false,
+    email: false,
+    token: false,
+    method: false,
+  });
+
+  const handleSubmit = () => {
+    const errors = {
+      name: !name,
+      phoneNumber: !phoneNumber,
+      amount: !amount,
+      email: !email,
+      token: !selectedToken,
+      method: !selectedMethod,
+    };
+
+    if (Object.values(errors).includes(true)) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    handlePush({
+      amount,
+      name,
+      phone: phoneNumber,
+      email,
+      token: selectedToken,
+      method: method,
+    }).then(() => {
+      onClose();  // Close the modal after submission
+    }).catch((error) => {
+      console.error("Error:", error);
+      toast.error(
+        pushError?.message || "An error occurred while processing your request"
+      );
+    });
+  };
+
+  const {
+    loading: cryptoLoading,
+    error: cryptoError,
+    data: cryptoWallet,
+  } = useQuery(CRYPTO_WALLET);
+
+  const {
+    loading: walletLOading,
+    error: walletLError,
+    data: fiatWallet,
+    refetch: refetchWallet,
+  } = useQuery(GET_FIAT_WALLET_QUERY, {
+    skip: method !== "wallet",
   });
 
   useEffect(() => {
     if (method === "crypto" && cryptoWallet) {
-      setTokens(cryptoWallet.myCryptoWallet);
+      setTokens(cryptoWallet.myCryptoWallet); // Set tokens for crypto wallet
       const defaultToken = cryptoWallet.myCryptoWallet.find(
         (crypto) => crypto.symbol === "USDT"
       );
-      setSelectedToken(defaultToken?.address || "");
-    } else if (method === "wallet") {
-      refetchWallet();
-      setTokens([{ symbol: "USD", address: "USD" }]);
+      setToken(defaultToken?.address || "");
+    } else if (method === "wallet" && fiatWallet) {
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for fiat wallet
       setSelectedToken("USD");
     }
   }, [method, cryptoWallet, fiatWallet]);
 
-  const formatClaimLinkParams = (url: string) => {
-    try {
-      const parsedUrl = new URL(url);
-      const queryParams = new URLSearchParams(parsedUrl.search);
-      
-      setSenderPhone(queryParams.get("sender") || "");
-      const receiver = queryParams.get("receiver") || "";
-      setReceiverInvoiceId(receiver);
-      setMethod(queryParams.get("method") || "wallet");
-      setSenderInvoiceId(queryParams.get("senderInvoiceId") || "");
-      
-      // Set receiverPhone to the user's phone number (you may need to get this from context or user state)
-      setReceiverPhone(""); // TODO: Set this to the current user's phone number
-    } catch (error) {
-      console.error("Invalid URL:", error);
-      toast.error("Invalid claim link. Please try again.");
+  // Method change handler
+  const handleMethodChange = (method: string) => {
+    console.log("Method:", method);
+    setMethod(method); // Update selected method
+    if (method === "crypto") {
+      setTokens(cryptoWallet?.myCryptoWallet || []); // Set crypto tokens
+      setSelectedToken(cryptoWallet?.myCryptoWallet[0]?.address || "");
+    } else if (method === "wallet") {
+      refetchWallet(); // Refetch fiat wallet data
+      setTokens([{ symbol: "USD", address: "USD" }]); // Set USD for wallet
+      setSelectedToken("USD");
     }
   };
 
-  const handlePaste = async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      setClaimLink(text);
-      formatClaimLinkParams(text);
-    } catch (error) {
-      console.error("Failed to read clipboard contents: ", error);
-      toast.error("Failed to paste. Please try again.");
-    }
+  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(event.target.value);
   };
 
-  const handleClaim = async () => {
-    if (!senderPhone || !receiverPhone || !senderInvoiceId || !receiverInvoiceId || !method) {
-      toast.error("Please ensure all required fields are filled.");
-      return;
-    }
-
-    try {
-      const { data } = await pushPayClaim({
-        variables: {
-          data: {
-            method,
-            senderPhone,
-            receiverPhone,
-            senderInvoiceId,
-            receiverInvoiceId,
-          },
-        },
-      });
-
-      if (data?.pushPayClaim?.message) {
-        toast.success(data.pushPayClaim.message);
-        onClose();
-        // Redirect or update UI as needed
-      }
-    } catch (error) {
-      console.error("Claim error:", error);
-      toast.error("An error occurred while processing your claim.");
-    }
+  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(event.target.value);
   };
+
+  const handleTokenChange = (token: string) => {
+    setSelectedToken(token);
+  };
+
+  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
+
+  // const handleMethodChange = (method: string) => {
+  //   setSelectedMethod(method);
+  // };
 
   return (
-    <Drawer
-      anchor="bottom"
-      open={open}
-      onClose={onClose}
-      PaperProps={{
-        sx: {
-          borderRadius: "16px 16px 0 0",
-          width: "100%",
-          maxHeight: "80vh",
-          background: "#18181C",
-          padding: 3,
-          paddingBottom: "6rem",
-          "@media (min-width: 600px)": {
-            width: "396px",
-            left: "50%",
-            transform: "translateX(-50%)",
-          },
-        },
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
       }}
     >
-      <Box sx={{ width: "100%", height: "100%" }}>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <Typography variant="body2" sx={{ color: "#575B66" }}>
-            Enter Claim Link
-          </Typography>
-          <Box sx={{ display: "flex", width: "100%" }}>
-            <TextField
-              placeholder="Claim Link"
-              value={claimLink}
-              onChange={(e) => {
-                setClaimLink(e.target.value);
-                formatClaimLinkParams(e.target.value);
-              }}
-              sx={{
-                backgroundColor: "#1E1E24",
-                "& .MuiInputBase-root": { color: "#FFFFFF" },
-                flexGrow: 1,
-                marginRight: "8px",
-              }}
+      <Drawer
+        anchor="bottom"
+        open={open}
+        onClose={onClose}
+        PaperProps={{
+          sx: {
+            borderRadius: "16px 16px 0 0",
+            width: "100vw",
+            maxHeight: "80vh",
+            height: "auto",
+            background: "#18181C",
+            boxShadow: theme.shadows[5],
+            overflowY: "auto",
+            padding: 3,
+            paddingBottom: "6rem",
+            "@media (min-width: 600px)": {
+              width: "396px",
+              left: "40%",
+              transform: "translateX(-50%)",
+            },
+            "@media (max-width: 599px)": {
+              width: "100vw",
+              left: "0",
+              transform: "none",
+            },
+          },
+        }}
+      >
+        <Box sx={{ width: "100%" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px",
+            }}
+          >
+            {/* {/ Name Field /} */}
+            <Box>
+              <FormTextInput
+                label="Enter Receiver's Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter name"
+                error={error.name}
+                sx={{}}
+              />
+            </Box>
+
+            {/* {/ Phone Number Field /} */}
+            <Box>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Phone Number
+              </Typography>
+              <Box sx={{}}>
+                <PhoneNumber
+                  value={phoneNumber}
+                  onChange={(phone) => setPhoneNumber(phone)}
+                  placeholder="Enter your phone number"
+                />
+              </Box>
+            </Box>
+
+            {/* {/ Amount Field /} */}
+            <Box>
+              <AmountInput
+                value={amount}
+                onChange={handleAmountChange}
+                placeholder="0.00"
+                error={error.amount}
+                selectedCurrency={selectedCurrency}
+                sx={{ background: "#1E1E24" }}
+              />
+            </Box>
+
+            {/* {/ Email Field /} */}
+            <Box>
+            <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "DM Sans",
+                  fontWeight: 400,
+                  color: "#575B66",
+                  marginBottom: "8px",
+                }}
+              >
+                Receiver's Email
+              </Typography>
+              <EmailInput
+                value={email}
+                onChange={handleEmailChange}
+                placeholder="example@gmail.com"
+                error={error.email}
+                sx={{}}
+              />
+            </Box>
+
+            {/* {/ Select Method /} */}
+            <MethodInput
+              method={method}
+              methods={methods}
+              onMethodChange={handleMethodChange}
+              error={error.method}
+              sx={{}}
             />
+
+            {/* {/ Select Token /} */}
+            {method === "crypto" && (
+              <TokenSelectInput
+                token={selectedToken}
+                tokens={tokens}
+                onTokenChange={handleTokenChange}
+                error={error.token}
+                sx={{}}
+              />
+            )}
+          </Box>
+          {/* {/ </Box> /} */}
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              marginTop: "2rem",
+            }}
+          >
             <Button
-              onClick={handlePaste}
               variant="contained"
-              sx={{ backgroundColor: "#1E1E24", color: "#D6FC3E" }}
+              onClick={handleSubmit}
+              sx={submitButtonStyle}
             >
-              PASTE
+              Submit
+            </Button>
+            <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
+              Cancel
             </Button>
           </Box>
-
-          <Typography variant="body2" sx={{ color: "#575B66" }}>
-            Sender Phone Number
-          </Typography>
-          <PhoneNumber
-            value={senderPhone}
-            onChange={(phone) => setSenderPhone(phone)}
-            placeholder="Enter sender's phone number"
-          />
-
-          <Typography variant="body2" sx={{ color: "#575B66" }}>
-            Sender Invoice Number
-          </Typography>
-          <TextField
-            placeholder="Sender Invoice Number"
-            value={senderInvoiceId}
-            onChange={(e) => setSenderInvoiceId(e.target.value)}
-            sx={{
-              backgroundColor: "#1E1E24",
-              width: "100%",
-              "& .MuiInputBase-root": { color: "#FFFFFF" },
-            }}
-          />
-
-          <Typography variant="body2" sx={{ color: "#575B66" }}>
-            Receiver Invoice Number
-          </Typography>
-          <TextField
-            placeholder="Receiver Invoice Number"
-            value={receiverInvoiceId}
-            onChange={(e) => setReceiverInvoiceId(e.target.value)}
-            sx={{
-              backgroundColor: "#1E1E24",
-              width: "100%",
-              "& .MuiInputBase-root": { color: "#FFFFFF" },
-            }}
-          />
-
-          <MethodInput
-            method={method}
-            methods={methods}
-            onMethodChange={setMethod}
-          />
-
-          {method === "crypto" && (
-            <TokenSelectInput
-              token={selectedToken}
-              tokens={tokens}
-              onTokenChange={setSelectedToken}
-            />
-          )}
         </Box>
-
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            marginTop: "1.5rem",
-          }}
-        >
-          <Button onClick={handleClaim} sx={submitButtonStyle}>
-            Claim
-          </Button>
-          <Button onClick={onClose} sx={cancelButtonStyle}>
-            Cancel
-          </Button>
-        </Box>
-      </Box>
-    </Drawer>
+      </Drawer>
+    </Box>
   );
 };
 
@@ -268,4 +389,4 @@ const cancelButtonStyle = {
   borderColor: "#1018280D",
 };
 
-export default withAuth(ClaimTransferModal);
+export default PushTransferModal;
