@@ -30,10 +30,12 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const theme = useTheme();
   const [claimLink, setClaimLink] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [invoiceId, setInvoiceId] = useState("");
+  // const [invoiceId, setInvoiceId] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [method, setMethod] = useState<string>("crypto");
+  const [amount, setAmount] = useState(""); // Track amount if needed
+  const [email, setEmail] = useState(""); // Email can be added if necessary
   const [methods, setMethods] = useState([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
@@ -53,7 +55,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const formatClaimLinkParams = (url: string) => {
     const queryParams = new URLSearchParams(new URL(url).search);
     setPhoneNumber(queryParams.get("sender") || "");
-    setInvoiceId(queryParams.get("receiver")?.split("-")[1] || "");
+    // setInvoiceId(queryParams.get("receiver")?.split("-")[1] || "");
     setMethod(queryParams.get("method") || "crypto");
 
     // Update token based on method
@@ -92,28 +94,37 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
   // Handle form submission for claiming payment
   const handleClaim = async () => {
-    if (!phoneNumber || !invoiceId || !selectedToken) {
+    // Ensure required fields are filled
+    if (!phoneNumber || !selectedToken || !amount) {
       toast.error("Please ensure all required fields are filled.");
       return;
     }
 
     try {
+      // Call the GraphQL mutation, omitting `invoiceId` since it’s not required
       const { data } = await payPush({
         variables: {
           data: {
-            phone: phoneNumber,
-            invoiceId,
-            method,
-            token: selectedToken,
+            phone: phoneNumber, // The sender's phone number
+            method, // The payment method (e.g., "wallet" or "crypto")
+            token: selectedToken, // Token for crypto or USD for fiat
+            amount, // The amount to be claimed
+            email, // Optional email field, can be left empty
           },
         },
       });
 
-      if (data?.payPush) {
+      // Handle the success scenario
+      if (data?.pushPayClaim) {
         toast.success("Claim successful!");
-        router.push(`/transfer2/push/details?link=${data.payPush.link}`);
+
+        // Redirect the user to the payment details page
+        router.push(
+          `/transfer2/push/details?link=${data.pushPayClaim.message}`
+        );
       }
     } catch (error) {
+      // Display error message in case of failure
       toast.error("An error occurred while processing your claim.");
     }
   };
@@ -181,7 +192,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
               placeholder="Enter sender's phone number"
             />
 
-            <Typography variant="body2" sx={{ color: "#575B66" }}>
+            {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
               Sender Invoice Number
             </Typography>
             <TextField
@@ -193,7 +204,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                 width: "100%",
                 marginBottom: "18px",
               }}
-            />
+            /> */}
 
             <MethodInput
               method={method}
@@ -208,6 +219,33 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                 onTokenChange={setSelectedToken}
               />
             )}
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Enter Amount
+            </Typography>
+            <TextField
+              placeholder="Enter Amount"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            />
+
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Enter Email 
+            </Typography>
+            <TextField
+              placeholder="Enter Email (optional)"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            />
           </Box>
 
           <Box
@@ -218,7 +256,11 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
               marginTop: "1.5rem",
             }}
           >
-            <Button variant="contained" onClick={handleClaim} sx={submitButtonStyle}>
+            <Button
+              variant="contained"
+              onClick={handleClaim}
+              sx={submitButtonStyle}
+            >
               Claim
             </Button>
             <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
