@@ -21,6 +21,43 @@ const FeedData = {
   Rwanda: [
     {
       photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/Kagame_Biashara-700x375.jpg",
+      title: "Kagame Advocates for Womens and Youths Role in Trade Development",
+      link: "https://rwandadispatch.com/kagame-advocates-for-womens-and-youths-role-in-trade-development/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo: "https://rwandadispatch.com/wp-content/uploads/2021/11/BNR.jpg",
+      title:
+        "Fitch Affirms Rwanda at B+ with Stable Outlook: An In-Depth Analysis",
+      link: "https://rwandadispatch.com/fitch-affirms-rwanda-at-b-with-stable-outlook-an-in-depth-analysis/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo:
+        "https://taarifa.rw/wp-content/uploads/2024/10/IMG_1250-860x659.jpeg",
+      title:
+        "President Kagame Stresses Need to Remove Trade Barriers to Unlock Africas Economic Potential at Biashara Afrika 2024",
+      link: "https://taarifa.rw/president-kagame-stresses-need-to-remove-trade-barriers-to-unlock-africas-economic-potential-at-biashara-afrika-2024/",
+      owner: "https://taarifa.rw/"
+    },
+    {
+      photo:
+        "https://rwandadispatch.com/wp-content/uploads/2024/10/PM_World-Bank-700x375.jpg",
+      title: "World Bank Strengthens Development Partnership with Rwanda",
+      link: "https://rwandadispatch.com/world-bank-strengthens-development-partnership-with-rwanda/",
+      owner: "https://rwandadispatch.com/"
+    },
+    {
+      photo: "https://rwandadispatch.com/wp-content/uploads/2022/02/EU.jpg",
+      title:
+        "EU to Slash €2 Billion in Development Spending Low-Income Nations Most Affected",
+      link: "https://rwandadispatch.com/eu-to-slash-e2-billion-in-development-spending-low-income-nations-most-affected/",
+      owner: "https://rwandadispatch.com/"
+    },
+
+    {
+      photo:
         "https://rwandadispatch.com/wp-content/uploads/2024/10/PM_World-Bank-700x375.jpg",
       title: "World Bank Strengthens Development Partnership with Rwanda",
       link: "https://rwandadispatch.com/world-bank-strengthens-development-partnership-with-rwanda/",
@@ -301,6 +338,48 @@ const FeedData = {
   ],
   Kenya: [
     {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2022/12/central-bank-of-Kenya.jpeg",
+      title: "Investors Flood T-Bills Amid Interest Rate Cuts",
+      link: "https://kenyanwallstreet.com/investors-flood-t-bills-amid-interest-rate-cuts/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo:
+        "https://kenyanwallstreet.com/wp-content/uploads/2024/10/Screenshot-2024-10-09-at-11.29.38-750x375.png",
+      title: "High Interest Rates Cripple Private Sector Credit Demand",
+      link: "https://kenyanwallstreet.com/high-interest-rates-cripple-private-sector-credit-demand/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo:
+        "https://cms.eu-central-1.linodeobjects.com/image/2024/10/unnamed%20(18).jpg",
+      title: "More pain for Kenyans as debt servicing to hit Sh2.3tn in 2027",
+      link: "https://www.the-star.co.ke/business/kenya/2024-10-07-more-pain-for-kenyans-as-debt-servicing-to-hit-sh23tn-in-2027",
+      owner: "https://www.the-star.co.ke/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/04/CBR.jpg",
+      title: "Treasury Bills Rates Decline amid Looming Interest Rate Cuts",
+      link: "https://kenyanwallstreet.com/treasury-bills-rates-decline-amid-looming-interest-rate-cuts/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/e0db423cc6c968d9.webp?v=1",
+      title:
+        "Kenya Market Leaders Urge Cryptocurrency Exchange Firms to Safeguard Against Fraud",
+      link: "https://www.tuko.co.ke/business-economy/technology/564052-kenya-market-leaders-urge-cryptocurrency-exchange-firms-safeguard-fraud/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/b132fa431afc1c92.webp?v=1",
+      title:
+        "TECNO Unveils AI-Powered Ecosystem for Smarter More Connected Africa",
+      link: "https://www.tuko.co.ke/business-economy/technology/564206-tecno-unveils-ai-powered-ecosystem-a-smarter-connected-africa/",
+      owner: "https://www.tuko.co.ke/"
+    },
+
+    {
       photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/03/CBKS.png",
       title: "Markets Expect CBK to Cut Interest Rates Again",
       link: "https://kenyanwallstreet.com/markets-expect-cbk-to-further-cut-interest-rates/",
@@ -577,8 +656,57 @@ const FeedData = {
   Burundi: [
     {
       photo:
+        "https://www.burunditimes.com/wp-content/uploads/2024/05/BB5D1F54-A99F-4C11-811C-7329650936F1-696x696.jpeg",
+      title:
+        "Burundi Prepares for 2025 Elections as Citizens Encouraged to Contribute",
+      link: "https://www.burunditimes.com/burundi-prepares-for-2025-elections-as-citizens-encouraged-to-contribute/",
+      owner: "https://www.burunditimes.com/"
+    },
+    {
+      photo:
+        "https://africacdc.org/wp-content/uploads/2024/10/Image-2024-10-07-at-11.30.07_1f5a2daa-1024x478.jpg",
+      title:
+        "Africa CDC Strengthens Laboratory Capacity for Mpox and Other Outbreaks in Burundi",
+      link: "https://allafrica.com/stories/202410110014.html",
+      owner: "https://allafrica.com/"
+    },
+    {
+      photo:
+        "https://www.hrw.org/sites/default/files/styles/embed_xxl/public/media_2024/04/202404un_switzerland_human_rights_council.jpg?itok=LNweeaoR",
+      title:
+        "Burundi: UN Recognizes Need for Continued Scrutiny of Burundis Rights Crisis",
+      link: "https://allafrica.com/stories/202410110015.html",
+      owner: "https://allafrica.com/"
+    },
+    {
+      photo:
+        "https://www.afdb.org/sites/default/files/ss-burundi-rusumo-fall-1500-en.jpg",
+      title:
+        "Electricity from the Rusumo Falls power station, built with support from the African Development Bank, is saving the lives of hospital patients and premature babies",
+      link: "https://www.afdb.org/en/success-stories/burundi-electricity-rusumo-falls-power-station-built-support-african-development-bank-saving-lives-hospital-patients-and-premature-babies-74573",
+      owner: "https://www.afdb.org/"
+    },
+    {
+      photo:
+        "https://www.burunditimes.com/wp-content/uploads/2024/09/img_6707-1068x712.jpg",
+      title:
+        "Burundi Strengthens Healthcare Response Amid Marburg Virus Threat from Rwanda",
+      link: "https://www.burunditimes.com/burundi-strengthens-healthcare-response-amid-marburg-virus-threat-from-rwanda/",
+      owner: "https://www.burunditimes.com/"
+    },
+    {
+      photo:
+        "https://www.iwacu-burundi.org/wp-content/uploads/2024/09/publi-BAD.jpg",
+      title:
+        "60 years of the AfDB: Burundi celebrates a transformative partnership for development",
+      link: "https://www.iwacu-burundi.org/60-ans-de-la-bad-le-burundi-celebre-un-partenariat-transformateur-pour-le-developpement/",
+      owner: "https://www.iwacu-burundi.org/"
+    },
+
+    {
+      photo:
         "https://media.istockphoto.com/id/2101393696/photo/satellites-enabling-global-telecommunication-and-high-speed-internet.jpg?b=1&s=612x612&w=0&k=20&c=laWEsJF15GBwB2V0Q62DculxG3KQpJHlOyBa7ab0eR4=",
-      title: "Kenya: Starlink to Expand to Uganda, Keny, andBurundi",
+      title: "Kenya: Starlink to Expand to Uganda, Kenya, and Burundi",
       link: "https://allafrica.com/stories/20240905014.htl",
       owner: "Allafrica",
       date: "5 September 2024"
@@ -740,6 +868,44 @@ const FeedData = {
     }
   ],
   Tanzania: [
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J9TM4PK9M5MEEAQJFBZ2RJRB.webp",
+      title:
+        "EA leaders experts call for strategic approach to integrate energy trade",
+      link: "https://www.ippmedia.com/the-guardian/business/read/ea-leaders-experts-call-for-strategic-approach-to-integrate-energy-trade-2024-10-10-100855",
+      owner: "https://www.ippmedia.com/"
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J9TKRV64N83E2GKNCMJ7KTFV.webp",
+      title: "Farmers to benefit from IFC trade financing facility",
+      link: "https://www.ippmedia.com/the-guardian/business/read/farmers-to-benefit-from-ifc-trade-financing-facility-2024-10-10-100227",
+      owner: "https://www.ippmedia.com/"
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J9KMCQ78VEY1HXTWRMRXZYSS.webp",
+      title: "How to use cybersecurity to promote economic growth",
+      link: "https://www.ippmedia.com/the-guardian/business/read/how-to-use-cybersecurity-to-promote-economic-growth-2024-10-07-165837",
+      owner: "https://www.ippmedia.com/"
+    },
+    {
+      photo:
+        "https://www.ippmedia.com/storage/post-feature-images/01J9GYKJSH5P977GNKF2EPQ5BZ.webp",
+      title: "BoT injects 1.1trn to improve banking liquidity",
+      link: "https://www.ippmedia.com/the-guardian/business/read/bot-injects-11trn-to-improve-banking-liquidity-2024-10-06-155924",
+      owner: "https://www.ippmedia.com/"
+    },
+    {
+      photo:
+        "https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2024/04/bank-of-tanzania.jpeg",
+      title:
+        "Sh29.4 trillion target in sight as TRA kicks off with impressive Q1",
+      link: "https://www.thecitizen.co.tz/tanzania/news/national/sh29-4-trillion-target-in-sight-as-tra-kicks-off-with-impressive-q1-4783434",
+      owner: "https://www.thecitizen.co.tz/"
+    },
+
     {
       photo:
         "https://www.tanzaniainvest.com/wp-content/uploads/2024/07/DSE-Dar-es-Salaam-Stock-Exchange-TanzaniaInvest-logo-2024-2.png",
@@ -989,6 +1155,21 @@ const FeedData = {
     }
   ],
   Uganda: [
+    {
+      photo:
+        "https://ocdn.eu/pulscms-transforms/1/nT9k9kpTURBXy9mNzQ0YjYyYTI4YzhmMjE3M2RhNjViNTk3ZWY2NjRiMS5qcGeSlQMALc0DIM0BwpMFzQMWzQGu3gACoTAGoTEA",
+      title: "The top 5 countries that fuel Africas economic growth",
+      link: "https://www.pulse.ug/business/international/the-top-5-countries-that-fuel-africas-economic-growth/3xmygne",
+      owner: "https://radp.ocdn.eu/"
+    },
+    {
+      photo:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKsnu9P7OKpzEQUKUcFJcEp-KQLy0BSVnDfA&s",
+      title:
+        "Cheque transactions drop to five-year low due to rising digital payments",
+      link: "https://www.monitor.co.ug/uganda/business/markets/cheque-transactions-drop-to-five-year-low-due-to-rising-digital-payments-4784452",
+      owner: "https://www.nationmedia.com/"
+    },
     {
       photo:
         "https://i0.wp.com/www.pmldaily.com/wp-content/uploads/2024/10/Safeguarding-Uganda1.jpeg?w=1080&ssl=1",
