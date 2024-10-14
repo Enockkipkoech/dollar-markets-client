@@ -248,7 +248,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               gap: "16px",
             }}
           >
-            {/* Name Field */}
+            {/* {/ Name Field /} */}
             <Box>
               <FormTextInput
                 label="Enter Receiver's Name"
@@ -260,7 +260,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Phone Number Field */}
+            {/* {/ Phone Number Field /} */}
             <Box>
               <Typography
                 variant="body2"
@@ -282,7 +282,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               </Box>
             </Box>
 
-            {/* Amount Field */}
+            {/* {/ Amount Field /} */}
             <Box>
               <AmountInput
                 value={amount}
@@ -294,7 +294,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Email Field */}
+            {/* {/ Email Field /} */}
             <Box>
             <Typography
                 variant="body2"
@@ -316,7 +316,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Select Method */}
+            {/* {/ Select Method /} */}
             <MethodInput
               method={method}
               methods={methods}
@@ -325,7 +325,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               sx={{}}
             />
 
-            {/* Select Token */}
+            {/* {/ Select Token /} */}
             {method === "crypto" && (
               <TokenSelectInput
                 token={selectedToken}
@@ -336,7 +336,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             )}
           </Box>
-          {/* </Box> */}
+          {/* {/ </Box> /} */}
 
           <Box
             sx={{

@@ -28,154 +28,105 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   onClose,
 }) => {
   const theme = useTheme();
-  const [name, setName] = useState("");
   const [claimLink, setClaimLink] = useState("");
-  const [amount, setAmount] = useState("");
-  const [email, setEmail] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  // const [invoiceId, setInvoiceId] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
-  const router = useRouter();
-  const [isDataReady, setIsDataReady] = useState(true);
-  const [senderPhone, setSenderPhone] = useState("");
-  const [senderInvoiceId, setSenderInvoiceId] = useState("");
-  const [receiverPhone, setReceiverPhone] = useState("");
-  const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
-  const [token, setToken] = useState("");
   const [method, setMethod] = useState<string>("crypto");
-  const [methods, setMethods] = useState<
-    Array<{ label: string; value: string }>
-  >([
+  const [amount, setAmount] = useState(""); // Track amount if needed
+  const [email, setEmail] = useState(""); // Email can be added if necessary
+  const [methods, setMethods] = useState([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
   ]);
 
-  // Fetch and format the claim link query params
-  const formatTheClaimLinkQueryParams = (url: string) => {
-    const queryParams = new URLSearchParams(new URL(url).search);
+  const router = useRouter();
+  const [payPush] = useMutation(PAY_PUSH_MUTATION);
 
-    setSenderPhone(queryParams.get("sender") || "");
-    setReceiverPhone(queryParams.get("receiver") || "");
-    setSenderInvoiceId(queryParams.get("senderInvoiceId") || "");
-    setReceiverInvoiceId(queryParams.get("receiverInvoiceId") || "");
-    setToken(queryParams.get("token") || "");
-    setMethod(queryParams.get("method") || "crypto");
-  };
-
-  // Fetch crypto and fiat wallets
+  // Query for crypto and fiat wallets
   const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
   const { data: fiatWallet, refetch: refetchWallet } = useQuery(
     GET_FIAT_WALLET_QUERY,
     { skip: method !== "wallet" }
   );
 
+  // Format the claim link and auto-fill the form fields
+  const formatClaimLinkParams = (url: string) => {
+    const queryParams = new URLSearchParams(new URL(url).search);
+    setPhoneNumber(queryParams.get("sender") || "");
+    // setInvoiceId(queryParams.get("receiver")?.split("-")[1] || "");
+    setMethod(queryParams.get("method") || "crypto");
+
+    // Update token based on method
+    if (queryParams.get("method") === "crypto") {
+      setSelectedToken(queryParams.get("token") || "");
+    } else {
+      setSelectedToken("USD");
+    }
+  };
+
+  // Handle pasting the link and auto-filling the data
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setClaimLink(text);
+      formatClaimLinkParams(text);
+    } catch (error) {
+      console.error("Failed to read clipboard contents: ", error);
+    }
+  };
+
+  // Fetch and set tokens based on method
   useEffect(() => {
     if (method === "crypto" && cryptoWallet) {
       setTokens(cryptoWallet.myCryptoWallet);
       const defaultToken = cryptoWallet.myCryptoWallet.find(
         (crypto) => crypto.symbol === "USDT"
       );
-      setToken(defaultToken?.address || "");
       setSelectedToken(defaultToken?.address || "");
     } else if (method === "wallet") {
       refetchWallet();
       setTokens([{ symbol: "USD", address: "USD" }]);
-      setToken("USD");
       setSelectedToken("USD");
     }
   }, [method, cryptoWallet, fiatWallet]);
 
-  // Handle submitting payment details
-  const handlePush = async (opts: {
-    amount: string;
-    email: string;
-    name?: string;
-    phone: string;
-    method: string;
-    token?: string;
-  }) => {
+  // Handle form submission for claiming payment
+  const handleClaim = async () => {
+    // Ensure required fields are filled
+    if (!phoneNumber || !selectedToken || !amount) {
+      toast.error("Please ensure all required fields are filled.");
+      return;
+    }
+
     try {
+      // Call the GraphQL mutation, omitting `invoiceId` since it’s not required
       const { data } = await payPush({
         variables: {
           data: {
-            amount: opts.amount,
-            email: opts.email,
-            name: opts.name,
-            phone: opts.phone,
-            method: opts.method,
-            token: opts.token,
+            phone: phoneNumber, // The sender's phone number
+            method, // The payment method (e.g., "wallet" or "crypto")
+            token: selectedToken, // Token for crypto or USD for fiat
+            amount, // The amount to be claimed
+            email, // Optional email field, can be left empty
           },
         },
       });
-      if (data?.payPush) {
-        toast.success("Payment link generated successfully");
-        const query = new URLSearchParams({
-          email: data.payPush.email,
-          link: data.payPush.link,
-          message: data.payPush.message,
-          token: data.payPush.token,
-        });
-        router.push(`/transfer2/push/details?${query.toString()}`);
+
+      // Handle the success scenario
+      if (data?.pushPayClaim) {
+        toast.success("Claim successful!");
+
+        // Redirect the user to the payment details page
+        router.push(
+          `/transfer2/push/details?link=${data.pushPayClaim.message}`
+        );
       }
     } catch (error) {
-      toast.error("An error occurred while processing your request");
+      // Display error message in case of failure
+      toast.error("An error occurred while processing your claim.");
     }
-  };
-
-  const [payPush] = useMutation(PAY_PUSH_MUTATION);
-  const [error, setError] = useState({
-    name: false,
-    phoneNumber: false,
-    amount: false,
-    email: false,
-    token: false,
-    method: false,
-  });
-
-  const handleSubmit = () => {
-    let hasError = false;
-    const fields = ["name", "phoneNumber", "amount", "token", "method"];
-
-    fields.forEach((field) => {
-      if (!eval(field)) {
-        setError((prev) => ({ ...prev, [field]: true }));
-        hasError = true;
-      } else {
-        setError((prev) => ({ ...prev, [field]: false }));
-      }
-    });
-
-    if (!hasError) {
-      handlePush({
-        amount,
-        name,
-        phone: phoneNumber,
-        email,
-        token,
-        method,
-      });
-    }
-  };
-
-  const handlePaste = async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      setClaimLink(text);
-      formatTheClaimLinkQueryParams(text);
-    } catch (error) {
-      console.error("Failed to read clipboard contents: ", error);
-    }
-  };
-
-  const handleMethodChange = (newMethod: string) => {
-    setMethod(newMethod);
-    setToken("");
-    setSelectedToken("");
-  };
-
-  const handleTokenChange = (newToken: string) => {
-    setToken(newToken);
-    setSelectedToken(newToken);
   };
 
   return (
@@ -208,88 +159,98 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
       >
         <Box sx={{ width: "100%", height: "100%" }}>
           <Box sx={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <Box sx={{ display: "flex", flexDirection: "column", width: "100%" }}>
-              <Typography
-                variant="body2"
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Enter Claim Link
+            </Typography>
+            <Box sx={{ display: "flex", width: "100%" }}>
+              <TextField
+                placeholder="Claim Link"
+                value={claimLink}
+                onChange={(e) => formatClaimLinkParams(e.target.value)}
                 sx={{
-                  color: "#575B66",
-                  marginBottom: "2px",
-                  paddingBottom: "3px",
+                  backgroundColor: "#1E1E24",
+                  "& .MuiInputBase-root": { color: "#FFFFFF" },
+                  flexGrow: 1,
+                  marginRight: "8px",
                 }}
+              />
+              <Button
+                onClick={handlePaste}
+                variant="contained"
+                sx={{ backgroundColor: "#1E1E24", color: "#D6FC3E" }}
               >
-                Enter Claim Link
-              </Typography>
-              <Box sx={{ display: "flex", width: "100%" }}>
-                <TextField
-                  placeholder="Claim Link"
-                  value={claimLink}
-                  onChange={(e) => formatTheClaimLinkQueryParams(e.target.value)}
-                  error={error.name}
-                  sx={{
-                    backgroundColor: "#1E1E24",
-                    "& .MuiInputBase-root": { color: "#FFFFFF" },
-                    flexGrow: 1,
-                    marginRight: "8px",
-                  }}
-                />
-                <Button
-                  onClick={handlePaste}
-                  variant="contained"
-                  sx={{
-                    backgroundColor: "#1E1E24",
-                    color: "#D6FC3E",
-                  }}
-                >
-                  PASTE
-                </Button>
-              </Box>
+                PASTE
+              </Button>
             </Box>
 
-            {isDataReady && (
-              <Box>
-                <Typography variant="body2" sx={{ color: "#575B66" }}>
-                  Sender Phone Number
-                </Typography>
-                <PhoneNumber
-                  value={phoneNumber}
-                  onChange={(phone) => setPhoneNumber(phone)}
-                  placeholder="Enter your phone number"
-                />
-                <Typography variant="body2" sx={{ color: "#575B66" }}>
-                  Sender Invoice Number
-                </Typography>
-                <TextField
-                  placeholder="Invoice Number"
-                  value={senderInvoiceId}
-                  disabled
-                  sx={{
-                    backgroundColor: "#1E1E24",
-                    width: "100%",
-                    marginBottom: "18px",
-                  }}
-                />
-                <MethodInput
-                  method={method}
-                  methods={methods}
-                  onMethodChange={handleMethodChange}
-                  error={error.method}
-                />
-                {method === "crypto" && (
-                  <TokenSelectInput
-                    token={selectedToken}
-                    tokens={tokens}
-                    onTokenChange={handleTokenChange}
-                    error={error.token}
-                  />
-                )}
-              </Box>
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Sender Phone Number
+            </Typography>
+            <PhoneNumber
+              value={phoneNumber}
+              onChange={(phone) => setPhoneNumber(phone)}
+              placeholder="Enter sender's phone number"
+            />
+
+            {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Sender Invoice Number
+            </Typography>
+            <TextField
+              placeholder="Invoice Number"
+              value={invoiceId}
+              disabled
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            /> */}
+
+            <MethodInput
+              method={method}
+              methods={methods}
+              onMethodChange={setMethod}
+            />
+
+            {method === "crypto" && (
+              <TokenSelectInput
+                token={selectedToken}
+                tokens={tokens}
+                onTokenChange={setSelectedToken}
+              />
             )}
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Enter Amount
+            </Typography>
+            <TextField
+              placeholder="Enter Amount"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            />
+
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Enter Email 
+            </Typography>
+            <TextField
+              placeholder="Enter Email (optional)"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            />
           </Box>
 
           <Box
             sx={{
               display: "flex",
-              justifyContent: "space-between",
               flexDirection: "column",
               gap: "12px",
               marginTop: "1.5rem",
@@ -297,7 +258,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
           >
             <Button
               variant="contained"
-              onClick={handleSubmit}
+              onClick={handleClaim}
               sx={submitButtonStyle}
             >
               Claim
@@ -307,8 +268,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             </Button>
           </Box>
         </Box>
-        </Drawer>
-      </Box>
+      </Drawer>
+    </Box>
   );
 };
 
