@@ -34,8 +34,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [method, setMethod] = useState<string>("crypto");
-  const [amount, setAmount] = useState(""); // Track amount if needed
-  const [email, setEmail] = useState(""); // Email can be added if necessary
+  const [amount, setAmount] = useState("");
+  const [email, setEmail] = useState("");
   const [methods, setMethods] = useState([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
@@ -101,15 +101,14 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     }
 
     try {
-      // Call the GraphQL mutation, omitting `invoiceId` since it’s not required
       const { data } = await payPush({
         variables: {
           data: {
-            phone: phoneNumber, // The sender's phone number
-            method, // The payment method (e.g., "wallet" or "crypto")
-            token: selectedToken, // Token for crypto or USD for fiat
-            amount, // The amount to be claimed
-            email, // Optional email field, can be left empty
+            phone: phoneNumber,
+            method,
+            token: selectedToken,
+            amount,
+            email,
           },
         },
       });
@@ -117,6 +116,9 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
       // Handle the success scenario
       if (data?.pushPayClaim) {
         toast.success("Claim successful!");
+
+        // Close the modal
+        onClose();
 
         // Redirect the user to the payment details page
         router.push(
@@ -234,7 +236,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             />
 
             <Typography variant="body2" sx={{ color: "#575B66" }}>
-              Enter Email 
+              Enter Email
             </Typography>
             <TextField
               placeholder="Enter Email (optional)"
