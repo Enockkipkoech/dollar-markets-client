@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 
 const TikTokPlayer: React.FC = () => {
   const [shuffledVideoIds, setShuffledVideoIds] = useState([]);
-  const [visibleVideos, setVisibleVideos] = useState<string[]>([]);
+  const [visibleVideos, setVisibleVideos] = useState<string[]>([""]);
   const videoRefs = useRef<(HTMLIFrameElement | null)[]>([]);
   const router = useRouter();
 
@@ -63,15 +63,13 @@ const TikTokPlayer: React.FC = () => {
   }, []);
 
 
-  
-
   const handleClick = () => {
     router.push("/Earn/home");
   };
 
   return (
     <DefaultLayout>
-         <Box
+      <Box
         sx={{
           // position: "relative",
           display: "flex",
@@ -93,7 +91,7 @@ const TikTokPlayer: React.FC = () => {
             src={`https://www.tiktok.com/player/v1/${id}?&music_info=1&description=1`}
             allow="fullscreen"
             title="TikTok Video"
-            style={{ borderRadius: "10px", outline: "none" }}
+            style={{ borderRadius: "10px", outline: "none", border: "none" }}
           ></iframe>
         ))}
 
