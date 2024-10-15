@@ -33,75 +33,65 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
-  const [method, setMethod] = useState<string>("crypto");
+  const [method, setMethod] = useState<string>("wallet");
   const [senderInvoiceId, setSenderInvoiceId] = useState<string>("");
 
-  const [methods, setMethods] = useState([
+  const methods = [
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
-  ]);
+  ];
 
   const router = useRouter();
   const [PushPayClaim] = useMutation(PUSH_PAY_CLAIM_MUTATION);
 
-  // Query for crypto and fiat wallets
   const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
   const { data: fiatWallet, refetch: refetchWallet } = useQuery(
     GET_FIAT_WALLET_QUERY,
     { skip: method !== "wallet" }
   );
 
-  // Format the claim link and auto-fill the form fields
   const formatClaimLinkParams = (url: string) => {
     try {
-      const queryParams = new URLSearchParams(new URL(url).search);
-  
-      const sender = queryParams.get("sender");
-      const receiver = queryParams.get("receiver");
-      const senderInvoiceId = queryParams.get("senderInvoiceId");
-      const method = queryParams.get("method");
-  
-      if (!sender || !receiver || !senderInvoiceId || !method) {
-        throw new Error("Missing required claim link parameters.");
-      }
-  
-      // Fill form fields based on the query parameters
-      setSenderPhone(sender);
+      const parsedUrl = new URL(url);
+      const queryParams = new URLSearchParams(parsedUrl.search);
+      
+      const sender = queryParams.get("sender") || "";
+      const receiver = queryParams.get("receiver") || "";
+      const method = queryParams.get("method") || "wallet";
+      const senderInvoiceId = queryParams.get("senderInvoiceId") || "";
+
+      setSenderPhone(sender.startsWith("254") ? sender : `254${sender}`);
       setReceiverInvoiceId(receiver);
       setSenderInvoiceId(senderInvoiceId);
       setMethod(method);
-  
-      // Set token based on method
+
       if (method === "crypto") {
         setSelectedToken(queryParams.get("token") || "");
       } else {
-        setSelectedToken("USD"); // Default to USD for wallet method
+        setSelectedToken("USD");
       }
+
+      setClaimLink(url);
     } catch (error) {
       console.error("Error parsing claim link: ", error);
       toast.error("Invalid claim link.");
     }
   };
-  
 
-  // Handle pasting the link and auto-filling the data
-// Handle pasting the link and auto-filling the data
-const handlePaste = async () => {
-  try {
-    const text = await navigator.clipboard.readText();
-    if (text) {
-      setClaimLink(text); // Store the pasted claim link
-      formatClaimLinkParams(text); // Parse and auto-fill form fields
-    } else {
-      toast.error("Clipboard is empty.");
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        formatClaimLinkParams(text);
+      } else {
+        toast.error("Clipboard is empty.");
+      }
+    } catch (error) {
+      console.error("Failed to read clipboard contents: ", error);
+      toast.error("Failed to read clipboard. Please try again.");
     }
-  } catch (error) {
-    console.error("Failed to read clipboard contents: ", error);
-    toast.error("Failed to read clipboard. Please try again.");
-  }
-};
+  };
 
-  // Fetch and set tokens based on method
   useEffect(() => {
     if (method === "crypto" && cryptoWallet) {
       setTokens(cryptoWallet.myCryptoWallet);
@@ -116,44 +106,38 @@ const handlePaste = async () => {
     }
   }, [method, cryptoWallet, fiatWallet]);
 
-  // Handle form submission for claiming payment
-// Handle form submission for claiming payment
-const handleClaim = async () => {
-  // Ensure required fields are filled
-  if (!senderPhone || !receiverInvoiceId || !selectedToken || !senderInvoiceId || !claimLink) {
-    toast.error("Please ensure all required fields are filled.");
-    return;
-  }
-
-  try {
-    const { data } = await PushPayClaim({
-      variables: {
-        data: {
-          claimLink,           // Ensure claimLink is sent to the mutation
-          senderPhone,
-          receiverPhone: receiverInvoiceId,
-          method,
-          token: selectedToken,
-          senderInvoiceId,
-        },
-      },
-    });
-
-    if (data?.pushPayClaim) {
-      toast.success("Claim successful!");
-      setTimeout(() => {
-        onClose();
-      }, 1000);
+  const handleClaim = async () => {
+    if (!senderPhone || !receiverInvoiceId || !senderInvoiceId) {
+      toast.error("Please ensure all required fields are filled.");
+      return;
     }
-  } catch (error) {
-    console.error("Claim failed: ", error);
-    toast.error("Claim failed. Please try again.");
-  }
-};
 
+    try {
+      const { data } = await PushPayClaim({
+        variables: {
+          data: {
+            method,
+            receiverPhone: receiverInvoiceId,
+            senderPhone,
+            senderInvoiceId,
+            receiverInvoiceId,
+            token: method === "wallet" ? null : selectedToken,
+            // Remove claimLink from the mutation variables
+          },
+        },
+      });
 
-
-  
+      if (data?.pushPayClaim) {
+        toast.success("Claim successful!");
+        setTimeout(() => {
+          onClose();
+        }, 1000);
+      }
+    } catch (error) {
+      console.error("Claim failed: ", error);
+      toast.error("Claim failed. Please try again.");
+    }
+  };
 
   return (
     <Box
@@ -190,9 +174,9 @@ const handleClaim = async () => {
             </Typography>
             <Box sx={{ display: "flex", width: "100%" }}>
               <TextField
-              placeholder="Claim Link"
-              value={claimLink}
-              onChange={(e) => setClaimLink(e.target.value)}
+                placeholder="Claim Link"
+                value={claimLink}
+                onChange={(e) => formatClaimLinkParams(e.target.value)}
                 sx={{
                   backgroundColor: "#1E1E24",
                   "& .MuiInputBase-root": { color: "#FFFFFF" },
@@ -219,10 +203,10 @@ const handleClaim = async () => {
             />
 
             <Typography variant="body2" sx={{ color: "#575B66" }}>
-            Receiver Invoice ID
+              Receiver Invoice ID
             </Typography>
             <TextField
-              placeholder="Enter Phone Number"
+              placeholder="Enter Receiver Invoice ID"
               value={receiverInvoiceId}
               onChange={(e) => setReceiverInvoiceId(e.target.value)}
               sx={{
@@ -232,19 +216,19 @@ const handleClaim = async () => {
               }}
             />
 
-            {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
-              Sender Invoice Number
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Sender Invoice ID
             </Typography>
             <TextField
-              placeholder="Invoice Number"
-              value={invoiceId}
-              disabled
+              placeholder="Sender Invoice ID"
+              value={senderInvoiceId}
+              onChange={(e) => setSenderInvoiceId(e.target.value)}
               sx={{
                 backgroundColor: "#1E1E24",
                 width: "100%",
                 marginBottom: "18px",
               }}
-            /> */}
+            />
 
             <MethodInput
               method={method}
@@ -259,19 +243,6 @@ const handleClaim = async () => {
                 onTokenChange={setSelectedToken}
               />
             )}
-            {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
-              Enter Amount
-            </Typography>
-            <TextField
-              placeholder="Enter Amount"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              sx={{
-                backgroundColor: "#1E1E24",
-                width: "100%",
-                marginBottom: "18px",
-              }}
-            /> */}
           </Box>
 
           <Box
