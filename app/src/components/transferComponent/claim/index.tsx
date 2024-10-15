@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from "react";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { useMutation, useQuery } from "@apollo/client";
-import { PAY_PUSH_MUTATION } from "@/queries/pushpay";
+import { PUSH_PAY_CLAIM_MUTATION } from "@/queries/pushpay";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
@@ -29,20 +29,20 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 }) => {
   const theme = useTheme();
   const [claimLink, setClaimLink] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
-  // const [invoiceId, setInvoiceId] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+  const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [method, setMethod] = useState<string>("crypto");
-  const [amount, setAmount] = useState("");
-  const [email, setEmail] = useState("");
+  const [senderInvoiceId, setSenderInvoiceId] = useState<string>("");
+
   const [methods, setMethods] = useState([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
   ]);
 
   const router = useRouter();
-  const [payPush] = useMutation(PAY_PUSH_MUTATION);
+  const [PushPayClaim] = useMutation(PUSH_PAY_CLAIM_MUTATION);
 
   // Query for crypto and fiat wallets
   const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
@@ -53,29 +53,53 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
   // Format the claim link and auto-fill the form fields
   const formatClaimLinkParams = (url: string) => {
-    const queryParams = new URLSearchParams(new URL(url).search);
-    setPhoneNumber(queryParams.get("sender") || "");
-    // setInvoiceId(queryParams.get("receiver")?.split("-")[1] || "");
-    setMethod(queryParams.get("method") || "crypto");
-
-    // Update token based on method
-    if (queryParams.get("method") === "crypto") {
-      setSelectedToken(queryParams.get("token") || "");
-    } else {
-      setSelectedToken("USD");
+    try {
+      const queryParams = new URLSearchParams(new URL(url).search);
+  
+      const sender = queryParams.get("sender");
+      const receiver = queryParams.get("receiver");
+      const senderInvoiceId = queryParams.get("senderInvoiceId");
+      const method = queryParams.get("method");
+  
+      if (!sender || !receiver || !senderInvoiceId || !method) {
+        throw new Error("Missing required claim link parameters.");
+      }
+  
+      // Fill form fields based on the query parameters
+      setSenderPhone(sender);
+      setReceiverInvoiceId(receiver);
+      setSenderInvoiceId(senderInvoiceId);
+      setMethod(method);
+  
+      // Set token based on method
+      if (method === "crypto") {
+        setSelectedToken(queryParams.get("token") || "");
+      } else {
+        setSelectedToken("USD"); // Default to USD for wallet method
+      }
+    } catch (error) {
+      console.error("Error parsing claim link: ", error);
+      toast.error("Invalid claim link.");
     }
   };
+  
 
   // Handle pasting the link and auto-filling the data
-  const handlePaste = async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      setClaimLink(text);
-      formatClaimLinkParams(text);
-    } catch (error) {
-      console.error("Failed to read clipboard contents: ", error);
+// Handle pasting the link and auto-filling the data
+const handlePaste = async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text) {
+      setClaimLink(text); // Store the pasted claim link
+      formatClaimLinkParams(text); // Parse and auto-fill form fields
+    } else {
+      toast.error("Clipboard is empty.");
     }
-  };
+  } catch (error) {
+    console.error("Failed to read clipboard contents: ", error);
+    toast.error("Failed to read clipboard. Please try again.");
+  }
+};
 
   // Fetch and set tokens based on method
   useEffect(() => {
@@ -93,43 +117,43 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   }, [method, cryptoWallet, fiatWallet]);
 
   // Handle form submission for claiming payment
-  const handleClaim = async () => {
-    // Ensure required fields are filled
-    if (!phoneNumber || !selectedToken || !amount) {
-      toast.error("Please ensure all required fields are filled.");
-      return;
-    }
+// Handle form submission for claiming payment
+const handleClaim = async () => {
+  // Ensure required fields are filled
+  if (!senderPhone || !receiverInvoiceId || !selectedToken || !senderInvoiceId || !claimLink) {
+    toast.error("Please ensure all required fields are filled.");
+    return;
+  }
 
-    try {
-      const { data } = await payPush({
-        variables: {
-          data: {
-            phone: phoneNumber,
-            method,
-            token: selectedToken,
-            amount,
-            email,
-          },
+  try {
+    const { data } = await PushPayClaim({
+      variables: {
+        data: {
+          claimLink,           // Ensure claimLink is sent to the mutation
+          senderPhone,
+          receiverPhone: receiverInvoiceId,
+          method,
+          token: selectedToken,
+          senderInvoiceId,
         },
-      });
+      },
+    });
 
-      // Handle the success scenario
-      if (data?.pushPayClaim) {
-        toast.success("Claim successful!");
-
-        // Close the modal
+    if (data?.pushPayClaim) {
+      toast.success("Claim successful!");
+      setTimeout(() => {
         onClose();
-
-        // Redirect the user to the payment details page
-        router.push(
-          `/transfer2/push/details?link=${data.pushPayClaim.message}`
-        );
-      }
-    } catch (error) {
-      // Display error message in case of failure
-      toast.error("An error occurred while processing your claim.");
+      }, 1000);
     }
-  };
+  } catch (error) {
+    console.error("Claim failed: ", error);
+    toast.error("Claim failed. Please try again.");
+  }
+};
+
+
+
+  
 
   return (
     <Box
@@ -166,9 +190,9 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             </Typography>
             <Box sx={{ display: "flex", width: "100%" }}>
               <TextField
-                placeholder="Claim Link"
-                value={claimLink}
-                onChange={(e) => formatClaimLinkParams(e.target.value)}
+              placeholder="Claim Link"
+              value={claimLink}
+              onChange={(e) => setClaimLink(e.target.value)}
                 sx={{
                   backgroundColor: "#1E1E24",
                   "& .MuiInputBase-root": { color: "#FFFFFF" },
@@ -189,9 +213,23 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
               Sender Phone Number
             </Typography>
             <PhoneNumber
-              value={phoneNumber}
-              onChange={(phone) => setPhoneNumber(phone)}
+              value={senderPhone}
+              onChange={(phone) => setSenderPhone(phone)}
               placeholder="Enter sender's phone number"
+            />
+
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+            Receiver Invoice ID
+            </Typography>
+            <TextField
+              placeholder="Enter Phone Number"
+              value={receiverInvoiceId}
+              onChange={(e) => setReceiverInvoiceId(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
             />
 
             {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
@@ -221,7 +259,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                 onTokenChange={setSelectedToken}
               />
             )}
-            <Typography variant="body2" sx={{ color: "#575B66" }}>
+            {/* <Typography variant="body2" sx={{ color: "#575B66" }}>
               Enter Amount
             </Typography>
             <TextField
@@ -233,21 +271,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
                 width: "100%",
                 marginBottom: "18px",
               }}
-            />
-
-            <Typography variant="body2" sx={{ color: "#575B66" }}>
-              Enter Email
-            </Typography>
-            <TextField
-              placeholder="Enter Email (optional)"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              sx={{
-                backgroundColor: "#1E1E24",
-                width: "100%",
-                marginBottom: "18px",
-              }}
-            />
+            /> */}
           </Box>
 
           <Box
