@@ -30,11 +30,12 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const theme = useTheme();
   const [claimLink, setClaimLink] = useState("");
   const [senderPhone, setSenderPhone] = useState("");
+  const [receiverPhone, setReceiverPhone] = useState("");
   const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
+  const [senderInvoiceId, setSenderInvoiceId] = useState("");
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [method, setMethod] = useState<string>("wallet");
-  const [senderInvoiceId, setSenderInvoiceId] = useState<string>("");
 
   const methods = [
     { label: "Crypto Wallet", value: "crypto" },
@@ -59,12 +60,18 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
       const receiver = queryParams.get("receiver") || "";
       const method = queryParams.get("method") || "wallet";
       const senderInvoiceId = queryParams.get("senderInvoiceId") || "";
+      const receiverInvoiceId = queryParams.get("receiverInvoiceId") || "";
 
+      // Update all required states based on the claim link
       setSenderPhone(sender.startsWith("254") ? sender : `254${sender}`);
-      setReceiverInvoiceId(receiver);
-      setSenderInvoiceId(senderInvoiceId);
+      setReceiverPhone(
+        receiver.startsWith("254") ? receiver : `254${receiver}`
+      );
       setMethod(method);
+      setSenderInvoiceId(senderInvoiceId);
+      setReceiverInvoiceId(receiverInvoiceId);
 
+      // If method is crypto, set tokens
       if (method === "crypto") {
         setSelectedToken(queryParams.get("token") || "");
       } else {
@@ -107,17 +114,24 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   }, [method, cryptoWallet, fiatWallet]);
 
   const handleClaim = async () => {
-    if (!senderPhone || !receiverInvoiceId || !senderInvoiceId) {
+    // Validate required fields
+    if (
+      !senderPhone ||
+      !receiverPhone ||
+      !senderInvoiceId ||
+      !receiverInvoiceId
+    ) {
       toast.error("Please ensure all required fields are filled.");
       return;
     }
 
     try {
+      // Push the mutation with all fields
       const { data } = await PushPayClaim({
         variables: {
           data: {
             method,
-            receiverPhone: receiverInvoiceId,
+            receiverPhone,
             senderPhone,
             senderInvoiceId,
             receiverInvoiceId,
@@ -202,17 +216,12 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             />
 
             <Typography variant="body2" sx={{ color: "#575B66" }}>
-              Receiver Invoice ID
+              Receiver Phone Number
             </Typography>
-            <TextField
-              placeholder="Enter Receiver Invoice ID"
-              value={receiverInvoiceId}
-              onChange={(e) => setReceiverInvoiceId(e.target.value)}
-              sx={{
-                backgroundColor: "#1E1E24",
-                width: "100%",
-                marginBottom: "18px",
-              }}
+            <PhoneNumber
+              value={receiverPhone}
+              onChange={(phone) => setReceiverPhone(phone)}
+              placeholder="Enter receiver's phone number"
             />
 
             <Typography variant="body2" sx={{ color: "#575B66" }}>
@@ -222,6 +231,20 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
               placeholder="Sender Invoice ID"
               value={senderInvoiceId}
               onChange={(e) => setSenderInvoiceId(e.target.value)}
+              sx={{
+                backgroundColor: "#1E1E24",
+                width: "100%",
+                marginBottom: "18px",
+              }}
+            />
+
+            <Typography variant="body2" sx={{ color: "#575B66" }}>
+              Receiver Invoice ID
+            </Typography>
+            <TextField
+              placeholder="Receiver Invoice ID"
+              value={receiverInvoiceId}
+              onChange={(e) => setReceiverInvoiceId(e.target.value)}
               sx={{
                 backgroundColor: "#1E1E24",
                 width: "100%",
@@ -268,7 +291,6 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     </Box>
   );
 };
-
 
 const submitButtonStyle = {
   fontFamily: "DM Sans",
