@@ -54,7 +54,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     try {
       const parsedUrl = new URL(url);
       const queryParams = new URLSearchParams(parsedUrl.search);
-      
+
       const sender = queryParams.get("sender") || "";
       const receiver = queryParams.get("receiver") || "";
       const method = queryParams.get("method") || "wallet";
@@ -122,7 +122,6 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             senderInvoiceId,
             receiverInvoiceId,
             token: method === "wallet" ? null : selectedToken,
-            // Remove claimLink from the mutation variables
           },
         },
       });
@@ -269,6 +268,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
     </Box>
   );
 };
+
 
 const submitButtonStyle = {
   fontFamily: "DM Sans",
