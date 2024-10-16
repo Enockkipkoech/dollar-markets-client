@@ -36,6 +36,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
   const [tokens, setTokens] = useState<Array<any>>([]);
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [method, setMethod] = useState<string>("wallet");
+  const [isClaiming, setIsClaiming] = useState(false);
 
   const methods = [
     { label: "Crypto Wallet", value: "crypto" },
@@ -127,6 +128,7 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
     try {
       // Push the mutation with all fields
+      setIsClaiming(true);
       const { data } = await PushPayClaim({
         variables: {
           data: {
@@ -142,9 +144,8 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
 
       if (data?.pushPayClaim) {
         toast.success("Claim successful!");
-        setTimeout(() => {
-          onClose();
-        }, 1000);
+        setIsClaiming(false); // Reset the submitting state
+        onClose();
       }
     } catch (error) {
       console.error("Claim failed: ", error);
@@ -278,9 +279,10 @@ const ClaimTransferModal: React.FC<ClaimTransferModalProps> = ({
             <Button
               variant="contained"
               onClick={handleClaim}
+              disabled={isClaiming}
               sx={submitButtonStyle}
             >
-              Claim
+              {isClaiming ? "Claiming..." : "Claim"}
             </Button>
             <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
               Cancel
