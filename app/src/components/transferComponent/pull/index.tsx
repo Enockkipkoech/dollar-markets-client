@@ -90,6 +90,9 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         setMethod(methodParam);
         setPhone(sender);
         setIsReleaseMode(true);
+        
+        // Set a default description for release mode
+        setDescription("Fund Release");
       }
     }
   }, [searchParams]);
@@ -132,24 +135,41 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   }) => {
     try {
       setIsSubmitting(true);
+
+      let mutationVariables = {
+        data: {
+          amount: opts.amount,
+          currency: "KES",
+          method: opts.method,
+          token: opts.token,
+        } as any,
+      };
+
+      // Add different variables based on mode
+      if (isReleaseMode) {
+        mutationVariables.data = {
+          ...mutationVariables.data,
+          senderInvoiceId: transactionDetails.senderInvoiceId,
+          receiverInvoiceId: transactionDetails.receiverInvoiceId,
+          phone: transactionDetails.senderPhone,
+          receiverPhone: transactionDetails.receiverPhone,
+          description: description || "Fund Release",
+          isRelease: true,
+        };
+      } else {
+        mutationVariables.data = {
+          ...mutationVariables.data,
+          email: opts.email,
+          name: opts.name,
+          phone: opts.phone,
+          description: opts.description,
+        };
+      }
+
+      console.log("Mutation variables:", mutationVariables); // For debugging
+
       const { data } = await payPull({
-        variables: {
-          data: {
-            amount: opts.amount,
-            email: opts.email,
-            name: opts.name,
-            phone: opts.phone,
-            description: opts.description,
-            currency: "KES",
-            method: opts.method,
-            token: opts.token,
-            ...(isReleaseMode && {
-              senderInvoiceId: transactionDetails.senderInvoiceId,
-              receiverInvoiceId: transactionDetails.receiverInvoiceId,
-              isRelease: true,
-            }),
-          },
-        },
+        variables: mutationVariables,
       });
 
       if (data?.payPull) {
@@ -158,8 +178,14 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         );
         setIsSubmitting(false);
         onClose();
+        
+        // Refresh the page if in release mode
+        if (isReleaseMode) {
+          router.refresh();
+        }
       }
     } catch (error: any) {
+      console.error("Transaction error:", error); // For debugging
       toast.error(error?.message || "An error occurred");
       setIsSubmitting(false);
     }
@@ -167,17 +193,13 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
 
   const validateFields = () => {
     let hasError = false;
-    const fields = [
-      "name",
-      "phone",
-      "email",
-      "description",
-      "amount",
-      "method",
-      "token",
-    ] as const;
+    
+    // Different validation for release mode
+    const fieldsToValidate = isReleaseMode 
+      ? ["amount", "method"] 
+      : ["name", "phone", "email", "description", "amount", "method", "token"];
 
-    fields.forEach((field) => {
+    fieldsToValidate.forEach((field) => {
       if (!eval(field)) {
         setError((prev) => ({ ...prev, [field]: true }));
         hasError = true;
@@ -194,8 +216,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       handlePullRequest({
         amount: amount!,
         name,
-        phone: phone,
-        email: email,
+        phone: isReleaseMode ? transactionDetails.senderPhone : phone,
+        email,
         description,
         method: method!,
         token: token,
@@ -234,6 +256,20 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         }}
       >
         <Box sx={{ width: "100%", height: "100%" }}>
+          {isReleaseMode && (
+            <Typography
+              variant="h6"
+              sx={{
+                color: "#FFFFFF",
+                marginBottom: "16px",
+                textAlign: "center",
+                fontFamily: "DM Sans",
+              }}
+            >
+              Release Funds
+            </Typography>
+          )}
+
           <Box sx={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {!isReleaseMode && (
               <>
@@ -257,7 +293,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
                       marginBottom: "8px",
                     }}
                   >
-                    {isReleaseMode ? "Sender Phone Number" : "Phone Number"}
+                    Phone Number
                   </Typography>
                   <Box sx={{ width: "100%" }}>
                     <PhoneNumber
@@ -278,6 +314,27 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
                   />
                 </Box>
               </>
+            )}
+
+            {isReleaseMode && (
+              <Box>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontFamily: "DM Sans",
+                    fontWeight: 400,
+                    color: "#575B66",
+                    marginBottom: "8px",
+                  }}
+                >
+                  Transaction Details
+                </Typography>
+                <Box sx={{ color: "#FFFFFF", marginBottom: "8px" }}>
+                  <Typography variant="body2">From: {transactionDetails.senderPhone}</Typography>
+                  <Typography variant="body2">To: {transactionDetails.receiverPhone}</Typography>
+                  <Typography variant="body2">Method: {method}</Typography>
+                </Box>
+              </Box>
             )}
 
             <Box>
@@ -345,7 +402,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
               disabled={isReleaseMode}
             />
 
-            {method === "crypto" && (
+            {method === "crypto" && !isReleaseMode && (
               <TokenSelectInput
                 token={selectedToken}
                 tokens={tokens}
@@ -375,6 +432,9 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
               sx={{
                 ...submitButtonStyle,
                 background: isReleaseMode ? "#4CAF50" : "#D6FC3E",
+                "&:hover": {
+                  backgroundColor: isReleaseMode ? "#45a049" : "#b4d831",
+                },
               }}
             >
               {isSubmitting
@@ -402,9 +462,6 @@ const submitButtonStyle = {
   width: "100%",
   borderRadius: "8px",
   color: "#000",
-  "&:hover": {
-    backgroundColor: "#b4d831",
-  },
 };
 
 const cancelButtonStyle = {
