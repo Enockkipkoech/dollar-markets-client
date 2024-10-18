@@ -26,6 +26,7 @@ import WIthdrawFiatModal from "./withdraw-fiat";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
+import DollarsTxns from "./DollarsTxns";
 
 interface ExploreProps {
   title: string;
@@ -163,6 +164,8 @@ const DollarWallet = () => {
       skip: 0,
     },
   });
+
+  // console.log("FiatTranscrions", transactions.fiatTransactions);
 
   //get currency rates for Dollars section
   const {
@@ -382,13 +385,15 @@ const DollarWallet = () => {
             My Transactions
           </Typography>
 
-          <TransactionsTable // Transactions table component showing recent transactions using the current currency rate.
+          <DollarsTxns />
+
+          {/* <TransactionsTable // Transactions table component showing recent transactions using the current currency rate.
             isLoading={transactionsLoading}
             isError={!!transactionsError}
             transactions={transactions?.fiatTransactions || []}
             rate={currencyRates?.currencyRate?.data?.value}
             symbol={selectedCurrency || "USD"}
-          />
+          /> */}
         </Box>
       </Box>
 
