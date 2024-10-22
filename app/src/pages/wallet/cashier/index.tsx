@@ -28,6 +28,8 @@ import {
   USER_REQUEST_ON_FIAT_WALLET,
 } from "@/queries/payment";
 import TransactionsTable from "@/components/wallet/transactions";
+import DollarsTxns from "../DollarsTxns";
+import TxnHistory from "../txnHistory";
 
 // Helper component for the country selection modal
 export const CountrySelectionModal = ({
@@ -163,7 +165,8 @@ const Deposit = () => {
         value: "1",
       },
     },
-  });GET_FIAT_WALLET_QUERY
+  });
+  GET_FIAT_WALLET_QUERY;
 
   const {
     loading: transactionsLoading,
@@ -301,21 +304,15 @@ const Deposit = () => {
               }}
               onClick={() => router.back()}
             />
-            <Typography>Cashier</Typography>
+            <Typography sx={{ fontFamily: "DM Sans" }}>Cashier</Typography>
           </Box>
 
           <Box sx={{ marginTop: "20px !important" }}>
             <Typography sx={{ color: "#fff", fontSize: "14px", p: "12px" }}>
               Transactions
             </Typography>
-            <TransactionsTable
-              isLoading={transactionsLoading}
-              isError={!!transactionsError}
-              transactions={transactions?.fiatTransactions || []}
-              rate={currencyRates?.currencyRate?.data?.value}
-              symbol={"USD"}
-              refetch={refetchTransactions}
-            />
+
+            <TxnHistory />
           </Box>
         </DepositWithdrawContainer>
       )}

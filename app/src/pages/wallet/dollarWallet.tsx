@@ -387,13 +387,6 @@ const DollarWallet = () => {
 
           <DollarsTxns />
 
-          {/* <TransactionsTable // Transactions table component showing recent transactions using the current currency rate.
-            isLoading={transactionsLoading}
-            isError={!!transactionsError}
-            transactions={transactions?.fiatTransactions || []}
-            rate={currencyRates?.currencyRate?.data?.value}
-            symbol={selectedCurrency || "USD"}
-          /> */}
         </Box>
       </Box>
 
