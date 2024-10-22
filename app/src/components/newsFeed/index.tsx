@@ -49,24 +49,26 @@ const newsData: NewsProps[] = [
     link: "https://medium.com/@dollars_App/why-you-should-invite-friends-to-dollarsapp-earn-together-grow-together-06557230761a"
   },
   {
-    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/0*DCMxMhGZvMFbsZEq",
+    bgImage:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/0*DCMxMhGZvMFbsZEq",
     category: "Dollars App",
     text: "The Advantages of Using IP2P Transactions in Dollars App",
     link: "https://medium.com/@dollars_App/the-advantages-of-using-ip2p-transactions-in-dollars-app-479fd13bf3be"
   },
   {
-    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/1*pJWBlRBXXwcLGSsiowBfhQ.jpeg",
+    bgImage:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*pJWBlRBXXwcLGSsiowBfhQ.jpeg",
     category: "Dollars App",
     text: "The Benefits of Copy Trading in Dollars App.",
     link: "https://medium.com/@dollars_App/the-benefits-of-copy-trading-in-dollars-app-0cd2070b74ea"
   },
   {
-    bgImage: "https://miro.medium.com/v2/resize:fit:720/format:webp/1*oMUc8kTA4R2hU25gg03ZVQ.jpeg",
+    bgImage:
+      "https://miro.medium.com/v2/resize:fit:720/format:webp/1*oMUc8kTA4R2hU25gg03ZVQ.jpeg",
     category: "Dollars App",
     text: "Why Using Cryptocurrency is Better Than Traditional Banking",
     link: "https://medium.com/@dollars_App/why-using-cryptocurrency-is-better-than-traditional-banking-78f376218fcb"
   }
-  
 ];
 const products = [
   {
@@ -99,63 +101,35 @@ const NewsFeed = () => {
   return (
     <NewsContainer>
       <NewsWrapper>
-        <Typography
-          sx={{
-            fontFamily: "DM Sans",
-            fontSize: "2rem",
-            fontWeight: "600",
-            marginTop: "2rem"
-          }}
-        >
-          Get{" "}
-          <span
-            style={{
-              color: "#D6FC3E"
-            }}
-          >
-            Rewarded
-          </span>{" "}
-          for using Dollars App
-        </Typography>
-        <Typography sx={{ fontFamily: "DM Sans" }}>
-          Enjoy instant rewards through airdrops, increase your balance with
-          sign-up bonuses, and multiply your earnings by inviting friends– earn
-          bonuses when they join and start copy trading.
-        </Typography>
-        <Box
-          sx={{
-            background: "#212126",
-            borderRadius: "10px",
-            padding: "30px 20px",
-            display: "flex",
-            gap: "3rem",
-            // justifyContent: "space-between",
-            alignItems: "center",
-            marginTop: "1.5rem"
-          }}
-        >
-          <Typography
+        <JoinCardContainer>
+          <Box
             sx={{
-              fontFamily: "DM Sans",
-              fontSize: "1rem",
-              fontWeight: "600"
-              // width: "max-content"
+              display: "flex",
+              alignItems: "flex-start",
+              flexDirection: "column",
+              gap: "5px",
+              backgroundImage: "url(/umbrella.svg)"
             }}
           >
-            <span
-              style={{
-                color: "#D6FC3E"
+            <span className="title">Join Our Airdrops Program & Earn $$</span>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#212126",
+                padding: "4px 12px",
+                borderRadius: "38px"
               }}
             >
-              Airdrops
-            </span>
-            <br /> Sign Up bonuses <br />& More
-          </Typography>
-          <Box>
-            {/* <Image src="/explore/gift.svg" height={101} width={67} alt="" /> */}
-            <img src="/explore/gift.svg" alt="gift" />
+              <span className="time">
+                {/* <AccessTimeIcon sx={{ width: "13px", heigth: "13px" }} /> */}
+                Coming Soon
+              </span>
+            </Box>
           </Box>
-        </Box>
+          <Image src="/umbrella.png" alt="umbrella" width={100} height={116} />
+        </JoinCardContainer>
         {newsData.slice(0, 1).map((blogs, index) => (
           <BlogsCardContainer
             key={index}
@@ -200,35 +174,6 @@ const NewsFeed = () => {
             </Box>
           </BlogsCardContainer>
         ))}
-        <JoinCardContainer>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "flex-start",
-              flexDirection: "column",
-              gap: "5px",
-              backgroundImage: "url(/umbrella.svg)"
-            }}
-          >
-            <span className="title">Join Our Airdrops Program & Earn $$</span>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: "#212126",
-                padding: "4px 12px",
-                borderRadius: "38px"
-              }}
-            >
-              <span className="time">
-                {/* <AccessTimeIcon sx={{ width: "13px", heigth: "13px" }} /> */}
-                Coming Soon
-              </span>
-            </Box>
-          </Box>
-          <Image src="/umbrella.png" alt="umbrella" width={100} height={116} />
-        </JoinCardContainer>
         <h4>Upcoming Token Listings</h4>
         <TableContainer component={Paper}>
           <Table sx={{ minWidth: 360 }} aria-label="product table">
@@ -412,7 +357,7 @@ const NewsFeed = () => {
                 alignItems: "center",
                 justifyContent: "flex-start",
                 gap: "10px",
-                marginTop:"10px"
+                marginTop: "10px"
               }}
             >
               {/* <span className="partner">
@@ -445,9 +390,7 @@ const NewsFeed = () => {
                 alt="moreIcon"
                 style={{ borderRadius: "50%" }}
               /> */}
-              <span className="author">
-                {news.category} 
-              </span>
+              <span className="author">{news.category}</span>
             </CategoryTitle>
             <CardImg>
               <Image
@@ -484,7 +427,6 @@ const NewsFeed = () => {
             </NewsCard>
           </Link>
         ))} */}
-
       </NewsWrapper>
     </NewsContainer>
   );

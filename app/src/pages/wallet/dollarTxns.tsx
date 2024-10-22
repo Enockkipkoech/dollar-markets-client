@@ -3,6 +3,8 @@ import { Box, Typography, IconButton, useTheme, Backdrop } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft"; // Replace with ChevronLeft if needed
 import { useRouter } from "next/router";
+import ReceiveIcon from "../../../public/receiveIcon.svg";
+import SendIcon from "../../../public/sendIcon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { usePriceContext } from "@/context/PriceContext";
 import { Transaction } from "../../types/payment";
@@ -53,7 +55,7 @@ const DollarTxns = () => {
     const amount = transaction.amount;
     const fromCurrency = transaction.fiat?.symbol || "KES";
     const toCurrency = "USD";
-    const convertedAmount = convertPrice? convertPrice(amount, "KES") : amount; // convert ksh to USD
+    const convertedAmount = convertPrice ? convertPrice(amount, "KES") : amount; // convert ksh to USD
     return `${convertedAmount.toFixed(2)} USD`;
   };
 
@@ -68,14 +70,6 @@ const DollarTxns = () => {
           display: "flex",
         }}
       >
-        <ChevronLeftIcon // my Arrow Back Icon
-          sx={{
-            color: "white",
-            cursor: "pointer",
-          }}
-          onClick={() => router.back()}
-        />
-
         <Typography
           sx={{
             display: "flex",
@@ -181,8 +175,12 @@ const DollarTxns = () => {
               fontSize: "12px",
             }}
           >
-{transaction.direction && String(transaction.direction).toLowerCase() === "incoming" ? transaction.phone : transaction.user?.phone }          </Typography>
-        </Box>     
+            {transaction.direction &&
+            String(transaction.direction).toLowerCase() === "incoming"
+              ? transaction.phone
+              : transaction.user?.phone}{" "}
+          </Typography>
+        </Box>
 
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography
@@ -203,13 +201,15 @@ const DollarTxns = () => {
               fontSize: "12px",
             }}
           >
-            {transaction.direction && String(transaction.direction).toLowerCase() === "outgoing" ? transaction.phone : transaction.user?.phone }
-
-            </Typography>
+            {transaction.direction &&
+            String(transaction.direction).toLowerCase() === "outgoing"
+              ? transaction.phone
+              : transaction.user?.phone}
+          </Typography>
         </Box>
 
         {/* Check for outgoing transaction and display recipient */}
-       
+
         {/* end of txns logic*/}
 
         {/* end of sender and recipient*/}

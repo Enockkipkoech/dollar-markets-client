@@ -17,6 +17,7 @@ import Avatar5 from "./../../../public/nav/Avatar5.svg";
 import { useAuth } from "@/context/AuthProvider";
 import { CountryInfo, getCountryCountryCode } from "@/utils/ip-info";
 import { toOneDecimalPlaceWithoutRounding } from "@/utils/common";
+import { CountryFlag } from "../CountryFlag";
 
 const TopNavbar = () => {
   const router = useRouter();
@@ -29,6 +30,7 @@ const TopNavbar = () => {
   const [avatar, setAvatar] = useState<string>(Avatar1);
 
   const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
+  const [countryCode, setCountryCode] = React.useState<string>("KES");
 
   const {
     data: currencyRates,
@@ -118,7 +120,12 @@ const TopNavbar = () => {
               }}
             >
               <Image src="/nav/dropDown.svg" height={10} width={10} alt="" />
-              <Image
+              <CountryFlag
+                flag={
+                  countrInfo?.country?.url ? countrInfo?.country?.url : "🇰🇪"
+                }
+              />
+              {/* <Image
                 src={
                   countrInfo?.country?.url
                     ? countrInfo?.country?.url
@@ -127,7 +134,7 @@ const TopNavbar = () => {
                 width={21}
                 height={21}
                 alt=""
-              />
+              /> */}
             </Box>
             <Typography
               sx={{
@@ -147,7 +154,7 @@ const TopNavbar = () => {
                   lineHeight: "1.4rem",
                 }}
               >
-                KES
+                {countrInfo?.country?.code}
               </span>
               {currencyRate}
             </Typography>
