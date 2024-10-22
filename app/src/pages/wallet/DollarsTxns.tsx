@@ -24,9 +24,6 @@ const DollarsTxns = () => {
 
   const transactions = data?.fiatTransactions || [];
 
-//   const handleTransactionClick = (hash: string) => {
-//     router.push(`wallet/transactionReceipt/${hash}`);
-//   };
 
   const handleTransactionClick = (transactions: Transaction) => {
     router.push({
