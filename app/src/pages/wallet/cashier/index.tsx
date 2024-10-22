@@ -29,6 +29,7 @@ import {
 } from "@/queries/payment";
 import TransactionsTable from "@/components/wallet/transactions";
 import DollarsTxns from "../DollarsTxns";
+import TxnHistory from "../txnHistory";
 
 // Helper component for the country selection modal
 export const CountrySelectionModal = ({
@@ -311,16 +312,7 @@ const Deposit = () => {
               Transactions
             </Typography>
 
-            <DollarsTxns />
-
-            {/* <TransactionsTable
-              isLoading={transactionsLoading}
-              isError={!!transactionsError}
-              transactions={transactions?.fiatTransactions || []}
-              rate={currencyRates?.currencyRate?.data?.value}
-              symbol={"USD"}
-              refetch={refetchTransactions}
-            /> */}
+            <TxnHistory />
           </Box>
         </DepositWithdrawContainer>
       )}

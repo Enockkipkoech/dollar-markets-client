@@ -1,5 +1,4 @@
 import React from "react";
-import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { Box, Typography } from "@mui/material";
@@ -22,19 +21,12 @@ const DollarsTxns = () => {
 
   const { data, loading, error } = useQuery(FIAT_TRANSACTION_QUERY, {
     variables: {
-      orderBy: { createdAt: "desc" }, // Sort by createdAt in descending order
-      take: 4, // Fetch only the latest 4 transactions
+      orderBy: { createdAt: "desc" },
+      take: 4, 
     },
   });
 
   const transactions = data?.fiatTransactions || [];
-
-<<<<<<< HEAD
-=======
-  //   const handleTransactionClick = (hash: string) => {
-  //     router.push(`wallet/transactionReceipt/${hash}`);
-  //   };
->>>>>>> ab97f9b3897d9d7181625dbd3dbb74726663fe33
 
   const handleTransactionClick = (transactions: Transaction) => {
     router.push({
