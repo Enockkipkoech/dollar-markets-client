@@ -138,6 +138,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   };
 
   const handleRelease = async () => {
+    setIsSubmitting(true);
     try {
       // Implement the release functionality here
       // This should use the appropriate mutation to release the funds
@@ -145,6 +146,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       onClose();
     } catch (error) {
       toast.error("An error occurred while releasing the funds");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
