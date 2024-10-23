@@ -11,10 +11,7 @@ import {
 import { SelectItems } from "../../instant-pay/sellCrypto";
 import { CheckBoxesContainer } from "@/styles/instant-styles";
 import { BlueButton } from "@/styles/Buttons";
-import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { useRouter } from "next/router";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import toast from "react-hot-toast";
 import { useMutation, useQuery } from "@apollo/client";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
@@ -27,7 +24,7 @@ import {
   GET_FIAT_WALLET_QUERY,
   USER_REQUEST_ON_FIAT_WALLET,
 } from "@/queries/payment";
-import TransactionsTable from "@/components/wallet/transactions";
+import TxnHistory from "../txnHistory";
 
 // Helper component for the country selection modal
 export const CountrySelectionModal = ({
@@ -163,7 +160,8 @@ const Deposit = () => {
         value: "1",
       },
     },
-  });GET_FIAT_WALLET_QUERY
+  });
+  GET_FIAT_WALLET_QUERY;
 
   const {
     loading: transactionsLoading,
@@ -301,21 +299,15 @@ const Deposit = () => {
               }}
               onClick={() => router.back()}
             />
-            <Typography>Cashier</Typography>
+            <Typography sx={{ fontFamily: "DM Sans" }}>Cashier</Typography>
           </Box>
 
           <Box sx={{ marginTop: "20px !important" }}>
             <Typography sx={{ color: "#fff", fontSize: "14px", p: "12px" }}>
               Transactions
             </Typography>
-            <TransactionsTable
-              isLoading={transactionsLoading}
-              isError={!!transactionsError}
-              transactions={transactions?.fiatTransactions || []}
-              rate={currencyRates?.currencyRate?.data?.value}
-              symbol={"USD"}
-              refetch={refetchTransactions}
-            />
+
+            <TxnHistory />
           </Box>
         </DepositWithdrawContainer>
       )}
