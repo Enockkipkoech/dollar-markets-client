@@ -8,7 +8,6 @@ import Link from "next/link";
 import CurvedShape from "../../../public/homepage2/CurvedShape";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { useQuery } from "@apollo/client";
-
 import Avatar1 from "./../../../public/nav/Avatar1.svg";
 import Avatar2 from "./../../../public/nav/Avatar2.svg";
 import Avatar3 from "./../../../public/nav/Avatar3.svg";

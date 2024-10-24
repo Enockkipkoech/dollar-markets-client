@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { Box, Typography } from "@mui/material";
@@ -9,13 +9,35 @@ import ReceiveIcon from "../../../public/receiveIcon.svg";
 import SendIcon from "../../../public/sendIcon.svg";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { CountryInfo } from "@/utils/ip-info";
 
 const TxnHistory = () => {
   const router = useRouter();
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const { loading: currentUserLoading, data: currentUserData } = useQuery(
     GET_CURRENT_USER_QUERY
   );
+
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
+        value: "1",
+      },
+    },
+  });
+
+  const rateConverter = currencyRates?.currencyRate?.data?.value || 0;
 
   const userId = currentUserData?.currentUser?.id || null;
 
@@ -144,7 +166,7 @@ const TxnHistory = () => {
                   textAlign: "right",
                 }}
               >
-                {`${transaction.amount.toFixed(2)}`}
+              {`$ ${(transaction.amount / rateConverter).toFixed(2)} USD`}
               </Typography>
               <Typography
                 sx={{

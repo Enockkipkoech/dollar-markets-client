@@ -27,6 +27,7 @@ import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
 import DollarsTxns from "./DollarsTxns";
+import { BlueButton } from "@/styles/Buttons";
 
 interface ExploreProps {
   title: string;
@@ -72,8 +73,6 @@ const DollarWallet = () => {
       setIsModalOpen(true);
     }
   };
-
-
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
@@ -158,7 +157,8 @@ const DollarWallet = () => {
     error: transactionsError,
     data: transactions,
     refetch: refetchTransactions,
-  } = useQuery(FIAT_TRANSACTION_QUERY, { //used to fetch recent transactions.
+  } = useQuery(FIAT_TRANSACTION_QUERY, {
+    //used to fetch recent transactions.
     variables: {
       take: 100,
       skip: 0,
@@ -242,7 +242,7 @@ const DollarWallet = () => {
               )}
             </ItemsRow>
             <ItemsRow
-              style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
+              style={{ gap: "8px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
               <span
                 className="balance"
@@ -387,6 +387,16 @@ const DollarWallet = () => {
 
           <DollarsTxns />
 
+          <Box>
+            <BlueButton
+              sx={{ fontFamily: "DM Sans" }}
+              onClick={() => {
+                router.push("/wallet/cashier");
+              }}
+            >
+              See More
+            </BlueButton>
+          </Box>
         </Box>
       </Box>
 

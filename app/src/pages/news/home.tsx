@@ -65,7 +65,6 @@ const NewsFeed = () => {
               <br /> Sign Up bonuses <br />& More
             </Typography>
             <Box>
-              {/* <Image src="/explore/gift.svg" height={101} width={67} alt="" /> */}
               <img src="/explore/gift.svg" alt="gift" />
             </Box>
           </Box>
@@ -75,7 +74,7 @@ const NewsFeed = () => {
               router.push("/news");
             }}
           >
-            get Started
+            Get Started
           </BlueButton>
         </NewsWrapper>
       </NewsContainer>
