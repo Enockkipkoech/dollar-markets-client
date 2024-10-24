@@ -137,14 +137,37 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     }
   };
 
+  const handleModalClose = () => {
+    // Create new URLSearchParams object from current URL
+    const params = new URLSearchParams(window.location.search);
+    
+    // Remove all relevant parameters
+    params.delete("isPullModal");
+    params.delete("sender");
+    params.delete("receiver");
+    params.delete("method");
+    params.delete("senderInvoiceId");
+    params.delete("receiverInvoiceId");
+
+    // Update URL without these parameters
+    const newUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
+    router.replace(newUrl);
+    
+    // Call the original onClose
+    onClose();
+  };
+
   const handleRelease = async () => {
+    setIsSubmitting(true);
     try {
       // Implement the release functionality here
       // This should use the appropriate mutation to release the funds
       toast.success("Funds released successfully");
-      onClose();
+      handleModalClose(); 
     } catch (error) {
       toast.error("An error occurred while releasing the funds");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -196,7 +219,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       <Drawer
         anchor="bottom"
         open={open}
-        onClose={onClose}
+        onClose={handleModalClose}
         PaperProps={{
           sx: {
             borderRadius: "16px 16px 0 0",

@@ -154,8 +154,19 @@ const CryptoWallet = () => {
               )}
             </ItemsRow>
             <ItemsRow
-              style={{ gap: "4px", paddingTop: "1rem", paddingBottom: "1rem" }}
+              style={{ gap: "8px", paddingTop: "1rem", paddingBottom: "1rem" }}
             >
+              <span
+                className="balance"
+                style={{
+                  fontFamily: "DM Sans, Montserrat",
+                  fontSize: "1rem",
+                  alignItems: "bottom",
+                  fontWeight: "400",
+                }}
+              >
+                {selectedCurrency || "USD"}
+              </span>
               <span
                 className="currency"
                 style={{
@@ -165,11 +176,7 @@ const CryptoWallet = () => {
                   marginBottom: "7px",
                 }}
               >
-                {hideAmounts
-                  ? "******"
-                  : `${formattedNumber(Number(balance))} ${
-                      selectedCurrency || "USD"
-                    }`}
+                {hideAmounts ? "******" : `${formattedNumber(Number(balance))}`}
               </span>
             </ItemsRow>
           </ItemsColumn>
@@ -364,7 +371,6 @@ const CryptoWallet = () => {
           </Box>
 
           <Box sx={{ marginTop: "20px" }}>
-            {/* Conditionally render Assets or Transactions */}
             {activeTab === 0 && (
               <AssetsData tokens={tokens} selectedCurrency={selectedCurrency} />
             )}

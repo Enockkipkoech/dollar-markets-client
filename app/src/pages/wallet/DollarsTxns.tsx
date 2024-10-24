@@ -11,6 +11,8 @@ import SendIcon from "../../../public/sendIcon.svg";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
 import DollarTxns from "./dollarTxns";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { CountryInfo } from "@/utils/ip-info";
 
 const DollarsTxns = () => {
   const router = useRouter();
