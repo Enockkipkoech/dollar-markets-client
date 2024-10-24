@@ -39,7 +39,7 @@ const PaymentQR = () => {
   const [selectAsset, setSelectedAsset] = useState("");
   const [canShare, setCanShare] = useState(true);
 
-  console.log(selectAsset);
+  // console.log(selectAsset);
 
   const {
     loading: walletLoading,
