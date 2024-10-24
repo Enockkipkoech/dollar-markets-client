@@ -11,6 +11,10 @@ import Image from "next/image";
 import { usePriceContext } from "@/context/PriceContext";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/router";
+import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
+import { useQuery } from "@apollo/client";
+import { CountryInfo } from "@/utils/ip-info";
+
 
 interface TransactionsTableProps {
   isLoading: boolean;
@@ -27,10 +31,31 @@ const TransactionsTable = ({
   transactions,
 }: TransactionsTableProps) => {
   const { currency: selectedCurrency } = usePriceContext();
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
+
   const { user } = useAuth();
   const router = useRouter();
 
   const [isLoading, setIsLoading] = useState(propIsLoading);
+
+  const {
+    data: currencyRates,
+    loading: isLoadingCurrencyRates,
+    error: currencyError,
+    refetch: refetchCurrencyRates,
+  } = useQuery(CURRENCY_RATES_CONVERTER, {
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
+        value: "1",
+      },
+    },
+  });
+  const rateConverter = currencyRates?.currencyRate?.data?.value || 0;
+
 
   useEffect(() => {
     if (propIsLoading) {
@@ -69,9 +94,6 @@ const TransactionsTable = ({
     });
   };
 
-  const handleSeeMore = () => {
-    router.push('/wallet/transactions'); // Route to transactions page
-  };
 
   return (
     <Box
@@ -179,7 +201,7 @@ const TransactionsTable = ({
                     textAlign: "right",
                   }}
                 >
-                  {formattedNumber(transaction.amount)}
+                  {`$ ${(transaction.amount / rateConverter).toFixed(2)}`}
                 </Typography>
                 <Typography
                   sx={{
@@ -196,22 +218,6 @@ const TransactionsTable = ({
             </Box>
           ))}
 
-          <Button
-            onClick={handleSeeMore}
-            sx={{
-              color: "#FFFFFF",
-              textTransform: "none",
-              marginTop: "1rem",
-              fontSize: "14px",
-              fontFamily: "DM Sans",
-              backgroundColor: "#1C1C21",
-              "&:hover": {
-                backgroundColor: "#2D2D35",
-              },
-            }}
-          >
-            See More
-          </Button>
         </>
       )}
     </Box>

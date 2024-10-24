@@ -97,7 +97,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       );
       setToken(defaultToken?.address || "");
       setSelectedToken(defaultToken?.address || "");
-    } else if (method === "wallet") {
+    } else if (method === "wallet" && fiatWallet) {
       refetchWallet();
       setTokens([{ symbol: "USD", address: "USD" }]);
       setToken("USD");
