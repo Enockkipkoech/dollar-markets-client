@@ -4,7 +4,6 @@ import withAuth from "@/wraps/withAuth";
 import {
   Box,
   ClickAwayListener,
-  IconButton,
   styled,
   Typography,
 } from "@mui/material";
@@ -26,7 +25,6 @@ import {
 } from "@/queries/payment";
 import TxnHistory from "../txnHistory";
 
-// Helper component for the country selection modal
 export const CountrySelectionModal = ({
   onClose,
   setSelectedCountry,
