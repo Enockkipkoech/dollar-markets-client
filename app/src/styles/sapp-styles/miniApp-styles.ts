@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -301,19 +302,24 @@ export const CompSub = styled(CompTitle)(() => ({
   color: "#484D70",
 }));
 
-export const CompBtn = styled(Box)(() => ({
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
+export const CompBtn = styled(Button)(() => ({
+  textTransform: "none",
   background: "#D6FC3E",
   borderRadius: "6px",
   color: "#000",
-  padding: "7px 14px",
   fontFamily: "DM Sans",
   width: "90px",
   fontSize: "12px",
   fontWeight: "500",
-  cursor: "pointer",
+
+  "&:hover": {
+    background: "#D6FC3E",
+  },
+
+  ":disabled": {
+    background: "#D6FC3E99",
+    color: "#00000090",
+  },
 }));
 
 export const ChallengeCard = styled(Box)(() => ({

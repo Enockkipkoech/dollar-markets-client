@@ -31,6 +31,26 @@ interface SendCrytpoModalProps {
   setLoading?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+export const inputContainerStyles = {
+  border: "0.5px solid #575B66",
+  height: "52px",
+  width: "100%",
+  borderRadius: "5px",
+  justifyContent: "space-between",
+  alignItems: "center",
+  padding: "0 5px 0 2px",
+  input: {
+    padding: "0 5px",
+    outline: "none",
+    border: "none",
+    fontFamily: "DM Sans",
+    color: "#575B66",
+    background: "none",
+    width: "100%",
+    height: "90%",
+  },
+};
+
 const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
   onClose,
   onSendCrypto,
@@ -72,26 +92,6 @@ const SendCrytpoModal: React.FC<SendCrytpoModalProps> = ({
       width: "100vw",
       left: "0",
       transform: "none",
-    },
-  };
-
-  const inputContainerStyles = {
-    border: "0.5px solid #575B66",
-    height: "52px",
-    width: "100%",
-    borderRadius: "5px",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "0 5px 0 2px",
-    input: {
-      padding: "0 5px",
-      outline: "none",
-      border: "none",
-      fontFamily: "DM Sans",
-      color: "#575B66",
-      background: "none",
-      width: "100%",
-      height: "90%",
     },
   };
 
