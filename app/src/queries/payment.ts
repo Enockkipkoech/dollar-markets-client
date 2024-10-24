@@ -84,6 +84,7 @@ export const FIAT_TRANSACTION_QUERY = gql`
       phone
       createdAt
       updatedAt
+      transactionInfo 
     }
   }
 `;
