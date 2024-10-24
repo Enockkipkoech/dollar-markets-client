@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CompBtn,
   CompeCard,
@@ -45,70 +45,53 @@ const GiftCard: React.FC<GiftCardProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLinkVisible, setIsLinkVisible] = useState(false); // New state for link visibility
   const [timer, setTimer] = useState<number | null>(null);
+  const [canShare, setCanShare] = useState(true);
 
   const { loading: currentUserLoading, data: currentUserData } = useQuery(
     GET_CURRENT_USER_QUERY
   );
 
-  const [referralLink, { loading: referralLinkLoading }] =
-    useMutation(REFERRAL_LINK);
+  // const handleCloseModal = () => {
+  //   setIsModalOpen(false);
+  //   setIsLinkVisible(false);
+  //   if (timer) clearTimeout(timer);
+  // };
 
-  console.log("referralLink", referralLink);
+  // const truncateLink = (link: string, maxLength: number) => {
+  //   if (link.length > maxLength) {
+  //     return `${link.substring(0, maxLength)}...`;
+  //   }
+  //   return link;
+  // };
 
-  const handleInviteClick = async () => {
-    if (currentUserData?.currentUser?.id) {
+  //invite via referral link
+  const referralLink = currentUserData?.currentUser?.referralLink || null;
+
+
+  const handleCopyReferralLink = () => {
+    if (referralLink !== null) {
+      navigator.clipboard.writeText(referralLink);
+      toast.success("Link copied");
+    }
+  };
+
+  const handleShareReferralLink = async () => {
+    if (navigator.canShare && navigator.canShare({ text: referralLink })) {
       try {
-        const userId = currentUserData.currentUser.id;
-
-        const { data } = await referralLink({
-          variables: {
-            data: {
-              link: null,
-              userId: userId,
-            },
-          },
+        await navigator.share({
+          text: `${referralLink}`,
         });
-
-        if (data?.createReferral?.link) {
-          setInviteLink(data.createReferral.link);
-          setIsModalOpen(true);
-
-          if (timer) clearTimeout(timer);
-          const newTimer = window.setTimeout(
-            () => setIsLinkVisible(true),
-            timerDuration
-          );
-          setTimer(newTimer);
-        } else {
-          console.error("Referral link generation failed");
-        }
       } catch (error) {
-        console.error("Error generating referral link:", error);
+        console.error("Error sharing Link", error);
       }
-    } else {
-      console.error("User ID not found");
     }
   };
 
-  const handleCopyClick = () => {
-    if (inviteLink) {
-      navigator.clipboard.writeText(inviteLink);
-      toast.success("Link Copied");
+  useEffect(() => {
+    if (!navigator.canShare) {
+      setCanShare(false);
     }
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setIsLinkVisible(false);
-    if (timer) clearTimeout(timer);
-  };
-
-  const truncateLink = (link: string, maxLength: number) => {
-    if (link.length > maxLength) {
-      return `${link.substring(0, maxLength)}...`;
-    }
-    return link;
-  };
+  }, []);
 
   return (
     <Box>
@@ -139,7 +122,21 @@ const GiftCard: React.FC<GiftCardProps> = ({
               <CompTitle>{title}</CompTitle>
               <CompSub>{subtitle}</CompSub>
             </Box>
-            <CompBtn onClick={handleInviteClick}>{buttonText}</CompBtn>
+            {canShare ? (
+              <CompBtn
+                onClick={() => handleShareReferralLink()}
+                disabled={referralLink === null}
+              >
+                Invite
+              </CompBtn>
+            ) : (
+              <CompBtn
+                onClick={() => handleCopyReferralLink()}
+                disabled={referralLink === null}
+              >
+                Copy Link
+              </CompBtn>
+            )}
           </Box>
           <Box sx={{ paddingRight: "1rem" }}>
             <Image src={imageUrl} height={100} width={110} alt={imageAlt} />
@@ -147,7 +144,7 @@ const GiftCard: React.FC<GiftCardProps> = ({
         </CompeCard>
       </Box>
 
-      <Dialog
+      {/* <Dialog
         open={isModalOpen}
         onClose={handleCloseModal}
         fullWidth
@@ -201,13 +198,13 @@ const GiftCard: React.FC<GiftCardProps> = ({
               </Typography>
             )}
             <Tooltip title="Copy to clipboard">
-              <IconButton onClick={handleCopyClick}>
+              <IconButton onClick={handleCopyReferralLink}>
                 <ContentCopyIcon sx={{ color: "#22AB94" }} />
               </IconButton>
             </Tooltip>
           </Box>
         </DialogContent>
-      </Dialog>
+      </Dialog> */}
     </Box>
   );
 };

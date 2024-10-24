@@ -15,5 +15,5 @@ export const UserAvator = styled(Box)(() => ({
   alignItems: "center",
   background: "#D6FC3E",
   borderRadius: "50%",
-  padding: "15px"
+  padding: "15px",
 }));
