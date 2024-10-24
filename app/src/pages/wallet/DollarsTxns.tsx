@@ -10,6 +10,7 @@ import ReceiveIcon from "../../../public/receiveIcon.svg";
 import SendIcon from "../../../public/sendIcon.svg";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
+import DollarTxns from "./dollarTxns";
 
 const DollarsTxns = () => {
   const router = useRouter();
@@ -29,9 +30,9 @@ const DollarsTxns = () => {
 
   const transactions = data?.fiatTransactions || [];
 
-  //   const handleTransactionClick = (hash: string) => {
-  //     router.push(`wallet/transactionReceipt/${hash}`);
-  //   };
+    // const handleTransactionClick = (hash: string) => {
+    //   router.push(`wallet/transactionReceipt/${hash}`);
+    // };
 
   const handleTransactionClick = (transactions: Transaction) => {
     router.push({
