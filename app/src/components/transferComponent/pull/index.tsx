@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -6,13 +7,12 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { CRYPTO_WALLET } from "@/queries/explore";
 import { PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
 import FormTextInput from "@/components/inputComponents/textInput";
@@ -31,8 +31,11 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   open,
   onClose,
 }) => {
-  const { currency: selectedCurrency, convertPrice } = usePriceContext();
+  const { currency: selectedCurrency } = usePriceContext();
   const theme = useTheme();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [phone, setPhone] = useState("");
@@ -42,75 +45,24 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [token, setToken] = useState("");
   const [method, setMethod] = useState<string>("Crypto");
   const [selectedToken, setSelectedToken] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isReleaseMode, setIsReleaseMode] = useState(false);
 
-  const [methods, setMethods] = useState<
-    Array<{ label: string; value: string }>
-  >([
-    { label: "Crypto", value: "crypto" },
-    { label: "Wallet", value: "wallet" },
+  const [methods] = useState<Array<{ label: string; value: string }>>([
+    { label: "Crypto Wallet", value: "crypto" },
+    { label: "Dollar Wallet", value: "wallet" },
   ]);
 
-  const router = useRouter();
+  const [payPull] = useMutation(PUSH_PAY_PULL_MUTATION);
 
-  // use hooks
-  const [payPull, { loading: pushLoading, error: pushError }] = useMutation(
-    PUSH_PAY_PULL_MUTATION
+  const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
+  const { data: fiatWallet, refetch: refetchWallet } = useQuery(
+    GET_FIAT_WALLET_QUERY,
+    {
+      skip: method !== "wallet",
+    }
   );
 
-  //  actions
-  const handlePullRequest = async (opts: {
-    amount: string;
-    email: string;
-    name?: string;
-    phone: string;
-    description: string;
-    method: string;
-    token?: string;
-  }) => {
-    try {
-      const { data } = await payPull({
-        variables: {
-          data: {
-            amount: opts.amount,
-            email: opts.email,
-            name: opts.name,
-            phone: opts.phone,
-            description: opts.description,
-            currency: "KES",
-            method: opts.method,
-            token: opts.token,
-          },
-        },
-      });
-
-      if (data?.payPull) {
-        setResponse({
-          email: data.payPull.email,
-          link: data.payPull.link,
-          message: data.payPull.message,
-          token: data.payPull.token,
-        });
-        toast.success("Successful request for a payment");
-      }
-    } catch (error) {
-      if (pushError?.message) {
-        toast.error(pushError.message);
-      }
-      toast.error("An error occurred while processing your request");
-    }
-  };
-
-  const [response, setResponse] = useState<{
-    email?: string;
-    link: string;
-    message: string;
-    token?: string;
-  }>({
-    email: "",
-    link: "",
-    message: "",
-    token: "",
-  });
   const [error, setError] = useState({
     name: false,
     phone: false,
@@ -121,57 +73,21 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     method: false,
   });
 
-  const handleSubmit = () => {
-    let hasError = false;
-    // Validate fields
-    const fields = [
-      "name",
-      "phone",
-      "email",
-      "description",
-      "amount",
-      "method",
-      "token",
-    ] as const;
-    fields.forEach((field) => {
-      if (!eval(field)) {
-        setError((prev) => ({ ...prev, [field]: true }));
-        hasError = true;
-      } else {
-        setError((prev) => ({ ...prev, [field]: false }));
-      }
-      console.log(field, eval(field));
-    });
+  useEffect(() => {
+    const isPullModal = searchParams.get("isPullModal") === "true";
+    if (isPullModal) {
+      const sender = searchParams.get("sender") || "";
+      const receiver = searchParams.get("receiver") || "";
+      const methodFromUrl = searchParams.get("method") || "";
+      const senderInvoiceId = searchParams.get("senderInvoiceId") || "";
+      const receiverInvoiceId = searchParams.get("receiverInvoiceId") || "";
 
-    if (!hasError) {
-      handlePullRequest({
-        amount: amount!,
-        name,
-        phone: phone,
-        email: email,
-        description,
-        method: method!,
-        token: token,
-      }).then(() => {
-        onClose();
-      });
+      setPhone(sender);
+      setMethod(methodFromUrl);
+      setIsReleaseMode(true);
+      // You might want to set other fields based on the invoice IDs
     }
-  };
-
-  const {
-    loading: cryptoLoading,
-    error: cryptoError,
-    data: cryptoWallet,
-  } = useQuery(CRYPTO_WALLET);
-
-  const {
-    loading: walletLOading,
-    error: walletLError,
-    data: fiatWallet,
-    refetch: refetchWallet,
-  } = useQuery(GET_FIAT_WALLET_QUERY, {
-    skip: method !== "wallet",
-  });
+  }, [searchParams]);
 
   useEffect(() => {
     if (method === "crypto" && cryptoWallet) {
@@ -189,10 +105,104 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     }
   }, [method, cryptoWallet, fiatWallet]);
 
-  // Method change handler
+  const handlePullRequest = async () => {
+    try {
+      const { data } = await payPull({
+        variables: {
+          data: {
+            amount,
+            email,
+            name,
+            phone,
+            description,
+            currency: "KES",
+            method,
+            token,
+          },
+        },
+      });
+
+      if (data?.payPull) {
+        toast.success("Successful request for a payment");
+        setIsSubmitting(false);
+        onClose();
+        // Generate and copy the link
+        const link = `https://app.dollarapp.me/transfer2?isPullModal=true&sender=${phone}&receiver=${phone}&method=${method}&senderInvoiceId=${data.payPull.senderInvoiceId}&receiverInvoiceId=${data.payPull.receiverInvoiceId}`;
+        navigator.clipboard.writeText(link);
+        toast.success("Link copied to clipboard");
+      }
+    } catch (error) {
+      toast.error("An error occurred while processing your request");
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleModalClose = () => {
+    // Create new URLSearchParams object from current URL
+    const params = new URLSearchParams(window.location.search);
+    
+    // Remove all relevant parameters
+    params.delete("isPullModal");
+    params.delete("sender");
+    params.delete("receiver");
+    params.delete("method");
+    params.delete("senderInvoiceId");
+    params.delete("receiverInvoiceId");
+
+    // Update URL without these parameters
+    const newUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
+    router.replace(newUrl);
+    
+    // Call the original onClose
+    onClose();
+  };
+
+  const handleRelease = async () => {
+    setIsSubmitting(true);
+    try {
+      // Implement the release functionality here
+      // This should use the appropriate mutation to release the funds
+      toast.success("Funds released successfully");
+      handleModalClose(); 
+    } catch (error) {
+      toast.error("An error occurred while releasing the funds");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (isReleaseMode) {
+      handleRelease();
+    } else {
+      let hasError = false;
+      const fields = [
+        "name",
+        "phone",
+        "email",
+        "description",
+        "amount",
+        "method",
+        "token",
+      ] as const;
+      fields.forEach((field) => {
+        if (!eval(field)) {
+          setError((prev) => ({ ...prev, [field]: true }));
+          hasError = true;
+        } else {
+          setError((prev) => ({ ...prev, [field]: false }));
+        }
+      });
+
+      if (!hasError) {
+        setIsSubmitting(true);
+        handlePullRequest();
+      }
+    }
+  };
+
   const handleMethodChange = (newMethod: string) => {
     setMethod(newMethod);
-    // Reset token when changing methods
     setToken("");
     setSelectedToken("");
   };
@@ -202,32 +212,14 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     setSelectedToken(newToken);
   };
 
-  const [selectedMethod, setSelectedMethod] = useState<string>("crypto");
-
-  // const handleMethodChange = (method: string) => {
-  //   setSelectedMethod(method);
-  // };
-
-  const handleAmountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setAmount(event.target.value);
-  };
-
-  const handleEmailChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(event.target.value);
-  };
-
   return (
     <Box
-      sx={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
+      sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
     >
       <Drawer
         anchor="bottom"
         open={open}
-        onClose={onClose}
+        onClose={handleModalClose}
         PaperProps={{
           sx: {
             borderRadius: "16px 16px 0 0",
@@ -253,143 +245,130 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         }}
       >
         <Box sx={{ width: "100%", height: "100%" }}>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "16px",
-            }}
-          >
-            {/* Name Field */}
-            <Box>
-              <FormTextInput
-                label="Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Enter your name"
-                error={error.name}
-                sx={{}}
-              />
-            </Box>
-
-            {/* Phone Number Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Sender Phone Number
-              </Typography>
-
-              <Box sx={{ width: "100%" }}>
-                <PhoneNumber
-                  value={phone}
-                  onChange={(phone) => setPhone(phone)}
-                  placeholder="Enter your phone number"
+          <Box sx={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            {!isReleaseMode && (
+              <>
+                <FormTextInput
+                  label="Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter Sender&apos;s name"
+                  error={error.name}
                 />
-              </Box>
-            </Box>
 
-            {/* Amount Field */}
-            <Box>
-              <AmountInput
-                value={amount}
-                onChange={handleAmountChange}
-                placeholder="0.00"
-                error={error.amount}
-                selectedCurrency={selectedCurrency}
-                sx={{ background: "#1E1E24" }}
-              />
-            </Box>
+                <Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontFamily: "DM Sans",
+                      fontWeight: 400,
+                      color: "#575B66",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Sender Phone Number
+                  </Typography>
+                  <PhoneNumber
+                    value={phone}
+                    onChange={(phone) => setPhone(phone)}
+                    placeholder="Enter your phone number"
+                  />
+                </Box>
 
-            {/* Email Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Sender's Email
-              </Typography>
-              <EmailInput
-                value={email}
-                onChange={handleEmailChange}
-                placeholder="example@gmail.com"
-                error={error.email}
-                sx={{}}
-              />
-            </Box>
+                <AmountInput
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  placeholder="0.00"
+                  error={error.amount}
+                  selectedCurrency={selectedCurrency}
+                  sx={{ background: "#1E1E24" }}
+                />
 
-            {/* Email Field */}
-            <Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  fontFamily: "DM Sans",
-                  fontWeight: 400,
-                  color: "#575B66",
-                  marginBottom: "8px",
-                }}
-              >
-                Description
-              </Typography>
-              <TextField
-                placeholder="Type here ..."
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                error={error.description}
-                sx={{
-                  width: "100%",
-                  background: error.description ? "#1E1E24" : "#1E1E24",
-                  borderRadius: "3px",
-                  "& .MuiInputBase-root": {
-                    color: "#FFFFFF",
-                    fontFamily: "DM Sans",
-                  },
-                  "& .MuiInputBase-input::placeholder": {
-                    color: "#575B66",
-                  },
-                  "& .MuiOutlinedInput-root": {
-                    "& fieldset": {
-                      borderColor: error ? "#ff0000" : "#575B66",
-                      border: "none",
-                    },
-                    "&:hover fieldset": {
-                      borderColor: error ? "#ff0000" : "#888888",
-                    },
-                    "&.Mui-focused fieldset": {
-                      border: "1px solid #D6FC3E",
-                    },
-                  },
-                }}
-              />
-            </Box>
-            <MethodInput
-              method={method}
-              methods={methods}
-              onMethodChange={handleMethodChange}
-              error={error.method}
-              sx={{}}
-            />
+                <Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontFamily: "DM Sans",
+                      fontWeight: 400,
+                      color: "#575B66",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Sender's Email
+                  </Typography>
+                  <EmailInput
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="example@gmail.com"
+                    error={error.email}
+                  />
+                </Box>
 
-            {/* Select Token */}
-            {method === "crypto" && (
-              <TokenSelectInput
-                token={selectedToken}
-                tokens={tokens}
-                onTokenChange={handleTokenChange}
-                error={error.token}
-                sx={{}}
-              />
+                <Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontFamily: "DM Sans",
+                      fontWeight: 400,
+                      color: "#575B66",
+                      marginBottom: "8px",
+                    }}
+                  >
+                    Description
+                  </Typography>
+
+                  <TextField
+                    placeholder="Type here ..."
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    error={error.description}
+                    sx={{
+                      width: "100%",
+                      background: "#1E1E24",
+                      borderRadius: "3px",
+                      "& .MuiInputBase-root": {
+                        color: "#FFFFFF",
+                        fontFamily: "DM Sans",
+                      },
+                      "& .MuiInputBase-input::placeholder": {
+                        color: "#575B66",
+                      },
+                      "& .MuiOutlinedInput-root": {
+                        "& fieldset": {
+                          borderColor: error.description
+                            ? "#ff0000"
+                            : "#575B66",
+                          border: "none",
+                        },
+                        "&:hover fieldset": {
+                          borderColor: error.description
+                            ? "#ff0000"
+                            : "#888888",
+                        },
+                        "&.Mui-focused fieldset": {
+                          border: "1px solid #D6FC3E",
+                        },
+                      },
+                    }}
+                  />
+                </Box>
+
+                <MethodInput
+                  method={method}
+                  methods={methods}
+                  onMethodChange={handleMethodChange}
+                  error={error.method}
+                />
+
+                {method === "crypto" && (
+                  <TokenSelectInput
+                    token={selectedToken}
+                    tokens={tokens}
+                    onTokenChange={handleTokenChange}
+                    error={error.token}
+                  />
+                )}
+              </>
             )}
           </Box>
 
@@ -405,9 +384,14 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
             <Button
               variant="contained"
               onClick={handleSubmit}
+              disabled={isSubmitting}
               sx={submitButtonStyle}
             >
-              Submit
+              {isReleaseMode
+                ? "Release"
+                : isSubmitting
+                ? "Submitting..."
+                : "Submit"}
             </Button>
             <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
               Cancel

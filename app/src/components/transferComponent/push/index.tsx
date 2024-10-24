@@ -34,13 +34,14 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
   const [token, setToken] = useState("");
   const [method, setMethod] = useState<string>("Crypto");
   const [selectedToken, setSelectedToken] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
   const [methods, setMethods] = useState<
     Array<{ label: string; value: string }>
   >([
-    { label: "Crypto", value: "crypto" },
-    { label: "Wallet", value: "wallet" },
+    { label: "Crypto Wallet", value: "crypto" },
+    { label: "Dollar Wallet", value: "wallet" },
   ]);
 
   const [payPush, { loading: pushLoading, error: pushError }] =
@@ -66,6 +67,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
     token?: string;
   }) => {
     try {
+      setIsSubmitting(true);
       const { data } = await payPush({
         variables: {
           data: opts,
@@ -82,6 +84,8 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
           token: data.payPush.token,
           // isClaimModal: "true", // Append this to ensure the modal opens when the link is followed
         });
+        setIsSubmitting(false); // Reset the submitting state
+        onClose();
         // router.push(`/transfer2/push/details?${query}`);
       }
     } catch (error) {
@@ -89,6 +93,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
       toast.error(
         pushError?.message || "An error occurred while processing your request"
       );
+      setIsSubmitting(false);
     }
   };
 
@@ -248,7 +253,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               gap: "16px",
             }}
           >
-            {/* Name Field */}
+            {/* {/ Name Field /} */}
             <Box>
               <FormTextInput
                 label="Enter Receiver's Name"
@@ -260,7 +265,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Phone Number Field */}
+            {/* {/ Phone Number Field /} */}
             <Box>
               <Typography
                 variant="body2"
@@ -282,7 +287,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               </Box>
             </Box>
 
-            {/* Amount Field */}
+            {/* {/ Amount Field /} */}
             <Box>
               <AmountInput
                 value={amount}
@@ -294,7 +299,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Email Field */}
+            {/* {/ Email Field /} */}
             <Box>
             <Typography
                 variant="body2"
@@ -316,7 +321,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             </Box>
 
-            {/* Select Method */}
+            {/* {/ Select Method /} */}
             <MethodInput
               method={method}
               methods={methods}
@@ -325,7 +330,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               sx={{}}
             />
 
-            {/* Select Token */}
+            {/* {/ Select Token /} */}
             {method === "crypto" && (
               <TokenSelectInput
                 token={selectedToken}
@@ -336,7 +341,7 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
               />
             )}
           </Box>
-          {/* </Box> */}
+          {/* {/ </Box> /} */}
 
           <Box
             sx={{
@@ -349,9 +354,10 @@ const PushTransferModal: React.FC<PushModalProps> = ({ open, onClose }) => {
             <Button
               variant="contained"
               onClick={handleSubmit}
+              disabled={isSubmitting}
               sx={submitButtonStyle}
             >
-              Submit
+              {isSubmitting ? "Submitting..." : "Submit"}
             </Button>
             <Button variant="outlined" onClick={onClose} sx={cancelButtonStyle}>
               Cancel
