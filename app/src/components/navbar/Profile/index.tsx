@@ -3,6 +3,7 @@ import DefaultLayout from "@/components/layouts";
 import {
   Box,
   CircularProgress,
+  IconButton,
   Popover,
   useTheme,
 } from "@mui/material";
@@ -11,8 +12,8 @@ import {
   UserAvator,
 } from "@/styles/profile-styles/userProfile-styles";
 import CommonInput from "./CommonInput";
-import { UPDATE_USER_QUERY } from "@/queries/auth";
-import { useMutation } from "@apollo/client";
+import { GET_CURRENT_USER_QUERY, UPDATE_USER_QUERY } from "@/queries/auth";
+import { useMutation, useQuery } from "@apollo/client";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useRouter } from "next/router";
 import { User } from "@/types/auth";
@@ -27,6 +28,10 @@ import PinterestIcon from "@mui/icons-material/Pinterest";
 import Image from "next/image";
 import { BlueButton } from "@/styles/Buttons";
 import CurrencySelector from "@/components/modals/PriceDropdown";
+import { FlexRowItems } from "@/styles/account-styles";
+import { inputContainerStyles } from "@/components/modals/SendCrytpoModal";
+import ContentPasteIcon from "@mui/icons-material/ContentPaste";
+import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 
 interface UserProfileProps {
   currentUser: User | null;
@@ -40,11 +45,16 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
   const [selectedAvatar, setSelectedAvatar] = useState<any>(1);
   const [avatar, setAvatar] = useState<string>(Avatar1);
   const [currency, setCurrency] = useState<string>("");
+  const [canShare, setCanShare] = useState(true);
 
   const [
     updateProfile,
     { loading: profileLoading, data: userData, error: profileError },
   ] = useMutation(UPDATE_USER_QUERY);
+
+  const { loading: currentUserLoading, data: currentUserData } = useQuery(
+    GET_CURRENT_USER_QUERY
+  );
 
   useEffect(() => {
     setUser(currentUser);
@@ -125,12 +135,42 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
     setAnchorEl(null);
   };
 
-  const handleCurrencyChange = (event: React.ChangeEvent<{ value: unknown }>) => {
+  const handleCurrencyChange = (
+    event: React.ChangeEvent<{ value: unknown }>
+  ) => {
     setCurrency(event.target.value as string);
   };
 
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
+
+  //referral link
+  const referralLink = currentUserData?.currentUser?.referralLink || null;
+
+  const handleCopyReferralLink = () => {
+    if (referralLink !== null) {
+      navigator.clipboard.writeText(referralLink);
+      toast.success("Link copied");
+    }
+  };
+
+  const handleShareReferralLink = async () => {
+    if (navigator.canShare && navigator.canShare({ text: referralLink })) {
+      try {
+        await navigator.share({
+          text: `${referralLink}`,
+        });
+      } catch (error) {
+        console.error("Error sharing Link", error);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!navigator.canShare) {
+      setCanShare(false);
+    }
+  }, []);
 
   return (
     <DefaultLayout>
@@ -222,6 +262,35 @@ const UserProfile: React.FC<UserProfileProps> = ({ currentUser }) => {
           />
         </Box>
         <CurrencySelector />
+
+        {referralLink !== null && (
+          <FlexRowItems
+            sx={{
+              ...inputContainerStyles,
+              width: "calc(100% - 35px) !important",
+              marginTop: "-25px",
+
+              svg: {
+                color: "#575B66",
+                width: "25px",
+              },
+            }}
+          >
+            <input type="text" value={referralLink} readOnly />
+            {canShare ? (
+              <IconButton onClick={() => handleShareReferralLink()}>
+                <FileUploadOutlinedIcon />
+              </IconButton>
+            ) : (
+              <IconButton
+                sx={{ padding: "2px !important" }}
+                onClick={() => handleCopyReferralLink()}
+              >
+                <ContentPasteIcon sx={{ width: "25px", color: "#575B66" }} />
+              </IconButton>
+            )}
+          </FlexRowItems>
+        )}
         <Box onClick={() => handleUpdateProfile()}>
           {profileLoading ? (
             <CircularProgress sx={{ color: "#fff" }} />
