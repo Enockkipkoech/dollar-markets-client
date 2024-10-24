@@ -47,6 +47,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isReleaseMode, setIsReleaseMode] = useState(false);
+  const [senderInvoiceId, setSenderInvoiceId] = useState("");
+  const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
 
   const [methods] = useState<Array<{ label: string; value: string }>>([
     { label: "Crypto Wallet", value: "crypto" },
@@ -79,13 +81,14 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       const sender = searchParams.get("sender") || "";
       const receiver = searchParams.get("receiver") || "";
       const methodFromUrl = searchParams.get("method") || "";
-      const senderInvoiceId = searchParams.get("senderInvoiceId") || "";
-      const receiverInvoiceId = searchParams.get("receiverInvoiceId") || "";
+      const senderInvoiceIdFromUrl = searchParams.get("senderInvoiceId") || "";
+      const receiverInvoiceIdFromUrl = searchParams.get("receiverInvoiceId") || "";
 
       setPhone(sender);
       setMethod(methodFromUrl);
+      setSenderInvoiceId(senderInvoiceIdFromUrl);
+      setReceiverInvoiceId(receiverInvoiceIdFromUrl);
       setIsReleaseMode(true);
-      // You might want to set other fields based on the invoice IDs
     }
   }, [searchParams]);
 
@@ -126,7 +129,6 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         toast.success("Successful request for a payment");
         setIsSubmitting(false);
         onClose();
-        // Generate and copy the link
         const link = `https://app.dollarapp.me/transfer2?isPullModal=true&sender=${phone}&receiver=${phone}&method=${method}&senderInvoiceId=${data.payPull.senderInvoiceId}&receiverInvoiceId=${data.payPull.receiverInvoiceId}`;
         navigator.clipboard.writeText(link);
         toast.success("Link copied to clipboard");
@@ -136,6 +138,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       setIsSubmitting(false);
     }
   };
+
 
   const handleModalClose = () => {
     // Create new URLSearchParams object from current URL
@@ -156,16 +159,35 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     // Call the original onClose
     onClose();
   };
-
   const handleRelease = async () => {
     setIsSubmitting(true);
     try {
-      // Implement the release functionality here
-      // This should use the appropriate mutation to release the funds
-      toast.success("Funds released successfully");
-      handleModalClose(); 
-    } catch (error) {
-      toast.error("An error occurred while releasing the funds");
+      const { data } = await payPull({
+        variables: {
+          data: {
+            senderInvoiceId,
+            receiverInvoiceId,
+            method,
+            status: "COMPLETED",
+            type: "RELEASE"
+          },
+        },
+      });
+
+      if (data?.payPull) {
+        toast.success("Payment released successfully");
+        handleModalClose();
+        
+        // Refresh wallet if needed
+        if (method === "wallet") {
+          refetchWallet();
+        }
+      } else {
+        throw new Error("Failed to release payment");
+      }
+    } catch (error: any) {
+      console.error("Release payment error:", error);
+      toast.error(error.message || "An error occurred while releasing the funds");
     } finally {
       setIsSubmitting(false);
     }
