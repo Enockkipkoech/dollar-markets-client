@@ -26,6 +26,7 @@ interface MethodInputProps {
   selectedItemStyle?: SxProps<Theme>;
   menuProps?: MenuProps;
   disabled?: boolean;
+  value?: string;
 }
 
 const MethodInput: React.FC<MethodInputProps> = ({
