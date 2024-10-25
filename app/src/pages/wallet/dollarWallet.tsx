@@ -26,7 +26,7 @@ import WIthdrawFiatModal from "./withdraw-fiat";
 import toast from "react-hot-toast";
 import withAuth from "@/wraps/withAuth";
 import { usePriceContext } from "@/context/PriceContext";
-import DollarsTxns from "./DollarsTxns";
+import DollarsTxns from "../DollarsTxns";
 import { BlueButton } from "@/styles/Buttons";
 
 interface ExploreProps {

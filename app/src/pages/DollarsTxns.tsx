@@ -1,16 +1,14 @@
 import React from "react";
-import { CRYPTO_TRANSACTIONS_QUERY } from "@/queries/crypto-txns";
 import { FIAT_TRANSACTION_QUERY } from "@/queries/payment";
 import { useQuery } from "@apollo/client";
 import { Box, Typography } from "@mui/material";
 import { useRouter } from "next/router";
 import { GET_CURRENT_USER_QUERY } from "@/queries/auth";
 import Image from "next/image";
-import ReceiveIcon from "../../../public/receiveIcon.svg";
-import SendIcon from "../../../public/sendIcon.svg";
+import ReceiveIcon from "/public/receiveIcon.svg";
+import SendIcon from "/public/sendIcon.svg";
 import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
-import DollarTxns from "./dollarTxns";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CountryInfo } from "@/utils/ip-info";
 
@@ -32,13 +30,15 @@ const DollarsTxns = () => {
 
   const transactions = data?.fiatTransactions || [];
 
+  console.log("txn",transactions)
     // const handleTransactionClick = (hash: string) => {
     //   router.push(`wallet/transactionReceipt/${hash}`);
     // };
 
   const handleTransactionClick = (transactions: Transaction) => {
     router.push({
-      pathname: "/wallet/dollarTxns",
+     pathname: `/dollar-txns`,
+
       query: { transaction: JSON.stringify(transactions) },
     });
   };
@@ -69,7 +69,7 @@ const DollarsTxns = () => {
       ) : transactions.length > 0 ? (
         transactions.map((transaction: any, index: number) => (
           <Box
-            key={transaction.id || index}
+            key={index}
             sx={{
               display: "flex",
               justifyContent: "space-between",
@@ -84,7 +84,7 @@ const DollarsTxns = () => {
                 boxShadow: "0 4px 20px rgba(0, 0, 0, 0.2)",
               },
             }}
-            onClick={() => handleTransactionClick(transaction.hash)}
+            onClick={() => handleTransactionClick(transaction)}
           >
             <Box sx={{ display: "flex", gap: "10px" }}>
               <Box
