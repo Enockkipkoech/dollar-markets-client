@@ -7,7 +7,7 @@ import ReceiveIcon from "../../../public/receiveIcon.svg";
 import SendIcon from "../../../public/sendIcon.svg";
 import CloseIcon from "@mui/icons-material/Close";
 import { usePriceContext } from "@/context/PriceContext";
-import { Transaction } from "../../types/payment";
+import { Transaction } from "../types/payment";
 
 import DefaultLayout from "@/components/layouts";
 
@@ -18,10 +18,10 @@ const DollarTxns = () => {
     : null;
   const { convertPrice } = usePriceContext();
   const theme = useTheme();
-  const router = useRouter();
-  console.log("txdata", transaction);
+  // const router = useRouter();
+  console.log("txdata", query);
 
-  if (!transaction) return null;
+  // if (!transaction) return null;
 
   // date formatteruserId FIAT_TRANSACTION_QUERY
   const formatDateToDay = (dateString: string) => {
