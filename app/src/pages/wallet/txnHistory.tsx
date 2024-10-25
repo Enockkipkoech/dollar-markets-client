@@ -47,7 +47,7 @@ const TxnHistory = () => {
 
   const handleTransactionClick = (transactions: Transaction) => {
     router.push({
-      pathname: "/wallet/dollarTxns",
+      pathname: `/dollar-txns`,
       query: { transaction: JSON.stringify(transactions) },
     });
   };
@@ -93,7 +93,7 @@ const TxnHistory = () => {
                 boxShadow: "0 4px 20px rgba(0, 0, 0, 0.2)",
               },
             }}
-            onClick={() => handleTransactionClick(transaction.hash)}
+            onClick={() => handleTransactionClick(transaction)}
           >
             <Box sx={{ display: "flex", gap: "10px" }}>
               <Box
