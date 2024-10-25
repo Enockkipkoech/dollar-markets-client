@@ -59,6 +59,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [senderInvoiceId, setSenderInvoiceId] = useState("");
   const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
   const [receiverPhone, setReceiverPhone] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+
 
   const [methods] = useState<Array<{ label: string; value: string }>>([
     { label: "Crypto Wallet", value: "crypto" },
@@ -96,7 +98,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       const senderInvId = searchParams.get("senderInvoiceId") || "";
       const receiverInvId = searchParams.get("receiverInvoiceId") || "";
 
-      setPhone(sender);
+      setSenderPhone(sender);
       setReceiverPhone(receiver);
       setMethod(methodFromUrl);
       setSenderInvoiceId(senderInvId);
@@ -176,7 +178,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
           data: {
             method,
             receiverPhone,
-            senderPhone: phone,
+            senderPhone,
             senderInvoiceId,
             receiverInvoiceId,
             token: null
