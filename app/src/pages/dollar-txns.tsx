@@ -19,7 +19,7 @@ const DollarTxns = () => {
   const { convertPrice } = usePriceContext();
   const theme = useTheme();
   // const router = useRouter();
-  console.log("txdata", query);
+  console.log("txdata", transaction);
 
   // if (!transaction) return null;
 
