@@ -20,6 +20,37 @@ interface FeedCardComponentProps {
 const FeedData = {
   Rwanda: [
     {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/10/IMG_1633-860x688.jpeg",
+      title: "Equity Bank Rwanda and CII Launch India-Rwanda Trade Mission for Sustainable Growth",
+      link: "https://taarifa.rw/equity-bank-rwanda-and-cii-launch-india-rwanda-trade-mission-for-sustainable-growth/",
+      owner: "https://taarifa.rw/"
+    },
+    {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/10/IMG_1613-1-860x573.jpeg",
+      title: "Rwanda to Receive $184.9 Million from IMF to Support Economic Reforms",
+      link: "https://taarifa.rw/rwanda-to-receive-184-9-million-from-imf-to-support-economic-reforms/",
+      owner: "https://taarifa.rw/"
+    },
+    {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/10/IMG_1455-860x606.webp",
+      title: "Yellow Card Raises $33 Million in Series C Funding to Expand Stablecoin Services Across Africa",
+      link: "https://taarifa.rw/yellow-card-raises-33-million-in-series-c-funding-to-expand-stablecoin-services-across-africa/",
+      owner: "https://taarifa.rw/"
+    },
+    {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/10/IMG_1470.jpeg",
+      title: "Shelter Afrique Development Bank (ShafDB) Wins Pan-African Development Bank Leadership Award",
+      link: "https://taarifa.rw/shelter-afrique-development-bank-shafdb-wins-pan-african-development-bank-leadership-award/",
+      owner: "https://taarifa.rw/"
+    },
+    {
+      photo: "https://taarifa.rw/wp-content/uploads/2024/10/Screen-Shot-2024-10-15-at-5.12.38-PM-860x446.png",
+      title: "BRICS Member States Urged to Drop The Dollar",
+      link: "https://taarifa.rw/brics-member-states-urged-to-drop-the-dollar/",
+      owner: "https://taarifa.rw/"
+    },
+    
+    {
       photo:
         "https://rwandadispatch.com/wp-content/uploads/2024/10/Kagame_Biashara-700x375.jpg",
       title: "Kagame Advocates for Womens and Youths Role in Trade Development",
@@ -338,6 +369,61 @@ const FeedData = {
   ],
   Kenya: [
     {
+      photo: "https://cdn.tuko.co.ke/images/720/c2490f03c30740c7.webp?v=1",
+      title: "Safaricom Urges Customers to Stay Alert for Time-To-Time Offers as It Celebrates 24 Years in Kenya",
+      link: "https://www.tuko.co.ke/business-economy/566740-safaricom-urges-customers-stay-alert-time-time-offers-celebrates-24-years-kenya/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/7fcf55663948fb68.webp?v=1",
+      title: "Hundreds of Jobless Kenyans Flock KICC after Qatar Company Advertises Job Opportunities",
+      link: "https://www.tuko.co.ke/business-economy/566748-hundreds-jobless-kenyans-flock-kicc-qatar-company-advertised-job-opportunities/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://cdn.tuko.co.ke/images/720/bd6cc1118a653503.webp?v=1",
+      title: "KRA Integrates AI Solutions to Detect Tax Cheats, Enhance Revenue Collection",
+      link: "https://www.tuko.co.ke/business-economy/technology/565361-kra-integrates-ai-solutions-detect-tax-cheats-enhance-revenue-collection/",
+      owner: "https://www.tuko.co.ke/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/03/bank-number-usa-bills-dollar-750x375.jpg",
+      title: "Kenya’s Forex Reserves Increase on Central Bank Intervention",
+      link: "https://kenyanwallstreet.com/kenyas-forex-reserves-increase-on-central-bank-intervention/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/10/GaAoc2jXcAAvXbi-750x375.jpeg",
+      title: "Banks in Kenya Commit Sh 450 Billion to Support MSMEs",
+      link: "https://kenyanwallstreet.com/banks-in-kenya-commit-sh-450-billion-to-support-msmes/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/02/Thugge.jpg",
+      title: "CBK Unveils an Integrated Payments System for Inter-bank, Fintech Transactions",
+      link: "https://kenyanwallstreet.com/cbk-unveils-an-integrated-payments-system-for-inter-bank-fintech-transactions/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2024/03/List-Of-All-Central-Bank-Of-Kenya-CBK-Branches-1200x900-1-750x375.webp",
+      title: "Central Bank of Kenya Upgrades to Global Standard for Bulk Payments",
+      link: "https://kenyanwallstreet.com/central-bank-of-kenya-upgrades-to-global-standard-for-bulk-payments/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://kenyanwallstreet.com/wp-content/uploads/2022/12/central-bank-of-Kenya.jpeg",
+      title: "Investors Flood T-Bills Amid Interest Rate Cuts",
+      link: "https://kenyanwallstreet.com/investors-flood-t-bills-amid-interest-rate-cuts/",
+      owner: "https://kenyanwallstreet.com/"
+    },
+    {
+      photo: "https://cms.eu-central-1.linodeobjects.com/image/2024/10/ICTai.png",
+      title: "Investments in ICT key for economic growth — experts",
+      link: "https://www.the-star.co.ke/kenya/2024-10-18-investments-in-ict-key-for-economic-growth-experts/",
+      owner: "https://www.the-star.co.ke/"
+    },
+    
+    {
       photo:
         "https://kenyanwallstreet.com/wp-content/uploads/2022/12/central-bank-of-Kenya.jpeg",
       title: "Investors Flood T-Bills Amid Interest Rate Cuts",
@@ -655,6 +741,19 @@ const FeedData = {
   ],
   Burundi: [
     {
+      photo: "https://www.burunditimes.com/wp-content/uploads/2024/10/IMG_7036-696x522.jpg",
+      title: "Burundi’s inflation rate projected to soar again",
+      link: "https://www.burunditimes.com/burundis-inflation-rate-projected-to-soar-again/",
+      owner: "https://www.burunditimes.com/"
+    },
+    {
+      photo: "https://www.burunditimes.com/wp-content/uploads/2024/10/img_6986-1-696x464.jpg",
+      title: "120 Million Girls Out of School: A Call to Action on International Day of the Girl",
+      link: "https://www.burunditimes.com/120-million-girls-out-of-school-a-call-to-action-on-international-day-of-the-girl/",
+      owner: "https://www.burunditimes.com/"
+    },
+    
+    {
       photo:
         "https://www.burunditimes.com/wp-content/uploads/2024/05/BB5D1F54-A99F-4C11-811C-7329650936F1-696x696.jpeg",
       title:
@@ -868,6 +967,31 @@ const FeedData = {
     }
   ],
   Tanzania: [
+    {
+      photo: "https://www.ippmedia.com/storage/post-feature-images/01JATHMD0B8F75R0DRG0RK352W.webp",
+      title: "Afreximbank to double funding for Africa's creative industries",
+      link: "https://www.ippmedia.com/the-guardian/business/read/afreximbank-to-double-funding-for-africas-creative-industries-2024-10-22-194046",
+      owner: "https://www.ippmedia.com/"
+    },
+    {
+      photo: "https://www.tanzaniainvest.com/wp-content/uploads/2024/10/Tanzania-Investment-Centre-Projects-Partnerships.webp",
+      title: "Tanzania Invites Submission of Investment Projects Seeking Partnerships",
+      link: "https://www.tanzaniainvest.com/finance/tic-investment-projects-partnership-submission",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo: "https://www.tanzaniainvest.com/wp-content/uploads/2024/07/DSE-Dar-es-Salaam-Stock-Exchange-TanzaniaInvest-logo-2024-2.png",
+      title: "Dar es Salaam Stock Exchange Report – Week 41, 2024: Turnover Up by 131%, SWIS Rises 9.09%",
+      link: "https://www.tanzaniainvest.com/finance/capitalmarkets/dse-report-week-41-2024",
+      owner: "https://www.tanzaniainvest.com/"
+    },
+    {
+      photo: "https://www.tanzaniainvest.com/wp-content/uploads/2024/10/Gold-Bars.webp",
+      title: "Bank of Tanzania Launches Domestic Gold Purchase Program with Lower Royalties and Zero VAT",
+      link: "https://www.tanzaniainvest.com/mining/bot-domestic-gold-purchase-program",
+      owner: "https://www.tanzaniainvest.com/"
+    }
+,    
     {
       photo:
         "https://www.ippmedia.com/storage/post-feature-images/01J9TM4PK9M5MEEAQJFBZ2RJRB.webp",
@@ -1155,6 +1279,37 @@ const FeedData = {
     }
   ],
   Uganda: [
+    {
+      photo: "https://charmarnews.com/wp-content/uploads/2022/12/IMG-20221229-WA0023.jpg",
+      title: "Govt registers shortfalls in all revenue segments",
+      link: "https://www.monitor.co.ug/uganda/business/finance/govt-registers-shortfalls-in-all-revenue-segments--4800450",
+      owner: "https://www.monitor.co.ug/"
+    },
+    {
+      photo: "https://www.shutterstock.com/image-photo/independence-monument-waterfall-banana-tree-600w-1493631065.jpg",
+      title: "Money in circulation grows due to high demand",
+      link: "https://www.monitor.co.ug/uganda/business/finance/money-in-circulation-grows-due-to-high-demand-4790138",
+      owner: "https://www.monitor.co.ug/"
+    },
+    {
+      photo: "https://www.monitor.co.ug/resource/blob/4789344/020d85936eef472f7486ac298a9b3389/fin001-pix-data.gif",
+      title: "Foreign reserves fall to all time low",
+      link: "https://www.monitor.co.ug/uganda/business/finance/foreign-reserves-fall-to-all-time-low-4789342",
+      owner: "https://www.monitor.co.ug/"
+    },
+    {
+      photo: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTCwfBaCusVtpNq8XKzie5SKwyoHR1IWaXNTeEUW9hIibTtKGO_",
+      title: "Economy still faces several risks, says BoU",
+      link: "https://www.monitor.co.ug/uganda/business/finance/economy-still-faces-several-risks-says-bou-4789302",
+      owner: "https://www.monitor.co.ug/"
+    },
+    {
+      photo: "https://www.256businessnews.com/wp-content/uploads/2018/07/kasaija.jpg",
+      title: "We must create decent jobs for our youth, says Kasaija",
+      link: "https://www.monitor.co.ug/uganda/business/finance/we-must-create-decent-jobs-for-our-youth-says-kasaija--4800462",
+      owner: "https://www.monitor.co.ug/"
+    },
+    
     {
       photo:
         "https://ocdn.eu/pulscms-transforms/1/nT9k9kpTURBXy9mNzQ0YjYyYTI4YzhmMjE3M2RhNjViNTk3ZWY2NjRiMS5qcGeSlQMALc0DIM0BwpMFzQMWzQGu3gACoTAGoTEA",
@@ -1531,7 +1686,8 @@ const FeedCardComponent: React.FC<FeedCardComponentProps> = ({
               sx={{
                 padding: "10px 9px",
                 background: "#18181C",
-                borderRadius: "10px"
+                borderRadius: "10px",
+                cursor: "pointer"
               }}
             >
               <Box

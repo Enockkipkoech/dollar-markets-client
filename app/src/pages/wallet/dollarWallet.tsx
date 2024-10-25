@@ -73,7 +73,7 @@ const DollarWallet = () => {
       setIsModalOpen(true);
     }
   };
-
+  console.log("testing")
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };

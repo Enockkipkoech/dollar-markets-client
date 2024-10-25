@@ -89,7 +89,7 @@ const TransactionsTable = ({
 
   const handleDetailsModalOpen = (transaction: Transaction) => {
     router.push({
-      pathname: '/wallet/dollarTxns',
+      pathname: `/dollar-txns`,
       query: { transaction: JSON.stringify(transaction) },
     });
   };
