@@ -1,5 +1,6 @@
-import { Box, Grid, styled, Typography, useTheme } from "@mui/material";
+import { Box, Button, Grid, styled, Typography, useTheme,  } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import Send from "../../../public/explorer/send.svg";
 import cd from "../../../public/explorer/cd.svg";
@@ -93,7 +94,7 @@ const Transfer2 = () => {
       setIsPullModalOpen(true);
     } else if (title === "Claim") {
       setIsClaimModalOpen(true);
-    }
+    } 
   };
 
   const handleClosePushModal = () => setIsPushModalOpen(false);
@@ -122,9 +123,15 @@ const Transfer2 = () => {
     {
       title: "Transactions",
       icon: "/explorer/history.svg",
-      link: "/wallet",
+      link: "/wallet/cashier",
     },
   ];
+
+  
+
+  const handleSeeMore = () => {
+    router.push('/wallet/cashier'); // Route to transactions page
+  };
 
   return (
     <>
@@ -197,6 +204,7 @@ const Transfer2 = () => {
             }}
           >
             {Menu.map((item, index) => (
+              
               <Box
                 key={index}
                 sx={{
@@ -212,6 +220,8 @@ const Transfer2 = () => {
                     handleOpenModal(item.title);
                   } else if (item.title === "Claim") {
                     handleOpenModal(item.title);
+                  } else if (item.title === "Transactions") {
+                    router.push('/wallet/cashier');
                   }
                 }}
               >
@@ -282,6 +292,23 @@ const Transfer2 = () => {
                 transactions={transactions?.fiatTransactions || []}
               />
             </Box>
+
+            <Button
+            onClick={handleSeeMore}
+            sx={{
+              color: "#FFFFFF",
+              textTransform: "none",
+              margiBottom: "2rem",
+              fontSize: "14px",
+              fontFamily: "DM Sans",
+              backgroundColor: "#1C1C21",
+              "&:hover": {
+                backgroundColor: "#2D2D35",
+              },
+            }}
+          >
+            See More
+          </Button>
           </Box>
 
           <PushTransferModal

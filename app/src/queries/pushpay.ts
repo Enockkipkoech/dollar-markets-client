@@ -17,8 +17,6 @@ export const PUSH_PAY_PULL_MUTATION = gql`
     payPull(data: $data) {
       message
       link
-      token
-      name
       email
     }
   }
