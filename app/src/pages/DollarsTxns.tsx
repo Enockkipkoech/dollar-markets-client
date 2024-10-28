@@ -11,9 +11,11 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CountryInfo } from "@/utils/ip-info";
+import { useState } from "react";
 
 const DollarsTxns = () => {
   const router = useRouter();
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const { loading: currentUserLoading, data: currentUserData } = useQuery(
     GET_CURRENT_USER_QUERY
@@ -31,12 +33,16 @@ const DollarsTxns = () => {
   const {data: currencyData} = useQuery(CURRENCY_RATES_CONVERTER,{
     variables: {
       input: {
-        base_currency: "KES",
-        currency: "USD",
-        value: "129"
+        base_currency: "USD",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
+        value: "1"
       }
     }
   })
+
+  const rateConverter = currencyData?.currencyRate?.data?.value || 0;
 
   const transactions = data?.fiatTransactions || [];
 
@@ -161,7 +167,7 @@ const DollarsTxns = () => {
                   textAlign: "right",
                 }}
               >
-                {`${transaction.amount.toFixed(2)}`}
+                {`${(transaction.amount / rateConverter) .toFixed(2)} USD`}
               </Typography>
               <Typography
                 sx={{
