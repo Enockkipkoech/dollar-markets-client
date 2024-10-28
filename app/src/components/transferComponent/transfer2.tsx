@@ -1,4 +1,4 @@
-import { Box, Button, Grid, styled, Typography, useTheme,  } from "@mui/material";
+import { Box, Button, Grid, styled, Typography, useTheme } from "@mui/material";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -20,6 +20,7 @@ import PushTransferModal from "./push";
 import PullTransferModal from "./pull";
 import ClaimTransferModal from "./claim";
 import { FlexColumnItems, FlexRowItems } from "@/styles/account-styles";
+import { BlueButton } from "@/styles/Buttons";
 
 interface ExploreProps {
   title: string;
@@ -64,8 +65,6 @@ const Transfer2 = () => {
     const isPullModal = queryParams.get("isPullModal");
     // console.log(isClaimModal);
 
-    
-
     if (isClaimModal === "true") {
       setIsClaimModalOpen(true); // Open the Claim modal if the parameter is true
     }
@@ -94,7 +93,7 @@ const Transfer2 = () => {
       setIsPullModalOpen(true);
     } else if (title === "Claim") {
       setIsClaimModalOpen(true);
-    } 
+    }
   };
 
   const handleClosePushModal = () => setIsPushModalOpen(false);
@@ -127,10 +126,8 @@ const Transfer2 = () => {
     },
   ];
 
-  
-
   const handleSeeMore = () => {
-    router.push('/wallet/cashier'); // Route to transactions page
+    router.push("/wallet/cashier"); // Route to transactions page
   };
 
   return (
@@ -204,7 +201,6 @@ const Transfer2 = () => {
             }}
           >
             {Menu.map((item, index) => (
-              
               <Box
                 key={index}
                 sx={{
@@ -221,7 +217,7 @@ const Transfer2 = () => {
                   } else if (item.title === "Claim") {
                     handleOpenModal(item.title);
                   } else if (item.title === "Transactions") {
-                    router.push('/wallet/cashier');
+                    router.push("/wallet/cashier");
                   }
                 }}
               >
@@ -235,7 +231,7 @@ const Transfer2 = () => {
                     borderRadius: "8px",
                     padding: "10px",
                     width: "78.75px",
-                    height: "72px",
+                    height: "85px",
                     margin: "auto",
                     gap: "5px",
                     cursor: "pointer",
@@ -255,7 +251,9 @@ const Transfer2 = () => {
                       fontSize: "12px",
                       display: "flex",
                       flexDirection: "column",
-                      gap:0,
+                      justifyContent: "center", 
+                      alignItems: "center",
+                      gap: 0,
                     }}
                   >
                     {item.title}
@@ -271,6 +269,8 @@ const Transfer2 = () => {
               display: "flex",
               flexDirection: "column",
               gap: "1rem",
+              width: "100%",
+              marginTop: "1rem"
             }}
           >
             <Typography
@@ -285,7 +285,7 @@ const Transfer2 = () => {
             >
               My Transactions
             </Typography>
-            <Box sx={{ mb: 8 }}>
+            <Box sx={{ mb: 3 }}>
               <TransactionsTable
                 isLoading={transactionsLoading}
                 isError={!!transactionsError}
@@ -293,22 +293,14 @@ const Transfer2 = () => {
               />
             </Box>
 
-            <Button
-            onClick={handleSeeMore}
-            sx={{
-              color: "#FFFFFF",
-              textTransform: "none",
-              margiBottom: "2rem",
-              fontSize: "14px",
-              fontFamily: "DM Sans",
-              backgroundColor: "#1C1C21",
-              "&:hover": {
-                backgroundColor: "#2D2D35",
-              },
-            }}
-          >
-            See More
-          </Button>
+            <Box>
+              <BlueButton
+                sx={{ fontFamily: "DM Sans" }}
+                onClick={handleSeeMore}
+              >
+                See More
+              </BlueButton>
+            </Box>
           </Box>
 
           <PushTransferModal
