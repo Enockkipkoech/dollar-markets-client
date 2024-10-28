@@ -108,7 +108,7 @@ const TransactionsTable = ({
     >
       {isLoading ? (
         <Box
-          sx={{ display: "flex", justifyContent: "center", margin: "3rem 0", border: "1px solid red", borderRadius: "10px" }}
+          sx={{ display: "flex", justifyContent: "center", margin: "3rem 0", borderRadius: "10px" }}
         >
           <SkeletonLoader numberOfSkeletons={5} variant="table" />
         </Box>
