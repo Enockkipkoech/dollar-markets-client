@@ -11,9 +11,11 @@ import SkeletonLoader from "@/components/SkeletonLoader/SkeletonLoader";
 import { Transaction } from "@/types";
 import { CURRENCY_RATES_CONVERTER } from "@/queries/rates";
 import { CountryInfo } from "@/utils/ip-info";
+import { useState } from "react";
 
 const DollarsTxns = () => {
   const router = useRouter();
+  const [countrInfo, setCountryInfo] = useState<CountryInfo | null>(null);
 
   const { loading: currentUserLoading, data: currentUserData } = useQuery(
     GET_CURRENT_USER_QUERY
@@ -27,6 +29,20 @@ const DollarsTxns = () => {
       take: 4, // Fetch only the latest 4 transactions
     },
   });
+
+  const {data: currencyData} = useQuery(CURRENCY_RATES_CONVERTER,{
+    variables: {
+      input: {
+        base_currency: "USD",
+        currency: countrInfo?.info
+          ? countrInfo?.country?.code?.toLocaleUpperCase()
+          : "KES",
+        value: "1"
+      }
+    }
+  })
+
+  const rateConverter = currencyData?.currencyRate?.data?.value || 0;
 
   const transactions = data?.fiatTransactions || [];
 
@@ -69,7 +85,7 @@ const DollarsTxns = () => {
               justifyContent: "space-between",
               background: "#1C1C21",
               padding: "13px",
-              borderRadius: "10px",
+              borderRadius: "1px",
               alignItems: "center",
               cursor: "pointer",
               transition: "transform 0.3s ease, box-shadow 0.3s ease",
@@ -151,7 +167,7 @@ const DollarsTxns = () => {
                   textAlign: "right",
                 }}
               >
-                {`${transaction.amount.toFixed(2)}`}
+                {`${(transaction.amount / rateConverter) .toFixed(2)} USD`}
               </Typography>
               <Typography
                 sx={{
