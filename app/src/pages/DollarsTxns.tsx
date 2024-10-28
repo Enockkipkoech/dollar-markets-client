@@ -28,6 +28,16 @@ const DollarsTxns = () => {
     },
   });
 
+  const {data: currencyData} = useQuery(CURRENCY_RATES_CONVERTER,{
+    variables: {
+      input: {
+        base_currency: "KES",
+        currency: "USD",
+        value: "129"
+      }
+    }
+  })
+
   const transactions = data?.fiatTransactions || [];
 
   console.log("txn", transactions);
@@ -75,7 +85,7 @@ const DollarsTxns = () => {
               justifyContent: "space-between",
               background: "#1C1C21",
               padding: "13px",
-              borderRadius: "10px",
+              borderRadius: "1px",
               alignItems: "center",
               cursor: "pointer",
               transition: "transform 0.3s ease, box-shadow 0.3s ease",
