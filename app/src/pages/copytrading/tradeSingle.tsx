@@ -60,6 +60,8 @@ const TraderSingle = () => {
   const trader = searchParams.get("trader");
   const traderData = trader ? JSON.parse(trader) : null;
 
+  console.log("traderDAta: ", traderData);
+
   const [
     copyTheTrader,
     { loading: copyTheTraderLoading, error: copyTheTraderError },
@@ -95,7 +97,6 @@ const TraderSingle = () => {
   };
 
   const handleLeverageChange = (event) => {
-    console.log("Leverage: ", event.target.value);
     setLeverage(event.target.value);
   };
 
@@ -269,7 +270,7 @@ const TraderSingle = () => {
                   <Box
                     sx={{ color: "#575B66", fontWeight: 400, fontSize: "12px" }}
                   >
-                    {traderData?.followers}&#xa0;Followers
+                    {traderData?.tradeCount}&#xa0;Followers
                   </Box>{" "}
                 </CardValue>
               </FlexColumnItems>
