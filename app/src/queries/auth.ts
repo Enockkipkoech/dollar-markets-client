@@ -122,6 +122,10 @@ export const GET_CURRENT_USER_QUERY = gql`
         isActive
       }
       username
+      referralLink
+      referral {
+        referrerId
+      }
     }
   }
 `;
