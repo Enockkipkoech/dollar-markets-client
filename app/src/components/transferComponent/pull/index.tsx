@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { useMutation, useQuery } from "@apollo/client";
 import { CRYPTO_WALLET } from "@/queries/explore";
-import { PUSH_PAY_PULL_MUTATION } from "@/queries/pushpay";
+import { PUSH_PAY_PULL_MUTATION, PUSH_PAY_CLAIM_MUTATION } from "@/queries/pushpay";
 import { GET_FIAT_WALLET_QUERY } from "@/queries/payment";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -21,6 +21,15 @@ import AmountInput from "@/components/inputComponents/amountInput";
 import EmailInput from "@/components/inputComponents/emailInput";
 import TokenSelectInput from "@/components/inputComponents/tokenSelectInput";
 import MethodInput from "@/components/inputComponents/methodInput";
+
+// Add the PUSH_PAY_CLAIM_MUTATION
+// const PUSH_PAY_CLAIM_MUTATION = gql`
+//   mutation PushPayClaim($data: PushPayClaimWhereInput!) {
+//     pushPayClaim(data: $data) {
+//       message
+//     }
+//   }
+// `;
 
 interface PullTransferModalProps {
   open: boolean;
@@ -47,12 +56,19 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   const [selectedToken, setSelectedToken] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isReleaseMode, setIsReleaseMode] = useState(false);
+  const [senderInvoiceId, setSenderInvoiceId] = useState("");
+  const [receiverInvoiceId, setReceiverInvoiceId] = useState("");
+  const [receiverPhone, setReceiverPhone] = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+
 
   const [methods] = useState<Array<{ label: string; value: string }>>([
     { label: "Crypto Wallet", value: "crypto" },
     { label: "Dollar Wallet", value: "wallet" },
   ]);
 
+  // Add the push pay claim mutation
+  const [pushPayClaim] = useMutation(PUSH_PAY_CLAIM_MUTATION);
   const [payPull] = useMutation(PUSH_PAY_PULL_MUTATION);
 
   const { data: cryptoWallet } = useQuery(CRYPTO_WALLET);
@@ -79,13 +95,15 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
       const sender = searchParams.get("sender") || "";
       const receiver = searchParams.get("receiver") || "";
       const methodFromUrl = searchParams.get("method") || "";
-      const senderInvoiceId = searchParams.get("senderInvoiceId") || "";
-      const receiverInvoiceId = searchParams.get("receiverInvoiceId") || "";
+      const senderInvId = searchParams.get("senderInvoiceId") || "";
+      const receiverInvId = searchParams.get("receiverInvoiceId") || "";
 
-      setPhone(sender);
+      setSenderPhone(sender);
+      setReceiverPhone(receiver);
       setMethod(methodFromUrl);
+      setSenderInvoiceId(senderInvId);
+      setReceiverInvoiceId(receiverInvId);
       setIsReleaseMode(true);
-      // You might want to set other fields based on the invoice IDs
     }
   }, [searchParams]);
 
@@ -126,7 +144,6 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
         toast.success("Successful request for a payment");
         setIsSubmitting(false);
         onClose();
-        // Generate and copy the link
         const link = `https://app.dollarapp.me/transfer2?isPullModal=true&sender=${phone}&receiver=${phone}&method=${method}&senderInvoiceId=${data.payPull.senderInvoiceId}&receiverInvoiceId=${data.payPull.receiverInvoiceId}`;
         navigator.clipboard.writeText(link);
         toast.success("Link copied to clipboard");
@@ -138,10 +155,8 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
   };
 
   const handleModalClose = () => {
-    // Create new URLSearchParams object from current URL
     const params = new URLSearchParams(window.location.search);
     
-    // Remove all relevant parameters
     params.delete("isPullModal");
     params.delete("sender");
     params.delete("receiver");
@@ -149,23 +164,34 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
     params.delete("senderInvoiceId");
     params.delete("receiverInvoiceId");
 
-    // Update URL without these parameters
     const newUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
     router.replace(newUrl);
     
-    // Call the original onClose
     onClose();
   };
 
   const handleRelease = async () => {
     setIsSubmitting(true);
     try {
-      // Implement the release functionality here
-      // This should use the appropriate mutation to release the funds
-      toast.success("Funds released successfully");
-      handleModalClose(); 
-    } catch (error) {
-      toast.error("An error occurred while releasing the funds");
+      const { data } = await pushPayClaim({
+        variables: {
+          data: {
+            method,
+            receiverPhone,
+            senderPhone,
+            senderInvoiceId,
+            receiverInvoiceId,
+            token: null
+          },
+        },
+      });
+
+      if (data?.pushPayClaim?.message) {
+        toast.success("Payment released successfully");
+        handleModalClose();
+      }
+    } catch (error: any) {
+      toast.error(error.message || "An error occurred while releasing the payment");
     } finally {
       setIsSubmitting(false);
     }
@@ -252,7 +278,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
                   label="Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter Sender&apos;s name"
+                  placeholder="Enter Sender's name"
                   error={error.name}
                 />
 
@@ -388,7 +414,7 @@ const PullTransferModal: React.FC<PullTransferModalProps> = ({
               sx={submitButtonStyle}
             >
               {isReleaseMode
-                ? "Release"
+                ? isSubmitting ? "Releasing..." : "Release"
                 : isSubmitting
                 ? "Submitting..."
                 : "Submit"}
